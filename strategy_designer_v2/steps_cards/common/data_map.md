@@ -80,7 +80,7 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | macro and other markets | Gold | our `kraken_PAXGUSD_*.csv` (tokenised gold) from 2019-10 | | yes | yes | the file | with session 3's layer |
 | **calendar's events** | Funding settlement hours, options expiry (last Friday), US holidays, halvings | the calendar itself (known in advance) | any | yes | yes: fixed in advance | `HoursToSettlementComponent` | usable now (calendar) |
 | calendar's events | FOMC and CPI release dates; token unlocks; exchange listings | Federal Reserve and BLS calendars (published ahead); token unlock sites (key or paid); listing dates from each pair's first trade | | yes for macro dates | yes if the schedule is taken as published then | none | usable after a build (macro dates); unlocks not reachable without a key |
-| **volume in more detail** | Trade count per bar (already in the files), the dollar volume | our bar files | as price | yes | yes | `number_of_trades`, `quote_asset_volume` columns | **usable now** (classed as volume) |
+| **volume in more detail** | Trade count per bar (Kraken's own count), hence the average trade size | our bar files (`number_of_trades`) | as price, every coin and bar size but APT (no count) | yes: Kraken spot's public OHLC gives the count per bar (its 8th field), the backtest bars' market | yes | the column, but the bars handed to a component did not carry it (the engine's candles are OHLCV only) | **usable now (2026-12-17)**: feed `trade_count` on the run's bar, component `AverageTradeSizeComponent`; live: not yet (the live bot reads no feed) |
 
 ## What became usable on 2026-12-17 (branch `night20261217-data-map`, for the operator's approval)
 | Series | Feed (column a strategy reads) | Coins, history | Bars | Component | Live |
@@ -90,6 +90,7 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | Fear and Greed (sentiment and news) | `fear_greed`, the prior day's value | one market series, 2018-02-01 | any | `FearGreedComponent` | not yet: the live bot reads no feed |
 | Liquidations, open interest, takers' volume on the venue's perpetual (derivatives; trades) | `liquidation_volume`, `open_interest`, `perp_buy_volume`, `perp_sell_volume` | 48; from 2022-03-23 (first coins) to 2023-05; open interest from 2023-03-07 | daily only | `LiquidationShareComponent`, `OpenInterestChangeComponent` | not yet; the same API gives closed hourly buckets at once |
 | US equities and their fear (macro and other markets) | `sp500`, `vix`, the close of day D read from D + 2 | one market series each; S&P 500 from 2016-12-19 (FRED keeps 10 years), VIX from 2016 as fetched | any | `EquityMarketMoveComponent`, `VixLevelComponent` | not yet: the live bot reads no feed; FRED, one day late |
+| The trade count and the average trade size (volume) | `trade_count` (a feed on the run's bar) | every coin but APT, from each pair's start (BTC 2013) | any | `AverageTradeSizeComponent` | not yet; Kraken spot's OHLC gives the count |
 A backtest reads these files only, inside their coverage (`trading-bot/local_data/README.md`, 3.3b, 3.3c); a window
 before a series' first day is not run ("the dates were not fetched"). Provided (`data_available.md`): price, volume,
 trades and the order book, derivatives, sentiment and news, macro and other markets, calendar.

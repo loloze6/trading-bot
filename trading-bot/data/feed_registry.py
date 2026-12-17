@@ -20,6 +20,7 @@ from data.fetchers import KrakenFuturesAnalyticsFetcher
 from data.fetchers.kraken_futures_analytics_fetcher import COLUMNS as _PERP_COLUMNS
 from data.fetchers import MacroFetcher
 from data.fetchers.macro_fetcher import SERIES as _MACRO_SERIES
+from data.fetchers import TradeCountFetcher
 from data.market import MARKET_COLUMNS
 from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_BAR_SECONDS
 
@@ -174,6 +175,21 @@ FEED_REGISTRY.update({
 FEED_WINDOW_SECONDS.update({name: 0 for name in MACRO_FEEDS})
 
 # ---------------------------------------------------------------------------
+# THE TRADE COUNT (2026-12-17, the data map, the designer's lead from session
+# 5): the number of trades in each bar of the run on the coin's own market
+# (Kraken spot), which the price files hold (`number_of_trades`) but the
+# engine's candles do not carry. A feed on the run's bar (BAR, as the
+# market's columns): data/fetchers/trade_count_fetcher.py adds up the counts
+# of the price file's rows inside each bar; delay 0, agg 'last' (one row per
+# bar), fill 'none' (a bar without a row has no count).
+# ---------------------------------------------------------------------------
+FEED_REGISTRY['trade_count'] = (
+    lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, bar_seconds=None:
+    TradeCountFetcher(start, end, symbols=symbols, exchange=exchange, bar_seconds=bar_seconds,
+                      localStorage=localStorage, data_dir=data_dir))
+FEED_WINDOW_SECONDS['trade_count'] = BAR
+
+# ---------------------------------------------------------------------------
 # RESERVED FEEDS — a SECOND registry, deliberately not merged into the first.
 #
 # `FEED_REGISTRY` is not an opt-in menu. `launcher.py:311` and `launcher.py:596`
@@ -249,6 +265,7 @@ FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'l
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
 FEED_AGG.update({name: ('last' if name == 'open_interest' else 'sum') for name in PERP_FEEDS})
 FEED_AGG.update({name: 'last' for name in MACRO_FEEDS})
+FEED_AGG['trade_count'] = 'last'      # one row per bar of the run
 
 FEED_FILL = {'funding_rate': 'carry_forward', 'fear_greed': 'carry_forward'}
 FEED_FILL.update({name: 'none' for name in WHALE_FOOTPRINT_FEEDS})
@@ -256,6 +273,7 @@ FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no mark
 FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty
 FEED_FILL.update({name: ('carry_forward' if name == 'open_interest' else 'none') for name in PERP_FEEDS})
 FEED_FILL.update({name: 'carry_forward' for name in MACRO_FEEDS})   # a level: weekends keep Friday's close
+FEED_FILL['trade_count'] = 'none'     # a per-bar count: a bar without a row has none, never the last bar's
 
 # ---------------------------------------------------------------------------
 # FEED_DELAY_SECONDS (CUL-356) -- publication delay: a reading stamped T is
@@ -292,6 +310,7 @@ FEED_DELAY_SECONDS.update({name: 0 for name in WHALE_FOOTPRINT_FEEDS})
 FEED_DELAY_SECONDS.update({name: 0 for name in MARKET_FEEDS})   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS.update({name: 0 for name in PERP_FEEDS})     # known at the day's end: its window says so (1 day)
+FEED_DELAY_SECONDS['trade_count'] = 0   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 2 * 86400 for name in MACRO_FEEDS})   # a close of day D read from day D + 2 (FRED
                                                                       # publishes it the next US business day)
 

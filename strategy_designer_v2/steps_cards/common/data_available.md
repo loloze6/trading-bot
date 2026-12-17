@@ -44,7 +44,7 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | close | price | |
 | volume | volume | the quantity traded in the bar |
 | quote_asset_volume | volume | the same quantity in dollars |
-| number_of_trades | volume | a count per bar, not the trades one by one: no size, no aggressor side |
+| number_of_trades | volume | a count per bar, not the trades one by one: no size, no aggressor side; the bars handed to a component do not carry it (the engine's candles are OHLCV only): read through the feed `trade_count` (2026-12-17) |
 | taker_buy_base_asset_volume | trades and the order book | the aggressor side (buying against selling volume) |
 | taker_buy_quote_asset_volume | trades and the order book | the same in dollars |
 | funding | derivatives | the perpetual's funding rate |
@@ -60,6 +60,7 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | open_interest | derivatives | the contracts open at each day's end on the same perpetual (from 2023-03-07) |
 | sp500 | macro and other markets | the S&P 500's daily close (FRED), a market-wide feed read from `local_data/fred_SP500_1d.csv` from day D + 2 (2026-12-17) |
 | vix | macro and other markets | the VIX's daily close (FRED), from `local_data/fred_VIXCLS_1d.csv`, the same way |
+| trade_count | volume | the trades counted in the bar (the price file's `number_of_trades`, added up over the run's bar), a feed on the run's bar (2026-12-17) |
 | fear_greed | sentiment and news | the Fear and Greed index, a feed read from `local_data/fear_greed_daily.csv` (2018-02-01 on; written 2026-12-17 by `tools/fetch_fear_greed.py`), used one day after its date |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.
 Measured 2026-12-04 (85 Kraken files, 19 coins): values in timestamp, open, high, low, close, volume, close_time,

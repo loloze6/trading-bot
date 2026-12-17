@@ -67,6 +67,7 @@ SYNTHETIC_FEEDS = {
     "open_interest": lambda rng, n: 3000.0 * np.exp(np.cumsum(rng.normal(0.0, 0.03, n))),
     "sp500": lambda rng, n: 4000.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, n))),
     "vix": lambda rng, n: 12.0 + rng.gamma(2.0, 4.0, n),
+    "trade_count": lambda rng, n: rng.integers(50, 5000, n).astype(float),
 }
 
 
@@ -203,7 +204,8 @@ def real_data(bar="1d", feeds=(), coins=None):
                                  "kraken")
                 d = d.merge(m, on="timestamp", how="left")
             for x in [x for x in feeds if x not in MARKET_COLUMNS]:   # a feed stored in a file (2026-12-17)
-                d = d.merge(feed_on_bars(x, coin, seconds), on="timestamp", how="left")
+                d = d.merge(feed_on_bars(x, coin, seconds, str(d["timestamp"].min().date()),
+                                         str(d["timestamp"].max().date())), on="timestamp", how="left")
                 if FEED_FILL_OF(x) == "carry_forward":
                     d[x] = d[x].ffill()
             has = d[[x for x in feeds]].notna().all(axis=1)
@@ -217,18 +219,23 @@ def FEED_FILL_OF(name):
     return FEED_FILL[name]
 
 
-def feed_on_bars(name, coin, seconds):
+def feed_on_bars(name, coin, seconds, start="2020-01-01", end="2020-01-02"):
     """A feed stored in a file, as a bar of `seconds` reads it on the Kraken venue: the file the engine's own fetcher
     names for the coin (data/feed_registry.py: the funding of Kraken from krakenfutures_<COIN>_funding_1h.csv), its rows
     shifted by the feed's delay (FEED_DELAY_SECONDS), bucketed on the bar grid (the bar [T, T + bar) takes the rows
     stamped inside it) and combined by the feed's FEED_AGG,
     as DataManager._premerge_aux_feeds does; the fill is applied by the caller. A feed whose window is longer than the
-    bar is refused, as the engine's causality guard refuses it. Empty when the coin has no file."""
+    bar is refused, as the engine's causality guard refuses it. A feed on the run's bar (BAR, other than the market's)
+    is computed by its own fetcher at the bar over [start, end]. Empty when the coin has no file."""
     from data.feed_registry import FEED_AGG, FEED_DELAY_SECONDS, FEED_REGISTRY, FEED_WINDOW_SECONDS
     window = FEED_WINDOW_SECONDS[name]
     if not isinstance(window, str) and window > seconds:
         raise ValueError(f"real data: feed {name} covers {window} s, longer than a bar of {seconds} s: the engine "
                          f"refuses it on this bar")
+    if isinstance(window, str):    # a feed on the run's bar (BAR): its fetcher computes it at the bar, over the span
+        x = FEED_REGISTRY[name]([coin], start, end, data_dir=str(DATA), exchange="kraken",
+                                bar_seconds=seconds).get_data(coin)
+        return x[["timestamp", name]] if len(x) else pd.DataFrame(columns=["timestamp", name])
     fetcher = FEED_REGISTRY[name]([coin], "2020-01-01", "2020-01-02", data_dir=str(DATA), exchange="kraken")
     f = Path(fetcher._csv_path(coin))
     if not f.exists():

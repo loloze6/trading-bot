@@ -280,6 +280,22 @@ Real data: 41 coins, 96,162 and 97,411 bars, 0 without a value once warm. Found 
 a client announcing itself as "research-client" (urllib or requests, measured); the fetcher uses the library's own
 agent (and the source check of stage A used curl for FRED). The harness now applies each feed's delay too.
 
+## The trade count (the designer's lead from session 5; 02:20 to 02:35)
+**The question:** the price files hold Kraken's own trade count per bar (`number_of_trades`) and `data_available.md`
+counts it provided, yet step 2 refused session 5's brief 133 (volume split into trade count x average trade size).
+**Measured:** a component never received it: the engine's `Candle` is open, high, low, close, volume
+(`data/data_manager.py` l.213-229; `get_candle_history`), and the live fetcher sets the column to NaN
+(`ccxt_fetcher.py` l.200). History: every coin and bar size holds it (daily 114,742 of 116,242 rows; hourly 2,166,843
+of 2,202,615; 4-hour 566,792 of 566,792, 8,944 of them 0) except APT (no count at all). Live: Kraken spot's public OHLC
+returns the count per bar (seen in the 00:09 probe), the backtest bars' own market.
+**Built, by session 3's mechanism (a feed on the run's bar, `BAR`):** `TradeCountFetcher` adds up the counts of the
+price file's rows inside each bar, from the file the price path reads for that bar (`coverage.data_bar`), inside its
+coverage; computed, never stored. Feed `trade_count` (delay 0, last, fill none). Component `AverageTradeSizeComponent`
+(`period` 1, `base_period` 30). Tests (`tests/test_trade_count_feed.py`): local feed on the run's bar; 4-hour bars add
+their hours; outside coverage stops; cutting the file after D changes no count before D. End to end, ETH, daily and
+hourly: a count on every bar, equal to the files' own (15,536 on 2021-01-01; 1,774 at 2021-01-01 00:00). Real data: 40
+coins, 97,506 bars, 0 without a value once warm.
+
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
   45 s; fetched with curl instead, in parallel); the capture tool's first run used a 366-day window and missed 6 days of

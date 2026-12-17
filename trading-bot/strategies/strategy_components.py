@@ -15217,3 +15217,70 @@ class VixLevelComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period
+
+
+# ============================================================================
+# COMPONENT: AVERAGE TRADE SIZE (2026-12-17, the data map: the trade count made readable, feed trade_count)
+# ============================================================================
+
+class AverageTradeSizeComponent(SubStrategyComponent):
+    """
+    The average size of a trade over the last `period` bars against its average over the last `base_period` bars,
+    minus 1:
+
+        size(n)   = sum(volume over the last n rows) / sum(trade_count over the last n rows)
+        raw_value = size(period) / size(base_period) - 1
+
+    Volume is the number of trades times their average size: the same volume made of fewer, larger trades (above 0)
+    or of many small ones (below 0). Large trades are often taken as informed or institutional, many small ones as the
+    crowd. The bar's volume and its trade count are the coin's own market's (Kraken spot: the bars' volume and the
+    feed `trade_count`, Kraken's own count, data/fetchers/trade_count_fetcher.py). Units: ratio minus 1 (0.25: trades
+    a quarter larger than usual). Warm-up: `base_period` rows. NaN: a NaN volume or trade count among the rows read (a
+    bar without a count: APT, or an hour without a trade), a zero total, or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads the volume and trade_count of the last `base_period` rows, bar t included; a bar's
+    count holds the trades of that bar, done by its close (the feed's window is one bar).
+    """
+
+    consumes_feeds = ("trade_count",)
+
+    def __init__(self, name="Average trade size", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("AverageTradeSizeComponent", self.parameters.get("period", 1))
+        self.base_period = _market_period("AverageTradeSizeComponent", self.parameters.get("base_period", 30))
+        if self.period >= self.base_period:
+            raise ValueError(f"AverageTradeSizeComponent: period ({self.period}) must be below base_period "
+                             f"({self.base_period})")
+        self._raw_value = 0.0
+
+    def _size(self, data, n):
+        v = pd.to_numeric(data["volume"].iloc[-n:], errors="coerce").to_numpy(dtype=float)
+        c = pd.to_numeric(data["trade_count"].iloc[-n:], errors="coerce").to_numpy(dtype=float)
+        if np.isnan(v).any() or np.isnan(c).any() or c.sum() <= 0:
+            return float("nan")
+        return v.sum() / c.sum()
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "trade_count" not in data.columns or "volume" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'trade_count_missing'}
+            return
+        short, base = self._size(data, self.period), self._size(data, self.base_period)
+        if not (short == short and base == base) or base <= 0:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'trade_count_missing'}
+            return
+        self._raw_value = float(short / base - 1.0)
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period, 'base_period': self.base_period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.base_period
