@@ -108,6 +108,19 @@ def main():
                              source_shares={k: round(float(v), 3) for k, v in s.value_counts(normalize=True).items()}))
         return rows
 
+    # by strategy (the designer, 2026-12-17: which strategies and years pay most): each strategy's share of the same
+    # position (its column of Book.daily's alloc), times the unit ratio and the day's rate, averaged as the portfolio
+    rate_np = rate.to_numpy()
+    by_strategy = {}
+    for col in b.R.columns:
+        a = (b.P[col] * w[col]).where(have[col], 0.0) * b.m
+        f = ((a * ratio).to_numpy() * rate_np)
+        f = pd.Series(f, index=ix)[keep].groupby(level="day").sum() / keep.groupby(level="day").sum().reindex(
+            pd.Series(f, index=ix)[keep].groupby(level="day").sum().index)
+        yearly = f.groupby(f.index.year).sum()
+        by_strategy[pb.short(col)] = {"pts_per_year": round(100 * float(f.sum()) / (len(base) / 365.0), 3),
+                                      "worst_year": int(yearly.idxmax()), "worst_year_pts": round(100 * float(yearly.max()), 2),
+                                      "net_long_share": round(float((a[keep] > 0).sum() / max(1, (a[keep] != 0).sum())), 3)}
     yrs = len(base) / 365.0
     out = dict(portfolio="trading-bot/portfolios/v8_24coins/portfolio.json", days=len(base),
                period=f"{base.index.min().date()} to {base.index.max().date()}",
@@ -117,11 +130,14 @@ def main():
                source_shares_of_exposure={k: round(float(v), 3) for k, v in
                                           (pos.abs()[keep].groupby(src[keep]).sum() / pos.abs()[keep].sum()).items()},
                by_year=year_rows(),
+               by_strategy=dict(sorted(by_strategy.items(), key=lambda kv: -kv[1]["pts_per_year"])),
                note="final coins (XLM, SOL, UNI, LINK, SHIB): their funding is not read, the day's median of the other coins stands in")
     (HERE / "funding_v8.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "by_year"}, indent=1))
     for r in out["by_year"]:
         print(r)
+    for k, v in out["by_strategy"].items():
+        print(k, v)
 
 
 if __name__ == "__main__":

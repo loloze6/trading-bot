@@ -94,6 +94,38 @@ A backtest reads these files only, inside their coverage (`trading-bot/local_dat
 before a series' first day is not run ("the dates were not fetched"). Provided (`data_available.md`): price, volume,
 trades and the order book, derivatives, sentiment and news, macro and other markets, calendar.
 
+### The funding stand-in against Kraken's own (measured 2026-12-17)
+Binance's 8-hour rate against the sum of Kraken's hourly rates over the same 8 hours, 2025-12-11 to 2026-11-30
+(`runs/night_20261217/data_map/funding_overlap.py`); poor when the correlation is below 0.3 or the signs agree on less
+than 60 % (the rule set before computing):
+| Coin | 8-hour periods | Kraken mean (bp / 8 h) | Binance mean | Signs agree | Correlation | Daily correlation | Stand-in |
+|---|---|---|---|---|---|---|---|
+| AAVE | 1062 | -0.217 | 0.258 | 56 % | 0.38 | 0.426 | **poor** |
+| ADA | 1062 | -0.225 | 0.13 | 66 % | 0.51 | 0.591 | good |
+| ALGO | 1062 | -0.918 | 0.004 | 54 % | 0.233 | 0.27 | **poor** |
+| ATOM | 1062 | -1.796 | -0.783 | 67 % | 0.446 | 0.517 | good |
+| AVAX | 1062 | -0.27 | 0.072 | 68 % | 0.578 | 0.661 | good |
+| BCH | 1062 | -0.136 | -0.279 | 60 % | 0.4 | 0.47 | good |
+| BTC | 1061 | 0.336 | 0.324 | 76 % | 0.529 | 0.616 | good |
+| CRV | 1062 | -0.135 | 0.434 | 51 % | 0.244 | 0.281 | **poor** |
+| DOGE | 1062 | 0.172 | 0.286 | 70 % | 0.486 | 0.566 | good |
+| DOT | 1062 | -0.687 | -0.373 | 68 % | 0.745 | 0.825 | good |
+| ETH | 1061 | 0.333 | 0.209 | 75 % | 0.476 | 0.59 | good |
+| FIL | 1062 | -0.741 | -0.027 | 58 % | 0.426 | 0.507 | **poor** |
+| GRT | 1062 | -2.336 | 0.068 | 50 % | 0.159 | 0.231 | **poor** |
+| INJ | 1062 | -0.279 | -0.911 | 58 % | 0.721 | 0.774 | **poor** |
+| LDO | 1062 | -0.243 | 0.356 | 50 % | 0.074 | 0.155 | **poor** |
+| LTC | 1062 | -0.096 | 0.292 | 57 % | 0.3 | 0.357 | **poor** |
+| NEAR | 1062 | -0.196 | 0.382 | 52 % | 0.206 | 0.281 | **poor** |
+| ONDO | 2127 | -0.521 | 0.075 | 55 % | 0.188 | 0.374 | **poor** |
+| PEPE | 1062 | -0.399 | -0.142 | 66 % | 0.581 | 0.706 | good |
+| SUI | 1062 | 0.05 | 0.278 | 64 % | 0.426 | 0.516 | good |
+| TAO | 2127 | -0.299 | -0.055 | 61 % | 0.512 | 0.728 | good |
+| TRX | 1062 | -0.937 | -0.885 | 76 % | 0.836 | 0.89 | good |
+| XMR | 1062 | 1.705 | 1.609 | 76 % | 0.544 | 0.707 | good |
+| XRP | 1062 | 0.071 | 0.044 | 69 % | 0.585 | 0.671 | good |
+| ZEC | 1062 | -0.179 | -0.113 | 65 % | 0.51 | 0.606 | good |
+
 ## The ranking (2026-12-17): what a series could bring, against its effort
 One rule: a series ranks by **what it lets the research find that it cannot today** (new kinds of idea, question 1
 and 2), **whether a find can be chosen on some years and judged on others** (history in the choose part, 2016-2021,

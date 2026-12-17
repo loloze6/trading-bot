@@ -243,3 +243,21 @@ def test_taker_volume_a_bar_of_two_days_adds_its_two_days():
 def test_a_macro_close_is_read_two_days_after_its_date():
     from data.feed_registry import FEED_DELAY_SECONDS, FEED_WINDOW_SECONDS, MACRO_FEEDS
     assert all(FEED_DELAY_SECONDS[n] == 2 * 86400 and FEED_WINDOW_SECONDS[n] == 0 for n in MACRO_FEEDS)
+
+
+def test_the_funding_files_say_which_days_are_krakens_own():
+    """The real files (skipped where absent): each funding file's coverage names its sources, Kraken's own range
+    after the stand-in's, so a result can be read on Kraken's own period alone; the ten coins where Binance is a poor
+    stand-in (funding_overlap.json) say so in their stand-in's source."""
+    data = PROJECT_ROOT / "local_data"
+    files = coverage.load(data)
+    btc = files.get(FILE)
+    if not btc:
+        pytest.skip("no funding file for BTCUSD here")
+    kraken = [e for e in btc if e["source"].startswith("FundingRateFetcher")]
+    stand_in = [e for e in btc if e["source"].startswith("Binance USD-M")]
+    assert kraken and stand_in and min(e["start"] for e in kraken) >= max(e["start"] for e in stand_in)
+    assert "POOR STAND-IN" not in stand_in[0]["source"]
+    for coin in ("AAVE", "ALGO", "CRV", "FIL", "GRT", "INJ", "LDO", "LTC", "NEAR", "ONDO"):
+        entries = files.get(f"krakenfutures_{coin}USD_funding_1h.csv", [])
+        assert any("POOR STAND-IN" in e["source"] for e in entries if e["source"].startswith("Binance USD-M")), coin

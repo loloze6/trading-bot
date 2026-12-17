@@ -95,6 +95,28 @@ return is overstated in proportion to its net long exposure (a full long held al
 series the backtest reads (stage D), the same files let the cost be counted (`CommonPortfolioDef.apply_funding` exists,
 off by default: `cost_model.yaml`), a separate change for the operator.
 
+**Which strategies pay it** (the designer's request; `funding_v8.py`, `by_strategy`: each strategy's share of the
+same positions; the column sums to the 2.25 points):
+| Strategy | Funding, points a year | Worst year (points) | Share of its held coin-days net long |
+|---|---|---|---|
+| 001-01.a1.c1 | 0.687 | 2020 (2.2) | 100 % |
+| 018-05.b1 | 0.505 | 2020 (1.65) | 100 % |
+| 032-01.b1.b1.e2.d1.d1.d2 | 0.282 | 2021 (1.21) | 43 % |
+| 092-01.e1.e1.e1 | 0.262 | 2020 (0.84) | 100 % |
+| 031-01.g1.g1.g2.g1.d1 | 0.184 | 2021 (0.54) | 100 % |
+| 067-02.b1.b1.d3 | 0.139 | 2020 (0.81) | 59 % |
+| 031-01.g1 | 0.09 | 2020 (0.25) | 100 % |
+| 026-03.d3.d1.d1 | 0.039 | 2020 (0.16) | 51 % |
+| 011-01.b2.b2.b1.d3.b1 | 0.031 | 2020 (0.12) | 100 % |
+| 031-01.g1.g1.g1.g3 | 0.028 | 2024 (0.13) | 100 % |
+| 030-03.b1.b2.d1 | 0.023 | 2020 (0.06) | 100 % |
+| 077-01.b1 | 0.01 | 2017 (0.07) | 100 % |
+| 026-04.b2.d1.d2.d2 | -0.004 | 2026 (0.02) | 0 % |
+| 074-01.b1.d2 | -0.012 | 2026 (0.11) | 0 % |
+| 011-01.b2.b1.d1 | -0.016 | 2020 (0.04) | 52 % |
+
+The two always-long strategies 001-01 and 018-05 pay half of it; the two short ones receive a little.
+
 ## Stage D: the first series made usable: the funding rate (00:45 to 02:00)
 **Business definition.** A strategy on the Kraken venue (the workflow's and the live bot's) can read, at each bar's
 close, the perpetual's funding rate of its coin: a rate per hour, as a share of the position (positive: longs pay
@@ -129,6 +151,45 @@ fetches 30 minutes apart: 0 rows changed). The feed attaches to a bar the last r
 (window 0, delay 0, carry forward); the bar decides at its close. Tested (`tests/test_funding_feed_local_read.py`): a
 bar stamped T reads the rate stamped T + 30 min (known before its close T + 1 h), never the one stamped T + 1 h 30;
 cutting the file after a day D changes no funding value and no forecast before D.
+
+**How alike are the two sources** (the designer's condition 1, asked at 00:43, read at 02:00, measured at 02:03;
+`funding_overlap.py`, `funding_overlap.json`). On the months both exist (2025-12-11 to 2026-11-30), the 25 portfolio
+coins, Binance's rate against the sum of Kraken's hourly rates over the same 8 hours. The rule, written before
+computing: a coin is a poor stand-in when the correlation is below 0.3 or the signs agree on less than 60 % of the
+periods.
+| Coin | 8-hour periods | Kraken mean (bp / 8 h) | Binance mean | Signs agree | Correlation | Daily correlation | Stand-in |
+|---|---|---|---|---|---|---|---|
+| AAVE | 1062 | -0.217 | 0.258 | 56 % | 0.38 | 0.426 | **poor** |
+| ADA | 1062 | -0.225 | 0.13 | 66 % | 0.51 | 0.591 | good |
+| ALGO | 1062 | -0.918 | 0.004 | 54 % | 0.233 | 0.27 | **poor** |
+| ATOM | 1062 | -1.796 | -0.783 | 67 % | 0.446 | 0.517 | good |
+| AVAX | 1062 | -0.27 | 0.072 | 68 % | 0.578 | 0.661 | good |
+| BCH | 1062 | -0.136 | -0.279 | 60 % | 0.4 | 0.47 | good |
+| BTC | 1061 | 0.336 | 0.324 | 76 % | 0.529 | 0.616 | good |
+| CRV | 1062 | -0.135 | 0.434 | 51 % | 0.244 | 0.281 | **poor** |
+| DOGE | 1062 | 0.172 | 0.286 | 70 % | 0.486 | 0.566 | good |
+| DOT | 1062 | -0.687 | -0.373 | 68 % | 0.745 | 0.825 | good |
+| ETH | 1061 | 0.333 | 0.209 | 75 % | 0.476 | 0.59 | good |
+| FIL | 1062 | -0.741 | -0.027 | 58 % | 0.426 | 0.507 | **poor** |
+| GRT | 1062 | -2.336 | 0.068 | 50 % | 0.159 | 0.231 | **poor** |
+| INJ | 1062 | -0.279 | -0.911 | 58 % | 0.721 | 0.774 | **poor** |
+| LDO | 1062 | -0.243 | 0.356 | 50 % | 0.074 | 0.155 | **poor** |
+| LTC | 1062 | -0.096 | 0.292 | 57 % | 0.3 | 0.357 | **poor** |
+| NEAR | 1062 | -0.196 | 0.382 | 52 % | 0.206 | 0.281 | **poor** |
+| ONDO | 2127 | -0.521 | 0.075 | 55 % | 0.188 | 0.374 | **poor** |
+| PEPE | 1062 | -0.399 | -0.142 | 66 % | 0.581 | 0.706 | good |
+| SUI | 1062 | 0.05 | 0.278 | 64 % | 0.426 | 0.516 | good |
+| TAO | 2127 | -0.299 | -0.055 | 61 % | 0.512 | 0.728 | good |
+| TRX | 1062 | -0.937 | -0.885 | 76 % | 0.836 | 0.89 | good |
+| XMR | 1062 | 1.705 | 1.609 | 76 % | 0.544 | 0.707 | good |
+| XRP | 1062 | 0.071 | 0.044 | 69 % | 0.585 | 0.671 | good |
+| ZEC | 1062 | -0.179 | -0.113 | 65 % | 0.51 | 0.606 | good |
+
+**15 good, 10 poor** (AAVE, ALGO, CRV, FIL, GRT, INJ, LDO, LTC, NEAR, ONDO). Kraken's rate is lower than Binance's on
+most altcoins (GRT −2.34 against +0.07 bp per 8 hours): a long on Kraken was paid more often than on Binance. The ten
+poor coins' stand-in range is marked "poor stand-in" in `coverage.yaml`'s source (readable by a test): a result on
+their funding before 2025-12-10 is a low-quality proxy. The research coins of the default data: BTC, ETH, XMR, XRP, ZEC
+good; LTC poor.
 
 **Proofs** (CLAUDE.md, shared code):
 1. **Same files** (`proof_same_files.py`, result `proof.json`, run on stage D (`b696186`) and again on stage D + series 2 (`2a34cb0`), the same result): 4 v8 strategies that read no feed (077-01 1d BTC,
@@ -250,17 +311,39 @@ agent (and the source check of stage A used curl for FRED). The harness now appl
    that no measure counts today (stage C; 7.3 points in 2020). The files of stage D give the venue's rate per coin and
    hour; `CommonPortfolioDef.apply_funding` exists, off (`cost_model.yaml`). A rerun of the portfolio's measures with it
    is the measure.
-3. **The live bot reads feeds** (designed by session 3 for the market; not built): funding from Kraken Futures' ticker
-   (hourly, at once, checked), the perpetual's day from its analytics API (closed hourly buckets, at once), Fear and
-   Greed daily; the taker volume needs Binance's API from the live host (unknown). Until then a find on these series
-   can be researched, not traded.
-4. **Run the funding capture at least every few months** (`tools/capture_krakenfutures_funding.py --all
-   --lookback-days 400 --stand-in binance`): Kraken keeps 12 months; each later run extends Kraken's own history.
+3. **The live bot reads feeds** (session 3 designs the live path for the market; not built). Until then a find on
+   these series can be researched, not traded. **What funding needs live, exactly:**
+   - the source: Kraken Futures' public `historicalfundingrates?symbol=PF_<COIN>USD` (or `tickers`, one call for all
+     coins: `relativeFundingRate` is the current hour's rate; checked 9 of 9 times equal to the published row of the
+     hour), no key, each hour after the hour starts;
+   - **the rule that keeps live identical to the backtest:** in the backtest a bar reads the last rate stamped before
+     its close; at the close of the hourly bar [T, T + 1 h) Kraken has just published the rate stamped T + 1 h (the
+     next hour's), which the backtest gives to the next bar. So the live bot gives a bar the last published rate
+     stamped before the bar's close (the row T), never the one stamped at the close;
+   - the path, the same as session 3's for the market: each hour the live run appends the new rows to
+     `live_runs/<NAME>/feeds/krakenfutures_<SYMBOL>_funding_1h.csv` (the same format as `local_data`), and an instance
+     whose strategy reads `funding_rate` registers the same feed with the same `FundingRateFetcher` pointed at that
+     folder (`remote` off, its coverage the run's own): the same merge, the same causality guard, the same warm-up
+     (the warm-up rows come from `local_data`'s file);
+   - the others: the perpetual's day (`fetch_kraken_futures_analytics`'s API: closed daily buckets, at once after
+     00:00 UTC), Fear and Greed (daily, used one day late), the S&P 500 and VIX (FRED, two days late); the taker volume
+     needs Binance's API from the live host (unknown: this machine gets 451).
+4. **Keep Kraken's funding history** (it keeps 12 months; what is not saved is lost). Proposal, not built in `deploy/`:
+   on the recorder's host (`deploy/kraken_recorder/`, which already runs unattended for months), a daily timer runs
+   `python trading-bot/tools/capture_krakenfutures_funding.py --all --lookback-days 400` (append-only; one call per
+   coin; about 10 s each) and `tools/fetch_kraken_futures_analytics.py`, and the files are brought back like the
+   recorder's shards (`retrieval_command.sh`). Saved tonight: Kraken's 12 months for 48 coins (`local_data`), and the
+   2026-12-02 fetch (`live_preparation/funding/data/kraken`, from 2025-11-26) keeps 14 more days for 25 coins.
    Optionally copy the operator's bulk Kraken funding export (`local_data/Kraken_funding_rates/`, from 2022-03-22, on
-   the Windows machine) to replace the Binance stand-in for 2022-2025.
+   the Windows machine) to replace the Binance stand-in for 2022-2025: on the 10 coins where Binance is a poor
+   stand-in it is the only good history.
 5. **Step 1's prompt and the idea definition** (`01_brief/helper/system_prompt.md` line 3, `common/idea_definition.md`
    lines 8-9) say a theory is about price and volume: derive that sentence from `data_available.md`'s "provided" list,
    so a theme on funding or flow is not turned into a price idea (session 3 needs the same for the market).
-6. **The cards suite's 6 failures and 2 collection errors** exist on the base branch (`test_pinned`,
+6. **The trade count** (the designer's lead from session 5): the bar files hold Kraken's own count per bar
+   (`number_of_trades`, every coin and bar size but APT), but no component can read it (the engine's candles are OHLCV
+   only, `data_manager.py` `Candle`; the live fetcher sets it NaN), while `data_available.md` counts it "provided":
+   "provided" should mean handed to a strategy. Made readable as a feed on the run's bar (session 3's `BAR`; stage below).
+7. **The cards suite's 6 failures and 2 collection errors** exist on the base branch (`test_pinned`,
    `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2; `runs/reasoning_e2e/*_test.py` collected as tests):
    not this session's; listed so they are not taken for this branch's.

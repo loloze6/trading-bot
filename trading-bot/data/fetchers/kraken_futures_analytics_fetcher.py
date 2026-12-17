@@ -107,7 +107,7 @@ class KrakenFuturesAnalyticsFetcher(BaseFetcher):
         rows = []
         for t in sorted(flow):
             day = pd.Timestamp(t, unit="s")
-            if day + pd.Timedelta(days=1) > today:     # the current day's bucket is still filling: not written
+            if day + datetime.timedelta(days=1) > today:     # the current day's bucket is still filling: not written
                 continue
             o = oi.get(t)
             rows.append({"timestamp": day,
