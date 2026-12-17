@@ -352,3 +352,8 @@ night20261217_data_map | US equities made usable (no plan: built with the macro 
 night20261217_data_map | US equities' fear made usable (no plan: built with the macro series) | VixLevelComponent | built: VixLevelComponent {"period": 5}
 night20261217_data_map | the trade count made readable (the designer's lead from session 5; no plan) | AverageTradeSizeComponent | built: AverageTradeSizeComponent {"period": 3, "base_period": 30}
 n1217_funding_run | 133-06_rise-under-low-funding-squeezes_1d | FundingGapFromAverage | built: FundingRateComponent {"base": "prior_mean", "base_period": 90, "period": 1}
+n1217_funding_run | 133-01_high-funding-gap-then-falls_1d | FundingGapComponent | exists: FundingRateComponent {"base": "prior_mean", "base_period": 89, "period": 1}
+n1217_funding_run | 133-02_low-funding-gap-then-rises_1d | FundingRateGapComponent | exists: FundingRateComponent {"base": "prior_mean", "base_period": 89, "period": 1}
+n1217_funding_run | 133-02_low-funding-gap-then-rises_1d | DailyMeanFundingRate feed (bar-aggregated funding) | exists: FundingRateComponent {"base": "none", "period": 1}
+n1217_funding_run | 133-07_high-funding-demand-persists_1d | DailyMeanFundingComponent | exists: FundingRateComponent {"period": 1}
+n1217_funding_run | 133-07_high-funding-demand-persists_1d | DailyMeanFundingGapComponent | exists: FundingRateComponent {"base": "prior_mean", "base_period": 90, "period": 1}

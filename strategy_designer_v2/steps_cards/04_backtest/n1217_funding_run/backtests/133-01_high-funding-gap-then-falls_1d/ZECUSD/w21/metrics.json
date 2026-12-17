@@ -1,0 +1,126 @@
+{
+  "core": {
+    "net_return_pct": 15.695,
+    "sharpe": 1.719,
+    "max_drawdown_pct": -4.047,
+    "trade_count": 17,
+    "win_rate": 52.94,
+    "avg_trade_net_pnl": 9.199494,
+    "fees_paid": 1.483394,
+    "gross_pnl": 157.874787,
+    "net_pnl": 156.391393,
+    "cost_drag_pct": 0.9396,
+    "forecast_return_corr": 0.212637,
+    "forecast_return_corr_pvalue": 0.068928,
+    "forecast_return_corr_pvalue_block_adjusted": 0.073179,
+    "forecast_return_corr_n_eff": 74,
+    "forecast_return_corr_all_bars": 0.179468,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.051234,
+    "forecast_return_corr_all_bars_n_eff": 121,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 25.59,
+    "sigma_bar_bps": 419.3295,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 451.0549,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 24.3813,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "proceed_to_interpretation",
+    "post_backtest_route_rationale": "Active-bar IC=0.2126 (p=0.0732, significant). Edge-to-cost ratio=24.3813 >= 2.0. Signal passes both IC and cost gates.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 463.6081,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 463.6081,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 46.3608,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "proceed_to_interpretation",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.2126 (p=0.0732, significant). Edge-to-cost ratio=46.3608 >= 2.0. Signal passes both IC and cost gates.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 122,
+      "avg_forecast": -4.183815,
+      "trade_count": 17,
+      "total_net_pnl": 156.391393
+    }
+  },
+  "forecast_bins": {
+    "minus_15_to_minus_10": {
+      "total_forecasts": 10,
+      "profitable_trades": 3,
+      "success_rate_pct": 30.0,
+      "total_net_pnl_usd": -18.1038,
+      "avg_pnl_per_trade_usd": -1.8104
+    },
+    "minus_10_to_minus_5": {
+      "total_forecasts": 7,
+      "profitable_trades": 6,
+      "success_rate_pct": 85.71,
+      "total_net_pnl_usd": 174.4952,
+      "avg_pnl_per_trade_usd": 24.9279
+    }
+  },
+  "dynamic": {
+    "debug_info.components.funding_gap.last_history_value": {
+      "unknown": {
+        "mean": 0.298726,
+        "std": 2.590696
+      }
+    },
+    "debug_info.components.funding_gap.post_pipeline_value": {
+      "unknown": {
+        "mean": -4.183815,
+        "std": 4.26035
+      }
+    },
+    "debug_info.components.funding_gap.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.funding_gap.weighted_contribution": {
+      "unknown": {
+        "mean": -4.183815,
+        "std": 4.26035
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": -0.00288009,
+      "forward_return_std": 0.04193295,
+      "n_bars": 121,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -13.5728,
+    "sharpe": 1.5208,
+    "sortino": 2.5885,
+    "exposure_pct": 92.623,
+    "turnover": 2.668839,
+    "n_bars_total": 122,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 59,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

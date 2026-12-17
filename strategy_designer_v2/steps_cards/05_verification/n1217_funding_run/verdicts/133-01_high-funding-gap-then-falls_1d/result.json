@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean directional (short) excess 7-bar return",
+    "value": -0.014389173391338508,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": -1.3487688136270515
+    },
+    "threshold": "confirm: weighted mean > 0 with day-clustered t >= 2 and top-minus-bottom third > 0; reject: weighted mean < 0 with t <= -2; at least 300 cases on at least 200 distinct days"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third (by |forecast|) mean directional excess return",
+    "value": -0.03139234997359584,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1645,
+    "distinct days": 250
+  },
+  "decided_by": "The day-clustered t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -1.349 (below 1), 1645 cases (30 needed).",
+  "reading": "Cases are the grid bars at positions 0, 7, 14, ... of each window with a forecast below 0 and a full 7-bar return inside the window; the coin's mean is taken over all its grid returns in all windows; the t uses per-day sums of weighted deviations with a G/(G-1) correction; the thirds come from sorting the cases by |forecast| (stable order) and splitting them into three near-equal groups, compared by plain means; a shortfall in the plan's minimum counts is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.349 (below 1), 1645 cases (30 needed)",
+    "t_in_idea_direction": -1.3487688136270515,
+    "cases": 1645
+  }
+}
