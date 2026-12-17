@@ -1,6 +1,7 @@
 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider_4h: 1 ideas (2 explorations)
 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues_4h: 1 ideas (1 explorations)
 133-01.c1.g1_far-close-above-high-continues_4h: 1 ideas (2 explorations)
+133-01.c1.g2.b1_volume-breakout-more-coins_4h: 2 ideas (2 explorations)
 133-01.c1.g2_heavy-volume-high-break-continues_4h: 1 ideas (1 explorations)
 133-01.c1_heavy-volume-upper-sweep-continues_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 133-01_upper-sweep-reclaim-reversal_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
