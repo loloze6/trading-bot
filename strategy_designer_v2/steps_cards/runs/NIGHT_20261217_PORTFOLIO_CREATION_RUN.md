@@ -528,16 +528,17 @@ The medoid: in 234 bets of 3 or more over the 24 steps, above its bet's median d
 0.319 against 0.355. **H11b is false: iteration 10's explanation of K-medoid's failure was wrong** (corrected here).
 **Reading.**
 - **O11c on the live reading: rule 5 beats IV, ERC and EQ walk-forward over 8 years at the accepted fall, in 20, 18
-  and 21 of 21 paths.** IV and ERC are better on each sub-period and on the Sharpe, and worse over the whole: **their
-  worst fall is deeper, and it straddles windows 18-19** (the fall that began late 2021 and ran into 2022), which the
-  halves cut in two. Every half-by-half reading tonight (iterations 4, 5, 8, 10) and since 2026-12-04 cut that fall.
-  On the operator's measure read as live reads it (one scale for the whole span), the risk weightings lose.
-- **Rule 5's business reason, as the numbers now show it:** it caps the money in any one market state at one full
-  strategy (1 / the strategies of its most crowded box). In a crash the strategies placed in the same state (the
-  falling-market rebounds, the dip buyers) act together; IV and ERC give those quiet specialists more money (they are
-  in the market on few days, so their volatility over all days is small), and they lose together when the state
-  comes. Rule 5 is a **concentration limit per market state**: that is what bounds the worst fall, the operator's
-  measure; a risk weighting that reads the volatility of all days cannot see it.
+  and 21 of 21 paths.** IV and ERC are better on each sub-period and on the Sharpe (20 and 21 of 21 paths), and worse
+  over the whole span at one scale.
+- **Correction, checked after writing** (`check11_fall_dates.py`, brief path): I first wrote that their worst fall
+  straddles windows 18-19. **False:** the worst fall of R5, IV and ERC over 9-32 is the same stretch, 2025-05/07 to
+  2026-02-02 (windows 29 to 31). What differs is the rest: at one scale, set by that 2025-26 fall, **rule 5 earns more
+  in 2018-2021 per unit of that fall**; each sub-period read alone gets its own scale and hides it. So rule 5's edge on
+  the live reading comes from its higher return in the rising years (its generalist longs), not from a shallower fall;
+  whether that lasts (the market's drift) or belongs to the period, these records cannot tell. On a measure that does
+  not depend on one fall (the Sharpe) IV and ERC are higher. The operator's measure, read as live reads it, keeps
+  rule 5; the "concentration limit per market state" I first wrote as its reason is not shown by these numbers and is
+  withdrawn.
 - **K-split: 57th percentile over 9-32, 5th on 9-18.** No order-free structure tried keeps rule 4's result early
   (N4 5th, K-medoid 15th, K-split 57th on 9-32; all at the bottom on 9-18). One difference is structural: rule 4's
   greedy pass yields an **independent set** (no two held strategies related); one representative per complete-linkage
