@@ -244,3 +244,56 @@ market and its rank): `bars.csv` carries `market_return` and `coin_rank`; 14 to 
 value from the first row; measured on ETHUSD 2022: 932.73 on all 365 rows). A file compared row by row up to a date
 differs there as soon as the run's end differs. It affects any reader of those two columns (the live proof compares
 `portfolio_states.csv` whole runs, so it is not hit there).
+
+---
+
+## Stage 4. The proofs (CLAUDE.md, "Shared code")
+"Before" is the base commit `d79b65ea1c1` in a separate worktree; "after" is the branch. Same venv
+(`/home/user/venv`, `trading-bot/requirements.txt`).
+
+### (a) Held v8 strategies rerun on fixed inputs: identical
+Script `rerun.py` (kept in the session's scratch; the call is `core.launcher.run_backtest(config, coin, start, end,
+interval_seconds=bar, warmup_prefetch=True, exchange="kraken", market_type="futures")`, as the live proof calls it).
+| Strategy (v8_12coins) | Bar | Coin, window |
+|---|---|---|
+| 077-01 choppy agitated width graded rebound | 1d | BTC 2019-2025; ETH 2022-01..04; DOGE 2021-05..2025-08 |
+| 031-01 volatile down day next day rebound | 1d | BTC 2019-2025; XRP 2023-01..04 |
+| 067-02 calm choppy month rise continues | 1d | LTC 2020-2024 |
+| 026-04 heavy weekend falls continue | **1h** | ETH 2022-01..08; BTC 2024-05..08 |
+**8 runs, 7 files each, compared byte by byte:** `bars.csv`, `trades.json`, `metrics.json`, `portfolio_states.csv`,
+`forecast_distribution.csv`: **identical in all 8.** `manifest.json`: differs only in `run_id`, `created_utc` and
+`git_sha` (allowed: the run's identity and time). `tradesxl.xlsx`: bytes differ (the zip's timestamps), **every cell
+identical** (read with openpyxl, all sheets, all rows). A strategy that reads no market column registers no market
+feed (D-146): its run does not touch the new code.
+
+### (b) The test suites, counted before and after
+| Suite | Command | Before | After |
+|---|---|---|---|
+| The bot's | `cd trading-bot && VENV -m pytest -q -n 4` | 1,835 passed, 16 skipped, 3 failed + 3 errors, **all six "Timeout (>30.0s)"** under load; the six alone (`--timeout 600`): passed | 1,855 passed, 16 skipped, 3 failed: two timeouts (passed alone) and one real, `test_no_generic_timedelta_warning` (my `pd.Timedelta` in `data/`): fixed (`datetime.timedelta`), then passed |
+| | totals once the timeouts are rerun alone | **1,841 passed** | **1,858 passed** = 1,841 + 17 new (14 in `test_market_layer.py`, 3 component specs) |
+| The cards' | `VENV -m pytest -q strategy_designer_v2/steps_cards` (CLAUDE.md's command) | **fails at collection on the base commit**: 2 errors, `runs/reasoning_e2e/d1_test.py` and `premise_test.py` are scripts that read `sys.argv` when imported (9.5 minutes, 0 tests run). Pre-existing, reported | |
+| | the same with `--ignore=strategy_designer_v2/steps_cards/runs` | 645 passed, 6 failed, 2 skipped | **647 passed** (645 + 2 new: `test_market_coins.py`, `test_target_box.py::test_the_market_counts_as_provided...`), the **same 6** failed (`test_pinned`, `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2: pre-existing), 2 skipped |
+Two tests changed (they count the registry's entries): `test_aux_feed_localstorage_flag` (8 → 11 entries, the
+market's three stubbed like the others), `test_whale_footprint_fetcher::test_the_pre_existing_feeds_are_untouched`
+(the open registry now holds the market's three; still no reserved whale column).
+
+### (c) No lookahead
+`tests/test_market_layer.py` (real files, Kraken):
+- `test_cutting_the_other_coins_after_a_day_changes_no_market_value_before_it`: the other coins' bars cut after
+  D = 2022-07-01: every market value before D identical (daily 2022, 181 bars; hourly 2022-06-20..07-10), and after D
+  only the traded coin itself counts (the cut is real).
+- `test_cutting_the_other_coins_after_a_day_changes_no_decision_before_it`: a strategy reading the coin against the
+  market and its rank, ETHUSD 2022, run twice by `run_backtest` (full, cut): every column of `bars.csv` and of
+  `portfolio_states.csv` before D identical (the market's columns, the forecast, the allocation, the trades, the
+  value), except the two columns of the reported defect (the run's final balance on every row); the forecasts after D
+  do differ.
+- `test_the_market_at_a_bar_does_not_depend_on_the_windows_start` (1d and 1h): two starts, the same values.
+- The causality guard: the market feeds are registered with a window of one bar (`test_load_data_gives_a_bar_feed_the_runs_bar_and_a_one_bar_window`).
+
+### (d) Live
+`tests/test_live_portfolio.py` (backtest mode, **mock mode** with a fake Kraken, parallel against hour by hour, paper on
+a simulated clock with its no-lookahead check, safety, orders), `test_live_kraken.py`, `test_live_coin_scaling.py`,
+`test_live_portfolio_from_research.py`, `test_run_report.py`, `test_aux_feed_delay.py`: **103 passed before, 103
+passed after** (none skipped: `portfolios/v8_12coins` and the hourly files are present). No file under `live/` is
+changed; `live/portfolio.py` still refuses a strategy that needs a feed (the market's included) until the live side
+is built.
