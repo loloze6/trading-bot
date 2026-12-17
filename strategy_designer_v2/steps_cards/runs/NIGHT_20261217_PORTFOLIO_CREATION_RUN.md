@@ -1360,7 +1360,8 @@ roughly +35 to +40 % a year at a 20 % worst fall (Sharpe about 1.5), not +55 to 
 ideas' own hindsight (not removable here) also count. The final test's Sharpe (1.48) sits at the honest level (1.50 for
 the same list), not at the stored one (2.08): consistent, not a proof. On 2026, the only months no verdict saw, v8 and
 today's rules are about flat (-5.8 % and -2.4 % at the scale, 8 months).
-**The cards' protections agree:** the unseen-dates test finds most paying strategies real on dates no fold covers (49
+**The other inputs** (rule 1's placement, rule 2's box t, rule 4's correlation) read on all years add little: -2 to +6
+points (iteration 41). **The cards' protections agree:** the unseen-dates test finds most paying strategies real on dates no fold covers (49
 of 59 hold on 2016-2017, 36 of 51 on 2026); what they do not check is which real strategies step 6 picks on 2018-2025,
 and that pick is the 17-20 points (iteration 40).
 
@@ -1386,6 +1387,7 @@ change alone is at today's level or below in both frames.
 |---|---|---|---|
 | walk-forward 2018-2026, 197 books | +41.4 % (1.56); its 20 random orders +25.5 / +31.5 / +37.9 % | +48.4 % (1.85); random tie-breaks +27.5 / +35.8 / +41.3 % | **+68.3 % (2.09); random tie-breaks +54.9 / +57.3 / +63.8 %** |
 | the same on v8's era (171 books, an older list) | +33.6 % (1.50) | +40.2 % (1.73) | **+55.4 % (2.05)** |
+| windows above today's, each at its own 2018-26 scale | | 15 of 24 (luck 15 %) | **20 of 24 (luck 0.1 %)**; leads from every start of the span (iteration 41) |
 | windows 2022-2026 above today's | | 7 of 14 | **11 of 14 (luck 2.9 %)** |
 | 2018-21 / 2022-25 / 2026 | +103.2 / +26.4 / +1.5 % | +140.4 / +35.3 / -3.3 % | +176.5 / +42.7 / -4.6 % |
 | four splits (vs today's brief order): 1-18→19-32 / 19-32→1-18 / odd→even / even→odd | +19.5 / +79.9 / +27.7 / +57.8 % | +20.9 / +71.8 / +31.6 / +78.6 % | **+27.1 (11 of 14, luck 2.9 %) / +68.6 / +29.2 / +117.3 %** |
@@ -1520,3 +1522,19 @@ on 2018-2025 and picks, among real strategies, those that did well in those year
 portfolio's walk-forward by 17-20 points; the strategies themselves are mostly sound. The final test (other coins,
 same years) gave v8 a Sharpe of 1.48, near the honest level of its list (1.50) and below its stored 2.08: consistent.
 A2's books hold on 2026 in 0 of 4 tested: too few to read, but not in C2's favour.
+
+## Iteration 41 (07:37 UTC): the honest results by start of the span; the other inputs' share of the lookahead
+**Hypothesis.** C2 + ERC's honest lead does not depend on where the out-of-sample span starts. **Numbers**
+(`iter41_span.txt`, from iteration 37's saved series; one scale per span; windows won against today's rules):
+| Span | today's rules (honest) | C2 (honest) | C2 + ERC (honest) |
+|---|---|---|---|
+| 9-32 (2018-26) | +41.4 % | +48.4 % (15 of 24, luck 15 %) | **+68.3 % (20 of 24, luck 0.1 %)** |
+| 13-32 (2020-26) | +43.4 % | +50.7 % (12 of 20) | +64.5 % (16 of 20, luck 1 %) |
+| 17-32 (2021-26) | +25.3 % | +27.3 % (8 of 16) | +39.0 % (12 of 16, luck 4 %) |
+| 21-32 (2022-26) | +20.8 % | +29.3 % (9 of 12) | +31.6 % (8 of 12) |
+| 25-32 (2024-26) | +21.1 % | +32.2 % (6 of 8) | +31.9 % (7 of 8, luck 4 %) |
+**Reading: holds.** C2 + ERC leads from every start (+10 to +27 points), in most windows each time.
+**The other inputs' share of the lookahead** (the designer's question): rule 1's placement, rule 2's box t and rule 4's
+correlation read on all years add little to the walk-forward: v24 as built (all of them on all years, register kinds)
+reads +48.1 % over 2018-26, against +50.2 % rebuilt with them on the past only (iteration 37b, iteration 20); on the
+1-18 → 19-32 split they added +5.8 points (iteration 2). The lookahead is in step 6's verdict, not in them.
