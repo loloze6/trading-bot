@@ -1,0 +1,4 @@
+133-01_lag-market-day-rebounds: A coin's one-day shortfall against the market's average move is followed by a rise over three days, larger for a bigger shortfall. [instruments: BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, side: long]
+133-02_outrun-market-day-falls-back: A coin's one-day excess over the market's average move is followed by a fall over three days, larger for a bigger excess. [instruments: BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, side: short]
+133-03_rank-drop-day-rebounds: A coin that loses places among the 25 large coins in one day rises over three days, more for a bigger drop. [instruments: BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, side: long]
+133-04_rank-jump-day-falls-back: A coin that gains places among the 25 large coins in one day falls over three days, more for a bigger jump. [instruments: BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, side: short]
