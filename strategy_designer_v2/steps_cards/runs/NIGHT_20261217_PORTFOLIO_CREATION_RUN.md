@@ -1485,3 +1485,19 @@ The v14 → v18 "drop" was mostly the records' rerun; the rules' own part was 02
    all once rule 4 keeps the largest set; **step 5 walk-forward** where its window files exist.
 9. **Not to adopt:** incumbency, inverse volatility, HRP, tail parity as built, a portfolio volatility target, cluster
    representatives, evidence bars on admission; rule 4's bar stays 0.6 (never above under C2).
+
+## Iteration 39 (07:31 UTC, after the summary): C2 + ERC decomposed, and its bar, in the honest frame
+**Hypotheses (before the numbers).** H39a: with ERC weights too, both parts are needed: the largest set on the
+paying pool alone and A2's books with brief order are each below C2 + ERC and near today's + ERC (+42.5 %). H39b: at
+rule 4's fallback bar 0.5, C2 + ERC stays well above today's rules (+41.4 %).
+**Numbers** (`iter39_erc_parts.py`, `iter39_output.txt`; honest frame, 197 books; walk-forward, one scale):
+| ERC weights on | held | 9-32 | Sharpe | 9-18 | 19-32 |
+|---|---|---|---|---|---|
+| today's set (paying_k, brief order) | 19.2 | +42.5 % | 1.72 | +130.1 % | +22.1 % |
+| paying_k, largest set (rule 4 alone) | 20.7 | +34.4 % | 1.76 | +156.3 % | +16.4 % |
+| paying_k + A2_k, brief order (admission alone) | 23.4 | +39.8 % | 1.83 | +138.9 % | +21.6 % |
+| **C2 + ERC** | 26.4 | **+68.3 %** | **2.09** | +176.5 % | +35.2 % |
+| C2 + ERC at rule 4's bar 0.5 | 21.0 | +71.7 % | 2.13 | +161.7 % | +36.7 % |
+**Reading: H39a and H39b hold.** With ERC weights too, each change alone is at or below today's set (+34.4 % and +39.8 %
+against +42.5 %); together +68.3 %. The recommendation is one rule with three parts (admission, rule 4, weights), none
+of which carries alone. The bar 0.5 does as well (+71.7 %): the result does not hang on 0.6.
