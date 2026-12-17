@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9967472527472527,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 24-bar excess return on the case forecast",
+    "value": 0.00028705658272736083,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": 2.486090302173653
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third forecast-signed excess return (|forecast|)",
+    "value": 0.003674844805147655,
+    "passed": true
+  },
+  "counts": {
+    "coin-day cases": 7546,
+    "distinct days": 2520
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top third by |forecast| beats the bottom third.",
+  "reading": "A case is a coin-day whose 03:00 UTC close bar has regime_trend 'choppy' and a full 24-bar return inside its window, its forecast the mean of that day's recorded 01:00-03:00 close forecasts (zeros included), the slope is OLS with a day-clustered (CR0 x G/(G-1)) t, and thirds are the bottom and top floor(n/3) cases by |forecast|.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 22750,
+    "in_regime": 22750,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0001954 on the check half (2022 onward) against +0.0002871 on every window",
+    "main": 0.00019543982928119826,
+    "statistic": 1.5897500409184973,
+    "counts": {
+      "coin-day cases": 5382,
+      "distinct days": 1564
+    }
+  }
+}

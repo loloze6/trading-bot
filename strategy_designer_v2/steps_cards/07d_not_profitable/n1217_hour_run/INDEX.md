@@ -3,6 +3,7 @@
 133-03.b1_thin-hour-falls-rebound_1h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-03.g1.g2_calm-day-turn-move-reverses_1h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-03.g1.g4.g1_deep-night-fall-day-rebound_1h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-03.g1.g4.g2_choppy-night-move-day-reversal_1h: 3 ideas (2 explorations)
 133-03.g1.g4_deep-night-move-reverses_1h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-03.g1_day-turn-move-reverses_1h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-03_thinner-hours-larger-reversal_1h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)

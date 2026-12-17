@@ -345,3 +345,4 @@ n1217_hour_run | 133-01_quiet-hour-rise-reverses_1h | QuietHoursReturn | built: 
 n1217_hour_run | 133-02_quiet-hour-fall-rebounds_1h | HabitualHourVolumeShare | exists: HourVolumeProfileComponent {"days": 30, "lag": 0, "step": 24}
 n1217_hour_run | 133-02_quiet-hour-fall-rebounds_1h | QuietStretchFallInUsualMoves | built: QuietStretchFallInUsualMovesComponent {"days": 30, "step": 24, "vol_period": 168}
 n1217_hour_run | 133-03_thinner-hours-larger-reversal_1h | HabitualQuietHoursReversal | built: QuietHoursScaledReversalComponent {"days": 30, "period": 4, "step": 24, "window": 720}
+n1217_hour_run | 133-03.b1.g3_busy-hour-deep-fall-rebound_1h | busy-hours scaled fall | built: BusyHoursScaledFallComponent {"days": 30, "period": 4, "step": 24, "window": 720}

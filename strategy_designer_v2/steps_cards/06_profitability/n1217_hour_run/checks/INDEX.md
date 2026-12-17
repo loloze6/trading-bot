@@ -3,6 +3,7 @@
 133-03.b1_thin-hour-falls-rebound_1h: not profitable enough [Sharpe -1.592; Sharpe minus holding's Sharpe -2.532; Calmar -0.3956]
 133-03.g1.g2_calm-day-turn-move-reverses_1h: not profitable enough [Sharpe -1.172; Sharpe minus holding's Sharpe -1.659; Calmar -0.2395]
 133-03.g1.g4.g1_deep-night-fall-day-rebound_1h: not profitable enough [Sharpe 0.6717; Sharpe minus holding's Sharpe -0.2683; Calmar 0.2678]
+133-03.g1.g4.g2_choppy-night-move-day-reversal_1h: not profitable enough [Sharpe 0.1798; Sharpe minus holding's Sharpe -0.3238; Calmar -0.01569]
 133-03.g1.g4_deep-night-move-reverses_1h: not profitable enough [Sharpe -0.8139; Sharpe minus holding's Sharpe -1.754; Calmar -0.1763]
 133-03.g1_day-turn-move-reverses_1h: not profitable enough [Sharpe -0.941; Sharpe minus holding's Sharpe -1.881; Calmar -0.173]
 133-03_thinner-hours-larger-reversal_1h: not profitable enough [Sharpe -2.259; Sharpe minus holding's Sharpe -3.199; Calmar -0.5262]

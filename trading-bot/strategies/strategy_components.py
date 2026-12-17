@@ -15090,3 +15090,94 @@ class QuietHoursScaledReversalComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return max(self.window + self.period, self.step * self.days + self.period)
+
+
+class BusyHoursScaledFallComponent(SubStrategyComponent):
+    """
+    The fall over the last `period` bars in usual `period`-bar moves, weighted by how busy those clock hours habitually trade:
+
+        R  = close[t] / close[t-period] - 1
+        m  = mean over i = t-window+1 .. t of abs(close[i] / close[i-period] - 1)     (bar t included)
+        F  = max(0, -R / m)        (0 when m = 0)
+        Vs = mean of volume over the slot bars t-step*k-period+1 .. t-step*k, k = 1 .. days
+        Vb = mean(volume[t-step*days-period+1 .. t-period])
+        raw_value = F * Vs / Vb
+
+    Range: 0 and up, never negative. It is 0 when the period-bar return is 0 or positive and grows with the fall.
+    F is at most `window`. Vs / Vb is above 0 and at most step / period, because the slot bars lie inside the base.
+    Vs / Vb is 1 when the move's hours habitually trade the days' average volume.
+    Warm-up: max(window + period, step * days + period) rows, bar t included (724 at the defaults).
+    NaN: a NaN close in the last window + period rows, or a NaN volume in bars t-step*days-period+1 .. t-period,
+    gives NaN whatever the sign of the move. A close not above 0 there gives NaN, and so does a base mean volume
+    not above 0 (neither is seen on real bars). m = 0 gives 0.
+    Hours are counted in bars, not read from the timestamp.
+
+    WHY THIS CANNOT LEAK: it reads the closes of the last window + period rows and the volumes of rows
+    t-step*days-period+1 .. t-period, all at or before bar t, the last row of data.
+    """
+
+    def __init__(self, name="BusyHoursScaledFall", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int(key, default, minimum):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"BusyHoursScaledFallComponent: {key} must be an integer >= {minimum}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"BusyHoursScaledFallComponent: {key} must be an integer >= {minimum}, got {v!r}")
+            if iv != v or iv < minimum:
+                raise ValueError(f"BusyHoursScaledFallComponent: {key} must be an integer >= {minimum}, got {v!r}")
+            return iv
+
+        self.period = _int("period", 4, 1)
+        self.window = _int("window", 720, 1)
+        self.days = _int("days", 30, 1)
+        self.step = _int("step", 24, 2)
+        if self.period > self.step:
+            raise ValueError(
+                f"BusyHoursScaledFallComponent: period must be <= step, got {self.period} > {self.step}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        close = data['close'].astype(float).to_numpy()
+        vol = data['volume'].astype(float).to_numpy()
+        n = len(close)
+        t = n - 1
+        p, w, d, s = self.period, self.window, self.days, self.step
+
+        c = close[n - (w + p):]
+        base = vol[t - s * d - p + 1: t - p + 1]
+        if np.isnan(c).any() or np.isnan(base).any() or (c <= 0).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        rets = c[p:] / c[:-p] - 1.0
+        m = float(np.mean(np.abs(rets)))
+        r = float(rets[-1])
+        vb = float(base.mean())
+        if not vb > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        slots = []
+        for k in range(1, d + 1):
+            slots.append(vol[t - s * k - p + 1: t - s * k + 1])
+        vs = float(np.concatenate(slots).mean())
+        f = max(0.0, -r / m) if m > 0 else 0.0
+        self._raw_value = float(f * vs / vb)
+        self.confidence = 1.0
+        self.debug_info = {'return': r, 'mean_abs_return': m, 'fall_factor': f,
+                           'slot_volume': vs, 'base_volume': vb}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.window + self.period, self.step * self.days + self.period)
