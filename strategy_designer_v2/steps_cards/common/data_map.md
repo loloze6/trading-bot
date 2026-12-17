@@ -53,7 +53,7 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | derivatives | Funding rate, the same on Binance USD-M (a stand-in for history) | Binance archive `data.binance.vision` (no key; Binance's API refuses this location, 451) | 24: 2020-01 / 2020-07 / 2022-09, every 8 h, 0 missing months | not from here (API 451); the archive appears the next day | yes | `live_preparation/funding/data/binance/` (25 coins, to 2026-11-30); `local_data/{AVAX,SOL}USDT_funding_8h.csv` (2023-11-27 to 2025-10-28) | **usable now** as the history before Kraken's own, in the same files (per hour) |
 | derivatives | Funding rate on Hyperliquid (a third venue) | Hyperliquid `info` (no key) | 23 (not GRT): from 2023-05 to 2024-12, hourly | yes, hourly | yes | none | history short (from 2023) |
 | derivatives | Funding rate on Kraken before 2025-12: the operator's bulk export | Kraken "export funding rates" (account UI) | from 2022-03-22, hourly, 480 contracts (README §2.2) | | yes | `local_data/Kraken_funding_rates/` on the operator's Windows machine only (436 MB, not in git) | **would extend Kraken's own history to 2022-03** if copied |
-| derivatives | **Basis**: how far the perpetual's price sits above the index (spot) → carry, crowding | Kraken Futures analytics `future-basis` (no key) | 24: 2021-07 (PI_ contracts) / 2022-03 / 2023-05, daily and hourly, 0 holes | yes: hourly buckets, at once (the current bucket fills until its close) | yes (to be confirmed by the 30-minute snapshots) | none | usable after a build (a fetcher); history from 2022; left out tonight: rounded to 0.01 %, and funding carries it |
+| derivatives | **Basis**: how far the perpetual's price sits above the index (spot) → carry, crowding | Kraken Futures analytics `future-basis` (no key) | 24: 2021-07 (PI_ contracts) / 2022-03 / 2023-05, daily and hourly, 0 holes | yes: hourly buckets, at once (the current bucket fills until its close) | yes: closed buckets unchanged across snapshots 30 minutes apart (checked) | none | usable after a build (a fetcher); history from 2022; left out tonight: rounded to 0.01 %, and funding carries it |
 | derivatives | Basis on Binance (premium index bars) | Binance archive | 24: 2020-01 / 2020-07 / 2022-09, hourly bars | not from here | yes | none | usable after a build; a stand-in |
 | derivatives | **Open interest**: the number of contracts open → crowding, leverage build-up before a squeeze | Kraken Futures analytics `open-interest` | 24: 2023-03 / 2023-03 / 2023-05, hourly, 0 holes | yes, hourly | yes: closed buckets unchanged (checked) | none | **usable now (2026-12-17, series 3)**, daily: feed `open_interest`, component `OpenInterestChangeComponent`; history from 2023-03 (all in the check half) |
 | derivatives | Open interest, long/short account ratios, taker buy/sell ratio, every 5 minutes | Binance archive `metrics` | 24: 2020-09 (BTC) / 2021-12 / 2022-09, daily files, 3 missing days | not from here | yes | none | usable after a build; mostly from 2021-12 |
@@ -71,7 +71,7 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | on-chain | BTC transactions, hash rate | blockchain.com charts (no key) | BTC from 2009, daily, 3 holes | yes, daily | mostly yes | none | usable after a build, BTC only |
 | on-chain | Value locked in the coin's chain's applications (TVL) | DefiLlama (no key) | 9 platform coins: ETH 2018-02 / 2021-08 / ATOM 2023-04 (DOT not found) | yes, daily | **no**: adapters are fixed and history rewritten | none | not usable point in time |
 | on-chain | Stablecoins in circulation (dollars ready to buy crypto) → flow, market regime | DefiLlama stablecoins | one market series from 2017-11-29, daily, 0 holes | yes, daily | mostly yes (supply is on-chain; issuers' list can be revised) | none | usable after a build |
-| **sentiment and news** | **Fear and Greed index** (0 to 100) → crowd sentiment, contrarian reversal | alternative.me (no key) | one market series from 2018-02-01, daily, 4 holes | yes, daily at 00:00 UTC; the engine uses it one day late (`FEED_DELAY_SECONDS`) | unknown: the method changed over the years, no as-of record | `FearGreedFetcher`, feed `fear_greed`, two components | **usable now (2026-12-17)**: `local_data/fear_greed_daily.csv` from 2018-02-01, `tools/fetch_fear_greed.py`; the bar of day D reads day D-1 (checked on real rows); live: not yet (the live bot reads no feed) |
+| **sentiment and news** | **Fear and Greed index** (0 to 100) → crowd sentiment, contrarian reversal | alternative.me (no key) | one market series from 2018-02-01, daily, 4 holes | yes, daily: a day's value is stamped and published at 00:00 UTC of that day (the 00:09 UTC probe already had it); the engine uses it one day late (`FEED_DELAY_SECONDS`) | unknown: the method changed over the years, no as-of record | `FearGreedFetcher`, feed `fear_greed`, two components | **usable now (2026-12-17)**: `local_data/fear_greed_daily.csv` from 2018-02-01, `tools/fetch_fear_greed.py`; the bar of day D reads day D-1 (checked on real rows); live: not yet (the live bot reads no feed) |
 | sentiment and news | Wikipedia page views of the coin's article (attention) | Wikimedia (no key) | 21 coins (articles for ADA, LDO, NEAR not found by name): BTC, ETH, LTC, DOGE, XLM from 2015-07; median 2020-11; several with long holes | yes, a day is published the next day | yes | none | usable after a build, on the large coins |
 | sentiment and news | Social media, news | Reddit (403 here), GDELT (its query API covers recent months only), CryptoPanic, Santiment (key) | | | | none | not reachable without a key or from here |
 | **macro and other markets** | **Other coins' bars** (BTC's trend for an altcoin, the market's breadth) → relative value, regime | our Kraken bar files | 48 coins in `local_data/`, from each pair's start | yes (the same candles) | yes | the files; no strategy reads another coin's bars yet | **session 3's layer** (`night20261217-market-layer`) |
@@ -91,7 +91,7 @@ the median coin from 2020-07, the latest from 2022-09. Holes: missing steps betw
 | Liquidations, open interest, takers' volume on the venue's perpetual (derivatives; trades) | `liquidation_volume`, `open_interest`, `perp_buy_volume`, `perp_sell_volume` | 48; from 2022-03-23 (first coins) to 2023-05; open interest from 2023-03-07 | daily only | `LiquidationShareComponent`, `OpenInterestChangeComponent` | not yet; the same API gives closed hourly buckets at once |
 | US equities and their fear (macro and other markets) | `sp500`, `vix`, each close stamped when FRED publishes it (23:00 UTC of the next trading day) | one market series each; S&P 500 from 2016-12-19 (FRED keeps 10 years), VIX from 2016 as fetched | any | `EquityMarketMoveComponent`, `VixLevelComponent` | not yet: the live bot reads no feed; FRED, one day late |
 | The trade count and the average trade size (volume) | `trade_count` (a feed on the run's bar) | every coin but APT, from each pair's start (BTC 2013) | any | `AverageTradeSizeComponent` | not yet; Kraken spot's OHLC gives the count |
-A backtest reads these files only, inside their coverage (`trading-bot/local_data/README.md`, 3.3b, 3.3c); a window
+A backtest reads these files only, inside their coverage (`trading-bot/local_data/README.md`, 3.3b to 3.3e); a window
 before a series' first day is not run ("the dates were not fetched"). Provided (`data_available.md`): price, volume,
 trades and the order book, derivatives, sentiment and news, macro and other markets, calendar.
 
@@ -128,6 +128,8 @@ than 60 % (the rule set before computing):
 | ZEC | 1062 | -0.179 | -0.113 | 65 % | 0.51 | 0.606 | good |
 
 ## The ranking (2026-12-17): what a series could bring, against its effort
+(Made at 00:50, before the builds; what each became is in "What became usable" above. Series 2 was built from Binance's
+daily spot bars; its live source is Binance's API from the live host, unknown.)
 One rule: a series ranks by **what it lets the research find that it cannot today** (new kinds of idea, question 1
 and 2), **whether a find can be chosen on some years and judged on others** (history in the choose part, 2016-2021,
 and after), **whether the live bot can trade it** (the venue's own series, live), **how many live coins it covers**,
@@ -146,14 +148,14 @@ against **the effort** to make it readable by a strategy in the backtest.
 ## What the repository already holds (checked)
 | Item | What it holds | Read by the workflow? |
 |---|---|---|
-| `trading-bot/local_data/AVAXUSDT_funding_8h.csv`, `SOLUSDT_funding_8h.csv` | Binance 8 h funding, 2023-11-27 to 2025-10-28, 2,104 rows each; not the venue (Binance), and SOL is a final coin | no: the workflow's venue is Kraken, and its protocol drops the `funding_rate` feed (`backtest/venue_resolver.py`, `drop_feeds`) |
+| `trading-bot/local_data/AVAXUSDT_funding_8h.csv`, `SOLUSDT_funding_8h.csv` | Binance 8 h funding, 2023-11-27 to 2025-10-28, 2,104 rows each; not the venue (Binance), and SOL is a final coin | no: the workflow's venue is Kraken, which reads `krakenfutures_<SYMBOL>_funding_1h.csv` (until 2026-12-17 its protocol dropped the feed altogether) |
 | `live_preparation/funding/data/` | Kraken hourly (25 portfolio coins, 2025-11-26 to 2026-12-02) and Binance 8 h (25 coins, listing to 2026-11-30), fetched 2026-12-02 for the funding check | no (a check's data) |
-| `trading-bot/data/fetchers/funding_rate_fetcher.py` | ccxt funding history; on the Kraken venue it routes to `krakenfutures` (hourly, cache key `krakenfutures_<SYMBOL>_funding_1h`), which returns 12 months only | registered when a component reads `funding_rate`; dropped on Kraken |
-| `trading-bot/data/fetchers/fear_greed_fetcher.py` | alternative.me daily index, used one day late | no file on disk |
+| `trading-bot/data/fetchers/funding_rate_fetcher.py` | ccxt funding history; on the Kraken venue it routes to `krakenfutures` (hourly, cache key `krakenfutures_<SYMBOL>_funding_1h`), which returns 12 months only | registered when a component reads `funding_rate`; on Kraken read from its local file only since 2026-12-17 (`outside_source`), dropped before |
+| `trading-bot/data/fetchers/fear_greed_fetcher.py` | alternative.me daily index, used one day late | no file on disk until 2026-12-17 (`local_data/fear_greed_daily.csv` since) |
 | `trading-bot/data/fetchers/whale_footprint_fetcher.py` | large trades' imbalance from the recorder's shards; reserved feeds (`RESERVED_FEED_REGISTRY`), released only by a policy entry | no |
 | Kraken recorder (`deploy/kraken_recorder/`, `strategy-research/tools/recorder/`) | L2 book depth 10 and every trade, 19 pairs, since 2026-07-27 on the operator's host | no: its files are not in this repository |
 | The `taker_buy_*` columns of `local_data/kraken_*.csv` | empty on every row: Kraken's OHLCVT archive gives no aggressor side | no (`data_available.md`) |
-| Components reading other data | `FundingRateComponent`, `FundingRateMeanReversionComponent` (funding), `FearGreedComponent`, `FearGreedContrarianComponent` (sentiment) | none ever ran in the workflow (no file, feed dropped) |
+| Components reading other data | `FundingRateComponent`, `FundingRateMeanReversionComponent` (funding), `FearGreedComponent`, `FearGreedContrarianComponent` (sentiment) | none ever ran in the workflow before 2026-12-17 (no file, feed dropped); readable since, with the night's new ones (above) |
 
 ## Hosts that refused (for the operator; not worked around)
 | Host | Answer | What it would give |
@@ -168,5 +170,5 @@ against **the effort** to make it readable by a strategy in the backtest.
 | `trends.google.com` | 400 (no public API) | search interest |
 
 ## What this card does not do
-It fetches no data into the backtest and changes no code: the first series made usable is stage D of the night's run
+It fetches no data and changes no code itself: the series made usable on 2026-12-17 were built in the night's run
 (`runs/NIGHT_20261217_DATA_MAP_RUN.md`), on its branch, for the operator's approval.
