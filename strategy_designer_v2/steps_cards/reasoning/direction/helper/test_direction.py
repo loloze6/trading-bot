@@ -52,3 +52,4 @@ def test_no_coin_named_means_all_coins_and_no_box():
     d = DR.build(c, need)
     assert d["where"] == "all the portfolio's coins"
     assert "--target-box" not in DR.command("c", "words.txt", 40)
+    assert "--need c " in DR.command("c", "words.txt", 40)            # the run is judged against its campaign's need
