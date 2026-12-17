@@ -29,4 +29,10 @@ Limits: no move or rename under `trading-bot/`, `orchestration/{combine,select_n
 (other sessions change them); no run record or result deleted; nothing in `archive/`; no change of behaviour.
 
 ## Journal (UTC)
-- 23:40 started; read CLAUDE.md, HOW_WE_DESIGN_A_CARD.md, the night's plan, the brief.
+- 23:40 started; read CLAUDE.md, HOW_WE_DESIGN_A_CARD.md, the night's plan, the brief. A pinned venv built in the
+  session's scratch folder (`trading-bot/requirements.txt`, pandas 2.3.3).
+- 23:46 **the cards' tests before any change** (`pytest -q strategy_designer_v2/steps_cards -n 4`, 8 min 21 s):
+  **652 passed, 5 failed, 2 skipped**. The 5 failures are the known v8 reference numbers
+  (`common/test_portfolio_book.py` x2, `reasoning/judge/helper/test_judge.py` x1, `reasoning/replay/helper/test_part_sizing.py` x2;
+  `NIGHT_20261217_RUN.md`, "the records and the reference no longer agree"); the 2 skipped are the night-merge tests
+  that need commits absent from a clone (the "7 known" of the brief: 5 failures + 2 skipped here).
