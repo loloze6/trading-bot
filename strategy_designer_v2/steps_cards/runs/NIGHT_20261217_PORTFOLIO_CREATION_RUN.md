@@ -871,10 +871,26 @@ even→odd).
 | 12 | weights: inverse volatility on days in position | risk per day traded | -1.6 points (19 of 101 sets) | | below both ways | no |
 | 13 | weights: tail parity (ES, ES20) | risk where the fall is | | | ill-posed with hedges (0.98 to one short) | defect of my build; set aside |
 | 14 | weights: HRP | standard hierarchical risk parity | +24.9 % / +28.4 % | | whole below | no (chains) |
-| 15 | wider pool (no "pays alone"), rule 4 random orders | topic 74's hedge | above T in 65 / 75 of 101 orders (two halves) | below on 15 of 21 paths | order-free without independent set: below 9 of 12 | **not alone** |
+| 15 | wider pool (paying + A2's 111: step 6 failed on Calmar alone), rule 4 random orders | topic 74's hedge; A2 | above T in 65 / 75 of 101 orders (two halves) | below on 15 of 21 paths | order-free without independent set: below 9 of 12 | **not alone** |
 | 16 | no box exclusion | | identical on 1-18 | +47.4 % (MD frame) | | the exclusion carries |
 | 17 | portfolio volatility target (60 days, cap 2) | losses cluster | -3.0 points (6 of 101) | | +25.8 on 19-32→1-18 only | not a rule here (falls came as jumps) |
 | 18 | rule 4 in minimum-degree order (paying pool) | as many distinct bets as possible | +26.0 % (75th) | +52.1 % (57th) | 36th to 75th on the splits | order-free at no cost |
 | 19 | rule 4 bar 0.5 / 0.7 | the card's provisional bar | | +62.4 / +47.3 % (one path) | 0.5 above 0.6 on 11 of 21 paired paths, 1 of 4 splits | **0.5 and 0.6 cannot be told apart** |
-| 20 | **C1: wider pool + rule 4 in minimum-degree order** | distinct bets, whether or not each pays alone | **+29.1 % (90th; 10 of 14, luck 9 %)** | **+62.0 % (86th; 18 of 24, luck 1.1 %)** | 75th, 75th, 47th on the other splits; random tie-breaks 20 of 20 above; most-connected-first +40.3 % | **beats today's** |
-| 21 | **C2: wider pool + rule 4 as the exact largest independent set** | the same, stated exactly | **+30.3 % (10 of 14)** | **+65.9 % (18 of 24, luck 1.1 %)** | splits +78.3 / +38.1 / +70.3 % against today's +87.1 / +38.1 / +54.5 % | **recommended** |
+| 20 | **C1: wider pool (A2's books added) + rule 4 in minimum-degree order** | distinct bets, whether or not each pays alone | **+29.1 % (90th; 10 of 14, luck 9 %)** | **+62.0 % (86th; 18 of 24, luck 1.1 %)** | 75th, 75th, 47th on the other splits; random tie-breaks 20 of 20 above; most-connected-first +40.3 % | **beats today's** |
+| 21 | **C2: wider pool (A2's books added) + rule 4 as the exact largest independent set** | the same, stated exactly | **+30.3 % (10 of 14)** | **+65.9 % (18 of 24, luck 1.1 %)** | splits +78.3 / +38.1 / +70.3 % against today's +87.1 / +38.1 / +54.5 % | **recommended** |
+
+## A check on the wider pool's identity (02:20 UTC) — it narrows the candidate
+**What "the wider pool" really is.** Step 9 makes a common record only for candidates (`paying`); the 111 books of
+kind `confirmed` that have one were made by hand for **A2's test** (2026-11-29, `A2_TEST_RUN.md`): every one of the 111
+is in A2's list, **the confirmed books whose step 6 failed on the Calmar check alone** (`topics/57_review/a2/books.json`;
+105 records made 2026-11-29, 6 remade 2026-12-05). So the population is defined by a rule, not chosen by a portfolio
+result, and **the change measured tonight is narrower than "no pays alone": it is "pays alone, without step 6's
+Calmar check"**. The ~180 confirmed books that fail another check of step 6 have no common record: untested.
+**A2 was closed on 2026-11-29** (P3: +29.5 % against +47.9 % at a 20 % fall, in sample, with rule 3 and rule 4 in
+brief order). Tonight's numbers agree with that closure under those rules (the wider pool with rule 4's random orders
+is below the paying pool on 15 of 21 walk-forward paths, iteration 15) and show that it reverses when rule 4 keeps the
+largest set of distinct bets (C2). The reopening of A2 under C2's rule 4 is the operator's decision.
+**The business reason, made precise:** step 6's Calmar check is a strategy's return over **its own** worst fall: a
+property of the strategy run as a whole portfolio. In a portfolio of distinct bets a member's own fall is diluted; what
+the portfolio needs from a member is an edge (step 5 real; step 6's Sharpe and its margin over holding), not a small
+fall alone. The other checks of step 6 stay.
