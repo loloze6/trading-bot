@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9938524590163934,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side excess 10-bar return",
+    "value": 0.007672616858993885,
+    "statistic": {
+      "name": "t of the weighted mean, same-day cases pooled",
+      "value": 0.46255874485618126
+    },
+    "threshold": "weighted mean above 0 with t >= 2 (and Spearman > 0) to confirm; t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "Spearman(|forecast|, short-side excess)",
+    "value": -0.03225389763310964,
+    "passed": false
+  },
+  "counts": {
+    "grid cases": 239,
+    "days": 115
+  },
+  "decided_by": "the t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.463 (below 1), 239 cases (30 needed).",
+  "reading": "situation recomputed only on active bars with a full 90-bar lookback inside their window (swing lows with 2 bars each side, confirmed before bar t, counted within 2 % either side of the lowest swing low at or above the close), expected side short; drift is the coin's mean 10-bar return on the non-overlapping grid of all its windows, and the weighted mean's t sums the weighted deviations per day (n days, ddof 1 scaling).",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 2273,
+    "in_regime": 2273,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.463 (below 1), 239 cases (30 needed)",
+    "t_in_idea_direction": 0.46255874485618126,
+    "cases": 239
+  }
+}

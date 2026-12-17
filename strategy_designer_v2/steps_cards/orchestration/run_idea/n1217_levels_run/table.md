@@ -24,21 +24,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01_choppy-calm-slide-continues | - | plan | no effect (+0.80) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-01.c1_choppy-calm-slide-20-days, 134-01.c2_choppy-calm-long-slide-continues; 7.g: no ideas: I looked at about forty cuts (forecast depth, regimes, volatility level and its change, one-day shocks, weekday, year, window, coin, the book's active days). Nothing new stood out once the cases of one day were counted together and the number of angles was accounted for: the choppy calm slide does not continue in a graded way (F1, F2), the calm-market drag is unstable across years and coins (F3, F4), and the patterns that did reach t ≥ 2 are already on the regime map (F5, F6, F7). | 1.24 | 14.5 |
 | 134-02_choppy-calm-below-range-falls | - | missing-components | - | - | - | - | - | 0.08 | 0.3 |
 | 134-03_choppy-calm-orderly-slide-continues | - | plan | no effect (+0.33) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 134-03.c1_choppy-calm-month-long-slide-continues; 7.g: 134-03.g2_choppy-calm-deep-slide-fifteen-days | 1.14 | 13.8 |
+| 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 133-03.b1.b2.b1.b1_broken-low-more-coins | plan | no effect (+0.46) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.b1.b2.b1.b1.g1.c1_calm-break-after-sharp-drop, 133-03.b1.b2.b1.b1.g1.c2_calm-broken-low-20-days | 0.74 | 13.5 |
+| 135-01_choppy-calm-swing-widening-falls | - | plan | no effect (-2.63) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 135-01.c1_widening-slide-keeps-falling; 7.g: no ideas: Across the forecast, the swing ratio by regime, past 10- and 30-day moves by regime and by year, and the book's days, nothing stands out beyond chance in this small sample. The two patterns with a t near or above 2 (F5, F6) repeat strategies the map already holds in falling calm short and rising calm long, and the swing-widening theme itself shows no graded fall in choppy calm (F1, F2). | 1.02 | 13.2 |
 
 ## Consumption
-20 ideas, 21.97 USD, 285.7 minutes in all.
+22 ideas, 23.73 USD, 312.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.44 | 11.1 |
-| step4_backtest | 0.00 | 222.3 |
-| step5_verdict | 4.27 | 15.9 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.64 | 12.0 |
+| step4_backtest | 0.00 | 243.7 |
+| step5_verdict | 4.65 | 17.1 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 5.98 | 14.8 |
+| step7_7.g | 6.37 | 15.7 |
 | step7_7.d | 0.00 | 0.2 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.c | 4.39 | 11.0 |
+| step7_7.c | 5.19 | 13.1 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 3.89 | 8.9 |
+| step7_7.b | 3.89 | 9.0 |
 | similarity_check | 0.00 | 0.1 |

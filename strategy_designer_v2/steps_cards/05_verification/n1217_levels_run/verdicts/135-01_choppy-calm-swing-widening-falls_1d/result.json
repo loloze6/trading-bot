@@ -1,0 +1,38 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of slope of 10-bar excess return on forecast, choppy-calm grid cases",
+    "value": -2.6295498953411203,
+    "statistic": {
+      "name": "OLS slope t (slope -0.00308136)",
+      "value": -2.6295498953411203
+    },
+    "threshold": "confirm if t >= 2 (with check passing); reject if t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return on grid cases with forecast <= -2 below 0",
+    "value": 0.022242866502705464,
+    "passed": false
+  },
+  "counts": {
+    "grid cases in the regime": 299,
+    "grid cases with forecast <= -2": 119
+  },
+  "decided_by": "The slope's t is -2 or less: larger widening is followed by higher excess returns. No effect (common/verdicts.md): the plan's reject rule is met.",
+  "reading": "Grid = rows 0,10,20,... of each window with a full 10-bar return inside the window; the coin's mean 10-bar return is taken over all its grid points in all windows (any regime); the regression pools all coins with an intercept by OLS; choppy calm = regime_trend 'choppy' and regime_agitation 'calm'; below the minimum counts the status is 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 1494,
+    "in_regime": 1494,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "the plan's reject rule is met"
+  }
+}

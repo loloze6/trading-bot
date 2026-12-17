@@ -19,3 +19,5 @@
 134-01_choppy-calm-slide-continues_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 134-02_choppy-calm-below-range-falls_1d: missing-components: All the idea needs is in each coin's own closes, and the config could hold it as a condition plus [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
 134-03_choppy-calm-orderly-slide-continues_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
+135-01_choppy-calm-swing-widening-falls_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
+135-02_choppy-calm-range-widening-falls_1d: plan (fit: adapted) [LTC, ALGO, XMR, CRV, FIL, DOGE, ETH, XRP, ATOM, GRT, LDO, AVAX, 1d, folds A, B, C, D]
