@@ -1,0 +1,30 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 7-bar excess return on forecast",
+    "value": 0.0006490304279248941,
+    "statistic": {
+      "name": "day-clustered OLS t",
+      "value": 1.325675909084447
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "non-overlapping cases with a nonzero forecast": 3264,
+    "distinct days": 306,
+    "grid cases in regression": 3264
+  },
+  "decided_by": "The slope has |t| < 2, which is neither a confirm nor a reject.",
+  "reading": "Raw value read as prior 90-day mean minus today's funding (situation side = sign of -raw, every nonzero gap); grid at positions 0,7,14,... of each window with t+7 inside it, coin mean 7-bar return over that grid in all its windows, OLS with intercept on all grid cases, t from day-clustered (summed per day) standard errors with G/(G-1) correction, and the minimums counted on grid cases with nonzero forecast and their distinct days.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.326 (not below 1), 3264 cases (30 needed)",
+    "t_in_idea_direction": 1.325675909084447,
+    "cases": 3264
+  }
+}
