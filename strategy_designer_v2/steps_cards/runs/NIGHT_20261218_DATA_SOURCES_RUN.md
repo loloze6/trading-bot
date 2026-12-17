@@ -6,9 +6,9 @@ higher yearly return at the accepted worst fall, on years not used to choose."
 futures could read, each source really checked, so that the next data work goes to the right source first.
 
 ## State (updated at each stage)
-- **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent"); stage 2a (derivatives) written.
+- **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent"); stage 2, a first pass on every kind (2a to 2g).
 - **Running:** nothing.
-- **Next:** stage 2, the other kinds (trades and order book, on-chain, stablecoins, sentiment, macro, calendar events, volume).
+- **Next:** stage 3 (history, quality, live per source; overlap checks of the best stand-ins against Kraken's own); stage 4 the table and the recommendations; the mid-night table to "@parent".
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -117,3 +117,74 @@ answer), Coinalyze (401: key), DefiLlama's unlock API (402: paid), CoinPaprika h
 | OKX archive `static.okx.com/cdn/okex/traderecords/trades/daily/...` | trades of OKX perpetuals | BTC checked | between 2021-09-15 and 2021-10-01 (2021-10-01 there, 2021-09-15 not) | tick, daily file | yes (API) | free | yes | probed |
 | KuCoin futures API `contract/funding-rates` | funding | BTC checked (XBTUSDTM) | answers for 2020-09 to 2023-11 (one call) | 8 h | yes | free | yes | one call, length only |
 | **CFTC** Commitments of Traders `publicreporting.cftc.gov/resource/6dca-aqww.json` | positions of large traders in CME bitcoin futures, weekly (Tuesday's positions, published the Friday after) | a market reading (BTC; ether from 2021 not checked) | CME BTC **2018-04-10** (legacy report), Cboe BTC 2017-12-19 to 2019-04-30 | weekly | yes, every Friday | free, no key | yes if read at its publication date (Friday), not at its report date (Tuesday) | queried (dates and counts per market) |
+
+### 2b. Trades and the order book
+| Source | Series | Our coins | History | Grain | Live | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|---|---|
+| **Kraken Futures market history** `https://futures.kraken.com/api/history/v3/market/<SYMBOL>/executions` (also `/orders`: every order placed, changed, cancelled; `/price`: every mark price change) | **every execution of the venue's perpetual, with the maker and the taker order (direction, size, type)**: the venue's own flow, and its order book's life (all orders, i.e. the full book can be rebuilt) | 24 of 24 (PF_ contracts; their first fill = the opening dates above) | **PF_XBTUSD from its first fill 2022-03-23 09:23 UTC**; the old inverse PI_XBTUSD from **2021-05-27** (its earlier fills are not served) | tick, paged (1,000 a call, a continuation token) | yes, the same API at once | free, no key | yes: executions are final | first rows read for PF_XBTUSD and PI_XBTUSD (`since` 2014, 2020, 2022); 1,000 executions of 2026-12-16 12:00 read (taker types: IoC 346, Market 329, Limit 324, FillOrKill 1). Kraken's own guide: `https://docs.kraken.com/exchange/guides/general/historical-data.md` |
+| Kraken Futures' older endpoint `derivatives/api/v3/history?symbol=...&lastTime=...` | recent fills only | | returns nothing for 2019 to 2025 dates; `marketUnavailable` for PI_XBTUSD | | | | | probed |
+| Kraken spot downloadable files (OHLCVT, "time and sales") | spot trades and candles per market | all | each market's start | | | free | yes | named in Kraken's guide (support.kraken.com articles 360047124832, 360047543791); not re-checked (the bot's bars come from them) |
+| **Coinbase Exchange API** `api.exchange.coinbase.com/products/<PAIR>/trades` | every spot trade with a side field (Coinbase: the **maker's** side) | 23 of 24 (no TRX, the night before) | BTC-USD trade 1: **2014-12-01** | tick, paged by trade id | yes | free, no key | yes | trade id 1 read |
+| Bybit public archive | perpetual trades with the aggressor side | 24 of 24 | 2019-10 / 2021 (2a) | | | | | |
+| Gate futures archive `.../futures_usdt/orderbooks/` | **order book**: an hourly file, a full snapshot then changes merged per 100 ms | not checked per coin | delivery contracts from 2023-05 seen in the listing; perpetuals not checked | | | free | yes | bucket listing read; format from Gate's announcement |
+| **Tardis.dev free samples** `https://datasets.tardis.dev/v1/<exchange>/<type>/YYYY/MM/01/<SYMBOL>.csv.gz` | trades, book snapshots (25 levels), book changes, derivative tickers (funding, open interest) of 40+ exchanges, **the first day of each month only** without a key; Kraken Futures (`cryptofacilities`) from 2019-03-30, Kraken spot from 2019-06-04 | | 2019 on | tick | no | free for day 1 of each month; **every other day is paid** (2020-02-02: 401) | yes | Binance futures book of 2020-02-01 fetched (339 MB, 200), 2020-02-02 refused (401); `https://api.tardis.dev/v1/exchanges/{kraken,cryptofacilities}` read |
+| Binance archive `bookTicker`, `bookDepth` | best bid and ask; depth by percent from the price | | 2023-01 to 2023-05 on (the map) | | | free | yes | listing |
+| OKX trade archive | OKX perpetual trades | | 2021-10 (2a) | | | free | yes | |
+| cryptohftdata.com | full order book of Kraken Futures and others | 24 of 24 | 2025-06-28 (stage 1) | | | free | | |
+**No free order book history before 2023 was found for any exchange**, except Tardis.dev's first day of each month
+(a sample, not a series) and the order events of Kraken Futures from 2022-03 (the book can be rebuilt from them; not
+tried).
+
+### 2c. On-chain, stablecoins
+| Source | Series | Our coins | History | Grain | Live | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|---|---|
+| **Blockchair dumps** `https://gz.blockchair.com/<chain>/{blocks,transactions,outputs,...}/` | the chain's own records, one file a day: per block transaction count, fees, volume moved, coin-days destroyed (old coins moving), miner reward | **BTC, BCH, DOGE, ETH, LTC** (and Dash, Zcash) | BTC 2009 (6,500+ daily files), ETH 2015 | a block (about 10 min for BTC) | yes, updated daily (yesterday's file) | free, no key, **10 kB/s and one file at a time** (blocks files are small; transactions files are not practical) | **yes by construction**: blocks do not change; the day's file is final | first 2 KB of `blockchair_bitcoin_blocks_20200101.tsv.gz` read (columns: `transaction_count`, `output_total_usd`, `fee_total`, `cdd_total`, ...); terms on `https://blockchair.com/dumps` |
+| Coin Metrics community | stablecoin supply: **USDT from 2014-10-06, USDC from 2018-08-03**, daily | market-wide | 2014-10 | daily | yes, 1 to 2 days late (last value 2026-12-16 on 12-17) | free, no key | mostly (supply follows mints and burns on chain; the vendor may recompute) | catalog read |
+| DefiLlama stablecoins `stablecoins.llama.fi/stablecoin/1` | USDT supply by chain | market-wide | 2017-11-29 | daily | yes | free | mostly (the map) | read |
+| Coin Metrics community, activity and MVRV | (the map) | | | | | | **revised** (the map) | |
+| mempool.space API | BTC hash rate, fees, mining | BTC | the `3y` window answered; longer not checked | | yes | free | yes | one call |
+| Glassnode, CryptoQuant, Santiment, Dune, Etherscan | exchange flows, holders, labelled entities | | | | | **key or payment**; Santiment's free tier without a key: the last 12 months minus 30 days only (its own error message, read) | labelled flows are revised as labels grow | probed (Santiment answered with its limits) |
+**Point-in-time on-chain data for free:** only the raw chain itself (Blockchair dumps for 5 of our coins; the same
+could be computed from a node). Every vendor's derived series (active addresses, MVRV, exchange flows) is recomputed
+when its method or its address labels change.
+
+### 2d. Sentiment and news
+| Source | Series | History | Live | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|
+| alternative.me Fear and Greed | (in use) | 2018-02 | daily | free | unknown | the map |
+| CoinMarketCap's Fear and Greed (`api.coinmarketcap.com/data-api/v3/fear-greed/chart`) | a second index | **2023-06-29** only | daily | answers without a key | unknown | read |
+| **GDELT 2.0** raw files `data.gdeltproject.org/gdeltv2/masterfilelist.txt` | every news article worldwide, its themes and tone, every 15 minutes | **2015-02-18** | yes, every 15 min | free, no key | yes (files are published every 15 min and kept) | list read. Its query API (`api.gdeltproject.org/api/v2/doc`) allows one request every 5 s and cut our connection; a coin's news count from 2015 means scanning every 15-min file (about 10 MB each): heavy, not tried |
+| Wikipedia page views | (the map) | 2015-07 | | | | |
+| Santiment social volume | | the last 12 months minus 30 days without a key | | key for more | | read (its own error message) |
+| StockTwits | messages | the latest 30 only (older page: none) | | | | probed |
+| LunarCrush, CryptoPanic, Messari | | | | 401 or no answer: key | | probed |
+| Reddit, Google Trends | | | | refused (403, 400) | | the map |
+
+### 2e. Macro and other markets
+| Source | Series | Our coins | History | Live | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|---|
+| FRED | (in use: S&P 500, VIX; dollar, rates) | | | | | | the map |
+| **CFTC Commitments of Traders** | CME bitcoin futures positions by trader group (legacy report; the "financial futures" report splits leveraged funds and asset managers, not queried) | market reading | **2018-04-10** (CME), Cboe 2017-12 to 2019-04 | weekly, Friday | free | yes at the publication date | queried |
+| **Upbit** `api.upbit.com/v1/candles/days?market=KRW-<COIN>` | the coin's price in Korean won (with the won rate from FRED: the "Korean premium", Korean retail demand) | 22 of 24 (not LDO, LTC) | BTC, ETH, XRP from **2017-09/10**; ADA 2018; LINK, DOGE 2021; SOL 2022 | yes, at once | free, no key | yes | first candles read; market list read |
+| Bithumb | KRW prices | | not checked beyond the ticker | | free | | one call |
+| Coinbase premium | (the map) | | | | | | |
+| CBOE VIX history csv | | | | | moved to `cdn-api.cboe.com` (redirect), not fetched | | FRED has it |
+| US spot bitcoin ETF flows (Farside, SoSoValue) | daily flows from 2024-01 | | | | refused (403) | | probed |
+
+### 2f. Calendar events known in advance
+| Source | Events | History | Access | Point in time | Checked how |
+|---|---|---|---|---|---|
+| **Kraken Futures instruments** `derivatives/api/v3/instruments` | each contract's opening date (a listing calendar on the venue) | 2022-03 on, **current contracts only** (a delisted contract is not in the list) | free | yes for the dates | read (24 of 24) |
+| Kraken spot `0/public/Assets`, each pair's first trade | spot listings | each pair's start | free | yes | the map; Assets answered |
+| **Binance announcements** `www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId=48` (listings, 2,322 articles) and `catalogId=161` (delistings); the detail call gives `publishDate` | listings and delistings on the largest exchange, each with its publication time (a listing announced is an event known before it happens) | **2017-10** (page 46: "Binance Lists MTL", published 2017-10-09) | free, no key (the www host answers; Binance's API host refuses: 451) | yes: the publication time is stored; `lastUpdateTime` shows later edits | list paged; one detail read |
+| Upbit announcements (Korean listings) | | | refused (403) | | probed |
+| Token unlocks | DefiLlama's API (402: paid); tokenomist.ai (page answers; API not checked); CryptoRank (403); DefiLlama's open-source schedules on GitHub (github.com refused here: 403) | | | | probed |
+| FOMC meetings | `www.federalreserve.gov/monetarypolicy/fomchistorical<YEAR>.htm`, `fomccalendars.htm` | decades | free | yes (dates set a year ahead) | pages answered |
+| US CPI release dates | BLS refused (403); FRED's release calendar did not answer | | | | probed |
+
+### 2g. Volume in more detail
+| Source | Series | Our coins | History | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|
+| Coin Metrics community `volume_reported_spot_usd_1d` | **the coin's spot volume summed over exchanges** (market-wide activity, not one venue's) | **24 of 24**: BTC 2010, LTC, XRP 2013, DOGE, XLM 2014, ETH 2015, BCH, LINK, TRX, ADA 2017, ATOM, ALGO, DOT 2019, SOL, AVAX, SHIB, CRV, UNI, AAVE, NEAR, FIL, INJ, GRT 2020, LDO 2021-01 | free, no key, daily, 1 to 2 days late | probably revised when exchange coverage changes (not checked) | catalog read |
+| CoinGecko free API | prices, volumes | | **the last 365 days only** without a paid key (its error message) | | | probed |
+| CoinPaprika history | | | 402: paid | | | probed |
