@@ -806,3 +806,13 @@ the side: before 2022 the long side carried it (BTC and ETH rose most), but **fr
 side** (6.7 against 1.8 points per coin): on the two largest markets v8's shorts earn; on the others they barely do.
 A plausible reason, not proven here: on the deepest markets a fall is an orderly trend the signals can follow; on the
 smaller coins falls are broken by squeezes. The market's sharp falls cost both groups alike.
+
+### Method check (the designer's note from session 1, 01:13): one scale over the out-of-sample span
+Session 1 found that reading each half at its own 20 %-fall scale can reverse a reading. Here: every rule of
+iterations 3, 5, 6, 9, 11, 13, 17, 19, 20, 22 is already **walk-forward** (the list or the weights rebuilt at each
+window start from the days before it, run on the next window, the coin factors measured again each time) and chained
+over the whole judged span (2022-01 to 2026-08), scaled **once** to a 20 % fall on that span, against random draws.
+Iteration 23 puts the recommended candidate (the lean) on one scale over 2018-2026 (the size from the all-years fall)
+and reads the parts from that one series: the reading holds (higher on all years and on 2022-2026, Sharpe level on
+2018-2021). The only readings with a scale per part are iteration 10 (B), by age, and iteration 21 (1), 2018-2021, both
+of which concluded "no test possible / no lasting effect"; they do not support any recommendation.
