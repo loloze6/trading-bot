@@ -454,3 +454,43 @@ research universe are alike, the ranking's coins were worse, and nothing measure
 enough to pay for the diversification a cut removes. The aspect still untested: **coins never used**, so a finding
 made on the judge part (volume) can be checked on other coins, and the "universe" effect itself can be tested
 (were the replay coins worse because they are outside the universe's liquidity, or by chance?).
+
+### Iteration 13 (01:50): the ranking removed, enhanced, or used inside the tested coins (`iter13_ranking_variants.py`)
+**Step back.** The operator's words on the ranking: "either we remove it, we enhance it, or we use it". Iteration 4
+explained its fault; this tests the three options point in time with the formula unchanged except its inputs.
+**Hypotheses (before).** (1) The ranking as built (price correlations) on the pool of 28 reproduces topic 71: it takes
+the low-correlation coins and earns less than the present choice. (2) Enhanced (v8's own return correlations, about
+half the price ones): diversification looks larger, the score peaks later (more coins), and the order depends less on
+the market-following trait, so it earns more than (1). (3) Used inside the tested coins: with one expected Sharpe for
+all, it only removes the coins whose cost outweighs their diversification; expected close to the present choice (the
+cost tilt of iteration 11 says removing costly coins does not pay).
+**Expected:** (1) below the present choice by several points; (2) between (1) and the present choice; (3) level with
+the present choice (±1 point). If (3) is above with luck <= 5 %: "use it inside the tested coins" is the rule.
+**Read:** pool 28 and the tested coins; inputs from the 365 days before each window start; judged 2022-01 to 2026-08.
+
+**Numbers** (`iter13_ranking_variants.json`; judged 2022-01 to 2026-08; Sharpe / return at a 20 % fall; luck = random
+lists of the cut's size at or above; present choice 1.34 / 28.1 %):
+| Variant | Coins kept (new) | Ranking | Random lists of its size, median | Luck | Windows above the present choice |
+|---|---|---|---|---|---|
+| as built (price correlations), pool 28 | 5.2 (1.7) | **0.70 / 10.2 %** | 0.94 / 15.1 % | 85 % / 77 % | 4 of 14 |
+| enhanced (v8's correlations), pool 28 | 8.6 (2.9) | 0.82 / 11.7 % | 1.05 / 18.0 % | 90 % / 89 % | 6 of 14 |
+| as built, inside the tested coins | 5.2 | 0.89 / 15.6 % | 1.19 / 22.6 % | 93 % / 84 % | 4 of 14 |
+| enhanced, inside the tested coins | 7.4 | 1.05 / 22.2 % | 1.22 / 24.1 % | 84 % / 61 % | 6 of 14 |
+At the last review (2026-05) the order starts CFX, PAXG, FIL, QNT, TRX (as built, pool 28) and DOGE, XRP, FIL, BCH, TRX
+(enhanced, tested); BTC, ETH, ADA, AVAX come late in every variant.
+
+**Reading.** Worse than expected, and clear: **the ranking picks worse coins than chance**, in all four variants (its
+lists sit below 61 to 93 % of random lists of the same size), and **its cut is too small** (the score peaks at 5 to 11
+coins, where iteration 5 shows the return at a 20 % fall still rising to 19 coins and more). Enhancing it (v8's own
+correlations) or using it inside the tested coins does not repair it: in every variant the first coins are the ones
+least like the market, and those are the ones v8 earns least on. Both of its parts fail for one reason: its assumption
+"every coin earns the same before costs" is false precisely along the diversification axis it optimises (iteration
+4), so the formula converts a real diversification gain into a selection of weaker coins, and stops early because it
+counts on an edge the low-correlation coins do not have.
+**For topic 71 (the operator's three options):** *remove* it as a chooser of coins; neither *enhance* (v8's
+correlations) nor *use inside the tested coins* repairs it. What is worth keeping from it: the measured cost per coin
+(a reading, and the input of the live backtest's charge), and the hard filters.
+**Step back.** The rule question is now narrower: the measured evidence says take all the coins of the research
+universe (as many as qualify), not a ranked subset. The open question is the universe's own boundary: which new coins
+may enter. Next: iteration 14, the unseen illiquid coins (does a coin outside the universe's liquidity earn less, on
+coins never used to find it?).
