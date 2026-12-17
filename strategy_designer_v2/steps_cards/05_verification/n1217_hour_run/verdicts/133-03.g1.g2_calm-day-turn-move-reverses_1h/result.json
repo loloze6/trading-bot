@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9983197128236462,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted excess 8-bar return after the 00:00 UTC bar",
+    "value": 0.0007037564324512263,
+    "statistic": {
+      "name": "t from per-day sums (cases of one day as one piece of evidence)",
+      "value": 1.2303280903771399
+    },
+    "threshold": "positive with t >= 2 to confirm; negative with t <= -2 to reject (t from per-day sums)"
+  },
+  "supporting_check": {
+    "name": "top minus bottom third (by |forecast|) mean signed excess 8-bar return (Welch difference)",
+    "value": 0.0003021605941298529,
+    "passed": true,
+    "welch_t": 0.5568474076121493
+  },
+  "counts": {
+    "cases": 12992,
+    "distinct days with cases": 2507
+  },
+  "decided_by": "The t of the forecast-weighted excess return lies between -2 and 2.",
+  "reading": "Cases are all bars with a nonzero forecast (one per coin per day, so their 8-bar returns do not overlap), the holding mean is each coin's mean 8-bar return on the non-overlapping grid of all its windows, the day is the UTC date of the case bar's close, thirds are cut on all cases pooled sorted by |forecast|, the supporting check passes when the top-minus-bottom difference is above 0, and counts below the minimums give 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 13093,
+    "in_regime": 13093,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.230 (not below 1), 2507 cases (30 needed)",
+    "t_in_idea_direction": 1.2303280903771399,
+    "cases": 2507
+  }
+}

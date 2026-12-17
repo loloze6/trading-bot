@@ -3,5 +3,6 @@
 133-03.b1.g3_busy-hour-deep-fall-rebound_1h: missing-components: The forecast must grow with the fall's depth multiplied by the habitual busyness of its four clock hours against the [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.b1_thin-hour-falls-rebound_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.g1.g2_calm-day-turn-move-reverses_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
+133-03.g1.g4_deep-night-move-reverses_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.g1_day-turn-move-reverses_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03_thinner-hours-larger-reversal_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
