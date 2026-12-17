@@ -1360,6 +1360,9 @@ roughly +35 to +40 % a year at a 20 % worst fall (Sharpe about 1.5), not +55 to 
 ideas' own hindsight (not removable here) also count. The final test's Sharpe (1.48) sits at the honest level (1.50 for
 the same list), not at the stored one (2.08): consistent, not a proof. On 2026, the only months no verdict saw, v8 and
 today's rules are about flat (-5.8 % and -2.4 % at the scale, 8 months).
+**The cards' protections agree:** the unseen-dates test finds most paying strategies real on dates no fold covers (49
+of 59 hold on 2016-2017, 36 of 51 on 2026); what they do not check is which real strategies step 6 picks on 2018-2025,
+and that pick is the 17-20 points (iteration 40).
 
 ## 2. The recommended rule: C2 + ERC (the honest frame decides; C2 with rule 5 as the fallback)
 | # | Rule | Business reason (plain) | Standard mechanism |
@@ -1371,7 +1374,8 @@ today's rules are about flat (-5.8 % and -2.4 % at the scale, 8 months).
 **Two sentences for the operator:** the portfolio earns more at the accepted fall when it holds as many really distinct
 bets as possible, each carrying the same share of the risk. Today's rules refuse real bets whose own fall is too deep
 for a strategy run alone, and keep whichever version of a bet was found first.
-**Why both admission and rule 4 change together** (iteration 38, by name): with the order of discovery, the extra
+**Why the three parts change together** (iterations 38, 39): with ERC weights too, rule 4 alone gives +34.4 %, the
+admission alone +39.8 %, today's set +42.5 %, all three +68.3 %. By name (iteration 38): with the order of discovery, the extra
 books enter as older, weaker versions of bets already held (011-01, 026-03, 026-04, 030-03, 031-01 variants replace
 today's paying versions); with the largest-set rule they enter as new bets (7 of the 18 A2 books C2 holds are related to
 none of today's strategies: 011-01.b2, two 017-01.g2, 022-04.b1, 025-03.b1, 031-01.g1.g1.g1.g1, 031-01.g1.g1.g2). Each
@@ -1501,3 +1505,18 @@ rule 4's fallback bar 0.5, C2 + ERC stays well above today's rules (+41.4 %).
 **Reading: H39a and H39b hold.** With ERC weights too, each change alone is at or below today's set (+34.4 % and +39.8 %
 against +42.5 %); together +68.3 %. The recommendation is one rule with three parts (admission, rule 4, weights), none
 of which carries alone. The bar 0.5 does as well (+71.7 %): the result does not hang on 0.6.
+
+## Iteration 40 (07:38 UTC): the cards' own protections against the same lookahead
+**Question (the designer's).** Is the honest level consistent with what the workflow's protections measured?
+**What they are** (`common/explore_and_check.md`, `common/unseen_dates.md`): step 7 explores folds B and C (2018-2021);
+step 5 checks the direction on folds A and D (2022-2025); the unseen-dates test reruns a strategy on 2016-2017 and on
+2026, dates no fold covers ("holds": the main measure keeps its sign and the book's Sharpe after costs is above 0);
+the final test reruns a version on coins no step used, on the same years.
+**Numbers** (`iter40_unseen_dates_count.txt`, from `orchestration/unseen_test/*/INDEX.md`): of the register's paying
+books tested, **49 of 59 hold on 2016-2017 (83 %) and 36 of 51 on 2026 (71 %)**; of A2's books, 3 of 4 and 0 of 4.
+**Reading.** The protections check that a strategy is **real** (its effect keeps its sign on dates and coins no step
+used), and most are. They do not check **which** real strategies a portfolio admits: step 6's "pays enough" is read
+on 2018-2025 and picks, among real strategies, those that did well in those years. That choice is what inflates the
+portfolio's walk-forward by 17-20 points; the strategies themselves are mostly sound. The final test (other coins,
+same years) gave v8 a Sharpe of 1.48, near the honest level of its list (1.50) and below its stored 2.08: consistent.
+A2's books hold on 2026 in 0 of 4 tested: too few to read, but not in C2's favour.
