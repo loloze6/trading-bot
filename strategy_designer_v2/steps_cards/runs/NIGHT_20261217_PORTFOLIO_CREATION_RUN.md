@@ -1249,7 +1249,7 @@ today's brief order and far above today's spread. In the honest frame the robust
 with rule 5.
 **(The session stopped here at about 04:00 UTC on the account's usage limit; resumed 07:16 UTC, to 10:00 UTC.)**
 
-## Iteration 37 (07:28 UTC): the admission's lookahead made solid; v8 and today's rules, stored against honest
+## Iteration 37 (07:18 UTC): the admission's lookahead made solid; v8 and today's rules, stored against honest
 **Asked by the designer (03:16 and 07:15 UTC):** which other verdicts the rules read on all years, how many points they
 explain, consistency with the protections the cards have, one table for v8 and today's rules, C2 without the lookahead
 on an older list.
@@ -1268,6 +1268,34 @@ lookahead figures agree on the dates no verdict saw (2026: windows 31-32, `commo
 2018-2025. H37b: step 5's common-record filter weighs little (removing it changes the honest figure by a few points),
 which bounds what its lookahead can add. H37c (the older list, a check none of tonight's choices has seen): on v8's
 era (v8's 122 candidates and A2's books, all made before v8), C2 beats today's rules in the honest frame.
+
+## Iteration 38 (07:21 UTC): what C2 would change in the live portfolio today, by name
+**Asked by the designer.** Descriptive: built today on all 32 windows with the register's kinds (today every verdict is
+read on years before the live ones, so no lookahead relative to live). `iter38_today.py`, `iter38_today.json`, the
+books with both weightings: `iter38_c2_today_books.csv`.
+| One rebuild (all windows) | strategies held |
+|---|---|
+| today's rules (brief order, paying pool) | 18 |
+| the pool alone (A2's books added, brief order) | 28 |
+| the largest set alone (paying pool) | 22 |
+| **C2** | **34** |
+**C2 against v8 (live):** keeps 7, adds 27, drops 8: 001-01, 026-03, 026-04, 030-03, 031-01.g1.g1.g1.g3, 031-01.g1.g1.g2.g1.d1, 031-01.g1, 032-01.b1.b1.e2.d1.d1.d2.
+**C2 against v24:** keeps 10, adds 24, drops the same 8.
+(The full lists of entries are in the json.) Its largest weights (ERC share): 077-01.b1 13 %, 074-01 (short) 10 %,
+026-04's confirmed version 8 %, 122-02.d1 7 %.
+**Why both changes are needed, by name (this rebuild):**
+- **The pool alone (brief order)** lets 17 of A2's books in, mostly **as earlier-found versions of
+  bets today's rules already hold**: the older, non-paying versions of 011-01, 026-03, 026-04, 030-03, 031-01.g1.g1 and
+  022-04 come first in brief order and take the bet's place, and today's paying versions leave (001-01, 011-01, 011-01, 026-03, 026-04, 028-04, 030-03, 031-01.g1.g1.g1.g3, 032-01.b1.b1.e2.d1.d1.d2, 103-02.g1.d1.b1, 122-02.d1).
+  A weaker version replaces a stronger one: the same bet, less edge.
+- **The largest set alone (paying pool)** finds few new bets (22 against 18): the paying pool has few
+  distinct bets left to find.
+- **C2** holds 18 of A2's books; 7 of them are bets **related to none of today's strategies**
+  (011-01, 017-01, 017-01, 022-04, 025-03, 031-01.g1.g1.g1.g1, 031-01.g1.g1.g2): the A2 part brings new bets, and the
+  largest-set rule lets them in as new bets rather than as substitutes.
+**Strategies of tonight's direction run** (v8coins_direction_run: 134-01.g1.b1.g1 and .d1, real and failing "pays
+alone" on the Calmar only, the designer's note): not in this branch's register, no common record here; by their kind
+they are exactly what C2 admits and today's rules refuse; whether they enter depends on their relations (not measured).
 
 ---
 # Summary (03:50 UTC)
