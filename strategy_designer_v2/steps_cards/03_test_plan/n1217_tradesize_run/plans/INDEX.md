@@ -4,6 +4,7 @@
 133-01_large-trade-move-continues_1d: plan (fit: exact) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-02.g1_small-trade-moves-keep-going_1d: missing-components: The config's weighted mean can add components but cannot multiply them. No catalogue component multiplies a three-day return by how [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-02.g2.d1_crowd-up-burst-keeps-rising_1d: plan (fit: adapted) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
+133-02.g2.d2_crowd-up-burst-in-uptrend_1d: plan (fit: adapted) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-02.g2_crowd-burst-move-continues_1d: plan (fit: adapted) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-02_sustained-large-trades-extend-move_1d: plan (fit: exact) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-03_small-trade-burst-move-reverts_1d: missing-components: The trade_count feed is in the coin's own data, but no component compares trade count with its 30-day norm. Combining [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]

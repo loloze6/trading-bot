@@ -1,15 +1,14 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 8.34 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 8.64 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 133-02.g2.d1_crowd-up-burst-keeps-rising | 7.d | 2 | 0.2846 | 0.0949 | candidate |
-| 2 | 133-02.g2.d2_crowd-up-burst-in-uptrend | 7.d | 2 | 0.2846 | 0.0949 | candidate |
-| 3 | 133-02.g2.g1_rising-crowd-burst-rise-continues | 7.g | 2 | 0.1268 | 0.0423 | candidate |
-| 4 | 133-02.g2.g2_small-trade-rise-continues | 7.g | 2 | 0.1268 | 0.0423 | candidate |
-| 5 | 133-02.c1_crowd-driven-rises-keep-going | 7.c | 1 | 0.0625 | 0.0312 | candidate |
-| 6 | 133-02.c2_large-trade-moves-partly-reverse | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 1 | 133-02.g2.d2_crowd-up-burst-in-uptrend | 7.d | 2 | 0.2873 | 0.0958 | candidate |
+| 2 | 133-02.g2.g1_rising-crowd-burst-rise-continues | 7.g | 2 | 0.1268 | 0.0423 | candidate |
+| 3 | 133-02.g2.g2_small-trade-rise-continues | 7.g | 2 | 0.1268 | 0.0423 | candidate |
+| 4 | 133-02.c1_crowd-driven-rises-keep-going | 7.c | 1 | 0.0625 | 0.0312 | candidate |
+| 5 | 133-02.c2_large-trade-moves-partly-reverse | 7.c | 1 | 0.0625 | 0.0312 | candidate |
 | - | 133-01_large-trade-move-continues | step 2 | 0 | 0.2357 | 0.2357 | tested: step 5 no effect (-1.27); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-02_sustained-large-trades-extend-move | step 2 | 0 | 0.2357 | 0.2357 | tested: step 5 no effect (-0.44); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-03_small-trade-burst-move-reverts | step 2 | 0 | 0.2357 | 0.2357 | tested: step 5 -; step 6 - |
@@ -18,3 +17,4 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 133-01.c3_crowd-rally-continues-next-day | 7.c | 1 | 0.0625 | 0.0312 | tested: step 5 -; step 6 - |
 | - | 133-02.g1_small-trade-moves-keep-going | 7.g | 1 | 0.1268 | 0.0634 | tested: step 5 -; step 6 - |
 | - | 133-02.g2_crowd-burst-move-continues | 7.g | 1 | 0.1268 | 0.0634 | tested: step 5 confirmed (+2.08); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 133-02.g2.d1_crowd-up-burst-keeps-rising | 7.d | 2 | 0.2873 | 0.0958 | tested: step 5 confirmed (+2.89); step 6 profitable enough  GOAL REACHED |
