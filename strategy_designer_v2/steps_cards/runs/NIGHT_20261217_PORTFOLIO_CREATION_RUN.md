@@ -32,7 +32,7 @@ fall highest on years not used to choose them?
 - **Proof of the frame:** today's rules on all windows rebuild v24's 18 books and weights exactly, and give the numbers
   of 2026-12-16 (+54.8 % / +101.6 % / +26.8 %).
 
-## Iteration 1 (00:15 UTC): the v14 to v18 drop, strategy by strategy
+## Iteration 1 (00:10 UTC): the v14 to v18 drop, strategy by strategy
 **Step back.** INDEX.md shows +80.4 % (v14, 17 books) then +57.3 % (v18) and +58.5 % (v24): read as "the rules took a
 wrong turn". Word by word: *which strategies* changed, and did the *measure* (the records) change?
 **Hypothesis, before the measure.** v14 and v15 hold the same 17 books at the same weights (their portfolio.json), yet
@@ -72,7 +72,7 @@ where the portfolio will run it, on the coins it will trade**. A practitioner ad
 return, with evidence; "not shown to lose" is a bar for exclusion, not for admission. Next: the fair base (inputs on
 windows 1-18), then rule 2's bar measured that way.
 
-## Iteration 2 (00:50 UTC): the fair base, and rule 2's bar ("shown to earn" against "not shown to lose")
+## Iteration 2 (00:13 UTC): the fair base, and rule 2's bar ("shown to earn" against "not shown to lose")
 **The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
 **Step back.** Iteration 1: the rules' one wrong turn admitted a strategy with no evidence that it earns where it is
 placed. Word: *which strategies*.
@@ -119,3 +119,68 @@ here: a rule must do clearly better than that to be called better.
 **Step back.** Admission by a strategy's own evidence moves the result within noise, whichever bar. What remains
 unmeasured: *which one* of a related set enters (the timeline), *how "one bet" is defined* (rule 4's order against a
 standard clustering), and *the weights*. Next: the timeline and "one bet".
+
+## Iteration 3 (00:16 UTC): the timeline and "one bet"
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Admission by a book's own evidence moves the result within noise (iteration 2). 2026-12-16 measured
+that keeping one strategy per related set carries value, but not whether *which one* matters, nor whether "related
+set" is well defined (linked pairs chain: 104 of 116 in one group). Words: *which strategies* (which one of a set).
+**Hypotheses (business reasons).**
+- H3a, the timeline: which member of a related set enters matters little, because related members are by definition
+  close substitutes (correlation >= 0.6 on the days they compete). Test: brief order against 100 random orders of
+  the same admitted books (rule 4 then rule 5, inputs on 1-18). If brief order sits inside their spread, the
+  timeline costs nothing measurable and only a clean, order-free tie-break remains to choose.
+- H3b, "one bet" by a standard clustering: the portfolio's diversification is in its number of independent bets. The
+  standard way to group items by similarity without an order is hierarchical clustering; **complete linkage** cut at
+  rule 4's bar (distance 1 - |correlation| <= 0.4) makes a group in which **every pair** is related (no chain: A like
+  B and B like C does not put A with C unless A is like C). The distance is rule 4's own measure (on the days of the
+  boxes the pair shares, >= 365 days; otherwise unrelated, distance 1), on windows 1-18. Three ways to fill one bet's
+  place: **K-med** the medoid (the member most correlated with the others: the most typical version of the bet;
+  no result read); **K-split** every member at an equal share of the bet's place (rule 5 counts the bet once, on the
+  union of its members' boxes); **K-best** the member with the best Sharpe on windows 1-18 (a choice by its own
+  result, as a reference; it also answers A37: is a variant better on 1-18 better on 19-32?). Also **G-best**: rule
+  4's greedy pass in order of the Sharpe on 1-18 (best first) instead of brief order.
+**Expected outcomes:**
+| # | Outcome | Meaning |
+|---|---|---|
+| O3a | brief order inside the random orders' middle 80 % on 19-32 | the timeline costs nothing measurable; an order-free tie-break replaces it at no cost |
+| O3b | brief order in the top or bottom 10 % | the timeline matters: it must be replaced by a rule with a reason |
+| O3c | a clustering (K-med or K-split) at or above T18 on 19-32, windows at least half | "one bet" defined order-free, by a standard method, with no loss: the clean replacement of rule 4 |
+| O3d | K-best / G-best above T18 on 19-32 with luck <= 5 % | the better-proven variant should be kept |
+My expectation: O3a, and O3c for K-med (about T18); K-best and G-best within noise (a book's Sharpe on one half says
+little of the other, as 2026-12-04).
+**Numbers** (`iter3_one_bet.py`, `iter3_output.txt`; 118 books admitted by rules 1-2 on 1-18; yearly at a 20 % fall
+whole / 1-18 / 19-32; windows of 19-32 beaten against T18):
+| Portfolio | Books (bets) | At a 20 % fall | Sharpe 19-32 | Beats T18 on 19-32 (luck) |
+|---|---|---|---|---|
+| T18, brief order | 19 | +45.2 / +87.5 / +21.0 % | 1.03 | |
+| 100 random orders: 10 % / median / 90 % | 18-21 | whole +44.5 / +50.3 / +60.3; 19-32 **+18.5 / +23.0 / +28.8 %** | 0.92 / 1.05 / 1.19 | median 8 of 14 |
+| G-best: rule 4 greedy, best Sharpe on 1-18 first | 19 | +46.9 / +110.1 / **+16.6 %** | 0.87 | 4 of 14 (97 %) |
+| G-worst (reference) | 20 | +39.3 / +57.8 / +19.7 % | 0.96 | 7 of 14 |
+| K-medoid, complete linkage | 26 (26) | +48.4 / +74.5 / +23.0 % | 1.04 | 8 of 14 (40 %) |
+| **K-split, complete linkage** | 118 (26) | **+56.0 / +88.6 / +23.2 %** | 1.06 | 7 of 14 (61 %) |
+| K-best, complete linkage | 26 (26) | +61.4 / +98.7 / +26.1 % | 1.15 | 8 of 14 (40 %) |
+| K-split, average linkage | 118 (19; largest 86) | +57.8 / +117.1 / +25.6 % | 1.13 | 10 of 14 (9 %) |
+| K-best, average linkage | 19 (19) | +67.3 / +129.8 / +28.3 % | 1.18 | 10 of 14 (9 %) |
+| K-split, single linkage (the chain of 2026-12-16) | 118 (11; largest 104) | +51.7 / +95.3 / +27.5 % | 1.34 | 9 of 14 (21 %) |
+Brief order's place among the 100 random orders: above 15 % of them on the whole period, 37 % on 1-18, 30 % on 19-32.
+Complete linkage: 26 bets, the largest 29 and 20 books (every pair inside related at >= 0.6).
+**Reading.**
+- **O3a: the timeline costs nothing measurable.** Brief order sits at the 30th percentile of random orders on
+  2022-2026, inside their middle 80 %. The objection to it is one of principle (the same books found in another order
+  give another portfolio), not of measured cost.
+- **The order alone moves the result by +-5 points on 2022-2026** (+18.5 % to +28.8 %, 10 to 90 %). This is the noise
+  floor of any rule that keeps one of a related set: a selection rule that moves the result by less is not
+  distinguishable from an arbitrary order.
+- **O3d does not hold: the variant better on 1-18 is not better on 19-32.** G-best is the best on 1-18 (+110 %) and
+  the worst on 19-32 (+16.6 %, 4 of 14). K-best's higher figures are inside the same noise. Topic 73 / A37 answered on
+  this pool: no.
+- **O3c holds for K-split (complete linkage):** order-free, every pair of a bet related, no chain, no result read; it
+  equals the median random order on 2022-2026 (+23.2 % against +23.0 %) and is above T18 on the whole period
+  (+56.0 % against +45.2 %). It is what "the expected value of keeping one at random" becomes when made a rule: all
+  members, sharing one place.
+**Step back.** *Which strategies* (iterations 2 and 3): every admission or tie-break rule lands inside the noise of
+an arbitrary order. The words not yet measured: **which weights**, and **the accepted fall** (where the risk is read).
+A practitioner, facing returns that do not carry from one period to the next (2026-12-04; G-best here) and risks
+that do (STRATEGY_TRAITS: exposure 0.97, share of the falls 0.84), stops estimating returns and allocates by risk.
+Next: weights by risk, on bets.
