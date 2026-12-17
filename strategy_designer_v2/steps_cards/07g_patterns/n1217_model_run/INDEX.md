@@ -3,3 +3,5 @@
 134-01.d1_rising-market-shock-next-day-premium_1d: 2 ideas (2 explorations)
 134-01_absolute-shock-next-day-premium_1d: 0 ideas, 1 discoveries (2 explorations)
 135-01_rising-market-shock-next-rise_1d: 1 ideas, 1 discoveries (2 explorations)
+136-01.d1_agitated-choppy-fall-rebound_1d: no ideas: About 60 cells were read across falls, rises, multi-day stretches, volatility, close location, weekday and the book's days, and none reaches t 2; the strongest patterns (F5, F6) repeat cells the map already holds, so no pattern stands out enough to propose.
+136-01_choppy-market-fall-rebound_1d: 1 ideas (2 explorations)

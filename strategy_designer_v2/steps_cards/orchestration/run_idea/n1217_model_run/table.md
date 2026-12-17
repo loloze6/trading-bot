@@ -12,23 +12,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01_absolute-shock-next-day-premium | - | plan | confirmed (+2.71) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.d: 134-01.d1_rising-market-shock-next-day-premium, 134-01.d2_choppy-market-shock-next-day-premium; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.30 | 13.6 |
 | 134-01.d1_rising-market-shock-next-day-premium | 134-01_absolute-shock-next-day-premium | plan | inconclusive (+2.17) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 134-01.d1.b1_shock-premium-more-coins; 7.g: 134-01.d1.g1_rising-market-up-shock-continuation, 134-01.d1.g2_choppy-market-down-shock-rebound | 1.32 | 13.8 |
 | 135-01_rising-market-shock-next-rise | - | plan | confirmed (+2.55) | profitable enough | not judged: the run serves no need | - | 7.g: 135-01.g2_rising-market-up-shock-follow | 0.90 | 34.2 |
+| 136-01_choppy-market-fall-rebound | - | plan | confirmed (+2.36) | not profitable enough (failed: Sharpe minus holding's Sharpe) | not judged: the run serves no need | - | 7.d: 136-01.d1_agitated-choppy-fall-rebound; 7.g: 136-01.g1_choppy-agitated-scaled-fall-rebound | 1.08 | 13.3 |
+| 136-01.d1_agitated-choppy-fall-rebound | 136-01_choppy-market-fall-rebound | plan | inconclusive (+1.91) | not profitable enough (failed: Sharpe minus holding's Sharpe) | not judged: the run serves no need | - | 7.b: 136-01.d1.b1_choppy-agitated-rebound-more-coins; 7.g: no ideas: About 60 cells were read across falls, rises, multi-day stretches, volatility, close location, weekday and the book's days, and none reaches t 2; the strongest patterns (F5, F6) repeat cells the map already holds, so no pattern stands out enough to propose. | 0.96 | 11.9 |
 
 ## Consumption
-8 ideas, 7.31 USD, 120.5 minutes in all.
+10 ideas, 9.36 USD, 145.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.87 | 4.1 |
-| step4_backtest | 0.00 | 76.1 |
-| step5_verdict | 1.39 | 4.7 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 1.04 | 4.8 |
+| step4_backtest | 0.00 | 95.6 |
+| step5_verdict | 1.81 | 6.2 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 2.31 | 5.4 |
+| step7_7.g | 3.13 | 7.1 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 0.55 | 1.2 |
+| step7_7.d | 0.93 | 2.2 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.c | 1.25 | 3.3 |
-| step7_7.b | 0.95 | 2.4 |
-| similarity_check | 0.00 | 0.3 |
+| step7_7.b | 1.20 | 3.0 |
+| similarity_check | 0.00 | 0.4 |
 | common_record | 0.00 | 18.1 |
 | portfolio_update | 0.00 | 4.1 |

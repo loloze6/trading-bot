@@ -5,3 +5,5 @@
 134-01.d1_rising-market-shock-next-day-premium_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01_absolute-shock-next-day-premium_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 135-01_rising-market-shock-next-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+136-01.d1_agitated-choppy-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+136-01_choppy-market-fall-rebound_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)

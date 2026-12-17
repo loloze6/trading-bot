@@ -5,3 +5,5 @@
 134-01.d1_rising-market-shock-next-day-premium_1d: not profitable enough [Sharpe 0.7135; Sharpe minus holding's Sharpe -0.3147; Calmar 0.5403]
 134-01_absolute-shock-next-day-premium_1d: not profitable enough [Sharpe 0.98; Sharpe minus holding's Sharpe 0.006652; Calmar 0.7385]
 135-01_rising-market-shock-next-rise_1d: profitable enough [Sharpe 1.131; Sharpe minus holding's Sharpe 0.1032; Calmar 0.9139]
+136-01.d1_agitated-choppy-fall-rebound_1d: not profitable enough [Sharpe 1.105; Sharpe minus holding's Sharpe -0.08792; Calmar 0.8507]
+136-01_choppy-market-fall-rebound_1d: not profitable enough [Sharpe 0.8297; Sharpe minus holding's Sharpe -0.007916; Calmar 0.827]
