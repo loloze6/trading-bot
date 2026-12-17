@@ -93,10 +93,35 @@ def read_candles(coin, interval, fetch_interval, start_day, end_day):
 
 # ---- one start ---------------------------------------------------------------------------------------------------
 class Slot:
-    """What an instance needs: its strategy, its coin, the size of the candles it is fed, its folder, its candles."""
+    """What an instance needs: its strategy, its coin, the size of the candles it is fed, its folder, its candles,
+    and, for a strategy that reads the market, its market rows (market_rows; None otherwise)."""
 
-    def __init__(self, strategy, coin, fetch, out_dir, rows):
+    def __init__(self, strategy, coin, fetch, out_dir, rows, feeds=None):
         self.strategy, self.coin, self.fetch, self.out_dir, self.rows = strategy, coin, fetch, Path(out_dir), rows
+        self.feeds = feeds
+
+
+# ---- the market's rows (data/market.py) ----------------------------------------------------------------------------
+def reads_market(strategy) -> bool:
+    """Whether a strategy reads one of the market's columns (its components' consumes_feeds)."""
+    from data.feed_registry import MARKET_FEEDS
+    from strategies.main_strategy import AdvancedStrategy
+    return bool(set(AdvancedStrategy(config_path=str(strategy.config)).required_feeds) & set(MARKET_FEEDS))
+
+
+def market_coins():
+    """The market's coins (config/market.yaml), as the run's coins are named (e.g. BTCUSD)."""
+    from data.market import load_market
+    return list(load_market().symbols)
+
+
+def market_rows(coin, interval, rows_of, start, end):
+    """The market's columns for `coin` at the bar `interval`, from start's bar to end: the backtest's own
+    computation (data/market.market_frame) on the completed candles the run holds (`rows_of(symbol)`: a coin's
+    candles, or None when it has none). Rows are given to an instance only once their bar has ended (Fed.advance).
+    Why this can't leak: each row is built from candles of its bar and earlier only (data/market.py)."""
+    from data.market import market_frame
+    return market_frame(coin, start, end, interval, "kraken", rows_of=rows_of)
 
 
 class Fed:
@@ -104,6 +129,7 @@ class Fed:
 
     def __init__(self, slot, cutoff):
         self.strategy, self.coin, self.rows, self.k = slot.strategy, slot.coin, slot.rows, 0
+        self.feeds, self.f = slot.feeds, 0
         self.inst = Instance(slot.strategy, slot.coin, slot.fetch, cutoff, slot.out_dir)
 
     units = property(lambda self: self.inst.units)
@@ -115,7 +141,12 @@ class Fed:
         if n <= self.k:
             return None
         part = self.rows.iloc[self.k:n]
-        self.inst.feed(part.drop(columns="_end"))
+        feed_rows = None
+        if self.feeds is not None:            # the market rows of the bars that have ended by h, not pushed yet
+            ends = self.feeds["timestamp"] + datetime.timedelta(seconds=self.strategy.interval)
+            m = int(ends.searchsorted(h, side="right"))
+            feed_rows, self.f = self.feeds.iloc[self.f:m], max(self.f, m)
+        self.inst.feed(part.drop(columns="_end"), feed_rows)
         self.k = n
         return part.iloc[-1]
 
@@ -194,8 +225,9 @@ class Start:
         self.slots, self.instances = [], []
         self.marks, self.mark_time, self.scales = {}, {}, {}
         required = {s.name: AdvancedStrategy(config_path=str(s.config)).required_bars for s in self.p.strategies}
-        refusals, cache = [], {}
+        refusals, cache, market = [], {}, {}
         for s in self.p.strategies:
+            reads = reads_market(s)
             for c in self.p.coins:
                 fetch = s.interval if bars == "own" else 3600
                 key = (c, s.interval, fetch, warmup_start(self.cutoff, required[s.name], s.interval))
@@ -205,7 +237,18 @@ class Start:
                 except Exception as e:   # a missing file or coverage: listed, the run refused below
                     refusals.append(f"{s.name} on {c}: {e}")
                     continue
-                self.slots.append(Slot(s, c, fetch, self.dir / "records" / s.name / c, cache[key]))
+                feeds = None
+                if reads:                # the market's rows over the slot's candles, from the market coins' candles
+                    def rows_of(m, iv=s.interval, fetch=fetch, day=key[3]):
+                        if (m, iv, fetch, day) not in market:
+                            try:
+                                market[(m, iv, fetch, day)] = candles(m, iv, fetch, day)
+                            except Exception:   # a market coin with no candles then: it does not count
+                                market[(m, iv, fetch, day)] = None
+                        return market[(m, iv, fetch, day)]
+                    feeds = market_rows(c, s.interval, lambda m: cache[key] if m == c else rows_of(m), key[3],
+                                        cache[key]["_end"].iloc[-1])
+                self.slots.append(Slot(s, c, fetch, self.dir / "records" / s.name / c, cache[key], feeds))
         if refusals:
             raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
         self.required = {f"{sl.strategy.name}/{sl.coin}": required[sl.strategy.name] for sl in self.slots}
@@ -377,7 +420,8 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
     first_day = min(warmup_start(cutoff, AdvancedStrategy(config_path=str(s.config)).required_bars, s.interval)
                     for s in p.strategies)
     hourly = {}
-    for c in p.coins:
+    extra = [m for m in market_coins() if m not in p.coins] if any(reads_market(s) for s in p.strategies) else []
+    for c in list(p.coins) + extra:     # the market's other coins only when a strategy reads the market
         rows = kraken.fetch_completed_candles(exchange, c, 3600, pd.Timestamp(first_day), end)
         rows.to_csv(session / "candles" / f"{c}.csv", index=False, date_format="%Y-%m-%d %H:%M:%S")
         hourly[c] = rows

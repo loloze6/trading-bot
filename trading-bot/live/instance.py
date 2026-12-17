@@ -10,7 +10,12 @@ coin (at its own bar size, or hourly candles it builds its bar from) through the
 What the portfolio reads from it after each of its decided bars: the coins its record holds (its allocation x its
 value / the bar's close: constant until its next trade) and its record's value.
 
-Why this cannot leak: it is fed only candles whose whole period has passed; a bar is decided once all of it is in.
+A strategy that reads the market's columns (data/market.py) is also given, before each bar it decides, that bar's
+market row, computed by the run from the market coins' completed candles (live/portfolio_run.py, market_rows) and
+attached by its DataManager through the backtest's feed transform and causality guard.
+
+Why this cannot leak: it is fed only candles whose whole period has passed; a bar is decided once all of it is in; a
+market row is pushed only once its bar has ended.
 """
 from __future__ import annotations
 
@@ -24,6 +29,7 @@ from config.settings import ConfigManager
 from core.launcher import DEFAULT_INITIAL_BALANCE, build_risk_and_forecast_managers, default_gap_policy
 from core.trading_bot import TradingBot
 from data.data_manager import DataManager
+from data.feed_registry import BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_REGISTRY, FEED_WINDOW_SECONDS
 from execution.execution_handler import MockExecutionHandler
 from execution.portfolio_info import MockPortfolioInfo, PortfolioStateTracker
 from performance.metrics import EnhancedPerformanceTracker
@@ -82,6 +88,15 @@ class Instance:
         )
         self.data_manager.candle_builder.candle_completion_callback = self._on_bar
         self.units, self.value, self.close, self.decided = 0.0, RECORD_START, None, False
+        # The feeds its strategy reads (only the market's columns are accepted live: live/portfolio.py), registered
+        # as BacktestEngine.load_data registers them; their rows are pushed by the run (feed()).
+        needed = self.parts["strategy"].required_feeds
+        self.feeds = [n for n in FEED_REGISTRY if n in needed]   # in the registry's order, as the engine registers them
+        for name in self.feeds:
+            window = FEED_WINDOW_SECONDS[name]
+            self.data_manager.register_feed(
+                name=name, fetcher=None, window_seconds=strategy.interval if window == BAR else window,
+                agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True)
 
     @property
     def required_bars(self) -> int:
@@ -102,9 +117,14 @@ class Instance:
         self.units = float(state["postRebalance_current_allocation"]) * self.value / self.close
         self.decided = True
 
-    def feed(self, rows: pd.DataFrame) -> int:
-        """Completed candles, in time order; the bars they close are decided inside."""
+    def feed(self, rows: pd.DataFrame, feed_rows: pd.DataFrame = None) -> int:
+        """Completed candles, in time order; the bars they close are decided inside. `feed_rows`: the rows of the
+        feeds its strategy reads (timestamp = a bar's start, one column per feed) for the bars these candles close,
+        pushed first, so a bar's values are there when it is decided."""
         self.decided = False
+        if feed_rows is not None and len(feed_rows):
+            for name in self.feeds:
+                self.data_manager.push_feed_rows(name, feed_rows)
         return self.data_manager.ingest_completed_rows(self.coin, rows) if len(rows) else 0
 
     def stop(self):

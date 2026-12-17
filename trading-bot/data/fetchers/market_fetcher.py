@@ -37,11 +37,14 @@ class MarketFetcher(BaseFetcher):
     """The market's columns for each symbol, on the run's bar (see the module's docstring)."""
 
     def __init__(self, start_date, end_date, symbols, exchange: str, bar_seconds=None,
-                 localStorage: bool = False, data_dir: str = "data"):
+                 localStorage: bool = False, data_dir: str = "data", rows_of=None):
+        """`rows_of` (symbol -> completed candles, or None): the coins' candles when they are not the local files
+        (the live proof's replay of a session's recorded candles: live/proof/portfolio_proof.py); None: the files."""
         super().__init__(start_date=start_date, end_date=end_date, symbols=symbols,
                          interval_seconds=bar_seconds or 0, localStorage=localStorage, data_dir=data_dir)
         self.exchange_id = exchange
         self.bar_seconds = None if bar_seconds is None else int(bar_seconds)
+        self.rows_of = rows_of
 
     def cache_key(self, symbol: str) -> str:
         """Named for the logs and errors only: the market is never stored."""
@@ -62,13 +65,15 @@ class MarketFetcher(BaseFetcher):
         for symbol in self.symbols:
             key = (symbol, str(self.start_date), str(self.end_date), self.bar_seconds, self.exchange_id,
                    str(self.data_dir))
-            frame = _LAST.pop(key, None)
+            frame = _LAST.pop(key, None) if self.rows_of is None else None
             if frame is None:
                 frame = market.market_frame(symbol, self.start_date, self.end_date, self.bar_seconds, self.exchange_id,
-                                     self.data_dir)
-            _LAST[key] = frame
-            while len(_LAST) > _LAST_SIZE:
-                _LAST.popitem(last=False)
+                                            market.DATA_DIR if self.rows_of is not None else self.data_dir,
+                                            rows_of=self.rows_of)
+            if self.rows_of is None:
+                _LAST[key] = frame
+                while len(_LAST) > _LAST_SIZE:
+                    _LAST.popitem(last=False)
             self.data_cache[symbol] = frame[["timestamp", *market.MARKET_COLUMNS]]
             logger.info(f"[MarketFetcher] {symbol}: {len(frame)} bars, market from "
                         f"{int(frame['market_coins'].max()) if len(frame) else 0} coins at most")
