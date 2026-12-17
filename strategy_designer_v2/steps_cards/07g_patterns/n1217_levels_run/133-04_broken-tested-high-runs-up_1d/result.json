@@ -1,0 +1,37 @@
+{
+  "line": "7.g",
+  "backtest": "133-04_broken-tested-high-runs-up_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4204721,
+  "findings": {
+    "F1": "The tested high-break failed, and it does not grow with the touch count. Breaks up through swing highs earn more after 1 touch (+1.55 % excess over 5 days, t 1.33, 409 cases) than after 4 or more touches (\u22120.13 %, t \u22120.04, 32 cases). Step 5's touch-count slope is \u22122.0e-06 and its size is 0.040 of a usual move (t 0.78, 463 days). So the brief's \"more tests, stronger break\" grading is not in these bars.",
+    "F2": "In a falling calm market, a close below a past 90-day swing low is followed by a 5-day excess return of \u22122.74 % (t \u22123.61, 126 non-overlapping cases). That is the strongest single cell found in two rounds. It is about twice the regime's own grid mean of \u22121.43 % (t \u22122.11, 291 cases), so the break adds to the regime's weakness rather than only repeating it.",
+    "F3": "The touch count does not grade this either. Within those falling calm down-breaks, levels with 3 or more touches give \u22121.73 % (t \u22121.11, 33 cases) and levels with fewer give \u22123.10 % (t \u22123.56, 93 cases).",
+    "F4": "In falling calm, the lowest fifth of 5-day past returns is followed by \u22124.03 % excess (t \u22122.40). This is momentum on the downside in the same regime as F2.",
+    "F5": "In falling calm, breaks up through swing highs also end lower (\u22122.67 %, t \u22122.76, 71 cases). This is the relief-rally fade the regime map already holds (074-01.b1.g2 and 070-01 family), so it is not a new idea here.",
+    "F6": "No other angle stands out against the number of cells read, so I treat them as chance:"
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, calm market, when a coin closes below a low it had bounced from within the past 90 days, it keeps falling over the next 5 days, and the further the close sits below that low, the larger the further fall.",
+      "consequence": "A trader in a calm downtrend would sell a close through a past low rather than buy it back, sizing with how far the close has cleared the level.",
+      "name": "calm downtrend low break continues",
+      "from": "F2, F3, F4",
+      "side": "short",
+      "regime": "falling calm",
+      "theme": "on",
+      "refs": [
+        "F2",
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-04.g1_calm-downtrend-low-break-continues"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

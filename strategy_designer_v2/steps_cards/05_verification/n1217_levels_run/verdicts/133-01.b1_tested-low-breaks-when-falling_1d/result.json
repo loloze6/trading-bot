@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9958217270194986,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual 5-bar move (return minus coin drift, short direction)",
+    "value": 0.0057269762435646875,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.0519955731883939
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and supporting check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper minus lower half (median |forecast|) mean unusual move, Welch t >= 1",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 272,
+    "cases": 333
+  },
+  "decided_by": "The t of the mean short-side unusual move lies between -2 and 2.",
+  "reading": "The tests cluster count is not recorded, so it is recomputed from lows (swing low = low under the 2 bars before and not above the 2 after, confirmed 2 bars later, within the last 90 bars; >=3 within 1.5 % of the nearest low under the close or of the close), trusting the detector's regime where the window lacks 90 bars of history; cases are short bets of >=2 forecast points, first per 5-bar grid cell; the plan's 30-distinct-case-days minimum is applied as 'not observable'; the supporting split puts cases with |forecast| above the median in the upper half and the rest in the lower half; the t clusters deviations by UTC day with a G/(G-1) correction.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 718,
+    "in_regime": 718,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.052 (not below 1), 272 cases (30 needed)",
+    "t_in_idea_direction": 1.0519955731883939,
+    "cases": 272
+  }
+}

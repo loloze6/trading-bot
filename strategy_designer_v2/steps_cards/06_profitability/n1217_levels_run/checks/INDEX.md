@@ -1,4 +1,6 @@
+133-01.b1_tested-low-breaks-when-falling_1d: not profitable enough [Sharpe -0.2254; Sharpe minus holding's Sharpe -0.5426; Calmar -0.1419]
 133-01_much-tested-low-gives-way_1d: not profitable enough [Sharpe -0.4764; Sharpe minus holding's Sharpe -1.372; Calmar -0.1468]
 133-02_much-tested-high-gives-way_1d: not profitable enough [Sharpe 0.4042; Sharpe minus holding's Sharpe -0.4909; Calmar 0.2194]
+133-03.b1_broken-tested-low-more-coins_1d: not profitable enough [Sharpe -0.1473; Sharpe minus holding's Sharpe -1.042; Calmar -0.08162]
 133-03_broken-tested-low-runs-down_1d: not profitable enough [Sharpe -0.2867; Sharpe minus holding's Sharpe -1.182; Calmar -0.09768]
 133-04_broken-tested-high-runs-up_1d: not profitable enough [Sharpe 0.6569; Sharpe minus holding's Sharpe -0.2382; Calmar 0.4158]

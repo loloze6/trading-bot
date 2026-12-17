@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move, short direction, per case",
+    "value": 0.006291652008712455,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.817519225209915
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 over >= 30 cases and >= 20 days, slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of unusual move on |forecast|",
+    "value": 0.0011003262323426534,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1036,
+    "distinct days": 731
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation bars are read as the detector's regime 'trending' (its rule is touches >= 3; the detector's count is not recorded) with a recorded positive broken_low raw value (a swing-low level above the close), on the short side; a case is the first short bet (forecast magnitude rising >= 2 points from its lowest level since the last bet) in each 5-bar grid cell from each window's first row, its 5-bar return dropped if it leaves the window; the day-clustered t uses per-day summed deviations with a D/(D-1) correction; the slope is the OLS slope of the unusual move on |forecast| at the signal bar.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.818 (not below 1), 1036 cases (30 needed)",
+    "t_in_idea_direction": 1.817519225209915,
+    "cases": 1036
+  }
+}
