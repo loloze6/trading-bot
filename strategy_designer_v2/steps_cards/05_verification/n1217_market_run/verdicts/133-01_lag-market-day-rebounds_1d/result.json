@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 3-day return on forecast, over forecast>0 grid cases",
+    "value": 0.00021117919371220774,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 0.7689823437855231
+    },
+    "threshold": "confirm: slope t >= 2 with mean excess > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-day return over cases > 0",
+    "value": 3.349472551381497e-05,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with forecast > 0": 5432,
+    "distinct days": 1182
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2 (or undefined). No effect (common/verdicts.md): t in the idea's direction +0.769 (below 1), 5432 cases (30 needed).",
+  "reading": "Cases are forecast>0 bars at positions 0,3,6,... of each window with a 3-bar return inside the window; the coin's mean 3-day return is taken on the same non-overlapping grid over all its windows; 'cases of one day summed together' is read as a day-clustered standard error of the OLS slope (residual x centred-forecast scores summed per UTC day, CR1 correction).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.769 (below 1), 5432 cases (30 needed)",
+    "t_in_idea_direction": 0.7689823437855231,
+    "cases": 5432
+  }
+}
