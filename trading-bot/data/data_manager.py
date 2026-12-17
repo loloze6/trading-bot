@@ -273,11 +273,45 @@ class AuxFeedConfig:
     fetcher:        BaseFetcher
     column:         str
     window_seconds: float
-    agg:            str = "last"          # 'last' | 'mean' | 'sum'
+    agg:            str = "last"          # 'last' | 'mean' | 'sum' | 'accrue' (accrue_on_grid)
     fill:           str = "none"          # 'none' | 'carry_forward' (CUL-355)
     delay_seconds:  float = 0.0           # publication delay (CUL-356)
     live_value:     Optional[float] = None  # live: not set yet (no live aux feeds)
     required:       bool = False          # see AuxFeedRequiredError
+
+
+def accrue_on_grid(feed_data: pd.DataFrame, name: str, unit_seconds: float, bar_seconds: int) -> pd.DataFrame:
+    """A feed of rates that ACCRUE (the funding rate) on the bar grid: the bar [T, T + bar) gets the sum of the rates
+    in force during it, each weighted by the share of its own period it held there (2026-12-17, the data map; the
+    funding run found a daily bar carrying only the day's last hourly rate).
+
+    A row's rate is per `unit_seconds` (the feed fetcher's interval: one hour on Kraken Futures) and is in force from
+    its stamp to the next row's stamp (the last row: for one unit). So an hourly bar gets its own hour's rate (one row,
+    weight 1: the value the bar had before), a daily bar the day's 24 rates summed (the day's funding), and a declared
+    stand-in's 8-hour rows (stored per hour) count 8 hours each. The same rule as the cost
+    (feed_registry.FundingAccrual). One row per bucket touched, stamped at the bucket's start, on the epoch grid.
+
+    WHY THIS CAN'T LEAK: a rate is published at its stamp; the bar [T, T + bar) sums only rates in force before its
+    close (a row stamped at the close itself starts the next bar); the causality guard then attaches the bucket
+    stamped T to the bar closing at T + bar."""
+    import numpy as np
+    x = feed_data[["timestamp", name]].dropna(subset=[name]).sort_values("timestamp")
+    if x.empty:
+        return pd.DataFrame({"timestamp": pd.Series(dtype="datetime64[ns]"), name: pd.Series(dtype=float)})
+    s = pd.to_datetime(x["timestamp"]).astype("int64").to_numpy()
+    rates = x[name].astype(float).to_numpy()
+    unit = int(round(unit_seconds * 1e9))
+    bar = int(bar_seconds) * 10**9
+    e = np.r_[s[1:], s[-1] + unit]                          # each row in force until the next row
+    b0, b1 = s // bar, (e - 1) // bar                       # the first and last bucket each row touches
+    n = (b1 - b0 + 1).astype(np.int64)
+    idx = np.repeat(np.arange(len(s)), n)
+    bucket = np.repeat(b0, n) + (np.arange(int(n.sum())) - np.repeat(np.cumsum(n) - n, n))
+    lo = np.maximum(s[idx], bucket * bar)
+    hi = np.minimum(e[idx], (bucket + 1) * bar)
+    amount = rates[idx] * ((hi - lo) / unit)
+    out = pd.Series(amount).groupby(bucket).sum()
+    return pd.DataFrame({"timestamp": pd.to_datetime(out.index.to_numpy() * bar), name: out.to_numpy()})
 
 
 class AuxFeedCausalityError(RuntimeError):
@@ -908,8 +942,8 @@ class DataManager:
         Must be called before initialize() (backtest). Live runs do not
         support aux feeds yet (live/portfolio.py refuses a strategy needing one).
         """
-        if agg not in ("last", "mean", "sum"):
-            raise ValueError(f"agg must be 'last', 'mean', or 'sum' — got '{agg}'")
+        if agg not in ("last", "mean", "sum", "accrue"):
+            raise ValueError(f"agg must be 'last', 'mean', 'sum' or 'accrue' — got '{agg}'")
         if fill not in ("none", "carry_forward"):
             raise ValueError(f"fill must be 'none' or 'carry_forward' — got '{fill}'")
         if not isinstance(delay_seconds, (int, float)) or isinstance(delay_seconds, bool) \
@@ -1183,13 +1217,17 @@ class DataManager:
         if feed.delay_seconds:
             feed_data = feed_data.assign(
                 timestamp=feed_data["timestamp"] + datetime.timedelta(seconds=feed.delay_seconds))
-        feed_data = (
-            feed_data
-            .set_index("timestamp")
-            .resample(f"{self.interval_seconds}s", origin="epoch")
-            .agg({name: feed.agg})
-            .reset_index()
-        )
+        if feed.agg == "accrue":
+            feed_data = accrue_on_grid(feed_data, name, float(getattr(feed.fetcher, "interval_seconds", 3600)),
+                                       self.interval_seconds)
+        else:
+            feed_data = (
+                feed_data
+                .set_index("timestamp")
+                .resample(f"{self.interval_seconds}s", origin="epoch")
+                .agg({name: feed.agg})
+                .reset_index()
+            )
         # CUL-355: an empty bucket is a NaN row after the resample. A
         # level feed ('carry_forward') gets the last known value instead,
         # for as long as no new reading arrives (no age limit, operator

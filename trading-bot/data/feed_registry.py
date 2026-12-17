@@ -251,7 +251,7 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 # declared per feed like FEED_WINDOW_SECONDS (one entry per feed name in both
 # registries; a missing entry is a KeyError at registration: deny by default).
 #   FEED_AGG  -- how several readings inside ONE bar combine ('last' | 'mean' |
-#                'sum', DataManager.register_feed's `agg`).
+#                'sum' | 'accrue', DataManager.register_feed's `agg`).
 #   FEED_FILL -- what a bar with NO new reading gets:
 #     'carry_forward' -- the last known value, for as long as no new reading
 #                        arrives. For a LEVEL that stays true until it changes
@@ -265,7 +265,10 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 #   With 'carry_forward' a gap in the middle of the feed (a missing print)
 #   is filled with the last value too -- no age limit (operator 2026-09-30).
 # ---------------------------------------------------------------------------
-FEED_AGG = {'funding_rate': 'last', 'fear_greed': 'last'}
+# 'accrue' (2026-12-17): a rate that accrues (the funding rate) is summed over the bar, each rate weighted by the
+# hours it held there (DataManager.accrue_on_grid; the same rule as the cost, FundingAccrual): an hourly bar keeps its
+# hour's rate, a daily bar gets the day's funding (before: the day's last hourly rate only).
+FEED_AGG = {'funding_rate': 'accrue', 'fear_greed': 'last'}
 FEED_AGG.update({name: 'last' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'last' keeps it as it is
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes

@@ -270,7 +270,9 @@ BTCUSDT 2019-09-10, ETHUSDT 2019-11-27 (`campaign_data_policy.yaml:26-27`).
 The funding a backtest on the Kraken venue reads (feed `funding_rate`: `data/feed_registry.py` routes `kraken` to
 `krakenfutures`), one file per coin with a Kraken daily bar file (48 on 2026-12-17). Columns `timestamp,
 funding_rate, mark_price` (mark price empty). **`funding_rate` is a rate per hour**, as a share of the position:
-positive, longs pay shorts. Written by `tools/capture_krakenfutures_funding.py --all --lookback-days 400
+positive, longs pay shorts. **On a bar, the engine gives the funding paid over the bar** (2026-12-17: the rates in
+force during it summed, each weighted by its hours there; `data/data_manager.py` `accrue_on_grid`): an hour's rate on
+1h bars, the day's funding on 1d bars. Written by `tools/capture_krakenfutures_funding.py --all --lookback-days 400
 --stand-in binance`; append-only (rows already here never change). Two sources, each range recorded in
 `coverage.yaml` with its source:
 - **Kraken Futures' own hourly rates** (`relativeFundingRate`, through ccxt), from the first hour its API still

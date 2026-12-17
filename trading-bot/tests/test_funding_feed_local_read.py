@@ -166,14 +166,18 @@ def test_no_lookahead_a_rate_is_read_from_the_next_bar_and_a_cut_changes_nothing
     _, cut, _ = _replay(tmp_path / "b", cut_dir)
     file = pd.read_csv(full_dir / FILE, parse_dates=["timestamp"])
     full["timestamp"] = pd.to_datetime(full["timestamp"])
-    # A bar stamped T covers [T, T + 1 h) and decides at its close, T + 1 h: it carries the last rate stamped before its
-    # close (here the one stamped T + 30 min, known 30 min before the decision), never a rate stamped at or after the
-    # close (the one stamped T + 1 h 30 min).
+    # A bar stamped T covers [T, T + 1 h) and decides at its close, T + 1 h. A funding rate accrues (2026-12-17,
+    # FEED_AGG 'accrue'): the bar carries the rates in force during it, each weighted by the share of its hour it held
+    # there (here the rows stamped T - 30 min and T + 30 min, half each), never a rate stamped at or after the close.
     for _, row in full.iloc[60:70].iterrows():
-        close = row["timestamp"] + pd.Timedelta(hours=1)
-        expected = file[file["timestamp"] < close]["funding_rate"].iloc[-1]
+        start = row["timestamp"]
+        close = start + pd.Timedelta(hours=1)
+        s = file["timestamp"].tolist() + [file["timestamp"].iloc[-1] + pd.Timedelta(hours=1)]
+        expected = sum(r * max(0.0, (min(s[k + 1], close) - max(s[k], start)) / pd.Timedelta(hours=1))
+                       for k, r in enumerate(file["funding_rate"]) if s[k] < close)
         after = file[file["timestamp"] >= close]["funding_rate"].iloc[0]
-        assert row["funding_rate"] == pytest.approx(expected) and expected != after
+        assert row["funding_rate"] == pytest.approx(expected)
+        assert row["funding_rate"] != pytest.approx(after)
     # Cutting the file after D changes nothing before D: the funding values and the strategy's forecasts.
     before = pd.to_datetime(cut["timestamp"]) < day
     cols = [c for c in full.columns if c == "funding_rate" or "forecast" in c.lower()]

@@ -444,6 +444,28 @@ The Binance row of the catalogue now says its feed is not provided and names thi
 branch), the same 4 v8 strategies x 2 windows give the same files (the only key apart: `feeds.dropped`, the change
 itself); the funding-reading config was refused there (`FeedRequirementError`: the venue dropped the feed) and runs here.
 
+## The funding a bar reads: summed over the bar (07:15 to 07:40; a defect found by the funding run)
+**Found by** the designer's funding run (`n1217_funding_run`: 6 of its first 7 ideas stopped at step 3): on daily bars
+the funding feed carried only each day's **last hourly rate** (FEED_AGG 'last'), so no plan could read a day's funding
+paid. **The rule, for any feed of a rate that accrues, any bar size:** a bar [T, T + bar) reads the rates in force
+during it, summed, each weighted by the share of its period it held there (`data/data_manager.py` `accrue_on_grid`,
+FEED_AGG `'accrue'`; the same rule as funding as a cost). A rate stamped at the bar's close belongs to the next bar
+(the same choice as the cost). So an hourly bar keeps its hour's rate (one row, weight 1: unchanged), a daily bar reads
+the day's funding, a stand-in's 8-hour rows count 8 hours each.
+**Why this can't leak:** a rate is published at its stamp; a bar sums only rates in force before its close.
+**Proofs:** on BTC's real file, the hourly values equal the file's rows exactly on Kraken's own 8,397 hours, and each
+day's value equals the sum of its 24 hourly values (to 1e-18, 2,543 days); a test of the rule (hourly unchanged, the
+day = its hours, the stand-in day = its three 8-hour rates, the row at the close goes to the next bar, a 4-hour bar
+takes 4 of a stand-in row's 8 hours); the no-lookahead test rewritten to the rule (a bar between two off-hour rows
+holds half of each; nothing stamped at or after its close). Same files: the 4 v8 strategies x 2 windows against
+`2607662b9f0`; **a strategy reading funding on 1h bars: identical files** (BTC, 2021-01 and 2023-01); on 1d bars it
+changes, as intended. `FundingRateComponent`: `period` N is now the mean of N bars' funding; measured (12 portfolio
+coins, 2020-2026, bp, before its sign flip): 1h median +0.13 (5th to 95th percentile -0.23 to +0.69), 1d median +2.5
+(-4.3 to +16.0), written in its catalogue row so step 3 sets thresholds the measure reaches.
+**Noted from the run, nothing fixed tonight:** its 12 research coins hold 6 of the 10 poor-proxy coins (their funding
+before 2025-12-10 is Binance's, a poor stand-in: the map's table); 2 ideas were untestable because their outcome is the
+coin against the market (session 3's topic 76).
+
 ## What failed, what was skipped
 - **Failed and fixed during the night:** the full source check hung on one host (FRED answered Python's client in over
   45 s; fetched with curl instead, in parallel); the capture tool's first run used a 366-day window and missed 6 days of

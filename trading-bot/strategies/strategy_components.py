@@ -1002,15 +1002,18 @@ class FundingRateComponent(SubStrategyComponent):
     the funding rate in basis points, sign flipped (contrarian: negative when longs pay). `period` 1 (the default) is
     the latest funding print, the original output, unchanged. A larger `period` is the average rate over the last
     `period` bars (setting added 2026-12-17, the data map: the same measure over a window, components card rule 1):
-    on 1h bars `period` 24 is the average hourly rate a position paid over the last day; on 1d bars each row carries the
-    day's last rate, so `period` 7 is the mean of the last 7 days' closing rates. No threshold and no scaling_factor:
+    a bar's row is the funding paid over the bar (FEED_AGG 'accrue', 2026-12-17: the rates in force during it summed),
+    so on 1h bars `period` 24 is the average hourly rate a position paid over the last day, and on 1d bars `period` 1
+    is the day's funding and `period` 7 the mean daily funding of the last week (before 2026-12-17 a 1d row carried
+    only the day's last hourly rate). Measured (12 portfolio coins, 2020-2026, before the sign flip, bp): 1h median
+    +0.13 (5th to 95th percentile -0.23 to +0.69); 1d median +2.5 (-4.3 to +16.0). No threshold and no scaling_factor:
     natural units, the config's transforms scale it (`negate` gives the carry reading: positive when longs pay).
-    Units: basis points of the feed's rate. On the Kraken venue (the workflow's) the feed is
+    Units: basis points of the funding paid over one bar. On the Kraken venue (the workflow's) the feed is
     local_data/krakenfutures_<SYMBOL>_funding_1h.csv, a rate per hour (a usual 0.01 % per 8 h reads 0.125 bp); before
     Kraken's own history the rows are Binance's, converted to the same unit (local_data/README.md 3.3b).
 
-    Data: 'funding_rate', merged by DataManager with fill 'carry_forward'
-    (CUL-355), so every bar carries the latest print known at or before it.
+    Data: 'funding_rate', merged by DataManager (agg 'accrue', fill 'carry_forward'): every bar carries the funding
+    paid over it, from rates known before its close.
     No lookahead: a print is never attached before its own timestamp. A
     missing column, None or NaN among the rows read gives NaN (a data gap -- never a fabricated
     0.0, which would read as a real "no funding" print).

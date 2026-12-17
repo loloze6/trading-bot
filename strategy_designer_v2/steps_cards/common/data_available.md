@@ -27,7 +27,7 @@ reaches the steps with no other edit; a branch adds its row here.
 | price | each bar's open, high, low and close of the coin it trades | |
 | volume | each bar's traded volume of the coin, and the number of trades in the bar (so the average size of a trade) | who traded (no trade one by one, no trader's identity) |
 | trades and the order book | the coin's perpetual future on the venue, each day: the volume takers bought and the volume they sold (daily bars) | the order book; buying against selling within a day |
-| derivatives | the coin's perpetual future on the venue: its funding rate each hour, the contracts open at each day's end, the volume liquidated each day | the futures' premium over spot (basis); options |
+| derivatives | the coin's perpetual future on the venue: its funding paid over each bar (each hour, or a day's on daily bars), the contracts open at each day's end, the volume liquidated each day | the futures' premium over spot (basis); options |
 | on-chain | what the coin's own blockchain records | |
 | sentiment and news | the market's mood: the Fear and Greed index, one value a day, read the day after | the news |
 | macro and other markets | the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins; the S&P 500 and the VIX at each day's close, read the next trading day | another single coin's own bars (one coin leading another, a spread between two coins) |
@@ -70,7 +70,7 @@ before them, Binance's (a declared stand-in, per hour) from each contract's list
 | market_return | macro and other markets | the market's move over the bar (other coins' moves), built by the bot from the coins' files |
 | market_coins | macro and other markets | how many coins the market counts at the bar |
 | coin_rank | macro and other markets | the coin's place among the other coins over the bar |
-| funding_rate | derivatives | the perpetual's funding rate per hour, a feed read from `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` on the Kraken venue (2026-12-17) |
+| funding_rate | derivatives | the perpetual's funding paid over the bar (its hourly rates summed over the bar: an hour's rate on 1h bars, the day's funding on 1d bars), a feed read from `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` on the Kraken venue (2026-12-17) |
 | taker_buy_volume | none: fetched, not yet usable | readable by a backtest, not counted as provided (the data map's checklist, 2026-12-17): no known live source (Binance's API refuses this machine) and another market's flow (Binance spot: median correlation 0.10 with the venue's own). The volume bought by takers (the aggressor side) per day on the coin's Binance spot pair, a feed read from `local_data/binance_<PAIR>_taker_1d.csv` (2026-12-17; daily bars only) |
 | taker_total_volume | none: fetched, not yet usable | the whole volume per day on the same pair, the same feed's second column (as `taker_buy_volume`) |
 | perp_buy_volume | trades and the order book | the takers' buying volume per day on the coin's Kraken Futures perpetual, a feed read from `local_data/krakenfutures_<SYMBOL>_analytics_1d.csv` (2026-12-17; daily bars only) |
