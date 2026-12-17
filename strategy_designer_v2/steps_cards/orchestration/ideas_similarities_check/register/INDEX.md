@@ -87,10 +87,12 @@ An idea's latest record counts once.
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | paying | loop20261206_r02_run | 1d | 12 | 501f25a25 | 2026-12-07T03:52:55 |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | paying | loop20261206_r04_run | 1d | 12 | e7eabad85 | 2026-12-07T05:10:32 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
+| 133-03.g1.b1_choppy-fall-rebound-more-coins_1d | confirmed | n1217_model_run | 1d | 12 | 1bfe5e9de | 2026-12-17T07:39:31 |
 | 134-01_absolute-shock-next-day-premium_1d | confirmed | n1217_model_run | 1d | 12 | 426e401b5 | 2026-12-17T01:26:59 |
 | 135-01_rising-market-shock-next-rise_1d | paying | n1217_model_run | 1d | 12 | cdbdf4d9f | 2026-12-17T01:52:14 |
 | 136-01.g1.e2_convex-scaled-fall-rebound_1d | paying | n1217_model_run | 1d | 12 | 03c8d361d | 2026-12-17T03:39:32 |
 | 136-01_choppy-market-fall-rebound_1d | confirmed | n1217_model_run | 1d | 12 | af288a7c2 | 2026-12-17T02:27:26 |
+| 138-02_choppy-heavy-volume-fall-rebound_1d | paying | n1217_model_run | 1d | 12 | 1bfe5e9de | 2026-12-17T08:48:42 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |
 | 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d | confirmed | night20261203_r01_run | 1d | 12 | ffe72817a | 2026-12-03T01:28:08 |

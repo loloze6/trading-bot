@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (choppy, forecast > 0)",
+    "value": 0.00035716455116562517,
+    "statistic": {
+      "name": "slope t, day-clustered (each day's cases summed into one)",
+      "value": 2.1520123672666056
+    },
+    "threshold": "confirm: t >= 2 with mean excess return > 0; reject: t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return on choppy bars with forecast > 0",
+    "value": 0.00215339591476775,
+    "passed": true
+  },
+  "counts": {
+    "down-day bars in the choppy regime": 3377,
+    "distinct days": 1681
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return on down-day bars is above 0.",
+  "reading": "Horizon 1 bar so every bar is its own case; the down-day bars in the choppy regime are the bars with regime_trend 'choppy', forecast above 0 and a next close in the same window (the fitted sample); the excess return removes the coin's mean 1-day return over all its windows; the slope's t uses a day-clustered sandwich error (sums of x-deviation times residual per UTC day, with a G/(G-1) correction); the plan's minimum counts, listed under inconclusive, are applied as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3408,
+    "in_regime": 3408,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0002079 on the check half (2022 onward) against +0.0003572 on every window",
+    "main": 0.00020789839855322854,
+    "statistic": 1.062666082858721,
+    "counts": {
+      "down-day bars in the choppy regime": 2238,
+      "distinct days": 1004
+    }
+  }
+}

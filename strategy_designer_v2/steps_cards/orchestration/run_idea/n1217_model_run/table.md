@@ -17,23 +17,29 @@ One row per idea run; every status is read from the step's own result file. Each
 | 136-01.g1_choppy-agitated-scaled-fall-rebound | 136-01_choppy-market-fall-rebound | plan | inconclusive (+1.67) | profitable enough | not judged: the run serves no need | - | 7.b: 136-01.g1.b1_choppy-agitated-fall-rebound; 7.e: 136-01.g1.e1_choppy-agitated-next-day-rebound, 136-01.g1.e2_convex-scaled-fall-rebound; 7.g: 136-01.g1.g1_choppy-scaled-fall-rebound, 136-01.g1.g2_choppy-agitated-next-day-rebound | 1.59 | 14.9 |
 | 136-01.g1.e1_choppy-agitated-next-day-rebound | 136-01.g1_choppy-agitated-scaled-fall-rebound | plan | inconclusive (+1.61) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 136-01.g1.e1.b1_choppy-agitated-rebound-more-coins | 0.51 | 11.3 |
 | 136-01.g1.e2_convex-scaled-fall-rebound | 136-01.g1_choppy-agitated-scaled-fall-rebound | plan | confirmed (+2.11) | profitable enough | not judged: the run serves no need | - | - | 0.33 | 31.7 |
+| 133-03.g1_choppy-market-fall-rebounds | 133-03_negative-autocorrelation-reversal | plan | inconclusive (+1.69) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.b1_choppy-fall-rebound-more-coins; 7.g: 0 ideas, 3 discoveries (2 explorations) | 2.66 | 14.6 |
+| 133-03.g1.b1_choppy-fall-rebound-more-coins | 133-03.g1_choppy-market-fall-rebounds | plan | confirmed (+2.15) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 133-03.g1.b1.d1_agitated-choppy-fall-rebound, 133-03.g1.b1.d2_deep-choppy-fall-rebound, 133-03.g1.b1.d3_deep-agitated-choppy-rebound; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.23 | 14.4 |
+| 133-03.g1.b1.d1_agitated-choppy-fall-rebound | 133-03.g1.b1_choppy-fall-rebound-more-coins | plan | inconclusive (+1.26) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.b1.d1.b1_agitated-choppy-fall-rebound, 133-03.g1.b1.d1.b2_deepest-choppy-falls-rebound | 0.65 | 12.8 |
+| 133-03.g1.b1.d2_deep-choppy-fall-rebound | 133-03.g1.b1_choppy-fall-rebound-more-coins | plan | inconclusive (+1.67) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.b1.d2.b1_deep-choppy-fall-more-coins | 0.51 | 13.6 |
+| 133-03.g1.b1.d3_deep-agitated-choppy-rebound | 133-03.g1.b1_choppy-fall-rebound-more-coins | plan | inconclusive (+1.21) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.b1.d3.b1_deep-choppy-agitated-rebound-more-coins, 133-03.g1.b1.d3.b2_deep-agitated-fall-rebound; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.13 | 14.6 |
+| 138-01_choppy-fall-volume-compound-rebound | - | plan | no effect (+3.22) | profitable enough | not judged: the run serves no need | - | 7.c: 138-01.c1_choppy-compound-rebound-next-day, 138-01.c2_choppy-agitated-heavy-fall-rebound, 138-01.c3_choppy-fall-plus-volume-rebound; 7.e: 138-01.e1_choppy-heavy-volume-fall-size-rebound; 7.g: 138-01.g1_agitated-chop-volume-fall-rebound | 1.76 | 16.5 |
 
 ## Consumption
-13 ideas, 14.32 USD, 217.6 minutes in all.
+19 ideas, 22.26 USD, 304.1 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.65 | 6.6 |
-| step4_backtest | 0.00 | 135.9 |
-| step5_verdict | 2.60 | 8.8 |
-| step6_check | 0.00 | 0.9 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 4.02 | 9.4 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 0.93 | 2.2 |
-| step7_7.e | 0.61 | 1.3 |
-| step7_7.c | 1.83 | 4.6 |
-| step7_7.b | 1.68 | 4.2 |
-| similarity_check | 0.00 | 0.5 |
+| step3_plan | 4.40 | 8.6 |
+| step4_backtest | 0.00 | 204.5 |
+| step5_verdict | 3.74 | 12.5 |
+| step6_check | 0.00 | 1.2 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 5.97 | 13.9 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.d | 1.47 | 3.4 |
+| step7_7.e | 1.21 | 2.6 |
+| step7_7.c | 2.24 | 5.7 |
+| step7_7.b | 3.23 | 7.9 |
+| similarity_check | 0.00 | 0.6 |
 | common_record | 0.00 | 34.8 |
 | portfolio_update | 0.00 | 7.9 |

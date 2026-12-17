@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 2-bar return on forecast",
+    "value": 0.0012420530777985195,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 3.8335691290791
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and top-minus-bottom third > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-minus-bottom third mean excess 2-bar return (Welch t = 3.708)",
+    "value": 0.013012978172961782,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2605,
+    "cases on distinct days": 1360
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top-minus-bottom-third difference is above 0.",
+  "reading": "Situation = close-to-close 1-day return below 0 recomputed inside each window, expected side long; active bars whose 1-day return cannot be computed (a window's first bar) are left out of the agreement; a case is the first nonzero-forecast bar of each non-overlapping 2-bar grid cell (positions 0,2,4,... of each window), its value is post_pipeline_value; the coin's mean 2-bar return uses the same grid over all its windows; the slope's t is OLS with day-clustered (CR1) standard errors; thirds are by rank of the forecast (bottom and top floor(n/3) cases, ties broken by time); the minimum count is 100 distinct case days.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3408,
+    "in_regime": 3408,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0008794 on the check half (2022 onward) against +0.001242 on every window",
+    "main": 0.0008794260884481447,
+    "statistic": 2.3352158301901556,
+    "counts": {
+      "cases": 1698,
+      "cases on distinct days": 801
+    }
+  }
+}
