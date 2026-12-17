@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return after a long bet (vs coin's mean 5-bar return)",
+    "value": -0.0023659894852835557,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -0.5372972521629638
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2 and supporting check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, cases with tests above median minus at or below median",
+    "value": 0.0011618986537812476,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 781,
+    "distinct days": 625
+  },
+  "decided_by": "The day-pooled t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.537 (below 1), 781 cases (30 needed).",
+  "reading": "A case is the first long bet (forecast rise of >= 2 points from its trough since the last bet, from 0 after flat) in each 5-bar grid cell of a window, its return taken from the bet bar's close over 5 bars, minus the coin's mean 5-bar return on the non-overlapping grid of all its windows; the day-pooled t uses per-day summed deviations with a D/(D-1) correction; proximity in the situation check was recomputed from highs, with the detector's regime standing in where a window lacked 90 bars of history; missing minimum counts give 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.537 (below 1), 781 cases (30 needed)",
+    "t_in_idea_direction": -0.5372972521629638,
+    "cases": 781
+  }
+}

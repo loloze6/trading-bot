@@ -1,0 +1,54 @@
+{
+  "line": "7.b",
+  "backtest": "133-01_much-tested-low-gives-way_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.5451208000000001,
+  "findings": {
+    "F1": "The main measure is on the idea's side but too small to show clearly: the unusual 5-day move is +0.45 % per case (t 1.19, 870 cases on 635 days, step 5), and +0.81 % (t 1.25, 225 cases on 206 days) on the explore half, a strength of only 0.028 of the coin's usual 11.99 % 5-day move.",
+    "F2": "The effect is present only while the coin is in a falling market. There the unusual 5-day move is +2.06 % (t 2.02, 91 cases on 86 days). In a choppy market it is +0.87 % (t 0.85, 68 cases), and in a rising one it turns against the idea, at \u22120.98 % (t \u22120.81, 66 cases).",
+    "F3": "In a falling market the effect holds across windows and short horizons: the case mean is positive in 10 of the 12 explore windows, and the unusual move is +1.58 % (t 2.02) over 3 days and +2.06 % (t 2.02) over 5 days. It fades to +2.37 % (t 1.38) over 10 days and +3.68 % (t 1.54) over 20 days.",
+    "F4": "The grading by number of tests runs backwards. Step 5's supporting check gives upper minus lower half of tested_low at \u22120.68 %. Inside falling markets, the lower half of tested_low gives +3.22 % (t 2.53, 47 cases) against +0.83 % (t 0.53, 44 cases) for the upper half.",
+    "F5": "Agitation also splits the effect. Cases in agitated markets move against the idea, at \u22123.69 % (t \u22122.29, 38 cases), while calm markets give +0.64 % (t 0.69, 107 cases).",
+    "F6": "The market's own rise drowns what is left. The coin's normal drift is \u22120.61 % per case in the short direction, so the total move is \u22120.16 %, which is \u22120.5 times the 0.33 % cost of a trade. The unusual move alone is 1.4 times that cost. Over 10 and 20 days the total move falls to \u22122.51 % (t \u22122.27) and \u22124.80 % (t \u22122.39).",
+    "F7": "The strongest short forecasts carry most of what exists. The top quartile of forecast strength gives +2.63 % (t 2.15, 58 cases), while the other three quartiles lie between \u22120.11 % and +0.42 %."
+  },
+  "ideas": [
+    {
+      "idea": "When a coin's price comes back down to a low it has bounced from several times over the past 90 days, it falls over the next 5 days, and the more often that low has been tested before, the larger the fall, only while the coin is in a falling market.",
+      "consequence": "A trader would sell a coin's return to a much-tested low only when the coin has been under its long mean for weeks, and would refuse that short in rising or choppy markets, where the bounce wins.",
+      "name": "tested low breaks when falling",
+      "from": "F2, F3, F4, F6, F7",
+      "side": "short",
+      "regime": "falling",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F6",
+        "F7"
+      ]
+    },
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "tested low, more coins",
+      "from": "F1, F6",
+      "refs": [
+        "F1",
+        "F6"
+      ],
+      "idea": "When a coin's price comes back down to a low it has bounced from several times over the past 90 days, it falls over the next 5 days, and the more often that low has been tested before, the larger the fall.",
+      "consequence": "a past low grows weaker with each test, so the next visit to a much-tested low more often breaks it",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": null,
+      "side": "short"
+    }
+  ],
+  "idea_ids": [
+    "133-01.b1_tested-low-breaks-when-falling",
+    "133-01.b2_tested-low-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
