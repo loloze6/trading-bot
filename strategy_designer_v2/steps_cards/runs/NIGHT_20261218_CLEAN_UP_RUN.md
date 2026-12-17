@@ -1,11 +1,11 @@
 # Night of 2026-12-18, session F: the clean-up (documentation as-is, structure, names)
 
 ## State (updated at each stage)
-2026-12-18 00:05 UTC. Branch `night20261218-clean-up` from the working branch `ccr-6624e33e-aakrpv` at `1ba472b8d50`.
-Done: the tests' baseline (652 passed, 5 known failures, 2 skipped); stage 1 (the picture) written except 1.5 (steps and
-common: its reviewer still running); stage 2 (the list) written. Running: the steps/common reviewer. Next: 1.5 and the
-list's rows for it; the report to "@parent"; then stage 3 in order: (a) documentation, (a9) CLAUDE.md as a proposal,
-(b0+b1+b2) the ties moved then the earlier designs' code removed, (b3), (c6).
+2026-12-18 00:15 UTC. Branch `night20261218-clean-up` from the working branch `ccr-6624e33e-aakrpv` at `1ba472b8d50`.
+Done: the tests' baseline (652 passed, 5 known failures, 2 skipped); stage 1 (the picture) and stage 2 (the list) written
+and pushed; the list's counts reported to "@parent". Next: stage 3 in order: (a) documentation (a1-a4, a6-a8, a10, a11),
+(a9) CLAUDE.md as a proposal, (b0+b1+b2) the ties moved then the earlier designs' code removed, (b3), (c6); the tests
+after each commit.
 
 ## The need
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -97,8 +97,13 @@ portfolio rule.
 | topic cards `NN_kebab-title.md` | 75 of 75 | `08_review/` holds topic 44's files |
 | the three words of the status of a step | | "built", "approved", "provisional", "for the operator's review": no common list (NEXT_STEPS has one for its own table) |
 
-### 1.5 Steps and `common/`
-(filled when its reviewer returns)
+### 1.5 Steps and `common/` (`night_20261218_clean_up/picture_steps_common.md`)
+| Area | Untrue | The heaviest |
+|---|---|---|
+| step cards 01 to 07g, `HOW_WE_DESIGN_A_CARD.md` | 35 | the link `../../HOW_WE_DESIGN_A_CARD.md` broken in 8 cards (04, 07_common, 07a to 07g); "the note after the brief is the box" in 01, 02, 07_common (it is the run's whole direction: box, lacking kinds, kinds, and the judge's note for 7.d); step 4 "only the viewer reads the chart files" (the judge, the similarity check, the common record, unseen_test and combine read them); "6 measures" of step 6 (5); brief 004's example names a file that does not exist; `exercise_k/` (the reasoning steps used `exercise_run/`) |
+| `common/README.md` | 7 | 6 files not in its index; "no step reads `idea_category.md`" (target_box reads it); `portfolio_book.py` "read by comparison and judge" (also facts, why, check) |
+| other `common/*.md` | 11 | "19 coins" in `data_available.md`, `unseen_dates.md`, `unseen_coins.md` (48 have daily data); `hypothesis.md` and `reasoning_cycle.md` "built: not yet" (built 2026-12-13, replaced since); `direction.md`'s "A research direction" describes the cycle's output, not `reasoning/direction/`; `data_use.md` "part 7, the watched pilot, not run" (it ran), Open 1 "8 research coins (proposed)" (12, decided) |
+| `common/*.md` used only by the earlier designs | 4 | `hypothesis.md`, `reasoning_cycle.md`, `portfolio_gap.md`, `trading_principles.md` (no current step or tool reads them); `change.md`, `replay.md`, `information.md`, `comparison.md` serve the operator's tools (kept) |
 
 ## Stage 2. The list (the proposal)
 "Tonight" = done on this branch, one commit per kind (approve or drop each apart). "After the merges" = waits until the
@@ -118,7 +123,8 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | a8 | `runs/INDEX.md` | the 32 missing records added; the duplicate line merged; the kind `build` folded into `build record` | "A new file adds its line here" | none | tonight |
 | a9 | `CLAUDE.md` (**the operator's file: proposed, its own commit**) | the workflow paragraph names the reasoning layer and the orchestration functions; `ideas_similarities_check` called by `run_idea`; `deploy/trading_bot/`, `run_viewer/`, `runs/`, `topics/` in the table; "Nothing here trades live" replaced by what is true (the bot trades v8 live from the host; the research here does not trade); `research/TRIALS.csv` → "any ledger" | 15 untrue sentences | the operator decides each sentence | tonight, as a proposal |
 | a10 | `strategy_designer_v2/README.md`, `HOW_WE_DESIGN_A_CARD.md` | the README names all `steps_cards/` folders; HOW_WE_DESIGN: the run brief may be the night's record, "Push to" line | | none | tonight |
-| a11 | steps' cards and `common/*.md` | see 1.5 | | `01_brief`, `02_ideation`, `03_test_plan`, `common/data_available.md`: after the merges | tonight / after |
+| a11 | cards of 04, 05, 06, 07_common, 07a to 07g, `common/README.md` and `common/*.md` (but `data_available.md`) | the rows of 1.5: the broken link, "the note is the box", the chart files' readers, "6 measures", "19 coins", the statuses, `direction.md`'s research-direction section rewritten to today's `reasoning/direction/`, the README's index | 46 untrue sentences | a one-line conflict if A edits `common/README.md` (it adds a card tonight) | tonight |
+| a11b | cards of 01, 02, 03, `common/data_available.md` (19 coins → 48; its fold lists) | their rows of 1.5 | | **other sessions change these folders tonight** (C on data) | after the merges |
 | a12 | `live_preparation/README.md`, `00_plan.md`, `06_live.md` | statuses (03 merged, 05 done), the unlisted cards and folders, "Nothing here trades" | contradicts NEXT_STEPS | **B works in live_preparation tonight** | after the merges |
 
 ### (b) What is obsolete and to remove (git keeps it; the runs' records are kept in place)
@@ -126,7 +132,7 @@ their merges conflict. Every row changes words, names or places, never what a ru
 |---|---|---|---|---|
 | b1 | the code (`helper/`) of the 12 earlier-design folders: `cycle`, `plan_test`, `read_test`, `challenge` (2026-12-10); `diagnosis`, `hypotheses`, `room`, `rank`, `directions` (2026-12-13); `how`, `theme`, `box` (2026-12-16 night); each card replaced by a three-line card: replaced on <date> by <step>, the decision, the last commit holding the code; the folders keep their runs' records (`*_run/`, `validation/`, `exercise_run/`), unchanged | nothing current calls them (1.2); their cards say "kept until the clean-up list"; obsolete beside current misleads (a reader of `room/card.md` finds "the need") | 125 tests go with them (the count after is checked: 652 − 120 + 0 = 532 passed, the 5 need tests kept, see b0); the records' scripts in `replay/validation/` that import `diagnosis/helper/facts.py` (records of a proof, not run by anything) would no longer run | tonight |
 | b0 | first, the two ties: the need's 5 tests moved from `how/` to `need/helper/test_need.py` (verbatim); `room.observations` moved verbatim into `facts/helper/facts.py` (and the dead `room/helper` path dropped from `why/helper/decisions.py`) | without it b1 breaks facts and loses the need's tests | the move of a function: proven by facts' tests and a rerun of facts on v8 compared file by file with `facts/v8_run/` | tonight (with b1) |
-| b2 | `common/portfolio_gap.py`, `test_portfolio_gap.py`, `portfolio_gap.md`, `hypothesis.md`, `reasoning_cycle.md`; `common/lib.py`'s `frame_aspects`, `in_frame`, `OUT_OF_FRAME`, `LAYER_TEST_KINDS` | read only by the code removed in b1 | 2 tests; a one-hunk change of `lib.py` (other sessions may edit other lines of it: git merges distinct hunks) | tonight |
+| b2 | `common/portfolio_gap.py`, `test_portfolio_gap.py`, `portfolio_gap.md`, `hypothesis.md`, `reasoning_cycle.md`, `trading_principles.md`; `common/lib.py`'s `frame_aspects`, `in_frame`, `OUT_OF_FRAME`, `LAYER_TEST_KINDS` | read only by the code removed in b1 | 2 tests; a one-hunk change of `lib.py` (other sessions may edit other lines of it: git merges distinct hunks) | tonight |
 | b3 | `run_viewer/runs.html` (11 MB generated page) untracked | its own `.gitignore` lists it; "records stay small" | the page is rebuilt by `build_page.py`; whoever opens it from git loses it | tonight |
 | b4 | `check/v8_run/` old content | it is a record (the night's provisional check): **kept**, its card says so | | not removed |
 
@@ -174,11 +180,16 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | f9 | two diverging copies of the Kraken recorder; only one's tests run | `run_tests.py:94` |
 | f10 | `forward_record/v4`: 0 days recorded since 2026-11-27; no later version has one | `forward_record/v4/days.csv` |
 | f11 | `replay/validation/*.md` name `test_admission.py` (it is `test_part_admission.py`) | |
+| f13 | `07_common/helper/analyse.py:209` takes the coins a `same-idea-on:` block may name from the text of `data_available.md`, which names 19 coins: lines 7.a and 7.b cannot propose the 29 other coins with data | `analyse.py:209` |
+| f14 | `07d_not_profitable/helper/line.yaml`: "at most 2 of step 6's 6 measures" (5) | |
+| f15 | `common/engine_changes.md` has no line after 2026-11-20; topic 62 (2026-12-04) changed the warm-up the wrapper loads; not verified whether results changed | `data_use.md:55,101` |
 | f12 | every `campaign.json` names `/home/user/venv/bin/python`, absent in a fresh container | `research_loop/*_campaign/campaign.json` |
 
 ## Journal (UTC)
 - 23:40 started; read CLAUDE.md, HOW_WE_DESIGN_A_CARD.md, the night's plan, the brief. A pinned venv built in the
   session's scratch folder (`trading-bot/requirements.txt`, pandas 2.3.3).
+- 23:55 note to "@parent": runs are judged only with `--need`, which the direction's command and the conductor never pass (f1), and f2.
+- 00:15 stage 2 written: (a) 13 rows, (b) 5, (c) 6, (d) 6 conventions, (e) 6, found 15; reported to "@parent".
 - 23:46 **the cards' tests before any change** (`pytest -q strategy_designer_v2/steps_cards -n 4`, 8 min 21 s):
   **652 passed, 5 failed, 2 skipped**. The 5 failures are the known v8 reference numbers
   (`common/test_portfolio_book.py` x2, `reasoning/judge/helper/test_judge.py` x1, `reasoning/replay/helper/test_part_sizing.py` x2;
