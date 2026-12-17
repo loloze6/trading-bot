@@ -545,7 +545,7 @@ rules it out.
 **Step back.** The picture is stable. The aspects left: (1) the unseen illiquid coins (engine); (2) more of the
 venue's coins (asked of the designer: their price files would go into `trading-bot/local_data/`).
 
-### Iteration 16 (fixed before any fetch, 00:50 UTC): topic 71's "pure luck", on 18 more coins of the venue
+### Iteration 16 (fixed before any fetch, 00:45 UTC): topic 71's "pure luck", on 18 more coins of the venue
 **The designer's yes (00:42), its conditions kept:** the price files and `coverage.yaml` changes stay uncommitted in
 the working tree and are restored (git checkout, delete) before the last push; the records go to the git-ignored
 `records/` here; only summaries are committed; the costs are the replay's measured ones (`coins.csv`); a refused host
@@ -568,3 +568,18 @@ outside coins' mean percentile between 0.4 and 0.6, luck above 10 %; (b) **outsi
 percentile under 0.35, luck at or under 1 %; (c) **the ranking's selection**: the 18 (the ranking's later coins) near
 0.5 while the 9 replay coins (its first) sit low. Also read: the gap in Sharpe against the tested coins on the same
 days; volume's rank correlation with v8's Sharpe across all coins (iteration 2's finding, on coins not used to find it).
+
+## Every rule tried (judged 2022-01 to 2026-08 on the pool's coins; Sharpe / yearly return at a 20 % fall; the present choice, the 19 tested non-final coins: 1.34 / 28.1 % with window reviews, 1.39 / 29.8 % with yearly reviews)
+| # | Rule (chosen on data before each review) | Coins | Result | Luck (random lists of its size) | Across its band? | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | top half by past Sharpe after costs, yearly | 2 to 14 | 1.27 / 26.9 % | 15 % / 18 % | not run | below the present choice (1.39 / 29.8 % yearly) |
+| 3 | most market-like half, pool 28, window review | 6 to 14 | 1.24 / 30.0 % | 12 % / 4.2 % | no (⅔: 25.7 %, ⅓: 20.8 %) | a setting |
+| 3 | most market-like ⅔, tested coins | 8 to 13 | 1.35 / 32.8 % | 31 % / 8.8 % | no (½: 27.9 %, ⅓: 13.5 %) | a setting |
+| 6 | screens (entry and exit, or entry only) on follow, cost, follow and cost; at p 10, 25, 40 of the present coins | 6 to 21 | 20.4 to 29.0 % (one cell 33.4 %) | 0 to 40 % | no screen | none |
+| 6 | screen on volume (shown only: found on the judge part) | 12 to 20 | 26.1 to 28.4 % | 1 to 9 % | level, not above | none |
+| 9 | the universe rule point in time (liquid, 3 years old) | 6 to 23 | 1.45 / 30.5 % | 1.3 % | no (2 years: 26.5 to 28.2 %); carried by 2022 alone | a setting |
+| 10 | traded once Y years old (alone) | 10 to 23 | 24.1 to 33.4 % | 2 to 5 % | no | none |
+| 11 | tilt on follow (every coin kept) | 19 / 28 | 27.5 to 27.9 % (tested) | 55 to 63 % | flat | none |
+| 11 | tilt away from costly coins | 19 / 28 | 21.6 to 26.9 % | 80 to 87 % | loses | none |
+| 13 | the ranking, as built / enhanced, pool 28 / inside the tested coins | 5 to 11 | 10.2 to 22.2 % | 61 to 93 % (below chance) | loses | remove |
+| 5 | random lists (reference): 7 / 11 / 15 tested coins | | 23.3 / 26.0 / 27.4 % | | | more coins pay |

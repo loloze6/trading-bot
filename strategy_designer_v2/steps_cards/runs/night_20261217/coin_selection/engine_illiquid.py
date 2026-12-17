@@ -26,7 +26,12 @@ import backtest as bt  # noqa: E402
 import common_record as cr  # noqa: E402
 
 COINS = ["COMP", "ETC", "OCEAN", "SNX", "STORJ", "XTZ", "YFI"]
-PY = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/user/venv/bin/python")
+PY = Path("/home/user/venv/bin/python")
+# iteration 16 (the designer's yes, 00:42): `engine_illiquid.py --coins A,B,... --records DIR` runs the same daily
+# books on the 18 more venue coins, into their own records folder
+if "--coins" in sys.argv:
+    COINS = sys.argv[sys.argv.index("--coins") + 1].split(",")
+RECS = HERE / (sys.argv[sys.argv.index("--records") + 1] if "--records" in sys.argv else "records")
 
 
 def main():
@@ -36,7 +41,7 @@ def main():
         if not k.endswith("_1d"):
             continue
         r = rows[k]
-        dest = HERE / "records" / r["run"] / r["id"]
+        dest = RECS / r["run"] / r["id"]
         if (dest / "chart_bars.csv.gz").exists():
             continue
         plan = cr.find_plan(r["run"], r["id"])[0]
