@@ -467,6 +467,7 @@ An idea's latest record counts once.
 | 016-05_up-even-volume-continuation.g1_evening-utc-hour-drift.d2_four-hour-volatile-evening-rise_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:46:19 |
 | 017-05_settlement-move-reverses-after.d1_volatile-settlement-move-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:56:38 |
 | 017-05_settlement-move-reverses-after.d2_volatile-two-hour-overreaction-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T01:06:34 |
+| 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:40:07 |
 | 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:25:40 |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | confirmed | validation_run | 1d | 15 | 0e3ee75cd | 2026-11-15T14:20:04 |
 | 002-03_price-cross-above-long-sma.g1_calm-regime-daily-move-continuation_1d | confirmed | validation_run | 1d | 6 | 346a5cef9 | 2026-11-15T17:01:58 |

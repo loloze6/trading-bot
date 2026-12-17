@@ -3,6 +3,8 @@
 133-02_close-pinned-near-fall-low_1d: not observable (fit: adapted) [main: -0.0625866; cases 19, days 16]
 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: inconclusive (fit: adapted) [main: 0.0528045; t of the mean, cases of one day pooled 1.94142; cases 101, days 54]
 134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: inconclusive (fit: adapted) [main: 0.063421; t of the mean, cases grouped by day 1.99964; cases 73, distinct days 43]
+134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide_1d: inconclusive (fit: adapted) [main: 0.0599888; t of the mean, cases of one day grouped 1.99998; cases 81, distinct days 45]
+134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d: confirmed (fit: adapted) [main: 0.0645749; t of the weighted mean, clustered by day 2.11051; cases 73, distinct days 43]
 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: confirmed (fit: adapted) [main: 0.0463541; t of the weighted mean, cases of one day as one 2.66062; slide cases 94, days of slide cases 50, supporting slide cases 94, supporting rebound cases 90]
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: inconclusive (fit: adapted) [main: 0.029075; t of the weighted mean, cases summed per day 1.9704; cases 119, days with cases 70]
 134-01.g1.g1_calm-downtrend-failed-rebound-slide_1d: no effect (fit: exact) [main: 0.00321242; slope t, cases summed per day 0.389618; cases 140, distinct days 75, bet cases (forecast < -2) 76]

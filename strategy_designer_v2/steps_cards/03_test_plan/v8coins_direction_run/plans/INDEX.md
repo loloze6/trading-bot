@@ -3,6 +3,8 @@
 133-02_close-pinned-near-fall-low_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
+134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
+134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: plan (fit: adapted) [XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, 1d, folds A, B, C, D]
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
