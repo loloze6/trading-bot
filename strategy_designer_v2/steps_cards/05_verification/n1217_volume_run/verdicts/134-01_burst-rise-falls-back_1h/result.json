@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 48-bar move of short cases, in the short direction",
+    "value": -0.00034849029975066967,
+    "statistic": {
+      "name": "t, cases of one day as one piece of evidence",
+      "value": -0.20131181092157932
+    },
+    "threshold": "positive with t >= 2 (confirm), negative with t <= -2 (reject)"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half mean unusual move minus smaller half's (passes if >= 0)",
+    "value": -0.00014219994446008878,
+    "passed": false
+  },
+  "counts": {
+    "cases": 4769,
+    "distinct days": 2032
+  },
+  "decided_by": "t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.201 (below 1), 4769 cases (30 needed).",
+  "reading": "Cases are short bets (forecast strength rising >= 2 points from its lowest level since the last bet, reset at flat/long), first one per 48-bar grid cell of each window, dropped when the 48-bar return leaves the window; drift is the mean of each coin's non-overlapping 48-bar grid returns over all windows; t uses day-clustered errors (deviations summed per UTC day of the signal, G/(G-1) correction); halves are the top and bottom n//2 cases by |forecast| (middle case dropped if n odd); the plan's 'fewer than 100 cases or 50 days' rule is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.201 (below 1), 4769 cases (30 needed)",
+    "t_in_idea_direction": -0.20131181092157932,
+    "cases": 4769
+  }
+}
