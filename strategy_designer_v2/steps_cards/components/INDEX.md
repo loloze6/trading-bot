@@ -340,3 +340,4 @@ night20261210_c3_run | 122-01_floor-break-after-long-quiet_1d | QuietSinceLowBre
 night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountComponent | built: FloorTouchCountComponent {"band": 1.0, "gate": "none", "period": 20}
 night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}
 live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d | CloseOffMidRangePercentComponent | built: CloseFromMidRangeInMeanRangesComponent {"base": "percent"}
+n1217_model_run | 133-03_negative-autocorrelation-reversal_1d | AutocorrelationWeightedReversal | built: AutocorrelationWeightedScaledReversalComponent {"period": 60}
