@@ -11,21 +11,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.b1.g3_busy-hour-deep-fall-rebound | 133-03.b1_thin-hour-falls-rebound | missing-components | - | - | - | - | - | 0.10 | 0.5 |
 | 133-03.g1_day-turn-move-reverses | 133-03_thinner-hours-larger-reversal | plan | confirmed (+2.16) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.g1.g2_calm-day-turn-move-reverses, 133-03.g1.g3_choppy-day-turn-move-reverses, 133-03.g1.g4_deep-night-move-reverses | 0.71 | 21.4 |
 | 133-03.g1.g2_calm-day-turn-move-reverses | 133-03.g1_day-turn-move-reverses | plan | inconclusive (+1.23) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.g2.b1_calm-day-turn-rise-reverses, 133-03.g1.g2.b2_calm-day-turn-fade-more-coins; 7.g: 133-03.g1.g2.g1_calm-day-turn-fall-rebounds, 133-03.g1.g2.g2_falling-calm-day-turn-rebound, 133-03.g1.g2.g3_post-fall-21h-utc-lift | 1.16 | 44.4 |
+| 133-03.g1.g4_deep-night-move-reverses | 133-03.g1_day-turn-move-reverses | plan | confirmed (+3.12) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.g1.g4.g1_deep-night-fall-day-rebound, 133-03.g1.g4.g2_choppy-night-move-day-reversal, 133-03.g1.g4.g3_european-morning-rise-continues | 0.77 | 22.3 |
+| 133-03.g1.g4.g1_deep-night-fall-day-rebound | 133-03.g1.g4_deep-night-move-reverses | plan | inconclusive (+1.55) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.g4.g1.b1_deep-night-fall-more-coins, 133-03.g1.g4.g1.b2_agitated-deep-night-fall-rebound; 7.g: 133-03.g1.g4.g1.g1_agitated-deep-night-fall-rebound | 2.83 | 24.6 |
 
 ## Consumption
-7 ideas, 6.32 USD, 170.7 minutes in all.
+9 ideas, 9.92 USD, 217.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.22 | 4.4 |
-| step4_backtest | 0.00 | 148.3 |
-| step5_verdict | 1.21 | 4.9 |
-| step6_check | 0.00 | 2.8 |
-| chart_files | 0.00 | 1.1 |
-| step7_7.g | 1.78 | 5.3 |
+| step3_plan | 3.67 | 5.4 |
+| step4_backtest | 0.00 | 186.1 |
+| step5_verdict | 1.62 | 6.6 |
+| step6_check | 0.00 | 3.5 |
+| chart_files | 0.00 | 1.6 |
+| step7_7.g | 2.94 | 8.5 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.b | 0.74 | 1.9 |
+| step7_7.b | 1.31 | 3.2 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 0.38 | 1.1 |
-| similarity_check | 0.00 | 0.7 |
+| step7_7.c | 0.38 | 1.2 |
+| similarity_check | 0.00 | 1.3 |

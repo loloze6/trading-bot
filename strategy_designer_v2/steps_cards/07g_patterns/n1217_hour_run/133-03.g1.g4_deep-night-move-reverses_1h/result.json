@@ -1,0 +1,61 @@
+{
+  "line": "7.g",
+  "backtest": "133-03.g1.g4_deep-night-move-reverses_1h",
+  "step5": "confirmed",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.47059470000000003,
+  "findings": {
+    "F1": "The fade of the night move grows with its size and clears the 0.31 % cost only in the largest moves. For 4-hour moves read at the 01:00\u201303:00 UTC closes, the fade over the next 8 hours by quintile of |move / usual 4-hour move| was +1.9, +14.9, +14.7, +22.6 and +50.3 bp (t 0.39, 3.00, 2.91, 4.39, 7.11; 4878 cases each). In the top quintile it was still +46.7 bp over 24 hours (t 3.60), and it was gone at 48 hours (\u22120.8 bp, t \u22120.05).",
+    "F2": "The night fade is not symmetric past 8 hours. Top-quintile night falls rebound +52.8 bp over 8 hours (t 4.47) and +96.0 bp over 24 hours (t 4.94, 2262 cases). Top-quintile night rises fade +48.1 bp over 8 hours (t 5.78) but only +4.0 bp over 24 hours (t 0.23, 2616 cases). With the cases of one day taken together (01:00\u201302:00 closes, top two quintiles), falls continue by \u221281.8 bp over 24 hours (t \u22122.14, 3042 cases) and rises by \u221224.2 bp (t \u22120.95).",
+    "F3": "The night reversal lives where the coin has no lasting trend and is absent in a calm rise.",
+    "F4": "The night reversal is stable over time and across coins. Top-two-quintile night moves continued negatively over 8 hours in every year from 2016 to 2021 (\u221228.0 to \u221269.7 bp). By coin, 8 of 10 coins were negative (ATOM \u221298.7, CRV \u221279.0, LTC \u221252.6 bp); DOGE (+11.4) and TRX (+35.8) were the exceptions.",
+    "F5": "The tested book cannot pay at its average case size. The total move per case is +0.13 % against a 0.31 % cost (0.4\u00d7), with 2.5 trades a day. The result is a Sharpe of \u22120.81 and a yearly return of \u221216.2 %, even though the idea is real (slope t 3.12).",
+    "F6": "Off the theme, moves made in the European-morning busy hours continue rather than reverse."
+  },
+  "ideas": [
+    {
+      "idea": "A coin's fall over the four hours ending one to two hours after the UTC day turn is followed by a rise over the next 24 hours, larger the larger that fall is compared with the coin's usual four-hour move.",
+      "consequence": "A trader buys the deep-night fall and holds it through the next full day, where the rebound per case is about three times what a trade costs.",
+      "name": "deep night fall day rebound",
+      "from": "F2, F1, F4, F5",
+      "side": "long",
+      "refs": [
+        "F2",
+        "F1",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "idea": "In a choppy market, a coin's move over the four hours ending one to three hours after the UTC day turn is followed by an opposite move over the next 24 hours, larger the larger that move is compared with the coin's usual four-hour move.",
+      "consequence": "A trader fades night moves only while the coin has no lasting trend, and holds the fade for a day, where the reversal is largest.",
+      "name": "choppy night move day reversal",
+      "from": "F3, F1, F5",
+      "side": "both",
+      "regime": "choppy",
+      "refs": [
+        "F3",
+        "F1",
+        "F5"
+      ]
+    },
+    {
+      "idea": "A coin's rise over the four hours ending at 06:00 to 07:00 UTC, when the European session opens, is followed by a further rise over the next 24 hours, larger the larger that rise is compared with the coin's usual four-hour move.",
+      "consequence": "A trader buys the strong European-morning rise rather than fading it, and holds it for a day.",
+      "name": "European morning rise continues",
+      "from": "F6",
+      "side": "long",
+      "refs": [
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-03.g1.g4.g1_deep-night-fall-day-rebound",
+    "133-03.g1.g4.g2_choppy-night-move-day-reversal",
+    "133-03.g1.g4.g3_european-morning-rise-continues"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
