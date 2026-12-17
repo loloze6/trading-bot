@@ -19,20 +19,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.b2.b2_calm-broken-low-twenty-days | 133-03.b2_calm-broken-low-runs-down | plan | no effect (-0.24) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: no ideas: The theme's effect is not in the data: the touch count does not grade the move after a break (F1), the apparent fall is the coin's mean drift and the year's direction rather than the level (F2, F3, F4), and over all windows the effect is about zero (F5), so no amended or opposite idea on the theme has support.; 7.g: no ideas: The only pattern that stands out after looking at regimes, recent returns, volatility, range position, weekdays, years and coins is the calm range-position continuation (F3–F4). It is already held in rising calm and is unstable by year and coin elsewhere (F5–F6), and the tested idea's own touch-count grading shows nothing (F1). | 1.18 | 14.8 |
 | 133-03.b1.b3_calm-broken-tested-low | 133-03.b1_broken-tested-low-more-coins | plan | no effect (+0.58) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.b1.b3.c1_calm-deep-break-20-days, 133-03.b1.b3.c2_calm-break-that-stays-20-days; 7.g: no ideas: The theme's effect is not in the data. Touch count does not grade the break (F2), and the mirror reverses instead of continuing (F4). The patterns that do reach t ≈ 2 are either the falling-calm drift or rising-calm range strength the map already holds (F3, F5), or unstable across windows (F4). None stands out from about a hundred angles tested (forecast, touches, depth, regimes, prior returns, volatility, weekday, windows). | 1.20 | 14.4 |
 | 133-04.g1_calm-downtrend-low-break-continues | 133-04_broken-tested-high-runs-up | plan | no effect (+0.70) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.g1.c1_fresh-low-break-continues, 133-04.g1.c2_much-tested-low-break-continues, 133-04.g1.c3_calm-market-tested-low-breaks; 7.g: no ideas: Across touch counts, break depth, forecast size, regimes, weekdays and the recent-return, volatility, range and close-position angles, nothing stood out beyond what that many looks produce by chance (the best |t| is about 2.1 in roughly 18 cells), and the one near-significant cell repeats the falling calm short relief-fade family the map already holds; the brief's theme reads as "the theme's effect is not in the data". | 1.35 | 15.4 |
+| 133-03.b1.b2.b1_broken-low-after-rebound | 133-03.b1.b2_broken-tested-low-ten-days | plan | inconclusive (+1.79) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.b1.b2.b1.b1_broken-low-more-coins; 7.g: 133-03.b1.b2.b1.g1_calm-chop-weakness-continues, 133-03.b1.b2.b1.g2_test-count-drives-break | 1.61 | 15.6 |
+| 133-03.b1.b2.b1.b1_broken-low-more-coins | 133-03.b1.b2.b1_broken-low-after-rebound | plan | confirmed (+2.38) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-03.b1.b2.b1.b1.g1_calm-broken-low-fade | 1.98 | 15.3 |
 
 ## Consumption
-15 ideas, 15.93 USD, 226.3 minutes in all.
+17 ideas, 19.51 USD, 257.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.77 | 9.2 |
-| step4_backtest | 0.00 | 175.7 |
-| step5_verdict | 3.43 | 13.1 |
-| step6_check | 0.00 | 0.5 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 4.08 | 10.4 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 3.43 | 8.9 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 3.22 | 7.8 |
+| step3_plan | 3.19 | 10.1 |
+| step4_backtest | 0.00 | 200.2 |
+| step5_verdict | 3.88 | 14.7 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 5.13 | 12.8 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.c | 3.43 | 9.0 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.b | 3.89 | 8.9 |
+| similarity_check | 0.00 | 0.1 |

@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9975295086467197,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side 10-bar excess move over holding, per case",
+    "value": 0.0174166490708013,
+    "statistic": {
+      "name": "t with cases summed per day",
+      "value": 2.382789096916716
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check > 0; reject: mean < 0 with t <= -2; at least 30 distinct case days"
+  },
+  "supporting_check": {
+    "name": "upper minus lower |forecast| half, mean excess move",
+    "value": 0.0006090426572761681,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 516,
+    "cases": 696
+  },
+  "decided_by": "The mean is above 0 with t >= 2 and the supporting check is above 0.",
+  "reading": "A case is the first bar of each 10-bar grid cell (from each window's first row) where the detector's regime is 'trending' and the short forecast rises at least 2 points from its lowest level since its last bet; the t clusters deviations by UTC day with a G/(G-1) correction; the supporting check splits at the median |forecast| with ties in the lower half; the 90-day touch count is recomputed from prices where the window holds 90 bars, otherwise the recorded detector regime stands in for it.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.005414 on the check half (2022 onward) against +0.01742 on every window",
+    "main": 0.005413609730225791,
+    "statistic": 0.6385118142711343,
+    "counts": {
+      "distinct case days": 373,
+      "cases": 538
+    }
+  }
+}

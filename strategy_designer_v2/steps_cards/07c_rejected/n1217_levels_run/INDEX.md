@@ -4,6 +4,7 @@
 133-01.b2_tested-low-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-01_much-tested-low-gives-way_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-02_much-tested-high-gives-way_1d: 1 ideas (3 explorations)
+133-03.b1.b2.b1.b1_broken-low-more-coins_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 133-03.b1.b2.b1_broken-low-after-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03.b1.b2_broken-tested-low-ten-days_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-03.b1.b3_calm-broken-tested-low_1d: 2 ideas (2 explorations)

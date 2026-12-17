@@ -4,6 +4,7 @@
 133-01.b2_tested-low-more-coins_1d: inconclusive (fit: adapted) [main: 0.00961619; t (cases of one day pooled) 2.33046; case-days 459, cases 576]
 133-01_much-tested-low-gives-way_1d: inconclusive (fit: adapted) [main: 0.00454994; t of the mean, same-day cases summed 1.19093; cases 870, days 635]
 133-02_much-tested-high-gives-way_1d: no effect (fit: adapted) [main: -0.00236599; t of the mean, cases of one day pooled -0.537297; independent cases 781, distinct days 625]
+133-03.b1.b2.b1.b1_broken-low-more-coins_1d: confirmed (fit: adapted) [main: 0.0174166; t with cases summed per day 2.38279; distinct case days 516, cases 696]
 133-03.b1.b2.b1_broken-low-after-rebound_1d: inconclusive (fit: adapted) [main: 0.0219741; t of the mean, cases clustered by day 1.79437; independent cases (days) 167, cases 368]
 133-03.b1.b2_broken-tested-low-ten-days_1d: inconclusive (fit: adapted) [main: 0.0154789; t of the mean, cases of one day taken together 2.23009; independent cases 690, distinct days 511]
 133-03.b1.b3_calm-broken-tested-low_1d: no effect (fit: adapted) [main: 0.00375228; t of the mean, cases summed per day 0.583634; independent case-days 225, cases 453]
@@ -14,3 +15,4 @@
 133-03_broken-tested-low-runs-down_1d: inconclusive (fit: adapted) [main: 0.00819647; t of the mean, cases on the same day pooled 1.95604; cases 780, cases on distinct days 568]
 133-04.g1_calm-downtrend-low-break-continues_1d: no effect (fit: exact) [main: 0.00287089; t of the mean, cases of one day summed 0.701008; cases 1187, cases on distinct days 742]
 133-04_broken-tested-high-runs-up_1d: no effect (fit: adapted) [main: 0.00456134; t of the mean, cases of a day summed 0.7799; cases 578, distinct days 463]
+134-01_choppy-calm-slide-continues_1d: no effect (fit: adapted) [main: 0.0083029; t of the mean, cases of one day taken together 0.802913; cases 176, distinct days 140, supporting check bars 130]
