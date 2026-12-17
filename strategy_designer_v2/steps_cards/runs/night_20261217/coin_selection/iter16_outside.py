@@ -119,3 +119,22 @@ for col, label in [(c, f"{l}, {p}") for p in ("from 2022", "before 2022") for c,
         "coins not in the pool (unseen)": [round(v, 3) for v in spearmanr(V[unseen], S[unseen])] + [len(unseen)] if len(unseen) > 5 else None}
     print("  volume:", out[label]["volume_vs_sharpe"])
 (HERE / "iter16_outside.json").write_text(json.dumps(out, indent=1, default=str))
+
+# Descriptive (hindsight, flagged): the universe measure of 2026-11-28 (Kraken spot, the 12 months before that date;
+# years of history then), against v8's Sharpe from 2022 across every coin with all daily books: which part of the
+# universe's boundary (liquidity, history) lines up with what v8 earned. Not a predictor (measured at the end).
+U = pd.read_csv(STEPS / "common/universe_measure_2026-11-28.csv").drop_duplicates("coin").set_index("coin")
+D = ALL[ALL.day >= "2022-01-01"].groupby(["day", "c"]).n.sum(min_count=1).unstack()
+S = pd.Series({c: sh(D[c].dropna()) for c in D.columns if books_per_coin.get(c, 0) == len(daily)}).dropna()
+k = [c for c in S.index if c in U.index]
+desc = {}
+for col in ("value_median_12m", "years_history"):
+    v = U.loc[k, col].astype(float)
+    desc[col] = [round(x, 3) for x in spearmanr(v, S[k])] + [len(k)]
+grp = {c: ("tested" if c in lib.POOL_TESTED else "outside") for c in k}
+desc["liquid_100k_mean_sharpe"] = {str(b): round(float(S[[c for c in k if (U.loc[c, "value_median_12m"] >= 1e5) == b]].mean()), 3) for b in (True, False)}
+desc["per_coin"] = {c: {"sharpe_after_costs_from_2022": round(S[c], 2), "value_median_12m": int(U.loc[c, "value_median_12m"]),
+                        "years_history": float(U.loc[c, "years_history"]), "group": grp[c]} for c in k}
+out["descriptive_universe_measure"] = desc
+print("descriptive:", {kk: v for kk, v in desc.items() if kk != "per_coin"})
+(HERE / "iter16_outside.json").write_text(json.dumps(out, indent=1, default=str))

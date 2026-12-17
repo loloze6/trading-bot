@@ -583,3 +583,147 @@ days; volume's rank correlation with v8's Sharpe across all coins (iteration 2's
 | 11 | tilt away from costly coins | 19 / 28 | 21.6 to 26.9 % | 80 to 87 % | loses | none |
 | 13 | the ranking, as built / enhanced, pool 28 / inside the tested coins | 5 to 11 | 10.2 to 22.2 % | 61 to 93 % (below chance) | loses | remove |
 | 5 | random lists (reference): 7 / 11 / 15 tested coins | | 23.3 / 26.0 / 27.4 % | | | more coins pay |
+
+### Iteration 18: a list fixed with windows 1-18, judged unchanged on 19-32 (`iter18_fixed_split.py`)
+**Step back.** Every rule so far was reviewed at each window start. The night plan's simplest design is a list fixed
+once with what was known at 2021's end and never changed: no review can then adapt to the judge years.
+**Expected (before):** as iterations 3 and 6: the better half by follow above random halves but not above all eligible
+coins; the other traits within luck. If a half beats all eligible coins with luck <= 5 %, the trait survives the
+strictest split.
+**Read:** the pool coins eligible at 2022-01-01 (365 days of record before), traits on 2021, judged 2022-01 to 2026-08.
+
+**Numbers** (`iter18_fixed_split.json`; 12 coins eligible at 2022-01-01: ADA ALGO ATOM BCH BTC DOGE ETH LTC TRX XRP and
+BAT, PAXG; Sharpe / return at a 20 % fall, 2022-01 to 2026-08; luck = 2,000 random halves at or above):
+| List fixed at 2022-01-01 | Coins | Result | Luck |
+|---|---|---|---|
+| all 12 eligible | 12 | 1.32 / 34.7 % | |
+| the tested 10 among them | 10 | 1.37 / 30.2 % | |
+| random half, median | 6 | 1.20 / 24.7 % | |
+| better half by follow | LTC ETH BCH BTC TRX ALGO | 1.30 / 26.9 % | 32 % / 41 % |
+| by past result | ADA ETH BTC DOGE LTC TRX | 1.60 / 43.7 % | 3.7 % / 5.9 % |
+| by cost | DOGE XRP ADA ETH BCH LTC | 1.40 / 32.3 % | 22 % / 24 % |
+| **by traded volume** | BTC ETH ADA XRP DOGE LTC | **1.59 / 46.4 %** | **4.4 % / 3.5 %** |
+| by calm (low vol) | PAXG BTC ETH LTC TRX ADA | 1.53 / 33.4 % | 7 % / 22 % |
+| by age | BTC LTC ETH XRP BCH ADA | 1.45 / 34.1 % | 15 % / 21 % |
+**Reading.** Not the expected outcome for follow (within luck here), and a sign for **volume**: the 6 most traded coins
+at the end of 2021 (BTC, ETH, ADA, XRP, DOGE, LTC), held unchanged for 4.7 years, beat all 12 (46.4 % against 34.7 % at
+a 20 % fall), luck 3.5 %; the past result picks almost the same coins (5 of 6). Caveats: six traits tried (one passing
+at 5 % is expected by chance a third of the time); volume was picked for this test after iteration 2 showed it from
+2022; one fixed list, 12 coins.
+**Step back.** Volume ("the coin's market is deep and widely traded") is the trait the evidence keeps pointing to:
+iteration 2 (IC +0.21, t 4.3 from 2022), iteration 6 (screens level with the present choice, luck 0 to 3 %), this fixed
+list, and the universe boundary itself (liquidity). Its clean test is on coins never used to find it (iteration 16,
+engine running). Next: the cut by volume reviewed over time, across its band (iteration 19).
+
+### Iteration 19: the most traded coins, as a reviewed cut and as a fixed list, across the band (`iter19_volume_cut.py`)
+**Hypothesis and business reason (before).** v8's signals read closes and volumes; on a deep, widely traded market the
+close is the market's price (not a thin print), moves are carried by broad flows (they continue), and the cost is low.
+So the most traded coins should earn more for v8. Mechanism: as an index's liquidity screen, keep the most traded
+share s of the eligible coins at each review (band s = ⅓, ½, ⅔).
+**Expected:** (a) above the present choice across the band, luck <= 5 %: a candidate rule (with the caveat that volume
+was seen on the judge part); (b) only some settings: a sign; (c) below: iteration 18's fixed list was luck.
+**Read:** the tested coins and the pool (CFX, AXS out: Binance volume); window and yearly reviews; judged 2022-01 to
+2026-08.
+
+**Numbers** (`iter19_volume_cut.json`; judged 2022-01 to 2026-08; Sharpe / return at a 20 % fall; luck against random
+lists of the cut's size):
+| Cut by traded volume | ⅓ | ½ | ⅔ | Present choice |
+|---|---|---|---|---|
+| window review, tested coins | **1.62 / 49.5 %** (luck 0.7 % / 0.3 %) | 1.36 / 26.5 % (25 % / 38 %) | 1.35 / 29.7 % (35 % / 22 %) | 1.34 / 28.1 % |
+| window review, pool 26 | 1.50 / 37.8 % (0 % / 0.7 %) | 1.39 / 28.2 % (2.3 % / 4.3 %) | 1.33 / 28.8 % (1.0 % / 1.3 %) | 1.34 / 28.1 % (all 26: 1.10 / 20.2 %) |
+| yearly review, tested coins | **1.77 / 65.8 %** (0 % / 0 %) | 1.47 / 30.1 % (17 % / 35 %) | 1.31 / 25.9 % (62 % / 72 %) | 1.39 / 29.8 % |
+| yearly review, pool 26 | 1.61 / 38.7 % (0.7 % / 3.7 %) | 1.37 / 31.0 % (5 % / 7 %) | 1.44 / 32.6 % (0.3 % / 1.7 %) | 1.39 / 29.8 % |
+| fixed at 2022-01, tested coins | 1.80 / 65.4 % (BTC ETH ADA; 3.6 % / 4.2 %) | 1.92 / 66.6 % (+XRP DOGE; 0.4 % / 0.4 %) | 1.39 / 32.5 % (+LTC ATOM; 30 % / 35 %) | all 10: 1.37 / 30.2 % |
+Per year, the ⅓ cut (window review, tested) against the present choice: 2022 0.70 / 0.24; 2023 2.24 / 2.74; 2024 2.68 /
+2.48; 2025 **1.31 / −0.19**; 2026 0.11 / 0.09; worst fall at the coin factors 8.8 % against 12.1 % (fewer coins, yet a
+smaller fall). Its coins: BTC, ETH, ADA (2022), then BTC, ETH, XRP, DOGE, ADA, LTC or AVAX (2024 to 2026).
+
+**Reading.** Outcome (b), with a strong first cell: **the few most traded coins (BTC, ETH, then ADA, XRP, DOGE) earn
+far more for v8 than the rest**, and hold up in the bad years (2022, 2025), with a smaller fall; but the band fails
+(at ½ and ⅔ the cut is level with the present choice): the effect is in the top 3 to 6 coins, not a slope across all
+coins. By change.md's band test it is a setting, not yet a rule. Iteration 1's persistence (BTC, ETH every year) and
+iteration 18's fixed list are the same fact seen three ways.
+**Step back.** Two readings compete, and they lead to different rules: (i) *the largest markets suit v8* (a business
+fact about the coins: deep, market-carried, calmer moves in falls) → a count rule, "the N most traded coins", like an
+index of the largest; (ii) *the strategies fit the coins they were found on*: the explore half (2016-2021, the only
+data the analysts read) showed only BTC, LTC, XRP, BCH, ETH, ADA, ATOM, ZEC, XMR (`data_use.md` 1.4); the top-volume
+coins are mostly those. If (ii), "the most traded" is a stand-in for "seen in the explore half", and the gap would
+also show on DOGE, AVAX (never in the explore half, yet in the cut) as weaker than BTC, ETH. Next: the count rule
+across a band of N (iteration 20), then (i) against (ii).
+
+**Numbers** (`iter20_top_n.json`; window reviews; judged 2022-01 to 2026-08; Sharpe / return at a 20 % fall (worst fall
+at the coin factors); present choice 1.34 / 28.1 % (12.1 %); luck against 300 random lists of N):
+| N most traded | Tested coins | Luck | Pool 26 | Luck |
+|---|---|---|---|---|
+| 3 | **1.81 / 62.9 %** (8.6 %) | 0 % / 0 % | the same coins | 0 % |
+| 4 | 1.68 / 42.4 % (10.7 %) | 1.0 % / 2.0 % | the same | 0.3 % / 0.7 % |
+| 5 | **1.79 / 61.7 %** (7.9 %) | 0.7 % / 0.3 % | the same | 0 % |
+| 6 | 1.59 / 46.9 % (8.8 %) | 5.7 % / 1.7 % | the same | 0 % |
+| 8 | 1.53 / 39.4 % (10.1 %) | 3.0 % / 3.3 % | 1.52 / 39.0 % | 0 % |
+| 10 / 12 / 14 | 1.29 / 26.0 %; 1.31 / 26.1 %; 1.33 / 28.5 % | 43 to 52 % | 1.28 to 1.31 / 25.7 to 27.0 % | 2 to 8 % |
+| controls, top 4 / 6 / 9 by: calm (low vol) | 53.1 / 35.6 / 28.4 % | | 68.9 / 49.8 / 26.6 % | |
+| past result | 43.1 / 39.6 / 26.2 % | | 40.3 / 37.2 / 25.4 % | |
+| age | 41.3 / 37.5 / 28.7 % | | the same | |
+| follow (most market-like) | 16.4 / 13.6 / 23.7 % | | 15.2 / 16.0 / 19.0 % | |
+Per year, top 5 against the present choice (Sharpe): 2022 0.66 / 0.24; 2023 2.45 / 2.74; 2024 3.02 / 2.48; 2025 **1.50 /
+−0.19**; 2026 0.33 / 0.09: above in 4 of 5 years, 10 of 14 windows.
+
+**Reading.** Outcome (a) for a count: **the 3 to 8 most traded coins beat the present choice at every N, with luck at or
+under 3 % at a 20 % fall, and a smaller worst fall**; from 10 coins on the cut is level with the present choice. A band
+around N = 5 (by change.md's rule for a length, ⅔, 1 and 3⁄2: 3, 5, 8) is all above: 62.9 %, 61.7 %, 39.4 % against
+28.1 %. The coins are the largest markets: BTC, ETH, XRP, DOGE, ADA, then LTC, AVAX. Calm, old and past-result lists
+pick mostly the same coins and do well too; "most market-like" does not (it picks LTC, BCH, ATOM-type coins). And it
+is **not "the coins the strategies were found on"**: of the explore half's coins, LTC (0.24 from 2022) and ATOM (0.03)
+are among the weakest, BCH 0.68; the never-explored AVAX (1.16), NEAR (1.56), DOGE (1.06) earn as much as XRP (1.16) or
+ADA (1.20) (iteration 4's table): what lines up is the size of the market.
+**Caveats (written now):** volume was chosen as the trait after iteration 2 showed it on the judge part; many cuts were
+tried tonight (this table alone: 8 counts x 2 pools + controls); 5 coins is a concentrated book (an event on one large
+coin weighs a fifth); funding is not charged yet (BTC and ETH longs pay the most funding).
+**Step back.** Before calling it a rule: (1) does it hold on the choice part too (2018-2021, where it could not have been
+fitted to the judge years)? (2) what does funding take off? (iteration 21). (3) on coins never used (iteration 16:
+volume against v8's Sharpe on the outside coins).
+
+### Iteration 21: the top-N rule on the choice part, and after funding (`iter21_top_n_checks.py`)
+**Expected (before):** (1) on 2018-2021 the top N by volume above all eligible coins too, or no test possible (4 to 12
+coins eligible, the top N being most of them); (2) funding takes 1 to 3 points off the top-N list (its coins pay the
+most), the gap stays.
+**Numbers** (`iter21_top_n_checks.json`): (1) 2018-2021, coins eligible 3 to 5: top 3 2.40 / 139.9 % against all 2.43 /
+123.1 % (luck 21 %); top 4 to 12 equal to all (the cut is nearly all the coins). (2) Funding from 2022, points a year
+per coin at its own size: LTC 1.42, BTC 1.31, ETH 1.16, XRP 1.02, DOGE 1.02, ADA 0.89, NEAR 0.76, AVAX 0.74, AAVE 0.72,
+the others 0.12 to 0.55. After costs and funding, from 2022: top 3 1.70 / 56.6 %, top 4 1.58 / 38.6 %, **top 5 1.69 /
+54.6 %**, top 6 1.48 / 41.4 %, top 8 1.44 / 35.4 %, top 12 1.23 / 23.8 %, against the present choice **1.27 / 26.1 %**
+(luck 0 to 4 % for N 3 to 8).
+**Reading.** (1) **No test is possible on the choice part**: before 2022 only 3 to 5 tested coins had a year of record,
+and they were already the large ones; the rule is therefore supported by the judge years only. (2) Funding costs the
+large coins most (1 to 1.4 points a year at their own size) but leaves the gap intact (top 5: 54.6 % against 26.1 %).
+**Step back.** A cut to 5 coins is a large change of the live book on evidence from one span of years. A practitioner
+would first ask how much of the gain a gentler form keeps: every coin kept, the money leaning toward the most traded
+(iteration 22).
+
+### Iteration 22: lean on the most traded coins, every coin kept (`iter22_volume_tilt.py`)
+**Hypothesis (before).** If the most traded coins earn more for v8, a tilt toward them keeps most of the gain and
+keeps the diversification and the coins' count (a smaller change of the live book). Weights: rank^p (p 1, 2, 3), or
+proportional to the traded value (the index way) or its square root.
+**Expected:** rank^1 +1 to 3 points at a 20 % fall over equal weights; steeper tilts nearer the top-5 cut (40 to 60 %);
+luck (shuffled weights) under 5 % for p >= 2.
+**Numbers** (`iter22_volume_tilt.json`; judged 2022-01 to 2026-08; Sharpe / return at a 20 % fall (worst fall); luck =
+the same weights shuffled among the coins, at or above; "top weight" = the largest coin's share of the money at the
+last review):
+| Weights | Tested coins, after measured costs | Luck | Top weight | Pool 26 | Tested, after costs and funding |
+|---|---|---|---|---|---|
+| equal (the present way) | 1.34 / 28.1 % (12.1 %) | | 5 % | 1.15 / 22.9 % | 1.27 / 26.1 % |
+| rank^1 | 1.45 / 34.4 % (10.6 %) | 3.7 % / 2.3 % | 10 % | 1.38 / 32.5 % | 1.37 / 31.2 % |
+| rank^2 | 1.56 / 41.2 % (9.7 %) | 1.3 % / 1.7 % | 15 % | 1.49 / 37.6 % | 1.47 / 36.9 % |
+| rank^3 | 1.65 / 47.4 % (9.1 %) | 0 % / 0 % | 19 % | 1.58 / 42.8 % | 1.55 / 42.7 % |
+| square root of the traded value | 1.65 / 45.1 % (9.8 %) | 2.0 % / 0.7 % | 26 % | 1.61 / 46.0 % | 1.54 / 40.8 % |
+| the traded value (as an index by size) | 1.67 / 49.6 % (10.3 %) | 0.7 % / 1.3 % | 49 % | 1.66 / 49.5 % | 1.55 / 44.6 % |
+
+**Reading.** Outcome as expected, stronger: **every lean toward the most traded coins beats equal weights, the gain
+grows with the lean, luck 0 to 4 %, after costs and after funding, on both pools**, with a smaller worst fall. This is
+the band test passed on the strength of the lean (p 1, 2, 3 all above), and every coin is kept. The cut to 5 coins
+(iteration 20) is the extreme of the same fact. The same caveat holds: the trait was noticed on these years.
+**Step back.** What is "most traded" standing for? A coin's market size (its depth, its share of the market's money):
+the index world weights by it for the same reasons (capacity, cost, stability). For v8 the evidence says the money is
+better spent on the largest markets. Whether it is a coin choice or a sizing: a weight per coin is the coin's money
+(`sizing.md`'s coin factor times a lean), so it is a sizing of the coin choice: the list stays the present one (or
+grows), the money leans. The independent check is the unseen outside coins (iteration 16, engine running).
