@@ -12,3 +12,4 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01_calm-failed-rebound-slide_1d: 1 ideas (2 explorations)
 135-01_choppy-agitated-two-day-fall-reversal_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
+135-02_choppy-agitated-two-day-rise-reversal_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)

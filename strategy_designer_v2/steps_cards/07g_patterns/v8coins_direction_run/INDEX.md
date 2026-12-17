@@ -8,3 +8,4 @@
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: 1 ideas (2 explorations)
 134-01_calm-failed-rebound-slide_1d: 1 ideas (2 explorations)
 135-01_choppy-agitated-two-day-fall-reversal_1d: no ideas: The brief's own effect is not two-sided here: rises in choppy agitated keep going rather than reversing (F1–F3). The only patterns standing out across the ~100 groups examined repeat cells the regime map already holds well, falling-calm-short continuation (F4) and rising-calm-long graded continuation (F5). Nothing else stands out beyond chance (F6).
+135-02_choppy-agitated-two-day-rise-reversal_1d: 1 ideas (2 explorations)

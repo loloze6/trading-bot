@@ -18,22 +18,23 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide | 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days | plan | inconclusive (+2.00) | not profitable enough (failed: Calmar) | reduces the cause (+8.65 in the window, -1.62 outside, not confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins | 0.73 | 13.7 |
 | 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further | 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days | plan | inconclusive (+2.00) | not profitable enough (failed: Calmar) | reduces the cause (+3.14 in the window, +1.76 outside, confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins, 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide | 0.97 | 15.8 |
 | 135-01_choppy-agitated-two-day-fall-reversal | - | plan | inconclusive (+1.45) | not profitable enough (failed: Calmar) | does not reduce the cause (-11.04 in the window, +6.30 outside, confirmed outside) | - | 7.b: 135-01.b1_two-day-fall-reversal-more-coins; 7.g: no ideas: The brief's own effect is not two-sided here: rises in choppy agitated keep going rather than reversing (F1–F3). The only patterns standing out across the ~100 groups examined repeat cells the regime map already holds well, falling-calm-short continuation (F4) and rising-calm-long graded continuation (F5). Nothing else stands out beyond chance (F6). | 1.07 | 13.8 |
+| 135-02_choppy-agitated-two-day-rise-reversal | - | plan | inconclusive (+1.86) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+15.50 in the window, +3.49 outside, confirmed outside) | - | 7.b: 135-02.b1_two-day-rise-reversal-more-coins, 135-02.b2_choppy-agitated-two-day-reversal; 7.g: 135-02.g1_choppy-agitated-five-day-fade | 0.92 | 14.0 |
 
 ## Consumption
-14 ideas, 16.26 USD, 203.2 minutes in all.
+15 ideas, 17.18 USD, 217.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.22 | 10.9 |
-| step4_backtest | 0.00 | 154.0 |
-| step5_verdict | 2.91 | 9.8 |
+| step3_plan | 3.31 | 11.2 |
+| step4_backtest | 0.00 | 165.2 |
+| step5_verdict | 3.09 | 10.3 |
 | step6_check | 0.00 | 0.4 |
 | chart_files | 0.00 | 0.2 |
-| judge | 0.00 | 2.7 |
-| step7_7.g | 4.59 | 11.3 |
+| judge | 0.00 | 2.9 |
+| step7_7.g | 5.00 | 12.2 |
 | step7_7.d | 0.91 | 2.6 |
 | step7_7.a | 0.35 | 0.7 |
-| step7_7.b | 2.43 | 6.0 |
-| step7_7.e | 0.00 | 0.1 |
+| step7_7.b | 2.67 | 6.7 |
+| step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 1.85 | 4.3 |
 | similarity_check | 0.00 | 0.2 |
