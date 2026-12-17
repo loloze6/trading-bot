@@ -60,9 +60,66 @@ Counts from `mechanism_checks.json` (BTC, the real local files, the engine's own
 Each defect is pinned by a strict xfail in `test_extra_series_review.py` (D6, D7: written in the fix's own test).
 Not built here: the feed mechanism's code is session B's tonight (the night's plan); the list went to the designer.
 
-## 5. Live
-See "Live: how the live bot takes a series" in `runs/NIGHT_20261218_DATA_MECHANISM_RUN.md` (stage b), the design every
-series follows, first written for funding.
+## 5. Live: how the live bot takes a series (the design, stage b; nothing of it built)
+**Today** (`live/portfolio.py`, `live/instance.py`, `live/portfolio_run.py`): an instance registers every feed its
+strategy reads with the backtest's four declarations, and `DataManager.push_feed_rows` + `_attach_aux_columns` attach
+pushed rows through the same transform (`_feed_on_grid`) and causality guard as the backtest. Only the market's
+columns are pushed (computed from the candles the run already holds); `live/portfolio.py` refuses a strategy that
+reads any other feed. So the attach is shared and proven for the market; what is missing for a series fetched from
+outside is **where its rows come from** in each mode, and their record.
+
+**One path for every series** (the rule): the rows a live instance receives are the rows the series' own **fetcher**
+returns (`BaseFetcher._fetch_remote`, the function the data tool already uses to write the backtest's file), so the
+format, the stamps and the units are those the backtest read, by construction. Per series, two declarations beside
+the four of `feed_registry.py`: **its cadence** (when a new row can exist: its known-at time) and **its scope**
+(per coin or market-wide, D1). Then, in every mode:
+
+| Moment | What happens | Mode |
+|---|---|---|
+| launch (warm-up) | rows from the run's warm-up start: the stored file in `local_data/` (the same rows the backtest read), then the source's own API from the file's last row to now | all but `backtest` (its rows are the files) |
+| each hourly cycle, step 1 (`02_clock.md`), after the candles | for each series whose cadence says a new row may exist: one call per coin (per series for a market-wide one) for the rows since the last one received; **one retry** a few seconds later if the row expected is not there | `paper`, `live` |
+| step 2, before an instance decides | the rows **stamped before the bar's close** are pushed (`push_feed_rows`); the bar's value is made by `_feed_on_grid` exactly as in the backtest | all |
+| a row late or missing after the retry | the bar decides without it, by the backtest's own rule for a missing value (a level: the last value; a rate: in force for its own period, then empty, D2/D5; a count: empty); an empty value makes the forecast empty and the instance holds (`core/trading_bot.py`, CUL-274); the next cycle fetches everything since the last row received, so nothing is skipped afterwards | `paper`, `live` |
+| records | every row received, warm-up included, in `session_NN/feeds/<file name of the data tool>` (the same name and columns as `local_data/`, with a `received_utc` column) and a `coverage.yaml` for that folder; each instance's `record.csv` (the engine's `portfolio_states.csv`) already carries the series' value at each bar, at full precision | all but `backtest` |
+| restart | a new session (each start is flat, `02_stop_restart.md`): the warm-up is fetched again by the same rule | all |
+| replay (P1 of `02_mock_mode.md`, `live/proof/portfolio_proof.py`) | the backtest engine reads the session's recorded rows as its feed file (the fetcher's data folder set to `session_NN/feeds/`): the instance's record and the engine's must be byte-identical | `mock`, `paper` |
+| `mock` | the rows fetched once at the start through the same fetcher (from the warm-up start to the period's end), served hour by hour: a row pushed only once its known-at time has passed on the simulated clock | `mock` |
+
+**Funding first, in full** (Kraken Futures, `PF_<COIN>USD`; public, no key; measured in section (d) of the record):
+- **The source:** `historicalfundingrates?symbol=PF_<COIN>USD` (one call per coin; the whole rolling year, about
+  8,770 rows) or `tickers` (one call for every coin: `relativeFundingRate` is the rate of the hour in force). The
+  feed's unit is `relativeFundingRate`, a share of the position per hour (`local_data/README.md` 3.3b).
+- **When a row is known:** the row stamped H is the rate in force from H, published at H; the hourly bar [H, H + 1 h)
+  reads it at its close; the row stamped H + 1 h belongs to the next bar (the backtest's rule, tested above).
+- **Fetched when:** at each hourly cycle, after the candles (the cadence: hourly). The row the bar closing at H + 1 h
+  needs was published an hour before its decision, so it is never late in the normal case; a daily bar reads its 24
+  rows the same way.
+- **Late or missing:** a missing hour after the retry: the previous rate stays in force for its one hour, then the
+  bar's funding is empty and the instance holds; the next cycle's call returns the rows since the last received.
+- **Warm-up:** the longest daily strategy of v8 warms 962 days, more than Kraken's rolling year: the warm-up rows are
+  `local_data/krakenfutures_<COIN>_funding_1h.csv` (Kraken's own from 2025-12-10, Binance's declared stand-in before:
+  the same rows as the backtest) and the API after the file's last row. So the file must be kept up to date on the
+  host (the data map's improvement 4: the capture tool, daily), or a strategy warmed on old funding decides on
+  rows the backtest never saw.
+- **Records, restart, replay, mock:** as in the table; the file `session_NN/feeds/krakenfutures_<COIN>_funding_1h.csv`.
+- **Every other series** takes the same path with its own fetcher and cadence: the perpetual's day (Kraken Futures
+  analytics; daily, after 00:00 UTC), Fear and Greed (alternative.me; daily, used one day late), the S&P 500 and VIX
+  (FRED; the next trading day, 23:00 UTC), DVOL (Deribit; daily, after 00:00 UTC), the trade count (computed from the
+  candles: like the market, from Kraken's OHLC count; the live futures candles carry no count today:
+  `ccxt_fetcher.py` sets it NaN).
+
+**Which live steps prove it** (the steps the current bot went through; the operator: "we just need to do the same"):
+| Step | Proof for a series |
+|---|---|
+| a test of the push path | the rows of a real file pushed hour by hour give every bar the value the backtest's pre-merge gives (as `tests/test_live_market.py` does for the market) |
+| `backtest` mode, Test 2 (`02_backtest_mode.md`) | a strategy reading the series: its records identical to the engine's on the same files |
+| `mock` (`02_mock_mode.md`, stage 5) | P1: the replay on the recorded rows byte-identical; and the recorded rows equal to `local_data`'s on the hours both hold |
+| `paper` | the real clock: every row received, its delay (`received_utc` - stamp), no hour missing, the replay identical |
+
+**What it asks of the code** (session B owns the feed mechanism and its live path tonight; this list went to the
+designer): (1) a series' cadence and scope declared beside its four rules; (2) `live/portfolio.py` accepts a feed whose
+fetcher has a live source; (3) the cycle calls each such fetcher and pushes the rows stamped before the bar's close;
+(4) the session's `feeds/` folder and its coverage, read by the replay; (5) D1 to D7 above.
 
 ## 6. What this card does not do
 It does not list the series (`data_map.md`), judge a series' history or quality (`data_map.md`, the run records), or

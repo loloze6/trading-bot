@@ -1,8 +1,9 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-23:59 UTC. Done: (a) the review card `common/extra_series.md`, its checks and tests (commit below, this stage's).
-Next: report (a) to "@parent" with the list for B; (b) live; (c) the list; (d) funding, trade count, then the next.
+23:50 UTC. Done: (a) the review card `common/extra_series.md` (2059b552f82), reported; (b) the live design, card
+section 5 (this commit). Running: a live probe of Kraken's funding around 00:00 UTC (`data_mechanism/live_probe/`).
+Next: report (b); (c) the list of the 33 series; (d) funding, trade count, then the next.
 
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -47,3 +48,20 @@ values reproduced); an empty value makes the forecast empty and the bot holds (c
 | D6 | a daily count (the perpetual's flow, liquidations, open interest) refused on hourly bars | refused | those series cannot reach the 4 of 15 v8 strategies on 1h/4h |
 | D7 | a count feed after its last row: repeated in a backtest, empty live | by reading | masked by the coverage |
 Speed: one feed adds 23 % to a 1h run (12.1 to 14.9 s), three add 71 %; memory unchanged (996 MB).
+
+## Stage (b): live (23:48 to 00:00)
+**Read:** `live_preparation/02_market_data.md`, `02_clock.md`, `02_warm_up.md`, `02_records.md`, `02_mock_mode.md`,
+`02_backtest_mode.md`, `05_mock_paper_trading.md`; the code `live/instance.py`, `live/portfolio_run.py`,
+`live/portfolio.py`, `DataManager.push_feed_rows` and `_attach_aux_columns`.
+**What exists:** an instance registers its strategy's feeds with the backtest's four rules, and pushed rows go through
+the backtest's own transform and guard; only the market's columns are pushed (computed from candles the run holds);
+`live/portfolio.py` refuses any other feed. **What is missing** for a series fetched from outside: where its rows come
+from in each mode (warm-up, each cycle, late, mock), and their record for the replay.
+**The design** (written in `common/extra_series.md` section 5, funding first, every series by the same path): the rows
+come from the series' own fetcher (the function that wrote the backtest's file), each series declares its cadence and
+scope; warm-up from `local_data` then the API; each cycle after the candles, one call per coin, one retry; rows stamped
+before the bar's close pushed; late or missing: the backtest's own rule for a missing value, the instance holds;
+every row recorded in `session_NN/feeds/` under the data tool's file name (with `received_utc`) so the replay reads it
+as its feed file. Proofs: a push-path test, backtest mode Test 2, mock P1, paper. **A condition found:** v8's longest
+warm-up (962 days) is longer than Kraken's rolling year of funding: the live warm-up needs `local_data`'s file kept up
+to date on the host (the data map's improvement 4).
