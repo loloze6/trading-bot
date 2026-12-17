@@ -4,6 +4,7 @@
 133-01.b2_tested-low-more-coins_1d: inconclusive (fit: adapted) [main: 0.00961619; t (cases of one day pooled) 2.33046; case-days 459, cases 576]
 133-01_much-tested-low-gives-way_1d: inconclusive (fit: adapted) [main: 0.00454994; t of the mean, same-day cases summed 1.19093; cases 870, days 635]
 133-02_much-tested-high-gives-way_1d: no effect (fit: adapted) [main: -0.00236599; t of the mean, cases of one day pooled -0.537297; independent cases 781, distinct days 625]
+133-03.b1.b2.b1_broken-low-after-rebound_1d: inconclusive (fit: adapted) [main: 0.0219741; t of the mean, cases clustered by day 1.79437; independent cases (days) 167, cases 368]
 133-03.b1.b2_broken-tested-low-ten-days_1d: inconclusive (fit: adapted) [main: 0.0154789; t of the mean, cases of one day taken together 2.23009; independent cases 690, distinct days 511]
 133-03.b1.b3_calm-broken-tested-low_1d: no effect (fit: adapted) [main: 0.00375228; t of the mean, cases summed per day 0.583634; independent case-days 225, cases 453]
 133-03.b1_broken-tested-low-more-coins_1d: inconclusive (fit: adapted) [main: 0.00629165; t of the mean, cases of one day summed 1.81752; cases 1036, distinct days 731]

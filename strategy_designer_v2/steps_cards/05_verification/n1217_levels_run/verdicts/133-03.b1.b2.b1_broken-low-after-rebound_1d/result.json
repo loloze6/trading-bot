@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9916267942583732,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short return over 10 bars",
+    "value": 0.02197414677387682,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 1.7943673907371573
+    },
+    "threshold": "mean excess short return > 0 with t >= 2 to confirm; < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half |forecast| mean excess short return",
+    "value": -0.011833616017491336,
+    "passed": false
+  },
+  "counts": {
+    "independent cases (days)": 167,
+    "cases": 368
+  },
+  "decided_by": "The t of the mean excess short return lies between -2 and 2.",
+  "reading": "Situation recomputed as: swing lows (low equal to the minimum of the 5 bars around it) in the 90 bars before bar t, confirmed by bar t-1, counting those within 2 % of the nearest one at or above the close, >= 3, judged only on active bars whose 92-bar lookback lies inside the recorded window (all active bars by sign if none), expected side short; cases are grid bars (0, 10, ... of each window) with forecast < 0 and a close 10 bars later in the window; the coin's mean 10-bar return is over the same grids of all its windows; t clusters cases by UTC day with a D/(D-1) correction; halves of |forecast| are the top and bottom floor(n/2) cases after a stable sort (middle case dropped if odd); the plan's minimum of 30 days is applied as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.794 (not below 1), 167 cases (30 needed)",
+    "t_in_idea_direction": 1.7943673907371573,
+    "cases": 167
+  }
+}
