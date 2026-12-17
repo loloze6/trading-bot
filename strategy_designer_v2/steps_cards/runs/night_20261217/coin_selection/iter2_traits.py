@@ -28,7 +28,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
-import lib
+import cslib as lib
 
 DATA = lib.HERE.parents[4] / "trading-bot/local_data"
 BINANCE_VOLUME = {"CFX", "AXS"}

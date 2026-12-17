@@ -9,7 +9,7 @@ Coins read: the pool (28: 19 tested non-final coins, 9 replay coins); the market
 Why this cannot leak: rules.py (lists fixed at each review from data before it, judged after).
 """
 import json
-import lib
+import cslib as lib
 import rules
 
 res = {}

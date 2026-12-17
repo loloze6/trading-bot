@@ -11,7 +11,7 @@ d0 to the next review; the scale to a 20 % fall is measured on the judged days, 
 import json
 import numpy as np
 import pandas as pd
-import lib
+import cslib as lib
 import iter2_traits as it
 
 T = it.T

@@ -273,3 +273,33 @@ by their correlation with the market, their cost or their volume.
 The 9 new coins came from outside it (the venue's futures list; histories from Binance, Kraken spot or futures). Topic
 71's "something else" is the unmeasured word: is the gap in the coins (their kind) or in their records (the data
 source)? Next: where the gap sits, book by book and on the same days.
+
+### Iteration 7 (00:50): where the gap between the 9 replay coins and the tested coins sits (`iter7_gap.py`)
+**Hypotheses (before):** (i) *luck*: on the same days the gap shrinks to within random splits of the 28 coins; (ii)
+*the records*: the gap sits in the coins whose history comes from another source (Binance, Kraken futures) or in the
+volume-based books (volume levels differ by source); (iii) *the coins*: the gap is spread over the books and the
+sources, and comes with a trait (thin Kraken market, young age).
+**Expected:** (iii) most likely, a gap of about 0.5 Sharpe on the same days, luck about 5 %; (ii) if the Binance and
+futures coins carry it.
+**Read:** pool 28, the same days for all (2023-09-02 to 2026-08-31), before costs.
+
+**Numbers** (`iter7_gap.json`; 2023-09-02 to 2026-08-31, before costs):
+| Measure | Tested coins (19) | New coins (9) |
+|---|---|---|
+| v8's Sharpe per coin, mean | **1.18** | **0.45** (gap 0.73; random splits of the 28 at or above: 0.05 %) |
+| by source of the new coins | | Kraken archive (6) 0.49; Binance spot (2) 0.63; Kraken futures (1) −0.10 |
+| books lower on the new coins | | 12 of 14 (not the volume books alone: 030-03 0.42 vs 1.19, 001-01 0.53 vs 1.60, 067-02 0.28 vs 1.29, 092-01 0.75 vs 1.29) |
+| points per coin, long side / short side | 51.3 / +3.1 | 22.8 / −3.5 |
+| traits at 2023-09: correlation with the market, log traded value, age in days | 0.79, 13.8, 1,684 | 0.63, 11.4, 1,199 |
+
+**Reading.** Outcome (iii): **the gap is in the coins, not luck and not the data source.** On the same days it is 0.73
+Sharpe (luck 0.05 %), spread over 12 of the 14 books, and the Kraken-archive coins are as weak as the Binance ones.
+It sits mostly on the **long side**: v8 earns half as much per coin when long on the new coins (22.8 against 51.3
+points). v8 is long most of the time; on a coin whose price drifts down against the market for years (young tokens
+with supply still being released, use fading), the long side earns less. The new coins are also younger, thinner on
+Kraken, and less market-like; none of these alone separated them (iteration 6).
+**Step back.** The unmeasured word is the coin's **own drift against the market**: a slow trait, known before a date
+(its return over the past year against the market's), with a business reason tied to v8's long bias. If v8 earns less
+on coins that lag the market, a coin's relative strength measured before a date should predict, and a screen on it
+should separate the weak new coins. This is cross-sectional momentum, a known crypto effect; it is also what "past
+profit" partly carried in iteration 1.

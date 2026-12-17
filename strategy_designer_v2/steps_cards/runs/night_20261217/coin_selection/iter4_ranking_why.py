@@ -17,7 +17,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, pearsonr
-import lib
+import cslib as lib
 import iter2_traits as it
 
 N, Gr = it.T["net"], it.T["gross"]

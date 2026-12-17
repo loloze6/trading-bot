@@ -19,7 +19,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
-import lib
+import cslib as lib
 
 T = lib.load()
 N, G, A = T["net"], T["gross"], T["active"]

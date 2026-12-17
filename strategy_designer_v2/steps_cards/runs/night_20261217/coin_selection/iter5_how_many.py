@@ -10,7 +10,7 @@ Why this cannot leak: random lists, coin factors from the days before each revie
 """
 import json
 import numpy as np
-import lib
+import cslib as lib
 import rules
 
 N, G, A = rules.N, rules.G, rules.A

@@ -17,7 +17,7 @@ Why this cannot leak: thresholds and traits from the 365 days before each review
 """
 import json
 import numpy as np
-import lib
+import cslib as lib
 import rules
 
 res = {}
