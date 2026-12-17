@@ -131,7 +131,7 @@ bar stamped T reads the rate stamped T + 30 min (known before its close T + 1 h)
 cutting the file after a day D changes no funding value and no forecast before D.
 
 **Proofs** (CLAUDE.md, shared code):
-1. **Same files** (`proof_same_files.py`, result `proof.json`): 4 v8 strategies that read no feed (077-01 1d BTC,
+1. **Same files** (`proof_same_files.py`, result `proof.json`, run on stage D (`b696186`) and again on stage D + series 2 (`2a34cb0`), the same result): 4 v8 strategies that read no feed (077-01 1d BTC,
    031-01 1d ETH, 018-05 1h ADA, 092-01 4h XRP), 2 windows each (2021-01, 2023-01), run by step 4's exact call in the
    base tree (`7955da6`: session 3's layer, before my change) and in mine: **every file identical** (12 to 13 per case:
    bars, trades, metrics, forecasts, configs) except the named ones: `manifest.json` (`git_sha`, `created_utc`,
@@ -141,11 +141,41 @@ cutting the file after a day D changes no funding value and no forecast before D
 2. **A strategy reading funding** (`reads_funding_1d.json`: `FundingRateComponent` `period` 7, standardised): before,
    refused (`FeedRequirementError`: the feed was dropped); after, it runs: 120 daily bars per window, a funding value
    on every bar, 40 and 36 trades (a test config: its return means nothing).
-3. **The tests**: (below, counted before and after).
+3. **The tests**, counted before (the base tree, `7955da6`) and after (stage D, `b696186`):
+   | Suite | Before | After | Difference |
+   |---|---|---|---|
+   | the bot (`cd trading-bot && VENV -m pytest -q`) | 1 failed, 1,857 passed, 16 skipped | 1 failed, 1,863 passed, 16 skipped | +6 passed: the 5 new tests and the new component spec; the 1 failure is the same test in both (`test_no_generic_timedelta_warning`: `pd.Timedelta` in session 3's `data/market.py`, lines 143, 174, 209; not this session's) |
+   | the cards (`VENV -m pytest -q --continue-on-collection-errors strategy_designer_v2/steps_cards`) | 6 failed, 653 passed, 2 errors | 7 failed, 652 passed, 2 errors | +1 failure: `reasoning/information/helper/test_catalogue.py` pinned the old rule ("the feed funding_rate is dropped"); its assertion now reads the new rule (a Binance funding file is not read for its venue) and passes. The 6 others and the 2 collection errors (`runs/reasoning_e2e/*_test.py`, scripts named like tests) are the same before and after |
+   The 6 failures before and after (`test_pinned`, `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2) are not touched by this session's files (they fail in the base tree too).
+5. **Step 4 end to end** (`04_backtest/helper/run_backtest.py` on a plan with the funding config, BTC, ETH, ADA, folds A
+   to D): BTC and ETH run 17 of 24 windows, the 7 before 2020 are "not run: the dates were not fetched (run the data
+   tool)"; ADA 17 of 24 (7 before its price data). Found by this run and fixed: the message named the price tools;
+   a fetcher now names its own data tool (`BaseFetcher.data_tool`, `coverage.check(..., tool)`; tested).
 4. **The component** (`components/builds/FundingRateComponent/answer.md`): standard checks passed; real data 41 coins
    (no final coin), 82,241 daily bars, 0 without a value once warm, 3 settings; the old class and the new give the same
    output at the default; the new setting changes it.
 
+
+## Series 2: buying against selling volume (01:15 to 01:30)
+The ranking's second. **Business definition:** per day, the volume of the coin bought by takers (orders that crossed
+the spread to buy) and the whole volume; their share over a window says which side was the more aggressive. Our
+Kraken bars carry no aggressor side (their `taker_buy_*` columns are empty: Kraken's OHLCVT archive has none) and
+Kraken's own trade history takes ~135 hours to page; the coin's **Binance spot pair** (the largest spot market of
+these coins) gives it from its public archive, from 2017-08 (BTC, ETH), most coins 2019-2020.
+| Built | File |
+|---|---|
+| `TakerVolumeFetcher` (daily rows from the archive; `outside_source`: read from its file in a backtest) | `trading-bot/data/fetchers/taker_volume_fetcher.py` |
+| two feeds sharing it, `taker_buy_volume`, `taker_total_volume`: window one day (so **daily bars only**: the causality guard refuses them on a shorter bar, tested), delay 0, agg `sum`, fill `none` | `data/feed_registry.py` |
+| the data tool; 47 files (48 coins, one has no Binance pair), 3.6 MB, coverage recorded | `tools/fetch_taker_volume.py`; `local_data/binance_<PAIR>_taker_1d.csv` |
+| `TakerBuyShareComponent` (`period`, default 1): volume-weighted share bought by takers minus one half; catalogue row, classing row (trades and the order book; flow and liquidity), build record, spec | `strategies/strategy_components.py`; `components/builds/TakerBuyShareComponent/` |
+| the harness reads any stored feed through the registry's own fetcher name, aggregated and filled by its declarations (`feed_on_bars`; was a funding special case) | `tests/component_harness.py` |
+Checks: standard checks passed; real data 41 coins (no final coin), 90,952 bars: no gap on 38 coins; on XMR (1,010),
+OCEAN (877), STORJ (83) the gaps are exactly the days after Binance delisted the pair (data missing, rule 4; a backtest
+window there is not run). **Why this cannot leak:** a day's volumes are that day's trades, final at its end; the row
+stamped D holds [D, D + 1 day) and is attached only to a bar closing at or after D + 1 day.
+Live: the live bot would read the same series from Binance's API, which refuses this machine (451); whether the live
+host reaches it is for the operator. Provided now: price, volume, trades and the order book, derivatives, macro and
+other markets, calendar.
 
 ## What failed, what was skipped
 (below)
