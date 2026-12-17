@@ -39,9 +39,9 @@ Check of the data: per coin, the Sharpe before costs reproduces the coin-choice 
 1.97, ALICE −0.31, QNT 0.15, APT 0.01, PAXG 0.78, NEAR 1.71 against 1.70).
 
 ## Iterations
-(written before and after each measure; times in UTC)
+(written before and after each measure; the times are the commits' times, UTC: `git log`)
 
-### Iteration 1 (00:15): does a coin's result for the portfolio persist? (`iter1_persistence.py`)
+### Iteration 1: does a coin's result for the portfolio persist? (`iter1_persistence.py`)
 **Step back.** The word not yet measured is "chosen by a rule ... earns the most": topic 69 forbade choosing by past
 profit (it fits the history), topic 71 saw new coins earn less. Before any rule on characteristics, the first question
 is whether a coin's own past result says anything about its future one. If not, no choice by past result can work, and
@@ -78,7 +78,7 @@ the largest, most traded and most market-like coins; the reasoning layer found v
 own" (t −14) and "more volatile" ones (t −9). Next: the coins' slow characteristics, measured before each 1 January,
 against what v8 earned on each coin the year after.
 
-### Iteration 2 (00:20): do slow characteristics, measured before a date, predict what v8 earns on a coin after? (`iter2_traits.py`)
+### Iteration 2: do slow characteristics, measured before a date, predict what v8 earns on a coin after? (`iter2_traits.py`)
 **Step back.** Iteration 1: a coin's past result persists weakly, carried by BTC and ETH. The words not yet explained:
 "which coins" (by what trait) and "for its risk". A rule on a nameable trait is standard and has a business reason; a
 rule on past profit is not.
@@ -125,7 +125,7 @@ are small and only weakly negative, as topic 71 suspected (the ranking was in pr
 with what was known before 2022 (the trait from the explore half and the reasoning layer), judged on 2022-2026-08,
 against the present choice and random lists.
 
-### Iteration 3 (00:25): a rule on "follows the market", chosen before 2022, judged 2022-2026-08 (`iter3_follow_rule.py`)
+### Iteration 3: a rule on "follows the market", chosen before 2022, judged 2022-2026-08 (`iter3_follow_rule.py`)
 **Hypothesis and business reason.** v8's strategies read a coin's own trend and rebound; when a coin's moves are mostly
 the market's, its trends come from the whole market's flows and continue; when they are its own (news, unlocks,
 listings), they jump past the signals. So trade the coins that move with the market. Mechanism (standard, like an index
@@ -166,7 +166,7 @@ market-like coins). Two questions are still unmeasured: (1) why the ranking pick
 diversification term rewards exactly those; (2) how many coins, and whether an **entry** rule for new coins (rather
 than a cut of the held ones) would add diversification without adding the weak coins.
 
-### Iteration 4 (00:30): why the ranking chose coins v8 earns less on, in its own terms (`iter4_ranking_why.py`)
+### Iteration 4: why the ranking chose coins v8 earns less on, in its own terms (`iter4_ranking_why.py`)
 **Step back.** Iteration 3: a cut by "follows the market" does not beat the present choice, but the trait is real. The
 operator's question on the ranking (topic 71) is still open in its three parts: (a) price correlations against the
 portfolio's returns, (b) "every coin earns the same" false for some kind of coin, (c) the cost term too small.
@@ -206,7 +206,7 @@ cut, which costs diversification (iteration 3), but an **entry and exit screen**
 (2) **how many coins**: what one more coin is worth at a 20 % fall, which sets the bar any removal must clear. Next:
 (2), then (1).
 
-### Iteration 5 (00:35): how many coins (`iter5_how_many.py`)
+### Iteration 5: how many coins (`iter5_how_many.py`)
 **Hypothesis (before).** With v8's returns 0.27 correlated across coins, the portfolio's swings fall like
 √(ρ + (1−ρ)/k): from 7 to 19 coins the worst fall shrinks by about a fifth, so the return at a 20 % fall rises by about
 a fifth; above 19 coins the gain flattens (a few points a year per coin added). A coin then earns its place when it
@@ -239,7 +239,7 @@ exit screen needs only a small edge to pay; a halving (iteration 3) costs about 
 returned. (2) The real question for the live list is the **entry** of new coins: 9 new coins cost about 7 points. A
 standard entry and exit screen, relative to the present coins' own traits (no fitted number), is the next test.
 
-### Iteration 6 (00:40): light screens, relative to the present coins (`iter6_screens.py`)
+### Iteration 6: light screens, relative to the present coins (`iter6_screens.py`)
 **Hypothesis (before, written with iteration 5's reading).** A screen that removes only the coins clearly worse than
 the present ones on a trait that predicts (follow; the cost in Sharpe units; volume, shown only: found on the judge
 part) keeps the list large and removes the weak coins. One rule for every coin: at every window start, a coin is out
@@ -274,7 +274,7 @@ The 9 new coins came from outside it (the venue's futures list; histories from B
 71's "something else" is the unmeasured word: is the gap in the coins (their kind) or in their records (the data
 source)? Next: where the gap sits, book by book and on the same days.
 
-### Iteration 7 (00:50): where the gap between the 9 replay coins and the tested coins sits (`iter7_gap.py`)
+### Iteration 7: where the gap between the 9 replay coins and the tested coins sits (`iter7_gap.py`)
 **Hypotheses (before):** (i) *luck*: on the same days the gap shrinks to within random splits of the 28 coins; (ii)
 *the records*: the gap sits in the coins whose history comes from another source (Binance, Kraken futures) or in the
 volume-based books (volume levels differ by source); (iii) *the coins*: the gap is spread over the books and the
@@ -304,7 +304,7 @@ on coins that lag the market, a coin's relative strength measured before a date 
 should separate the weak new coins. This is cross-sectional momentum, a known crypto effect; it is also what "past
 profit" partly carried in iteration 1.
 
-### Iteration 8 (01:00): the coin's own drift against the market (`iter2_traits.py` rerun with three traits added; `iter8_drift.py`)
+### Iteration 8: the coin's own drift against the market (`iter2_traits.py` rerun with three traits added)
 **Hypothesis and business reason (before).** v8 is long most of the time (77 % of its exposure kept before falls; the
 long side carries the new coins' gap). On a coin whose price drifts down against the market (supply released over
 years, use fading, holders leaving), the long side earns less; the drift persists for months (cross-sectional
@@ -331,7 +331,7 @@ passed; coins that faded did not. So the present choice's figure on 2022-2026 is
 time (each review with the data before it), to see how much of the present choice's advantage is hindsight, and
 whether that rule is the standard one to keep.
 
-### Iteration 9 (01:10): the universe's rule point in time (`iter9_universe_pit.py`)
+### Iteration 9: the universe's rule point in time (`iter9_universe_pit.py`)
 **Hypothesis (before).** The present choice is `coins.md`'s universe rule (liquid on Kraken, at least 3 years old)
 applied once, in 2026-11, with the last 12 months' volume. Applied at each review with only the data before it, the
 same rule (a) keeps most tested coins and few new ones, (b) earns less than the present choice on 2022-2026 (the
@@ -364,7 +364,7 @@ has a business reason (a young coin's price is still being discovered: listing p
 investors' tokens released over 1 to 4 years, few holders), so it should show before 2022 too, on the coins that were
 young then. Next: v8's earnings by the coin's age, on both parts, and the age rule alone.
 
-### Iteration 10 (01:20): v8 on young coins, both parts; the age rule alone (`iter10_age.py`)
+### Iteration 10: v8 on young coins, both parts; the age rule alone (`iter10_age.py`)
 **Hypothesis and business reason (before).** A coin's first years are its price discovery: a listing pump then a long
 bleed, the team's and early investors' tokens released over 1 to 4 years (steady selling), few holders and thin
 order books. v8's strategies (trend continuation and rebound, found on mature markets) are long most of the time:
@@ -395,12 +395,12 @@ choice or below. One year carries it: a setting, not a rule to propose.
 **Step back.** The cuts and screens keep landing within the noise of 14 windows and about 20 coins. The aspects not
 yet measured: (1) **coins never used**, to check on unseen coins what was found on the judge part (volume): engine
 time on the 7 coins `coins.md` left out for liquidity (COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI), v8's 11 daily books
-(launched 00:40, `engine_illiquid.py`); (2) **a tilt instead of a cut**: every coin kept (diversification intact),
+(launched 00:34 UTC, `engine_illiquid.py`); (2) **a tilt instead of a cut**: every coin kept (diversification intact),
 the coin's money leaning on the trait that predicts (follow); (3) **coin choice or sizing**: the reasoning layer's
 "moving on its own" is a 60-day, day-by-day state; is its information in the slow part (a coin's character: a coin
 choice) or in the fast part (a coin's moment: a sizing)?
 
-### Iteration 11 (01:30): a tilt instead of a cut (`iter11_tilt.py`)
+### Iteration 11: a tilt instead of a cut (`iter11_tilt.py`)
 **Hypothesis (before).** Iterations 3 and 5: the information in "follows the market" (IC about 0.15) is smaller than
 the diversification a cut removes. A tilt keeps every coin (diversification nearly intact) and moves money toward the
 coins that move with the market: weight = follow^p, averaging 1. Business reason: as iteration 3 (v8's trends are the
@@ -427,7 +427,7 @@ worth more than the cost saved.
 tested coins are alike; the choice that mattered was **which universe** (tested coins against the ranking's new ones).
 Next: (1) iteration 12, coin choice or sizing; (2) iteration 13, the unseen illiquid coins (engine running).
 
-### Iteration 12 (01:40): "moving on its own": the coin's character or its moment? (`iter12_slow_fast.py`)
+### Iteration 12: "moving on its own": the coin's character or its moment? (`iter12_slow_fast.py`)
 **Hypothesis (before).** The reasoning layer's t −14 was read on a 60-day correlation, day by day. If the information
 is in the coin's character (the 365-day correlation), it is a coin choice; if it is in the moment (the 60-day value
 against the coin's own usual), it is a sizing (a scale on a coin-day, judged by change.md), not a coin choice; it
@@ -455,7 +455,7 @@ enough to pay for the diversification a cut removes. The aspect still untested: 
 made on the judge part (volume) can be checked on other coins, and the "universe" effect itself can be tested
 (were the replay coins worse because they are outside the universe's liquidity, or by chance?).
 
-### Iteration 13 (01:50): the ranking removed, enhanced, or used inside the tested coins (`iter13_ranking_variants.py`)
+### Iteration 13: the ranking removed, enhanced, or used inside the tested coins (`iter13_ranking_variants.py`)
 **Step back.** The operator's words on the ranking: "either we remove it, we enhance it, or we use it". Iteration 4
 explained its fault; this tests the three options point in time with the formula unchanged except its inputs.
 **Hypotheses (before).** (1) The ranking as built (price correlations) on the pool of 28 reproduces topic 71: it takes
@@ -494,3 +494,45 @@ correlations) nor *use inside the tested coins* repairs it. What is worth keepin
 universe (as many as qualify), not a ranked subset. The open question is the universe's own boundary: which new coins
 may enter. Next: iteration 14, the unseen illiquid coins (does a coin outside the universe's liquidity earn less, on
 coins never used to find it?).
+
+### Iteration 14 (prepared; engine running): v8 on 7 coins no step has used (`engine_illiquid.py`, `iter14_unseen_illiquid.py`)
+**Step back.** The one sharp fact is the replay coins' gap (iteration 7: 0.73 Sharpe on the same days, luck 0.05 %),
+but those 9 were picked by the ranking (low correlation with the market), so the gap could be the ranking's selection
+rather than "outside the universe". And volume, the strongest trait, was found on the judge part. Coins never used by
+any step answer both: COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI, the coins `coins.md` left out on 2026-11-26 for liquidity
+(14,000 to 82,000 USD a day), chosen by a rule fixed before tonight.
+**Hypothesis and business reason (before).** A thin market prints noisy closes and gaps; v8's signals read closes
+and volumes, so on a thin market they read noise, and the moves they bet on are less often the market's flows. So v8
+earns less on the 7 illiquid coins than on the tested ones (the universe's liquidity rule has a reason beyond costs),
+and a coin's traded volume ranks v8's result across all coins, the unseen ones included.
+**Expected:** (a) the 7 below the tested coins before costs (gap 0.3 Sharpe or more, luck <= 10 %), volume's rank
+correlation with v8's Sharpe positive with the 7 included; (b) the 7 level with the tested coins: the replay coins'
+gap was the ranking's selection, not liquidity.
+**Read:** v8's 11 daily books (75 % of its weight; the 7 have daily files only) on the pool 28 and the 7, before
+costs; from 2022 and all days.
+
+### Iteration 15: how much of the coins' differences is real? (`iter15_alike.py`)
+**Hypothesis (before).** If, inside the tested coins, the halves' reliability is near 0, the coins are alike for v8
+and no rule can choose among them (every cut costs diversification for nothing); the pool's reliability is higher (it
+holds the replay coins' gap).
+**Expected:** tested coins: odd-against-even-month correlation under 0.3, real spread under 0.2 Sharpe; pool 28:
+higher (0.3 to 0.5).
+**Read:** pool 28 and the tested coins, odd and even months, from 2022 and all days.
+
+**Numbers** (`iter15_alike.json`; Sharpe after costs per coin; r = correlation across coins between the two halves of
+the months; reliability for the whole span by Spearman-Brown from the median r of 300 random month splits):
+| Coins, span | odd vs even months r (luck: label shuffles) | median r, random splits | Observed spread (sd) | Real spread, estimated |
+|---|---|---|---|---|
+| tested 19, from 2022 | 0.47 (2.0 %) | **0.15** | 0.43 | **0.22** |
+| pool 28, from 2022 | 0.44 (1.3 %) | 0.32 | 0.53 | 0.37 |
+| tested 19, all days | 0.69 (0.05 %) | 0.41 | 0.48 | 0.37 (mixes years: old coins carry the bull years) |
+| pool 28, all days | 0.69 (0 %) | 0.53 | 0.61 | 0.51 |
+
+**Reading.** Between the two expected outcomes. Inside the tested coins from 2022 the coins are **not quite alike**:
+about a quarter of the spread is real (a real sd of about 0.22 Sharpe around a mean of 0.86), three quarters is luck.
+In the pool of 28 the real share is larger (0.37), mostly the replay coins' gap. So there is something to choose,
+but small, and nothing measured before a date has caught it (follow, cost, volume, age, drift; the past result only
+weakly, iteration 1). A choice by past result would fit mostly luck (three quarters of what it sees), and topic 69
+rules it out.
+**Step back.** The picture is stable. The aspects left: (1) the unseen illiquid coins (engine); (2) more of the
+venue's coins (asked of the designer: their price files would go into `trading-bot/local_data/`).
