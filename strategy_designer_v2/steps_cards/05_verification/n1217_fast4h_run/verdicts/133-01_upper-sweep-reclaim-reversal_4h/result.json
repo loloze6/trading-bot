@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move of short bets, signed short",
+    "value": -0.0007625207507292429,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": -1.252341024379768
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above-median |forecast| minus below-median",
+    "value": 0.00041755622637139377,
+    "passed": true
+  },
+  "counts": {
+    "cases": 10601,
+    "distinct days": 2911
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -1.252 (below 1), 10601 cases (30 needed).",
+  "reading": "A case is the first short bet (a fall of the forecast of at least 2 points from its least-short level since the last short bet, reset at flat or side change) in each 3-bar grid cell of a window, its return taken from that bar's close; the day-clustered t sums deviations per UTC day with a D/(D-1) correction; cases exactly at the median |forecast| belong to neither half; a shortfall of the minimum counts is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.252 (below 1), 10601 cases (30 needed)",
+    "t_in_idea_direction": -1.252341024379768,
+    "cases": 10601
+  }
+}
