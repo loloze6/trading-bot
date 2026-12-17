@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-day return of long grid cases over the coin's mean 3-day return",
+    "value": -0.0004863145593916051,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -0.06895046257243302
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2; at least 30 grid cases"
+  },
+  "supporting_check": {
+    "name": "mean excess return, upper half minus lower half of forecast (split at median)",
+    "value": 0.014084792758107013,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 270,
+    "days": 177
+  },
+  "decided_by": "The t of the mean excess 3-day return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.069 (below 1), 270 cases (30 needed).",
+  "reading": "Situation read as the recorded detector regime 'mean_reversion' with a positive recorded gap on the long side; the grid is positions 0,3,6,... of each window with cases where forecast > 0 and a full 3-bar return inside the window, the coin's mean 3-day return is over all its grid cells in all windows, the t clusters deviations by calendar day, and the median split puts forecasts above the median in the upper half and the rest in the lower half.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.069 (below 1), 270 cases (30 needed)",
+    "t_in_idea_direction": -0.06895046257243302,
+    "cases": 270
+  }
+}

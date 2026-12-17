@@ -1,1 +1,2 @@
+133-06.c1_deep-low-funding-rebounds_1d: 0 ideas, 2 discoveries (3 explorations)
 133-06_rise-under-low-funding-squeezes_1d: no ideas: Over about 60 groupings and slopes, funding's gap from its own past shows no graded effect in any regime or horizon (F1, F2, F5). The only borderline pattern, low recent swing preceding better 3-day moves (F4), has a strongest t of 2.65 in one of many cells and a weak overall slope, so it does not stand out from chance. It also sits in choppy/calm territory already held by the regime map.

@@ -6,3 +6,4 @@
 133-06.c1_deep-low-funding-rebounds_1d: plan (fit: adapted) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-06_rise-under-low-funding-squeezes_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
 133-07_high-funding-demand-persists_1d: missing-components: The funding feed is in the coin's own data, and a graded day-minus-90-day gap fits the config. But on daily [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
+134-01_low-recent-swing-then-rises_1d: plan (fit: exact) [XRP, NEAR, ZEC, AAVE, FIL, DOGE, XMR, BCH, ATOM, LTC, INJ, ALGO, 1d, folds A, B, C, D]
