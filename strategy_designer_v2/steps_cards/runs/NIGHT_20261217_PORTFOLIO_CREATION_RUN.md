@@ -185,7 +185,7 @@ A practitioner, facing returns that do not carry from one period to the next (20
 that do (STRATEGY_TRAITS: exposure 0.97, share of the falls 0.84), stops estimating returns and allocates by risk.
 Next: weights by risk, on bets.
 
-## Iteration 4 (00:20 UTC): which weights, by risk
+## Iteration 4 (00:17 UTC): which weights, by risk
 **The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
 **Step back.** Selection moves the result within the noise of an arbitrary order (iteration 3). Words left: *which
 weights*; *the accepted fall*. Rule 5 weights by crowding (1 / the strategies in its most crowded box): a capital rule
@@ -246,3 +246,47 @@ Its numbers say nothing about the idea; tail parity is set aside as built.
 the admitted set (brief order). The standard way to separate the rule from the set is a **paired test over many sets**:
 the same weighting compared with rule 5 on each of the 100 random orders of iteration 3, and in **both directions**
 (inputs on 1-18 judged on 19-32, and inputs on 19-32 judged on 1-18). Next.
+
+## Iteration 5 (00:19 UTC): the weighting rules in a paired test over 100 admitted sets, both directions
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 4's single comparison mixes the weighting rule with one draw of the set. Word: *which
+weights*, separated from *which strategies*.
+**Hypothesis.** If inverse volatility (or ERC) is a better rule than rule 5 for the reason given (allocate by the
+risk that carries, not by a count of strategies per box), it beats rule 5 on most of the 100 admitted sets (the 100
+random orders), on the half not used, **in both directions**: inputs on 1-18 judged on 19-32, and inputs on 19-32
+judged on 1-18 (every rule input then read on 19-32: boxes, t, correlations, volatilities).
+**Variants (fixed before the numbers):** R5 (rule 5), EQ, IV (inverse volatility of each book's daily series, all its
+days), IVin (inverse volatility on its days in a position only: its risk per day it trades, the form the card names
+for "a future risk weight"), ERC.
+**Expected outcomes:**
+| # | Outcome | Meaning |
+|---|---|---|
+| O5a | IV (or another) beats R5 at a 20 % fall in >= 70 % of the sets in both directions, and the pooled windows beaten clearly above half | a weighting rule that carries: proposed |
+| O5b | it beats R5 in one direction only | it fits the period (a regime bet), not a rule |
+| O5c | about half the sets | no weighting rule beats rule 5 measurably |
+My expectation: IV beats R5 in most sets 1-18 → 19-32; I do not know the other direction. IVin: about R5.
+**Numbers** (`iter5_paired.py`, `iter5_output.txt`, `iter5_sets_*.csv`; 101 sets = brief order + 100 random orders;
+each weighting against rule 5 on the same set, at each one's own 20 %-fall scale on the half judged):
+| Weighting | 1-18 → 19-32: sets where it beats R5 | mean difference | Sharpe above R5 | windows won, pooled | 19-32 → 1-18: sets where it beats R5 | mean difference | Sharpe above R5 | windows won, pooled |
+|---|---|---|---|---|---|---|---|---|
+| EQ | 1 of 101 | -3.9 points | 3 | 618 of 1,414 (44 %) | 11 of 101 | -2.3 | 0 | 691 of 1,818 (38 %) |
+| IV | **101 of 101** | **+7.8** | 101 | **1,011 of 1,414 (72 %)** | **6 of 101** | **-12.0** | 30 | 623 of 1,818 (34 %) |
+| IVin | 19 of 101 | -1.6 | 43 | 588 (42 %) | 2 of 101 | -15.0 | 5 | 305 (17 %) |
+| ERC | 101 of 101 | +9.3 | 101 | 731 (52 %) | 25 of 101 | -4.6 | 74 | 1,035 (57 %) |
+Rule 5's mean at a 20 % fall over the sets: +23.4 % on 19-32, +72.1 % on 1-18.
+**Reading: O5b.** Inverse volatility and ERC beat rule 5 in every set when fixed on 2016-2021 and judged on
+2022-2026, and lose in most sets the other way (IV in 95 of 101). **They fit the period, they are not a better rule:**
+a weighting by risk moves money away from the books that move most (the long books that are in the market most
+days) toward the quiet ones and the shorts; it pays in the falling half and costs in the rising half. Which half comes
+next is not known, so it is a bet on the market, not a rule. (The sets overlap a great deal: 101 of 101 is not 101
+independent proofs; the reversal is what decides.)
+**What carries in both directions: rule 5 against equal weights** (EQ below R5 in 100 of 101 sets one way and 90 of
+101 the other, Sharpe below in nearly all). That is the first measured justification of rule 5 in both directions.
+**Why rule 5 beats equal weights (its business reason, as the numbers show it):** rule 5 gives a strategy alone in a
+box (a specialist of a market state: 122-02, 036-01, 077-01) a large weight and a strategy placed in five long boxes
+(a generalist, in the market most days) a small one. It spreads the money across **market states**, not across
+strategies: each state the research found an edge in gets its own money. Equal weights let the many generalist longs
+dominate, and with them the market's own direction.
+**Step back.** The test that tells a rule from a fit to the period is now set: **paired over the admitted sets, in
+both directions**. Applied to today's rules, it can justify each of them or show which costs. Next: today's other
+rules (pays alone, one per related set, the box evidence) and the order-free K-split through the same test.
