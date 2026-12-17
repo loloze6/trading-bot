@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-bar excess return (vs coin's mean daily return), forecast > 0",
+    "value": 0.0025782907389496567,
+    "statistic": {
+      "name": "t of weighted mean, same-day cases summed",
+      "value": 1.5137566647015583
+    },
+    "threshold": "confirm: weighted mean > 0 with t >= 2 (and Spearman > 0); reject: weighted mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, next-bar excess return) > 0",
+    "value": 0.03745741566560896,
+    "passed": true
+  },
+  "counts": {
+    "bars with forecast > 0": 4494,
+    "distinct days": 1962
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2.",
+  "reading": "Cases are all bars with forecast > 0 that have a next bar in the same window (no regime filter beyond the forecast itself); the coin's mean is its mean 1-bar return over all its windows; the t of the forecast-weighted mean uses a day-clustered standard error sqrt(D/(D-1) * sum_days(sum_i f_i*(x_i - m))^2) / sum f; the plan's 'fewer is inconclusive' for minimum counts is reported as 'not observable' per the workflow.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 4541,
+    "in_regime": 4541,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.514 (not below 1), 1962 cases (30 needed)",
+    "t_in_idea_direction": 1.5137566647015583,
+    "cases": 1962
+  }
+}

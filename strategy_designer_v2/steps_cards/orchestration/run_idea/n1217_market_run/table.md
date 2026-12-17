@@ -10,19 +10,20 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-04_rank-jump-day-falls-back | - | plan | no effect (+0.51) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c1_rank-drop-keeps-falling; 7.g: 133-04.g1_rank-collapse-keeps-falling | 1.38 | 15.6 |
 | 133-04.g1_rank-collapse-keeps-falling | 133-04_rank-jump-day-falls-back | plan | no effect (+0.41) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.g1.c1_rank-jump-gives-back, 133-04.g1.c2_rank-change-reverses-ten-days; 7.g: no ideas: Across about 80 groupings, the only graded pattern is the 5-day return continuing over 3 days (F4, t 2.6). That does not stand out against so many looks. It is off the brief's theme of a gap from the market, and a short-horizon continuation in every regime is already held many times on the map's 82 long all-regime books. The rank-collapse situation itself, its grading and the brief's reversal show nothing beyond chance (F1–F3). | 2.55 | 15.1 |
 | 133-01.c1_lag-rebounds-next-day | 133-01_lag-market-day-rebounds | plan | confirmed (+2.53) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 133-01.c1.d1_rising-market-lag-rebounds-next-day; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.29 | 15.2 |
+| 133-01.c1.d1_rising-market-lag-rebounds-next-day | 133-01.c1_lag-rebounds-next-day | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.d1.b1_market-lag-rebound-more-coins, 133-01.c1.d1.b2_lag-on-market-down-days; 7.g: 133-01.c1.d1.g1_agitated-market-lag-rebounds, 133-01.c1.d1.g2_agitated-down-day-overshoot-rebounds | 1.63 | 15.0 |
 
 ## Consumption
-6 ideas, 8.62 USD, 88.6 minutes in all.
+7 ideas, 10.24 USD, 103.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.13 | 3.4 |
-| step4_backtest | 0.00 | 69.5 |
-| step5_verdict | 1.11 | 3.3 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 3.22 | 3.8 |
+| step4_backtest | 0.00 | 80.6 |
+| step5_verdict | 1.31 | 4.0 |
+| step6_check | 0.00 | 0.7 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 1.46 | 3.9 |
-| step7_7.b | 0.00 | 0.1 |
+| step7_7.g | 2.06 | 5.2 |
+| step7_7.b | 0.75 | 1.6 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.59 | 1.4 |
 | step7_7.a | 0.00 | 0.1 |

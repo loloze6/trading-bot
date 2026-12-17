@@ -1,3 +1,4 @@
+133-01.c1.d1_rising-market-lag-rebounds-next-day_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 133-01.c1_lag-rebounds-next-day_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 133-01_lag-market-day-rebounds_1d: 2 ideas (2 explorations)
 133-02_outrun-market-day-falls-back_1d: 1 ideas (2 explorations)
