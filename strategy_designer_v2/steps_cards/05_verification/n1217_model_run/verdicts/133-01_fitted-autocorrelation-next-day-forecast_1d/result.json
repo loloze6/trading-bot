@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9999326621999259,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of next-day return minus coin mean daily return on forecast",
+    "value": -4.0498075310895755e-05,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.3078375357552616
+    },
+    "threshold": "confirm t >= 2 with the check passing; reject t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "per-coin slope positive in at least 7 of the 12 coins",
+    "value": 5,
+    "passed": false
+  },
+  "counts": {
+    "bars with a non-zero forecast": 29457,
+    "coins": 12,
+    "coins with a positive slope": 5
+  },
+  "decided_by": "The pooled slope's t lies between -2 and 2, which the plan rules inconclusive.",
+  "reading": "A bar's situation and side are read from the sign of the component's raw value, which is the autocorrelation times the last move, and a missing raw value counts as disagreement; the slope is ordinary least squares with an intercept and its usual t; the coin's mean daily return is the mean of all its within-window next-day returns over all windows; a coin counts towards the minimum if it has at least one bar with a non-zero forecast; a coin whose slope cannot be computed (fewer than 3 bars, or a constant forecast) counts as not positive.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction -1.308 (below 1), 5 cases (30 needed)",
+    "t_in_idea_direction": -1.3078375357552616,
+    "cases": 5
+  }
+}
