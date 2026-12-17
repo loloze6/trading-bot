@@ -1,0 +1,3 @@
+133-01_large-trade-move-continues: A one-day move on unusually large average trade size, against the coin's 30-day norm, continues over the next 5 days. [instruments: BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, side: both]
+133-02_sustained-large-trades-extend-move: A three-day move with average trade size above its 30-day norm throughout continues over the next 5 days. [instruments: BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, side: both]
+133-03_small-trade-burst-move-reverts: A one-day move on a trade-count surge with shrinking average trade size is partly reversed over the next 2 days. [instruments: BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, side: both]
