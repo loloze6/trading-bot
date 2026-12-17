@@ -399,3 +399,58 @@ time on the 7 coins `coins.md` left out for liquidity (COMP, ETC, OCEAN, SNX, ST
 the coin's money leaning on the trait that predicts (follow); (3) **coin choice or sizing**: the reasoning layer's
 "moving on its own" is a 60-day, day-by-day state; is its information in the slow part (a coin's character: a coin
 choice) or in the fast part (a coin's moment: a sizing)?
+
+### Iteration 11 (01:30): a tilt instead of a cut (`iter11_tilt.py`)
+**Hypothesis (before).** Iterations 3 and 5: the information in "follows the market" (IC about 0.15) is smaller than
+the diversification a cut removes. A tilt keeps every coin (diversification nearly intact) and moves money toward the
+coins that move with the market: weight = follow^p, averaging 1. Business reason: as iteration 3 (v8's trends are the
+market's flows); the mechanism is standard (one formula, no threshold).
+**Expected:** (a) the tilt at p = 1 above the equal weights of the same list by 0.5 to 1.5 points a year at a 20 % fall,
+luck (shuffled weights) at or under 10 %, the band (p 0.5, 1, 2) all above; (b) within noise: the tilt's gain is too
+small to see in 14 windows. Prior: (b) with a positive sign. The cost tilt (1/costS^p) expected about neutral.
+**Read:** the present choice and the pool 28; weights at each window start from the 365 days before; judged
+2022-01 to 2026-08.
+
+**Numbers** (`iter11_tilt.json`; judged 2022-01 to 2026-08; Sharpe / return at a 20 % fall; luck = shuffled weights at
+or above):
+| Tilt | Present choice: tilt / equal | luck | Pool 28: tilt / equal | luck |
+|---|---|---|---|---|
+| follow^0.5 / ^1 / ^2 | 1.34 / 27.9 %; 1.33 / 27.8 %; 1.33 / 27.5 % against 1.34 / 28.1 % | 55 to 63 % | 1.12 / 20.7 %; 1.13 / 21.0 %; 1.14 / 21.8 % against 1.12 / 21.3 % | 35 to 76 % |
+| 1/costS^0.5 / ^1 / ^2 | 1.33 / 26.9 %; 1.30 / 25.3 %; 1.20 / 21.6 % | 80 to 87 % | 1.14 / 20.9 %; 1.13 / 19.5 %; 1.05 / 16.7 % | 61 to 74 % |
+**Reading.** Outcome (b), and flatter than expected: **a tilt on follow does nothing** (±0.6 point, luck above 35 %).
+Inside the present choice the coins' correlations with the market are close (0.70 to 0.88 but TRX 0.44), and
+iteration 4 found no link inside the tested coins (0.08): follow's information sat between the tested and the new
+coins, not among the tested ones. **Moving money away from costly coins loses** (−1 to −6 points): the costly coins
+(GRT, ATOM, ALGO, TRX) earn enough before costs; the cost is already charged, and the diversification they bring is
+worth more than the cost saved.
+**Step back.** The present choice is hard to improve by any reading of its own coins. What it means: for v8, the
+tested coins are alike; the choice that mattered was **which universe** (tested coins against the ranking's new ones).
+Next: (1) iteration 12, coin choice or sizing; (2) iteration 13, the unseen illiquid coins (engine running).
+
+### Iteration 12 (01:40): "moving on its own": the coin's character or its moment? (`iter12_slow_fast.py`)
+**Hypothesis (before).** The reasoning layer's t −14 was read on a 60-day correlation, day by day. If the information
+is in the coin's character (the 365-day correlation), it is a coin choice; if it is in the moment (the 60-day value
+against the coin's own usual), it is a sizing (a scale on a coin-day, judged by change.md), not a coin choice; it
+cannot be a strategy's job here (rule R4: held strategies never change).
+**Expected:** the slow part carries the cross-section (IC about 0.1 to 0.2, as iteration 2); the fast part predicts
+within a coin (a month when a coin decouples from the market is a worse month for v8: mean within-coin correlation
+above 0.05, t above 2) → the reasoning layer's finding is mostly a sizing question. Or the fast part says nothing →
+it is a character, and iterations 3, 6, 11 already show a coin choice on it does not pay.
+**Read:** pool 28, month starts 2018-01 to 2026-07, the month after.
+
+**Numbers** (`iter12_slow_fast.json`, panel `iter12_panel.csv`; mean monthly IC, t over the months):
+| Part | slow (365 days) | 60-day (the reasoning layer's) | fast (60-day less slow) | within coin: fast / 60-day |
+|---|---|---|---|---|
+| before 2022 (23 months, 4 to 12 coins) | +0.16 (1.6) | +0.17 (2.0) | +0.02 (0.3) | −0.13 (t −1.9, 7 coins) / +0.01 |
+| from 2022 (55 months, 12 to 28 coins) | +0.03 (0.8) | +0.04 (1.3) | +0.04 (1.3) | +0.06 (t 2.3, 28 coins) / +0.03 |
+**Reading.** Neither expected outcome cleanly. At a month's horizon the slow part predicts before 2022 and barely after
+(0.03); the fast part's within-coin sign flips between the parts (−0.13, then +0.06). So **the reasoning layer's
+"moving on its own" (t −14) describes where v8's loss sits in the market's falls, not a lasting edge on a coin's net
+result**: it is not a coin choice (the slow part does not pay: iterations 3, 6, 11, and 0.03 from 2022), and as a
+sizing it has a weak and unstable prior (the fast part). The right owner, if anyone tests it, is a coin-day scale
+judged by `change.md` on the whole path (a sizing), never a strategy change (R4); this measure does not recommend it.
+**Step back.** Every reading of the coins the work already has lands on the same picture: for v8, the coins of the
+research universe are alike, the ranking's coins were worse, and nothing measured before a date separates them well
+enough to pay for the diversification a cut removes. The aspect still untested: **coins never used**, so a finding
+made on the judge part (volume) can be checked on other coins, and the "universe" effect itself can be tested
+(were the replay coins worse because they are outside the universe's liquidity, or by chance?).
