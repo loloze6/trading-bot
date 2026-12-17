@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 48-bar return of cases over the coin's normal 48-bar drift",
+    "value": -0.001188118922268472,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": -0.724883478308564
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2 and check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess of cases with forecast above the cases' median minus below it",
+    "value": -0.0034295250156184875,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 2094,
+    "cases": 5007
+  },
+  "decided_by": "The t of the mean excess 48-bar return lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.725 (below 1), 2094 cases (30 needed).",
+  "reading": "A case is the first long bet (forecast rise of at least 2 points from its low since the last bet) in each 48-bar grid cell of a window; the day-pooled t sums the cases' deviations per UTC day of the signal bar; cases tied at the median forecast are left out of the supporting check; fewer than 30 days gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.725 (below 1), 2094 cases (30 needed)",
+    "t_in_idea_direction": -0.724883478308564,
+    "cases": 2094
+  }
+}

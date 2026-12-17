@@ -1,0 +1,209 @@
+{
+  "core": {
+    "net_return_pct": 34.016,
+    "sharpe": 1.819,
+    "max_drawdown_pct": -4.49,
+    "trade_count": 42,
+    "win_rate": 69.05,
+    "avg_trade_net_pnl": 8.074272,
+    "fees_paid": 9.42555,
+    "gross_pnl": 348.54496,
+    "net_pnl": 339.11941,
+    "cost_drag_pct": 2.7043,
+    "forecast_return_corr": 0.119411,
+    "forecast_return_corr_pvalue": 0.297731,
+    "forecast_return_corr_pvalue_block_adjusted": 0.90495,
+    "forecast_return_corr_n_eff": 3,
+    "forecast_return_corr_all_bars": 0.019173,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.834325,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 1,
+    "gap_skipped_pct": 0.0339,
+    "avg_trade_duration_bars": 34.14,
+    "sigma_bar_bps": 94.5848,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 65.993,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 3.5672,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=3 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 152.8638,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 152.8638,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 15.2864,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=3 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 78,
+      "avg_forecast": 13.394735,
+      "trade_count": 42,
+      "total_net_pnl": 339.11941
+    },
+    "unknown": {
+      "bar_count": 2873,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "5_to_10": {
+      "total_forecasts": 5,
+      "profitable_trades": 3,
+      "success_rate_pct": 60.0,
+      "total_net_pnl_usd": 22.0488,
+      "avg_pnl_per_trade_usd": 4.4098
+    },
+    "10_to_15": {
+      "total_forecasts": 10,
+      "profitable_trades": 8,
+      "success_rate_pct": 80.0,
+      "total_net_pnl_usd": 3.639,
+      "avg_pnl_per_trade_usd": 0.3639
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 27,
+      "profitable_trades": 18,
+      "success_rate_pct": 66.67,
+      "total_net_pnl_usd": 313.4317,
+      "avg_pnl_per_trade_usd": 11.6086
+    }
+  },
+  "dynamic": {
+    "debug_info.components.fall_size.last_history_value": {
+      "mean_reversion": {
+        "mean": -3.463389,
+        "std": 2.346064
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.fall_size.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 11.594517,
+        "std": 5.906982
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.fall_size.weight_normalized": {
+      "mean_reversion": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.fall_size.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 5.797258,
+        "std": 2.953491
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.burst_share.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.571428,
+        "std": 0.076783
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.burst_share.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": 15.194953,
+        "std": 2.498618
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.burst_share.weight_normalized": {
+      "mean_reversion": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.burst_share.weighted_contribution": {
+      "mean_reversion": {
+        "mean": 7.597476,
+        "std": 1.249309
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": 0.00109095,
+      "forward_return_std": 0.00749154,
+      "n_bars": 78,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00014218,
+      "forward_return_std": 0.00950444,
+      "n_bars": 2872,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -9.2851,
+    "sharpe": 2.5968,
+    "sortino": 6.0381,
+    "exposure_pct": 22.7381,
+    "turnover": 17.121613,
+    "n_bars_total": 2951,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 18,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 1,
+    "events": [
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2026-07-24 03:00:00",
+        "previous_timestamp": "2026-07-24 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
