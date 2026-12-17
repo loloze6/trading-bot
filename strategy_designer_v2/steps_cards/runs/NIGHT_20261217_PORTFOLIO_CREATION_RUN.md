@@ -807,3 +807,26 @@ seven: more operations, more strategies whose live record is short.
 **Step back.** C1's last control on its own pool is missing: the maximum-degree order on the wider pool (iteration 12
 ran it on the paying pool only). If degree is the reason, the most-connected-first order on the same pool must fall
 well below. Next, with the record's summary.
+
+## Iteration 19 (02:00 UTC): the control on C1's own pool
+**Hypothesis (from iteration 18's step back).** If the degree is the reason, the most-connected-first order on the
+wider pool falls well below C1 and below today's rules. **Numbers** (`iter19_control.py`, `iter19_output.txt`;
+walk-forward, one scale):
+| | strategies held (mean) | 9-32 | 9-18 | 19-32 | Sharpe 9-32 |
+|---|---|---|---|---|---|
+| today's rules | 21.3 | +50.2 % | +143.1 % | +22.6 % | 1.68 |
+| C1: wider pool, fewest relations first | 36.8 | **+62.0 %** | +143.4 % | +30.2 % | 1.79 |
+| wider pool, most relations first | 26.1 | +40.3 % | +156.2 % | +16.9 % | 1.60 |
+**Reading.** Held. On the same pool, the order by degree moves the result by 22 points over 2018-2026 and 13 points on
+2022-2026, and the side that holds more distinct bets (fewest relations first) is the side that earns.
+
+## Iteration 20 (02:06 UTC): rule 4 stated exactly — the largest set of strategies no two of which are the same bet
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** C1's reason is "as many distinct bets as possible"; the minimum-degree order is a heuristic for it. The
+exact statement is the **largest independent set** of rule 4's relation graph, a standard problem solved exactly here
+by integer programming (`mis.py`: maximise the number held, no two related; ties to the lower sum of correlations).
+On windows 1-18 the heuristic already reaches the maximum (36 = 36, solved in 0.1 s).
+**Hypothesis.** The exact rule gives the same size and about the same result as C1 (then the rule can be stated in one
+clean sentence, with C1's evidence); if it differs, the evidence is C1's and the sentence must say "minimum-degree".
+**Expected outcomes:** O20a the same size at every step and a result within C1's random tie-break spread (+60.4 to
++66.9 %): the exact statement is adopted as the rule's wording; O20b different: kept as a note.
