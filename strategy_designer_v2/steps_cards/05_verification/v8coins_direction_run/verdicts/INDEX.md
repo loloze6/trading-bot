@@ -3,6 +3,7 @@
 133-02_close-pinned-near-fall-low_1d: not observable (fit: adapted) [main: -0.0625866; cases 19, days 16]
 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: inconclusive (fit: adapted) [main: 0.0528045; t of the mean, cases of one day pooled 1.94142; cases 101, days 54]
 134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: inconclusive (fit: adapted) [main: 0.063421; t of the mean, cases grouped by day 1.99964; cases 73, distinct days 43]
+134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins_1d: confirmed (fit: exact) [main: 0.0777388; t of the mean, same-day cases grouped 2.38613; cases 60, cases on distinct days 39]
 134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide_1d: inconclusive (fit: adapted) [main: 0.0599888; t of the mean, cases of one day grouped 1.99998; cases 81, distinct days 45]
 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further_1d: inconclusive (fit: adapted) [main: 0.0599888; t of the mean, cases of one day pooled 1.99998; cases 81, days 45]
 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d: confirmed (fit: adapted) [main: 0.0645749; t of the weighted mean, clustered by day 2.11051; cases 73, distinct days 43]

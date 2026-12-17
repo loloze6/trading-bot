@@ -467,6 +467,7 @@ An idea's latest record counts once.
 | 016-05_up-even-volume-continuation.g1_evening-utc-hour-drift.d2_four-hour-volatile-evening-rise_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:46:19 |
 | 017-05_settlement-move-reverses-after.d1_volatile-settlement-move-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:56:38 |
 | 017-05_settlement-move-reverses-after.d2_volatile-two-hour-overreaction-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T01:06:34 |
+| 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins_1d | confirmed | v8coins_direction_run | 1d | 12 | cd4059732 | 2026-12-17T07:46:09 |
 | 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:40:07 |
 | 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:25:40 |
 | 135-02.b1_two-day-rise-reversal-more-coins_1d | confirmed | v8coins_direction_run | 1d | 12 | 356f9b0ed | 2026-12-17T03:50:14 |

@@ -21,22 +21,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 135-02_choppy-agitated-two-day-rise-reversal | - | plan | inconclusive (+1.86) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+15.50 in the window, +3.49 outside, confirmed outside) | - | 7.b: 135-02.b1_two-day-rise-reversal-more-coins, 135-02.b2_choppy-agitated-two-day-reversal; 7.g: 135-02.g1_choppy-agitated-five-day-fade | 0.92 | 14.0 |
 | 135-02.b1_two-day-rise-reversal-more-coins | 135-02_choppy-agitated-two-day-rise-reversal | plan | confirmed (-2.50) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+15.50 in the window, +3.49 outside, confirmed outside) | - | 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.71 | 14.0 |
 | 136-01_saturday-rise-repeats | - | plan | inconclusive (+1.43) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+0.18 in the window, -6.47 outside, not confirmed outside) | - | 7.b: no ideas: The theme's effect is not in the data: a coin's own recent Saturdays do not predict its next Saturday beyond the Saturday rise every coin shares (F1, F2). The forecast's top cases are no better than its bottom ones, and no window, coin or regime shows a graded link (F5). More data or a narrower condition would only re-measure the shared weekday premium, which is a different situation from the brief's.; 7.g: no ideas: I examined about 150 cells, covering weekday, regime, the size of the day's and the 5-day move, volatility, the forecast's fifths and the years. Only isolated cells reach |t| of about 2.5, which is within what chance gives over that many looks. The single coherent one, the agitated rebound after a sharp fall (F4), repeats rebound ideas the map already holds: falling agitated (047-01.b1, 041-03, 036-01.g1.b1) and choppy agitated (077-01, 076-02.b1). The tested own-Saturday effect shows no gradient at all (F1). | 1.20 | 13.3 |
+| 135-02.b2_choppy-agitated-two-day-reversal | 135-02_choppy-agitated-two-day-rise-reversal | plan | confirmed (+2.42) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | does not reduce the cause (-8.19 in the window, -0.09 outside, not confirmed outside) | - | 7.g: no ideas: Across about a hundred cells (regimes, signed 2-, 5- and 20-day scaled moves, 5- and 10-day horizons, sides, prior trend, windows, coins), none of the contrasts that suggest a new graded idea clears the bar for this many angles. Choppy rises reversing (F3) is ungraded, falling-calm continuation (F4) mixes both sides and is near what the map already holds, calm underperformance (F5) is a level difference with no grading, and agitated 5-day rises continuing (F6) rests on 16 cases. The one clear pattern, the book earning only on its long side (F1, F7), repeats the choppy-agitated long rebound books the map already lists. | 0.72 | 11.6 |
+| 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins | 134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide | plan | confirmed (+2.39) | not profitable enough (failed: Calmar) | reduces the cause (+2.09 in the window, -2.83 outside, not confirmed outside) | - | 7.d: 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide, 134-01.g1.b1.g1.d1.d1.b1.d2_sharpest-falls-carry-the-slide; 7.g: 134-01.g1.b1.g1.d1.d1.b1.g1_calm-slide-depth-fall-continues, 134-01.g1.b1.g1.d1.d1.b1.g2_choppy-calm-slide-continues | 1.27 | 13.8 |
+| 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide | 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins | missing-components | - | - | - | - | - | 0.13 | 0.8 |
 
 ## Consumption
-17 ideas, 19.08 USD, 244.5 minutes in all.
+20 ideas, 21.20 USD, 270.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.53 | 12.2 |
-| step4_backtest | 0.00 | 186.4 |
-| step5_verdict | 3.49 | 11.6 |
-| step6_check | 0.00 | 0.5 |
+| step3_plan | 3.88 | 13.9 |
+| step4_backtest | 0.00 | 205.0 |
+| step5_verdict | 3.91 | 13.1 |
+| step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.3 |
-| judge | 0.00 | 3.4 |
-| step7_7.g | 5.88 | 14.3 |
-| step7_7.d | 0.91 | 2.6 |
+| judge | 0.00 | 3.9 |
+| step7_7.g | 6.76 | 16.5 |
+| step7_7.d | 1.37 | 3.9 |
 | step7_7.a | 0.35 | 0.8 |
 | step7_7.b | 3.08 | 7.6 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.c | 1.85 | 4.4 |
-| similarity_check | 0.00 | 0.3 |
+| similarity_check | 0.00 | 0.5 |

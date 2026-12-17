@@ -235,6 +235,7 @@
 | 098-02.g1.g1.g1.b1.g2.g1_thin-volume-strong-close-fade_1d | night20261210_c3_run | 1d | 107-03.e2_straight-climb-continues_1d (1d) | 0.23 | same period | +0.0001 % (0.01) | 0.05 |
 | 114-02.g1.g1_wide-week-in-calm-decline_1d | night20261208_r01_run | 1d | 070-01.b1.b1_calm-decline-depth-fade_1d (1d) | 0.23 | same period | -0.0416 % (-2.00) | 0.22 |
 | 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d | v8coins_direction_run | 1d | 070-01.g1.d1.b1_deep-slide-run-break-fade-more-coins_1d (1d) | 0.23 | same period | +0.0037 % (0.56) | 0.05 |
+| 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins_1d | v8coins_direction_run | 1d | 070-01.b1.b1.b1_deep-calm-decline-relief-fade_1d (1d) | 0.24 | same period | +0.0029 % (0.37) | 0.06 |
 | 098-02.g1.g1.g1.b1.g2_calm-uptrend-thin-volume-fade_1d | night20261210_c3_run | 1d | 107-01.e2.e1_swing-scaled-calm-rise-continues_1d (1d) | 0.24 | same period | -0.0038 % (-0.52) | 0.08 |
 | 017-05_settlement-move-reverses-after.g1_volatile-coin-short-horizon-dip-rebound_1h | intraday_1h_run | 1h | 031-02.b1.d1_sharp-fall-rebounds-in-turbulence_1d (1d) | 0.25 | same period | -0.1353 % (-8.45) | 0.30 |
 | 017-05_settlement-move-reverses-after.d2_extreme-daily-run-reverses_1h | step7ab_b_run | 1h | 041-02_wide-down-day-next-day-rebound_1d (1d) | 0.25 | same period | -0.1114 % (-3.13) | 0.02 |

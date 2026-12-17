@@ -3,6 +3,7 @@
 133-02_close-pinned-near-fall-low_1d: not run: entry condition not met (step 5: not observable; step 6: not profitable enough; 5 of step 6's measures failed, at most 2)
 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
+134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins_1d: 2 ideas (2 explorations)
 134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d: 2 ideas (2 explorations)
