@@ -90,7 +90,7 @@ check found 1.2 points on v8's research sizing; the live file is sized about 2 t
 it). It is paid by the long side, in the rising years (2020: 7.3 points, 2021: 6.0), and near zero in the flat years.
 On the need's metric (return at the accepted fall) it is a cost of about 3 points a year in every year when funding
 is high. **A finding for the operator:** the backtest's costs leave out funding; every strategy's and every portfolio's
-return is overstated by about 0.2 x its average net long exposure x 11 % a year in a normal year. Two consequences:
+return is overstated in proportion to its net long exposure (a full long held all year at a usual 0.01 % per 8 hours pays about 11 % a year). Two consequences:
 (1) a short-biased or funding-aware strategy is undervalued today, a long-biased one overvalued; (2) once funding is a
 series the backtest reads (stage D), the same files let the cost be counted (`CommonPortfolioDef.apply_funding` exists,
 off by default: `cost_model.yaml`), a separate change for the operator.
