@@ -2,6 +2,7 @@
 133-01_fitted-autocorrelation-next-day-forecast_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 133-02.c1_positive-autocorrelation-day-reverses_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 133-02_positive-autocorrelation-continuation_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
+133-03.g1_choppy-market-fall-rebounds_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 133-03_negative-autocorrelation-reversal_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 134-01.d1_rising-market-shock-next-day-premium_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 134-01_absolute-shock-next-day-premium_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
