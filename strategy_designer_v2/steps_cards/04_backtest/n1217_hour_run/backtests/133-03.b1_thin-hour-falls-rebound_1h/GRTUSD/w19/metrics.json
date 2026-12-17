@@ -1,0 +1,537 @@
+{
+  "core": {
+    "net_return_pct": -52.914,
+    "sharpe": -5.939,
+    "max_drawdown_pct": -52.775,
+    "trade_count": 1019,
+    "win_rate": 51.72,
+    "avg_trade_net_pnl": -0.519976,
+    "fees_paid": 67.902953,
+    "gross_pnl": -461.952709,
+    "net_pnl": -529.855662,
+    "cost_drag_pct": 14.6991,
+    "forecast_return_corr": -0.002185,
+    "forecast_return_corr_pvalue": 0.934985,
+    "forecast_return_corr_pvalue_block_adjusted": 0.988973,
+    "forecast_return_corr_n_eff": 43,
+    "forecast_return_corr_all_bars": -0.020674,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.83702,
+    "forecast_return_corr_all_bars_n_eff": 102,
+    "gap_skipped_pairs": 33,
+    "gap_skipped_pct": 1.1607,
+    "avg_trade_duration_bars": 4.69,
+    "sigma_bar_bps": 126.6156,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 0.5991,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 0.0324,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=-0.0022, p=0.9890 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -38.7209,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -38.7209,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 3.8721,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=-0.0022, p=0.9890 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 2844,
+      "avg_forecast": 4.398422,
+      "trade_count": 1019,
+      "total_net_pnl": -529.855657
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 208,
+      "profitable_trades": 121,
+      "success_rate_pct": 58.17,
+      "total_net_pnl_usd": -28.5263,
+      "avg_pnl_per_trade_usd": -0.1371
+    },
+    "5_to_10": {
+      "total_forecasts": 298,
+      "profitable_trades": 150,
+      "success_rate_pct": 50.34,
+      "total_net_pnl_usd": -165.2263,
+      "avg_pnl_per_trade_usd": -0.5545
+    },
+    "10_to_15": {
+      "total_forecasts": 252,
+      "profitable_trades": 136,
+      "success_rate_pct": 53.97,
+      "total_net_pnl_usd": -70.4002,
+      "avg_pnl_per_trade_usd": -0.2794
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 261,
+      "profitable_trades": 120,
+      "success_rate_pct": 45.98,
+      "total_net_pnl_usd": -265.7028,
+      "avg_pnl_per_trade_usd": -1.018
+    }
+  },
+  "dynamic": {
+    "debug_info.components.quiet_reversal.last_history_value": {
+      "unknown": {
+        "mean": 0.016773,
+        "std": 1.494988
+      }
+    },
+    "debug_info.components.quiet_reversal.post_pipeline_value": {
+      "unknown": {
+        "mean": 4.398422,
+        "std": 6.368272
+      }
+    },
+    "debug_info.components.quiet_reversal.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.quiet_reversal.weighted_contribution": {
+      "unknown": {
+        "mean": 4.398422,
+        "std": 6.368272
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": -0.0001884,
+      "forward_return_std": 0.01265823,
+      "n_bars": 2843,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -53.645,
+    "sharpe": -5.6316,
+    "sortino": -5.9561,
+    "exposure_pct": 60.3727,
+    "turnover": 204.357773,
+    "n_bars_total": 2844,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 69,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 44,
+    "events": [
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-11-14 08:00:00",
+        "previous_timestamp": "2021-11-14 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-11-20 06:00:00",
+        "previous_timestamp": "2021-11-20 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-11-21 10:00:00",
+        "previous_timestamp": "2021-11-21 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-11-21 13:00:00",
+        "previous_timestamp": "2021-11-21 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-11-22 05:00:00",
+        "previous_timestamp": "2021-11-22 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-12-11 06:00:00",
+        "previous_timestamp": "2021-12-11 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-12-18 05:00:00",
+        "previous_timestamp": "2021-12-18 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-12-19 06:00:00",
+        "previous_timestamp": "2021-12-19 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-12-19 08:00:00",
+        "previous_timestamp": "2021-12-19 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-12-20 12:00:00",
+        "previous_timestamp": "2021-12-20 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2021-12-28 07:00:00",
+        "previous_timestamp": "2021-12-28 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-01 07:00:00",
+        "previous_timestamp": "2022-01-01 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-02 07:00:00",
+        "previous_timestamp": "2022-01-02 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-12 03:00:00",
+        "previous_timestamp": "2022-01-12 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-14 05:00:00",
+        "previous_timestamp": "2022-01-14 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-16 06:00:00",
+        "previous_timestamp": "2022-01-16 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-17 03:00:00",
+        "previous_timestamp": "2022-01-17 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-19 02:00:00",
+        "previous_timestamp": "2022-01-19 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-20 01:00:00",
+        "previous_timestamp": "2022-01-19 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-20 13:00:00",
+        "previous_timestamp": "2022-01-20 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-23 03:00:00",
+        "previous_timestamp": "2022-01-23 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-23 05:00:00",
+        "previous_timestamp": "2022-01-23 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-24 04:00:00",
+        "previous_timestamp": "2022-01-24 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-24 20:00:00",
+        "previous_timestamp": "2022-01-24 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-27 05:00:00",
+        "previous_timestamp": "2022-01-27 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-28 12:00:00",
+        "previous_timestamp": "2022-01-28 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-30 04:00:00",
+        "previous_timestamp": "2022-01-30 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-30 06:00:00",
+        "previous_timestamp": "2022-01-30 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-01-30 12:00:00",
+        "previous_timestamp": "2022-01-30 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-02 07:00:00",
+        "previous_timestamp": "2022-02-02 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-02 11:00:00",
+        "previous_timestamp": "2022-02-02 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-04 05:00:00",
+        "previous_timestamp": "2022-02-04 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-06 01:00:00",
+        "previous_timestamp": "2022-02-05 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-06 05:00:00",
+        "previous_timestamp": "2022-02-06 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-10 06:00:00",
+        "previous_timestamp": "2022-02-10 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-11 05:00:00",
+        "previous_timestamp": "2022-02-11 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-12 04:00:00",
+        "previous_timestamp": "2022-02-12 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-13 06:00:00",
+        "previous_timestamp": "2022-02-13 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-14 21:00:00",
+        "previous_timestamp": "2022-02-14 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-23 11:00:00",
+        "previous_timestamp": "2022-02-23 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-02-26 18:00:00",
+        "previous_timestamp": "2022-02-26 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-03-05 20:00:00",
+        "previous_timestamp": "2022-03-05 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-04-16 08:00:00",
+        "previous_timestamp": "2022-04-16 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2022-04-16 11:00:00",
+        "previous_timestamp": "2022-04-16 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

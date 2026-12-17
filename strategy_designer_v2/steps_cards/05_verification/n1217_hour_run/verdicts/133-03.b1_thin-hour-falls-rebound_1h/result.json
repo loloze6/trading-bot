@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9998712607087683,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 4-bar return on forecast, non-overlapping grid, coins pooled",
+    "value": 9.412293012141404e-05,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 10.679015531155637
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "forecast-weighted mean excess 4-bar return on cells with forecast > 0",
+    "value": 0.0008658172534964224,
+    "passed": true
+  },
+  "counts": {
+    "grid cells with a forecast above 0": 85382,
+    "grid cells": 172460
+  },
+  "decided_by": "The slope is positive with t >= 2 and the forecast-weighted mean excess return on cells with forecast > 0 is above 0.",
+  "reading": "The grid is positions 0, 4, 8, ... of each window with a 4-bar return inside the window; the coin's mean is the mean 4-bar return over all its grid cells in all windows; the slope's t is the OLS (with intercept) t over all grid cells, forecast 0 included; the plan's minimum of 500 cells is applied as 'not observable'.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +5.124e-05 on the check half (2022 onward) against +9.412e-05 on every window",
+    "main": 5.1237105528306936e-05,
+    "statistic": 5.735342451914982,
+    "counts": {
+      "grid cells with a forecast above 0": 58728,
+      "grid cells": 118498
+    }
+  }
+}
