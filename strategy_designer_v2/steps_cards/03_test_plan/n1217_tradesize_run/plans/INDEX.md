@@ -2,5 +2,5 @@
 133-01.c2_choppy-crowd-selloff-rebounds_1d: missing-components: The trade count is in the coin's own data feed (`trade_count`), and the config's regime and forecast could hold its [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-01.c3_crowd-rally-continues-next-day_1d: missing-components: The trade count is in the coin's own data feeds (`trade_count`), and the regime detector and graded forecast could hold [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-01_large-trade-move-continues_1d: plan (fit: exact) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
-133-02_sustained-large-trades-extend-move_1d: missing-components: The config averages components and cannot multiply them, so the direction of the three-day move cannot be scaled by the [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
+133-02_sustained-large-trades-extend-move_1d: plan (fit: exact) [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]
 133-03_small-trade-burst-move-reverts_1d: missing-components: The trade_count feed is in the coin's own data, but no component compares trade count with its 30-day norm. Combining [BCH, DOT, ZEC, LDO, GRT, DOGE, TRX, AVAX, XRP, CRV, NEAR, FIL, 1d, folds A, B, C, D]

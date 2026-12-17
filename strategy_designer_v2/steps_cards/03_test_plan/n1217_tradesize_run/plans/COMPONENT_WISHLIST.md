@@ -2,9 +2,6 @@
 
 One block per idea that needs components the catalogue does not have.
 
-## 133-02_sustained-large-trades-extend-move_1d
-- Component: SignedLargeTradeRunStrength: sign(close[t] / close[t-3] − 1) times the sum, over the current run of consecutive bars ending at t where volume/trade_count is above its 30-bar mean (from the `volume` column and the `trade_count` feed), of (that bar's ratio − 1); 0 when the run is shorter than 3 bars; its size grows with each further bar in the run and with how far each bar's average trade size sits above its norm | measures: comparison
-
 ## 133-03_small-trade-burst-move-reverts_1d
 - Component: TradeCountRatioComponent: trade_count[t] / mean(trade_count[t-30 .. t-1]) − 1, from the trade_count feed, bar t left out of its base; 0 at the norm, and it grows as today's trade count jumps above its 30-day mean | measures: situation
 - Component: CrowdBurstReversalComponent: −(close[t] / close[t-1] − 1) / s × max(0, count ratio − 1) × max(0, −size ratio), where s is the std of the last 30 one-bar returns, count ratio is today's trade_count over its prior 30-day mean, and size ratio is (volume/trade_count today) / (volume/trade_count over 30 days) − 1, from close, volume and trade_count. It is signed against the day's move, 0 unless the count is above its norm and the size below it, and it grows with the move, the count jump and the size drop | measures: comparison
