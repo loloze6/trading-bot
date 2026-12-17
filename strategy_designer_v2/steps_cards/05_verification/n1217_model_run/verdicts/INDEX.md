@@ -8,5 +8,6 @@
 135-01_rising-market-shock-next-rise_1d: confirmed (fit: exact) [main: 0.000534451; t of the slope 2.55198; rising-regime bars with a forecast 9955, top-fifth up-shock bars 1731, top-fifth down-shock bars 2175]
 136-01.d1_agitated-choppy-fall-rebound_1d: inconclusive (fit: exact) [main: 0.00832412; t of the mean, cases of one day summed (day-clustered) 1.91247; independent days 380, cases 538]
 136-01.g1.e1_choppy-agitated-next-day-rebound_1d: inconclusive (fit: exact) [main: 0.0890492; t of the mean across days 1.61228; cases 936, distinct days 625]
+136-01.g1.e2_convex-scaled-fall-rebound_1d: confirmed (fit: adapted) [main: 0.0177046; day-clustered t of the mean 2.1105; independent cases (distinct days) with forecast >= 5 98, cases with forecast >= 5 132, cases with 0 < forecast < 5 341]
 136-01.g1_choppy-agitated-scaled-fall-rebound_1d: inconclusive (fit: adapted) [main: 0.00108417; day-clustered OLS t of slope 1.66767; independent days with cases 316, cases (forecast > 0, on the 2-bar grid) 473, supporting check cases (close >= mid-range) 117]
 136-01_choppy-market-fall-rebound_1d: confirmed (fit: adapted) [main: 2.35773; OLS slope t, day-clustered (slope=0.0005137623181294142) 2.35773; choppy grid bars 3421, days with forecast > 0 843, grid bars with forecast > 0 1686, days (clusters) 1415]
