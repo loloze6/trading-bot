@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the daily mean of summed forecast x excess next-bar return (choppy agitated cases)",
+    "value": 0.08904921234267404,
+    "statistic": {
+      "name": "t of the mean across days",
+      "value": 1.6122756856245406
+    },
+    "threshold": "confirm t >= 2 with upper-minus-lower > 0; reject t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess next-bar return, upper half minus lower half of forecasts",
+    "value": 0.006715521048693551,
+    "passed": true
+  },
+  "counts": {
+    "cases": 936,
+    "distinct days": 625
+  },
+  "decided_by": "the main measure's t is between -2 and 2 (inconclusive rule)",
+  "reading": "Situation = bars whose raw fall_pct (recorded, else recomputed from closes) is > 0 with forecast > 0; the coin's mean daily return is the mean of all its next-bar returns over all its windows; days are UTC calendar days of the case bars; the upper/lower halves are the cases sorted by forecast (stable, ties by coin and time) and split at n//2, the middle case left out when n is odd; below the plan's minimum counts the status is 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 943,
+    "in_regime": 943,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.612 (not below 1), 936 cases (30 needed)",
+    "t_in_idea_direction": 1.6122756856245406,
+    "cases": 936
+  }
+}

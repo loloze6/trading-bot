@@ -7,4 +7,6 @@
 134-01_absolute-shock-next-day-premium_1d: 2 ideas (2 explorations)
 135-01_rising-market-shock-next-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 136-01.d1_agitated-choppy-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
+136-01.g1.e1_choppy-agitated-next-day-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+136-01.g1_choppy-agitated-scaled-fall-rebound_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
 136-01_choppy-market-fall-rebound_1d: 1 ideas (2 explorations)

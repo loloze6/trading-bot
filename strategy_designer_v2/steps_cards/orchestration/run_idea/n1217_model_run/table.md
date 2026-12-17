@@ -14,23 +14,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 136-01_choppy-market-fall-rebound | - | plan | confirmed (+2.36) | not profitable enough (failed: Sharpe minus holding's Sharpe) | not judged: the run serves no need | - | 7.d: 136-01.d1_agitated-choppy-fall-rebound; 7.g: 136-01.g1_choppy-agitated-scaled-fall-rebound | 1.08 | 13.3 |
 | 136-01.d1_agitated-choppy-fall-rebound | 136-01_choppy-market-fall-rebound | plan | inconclusive (+1.91) | not profitable enough (failed: Sharpe minus holding's Sharpe) | not judged: the run serves no need | - | 7.b: 136-01.d1.b1_choppy-agitated-rebound-more-coins; 7.g: no ideas: About 60 cells were read across falls, rises, multi-day stretches, volatility, close location, weekday and the book's days, and none reaches t 2; the strongest patterns (F5, F6) repeat cells the map already holds, so no pattern stands out enough to propose. | 0.96 | 11.9 |
 | 133-03_negative-autocorrelation-reversal | - | plan | no effect (+0.73) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.c1_positive-autocorrelation-falling-reversal, 133-03.c2_positive-autocorrelation-next-day-reversal; 7.g: 133-03.g1_choppy-market-fall-rebounds | 2.61 | 14.2 |
+| 136-01.g1_choppy-agitated-scaled-fall-rebound | 136-01_choppy-market-fall-rebound | plan | inconclusive (+1.67) | profitable enough | not judged: the run serves no need | - | 7.b: 136-01.g1.b1_choppy-agitated-fall-rebound; 7.e: 136-01.g1.e1_choppy-agitated-next-day-rebound, 136-01.g1.e2_convex-scaled-fall-rebound; 7.g: 136-01.g1.g1_choppy-scaled-fall-rebound, 136-01.g1.g2_choppy-agitated-next-day-rebound | 1.59 | 14.9 |
+| 136-01.g1.e1_choppy-agitated-next-day-rebound | 136-01.g1_choppy-agitated-scaled-fall-rebound | plan | inconclusive (+1.61) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 136-01.g1.e1.b1_choppy-agitated-rebound-more-coins | 0.51 | 11.3 |
 
 ## Consumption
-10 ideas, 11.89 USD, 159.7 minutes in all.
+12 ideas, 13.99 USD, 185.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.34 | 5.1 |
-| step4_backtest | 0.00 | 105.9 |
-| step5_verdict | 2.01 | 6.9 |
+| step3_plan | 2.53 | 5.9 |
+| step4_backtest | 0.00 | 126.3 |
+| step5_verdict | 2.40 | 8.2 |
 | step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 3.58 | 8.3 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 4.02 | 9.4 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.93 | 2.2 |
-| step7_7.e | 0.00 | 0.1 |
+| step7_7.e | 0.61 | 1.3 |
 | step7_7.c | 1.83 | 4.6 |
-| step7_7.b | 1.20 | 3.0 |
+| step7_7.b | 1.68 | 4.2 |
 | similarity_check | 0.00 | 0.4 |
 | common_record | 0.00 | 18.1 |
 | portfolio_update | 0.00 | 4.1 |

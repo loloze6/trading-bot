@@ -7,5 +7,7 @@
 134-01_absolute-shock-next-day-premium_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 135-01_rising-market-shock-next-rise_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 136-01.d1_agitated-choppy-fall-rebound_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
+136-01.g1.e1_choppy-agitated-next-day-rebound_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
+136-01.g1.e2_convex-scaled-fall-rebound_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 136-01.g1_choppy-agitated-scaled-fall-rebound_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 136-01_choppy-market-fall-rebound_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
