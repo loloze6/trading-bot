@@ -14771,3 +14771,73 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.max_bars + self.period - 1 + self.exclude_current
+
+
+class LaggedFallToSlideRatioComponent(SubStrategyComponent):
+    """
+    A lagged sharp fall discounted by the slide since it, on every bar:
+
+        e = t - lag
+        r[j] = close[j] / close[j-1] - 1
+        s = std (ddof 1) of r[j], j = e-vol_period+1 .. e   (bar e's return included)
+        F = max(0, -r[e]) / s
+        D = max(0, close[e] - close[t]) / close[e] / s
+        raw_value = F / (1 + D)          (0.0 when s = 0)
+
+    Range and sign: 0 and up, unbounded above, never negative, no sign of its own. It is 0 when bar e did not
+    close down, and F when close[t] is at or above close[e]. It grows with bar e's fall in usual moves and shrinks
+    as close[t] slides further below close[e] in usual moves.
+    Warm-up: vol_period + lag + 1 rows (bars t-lag-vol_period .. t).
+    NaN: a NaN close among those rows, or a close not above 0 there, gives NaN. s = 0 (a flat return window,
+    never on real bars) gives 0.0.
+    Building raises for a lag that is not an integer >= 0 or a vol_period that is not an integer >= 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last vol_period + lag + 1 rows of data, that is
+    bars t-lag-vol_period .. t, where bar t is the last row; a close is known at its bar's close.
+    """
+
+    def __init__(self, name="LaggedFallToSlideRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        lag = self.parameters.get("lag", 2)
+        vp = self.parameters.get("vol_period", 20)
+        if isinstance(lag, bool) or not isinstance(lag, (int, np.integer, float)) or int(lag) != lag or int(lag) < 0:
+            raise ValueError(f"LaggedFallToSlideRatioComponent: lag must be an integer >= 0, got {lag!r}")
+        if isinstance(vp, bool) or not isinstance(vp, (int, np.integer, float)) or int(vp) != vp or int(vp) < 2:
+            raise ValueError(f"LaggedFallToSlideRatioComponent: vol_period must be an integer >= 2, got {vp!r}")
+        self.lag = int(lag)
+        self.vol_period = int(vp)
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        need = self.get_required_periods()
+        c = data['close'].astype(float).to_numpy()[-need:]
+        if np.isnan(c).any() or not (c > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        t = need - 1
+        e = t - self.lag
+        w = c[e - self.vol_period:e + 1]
+        r = w[1:] / w[:-1] - 1.0
+        s = float(np.std(r, ddof=1))
+        if not s > 0:
+            self._raw_value = 0.0
+            self.confidence = 1.0
+            self.debug_info = {'s': s}
+            return
+        fall = max(0.0, -float(r[-1])) / s
+        slide = max(0.0, float(c[e] - c[t])) / float(c[e]) / s
+        self._raw_value = float(fall / (1.0 + slide))
+        self.confidence = 1.0
+        self.debug_info = {'s': s, 'fall_usual_moves': fall, 'slide_usual_moves': slide, 'lag': self.lag}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.vol_period + self.lag + 1
