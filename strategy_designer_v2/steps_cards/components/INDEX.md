@@ -344,3 +344,4 @@ night20261217_market_layer | the market layer (no plan: built with the layer) | 
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
 night20261217_data_map | the funding series made usable (no plan: built with stage D) | FundingRateComponent (a window) | built: FundingRateComponent {"period": 7}
+night20261217_data_map | buying against selling volume made usable (no plan: built with series 2) | TakerBuyShareComponent | built: TakerBuyShareComponent {"period": 7}

@@ -11,6 +11,7 @@ Auxiliary / enrichment feeds:
     from data.fetchers import FearGreedFetcher
     from data.fetchers import FundingRateFetcher
     from data.fetchers import MarketFetcher      # the market's columns, on the run's bar (data/market.py)
+    from data.fetchers import TakerVolumeFetcher # buying against selling volume, Binance spot, daily
 
 Base class (for writing new fetchers):
     from data.fetchers import BaseFetcher
@@ -21,6 +22,7 @@ from data.fetchers.ccxt_fetcher        import CcxtFetcher, HistoricalDataFetcher
 from data.fetchers.fear_greed_fetcher  import FearGreedFetcher
 from data.fetchers.funding_rate_fetcher import FundingRateFetcher
 from data.fetchers.market_fetcher      import MarketFetcher
+from data.fetchers.taker_volume_fetcher import TakerVolumeFetcher
 from data.fetchers.whale_footprint_fetcher import (
     ReservedDataError,
     WhaleFootprintFetcher,
@@ -33,6 +35,7 @@ __all__ = [
     "FearGreedFetcher",
     "FundingRateFetcher",
     "MarketFetcher",
+    "TakerVolumeFetcher",
     "WhaleFootprintFetcher",
     "ReservedDataError",
 ]

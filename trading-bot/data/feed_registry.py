@@ -14,7 +14,8 @@ import os
 
 import pandas as pd
 
-from data.fetchers import FundingRateFetcher, FearGreedFetcher, MarketFetcher, WhaleFootprintFetcher
+from data.fetchers import FundingRateFetcher, FearGreedFetcher, MarketFetcher, TakerVolumeFetcher, WhaleFootprintFetcher
+from data.fetchers.taker_volume_fetcher import COLUMNS as _TAKER_COLUMNS
 from data.market import MARKET_COLUMNS
 from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_BAR_SECONDS
 
@@ -111,6 +112,28 @@ FEED_REGISTRY.update({
 FEED_WINDOW_SECONDS.update({name: BAR for name in MARKET_FEEDS})
 
 # ---------------------------------------------------------------------------
+# BUYING AGAINST SELLING VOLUME (2026-12-17, the data map, series 2): two
+# columns, one fetcher behind them (as the market's and the whale columns):
+#   taker_buy_volume   -- the volume bought by takers (who crossed the spread
+#                         to buy) over the row's day, in coin units
+#   taker_total_volume -- the whole volume traded over the same day
+# on the coin's Binance spot <COIN>USDT pair (data/fetchers/taker_volume_
+# fetcher.py: why Binance). One row per day, stamped at its start, holding
+# [day, day + 1 day): window 86400 (the guard attaches it only to a bar that
+# closes at or after the day's end: daily bars), delay 0, agg 'sum' (a
+# longer bar adds its days), fill 'none' (a per-bar count: a day without a
+# row stays empty, never the last day's). A component divides the two sums.
+# ---------------------------------------------------------------------------
+TAKER_FEEDS = _TAKER_COLUMNS
+
+FEED_REGISTRY.update({
+    name: (lambda symbols, start, end, data_dir, exchange="binance", localStorage=True:
+           TakerVolumeFetcher(start, end, symbols=symbols, localStorage=localStorage, data_dir=data_dir))
+    for name in TAKER_FEEDS
+})
+FEED_WINDOW_SECONDS.update({name: 86400 for name in TAKER_FEEDS})
+
+# ---------------------------------------------------------------------------
 # RESERVED FEEDS — a SECOND registry, deliberately not merged into the first.
 #
 # `FEED_REGISTRY` is not an opt-in menu. `launcher.py:311` and `launcher.py:596`
@@ -183,10 +206,12 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 FEED_AGG = {'funding_rate': 'last', 'fear_greed': 'last'}
 FEED_AGG.update({name: 'last' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'last' keeps it as it is
+FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
 
 FEED_FILL = {'funding_rate': 'carry_forward', 'fear_greed': 'carry_forward'}
 FEED_FILL.update({name: 'none' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no market value stays empty, never the last
+FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty
 
 # ---------------------------------------------------------------------------
 # FEED_DELAY_SECONDS (CUL-356) -- publication delay: a reading stamped T is
@@ -221,6 +246,7 @@ FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no mark
 FEED_DELAY_SECONDS = {'funding_rate': 0, 'fear_greed': 86400}
 FEED_DELAY_SECONDS.update({name: 0 for name in WHALE_FOOTPRINT_FEEDS})
 FEED_DELAY_SECONDS.update({name: 0 for name in MARKET_FEEDS})   # known at the bar's close: its window says so (BAR)
+FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the day's end: its window says so (1 day)
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

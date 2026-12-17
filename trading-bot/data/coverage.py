@@ -91,13 +91,14 @@ def missing(data_dir, file_name: str, start, end) -> list:
     return [g for g in gaps if g[0] <= g[1]]
 
 
-def check(data_dir, file_name: str, start, end) -> None:
-    """Raise DataNotFetched when [start, end] is not wholly inside the file's coverage."""
+def check(data_dir, file_name: str, start, end, tool: str | None = None) -> None:
+    """Raise DataNotFetched when [start, end] is not wholly inside the file's coverage. `tool`: the data tool that
+    writes this file (a fetcher's `data_tool`), named in the message; the price tools when not given."""
     gaps = missing(data_dir, file_name, start, end)
     if gaps:
         days = "; ".join(f"{a} to {b}" for a, b in gaps)
         raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                             f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
+                             f"local data only; fetch these days first with the data tool, {tool or DATA_TOOL}")
 
 
 _UNIT = {"m": 60, "h": 3600, "d": 86400, "w": 604800}

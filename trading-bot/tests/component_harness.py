@@ -59,6 +59,8 @@ SYNTHETIC_FEEDS = {
     "market_return": lambda rng, n: rng.normal(0.0, 0.03, n),
     "market_coins": lambda rng, n: np.full(n, 20.0),
     "coin_rank": lambda rng, n: rng.integers(0, 39, n) / 38.0,
+    "taker_total_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n),
+    "taker_buy_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n) * 0.5,
 }
 
 
@@ -189,33 +191,44 @@ def real_data(bar="1d", feeds=(), coins=None):
         d = d.reset_index(drop=True)
         if feeds:
             from data.market import MARKET_COLUMNS, market_frame
-            other = [x for x in feeds if x not in MARKET_COLUMNS and x != "funding_rate"]
-            if other:
-                raise ValueError(f"real data: feed(s) {other} are not computed by the harness")
             seconds = {"1h": 3600, "4h": 14400, "1d": 86400}[bar]
             if any(x in MARKET_COLUMNS for x in feeds):
                 m = market_frame(coin, str(d["timestamp"].min().date()), str(d["timestamp"].max().date()), seconds,
                                  "kraken")
                 d = d.merge(m, on="timestamp", how="left")
-            if "funding_rate" in feeds:   # the Kraken venue's funding file, as the engine attaches it (2026-12-17)
-                d = d.merge(funding_on_bars(coin, seconds), on="timestamp", how="left")
-                d["funding_rate"] = d["funding_rate"].ffill()     # the feed's fill: carry_forward
+            for x in [x for x in feeds if x not in MARKET_COLUMNS]:   # a feed stored in a file (2026-12-17)
+                d = d.merge(feed_on_bars(x, coin, seconds), on="timestamp", how="left")
+                if FEED_FILL_OF(x) == "carry_forward":
+                    d[x] = d[x].ffill()
             has = d[[x for x in feeds]].notna().all(axis=1)
             d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
         out[coin] = d
     return out
 
 
-def funding_on_bars(coin, seconds):
-    """The funding a bar of `seconds` reads on the Kraken venue (local_data/krakenfutures_<COIN>_funding_1h.csv): the
-    last rate stamped inside the bar [T, T + bar), which is known before the bar's close (the feed: window 0, delay 0,
-    agg last, buckets on the epoch grid as DataManager._premerge_aux_feeds); empty when the coin has no file."""
-    f = DATA / f"krakenfutures_{coin}_funding_1h.csv"
+def FEED_FILL_OF(name):
+    from data.feed_registry import FEED_FILL
+    return FEED_FILL[name]
+
+
+def feed_on_bars(name, coin, seconds):
+    """A feed stored in a file, as a bar of `seconds` reads it on the Kraken venue: the file the engine's own fetcher
+    names for the coin (data/feed_registry.py: the funding of Kraken from krakenfutures_<COIN>_funding_1h.csv), its rows
+    bucketed on the bar grid (the bar [T, T + bar) takes the rows stamped inside it) and combined by the feed's FEED_AGG,
+    as DataManager._premerge_aux_feeds does; the fill is applied by the caller. A feed whose window is longer than the
+    bar is refused, as the engine's causality guard refuses it. Empty when the coin has no file."""
+    from data.feed_registry import FEED_AGG, FEED_REGISTRY, FEED_WINDOW_SECONDS
+    window = FEED_WINDOW_SECONDS[name]
+    if not isinstance(window, str) and window > seconds:
+        raise ValueError(f"real data: feed {name} covers {window} s, longer than a bar of {seconds} s: the engine "
+                         f"refuses it on this bar")
+    fetcher = FEED_REGISTRY[name]([coin], "2020-01-01", "2020-01-02", data_dir=str(DATA), exchange="kraken")
+    f = Path(fetcher._csv_path(coin))
     if not f.exists():
-        return pd.DataFrame(columns=["timestamp", "funding_rate"])
-    x = pd.read_csv(f, usecols=["timestamp", "funding_rate"])
+        return pd.DataFrame(columns=["timestamp", name])
+    x = pd.read_csv(f, usecols=["timestamp", name])
     x["timestamp"] = pd.to_datetime(x["timestamp"]).dt.floor(f"{seconds}s")
-    return x.groupby("timestamp", as_index=False)["funding_rate"].last()
+    return x.groupby("timestamp", as_index=False)[name].agg(FEED_AGG[name])
 
 
 def values_on(cls, params, d):

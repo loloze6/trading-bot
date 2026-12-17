@@ -118,6 +118,10 @@ class BaseFetcher(ABC):
     # and nothing stored to cover.
     outside_source: bool = True
 
+    # The data tool that writes this fetcher's file, named when a backtest asks for days its coverage lacks (None: the
+    # price tools, data/coverage.py's DATA_TOOL).
+    data_tool = None
+
     def __init__(
         self,
         start_date,
@@ -243,7 +247,8 @@ class BaseFetcher(ABC):
             if self.remote:
                 missing = self._identify_missing_periods(existing, self.start_date, window_end)
             else:
-                coverage.check(self.data_dir, os.path.basename(self._csv_path(symbol)), self.start_date, window_end)
+                coverage.check(self.data_dir, os.path.basename(self._csv_path(symbol)), self.start_date, window_end,
+                               self.data_tool)
                 missing = []
 
             if missing:

@@ -95,8 +95,57 @@ return is overstated in proportion to its net long exposure (a full long held al
 series the backtest reads (stage D), the same files let the cost be counted (`CommonPortfolioDef.apply_funding` exists,
 off by default: `cost_model.yaml`), a separate change for the operator.
 
-## Stage D: the first series made usable
-(below)
+## Stage D: the first series made usable: the funding rate (00:45 to 02:00)
+**Business definition.** A strategy on the Kraken venue (the workflow's and the live bot's) can read, at each bar's
+close, the perpetual's funding rate of its coin: a rate per hour, as a share of the position (positive: longs pay
+shorts). History: Kraken Futures' own hourly rates where Kraken still serves them (a rolling 12 months: from
+2025-12-10), and before them a declared stand-in, the same coin's Binance USD-M rate converted to a rate per hour, from
+each contract's listing (BTC 2020-01-01, most coins 2020). Each source's days are written in `coverage.yaml`.
+
+**Session 3's layer first.** Its branch was pushed at 00:42; its design note says another series enters "through the
+same registry and the same four declarations: a level known at an instant (a funding rate, an index) is a feed as
+today (window 0, its delay, carry_forward)". So funding uses the existing feed `funding_rate` (its four declarations
+unchanged): no second mechanism. I merged its branch into mine (`7955da6`; a merge, not a rebase, so my pushed commits
+were not rewritten) and built on it.
+
+**What was missing, measured on the code (and what was done):**
+| Missing | Why it blocked | Done (file) |
+|---|---|---|
+| A funding file for the Kraken venue | `feed_registry` routes `kraken` to `krakenfutures`; no `krakenfutures_*` file existed (and `.gitignore` excluded them, for the 2026-01-01 seal, moved to 2027 H1 on 2026-11-18) | 48 files `local_data/krakenfutures_<SYMBOL>_funding_1h.csv` (24 MB), one per coin with a Kraken daily file; `.gitignore` rule removed with its reason |
+| History before Kraken's 12 months | the choose part (2016-2021) had no funding at all | the existing tool `tools/capture_krakenfutures_funding.py` (one place) gains `--all` and `--stand-in binance`: Binance's archive before the file's first row only, append-only, its days in `coverage.yaml` with the source named |
+| A backtest must not call the exchange | aux feeds still fetched missing periods from the exchange mid-run (the operator's 2026-11-18 rule covered prices only); that was why the venue dropped funding | `BaseFetcher.outside_source` (True by default; False for the whale and market fetchers, computed from local files); `BacktestEngine.load_data` sets `remote` False on a feed fetched from outside: its file only, inside its coverage, else `DataNotFetched` ("the dates were not fetched", step 4's existing label) |
+| The venue dropped the feed | `venue_resolver`: `drop_feeds: ["funding_rate"]` on Kraken | `drop_feeds: []`; `funding_modelled: False` stays (funding is not a cost in the engine) |
+| A component over a window | `FundingRateComponent` read the latest print only (on daily bars one hour of the day) | setting `period` (mean of the last `period` rows; default 1 = the original output), by the components step's standards |
+| "Provided" | `target_box.available_information` read bar-file columns only | one rule for every feed fetched from outside: it counts when the venue does not drop it and the file the engine's own fetcher names for that venue holds a value (`feed_files`, `feed_columns`; `workflow_venue` moved there from the catalogue so both read one definition); `data_available.md` rows `funding_rate`, `fear_greed` |
+
+Commands: `python trading-bot/tools/capture_krakenfutures_funding.py --all --lookback-days 400 --stand-in binance`
+(48 coins, 2 without a Kraken perpetual: OCEAN, STORJ, which have the stand-in only; run here through a scratchpad
+launcher pointing ccxt at this container's proxy certificate, nothing of it in the repository).
+
+**Why this cannot leak (the note, also in `local_data/README.md` 3.3b and the component's docstring).** A funding rate
+is fixed at the instant it is stamped (Kraken: the hour it applies from; at 00:16 UTC the ticker's current rate equalled
+the history's 00:00 row on 3 of 3 coins; Binance: its settlement time) and its published history is not revised (two
+fetches 30 minutes apart: 0 rows changed). The feed attaches to a bar the last rate stamped before the bar's close
+(window 0, delay 0, carry forward); the bar decides at its close. Tested (`tests/test_funding_feed_local_read.py`): a
+bar stamped T reads the rate stamped T + 30 min (known before its close T + 1 h), never the one stamped T + 1 h 30;
+cutting the file after a day D changes no funding value and no forecast before D.
+
+**Proofs** (CLAUDE.md, shared code):
+1. **Same files** (`proof_same_files.py`, result `proof.json`): 4 v8 strategies that read no feed (077-01 1d BTC,
+   031-01 1d ETH, 018-05 1h ADA, 092-01 4h XRP), 2 windows each (2021-01, 2023-01), run by step 4's exact call in the
+   base tree (`7955da6`: session 3's layer, before my change) and in mine: **every file identical** (12 to 13 per case:
+   bars, trades, metrics, forecasts, configs) except the named ones: `manifest.json` (`git_sha`, `created_utc`,
+   `run_id`, and `feeds.dropped`: `["funding_rate"]` before, `[]` after, the change itself), `protocol_summary.json`
+   (run ids, the protocol file's path), `tradesxl.xlsx` (same cells; the zip stamps its creation time). Exit codes 0
+   and 0 in all 4 cases.
+2. **A strategy reading funding** (`reads_funding_1d.json`: `FundingRateComponent` `period` 7, standardised): before,
+   refused (`FeedRequirementError`: the feed was dropped); after, it runs: 120 daily bars per window, a funding value
+   on every bar, 40 and 36 trades (a test config: its return means nothing).
+3. **The tests**: (below, counted before and after).
+4. **The component** (`components/builds/FundingRateComponent/answer.md`): standard checks passed; real data 41 coins
+   (no final coin), 82,241 daily bars, 0 without a value once warm, 3 settings; the old class and the new give the same
+   output at the default; the new setting changes it.
+
 
 ## What failed, what was skipped
 (below)

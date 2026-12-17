@@ -119,8 +119,9 @@ def _replay(tmp_dir: Path, data_dir: Path):
 
 
 def test_outside_source_is_declared_by_each_fetcher():
-    from data.fetchers import FearGreedFetcher, MarketFetcher, WhaleFootprintFetcher
+    from data.fetchers import FearGreedFetcher, MarketFetcher, TakerVolumeFetcher, WhaleFootprintFetcher
     assert FundingRateFetcher.outside_source is True
+    assert TakerVolumeFetcher.outside_source is True
     assert FearGreedFetcher.outside_source is True
     assert MarketFetcher.outside_source is False
     assert WhaleFootprintFetcher.outside_source is False
@@ -142,7 +143,7 @@ def test_window_outside_coverage_stops_not_fetched(tmp_path, no_exchange):
     data = tmp_path / "data"
     data.mkdir()
     _funding_file(data, cover_from=START + pd.Timedelta(days=2))     # covered only from 2 days after the window opens
-    with pytest.raises(DataNotFetched, match=FILE):
+    with pytest.raises(DataNotFetched, match=f"{FILE}.*capture_krakenfutures_funding"):   # names its own data tool
         _replay(tmp_path, data)
     assert no_exchange == []
 
@@ -182,3 +183,39 @@ def test_kraken_venue_drops_no_feed_and_funding_is_not_a_cost():
     r = resolve("kraken", "perp")
     assert r["drop_feeds"] == []
     assert r["venue"]["funding_modelled"] is False
+
+
+# ---------------------------------------------------------------------------
+# The taker volume feeds (the data map's series 2): one row a day holding [day, day + 1 day)
+# ---------------------------------------------------------------------------
+
+def _taker_dm(interval):
+    from data.data_manager import DataManager
+    from data.feed_registry import FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS
+
+    class _Days:
+        exchange_id = "binance"
+
+        def get_data(self, symbol=None):
+            days = pd.date_range("2024-01-01", periods=10, freq="D")
+            return pd.DataFrame({"timestamp": days, "taker_buy_volume": [float(i) for i in range(10)],
+                                 "taker_total_volume": [10.0] * 10})
+
+        def cache_key(self, symbol):
+            return "stub"
+
+    dm = DataManager(symbols=[SYMBOL], interval_seconds=interval, mode="backtest")
+    for name in ("taker_buy_volume", "taker_total_volume"):
+        dm.register_feed(name=name, fetcher=_Days(), window_seconds=FEED_WINDOW_SECONDS[name], agg=FEED_AGG[name],
+                         fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name])
+    return dm
+
+
+def test_taker_volume_a_day_is_read_by_that_days_daily_bar_and_refused_on_hourly_bars():
+    from data.data_manager import AuxFeedCausalityError
+    days = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=10, freq="D"), "close": 1.0})
+    enriched = _taker_dm(86400)._premerge_aux_feeds(SYMBOL, days)
+    assert list(enriched["taker_buy_volume"]) == [float(i) for i in range(10)]   # the bar D reads the day D, closed
+    hours = pd.DataFrame({"timestamp": pd.date_range("2024-01-02", periods=48, freq="h"), "close": 1.0})
+    with pytest.raises(AuxFeedCausalityError):
+        _taker_dm(3600)._premerge_aux_feeds(SYMBOL, hours)

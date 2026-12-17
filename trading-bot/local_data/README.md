@@ -289,6 +289,17 @@ ticker's current rate, checked 2026-12-17 00:16 UTC; Binance: its settlement) an
 revised; the engine attaches a rate to the first bar starting at or after its stamp (window 0, delay 0) and carries
 it forward until the next one. The map of every kind of data: `strategy_designer_v2/steps_cards/common/data_map.md`.
 
+### 3.3c Buying against selling volume — `binance_<PAIR>_taker_1d.csv` (2026-12-17)
+
+The volume bought by takers (orders that crossed the spread to buy) and the whole volume, per day, of the coin's
+Binance spot pair against USDT (`timestamp, taker_buy_volume, taker_total_volume`, coin units), one file per coin with a
+Kraken daily bar file (47 of 48 on 2026-12-17; first days: BTC, ETH 2017-08, most coins 2019-2020; XMR ends 2024-02-20,
+OCEAN 2024-07-01, STORJ 2026-09-03, delisted there). Written by `tools/fetch_taker_volume.py` from Binance's public
+archive (monthly files; to the last complete month), append-only, its days in `coverage.yaml`. Why Binance: our Kraken
+bars carry no aggressor side (`data/fetchers/taker_volume_fetcher.py`). Feeds `taker_buy_volume`, `taker_total_volume`:
+a row stamped D holds [D, D + 1 day), attached only to a bar closing at or after D + 1 day: **daily bars only**.
+**Why this can't leak:** a day's volumes are that day's trades, final at its end; the archive's files are not revised.
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,

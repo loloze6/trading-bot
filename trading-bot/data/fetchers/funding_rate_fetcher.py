@@ -68,6 +68,9 @@ class FundingRateFetcher(BaseFetcher):
     # (exchange maintenance windows can delay one publication).
     expected_gap_tolerance: float = 2.0
 
+    #: The data tool that writes the funding files (base_fetcher.py, `data_tool`).
+    data_tool = "trading-bot/tools/capture_krakenfutures_funding.py --all --lookback-days 400 --stand-in binance"
+
     def __init__(
         self,
         start_date,

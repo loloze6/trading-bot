@@ -14950,3 +14950,60 @@ class CoinRankAmongCoinsComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period
+
+
+# ============================================================================
+# COMPONENT: TAKER BUY SHARE (2026-12-17, the data map, series 2: buying against selling volume)
+# ============================================================================
+
+class TakerBuyShareComponent(SubStrategyComponent):
+    """
+    The share of the coin's traded volume bought by takers over the last `period` bars, minus one half:
+
+        raw_value = sum(taker_buy_volume) / sum(taker_total_volume) - 0.5   (the last `period` rows, bar t included)
+
+    Takers are the orders that crossed the spread; a buying taker pays the ask. Above 0 when buyers were the more
+    aggressive side, below 0 when sellers were; volume-weighted over the window (a busy day counts more). The volumes
+    are those of the coin's Binance spot pair against USDT (data/fetchers/taker_volume_fetcher.py: the largest spot
+    market of these coins; our Kraken bars carry no aggressor side), one row a day: daily bars only (the feed's window
+    is one day; the engine refuses it on shorter bars). Units: share of volume (dimensionless), -0.5 to +0.5; usually
+    within a few hundredths of 0. Warm-up: `period` rows. NaN: a NaN among the rows read (no trades that day on
+    Binance, or the coin not listed there yet), a missing column, or a zero total.
+
+    WHY THIS CANNOT LEAK: it reads only the two feed columns of the last `period` rows, bar t included; a day's row
+    holds that day's trades and is attached only to a bar closing at or after the day's end (feed window one day,
+    DataManager's causality guard).
+    """
+
+    consumes_feeds = ("taker_buy_volume", "taker_total_volume")
+
+    def __init__(self, name="Taker buy share", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _market_period("TakerBuyShareComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if not all(c in data.columns for c in self.consumes_feeds):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'taker_volume_missing'}
+            return
+        buy = pd.to_numeric(data['taker_buy_volume'].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
+        total = pd.to_numeric(data['taker_total_volume'].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
+        if np.isnan(buy).any() or np.isnan(total).any() or total.sum() <= 0:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'taker_volume_missing'}
+            return
+        self._raw_value = float(buy.sum() / total.sum() - 0.5)
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
