@@ -860,3 +860,44 @@ before each 4-month review)^2, every coin kept. On 2022-2026-08: 41.2 % a year a
 (72.8 % against 50.3 %) and on the judge part, at every setting of its band (rank^1, ^2, ^3). **Its gain is BTC and ETH
 alone** (iteration 24: without them the lean does nothing); the evidence is two coins that have been v8's best every
 year since 2019, on both halves (iteration 25), mostly in the bad years (2022, 2025) and, from 2022, on the short side.
+
+### Iteration 16, the reading (records done before 04:10 UTC; read 07:20 UTC, after the session's usage-limit stop)
+**State checked at 07:16:** both engine runs finished (11 daily books on the 7 illiquid and on the 18 venue coins),
+no process left; the fetched files untouched and uncommitted. The test and its expected outcomes were fixed at 00:45,
+before any fetch (above).
+**Numbers** (`iter16_outside.json`; v8's 11 daily books, like for like; percentile of each outside coin among the 19
+tested coins on its own days, 0.5 = typical; luck = uniform draws with a mean at or below):
+| Group | From 2022, before costs | **From 2022, after measured costs** | 2016-2021, before costs | 2016-2021, after costs |
+|---|---|---|---|---|
+| replay 9 (the ranking's picks) | 0.18 (0.01 %), gap −0.63 | 0.11 (0 %), gap −0.73, 9 of 9 below | 0.40 (29 %, 3 coins) | 0.42 (33 %) |
+| illiquid 7 (left out for liquidity) | 0.33 (5.8 %), gap −0.27 | 0.23 (1.8 %), gap −0.44, 5 of 5 below | 0.23 (0.9 %, 6) | 0.19 (0.6 %) |
+| **venue 18** (the ranking's later coins; MANA in the universe) | 0.37 (2.5 %), gap −0.19 | **0.26 (0.01 %), gap −0.39, 16 of 18 below** | 0.40 (15 %, 9) | 0.36 (6.8 %) |
+| **all 32 to 34 outside coins** | 0.31 (0 %) | **0.22 (0 %)** | 0.35 (1.3 %, 18) | 0.32 (0.4 %, 17) |
+Venue coins from 2022 after costs (Sharpe; tested coins on the same days about 0.8): LPT −0.16, APE −0.43, EGLD −0.15,
+RUNE 0.14, CVX 0.18, OP 0.31, SAND 0.33, CHZ 0.36, DYDX 0.40, FLOW 0.37, STX 0.62, GALA 0.68, ENS 0.71, QTUM 0.79, MANA
+0.71, SUSHI 0.74, JASMY 0.96, IMX 0.85. MANA, the one universe coin of the 18, sits at the tested coins' middle (0.53).
+Volume against v8's Sharpe across all coins: from 2022 +0.35 (p 0.02, 46 coins), on the 21 unseen alone +0.27 (p 0.25);
+before 2022 −0.24 (p 0.22).
+**Reading.** Outcome (b) of the test fixed at 00:45, **not luck**: **on 32 coins outside the research universe, of three
+origins, v8 earns less than on the tested coins on the same days**: mean percentile 0.22 after costs (luck under
+0.01 %), 30 of 32 below the tested coins' mean; on 2016-2021 too, where they have records (0.32, luck 0.4 %). Part of
+the gap is cost (the outside coins cost more: before costs 0.31), most is before costs. Topic 71's "pure luck" is
+ruled out; its "wrongly designed" is the ranking's pull toward these coins (iteration 4); its "something else" is the
+universe boundary itself: these markets are thinner, younger or less market-led. Within the outside coins, no single
+trait (volume, age) ranks them reliably (volume +0.27, p 0.25).
+
+### Session 1's two cautions, applied here
+1. **One scale, walk-forward** (01:15): already the form of every rule here (the method check above); the reading holds.
+2. **Step 6's "pays alone" is read on 2018-2025 records, so v8's strategies are inflated on those years** (03:18). v8's
+   15 strategies are fixed in every test here, so a lift common to every coin list cancels in a difference between
+   lists. It would not cancel if v8's strategies were selected for paying on some coins more than others: the research
+   draws took 12 of the drawable portfolio coins at every run, so **the tested coins were used to select the strategies
+   and the outside coins never were**. The tested-against-outside gap (iterations 7, 14, 16) is therefore exposed to it.
+   The evidence that it is not the main cause: (a) topic 71 point 4: the final test's 7 coins, universe coins that no
+   research step used, earned per coin and per period like the research coins (before costs from 2022: 1.17 against
+   1.07); (b) MANA, a universe coin never drawn, sits at the tested coins' middle; (c) the illiquid coins earned less
+   on 2016-2021 too (gap −0.97), and the strategies' selection used both halves alike for all drawn coins; (d) inside
+   the tested coins, NEAR and LDO (not drawable on 2026-11-27, so drawn less) are not weaker (NEAR 1.56, LDO 0.57 from
+   2022). The BTC and ETH lean (iterations 22 to 25) compares coins that were all drawable and drawn alike; BTC and ETH
+   are in the explore half, but so are LTC and ATOM, which are among the weakest. Not measured: a draw-by-draw count of
+   how often each coin served a held strategy's selection.
