@@ -1231,6 +1231,24 @@ something, or +48.4 % is a lucky draw. **Test (fixed before):** the exact larges
 C2's honest lead with rule 5 is +7 points on the medians (+38.5 against +31.5), not +7 against the brief order, and the
 tie-break "least correlated" carries part of it (to be stated as part of the rule, or not).
 
+**Numbers** (`iter36_honest_mis_ties.py`, `iter36_output.txt`, `iter36_honest_mis_ties.json`; honest frame; the exact
+largest set (26.4 held on average either way) with C2's tie-break or 20 random ones):
+| Weights | span | C2's tie-break (least correlated) | 20 random tie-breaks 10 / 50 / 90 % | C2's percentile | today's rules: brief / random orders' median |
+|---|---|---|---|---|---|
+| rule 5 | 9-32 | +48.4 % | +27.5 / +35.8 / +41.3 % | 100th | +41.4 % / +31.5 % |
+| rule 5 | 19-32 | +29.2 % | +22.4 / +26.4 / +29.6 % | 80th | +22.6 % / +15.2 % |
+| ERC | 9-32 | +68.3 % | **+54.9 / +57.3 / +63.8 %** | 95th | |
+| ERC | 19-32 | +35.2 % | +28.6 / +30.7 / +35.0 % | 90th | |
+ERC above rule 5 on the random-tie sets: 20 of 20 (9-32), 19 of 20 (19-32).
+**Reading: O36b.** With rule 5, C2's honest +48.4 % is the top of its tie-break's spread: a typical largest set gives
++35.8 %, above today's random orders (+31.5 % median) but **below today's brief order (+41.4 %)**, which is itself above
+the 90th percentile of its orders. The tie-break "least correlated with its related strategies" was fixed before
+(iteration 20) and carries about 12 points here, but one walk-forward cannot tell a good tie-break from a lucky set.
+**With ERC weights the largest set is robust:** every random tie-break gives +54.9 % or more over 2018-2026, above
+today's brief order and far above today's spread. In the honest frame the robust candidate is **C2 + ERC**, not C2
+with rule 5.
+**(The session stopped here at about 04:00 UTC on the account's usage limit; resumed 07:16 UTC, to 10:00 UTC.)**
+
 ---
 # Summary (03:50 UTC)
 
