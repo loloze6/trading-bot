@@ -3,3 +3,5 @@
 133-02.c1_positive-autocorrelation-day-reverses_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 133-02_positive-autocorrelation-continuation_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
 133-03_negative-autocorrelation-reversal_1d: missing-components: The situation is buildable as a regime (VR(2) over 60 bars below 1), but the forecast is a product: the [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
+134-01.d1_rising-market-shock-next-day-premium_1d: plan (fit: exact) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
+134-01_absolute-shock-next-day-premium_1d: plan (fit: adapted) [XRP, ATOM, ZEC, LDO, GRT, DOGE, TRX, NEAR, LTC, AAVE, ADA, BTC, 1d, folds A, B, C, D]
