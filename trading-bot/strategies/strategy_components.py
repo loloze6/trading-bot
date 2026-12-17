@@ -14771,3 +14771,90 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.max_bars + self.period - 1 + self.exclude_current
+
+
+class BreakoutInMeanRangesVolumeRatioComponent(SubStrategyComponent):
+    """
+    Depth of a close above the prior high, in prior mean bar ranges, times the bar's volume ratio:
+
+        H = max(high[t-period] .. high[t-1])                      (bar t excluded)
+        B = mean(high[i] - low[i]), i = t-base_period .. t-1      (bar t excluded)
+        V = mean(volume[t-volume_period] .. volume[t-1])          (bar t excluded)
+        raw_value = max(0, close[t] - H) / B * volume[t] / V      (break factor 0.0 when B = 0)
+
+    Defaults (period 6, base_period 30, volume_period 30): max(0, close[t] - max(high[t-6..t-1]))
+    / mean(high[i] - low[i], i = t-30..t-1) * volume[t] / mean(volume[t-30..t-1]).
+
+    Range and sign: 0 and up, unbounded above, never negative. The value is 0 when close[t] is at or
+    below H (a tie is not a break). It grows linearly with the clear's depth in mean bar ranges and
+    with the volume ratio. Graded, one-sided.
+    Warm-up: max(period, base_period, volume_period) + 1 rows, bar t included.
+    NaN: a NaN in any value read gives NaN. A prior mean volume not above 0 gives NaN (never on real
+    bars). B = 0 gives 0.0 (never on real bars).
+    Building the component raises for period, base_period or volume_period not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads close[t] and volume[t] of the last row, and the high, low and
+    volume of rows t-max(period, base_period, volume_period) .. t-1 only. Every one of those is known
+    at bar t's close.
+    """
+
+    def __init__(self, name="BreakoutInMeanRangesVolumeRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = self._read_int("period", 6)
+        self.base_period = self._read_int("base_period", 30)
+        self.volume_period = self._read_int("volume_period", 30)
+        self._raw_value = 0.0
+
+    def _read_int(self, key, default):
+        v = self.parameters.get(key, default)
+        if isinstance(v, bool):
+            raise ValueError(f"BreakoutInMeanRangesVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        try:
+            iv = int(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"BreakoutInMeanRangesVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        if iv != v or iv < 1:
+            raise ValueError(f"BreakoutInMeanRangesVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        return iv
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        high = data['high'].astype(float).to_numpy()
+        low = data['low'].astype(float).to_numpy()
+        close = data['close'].astype(float).to_numpy()
+        vol = data['volume'].astype(float).to_numpy()
+        t = len(data) - 1
+        p, b, vp = self.period, self.base_period, self.volume_period
+        prior_high = high[t - p:t]
+        base_h = high[t - b:t]
+        base_l = low[t - b:t]
+        vol_base = vol[t - vp:t]
+        ct = close[t]
+        vt = vol[t]
+        vals = np.concatenate([prior_high, base_h, base_l, vol_base, np.array([ct, vt])])
+        if np.isnan(vals).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        H = float(prior_high.max())
+        B = float((base_h - base_l).mean())
+        V = float(vol_base.mean())
+        if not V > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        ratio = vt / V
+        depth = max(0.0, ct - H) / B if B > 0 else 0.0
+        self._raw_value = float(depth * ratio)
+        self.confidence = 1.0
+        self.debug_info = {'prior_high': H, 'mean_range': B, 'volume_ratio': ratio, 'depth': depth}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.period, self.base_period, self.volume_period) + 1
