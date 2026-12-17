@@ -746,3 +746,64 @@ quite on the split the plan named.
 **Step back.** C1 is a candidate with a reason, a standard mechanism and out-of-sample support, with one split at the
 median. Its risks to measure before proposing: (1) is the gain the degree's or the tie-break's (strength, key)?
 (2) how much of its result rests on a few strategies? (3) the number of distinct bets the pool holds (the ceiling).
+
+## Iteration 17 (01:43 UTC): C1's risks — the degree or the tie-break; concentration; the pool's ceiling
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** C1's reason is "the fewest relations first". Its order has two tie-breaks (the sum of correlations,
+then the key); degrees tie often among strategies with few relations. If the gain came from the tie-breaks, the reason
+would be wrong.
+**Hypotheses.** H17a: minimum-degree with **random** tie-breaks (20 paths, walk-forward, the wider pool) stays above
+today's rules on most paths (the degree carries the gain). H17b: C1's out-of-sample result does not rest on 3
+strategies (top 3 under half of the sum of contributions). H17c: the pool holds far more strategies than independent
+bets (participation ratio of the correlation matrix), and C1 holds more independent bets than today's rules.
+**Expected outcomes:** O17a H17a on >= 15 of 20 paths above today's brief order on 9-32: the reason stands; O17b
+fewer: the result is partly the tie-break, C1's gain is to be stated as an upper end.
+**Numbers.** (a) Minimum-degree with random tie-breaks, 20 walk-forward paths, wider pool (`iter17_ties.py`,
+`iter17_ties_output.txt`): 9-32 at one scale **+60.4 / +64.0 / +66.9 %** (10 / 50 / 90 %) against today's +50.2 %:
+**above on 20 of 20 paths**, windows 353 of 480 (74 %); 19-32: 20 of 20 above (+29.7 / +31.9 / +33.5 % against
++22.6 %), windows 70 %; 9-18: 6 of 20 above (+128.7 / +138.5 / +146.7 % against +143.1 %, today's brief order there at
+its 85th percentile), windows 44 %. C1's own tie-break (+62.0 %) sits in the lower half of these paths.
+(b, c) The ceiling and the concentration (`iter17_ceiling.py`, `iter17_ceiling_output.txt`):
+| | strategies | independent bets (participation ratio of the correlation matrix of their daily series) |
+|---|---|---|
+| admitted, wider pool (windows 1-31) | 207 | 4.9 |
+| admitted, paying only | 117 | 3.5 |
+| today's rules hold | 18 | 10.5 |
+| C1 holds | 34 | 13.3 |
+(windows 1-18: 4.7, 3.5, 10.8 with 19, 14.4 with 36; each strategy is related to 61 others on average, at most 124.)
+C1 walk-forward 9-32: 77 strategies held at some step; the top 3 carry 14 % of the sum of contributions, the top 10
+36 %; 5 strategies contributed below 0 (the worst 028-04). The contributions are approximate: each is a strategy's
+mean over its own coins times its weight, and their sum (1.61) exceeds the portfolio's (1.29) because rule 6 averages
+over every portfolio coin of the day and some strategies do not cover all coins every day.
+**Reading.** **O17a: the reason stands.** The gain is the degree's, not the tie-break's: every random tie-break beats
+today's rules over 2018-2026 and on 2022-2026; C1's own tie-break is a modest draw among them. **The result does not
+rest on a few strategies** (top 3: 14 %). **The ceiling:** 200 strategies hold about 5 independent bets when the market's
+common move is counted (the first eigenvalue dominates: most strategies are long the same coins at times); one per bet,
+today's 18 hold 10.5, C1's 34 hold 13.3: **C1 holds about 27 % more independent bets**, which is the mechanism.
+**Step back.** Two practical risks remain unmeasured: (1) **churn**: brief order only adds (a held strategy stays);
+an order-free rule recomputes the degrees at every version, so held strategies may come and go from one version to the
+next; (2) the span: the walk-forward starts at window 9; does C1's lead depend on where it starts? Next.
+
+## Iteration 18 (01:55 UTC): churn and span
+**Hypotheses (written with the script, before its numbers).** H18a: C1 keeps fewer of its strategies from one
+walk-forward step to the next than today's rules (brief order only adds), by an amount that matters to live operation.
+H18b: C1's lead does not depend on where the walk-forward starts.
+**Numbers** (`iter18_churn.py`, `iter18_output.txt`):
+| | today's rules | C1 |
+|---|---|---|
+| share of held strategies kept from one step to the next, mean / lowest | 95.6 % / 84.6 % | **85.0 % / 75.0 %** |
+| share of the money moved per step, mean / highest | 9.5 % / 24.8 % | **18.3 % / 31.9 %** |
+| strategies ever held over the 24 steps | 30 | 77 |
+| C1 against today, by start of the out-of-sample span (one scale): 9-32 | +50.2 % | +62.0 %, 18 of 24 (luck 1.1 %) |
+| 13-32 | +50.3 % | +62.7 %, 15 of 20 (2.1 %) |
+| 17-32 | +26.3 % | +32.8 %, 11 of 16 (10.5 %) |
+| 21-32 | +22.5 % | +30.3 %, 9 of 12 (7.3 %) |
+| 25-32 | +15.8 % | +29.8 %, 6 of 8 (14.5 %) |
+**Reading.** H18b holds: C1 leads from every start (+6.5 to +14.0 points). **H18a holds: C1 churns about twice as
+much** (15 % of its strategies change per step against 4 %; 18 % of the money moves against 10 %). In the records
+this costs nothing extra (every window of the backtest starts flat and ends with a forced close, so a strategy dropped
+at a window's end costs what any window end costs); in live it means each new version replaces about one strategy in
+seven: more operations, more strategies whose live record is short.
+**Step back.** C1's last control on its own pool is missing: the maximum-degree order on the wider pool (iteration 12
+ran it on the paying pool only). If degree is the reason, the most-connected-first order on the same pool must fall
+well below. Next, with the record's summary.
