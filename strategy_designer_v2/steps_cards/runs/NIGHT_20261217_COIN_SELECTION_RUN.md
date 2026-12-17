@@ -819,3 +819,22 @@ of which concluded "no test possible / no lasting effect"; they do not support a
 (Housekeeping, 01:33: the 54 fetched price files and the `coverage.yaml` change are hidden from `git status` locally
 (`.git/info/exclude`, `git update-index --assume-unchanged`), never committed; both are undone and the files restored
 before the last push, as the designer asked.)
+
+### Iteration 14, the reading (records done 01:43; `iter16_outside.json`, v8's 11 daily books, like for like)
+**Numbers.** Each outside coin's Sharpe ranked among the 19 tested coins' Sharpes on the same days (percentile, 0.5 =
+a typical tested coin); luck = draws of uniform percentiles with a mean at or below:
+| Group | From 2022, before costs | From 2022, after measured costs | 2016-2021, before costs | 2016-2021, after costs |
+|---|---|---|---|---|
+| replay 9 | 0.18 (luck 0.01 %), gap −0.63 Sharpe, 9 of 9 below the tested mean | 0.11 (0 %), gap −0.73 | 0.40 (29 %; 3 coins) | 0.42 (34 %) |
+| **illiquid 7** (never used) | **0.33 (5.8 %)**, gap −0.27, 6 of 7 below | **0.23 (1.5 %; 5 with a cost)**, gap −0.44, 5 of 5 below | **0.23 (1.1 %; 6 coins)**, gap −0.97 | 0.19 (0.5 %) |
+Per coin from 2022 (before / after costs; tested mean on the same days 0.99 / 0.79): COMP 0.80 / 0.57, ETC 0.85 / 0.59,
+OCEAN 1.09 / –, SNX 0.40 / −0.16, STORJ 0.17 / –, XTZ 0.89 / 0.65, YFI 0.82 / 0.13.
+Volume (Kraken traded value, 365 days before) against v8's Sharpe across coins: from 2022 +0.41 (p 0.02, 32 coins),
+on the 7 unseen alone +0.64 (p 0.12); **before 2022 −0.47 (p 0.03, 22 coins)**.
+**Reading.** Outcome (a), milder than the replay coins: **v8 earns less on the 7 illiquid coins, never used by any
+step, on both parts** (from 2022 gap −0.27 before costs, −0.44 after, luck 1.5 to 6 %; before 2022 gap −0.97, luck
+1 %). So "outside the universe earns less" is not the ranking's selection alone: coins left out of the universe for
+liquidity show it too. But **volume is not a stable predictor across coins**: its link with v8's result is positive from
+2022 and negative before 2022 (then the most traded were the old coins of the 2017-18 boom and bust). That confirms
+iteration 24: the lean's gain is BTC and ETH, not a slope of market size. The 18 venue coins (engine running) will
+give the decisive count for the universe boundary.

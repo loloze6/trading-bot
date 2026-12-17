@@ -14,11 +14,11 @@
   "BCH": 11,
   "BTC": 11,
   "CFX": 11,
-  "COMP": 3,
+  "COMP": 11,
   "CRV": 11,
   "DOGE": 11,
   "DOT": 11,
-  "ETC": 3,
+  "ETC": 11,
   "ETH": 11,
   "FIL": 11,
   "GRT": 11,
@@ -27,15 +27,15 @@
   "LDO": 11,
   "LTC": 11,
   "NEAR": 11,
-  "OCEAN": 3,
+  "OCEAN": 11,
   "PAXG": 11,
   "QNT": 11,
-  "SNX": 3,
-  "STORJ": 3,
+  "SNX": 11,
+  "STORJ": 11,
   "TRX": 11,
   "XRP": 11,
-  "XTZ": 3,
-  "YFI": 3
+  "XTZ": 11,
+  "YFI": 11
  },
  "before costs, from 2022": {
   "groups": {
@@ -46,10 +46,17 @@
     "mean_gap_sharpe": -0.628,
     "share_below_tested_mean": 1.0
    },
+   "illiquid 7": {
+    "coins": 7,
+    "mean_percentile": 0.331,
+    "luck": 0.0575,
+    "mean_gap_sharpe": -0.272,
+    "share_below_tested_mean": 0.86
+   },
    "all outside": {
-    "coins": 9,
-    "mean_percentile": 0.177,
-    "luck": 0.0002
+    "coins": 16,
+    "mean_percentile": 0.244,
+    "luck": 0.0004
    }
   },
   "per_coin": {
@@ -124,20 +131,80 @@
     "percentile": 0.0,
     "days": 1449,
     "first_day": "2022-09-02"
+   },
+   "COMP": {
+    "group": "illiquid 7",
+    "sharpe": 0.8,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.42,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "ETC": {
+    "group": "illiquid 7",
+    "sharpe": 0.85,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.42,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "OCEAN": {
+    "group": "illiquid 7",
+    "sharpe": 1.09,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.47,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "SNX": {
+    "group": "illiquid 7",
+    "sharpe": 0.4,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.11,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "STORJ": {
+    "group": "illiquid 7",
+    "sharpe": 0.17,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.0,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "XTZ": {
+    "group": "illiquid 7",
+    "sharpe": 0.89,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.47,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "YFI": {
+    "group": "illiquid 7",
+    "sharpe": 0.82,
+    "tested_mean_same_days": 0.99,
+    "percentile": 0.42,
+    "days": 1690,
+    "first_day": "2022-01-02"
    }
   },
   "volume_vs_sharpe": {
    "all": [
-    0.409,
-    0.042,
-    25
+    0.412,
+    0.019,
+    32
    ],
    "pool coins only (where it was found)": [
     0.409,
     0.042,
     25
    ],
-   "coins not in the pool (unseen)": null
+   "coins not in the pool (unseen)": [
+    0.643,
+    0.119,
+    7
+   ]
   }
  },
  "after measured costs, from 2022": {
@@ -149,9 +216,16 @@
     "mean_gap_sharpe": -0.727,
     "share_below_tested_mean": 1.0
    },
+   "illiquid 7": {
+    "coins": 5,
+    "mean_percentile": 0.232,
+    "luck": 0.0145,
+    "mean_gap_sharpe": -0.435,
+    "share_below_tested_mean": 1.0
+   },
    "all outside": {
-    "coins": 9,
-    "mean_percentile": 0.107,
+    "coins": 14,
+    "mean_percentile": 0.151,
     "luck": 0.0
    }
   },
@@ -227,13 +301,53 @@
     "percentile": 0.0,
     "days": 1449,
     "first_day": "2022-09-02"
+   },
+   "COMP": {
+    "group": "illiquid 7",
+    "sharpe": 0.57,
+    "tested_mean_same_days": 0.79,
+    "percentile": 0.32,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "ETC": {
+    "group": "illiquid 7",
+    "sharpe": 0.59,
+    "tested_mean_same_days": 0.79,
+    "percentile": 0.32,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "SNX": {
+    "group": "illiquid 7",
+    "sharpe": -0.16,
+    "tested_mean_same_days": 0.79,
+    "percentile": 0.0,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "XTZ": {
+    "group": "illiquid 7",
+    "sharpe": 0.65,
+    "tested_mean_same_days": 0.79,
+    "percentile": 0.47,
+    "days": 1690,
+    "first_day": "2022-01-02"
+   },
+   "YFI": {
+    "group": "illiquid 7",
+    "sharpe": 0.13,
+    "tested_mean_same_days": 0.79,
+    "percentile": 0.05,
+    "days": 1690,
+    "first_day": "2022-01-02"
    }
   },
   "volume_vs_sharpe": {
    "all": [
-    0.473,
-    0.017,
-    25
+    0.484,
+    0.007,
+    30
    ],
    "pool coins only (where it was found)": [
     0.473,
@@ -248,14 +362,21 @@
    "replay 9": {
     "coins": 3,
     "mean_percentile": 0.4,
-    "luck": 0.2928,
+    "luck": 0.2889,
     "mean_gap_sharpe": -0.322,
     "share_below_tested_mean": 0.67
    },
+   "illiquid 7": {
+    "coins": 6,
+    "mean_percentile": 0.233,
+    "luck": 0.0107,
+    "mean_gap_sharpe": -0.974,
+    "share_below_tested_mean": 0.83
+   },
    "all outside": {
-    "coins": 3,
-    "mean_percentile": 0.4,
-    "luck": 0.2879
+    "coins": 9,
+    "mean_percentile": 0.29,
+    "luck": 0.0136
    }
   },
   "per_coin": {
@@ -282,20 +403,72 @@
     "percentile": 0.07,
     "days": 605,
     "first_day": "2020-05-02"
+   },
+   "COMP": {
+    "group": "illiquid 7",
+    "sharpe": -0.78,
+    "tested_mean_same_days": 1.68,
+    "percentile": 0.07,
+    "days": 362,
+    "first_day": "2021-01-02"
+   },
+   "ETC": {
+    "group": "illiquid 7",
+    "sharpe": 1.21,
+    "tested_mean_same_days": 1.41,
+    "percentile": 0.27,
+    "days": 1810,
+    "first_day": "2017-01-02"
+   },
+   "SNX": {
+    "group": "illiquid 7",
+    "sharpe": -0.91,
+    "tested_mean_same_days": 1.68,
+    "percentile": 0.07,
+    "days": 362,
+    "first_day": "2021-01-02"
+   },
+   "STORJ": {
+    "group": "illiquid 7",
+    "sharpe": 1.68,
+    "tested_mean_same_days": 1.68,
+    "percentile": 0.4,
+    "days": 362,
+    "first_day": "2021-01-02"
+   },
+   "XTZ": {
+    "group": "illiquid 7",
+    "sharpe": 1.32,
+    "tested_mean_same_days": 1.44,
+    "percentile": 0.4,
+    "days": 968,
+    "first_day": "2019-05-02"
+   },
+   "YFI": {
+    "group": "illiquid 7",
+    "sharpe": 0.88,
+    "tested_mean_same_days": 1.35,
+    "percentile": 0.2,
+    "days": 243,
+    "first_day": "2021-05-02"
    }
   },
   "volume_vs_sharpe": {
    "all": [
-    -0.515,
-    0.041,
-    16
+    -0.466,
+    0.029,
+    22
    ],
    "pool coins only (where it was found)": [
     -0.515,
     0.041,
     16
    ],
-   "coins not in the pool (unseen)": null
+   "coins not in the pool (unseen)": [
+    -0.657,
+    0.156,
+    6
+   ]
   }
  },
  "after measured costs, before 2022": {
@@ -303,14 +476,21 @@
    "replay 9": {
     "coins": 3,
     "mean_percentile": 0.422,
-    "luck": 0.3238,
+    "luck": 0.3358,
     "mean_gap_sharpe": -0.513,
     "share_below_tested_mean": 0.67
    },
+   "illiquid 7": {
+    "coins": 5,
+    "mean_percentile": 0.187,
+    "luck": 0.0052,
+    "mean_gap_sharpe": -1.378,
+    "share_below_tested_mean": 1.0
+   },
    "all outside": {
-    "coins": 3,
-    "mean_percentile": 0.423,
-    "luck": 0.3377
+    "coins": 8,
+    "mean_percentile": 0.276,
+    "luck": 0.0149
    }
   },
   "per_coin": {
@@ -337,13 +517,53 @@
     "percentile": 0.07,
     "days": 605,
     "first_day": "2020-05-02"
+   },
+   "COMP": {
+    "group": "illiquid 7",
+    "sharpe": -1.03,
+    "tested_mean_same_days": 1.56,
+    "percentile": 0.07,
+    "days": 362,
+    "first_day": "2021-01-02"
+   },
+   "ETC": {
+    "group": "illiquid 7",
+    "sharpe": 1.07,
+    "tested_mean_same_days": 1.28,
+    "percentile": 0.33,
+    "days": 1810,
+    "first_day": "2017-01-02"
+   },
+   "SNX": {
+    "group": "illiquid 7",
+    "sharpe": -1.32,
+    "tested_mean_same_days": 1.56,
+    "percentile": 0.07,
+    "days": 362,
+    "first_day": "2021-01-02"
+   },
+   "XTZ": {
+    "group": "illiquid 7",
+    "sharpe": 1.05,
+    "tested_mean_same_days": 1.31,
+    "percentile": 0.27,
+    "days": 968,
+    "first_day": "2019-05-02"
+   },
+   "YFI": {
+    "group": "illiquid 7",
+    "sharpe": 0.28,
+    "tested_mean_same_days": 1.22,
+    "percentile": 0.2,
+    "days": 243,
+    "first_day": "2021-05-02"
    }
   },
   "volume_vs_sharpe": {
    "all": [
-    -0.535,
-    0.033,
-    16
+    -0.455,
+    0.038,
+    21
    ],
    "pool coins only (where it was found)": [
     -0.535,
@@ -355,18 +575,18 @@
  },
  "descriptive_universe_measure": {
   "value_median_12m": [
-   0.639,
+   0.601,
    0.0,
-   28
+   33
   ],
   "years_history": [
-   0.305,
-   0.115,
-   28
+   0.328,
+   0.063,
+   33
   ],
   "liquid_100k_mean_sharpe": {
    "True": 0.629,
-   "False": 0.086
+   "False": 0.257
   },
   "per_coin": {
    "AAVE": {
@@ -447,6 +667,12 @@
     "years_history": 0.8,
     "group": "outside"
    },
+   "COMP": {
+    "sharpe_after_costs_from_2022": 0.57,
+    "value_median_12m": 56516,
+    "years_history": 6.37,
+    "group": "outside"
+   },
    "CRV": {
     "sharpe_after_costs_from_2022": 0.92,
     "value_median_12m": 767533,
@@ -464,6 +690,12 @@
     "value_median_12m": 722178,
     "years_history": 6.28,
     "group": "tested"
+   },
+   "ETC": {
+    "sharpe_after_costs_from_2022": 0.59,
+    "value_median_12m": 68353,
+    "years_history": 10.34,
+    "group": "outside"
    },
    "ETH": {
     "sharpe_after_costs_from_2022": 1.1,
@@ -525,6 +757,12 @@
     "years_history": 4.67,
     "group": "outside"
    },
+   "SNX": {
+    "sharpe_after_costs_from_2022": -0.16,
+    "value_median_12m": 31892,
+    "years_history": 6.19,
+    "group": "outside"
+   },
    "TRX": {
     "sharpe_after_costs_from_2022": 1.03,
     "value_median_12m": 1051359,
@@ -536,6 +774,18 @@
     "value_median_12m": 24067272,
     "years_history": 9.53,
     "group": "tested"
+   },
+   "XTZ": {
+    "sharpe_after_costs_from_2022": 0.65,
+    "value_median_12m": 80169,
+    "years_history": 8.11,
+    "group": "outside"
+   },
+   "YFI": {
+    "sharpe_after_costs_from_2022": 0.13,
+    "value_median_12m": 23089,
+    "years_history": 6.12,
+    "group": "outside"
    }
   }
  }
