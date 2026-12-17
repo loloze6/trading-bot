@@ -504,3 +504,45 @@ yearly at a 20 % fall on the out-of-sample windows; windows won against T):
 **Step back.** The walk-forward test is the one that reads "years not used to choose" as production does: from now on
 it is the main test, the four splits the robustness check. Next: IV, ERC and EQ paired against rule 5 over 21
 walk-forward paths (brief + 20 random orders); the medoid's exposure; K-split walk-forward.
+
+## Iteration 11 (00:46 UTC): walk-forward, paired over 21 paths; the medoid's exposure; K-split
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 10's IV gain is one path (brief order at every step). Words: *which weights* (IV, ERC, EQ
+against rule 5), *which strategies* (the order-free bet).
+**Hypotheses.** H11a: if IV is a better rule, it beats rule 5 on most of 21 walk-forward paths (brief + 20 random
+orders at every step), on 9-32 and on both sub-periods. H11b: the medoid is the most market-exposed member of its bet
+(its days in a position above its bet's median). H11c: K-split (every member of a bet at an equal share) avoids the
+medoid's bias and stays inside rule 4's walk-forward spread.
+**Expected outcomes:** O11a IV above rule 5 in >= 15 of 21 paths on 9-32 and on each sub-period: proposed as rule 5's
+replacement, with its business reason; O11b IV above on one sub-period only: a tilt again; O11c below. For the bets:
+O11d K-split inside the spread on both sub-periods: the order-free replacement; O11e below: rule 4's order stays, with
+an order-free tie-break still to find.
+**Numbers** (`iter11_wf_paired.py`, `iter11_output.txt`; 21 walk-forward paths; each weighting against rule 5 on the
+same books at every step; paths above R5 at a 20 % fall / mean difference / Sharpe above / windows won pooled):
+| Out-of-sample span | R5 paths 10 / 50 / 90 % | EQ | IV | ERC | K-split (percentile among R5 paths) |
+|---|---|---|---|---|---|
+| **9-32, one scale (8 years: the live reading)** | +44.0 / +50.5 / +62.0 % | 0 / -12.0 / 0 / 43 % | **1 / -7.2** / 20 / 54 % | **3 / -7.7** / 21 / 43 % | +51.2 % (57th) |
+| 9-18 alone | +103.5 / +120.2 / +155.3 % | 0 / -20.1 / 0 / 31 % | 21 / +36.7 / 14 / 76 % | 18 / +17.1 / 21 / 70 % | +98.5 % (5th) |
+| 19-32 alone | +19.2 / +22.7 / +28.4 % | 5 / -1.6 / 6 / 60 % | 20 / +5.6 / 21 / 71 % | 20 / +5.0 / 21 / 53 % | +25.4 % (62nd) |
+The medoid: in 234 bets of 3 or more over the 24 steps, above its bet's median days in a position in 91 (39 %); mean
+0.319 against 0.355. **H11b is false: iteration 10's explanation of K-medoid's failure was wrong** (corrected here).
+**Reading.**
+- **O11c on the live reading: rule 5 beats IV, ERC and EQ walk-forward over 8 years at the accepted fall, in 20, 18
+  and 21 of 21 paths.** IV and ERC are better on each sub-period and on the Sharpe, and worse over the whole: **their
+  worst fall is deeper, and it straddles windows 18-19** (the fall that began late 2021 and ran into 2022), which the
+  halves cut in two. Every half-by-half reading tonight (iterations 4, 5, 8, 10) and since 2026-12-04 cut that fall.
+  On the operator's measure read as live reads it (one scale for the whole span), the risk weightings lose.
+- **Rule 5's business reason, as the numbers now show it:** it caps the money in any one market state at one full
+  strategy (1 / the strategies of its most crowded box). In a crash the strategies placed in the same state (the
+  falling-market rebounds, the dip buyers) act together; IV and ERC give those quiet specialists more money (they are
+  in the market on few days, so their volatility over all days is small), and they lose together when the state
+  comes. Rule 5 is a **concentration limit per market state**: that is what bounds the worst fall, the operator's
+  measure; a risk weighting that reads the volatility of all days cannot see it.
+- **K-split: 57th percentile over 9-32, 5th on 9-18.** No order-free structure tried keeps rule 4's result early
+  (N4 5th, K-medoid 15th, K-split 57th on 9-32; all at the bottom on 9-18). One difference is structural: rule 4's
+  greedy pass yields an **independent set** (no two held strategies related); one representative per complete-linkage
+  cluster does not (two clusters' members can be related), and N4 and K-split hold every copy.
+**Step back.** Today's rules 2, 4 (its purpose: an independent set of bets) and 5 are now justified on the live-like
+test. What is left of the operator's objection is the order of rule 4. The standard order-free way to choose an
+independent set with a reason is the **minimum-degree greedy** (a textbook heuristic for the largest independent
+set): take first the strategy related to the fewest others, so that as many distinct bets as possible enter. Next.
