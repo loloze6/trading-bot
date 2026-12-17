@@ -1,0 +1,2 @@
+133-01_feeble-rebound-after-sharp-drop: In rising agitated markets, the less of a sharp one-day fall is recovered within two days, the larger the fall over the next five days. [instruments: XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, regime: rising agitated, side: short]
+133-02_close-pinned-near-fall-low: In rising agitated markets, the nearer the close stays to a sharp three-day fall's low, the larger the fall over the next five days. [instruments: XRP, TRX, XMR, CRV, GRT, DOGE, FIL, AVAX, ALGO, NEAR, LTC, ADA, regime: rising agitated, side: short]
