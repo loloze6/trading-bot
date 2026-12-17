@@ -11,3 +11,4 @@
 134-01.b2_market-fall-rebound-wider-coins_1d: plan (fit: exact) [ADA, DOGE, AVAX, LTC, TRX, ZEC, BTC, ETH, XRP, XMR, LINK, UNI, AAVE, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 134-01_market-fall-day-rebounds-next_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
 134-02_held-up-coin-market-rebound_1d: plan (fit: adapted) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]
+134-03_agitated-market-fall-rebounds_1d: plan (fit: exact) [BCH, ATOM, ZEC, CRV, FIL, DOGE, AVAX, LTC, DOT, TRX, LDO, ADA, 1d, folds A, B, C, D]

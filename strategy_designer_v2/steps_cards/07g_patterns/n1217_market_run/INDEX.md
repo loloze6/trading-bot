@@ -7,3 +7,4 @@
 134-01.b1_agitated-market-fall-rebounds_1d: 2 ideas (2 explorations)
 134-01.b2_market-fall-rebound-wider-coins_1d: no ideas: I looked at the market's and the coin's own moves, the coin's move against the market, regimes, weekday, volatility, year, 1-, 3- and 5-day horizons and the book's extreme days, and no pattern reaches t 2. The strongest, the agitated-regime and deepest-fall rebounds at t 1.7 to 1.9, are variants of the tested idea that do not stand out over that many angles.
 134-01_market-fall-day-rebounds-next_1d: 1 ideas (2 explorations)
+134-02_held-up-coin-market-rebound_1d: 1 ideas (2 explorations)

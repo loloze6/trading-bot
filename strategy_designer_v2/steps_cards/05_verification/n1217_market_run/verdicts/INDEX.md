@@ -10,3 +10,4 @@
 134-01.b1_agitated-market-fall-rebounds_1d: no effect (fit: exact) [main: 0.00214537; t of the weighted mean, cases summed per day 0.751302; distinct days with forecast > 0 1030, cases 3788]
 134-01.b2_market-fall-rebound-wider-coins_1d: inconclusive (fit: exact) [main: 0.00267907; t of weighted mean, days as cases 1.50935; distinct market-fall days with a positive forecast 1807, bars with forecast > 0 measured 13793]
 134-01_market-fall-day-rebounds-next_1d: inconclusive (fit: exact) [main: 0.00267907; day-clustered t 1.50935; distinct market-fall days with forecast > 0 1807, cases (coin-bars with forecast > 0) 13793]
+134-02_held-up-coin-market-rebound_1d: no effect (fit: adapted) [main: -7.23966e-05; t of the mean of day-summed excess returns -0.0605015; distinct days with a case 1639, cases (coin-bars with forecast > 0) 6434]

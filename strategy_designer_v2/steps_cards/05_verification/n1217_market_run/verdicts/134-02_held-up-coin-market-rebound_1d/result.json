@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return (close[t+1]/close[t]-1 minus coin's mean daily return) on forecast>0 bars",
+    "value": -7.239656425356201e-05,
+    "statistic": {
+      "name": "t of the mean of day-summed excess returns",
+      "value": -0.06050152120615385
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (day-summed cases) and slope on forecast > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of next-day excess return on forecast",
+    "value": 0.00018666854905366313,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with a case": 1639,
+    "cases (coin-bars with forecast > 0)": 6434
+  },
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -0.061 (below 1), 1639 cases (30 needed).",
+  "reading": "The value is the mean excess return per case while t uses cases summed per UTC day, holding is each coin's mean 1-bar return over all its windows, the slope is a per-case OLS, and fewer than 100 distinct days is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.061 (below 1), 1639 cases (30 needed)",
+    "t_in_idea_direction": -0.06050152120615385,
+    "cases": 1639
+  }
+}

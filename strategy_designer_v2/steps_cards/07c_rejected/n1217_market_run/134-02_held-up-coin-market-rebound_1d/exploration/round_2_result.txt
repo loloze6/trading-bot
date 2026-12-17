@@ -1,0 +1,89 @@
+## corr r0 with mkt laglead
+lag    -0.079624
+same    0.674266
+lead   -0.054783
+
+## fc>0 vs heldup counts
+heldup  False  True 
+fc                  
+False    7549     86
+True        5   1737
+
+## fc>0 cases
+cases    1726.000000
+days      813.000000
+mean%       0.294515
+t           1.205411
+
+## alloc>0 cases
+cases    1511.000000
+days      720.000000
+mean%       0.232500
+t           0.902374
+
+## mktdown OLS x1 ~ mstd + ownstd
+            beta         t
+const  -0.001276 -0.595453
+mstd   -0.004854 -2.319899
+ownstd -0.000022 -0.010203
+
+## h1 by own std move x market sign
+                    cases   days     mean%         t
+oq        mk                                        
+(-99, -2] mktdown   400.0  167.0  0.922334  1.574027
+          mktup       3.0    3.0       NaN       NaN
+(-2, -1]  mktdown   792.0  363.0  1.151205  1.642720
+          mktup      69.0   61.0 -1.812735 -1.853994
+(-1, 0]   mktdown  1698.0  586.0 -0.065227 -0.244009
+          mktup     863.0  448.0 -0.155104 -0.512283
+(0, 1]    mktdown   358.0  241.0  0.373030  1.010877
+          mktup    2003.0  698.0 -0.432991 -1.956888
+(1, 2]    mktdown    66.0   62.0  0.534464  0.529446
+          mktup     864.0  482.0 -0.126556 -0.535030
+(2, 99]   mktdown    35.0   33.0 -0.419424 -0.313835
+          mktup     532.0  311.0  0.416599  0.875895
+
+## own fall<-1 & mktdown by trend
+         cases   days     mean%         t
+trend                                    
+choppy   292.0  166.0  1.693969  2.139904
+falling  400.0  198.0  0.352109  0.838165
+rising   435.0  205.0  1.502456  1.324617
+unknown   65.0   61.0 -0.128660 -0.128998
+
+## own fall<-1 & mktdown by agit
+          cases   days     mean%         t
+agit                                      
+agitated  317.0  170.0  1.389508  2.356679
+calm      369.0  224.0  0.197134  0.459742
+unknown   506.0  288.0  1.516742  1.535206
+
+## own fall<-1 & mktdown by year
+      cases  days     mean%         t
+year                                 
+2016   38.0  38.0 -0.040322 -0.058890
+2017   57.0  47.0  2.458087  2.116587
+2018  185.0  87.0  0.150429  0.206164
+2019  231.0  89.0 -0.024822 -0.037111
+2020  277.0  82.0  1.043572  1.357593
+2021  404.0  82.0  2.056793  1.474698
+
+## own fall<-1 & mktdown by coin
+         cases   days     mean%         t
+coin                                     
+ADAUSD   150.0  150.0  0.867594  1.883315
+ATOMUSD  104.0  104.0  1.301688  2.002317
+BCHUSD   204.0  204.0  0.240358  0.522685
+CRVUSD    41.0   41.0  1.190474  0.721700
+DOGEUSD   66.0   66.0  6.848253  1.139230
+DOTUSD    39.0   39.0 -0.295388 -0.245761
+FILUSD    27.0   27.0  2.169919  1.702743
+LTCUSD   276.0  276.0  0.651112  1.736829
+TRXUSD    56.0   56.0  0.447797  0.584588
+ZECUSD   229.0  229.0  0.932292  2.194501
+
+## own fall<-1 & mktup
+cases    72.000000
+days     64.000000
+mean%    -1.659705
+t        -1.763367

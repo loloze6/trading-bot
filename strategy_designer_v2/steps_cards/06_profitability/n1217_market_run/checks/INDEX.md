@@ -10,3 +10,4 @@
 134-01.b1_agitated-market-fall-rebounds_1d: not profitable enough [Sharpe 0.3005; Sharpe minus holding's Sharpe -0.5792; Calmar 0.08038]
 134-01.b2_market-fall-rebound-wider-coins_1d: not profitable enough [Sharpe 0.08608; Sharpe minus holding's Sharpe -0.6976; Calmar -0.0297]
 134-01_market-fall-day-rebounds-next_1d: not profitable enough [Sharpe 0.08608; Sharpe minus holding's Sharpe -0.6976; Calmar -0.0297]
+134-02_held-up-coin-market-rebound_1d: not profitable enough [Sharpe -0.386; Sharpe minus holding's Sharpe -1.17; Calmar -0.1201]
