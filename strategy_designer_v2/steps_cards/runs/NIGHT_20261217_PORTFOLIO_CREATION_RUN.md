@@ -1111,3 +1111,42 @@ only as new bets. **One rule, two parts, inseparable.**
 8. **Topic 74 / A38:** under C2, 6 of the premise-test strategies would enter (built today).
 9. **Not to adopt:** risk weightings (IV, ERC, HRP), a portfolio volatility target, cluster representatives, evidence
    bars on admission (each measured, each below at the operator's measure or within noise).
+
+## Iteration 27 (03:10 UTC): without the step-6 lookahead
+**The need, re-read.** A higher yearly return at the accepted fall on **years not used to choose**.
+**Step back.** Every test tonight (and since 2026-12-04) reads the register's kind (step 6 on the book's own research
+run) on the whole record. Checked now: the research records span 2018-2025 (169 of the 197 with a chart file) or
+2016-2026: **the kind has seen most of the years judged**, for today's rules and for C2 alike. C2's pool is defined by
+that verdict (paying, or failing the Calmar alone), so its gain could ride on it.
+**Test (fixed before).** Step 6's five checks recomputed at every walk-forward step on what the step may read: each
+book's **common record, windows 1..k** (its daily return, the mean over its coins of the day, on the days of the
+regime its idea names; holding the same coins; Sharpe above 0, above holding, above 0 with any window left out,
+Calmar above 0.75, trades at least 0.01 a day, a trade counted as each entry into a position). The pools: P_k (all
+five pass) and W_k (all pass, or all but the Calmar), among the 259 books with a common record; step 5 on the common
+record still whole. Four portfolios: P_k with brief order (the analog of today's rules), W_k with brief order, P_k
+with the largest independent set, W_k with the largest independent set (the analog of C2).
+**Expected outcomes:** O27a W_k + largest set first (beats P_k + brief order in most windows): C2's gain does not
+depend on the kind's lookahead; O27b not first: C2's gain may ride on the verdict read on the years judged, and C2's
+proof is weaker than stated. **Caveat of the analog:** step 6 is read on the 25 portfolio coins here, not on the
+book's research coins (the decision of 2026-12-02 not to ask step 6 on the common record stands; this is a test of
+lookahead only).
+**Numbers** (`iter27_wf_step6.py`, `iter27_output.txt`; walk-forward, one scale; means over the 24 steps: P_k 109
+books pass all five checks, W_k 112; admitted after rules 1-2: 92 and 93; held 13 to 15):
+| Pool (step 6 on the common record, windows 1..k) + rule 4 | held | 9-32 | Sharpe 9-32 | won vs P_k + brief | 9-18 | 19-32 |
+|---|---|---|---|---|---|---|
+| P_k + brief order (analog of today's) | 12.9 | +19.0 % | 1.19 | | +44.1 % | +14.7 % |
+| P_k + largest set | 14.1 | +19.8 % | 1.19 | 13 of 24 | +34.2 % | +15.6 % (10 of 14) |
+| W_k + brief order | 13.3 | +18.9 % | 1.20 | 15 of 24 | +44.1 % | +14.4 % |
+| W_k + largest set (analog of C2) | 14.6 | +19.8 % | 1.20 | 14 of 24 | +34.2 % | +15.5 % (9 of 14) |
+| *for reference, register kinds:* today's rules / C2 | 20.6 / 37.2 | +50.2 / +65.9 % | 1.68 / 1.78 | | | |
+On windows 1-18, step 6 on the common record fails the Calmar alone for 1 book (a rising half rarely fails it), so
+W_k and P_k barely differ: the A2 part of C2 cannot show in this analog.
+**Reading: O27b, and a larger finding with a confound.** With step 6 read only on the years before, **every portfolio
+falls to about +19 % at a 20 % fall** (from +50 to +66 %), and the four are within a point of each other: C2's
+structure keeps a small edge on 2022-2026 (10 of 14 windows for the largest set) and loses on 2018-2021. Two causes
+are mixed: (1) **the register's kind carries information from the years judged** (step 6 read on research records of
+2018-2025); (2) step 6 read on the 25 portfolio coins is a different, stricter filter (above holding on 25 coins: 89
+of 148 paying books pass on 1-18). This analog cannot tell them apart. If (1) dominates, **every out-of-sample figure
+of portfolio creation since 2026-12-04 (and tonight's) is inflated by the admission's lookahead, today's rules and
+C2 alike**, and C2's lead over today's is not shown free of it. Next: separate (1) from (2) by recomputing step 6 on
+the **research records themselves**, cut at each step's date.
