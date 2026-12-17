@@ -297,3 +297,38 @@ a simulated clock with its no-lookahead check, safety, orders), `test_live_krake
 passed after** (none skipped: `portfolios/v8_12coins` and the hourly files are present). No file under `live/` is
 changed; `live/portfolio.py` still refuses a strategy that needs a feed (the market's included) until the live side
 is built.
+
+---
+
+## Stage 6. The trial: one hand-written idea through `run_idea` (01:06 to 01:26 UTC)
+**Purpose and expected outcome (written before):** see every step accept an idea that reads the market, end to end;
+a few USD. Expected: step 3 writes a plan with a market component (not "untestable: another coin"), steps 4 to 7 run
+on it; what breaks in the layer is fixed, what breaks elsewhere reported.
+
+The idea (and its brief, `133_a-coin-ahead-of-the-market-stays-ahead`, written by hand for the trial): *"When a coin
+has risen more than the market (the average daily move of the other large coins) over the last 20 days, it keeps
+rising more than the market over the next 5 days, and a coin that has lagged the market keeps lagging."*
+```
+python3 strategy_designer_v2/steps_cards/orchestration/run_idea/helper/run_idea.py 133-01_coin-ahead-of-the-market-keeps-its-lead.md --run market_trial_run --python /home/user/venv/bin/python --brief 133_a-coin-ahead-of-the-market-stays-ahead.md
+```
+| Step | What happened | USD | Minutes |
+|---|---|---|---|
+| 3 | **plan** (fit adapted): `CoinAgainstMarketComponent` period 20 (weight 1), hold 5 days; `aux_feeds: ["market_return"]`; its category: price + macro and other markets / relative value between assets / **other assets at the same time** | 1.32 | 0.5 |
+| 4 | backtest on BTC, ETH, LTC, XMR, XRP, ZEC, folds A to D (the old data use: no `--data-use 2`) | 0 | 17.7 (beside two test suites: not a speed measure) |
+| 5 | inconclusive: slope t 1.20 (clustered by day), 3,419 cases on 617 days | 0.18 | 0.6 |
+| 6 | not profitable enough: Sharpe 0.22, minus holding's −0.33, Calmar 0.05 | 0 | 0.1 |
+| 7 | 7.b proposed `133-01.b1_lead-persists-wider-coin-set`; 7.g: no ideas (looked at leads over 3 to 60 days, regimes, coins, years); 7.a, c, d, e not run (their entry conditions) | 0.93 | 2.0 |
+**Reading: every step accepted the idea end to end; nothing broke in the layer or elsewhere.** Total 2.42 USD.
+The idea itself is not real on these coins (t 1.20); that is the research's answer, not the layer's.
+
+**Two findings for the operator (reported, not patched):**
+1. **A relative-value idea is tested as a bet on the coin.** The bot trades one coin; the market's own move stays in
+   the coin's returns. "The coin keeps beating the market" is tested as "the coin rises", which mixes the idea with the
+   market's direction. A test of the idea itself needs the coin traded against the market (long the coin, short the
+   market, or the forecast scored on the coin's return minus the market's). Not built; a topic for the operator.
+2. **Line 7.b's next idea names final coins** (LINK, UNI, SOL among 19 instruments) in a run without `--data-use 2`
+   (the old data use). A research run on the market should be started with `--data-use 2`.
+
+**Speed (measured after the trial):** the market cost about 2-4 s per daily window, three quarters of it the holdout
+guard parsing `campaign_data_policy.yaml` on each of the 25 coins' reads; it now parses it again only when the file
+changes (commit `311eb021a30`): **0.43 s per daily window, 3.7 s per hourly window** (4 months plus warm-up).
