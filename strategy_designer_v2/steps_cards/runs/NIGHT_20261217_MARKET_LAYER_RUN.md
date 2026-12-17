@@ -42,7 +42,13 @@ Branch `night20261217-market-layer`, from `d79b65ea1c1`. Plan: `NIGHT_20261217_R
   working branch.
 
 ### 4. The final suites on this branch's head
-FINAL_SUITES
+Head `7f29c2dff9e` (bot code; the record's commits after it change no code). Same venv, same commands as stage 4.
+| Suite | Before (base `d79b65ea1c1`) | After (head) |
+|---|---|---|
+| The bot's (`cd trading-bot && VENV -m pytest -q`) | 1,841 passed, 16 skipped (6 timeouts under load, passed alone) | **1,867 passed**, 16 skipped: 1,865 in the run + 2 D-146 fixtures that timed out at 30 s under load (the same two as at the base), 18 of 18 passed alone; = 1,841 + 26 new |
+| The live tests (inside the bot's) | 103 passed | the same 103 passed + 8 new (`test_live_market.py`) |
+| The cards' (`VENV -m pytest -q strategy_designer_v2/steps_cards --ignore=…/runs`) | 645 passed, 6 failed, 2 skipped | **651 passed** (+6 new), the **same 6 failed** (pre-existing, section 3), 2 skipped |
+| The v8 reruns (8 runs, 4 strategies, one hourly; 5 record files each) | | **40 of 40 files identical** with the base commit |
 
 ### 5. What I would not merge yet, plainly
 - **B, the live side, is not for the host yet:** merge the code if approved (it is inert for a portfolio that reads no
