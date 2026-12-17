@@ -1,0 +1,637 @@
+{
+  "core": {
+    "net_return_pct": -47.359,
+    "sharpe": -2.919,
+    "max_drawdown_pct": -47.498,
+    "trade_count": 1065,
+    "win_rate": 47.14,
+    "avg_trade_net_pnl": -0.445001,
+    "fees_paid": 80.517471,
+    "gross_pnl": -393.408683,
+    "net_pnl": -473.926154,
+    "cost_drag_pct": 20.4666,
+    "forecast_return_corr": 0.02366,
+    "forecast_return_corr_pvalue": 0.220273,
+    "forecast_return_corr_pvalue_block_adjusted": 0.810238,
+    "forecast_return_corr_n_eff": 106,
+    "forecast_return_corr_all_bars": 0.023157,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.806406,
+    "forecast_return_corr_all_bars_n_eff": 115,
+    "gap_skipped_pairs": 14,
+    "gap_skipped_pct": 0.4806,
+    "avg_trade_duration_bars": 13.57,
+    "sigma_bar_bps": 149.1827,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 13.0024,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 0.7028,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=0.0237, p=0.8102 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -83.4008,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -83.4008,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 8.3401,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.0237, p=0.8102 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 2914,
+      "avg_forecast": -0.100578,
+      "trade_count": 1065,
+      "total_net_pnl": -473.926153
+    }
+  },
+  "forecast_bins": {
+    "very_negative_lt_minus_15": {
+      "total_forecasts": 206,
+      "profitable_trades": 72,
+      "success_rate_pct": 34.95,
+      "total_net_pnl_usd": -271.4624,
+      "avg_pnl_per_trade_usd": -1.3178
+    },
+    "minus_15_to_minus_10": {
+      "total_forecasts": 103,
+      "profitable_trades": 47,
+      "success_rate_pct": 45.63,
+      "total_net_pnl_usd": -99.3821,
+      "avg_pnl_per_trade_usd": -0.9649
+    },
+    "minus_10_to_minus_5": {
+      "total_forecasts": 95,
+      "profitable_trades": 31,
+      "success_rate_pct": 32.63,
+      "total_net_pnl_usd": -173.3735,
+      "avg_pnl_per_trade_usd": -1.825
+    },
+    "minus_5_to_0": {
+      "total_forecasts": 32,
+      "profitable_trades": 20,
+      "success_rate_pct": 62.5,
+      "total_net_pnl_usd": -26.9598,
+      "avg_pnl_per_trade_usd": -0.8425
+    },
+    "0_to_5": {
+      "total_forecasts": 36,
+      "profitable_trades": 17,
+      "success_rate_pct": 47.22,
+      "total_net_pnl_usd": -20.3108,
+      "avg_pnl_per_trade_usd": -0.5642
+    },
+    "5_to_10": {
+      "total_forecasts": 129,
+      "profitable_trades": 68,
+      "success_rate_pct": 52.71,
+      "total_net_pnl_usd": -5.1255,
+      "avg_pnl_per_trade_usd": -0.0397
+    },
+    "10_to_15": {
+      "total_forecasts": 175,
+      "profitable_trades": 93,
+      "success_rate_pct": 53.14,
+      "total_net_pnl_usd": 12.9479,
+      "avg_pnl_per_trade_usd": 0.074
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 289,
+      "profitable_trades": 154,
+      "success_rate_pct": 53.29,
+      "total_net_pnl_usd": 109.7399,
+      "avg_pnl_per_trade_usd": 0.3797
+    }
+  },
+  "dynamic": {
+    "debug_info.components.quiet_rev.last_history_value": {
+      "unknown": {
+        "mean": -0.095361,
+        "std": 1.681794
+      }
+    },
+    "debug_info.components.quiet_rev.post_pipeline_value": {
+      "unknown": {
+        "mean": -0.100578,
+        "std": 11.02797
+      }
+    },
+    "debug_info.components.quiet_rev.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.quiet_rev.weighted_contribution": {
+      "unknown": {
+        "mean": -0.100578,
+        "std": 11.02797
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": 0.00050514,
+      "forward_return_std": 0.01489562,
+      "n_bars": 2913,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -51.2137,
+    "sharpe": -2.8323,
+    "sortino": -3.4137,
+    "exposure_pct": 99.5196,
+    "turnover": 192.787497,
+    "n_bars_total": 2914,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 68,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 52,
+    "events": [
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-06-30 11:00:00",
+        "previous_timestamp": "2024-06-30 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-02 08:00:00",
+        "previous_timestamp": "2024-07-02 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-02 23:00:00",
+        "previous_timestamp": "2024-07-02 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-06 20:00:00",
+        "previous_timestamp": "2024-07-06 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-07 19:00:00",
+        "previous_timestamp": "2024-07-07 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-10 10:00:00",
+        "previous_timestamp": "2024-07-10 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-11 07:00:00",
+        "previous_timestamp": "2024-07-11 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-12 13:00:00",
+        "previous_timestamp": "2024-07-12 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-13 10:00:00",
+        "previous_timestamp": "2024-07-13 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-14 04:00:00",
+        "previous_timestamp": "2024-07-14 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-14 12:00:00",
+        "previous_timestamp": "2024-07-14 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-14 14:00:00",
+        "previous_timestamp": "2024-07-14 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-14 17:00:00",
+        "previous_timestamp": "2024-07-14 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-14 20:00:00",
+        "previous_timestamp": "2024-07-14 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-15 05:00:00",
+        "previous_timestamp": "2024-07-15 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-17 07:00:00",
+        "previous_timestamp": "2024-07-17 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-17 18:00:00",
+        "previous_timestamp": "2024-07-17 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-17 23:00:00",
+        "previous_timestamp": "2024-07-17 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-19 00:00:00",
+        "previous_timestamp": "2024-07-18 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-19 12:00:00",
+        "previous_timestamp": "2024-07-19 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-20 11:00:00",
+        "previous_timestamp": "2024-07-20 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-20 15:00:00",
+        "previous_timestamp": "2024-07-20 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-20 17:00:00",
+        "previous_timestamp": "2024-07-20 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-21 04:00:00",
+        "previous_timestamp": "2024-07-21 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-21 15:00:00",
+        "previous_timestamp": "2024-07-21 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-22 05:00:00",
+        "previous_timestamp": "2024-07-22 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-22 11:00:00",
+        "previous_timestamp": "2024-07-22 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-23 05:00:00",
+        "previous_timestamp": "2024-07-23 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-25 06:00:00",
+        "previous_timestamp": "2024-07-25 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-25 14:00:00",
+        "previous_timestamp": "2024-07-25 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-26 06:00:00",
+        "previous_timestamp": "2024-07-26 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-26 23:00:00",
+        "previous_timestamp": "2024-07-26 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-28 04:00:00",
+        "previous_timestamp": "2024-07-28 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-29 22:00:00",
+        "previous_timestamp": "2024-07-29 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-30 04:00:00",
+        "previous_timestamp": "2024-07-30 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-30 06:00:00",
+        "previous_timestamp": "2024-07-30 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-07-31 05:00:00",
+        "previous_timestamp": "2024-07-31 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-08-18 09:00:00",
+        "previous_timestamp": "2024-08-18 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-09-01 11:00:00",
+        "previous_timestamp": "2024-09-01 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-09-17 22:00:00",
+        "previous_timestamp": "2024-09-17 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-09-18 03:00:00",
+        "previous_timestamp": "2024-09-18 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-09-27 05:00:00",
+        "previous_timestamp": "2024-09-27 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-10-07 05:00:00",
+        "previous_timestamp": "2024-10-07 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-10-13 05:00:00",
+        "previous_timestamp": "2024-10-13 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-10-16 10:00:00",
+        "previous_timestamp": "2024-10-16 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-10-25 14:00:00",
+        "previous_timestamp": "2024-10-25 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-10-28 07:00:00",
+        "previous_timestamp": "2024-10-28 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-10-28 10:00:00",
+        "previous_timestamp": "2024-10-28 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-11-02 05:00:00",
+        "previous_timestamp": "2024-11-02 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-11-02 22:00:00",
+        "previous_timestamp": "2024-11-02 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-11-05 09:00:00",
+        "previous_timestamp": "2024-11-05 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "CRVUSD",
+        "timestamp": "2024-11-05 22:00:00",
+        "previous_timestamp": "2024-11-05 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
