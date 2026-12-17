@@ -1150,3 +1150,40 @@ of 148 paying books pass on 1-18). This analog cannot tell them apart. If (1) do
 of portfolio creation since 2026-12-04 (and tonight's) is inflated by the admission's lookahead, today's rules and
 C2 alike**, and C2's lead over today's is not shown free of it. Next: separate (1) from (2) by recomputing step 6 on
 the **research records themselves**, cut at each step's date.
+
+## Iteration 28 (03:16 UTC): step 6 on the research records, cut at each step's date
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** Iteration 27 mixed two causes. Holding the data source fixed (the research records step 6 reads) and
+cutting only the dates separates them.
+**Test (fixed before).** For the 197 books whose research record has a chart file: step 6's five checks recomputed on
+the research record **up to the last day of common window k** (the book's coins and windows, the days of its regime,
+holding its coins from their daily files; a trade = an entry into a position). Kinds at step k: paying_k (all pass),
+A2_k (all but the Calmar). Four portfolios on that same universe of 197: today's rules and C2 with the register's
+kinds (whole record), and with the kinds at step k. Step 5 on the common record stays whole.
+**Expected outcomes:** O28a with the kinds at step k, both portfolios stay near their register-kind level and C2 stays
+above today's: the lookahead was small and C2's lead is real; O28b both fall a great deal (as in iteration 27): the
+register's kind carries the years judged, every figure since 2026-12-04 is inflated, and C2's lead must be read on the
+kinds at step k; O28c C2 falls and today's does not: C2's lead rode on the lookahead.
+**Numbers** (`iter28_wf_step6_research.py`, `iter28_output.txt`; the 197 books with a research chart file; walk-forward,
+one scale; means over the 24 steps: paying_k 81, A2_k 57, of which 53 of paying_k are register-paying):
+| Portfolio | held | 9-32 | Sharpe 9-32 | C2 won vs today (luck) | 9-18 | 19-32 |
+|---|---|---|---|---|---|---|
+| today's rules, register kinds (whole record) | 19.2 | +61.0 % | 1.85 | | +162.7 % | +33.2 % |
+| C2, register kinds | 33.2 | +65.7 % | 1.76 | 13 of 24 (42 %) | +138.3 % (5 of 10) | +32.0 % (6 of 14) |
+| **today's rules, kinds at step k (no lookahead)** | 19.2 | **+41.4 %** | 1.56 | | +103.2 % | +22.6 % |
+| **C2, kinds at step k (no lookahead)** | 26.4 | **+48.4 %** | **1.85** | **15 of 24 (15 %)** | +140.4 % (8 of 10, 5.5 %) | +29.2 % (10 of 14, 9 %) |
+**Reading: O28b for the level, O28a for the order.**
+- **The register's kind carries the years judged.** Read only on the past, step 6 lowers today's rules by 19.6 points
+  and C2 by 17.3 over 2018-2026, with the data source unchanged (the research records): iteration 27's fall was mostly
+  this lookahead, not the 25 coins. **Every out-of-sample figure of portfolio creation since 2026-12-04, tonight's
+  included, is inflated by about 17-20 points at a 20 % fall.** Live is not affected the same way (the live years come
+  after the verdicts), but the honest expectation of a version is the lower level.
+- **C2's lead survives without the lookahead:** +7.0 points, 15 of 24 windows (luck 15 %), the Sharpe 1.85 against
+  1.56, better on both sub-periods (8 of 10, luck 5.5 %; 10 of 14, luck 9 %).
+- **C2's lead depends on the universe:** on these 197 books with the register's kinds it is +4.7 points (13 of 24),
+  against +15.7 on the 259 (iteration 20): today's rules gain from the 62 books removed (+61.0 % here against +50.2 %).
+  Same sign everywhere, size from +5 to +16 points.
+**Step back.** The proof of C2 is now: the same sign in every test (walk-forward on two universes, with and without the
+lookahead; three of four splits), the Sharpe higher in nearly all, the windows evidence from luck 1 % to 42 %. It is a
+rule with a reason that does at least as well and usually better; it is not a large, certain gain. And a larger
+correction comes out of the night for every portfolio figure: the admission's lookahead.
