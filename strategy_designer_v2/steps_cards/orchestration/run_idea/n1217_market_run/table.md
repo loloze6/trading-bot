@@ -5,20 +5,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | Idea | Parent | Step 3 | Step 5 | Step 6 | Judge | Unseen dates | Step 7: ideas proposed | USD | Minutes |
 |---|---|---|---|---|---|---|---|---|---|
 | 133-01_lag-market-day-rebounds | - | plan | no effect (+0.77) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.c1_lag-rebounds-next-day, 133-01.c2_market-day-gives-back | 0.82 | 14.4 |
+| 133-02_outrun-market-day-falls-back | - | plan | no effect (-0.81) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1_market-down-day-rebounds | 0.67 | 14.2 |
 
 ## Consumption
-1 ideas, 0.82 USD, 14.4 minutes in all.
+2 ideas, 1.49 USD, 28.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.09 | 0.4 |
-| step4_backtest | 0.00 | 12.1 |
-| step5_verdict | 0.18 | 0.5 |
-| step6_check | 0.00 | 0.1 |
-| chart_files | 0.00 | 0.0 |
+| step3_plan | 0.18 | 0.7 |
+| step4_backtest | 0.00 | 24.2 |
+| step5_verdict | 0.35 | 1.0 |
+| step6_check | 0.00 | 0.2 |
+| chart_files | 0.00 | 0.1 |
 | step7_7.g | 0.00 | 0.0 |
 | step7_7.b | 0.00 | 0.0 |
 | step7_7.e | 0.00 | 0.0 |
 | step7_7.d | 0.00 | 0.0 |
 | step7_7.a | 0.00 | 0.0 |
-| step7_7.c | 0.56 | 1.2 |
+| step7_7.c | 0.96 | 2.4 |

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9998452611218569,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean short-side 3-bar return minus the coin's mean 3-bar return",
+    "value": -0.0028495011794216767,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": -0.8067469102763754
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of drift-removed 3-bar return on forecast (> 0)",
+    "value": -0.0005691373769249594,
+    "passed": false
+  },
+  "counts": {
+    "cases": 4185,
+    "distinct days": 1167
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.807 (below 1), 4185 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window) with forecast < 0 and a close 3 bars later in the same window, drift is the coin's mean 3-bar return on that grid over all its windows, the t is the weighted mean over a day-clustered standard error (weighted deviations summed per UTC day), the slope regresses the unsigned drift-removed return on the forecast, and a shortfall of the minimum counts is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.807 (below 1), 4185 cases (30 needed)",
+    "t_in_idea_direction": -0.8067469102763754,
+    "cases": 4185
+  }
+}
