@@ -15,19 +15,20 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c1.d1.b2_lag-on-market-down-days | 133-01.c1.d1_rising-market-lag-rebounds-next-day | plan | inconclusive (+1.39) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.d1.b2.b1_lag-reversal-more-coins; 7.g: 133-01.c1.d1.b2.g1_agitated-market-down-lag-rebound | 1.04 | 13.1 |
 | 134-01_market-fall-day-rebounds-next | - | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 134-01.b1_agitated-market-fall-rebounds, 134-01.b2_market-fall-rebound-wider-coins; 7.g: 134-01.g1_agitated-bear-market-fall-rebound | 1.44 | 14.9 |
 | 134-01.b1_agitated-market-fall-rebounds | 134-01_market-fall-day-rebounds-next | plan | no effect (+0.75) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 134-01.b1.c1_calm-market-fall-continues, 134-01.b1.c2_falling-agitated-fall-rebounds; 7.g: 134-01.b1.g1_choppy-market-fall-two-day-rebound, 134-01.b1.g2_falling-agitated-market-fall-rebound | 1.24 | 13.3 |
+| 134-01.b2_market-fall-rebound-wider-coins | 134-01_market-fall-day-rebounds-next | plan | inconclusive (+1.51) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 134-01.b2.b1_agitated-market-fall-next-day-rebound; 7.g: no ideas: I looked at the market's and the coin's own moves, the coin's move against the market, regimes, weekday, volatility, year, 1-, 3- and 5-day horizons and the book's extreme days, and no pattern reaches t 2. The strongest, the agitated-regime and deepest-fall rebounds at t 1.7 to 1.9, are variants of the tested idea that do not stand out over that many angles. | 1.03 | 14.5 |
 
 ## Consumption
-11 ideas, 15.10 USD, 159.2 minutes in all.
+12 ideas, 16.13 USD, 173.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.59 | 5.4 |
-| step4_backtest | 0.00 | 122.3 |
-| step5_verdict | 2.22 | 6.6 |
-| step6_check | 0.00 | 0.9 |
+| step3_plan | 3.69 | 5.8 |
+| step4_backtest | 0.00 | 133.9 |
+| step5_verdict | 2.41 | 7.3 |
+| step6_check | 0.00 | 1.0 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 3.80 | 9.9 |
-| step7_7.b | 2.04 | 4.9 |
+| step7_7.g | 4.18 | 10.7 |
+| step7_7.b | 2.42 | 5.8 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.59 | 1.5 |
 | step7_7.a | 0.00 | 0.1 |

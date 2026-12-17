@@ -1,15 +1,15 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 17.73 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 18.76 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 134-01.b2_market-fall-rebound-wider-coins | 7.b | 3 | 0.2235 | 0.0559 | candidate |
-| 2 | 134-02_held-up-coin-market-rebound | 7.g discovery | 2 | 0.1556 | 0.0519 | candidate |
-| 3 | 134-03_agitated-market-fall-rebounds | 7.g discovery | 2 | 0.1556 | 0.0519 | candidate |
-| 4 | 134-04_falling-market-fall-rebounds | 7.g discovery | 2 | 0.1556 | 0.0519 | candidate |
-| 5 | 133-01.c1.d1.b1.b1_lag-on-market-down-days | 7.b | 4 | 0.2235 | 0.0447 | candidate |
-| 6 | 133-01.c1.d1.b2.b1_lag-reversal-more-coins | 7.b | 4 | 0.2235 | 0.0447 | candidate |
+| 1 | 134-02_held-up-coin-market-rebound | 7.g discovery | 2 | 0.1556 | 0.0519 | candidate |
+| 2 | 134-03_agitated-market-fall-rebounds | 7.g discovery | 2 | 0.1556 | 0.0519 | candidate |
+| 3 | 134-04_falling-market-fall-rebounds | 7.g discovery | 2 | 0.1556 | 0.0519 | candidate |
+| 4 | 133-01.c1.d1.b1.b1_lag-on-market-down-days | 7.b | 4 | 0.2235 | 0.0447 | candidate |
+| 5 | 133-01.c1.d1.b2.b1_lag-reversal-more-coins | 7.b | 4 | 0.2235 | 0.0447 | candidate |
+| 6 | 134-01.b2.b1_agitated-market-fall-next-day-rebound | 7.b | 4 | 0.2235 | 0.0447 | candidate |
 | 7 | 133-01.c1.d1.g1_agitated-market-lag-rebounds | 7.g | 3 | 0.1268 | 0.0317 | candidate |
 | 8 | 134-01.g1_agitated-bear-market-fall-rebound | 7.g | 3 | 0.1268 | 0.0317 | candidate |
 | 9 | 133-01.c1.d1.g2_agitated-down-day-overshoot-rebounds | 7.g | 3 | 0.1268 | 0.0317 | candidate |
@@ -36,6 +36,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 133-01.c1_lag-rebounds-next-day | 7.c | 1 | 0.0606 | 0.0303 | tested: step 5 confirmed (+2.53); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-04.g1_rank-collapse-keeps-falling | 7.g | 1 | 0.1268 | 0.0634 | tested: step 5 no effect (+0.41); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 134-01.b1_agitated-market-fall-rebounds | 7.b | 3 | 0.2235 | 0.0559 | tested: step 5 no effect (+0.75); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 134-01.b2_market-fall-rebound-wider-coins | 7.b | 3 | 0.2235 | 0.0559 | tested: step 5 inconclusive (+1.51); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-01.c1.d1_rising-market-lag-rebounds-next-day | 7.d | 2 | 0.2836 | 0.0945 | tested: step 5 inconclusive (+1.51); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-01.c1.d1.b1_market-lag-rebound-more-coins | 7.b | 3 | 0.2235 | 0.0559 | tested: step 5 inconclusive (+1.51); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-01.c1.d1.b2_lag-on-market-down-days | 7.b | 3 | 0.2235 | 0.0559 | tested: step 5 inconclusive (+1.39); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |

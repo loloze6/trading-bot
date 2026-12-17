@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return, forecast > 0, pooled over coins",
+    "value": 0.002679066871755755,
+    "statistic": {
+      "name": "t of weighted mean, days as cases",
+      "value": 1.5093499090207756
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 (and top-minus-bottom third > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess, top third of forecasts minus bottom third (t by day)",
+    "value": 0.003884204786483848,
+    "passed": true,
+    "t_by_day": 1.7359660454519101
+  },
+  "counts": {
+    "distinct market-fall days with a positive forecast": 1807,
+    "bars with forecast > 0 measured": 13793
+  },
+  "decided_by": "The day-clustered t lies between -2 and 2.",
+  "reading": "Situation = raw market_fall log move < 0 with forecast > 0; the main t sums each day's forecast-weighted deviations into one case (cluster-by-day t of the weighted mean); thirds are pooled forecast terciles (top: forecast >= 2/3 quantile, bottom: <= 1/3 quantile), unweighted means, with t a Welch t on per-day means of each third; the 100-day minimum counts distinct UTC days holding a measured bar with forecast > 0, and a shortfall is reported as not observable.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.509 (not below 1), 1807 cases (30 needed)",
+    "t_in_idea_direction": 1.5093499090207756,
+    "cases": 1807
+  }
+}

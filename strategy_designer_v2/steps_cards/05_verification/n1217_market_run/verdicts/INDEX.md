@@ -8,4 +8,5 @@
 133-04.g1_rank-collapse-keeps-falling_1d: no effect (fit: exact) [main: 0.00142624; t of the mean, cases of the same day summed 0.407545; cases 1245, distinct days 1114]
 133-04_rank-jump-day-falls-back_1d: no effect (fit: exact) [main: 0.00085985; t of the mean (cases of one day summed) 0.507878; cases 7515, distinct days carrying cases 2944]
 134-01.b1_agitated-market-fall-rebounds_1d: no effect (fit: exact) [main: 0.00214537; t of the weighted mean, cases summed per day 0.751302; distinct days with forecast > 0 1030, cases 3788]
+134-01.b2_market-fall-rebound-wider-coins_1d: inconclusive (fit: exact) [main: 0.00267907; t of weighted mean, days as cases 1.50935; distinct market-fall days with a positive forecast 1807, bars with forecast > 0 measured 13793]
 134-01_market-fall-day-rebounds-next_1d: inconclusive (fit: exact) [main: 0.00267907; day-clustered t 1.50935; distinct market-fall days with forecast > 0 1807, cases (coin-bars with forecast > 0) 13793]
