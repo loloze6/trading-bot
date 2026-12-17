@@ -1249,6 +1249,26 @@ today's brief order and far above today's spread. In the honest frame the robust
 with rule 5.
 **(The session stopped here at about 04:00 UTC on the account's usage limit; resumed 07:16 UTC, to 10:00 UTC.)**
 
+## Iteration 37 (07:28 UTC): the admission's lookahead made solid; v8 and today's rules, stored against honest
+**Asked by the designer (03:16 and 07:15 UTC):** which other verdicts the rules read on all years, how many points they
+explain, consistency with the protections the cards have, one table for v8 and today's rules, C2 without the lookahead
+on an older list.
+**What the inputs are, checked in the cards and the code:**
+| Input | Read on | In tonight's tests |
+|---|---|---|
+| rule 1's placement (10 % of days held) | the record's days | windows 1..k (walk-forward) since iteration 2 |
+| rule 2's box t (not shown to lose) | the record's days | windows 1..k since iteration 2 |
+| rule 4's correlation | the record's days | windows 1..k since iteration 2 |
+| step 6's verdict ("pays alone"; A2 = Calmar alone) | the research record, folds A-D = **2018-2025** (`common/explore_and_check.md`) | whole until iteration 27; **at step k** since iteration 28 (honest frame) |
+| step 5's verdict on the common record | the 25 coins, all 32 windows | **whole** (its measure is each idea's own `measure.py` on the window files, which are not on this machine: cannot be recomputed here) |
+| step 5's verdict on the research record (every register book has it) | folds A-D, 2018-2025 | **whole**: it defines the universe (cannot be removed) |
+| the ideas themselves | step 7 explored folds B and C (2018-2021) | **seen**: irreducible |
+**Hypotheses (before the numbers).** H37a: if the 17-20 points are the verdict's lookahead, the honest and the
+lookahead figures agree on the dates no verdict saw (2026: windows 31-32, `common/unseen_dates.md`) and differ on
+2018-2025. H37b: step 5's common-record filter weighs little (removing it changes the honest figure by a few points),
+which bounds what its lookahead can add. H37c (the older list, a check none of tonight's choices has seen): on v8's
+era (v8's 122 candidates and A2's books, all made before v8), C2 beats today's rules in the honest frame.
+
 ---
 # Summary (03:50 UTC)
 
