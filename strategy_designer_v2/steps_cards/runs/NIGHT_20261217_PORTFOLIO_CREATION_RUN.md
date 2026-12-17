@@ -464,3 +464,43 @@ recent volatility does not lead its falls reliably on these records.
 version is rebuilt on all the records so far and runs forward. The standard test of an allocation rule as it is used
 is **walk-forward**: rebuild on windows 1..k, run window k+1, for every k. It also answers the condition left on ERC
 (estimated on mixed years, as in live). Next.
+
+## Iteration 10 (00:42 UTC): walk-forward, the rules as a version is built
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** The splits fix the rules on one block of years; production rebuilds a version on all the records so
+far and runs it forward. Word: *years not used to choose*, read as production reads it.
+**Hypothesis.** The verdicts of iterations 5 to 8 hold walk-forward: rule 5 above equal weights; K-medoid and N4 about
+T; ERC (read on all past years, mixed regimes) at or above rule 5 (its condition from iteration 8).
+**Test (fixed before the numbers).** For k = 8 to 31: every rule input read on windows 1..k (boxes, box t,
+correlations, bets, covariances), the weights fixed, window k+1 run. The out-of-sample series is windows 9 to 32
+joined (about 8 years). Rules: T (today's, brief order), K-medoid, N4, EQ (T's books at equal weights), IV and ERC
+(T's books), and 20 random orders of rule 4 for T's spread. Judged: the yearly return at a 20 % fall on windows 9-32,
+on 9-18 and on 19-32; windows won against T; Sharpe.
+**Expected outcomes:** O10a the verdicts hold (rule 5 > EQ; K-medoid, N4 inside T's random spread; IV/ERC within
+noise or below); O10b ERC above T and above T's random spread, windows clearly above half: then ERC's condition is met
+and it is proposed; O10c something else.
+**Numbers** (`iter10_walk_forward.py`, `iter10_output.txt`; 24 steps, 99 to 118 books admitted, T 17 to 27 books;
+yearly at a 20 % fall on the out-of-sample windows; windows won against T):
+| Rule | 9-32 (8 years) | 9-18 | 19-32 | Sharpe 9-32 | won vs T: 9-32 / 9-18 / 19-32 |
+|---|---|---|---|---|---|
+| T (rule 4 brief order, rule 5) | +50.2 % (35th pct of random orders) | +143.1 % (85th) | +22.6 % (45th) | 1.68 | |
+| rule 4's 20 random orders, 10 / 50 / 90 % | +43.9 / +50.7 / +62.3 % | +103.3 / +119.9 / +155.6 % | +19.0 / +22.8 / +28.8 % | | |
+| EQ (T's books) | +41.3 % | +129.1 % | +22.7 % | 1.58 | 14 / 3 of 10 / 12 of 14 |
+| **IV (T's books)** | **+52.1 %** | **+186.8 %** | **+32.8 %** | **1.79** | 16 of 24 / **9 of 10 / 13 of 14** |
+| ERC (T's books) | +50.7 % | +144.9 % | +32.2 % | 1.84 | 12 / 5 / 8 |
+| N4 (no rule 4) | +38.1 % (5th pct) | +64.8 % (0th) | +22.7 % (50th) | 1.43 | 8 / 1 / 6 |
+| K-medoid | +46.1 % (15th) | +86.8 % (**0th**) | +24.6 % (60th) | 1.63 | 7 / 2 / 6 |
+**Reading.**
+- **Rule 5 against equal weights holds walk-forward** (+50.2 % against +41.3 %; on 2022-2026 equal).
+- **Keeping one strategy per related set carries walk-forward:** N4 is at the 5th percentile of rule 4's orders (0th on
+  9-18). Rule 4's purpose (one bet, one place) is justified when the rule is rebuilt on fewer years; the halves hid it.
+- **K-medoid fails on 9-18 (0th percentile).** Its choice, "the member most correlated with the others", has a reason
+  I had not seen: the member most like all the others is the one most like **the market** (the long in the market
+  most days correlates with every long). It picks the most exposed version of each bet. To check (next), but K-medoid
+  is withdrawn as the order-free replacement.
+- **IV is above T on both sub-periods walk-forward** (9 of 10 and 13 of 14 windows; Sharpe 1.79 against 1.68), the
+  production-like test, after winning 2 of the 4 splits and losing 2. ERC: higher Sharpe, the same return at the fall.
+  One walk-forward path is one draw of the set: to be paired over the orders before any reading (next).
+**Step back.** The walk-forward test is the one that reads "years not used to choose" as production does: from now on
+it is the main test, the four splits the robustness check. Next: IV, ERC and EQ paired against rule 5 over 21
+walk-forward paths (brief + 20 random orders); the medoid's exposure; K-split walk-forward.
