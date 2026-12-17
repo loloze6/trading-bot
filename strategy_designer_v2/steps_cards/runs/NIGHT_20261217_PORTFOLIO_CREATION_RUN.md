@@ -711,3 +711,38 @@ enter mostly as **new bets** (C1 holds 36.8 strategies against about 21) rather 
 **Step back.** C1 is the night's first rule that beats today's out of sample with a reason. Before proposing it: (1)
 its standing against today's 101 orders on the four splits (the night plan's bar: most windows, luck <= 5 %, return
 at the fall above), (2) the mechanism (how many new bets, of which kind), (3) what it would hold today.
+
+## Iteration 16 (01:42 UTC): C1 on the four splits against today's orders; the mechanism; what it would hold today
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** C1 beats today's rules walk-forward. Word: *years not used to choose*, on the splits too, against
+today's rules exactly and against their spread; and *which strategies*: what C1 adds.
+**Hypotheses.** H16a: on each split C1 is above the median of today's 101 orders and beats today's brief order in most
+windows. H16b (mechanism): most of C1's extra strategies are new bets (unrelated, on the estimation windows, to every
+strategy today's rules hold), and many of them do not pay alone.
+**Expected outcomes:** O16a H16a on 4 of 4 splits (with iteration 15: proposed); O16b on 3 of 4: proposed with that
+split named as its risk; O16c on 2 or fewer: not proposed.
+**Numbers** (`iter16_splits.py`, `iter16_output.txt`; yearly at a 20 % fall on the windows judged):
+| Split | today brief | today's 100 orders 10 / 50 / 90 % | **C1** | percentile | windows won vs today brief (luck) | vs the 100 orders, pooled | Sharpe today / C1 | books today / C1 (paying / only confirmed) | C1's new bets (only confirmed) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1-18 → 19-32 | +21.0 % | +18.5 / +23.0 / +28.8 % | **+29.1 %** | 90th | **10 of 14 (9 %)** | 941 of 1,400 (67 %) | 1.03 / 1.14 | 19 / 36 (20 / 16) | 22 (10) |
+| 19-32 → 1-18 | +87.1 % | +57.1 / +70.7 / +90.7 % | +69.9 % | 47th | 7 of 18 (88 %) | 863 of 1,800 (48 %) | 2.33 / 2.53 | 18 / 35 (22 / 13) | 17 (8) |
+| odd → even | +38.1 % | +28.7 / +35.1 / +41.1 % | +38.2 % | 75th | 8 of 16 | 957 of 1,600 (60 %) | 1.72 / 1.85 | 15 / 32 (16 / 16) | 19 (10) |
+| even → odd | +54.5 % | +55.3 / +64.4 / +76.5 % | +71.3 % | 75th | **13 of 16 (1.1 %)** | 925 of 1,600 (58 %) | 1.67 / 1.89 | 22 / 33 (22 / 11) | 19 (4) |
+**What C1 would hold if built today** (all 32 windows, as a version is built; `iter16_c1_today.py`,
+`iter16_c1_today_books.csv`): 32 strategies (18 paying alone, 14 only confirmed; 17 long, 13 both sides, 2 short), 11
+of v24's 18 among them; the choppy-agitated-long place goes to 076-02.b1 (0.25) instead of 077-01.b1 (topic 74: refused
+by brief order). Of topic 74's premise-test strategies, 6 are held (031-01.g1.g1.g2, 076-02.b1, 031-01.g1.d1, 017-01.g2,
+one 011-01.b2, 026-03.d3), 9 admitted but related to a held one, 9 not admitted. In sample (descriptive only): +59.2 %
+at a 20 % fall against v24's +54.8 %, Sharpe 2.09 against 1.94, worst fall 8.0 % against 8.6 %.
+**Reading: O16b.** C1 is above the median of today's orders on 3 of 4 splits (75th to 90th) and at it on the fourth
+(19-32 → 1-18, where today's brief order is itself at its 89th percentile); its Sharpe is higher on all four; against
+the 100 orders it wins 58 to 67 % of the windows on three splits, 48 % on the fourth. **H16b holds:** about half of C1's
+strategies are new bets (17 to 22 unrelated to every strategy today's rules hold), and of those 4 to 10 do not pay
+alone. The mechanism is what the business reason said: more distinct bets.
+**Against the night plan's bar** ("beats today's on windows 19-32 chosen on 1-18: most windows, luck <= 5 %, return
+at the fall above"): return above (+29.1 % against +21.0 %), most windows (10 of 14), **luck 9 %, above the 5 % bar**.
+On the live-like test (walk-forward 2018-2026, one scale): 18 of 24 windows, luck 1.1 %. Met on the main test, not
+quite on the split the plan named.
+**Step back.** C1 is a candidate with a reason, a standard mechanism and out-of-sample support, with one split at the
+median. Its risks to measure before proposing: (1) is the gain the degree's or the tie-break's (strength, key)?
+(2) how much of its result rests on a few strategies? (3) the number of distinct bets the pool holds (the ceiling).
