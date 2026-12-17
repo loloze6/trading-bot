@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side excess 3-bar fall per case",
+    "value": 0.001426240716796483,
+    "statistic": {
+      "name": "t of the mean, cases of the same day summed",
+      "value": 0.40754505113595624
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: mean < 0 with t <= -2; at least 30 cases over at least 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess fall, split at median |forecast|",
+    "value": -0.009003574308628453,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1245,
+    "distinct days": 1114
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2 (or not computable), meeting neither confirm nor reject. No effect (common/verdicts.md): t in the idea's direction +0.408 (below 1), 1245 cases (30 needed).",
+  "reading": "A case is the first bar in each 3-bar grid cell (positions 0,3,6,... of each window) where the short forecast rises by at least 2 points from its lowest short level since the last such rise (from 0 after flat or long), cases with no 3-bar forward close in the window are dropped, the drift is the coin's mean non-overlapping 3-bar return over all its windows, the t uses day-clustered deviations with a J/(J-1) correction, and the upper half is |forecast| strictly above the median.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.408 (below 1), 1245 cases (30 needed)",
+    "t_in_idea_direction": 0.40754505113595624,
+    "cases": 1245
+  }
+}
