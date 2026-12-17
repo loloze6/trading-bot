@@ -192,7 +192,8 @@ their funding before 2025-12-10 is a low-quality proxy. The research coins of th
 good; LTC poor.
 
 **Proofs** (CLAUDE.md, shared code):
-1. **Same files** (`proof_same_files.py`, result `proof.json`, run on stage D (`b696186`) and again on stage D + series 2 (`2a34cb0`), the same result): 4 v8 strategies that read no feed (077-01 1d BTC,
+1. **Same files** (`proof_same_files.py`, result `proof.json`; run after each series: `b696186`, `2a34cb0`, `cfbc599`,
+   `4ee43b4`, `6d96fff`, and on the final state (closing section), the same result each time): 4 v8 strategies that read no feed (077-01 1d BTC,
    031-01 1d ETH, 018-05 1h ADA, 092-01 4h XRP), 2 windows each (2021-01, 2023-01), run by step 4's exact call in the
    base tree (`7955da6`: session 3's layer, before my change) and in mine: **every file identical** (12 to 13 per case:
    bars, trades, metrics, forecasts, configs) except the named ones: `manifest.json` (`git_sha`, `created_utc`,
@@ -202,17 +203,18 @@ good; LTC poor.
 2. **A strategy reading funding** (`reads_funding_1d.json`: `FundingRateComponent` `period` 7, standardised): before,
    refused (`FeedRequirementError`: the feed was dropped); after, it runs: 120 daily bars per window, a funding value
    on every bar, 40 and 36 trades (a test config: its return means nothing).
-3. **The tests**, counted before (the base tree, `7955da6`) and after (stage D, `b696186`):
+3. **The tests**, counted before (the base tree, `7955da6`) and after stage D (`b696186`); the final state's counts are
+   in the closing section:
    | Suite | Before | After | Difference |
    |---|---|---|---|
    | the bot (`cd trading-bot && VENV -m pytest -q`) | 1 failed, 1,857 passed, 16 skipped | 1 failed, 1,863 passed, 16 skipped | +6 passed: the 5 new tests and the new component spec; the 1 failure is the same test in both (`test_no_generic_timedelta_warning`: `pd.Timedelta` in session 3's `data/market.py`, lines 143, 174, 209; not this session's) |
    | the cards (`VENV -m pytest -q --continue-on-collection-errors strategy_designer_v2/steps_cards`) | 6 failed, 653 passed, 2 errors | 7 failed, 652 passed, 2 errors | +1 failure: `reasoning/information/helper/test_catalogue.py` pinned the old rule ("the feed funding_rate is dropped"); its assertion now reads the new rule (a Binance funding file is not read for its venue) and passes. The 6 others and the 2 collection errors (`runs/reasoning_e2e/*_test.py`, scripts named like tests) are the same before and after |
    The 6 failures before and after (`test_pinned`, `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2) are not touched by this session's files (they fail in the base tree too).
-5. **Step 4 end to end** (`04_backtest/helper/run_backtest.py` on a plan with the funding config, BTC, ETH, ADA, folds A
+4. **Step 4 end to end** (`04_backtest/helper/run_backtest.py` on a plan with the funding config, BTC, ETH, ADA, folds A
    to D): BTC and ETH run 17 of 24 windows, the 7 before 2020 are "not run: the dates were not fetched (run the data
    tool)"; ADA 17 of 24 (7 before its price data). Found by this run and fixed: the message named the price tools;
    a fetcher now names its own data tool (`BaseFetcher.data_tool`, `coverage.check(..., tool)`; tested).
-4. **The component** (`components/builds/FundingRateComponent/answer.md`): standard checks passed; real data 41 coins
+5. **The component** (`components/builds/FundingRateComponent/answer.md`): standard checks passed; real data 41 coins
    (no final coin), 82,241 daily bars, 0 without a value once warm, 3 settings; the old class and the new give the same
    output at the default; the new setting changes it.
 
