@@ -1,9 +1,10 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-23:50 UTC. Done: (a) the review card `common/extra_series.md` (2059b552f82), reported; (b) the live design, card
-section 5 (this commit). Running: a live probe of Kraken's funding around 00:00 UTC (`data_mechanism/live_probe/`).
-Next: report (b); (c) the list of the 33 series; (d) funding, trade count, then the next.
+23:55 UTC. Done: (a) the review card `common/extra_series.md` (2059b552f82), reported; (b) the live design, card
+section 5 (54a64e3f2ba), reported; (c) the list in `common/data_map.md` (this commit). Running: live probes of Kraken's
+funding and Kraken spot's trade count around 00:00 UTC (`data_mechanism/live_probe/`). Next: (d) funding and trade
+count written up (history, quality measured: `funding_quality.py`, `trade_count_quality.py`), then #3 Wikipedia views.
 
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -65,3 +66,14 @@ every row recorded in `session_NN/feeds/` under the data tool's file name (with 
 as its feed file. Proofs: a push-path test, backtest mode Test 2, mock P1, paper. **A condition found:** v8's longest
 warm-up (962 days) is longer than Kraken's rolling year of funding: the live warm-up needs `local_data`'s file kept up
 to date on the host (the data map's improvement 4).
+
+## Stage (c): the list (23:50 to 23:55)
+Written in `common/data_map.md`, "The list, series by series" (it replaces the ranking of 2026-12-17: one place). **The
+rule, written before ranking:** point in time; live from a reachable host; per coin (20+ of 24) before market-wide;
+full choose years on the median live coin; effort. **The order:** 1 funding, 2 trade count (both built, 1 full choose
+year each), 3 Wikipedia views (S), 4 Coinbase premium (M), 5 Kraken spot trades with side (L), 6 the perpetual's day
+(built, check years only), ...; market-wide after (S&P/VIX 14, Fear and Greed 16, DVOL 18); blocked (Binance's API,
+social, unlocks) and not point in time (Coin Metrics, TVL) last. Measured for it (`series_history.py`,
+`series_history.json`): first dates per live coin of funding (median 2020-07; Kraken's own from 2025-12-10 on 24 of
+24, 10 missing hours each) and of the trade count (median 2020-03 to 2020-08; 0 rows without a count on 24 of 24, 1d
+and 1h). Session D's findings are folded in when the designer passes them.
