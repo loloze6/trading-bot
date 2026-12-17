@@ -1,0 +1,161 @@
+# Night of 2026-12-18, session B: the market layer reworked (the run's own coins, raw)
+
+Branch `night20261218-market-raw`, from `night20261217-market-layer` (`6be27ad047c`). Brief:
+`runs/night_20261218/prompts/00_common.md` and `B_market_raw.md` (working branch `ccr-6624e33e-aakrpv`). Times in UTC.
+
+## State (updated at each stage; read first when resumed)
+- **Done:** stage 1 (the picture), stage 2 (the design) written. Commit: see `git log` (this paragraph's commit).
+- **Running:** nothing.
+- **Next:** stage 3, the build (the list carried to the engine; the other coins' raw columns as one feed family; the
+  components rewritten; the old three feeds removed).
+- Venv: `/home/user/venv` (made this session from `trading-bot/requirements.txt`).
+
+## The need (re-read at each stage)
+**Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
+years not used to choose.**
+
+**This session's own need:** a component receives the RAW data of the coins of its run's own list (each coin's close
+and volume; the whole candle if it costs little), in backtest and live alike, and does the aggregation itself; live
+fetches no coin it does not already trade.
+
+The operator (verbatim): "Ah so it is reading pre-aggregated data. I would have prefer the component to have raw data
+of the market (coin in used in the backtest/live traded list of coin) - at least the close / volume for each coin, even
+better of all ohlcv. And then make the aggregation into the component itself. It would have allowed much more
+flexibility. [...] If we woudl focus on traded coins only, we could avoid the "now also fetches the other market coins,
+13 more calls an hour" because the bot already fetches the closed candles of its own coins." On the bot: "it should be a
+layer correctly designed in the backtest bot itself (! This part is used everywhere, even in live so ask agent to be
+careful on implem and keeping standardization, clean and structure we have in current code)". On live: "we do not need
+watched paper run - look at live trading steps we did for current bot version (baxktest on server, mock, etc..) we just
+need to do the same".
+
+**Outcomes expected (written before):** (a) built and proven: strategies that read nothing give the same files; the
+old three values reproduced by components from the raw data; live without another fetch; then the four market research
+runs; (b) designed, the build larger than a night: the design for the operator, the backtest side built if sound in
+itself; (c) a blocker: named.
+
+---
+
+## Stage 1. The picture: how a single-coin backtest can know its run's list (23:35-23:50)
+
+The engine runs **one coin per call**; today no call knows the other coins of its run. Every research and record path
+goes through **one function**, step 4's `protocol()`:
+| Case | Its list | Where the list lives today | How the engine is called |
+|---|---|---|---|
+| A research run (step 4, `run_idea`, `--data-use 2`) | the run's 12 drawn coins (`data_use.json`, `research_coins`) | `04_backtest/helper/run_backtest.py` `main()`: `symbols` (l. 333), from the plan's `data-instruments`, `--coins` or `--data-use` | `parts()` → `protocol(python, symbol, bar, folds)` builds `{'symbols': [symbol], ...}` (l. 127-140) → `run_protocol.py` (`trading-bot/backtest/`) → `core/launcher.run_backtest(config, symbol, ...)` once per window |
+| The unseen test (`orchestration/unseen_test`) | the plan's coins, or its unseen coins (`--coins`) | the same `main()` (it calls step 4's helper) | the same |
+| A common record (step 9, `orchestration/common_record`) | the 25 portfolio coins (`coins.portfolio_group()`) | `common_record.record_one` → `backtest(plan, python, dest, windows, coin_list)` (l. 96) | `rb.protocol(python, syms[c], bar, None, windows)` per coin, `rb.run_part` |
+| A final test (step 12, `orchestration/combine/helper/final_test.py`) | the final coins (`coins.FINAL`) | `run_book` → `common_record.backtest(..., coin_list)` | the same as the common record |
+| The live portfolio (`trading-bot/live/`) | its coins (`portfolio.json`, `coins`; `live/portfolio.py` `Portfolio.coins`) | `live/portfolio_run.py` `Start` (one `Slot` per strategy × coin), `live/portfolio_paper.py` (fetches each coin's closed candles every hour) | `live/instance.py`: one `DataManager(mode="live")` per instance; backtest mode (`live/proof/portfolio_proof.py`) calls `run_backtest` per instance |
+
+The wrapper (`run_protocol.py` `main`, l. 2565, 2748) loops `for symbol in protocol["symbols"]: for window in
+windows: run_backtest(...)`; `run_backtest` (`core/launcher.py` l. 583) builds a `BacktestEngine([symbol], ...)`;
+`BacktestEngine.load_data` (`core/backtester.py` l. 262) registers only the feeds a component declares
+(`consumes_feeds` → `required_feeds`, D-146). The night before's market feeds got their coins from
+`config/market.yaml` (the 25 portfolio coins), not from the run.
+
+**Findings:**
+1. The list exists in every case at the caller (step 4's `symbols`, the common record's and final test's `coin_list`,
+   the portfolio's `coins`), and one function builds every research call (`run_backtest.py` `protocol()`): carrying the
+   list is one field of the protocol (`coin_list`), passed by the wrapper to `run_backtest`, then to the engine, then
+   to the feed's factory. Live: the portfolio's coins, already in the `Start` and the paper loop.
+2. Live already holds the closed candles of every coin of its list (it trades them): no fetch is needed.
+3. The bot's one mechanism for other data is the aux feed (registry, four declarations, the causality guard); a feed
+   is one column per name; the whale feeds show the precedent "one fetcher, several columns".
+4. A component sees the strategy's buffer as a frame (`RollingBuffer`, columnar for float columns): columns per other
+   coin are read as arrays, no new interface. Components do not know the run's bar (`SubStrategyComponent`).
+
+---
+
+## Stage 2. The design (before code; 23:50-00:10)
+
+### The business definition first (for `common/`: `run_coins.md`)
+**The market of a run is the coins of the run's own list: the coins the run trades.** A strategy on one coin reads its
+coin's own bars, as today, and the bars of the other coins of its run's list, each coin as it traded, raw.
+| Run | Its list (its market) |
+|---|---|
+| a research run | its drawn coins (12 with `--data-use 2`) |
+| a common record | the 25 portfolio coins |
+| a final test | the final coins (7 today) |
+| the live portfolio | the portfolio's coins (12 for v8, 24 if the next version trades them) |
+**Consequences, named plainly:** (1) a measure of the market must hold for any list size (12, 25, 7, 24): a share, an
+average or a rank, never a count or a sum over coins; (2) on a short list a result is noisier (an average over 7 coins
+moves more than over 25), and the same idea gives other numbers on another list: a run's result is about its list;
+(3) the market of a research run and of the live portfolio are not the same coins: an idea found on 12 drawn coins is
+tested again on the 25 (common record) and the final coins, as every idea is.
+
+### What a component receives
+Per other coin of the list, at the run's bar: **its candle (open, high, low, close, volume)** if the measure below shows
+it costs little over close and volume, else close and volume. In columns `other_<field>_<k>` (`other_close_1`,
+`other_volume_1`, ...), k = the coin's place among the other coins in the list's order: **a component reads all k
+together and never knows a coin's name**; the run's manifest says which coin each k is (audit). The traded coin's own
+bars stay the strategy's own row (`close`, `volume`...): the market of a bar is the coin's own row plus the others.
+- One shared helper reads them as a matrix (bars × coins) for a component: `other_coins(data, "close")`.
+- A coin with no bar at a bar (not listed yet, in its first 90 days: `data_use.md`'s rule "never used: thin, erratic
+  prices"; an hour without a trade; its file ended; days outside its file's coverage): its columns are empty (NaN)
+  there. The component decides what an empty value means (the components below: the coin does not count).
+
+### Options compared
+| | A. One feed family, columns per other coin (recommended) | B. One feed, a packed value per bar | C. The DataManager replays the other coins as symbols |
+|---|---|---|---|
+| What | `other_coins` declared once in the registry (window BAR, delay 0, agg last, fill none); at load it expands to one registered column per other coin and field, one fetcher behind them (the whale precedent) | one column holding an array per bar | each other coin a symbol of the engine; a new strategy method returns them |
+| Gain | the bot's one mechanism, its causality guard per column; float columns: the buffer stays columnar; visible in `bars.csv` | one name | the most general |
+| Effort | the list carried (5 small changes), a family expansion in `load_data`, one fetcher | the buffer, `bars.csv` and the guard handle objects: several shared changes | the replay loop, `TradingBot`, live instances: several nights |
+| Risk | low: new code runs only for a strategy declaring `other_coins`; cost grows with the list (measured below) | high: the buffer's columnar path falls back for every bar | high: the hot path of every strategy |
+**Recommended: A.**
+
+### The night before's shared change (a feed on the run's bar, `BAR`): kept
+It is exactly what the raw columns need (a row stamped T holds the bar T of the other coins, window one bar); it is
+kept and used by the family. What changes in `load_data`: a feed declared as a family receives the run's list
+(`coin_list`) and is registered column by column. A strategy that declares no feed is untouched (D-146, unchanged).
+
+### The list carried (shared code, each change a pass-through)
+`run_backtest.py` `protocol(..., coin_list)` → the protocol's `coin_list` → `run_protocol.py` →
+`launcher.run_backtest(..., coin_list=)` → `BacktestEngine(..., coin_list=)` → the family's factory. A strategy that
+reads `other_coins` with no list given is refused (fail loud: a market of one coin would be silent). The traded coin
+need not be in the list: the other coins are the list minus the traded coin.
+
+### Time alignment
+A row stamped T (a bar's start, on the epoch grid as `CandleBuilder`) holds each other coin's bar T, built from its
+file at the largest file bar dividing the run's bar, by `CandleBuilder` (the price's own path, its coverage and holdout
+seal guards): closed by T + bar, the close of the traded coin's bar T. Attached by the feed path (delay 0, window one
+bar, backward join, the causality guard refuses a row whose bar ends after the traded bar's close). A coin's bar at an
+instant where the traded coin has no bar is not seen (the strategy decides on the traded coin's bars only). Hourly and
+daily: each from the files of its own bar, as the price. Warm-up: the family is read over the same span as the price
+(warm-up included).
+
+### What a component measures from them (the three old values, now components)
+A coin's move over a bar = log(close at this row / its close at the previous row), both present; else the coin does
+not count at this row. The market's move = the average move of the coins counted (the traded coin and the others);
+the coin's rank = the share of the other counted coins whose move is below the coin's (a tie half). **Where this
+differs from the night before (named, counted in stage 4):** the old market measured each coin's move from its own
+previous bar (up to 30 days back after a hole) and counted a coin from its 91st day on the traded coin too; the new one
+measures every coin over the traded coin's own bar (the same span for all: the rank compares like with like), and a
+coin with a hole at either row does not count there. Identical wherever no coin of the list has a hole at the row or
+the row before.
+
+### Live
+The list is the portfolio's coins; their closed candles are already fetched every hour (`fetch_completed_candles`)
+and recorded (`candles/<COIN>.csv`). An instance whose strategy reads `other_coins` is given the other coins' rows
+built by the **same function** from those candles, pushed once the bar has ended (the night before's `push_feed_rows`,
+kept). The extra fetch of the market's coins is removed. **A late candle of another coin:** the hour's decision is not
+delayed; the instance sees that coin's columns empty at that bar (as a hole in the backtest: the coin does not count
+at that row and the next); the backtest, made later, has the bar: the one difference, written in
+`02_market_data.md`. A late candle of the traded coin: unchanged (no decision that hour).
+
+### Removed (obsolete)
+`config/market.yaml`, `data/market.py`'s aggregation (`market_columns`, `moves`, the market's definition),
+`MarketFetcher`, the three feeds `market_return`, `market_coins`, `coin_rank`, the live extra fetch, the cards' test
+`common/test_market_coins.py`; their rows in `data_available.md` and the catalogue become the new ones.
+
+### Why this can't leak (the note)
+A row stamped T holds each other coin's bar T, read from its file by the price's own path (coverage, holdout seal
+guards) and built by `CandleBuilder`: closed by T + bar, when the strategy decides on its own bar T. Whether a coin has
+a value at T depends only on its file (its first day before T, its bar at T). The list is fixed before the run by its
+caller (drawn, the portfolio group, the final group, the portfolio). The feed path's causality guard refuses a row
+whose bar would end after the traded bar's close. Tested: cutting the other coins' files after a day changes no value
+and no decision before it.
+
+### The measure of the cost (stage 3, before the field set is fixed)
+A daily and an hourly window of a strategy reading the 24 other coins: time and memory with close and volume, and
+with the whole candle; `bars.csv` size. Decision rule (written before): the whole candle if it costs less than a
+quarter more time and memory than close and volume.
