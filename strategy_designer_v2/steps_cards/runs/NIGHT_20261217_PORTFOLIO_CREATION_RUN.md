@@ -16,6 +16,17 @@ timeline impacts portfolio creation that makes no sense".
 The business question (topic 74): which strategies, with which weights, make the portfolio's return at the accepted
 fall highest on years not used to choose them?
 
+## The result in brief (the Summary at the end has the tables)
+1. **Every portfolio figure is inflated by the admission's lookahead:** step 6's "pays alone" is read on 2018-2025 and
+   the tests judged those years. Removed, the return at a 20 % fall falls by about 17-20 points (today's rules +61.0 %
+   → +41.4 %; on v8's list +50.9 % → +33.6 %). Expect live about +35 to +40 % at a 20 % fall, not +55 to +68 %.
+2. **Recommended: C2 + ERC.** Admit on step 6 without its Calmar check; rule 4 holds the largest set of strategies no
+   two of which are the same bet (order-free); weights by equal risk contribution. Honest walk-forward 2018-2026:
+   +68.3 % against +41.4 % (20 of 24 windows), above today's spread on every tie-break, on two universes and an older
+   list. Risks: found by search (~90 variants), below today's on 2026 (8 months), a large change to the live set.
+3. Today's rules: "one strategy per bet", the boxes and step 6 carry; brief order has no reason and was lucky; the
+   v14 → v18 drop was the records' rerun plus 028-04.
+
 ## The frame of every measure (`frame.py`)
 - **Pool:** v24's candidates (148 register books of kind `paying` with a common record); where a rule widens it, the 111
   of kind `confirmed` with a common record are added (259).
@@ -1458,7 +1469,7 @@ and that pick is the 17-20 points (iteration 40).
 **Two sentences for the operator:** the portfolio earns more at the accepted fall when it holds as many really distinct
 bets as possible, each carrying the same share of the risk. Today's rules refuse real bets whose own fall is too deep
 for a strategy run alone, and keep whichever version of a bet was found first.
-**Why both parts change together** (iterations 26, 29, 38, 39): each alone is at today's level or below, with rule 5
+**Why the parts change together** (iterations 26, 29, 38, 39): each alone is at today's level or below, with rule 5
 and with ERC (with ERC: rule 4 alone +34.4 %, the admission alone +39.8 %, today's set +42.5 %, both +68.3 %). By name
 (iteration 38): with the order of discovery, the extra
 books enter as older, weaker versions of bets already held (011-01, 026-03, 026-04, 030-03, 031-01 variants replace
