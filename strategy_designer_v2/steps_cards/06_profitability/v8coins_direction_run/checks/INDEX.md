@@ -3,6 +3,8 @@
 133-02_close-pinned-near-fall-low_1d: not profitable enough [Sharpe -0.2483; Sharpe minus holding's Sharpe -0.8974; Calmar -0.121]
 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins_1d: not profitable enough [Sharpe 0.5351; Sharpe minus holding's Sharpe 0.5474; Calmar 0.2093]
 134-01.g1.b1.b2_falling-calm-failed-rebound-slide_1d: not profitable enough [Sharpe 0.3657; Sharpe minus holding's Sharpe 0.378; Calmar 0.1234]
+134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: not profitable enough [Sharpe 0.3995; Sharpe minus holding's Sharpe 0.4118; Calmar 0.1748]
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: not profitable enough [Sharpe 0.2319; Sharpe minus holding's Sharpe 0.1823; Calmar 0.06971]
+134-01.g1.g1_calm-downtrend-failed-rebound-slide_1d: not profitable enough [Sharpe 0.3995; Sharpe minus holding's Sharpe 0.4118; Calmar 0.1748]
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: not profitable enough [Sharpe 0.2319; Sharpe minus holding's Sharpe 0.1823; Calmar 0.06971]
 134-01_calm-failed-rebound-slide_1d: not profitable enough [Sharpe 0.2319; Sharpe minus holding's Sharpe 0.1823; Calmar 0.06971]

@@ -12,21 +12,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01.g1.b1_calm-failed-rebound-more-coins | 134-01.g1_calm-sharp-fall-recovery-shortfall | plan | inconclusive (+1.97) | not profitable enough (failed: Calmar) | reduces the cause (+1.19 in the window, +0.95 outside, confirmed outside) | - | 7.b: 134-01.g1.b1.b1_calm-failed-rebound-all-coins, 134-01.g1.b1.b2_falling-calm-failed-rebound-slide; 7.g: 134-01.g1.b1.g1_falling-calm-weak-rebound-slide | 1.19 | 14.9 |
 | 134-01.g1.b1.b2_falling-calm-failed-rebound-slide | 134-01.g1.b1_calm-failed-rebound-more-coins | plan | inconclusive (+2.00) | not profitable enough (failed: Calmar) | reduces the cause (+1.55 in the window, +1.88 outside, confirmed outside) | - | 7.b: 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins; 7.g: 134-01.g1.b1.b2.g1_calm-failed-rebound-any-trend | 0.98 | 14.1 |
 | 134-01.g1.b1.b2.b1_failed-rebound-slide-more-coins | 134-01.g1.b1.b2_falling-calm-failed-rebound-slide | plan | inconclusive (+1.94) | not profitable enough (failed: Calmar) | reduces the cause (+4.69 in the window, +1.88 outside, confirmed outside) | - | 7.b: 134-01.g1.b1.b2.b1.b1_failed-rebound-all-coins; 7.g: 134-01.g1.b1.b2.b1.g1_calm-sharp-fall-continues, 134-01.g1.b1.b2.b1.g2_calm-sharp-fall-ten-days | 1.19 | 15.0 |
+| 134-01.g1.g1_calm-downtrend-failed-rebound-slide | 134-01.g1_calm-sharp-fall-recovery-shortfall | plan | no effect (+0.39) | not profitable enough (failed: Calmar) | reduces the cause (+0.67 in the window, +6.31 outside, confirmed outside) | - | 7.c: 134-01.g1.g1.c1_raw-slide-after-sharp-fall; 7.g: 134-01.g1.g1.g1_calm-sharp-fall-slide-continues | 1.24 | 15.2 |
+| 134-01.g1.b1.g1_falling-calm-weak-rebound-slide | 134-01.g1.b1_calm-failed-rebound-more-coins | plan | confirmed (+2.66) | not profitable enough (failed: Calmar) | reduces the cause (+0.67 in the window, +6.31 outside, confirmed outside) | - | 7.d: 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.26 | 15.3 |
 
 ## Consumption
-8 ideas, 10.19 USD, 115.0 minutes in all.
+10 ideas, 12.70 USD, 145.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.28 | 5.8 |
-| step4_backtest | 0.00 | 86.8 |
-| step5_verdict | 1.67 | 5.7 |
-| step6_check | 0.00 | 0.2 |
-| chart_files | 0.00 | 0.1 |
-| judge | 0.00 | 1.5 |
-| step7_7.g | 3.23 | 7.8 |
-| step7_7.d | 0.00 | 0.1 |
+| step3_plan | 2.51 | 6.9 |
+| step4_backtest | 0.00 | 109.0 |
+| step5_verdict | 2.11 | 7.3 |
+| step6_check | 0.00 | 0.3 |
+| chart_files | 0.00 | 0.2 |
+| judge | 0.00 | 1.9 |
+| step7_7.g | 4.15 | 10.2 |
+| step7_7.d | 0.45 | 1.3 |
 | step7_7.a | 0.35 | 0.7 |
 | step7_7.b | 1.28 | 3.2 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.c | 1.38 | 3.0 |
+| step7_7.c | 1.85 | 4.3 |
+| similarity_check | 0.00 | 0.1 |
