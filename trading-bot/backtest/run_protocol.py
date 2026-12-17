@@ -2614,6 +2614,11 @@ def main():
         print(f"[cost-override] {args.cost_model_override}: fee={commission_bps} bps; "
               f"slippage_bps={cost_override.get('slippage_bps', 'cost_model.json')}")
     _override_kw = {"cost_model_override": cost_override} if cost_override is not None else {}
+    # 2026-12-17: funding as a cost (the engine's model_funding), asked by the protocol's top-level
+    # "model_funding": true (written by venue_resolver when cost_model.yaml's perp.funding.modeled is true).
+    # Absent or false: nothing below changes.
+    if protocol.get("model_funding"):
+        _override_kw = {**_override_kw, "model_funding": True}
     # Protocol-level timeframe (default "1h" preserves exact prior behavior —
     # run_backtest's own interval_seconds=None default falls back identically
     # to the pre-existing global-config-derived interval).
