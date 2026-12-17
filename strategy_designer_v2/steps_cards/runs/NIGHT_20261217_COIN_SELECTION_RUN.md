@@ -569,20 +569,7 @@ percentile under 0.35, luck at or under 1 %; (c) **the ranking's selection**: th
 0.5 while the 9 replay coins (its first) sit low. Also read: the gap in Sharpe against the tested coins on the same
 days; volume's rank correlation with v8's Sharpe across all coins (iteration 2's finding, on coins not used to find it).
 
-## Every rule tried (judged 2022-01 to 2026-08 on the pool's coins; Sharpe / yearly return at a 20 % fall; the present choice, the 19 tested non-final coins: 1.34 / 28.1 % with window reviews, 1.39 / 29.8 % with yearly reviews)
-| # | Rule (chosen on data before each review) | Coins | Result | Luck (random lists of its size) | Across its band? | Verdict |
-|---|---|---|---|---|---|---|
-| 1 | top half by past Sharpe after costs, yearly | 2 to 14 | 1.27 / 26.9 % | 15 % / 18 % | not run | below the present choice (1.39 / 29.8 % yearly) |
-| 3 | most market-like half, pool 28, window review | 6 to 14 | 1.24 / 30.0 % | 12 % / 4.2 % | no (⅔: 25.7 %, ⅓: 20.8 %) | a setting |
-| 3 | most market-like ⅔, tested coins | 8 to 13 | 1.35 / 32.8 % | 31 % / 8.8 % | no (½: 27.9 %, ⅓: 13.5 %) | a setting |
-| 6 | screens (entry and exit, or entry only) on follow, cost, follow and cost; at p 10, 25, 40 of the present coins | 6 to 21 | 20.4 to 29.0 % (one cell 33.4 %) | 0 to 40 % | no screen | none |
-| 6 | screen on volume (shown only: found on the judge part) | 12 to 20 | 26.1 to 28.4 % | 1 to 9 % | level, not above | none |
-| 9 | the universe rule point in time (liquid, 3 years old) | 6 to 23 | 1.45 / 30.5 % | 1.3 % | no (2 years: 26.5 to 28.2 %); carried by 2022 alone | a setting |
-| 10 | traded once Y years old (alone) | 10 to 23 | 24.1 to 33.4 % | 2 to 5 % | no | none |
-| 11 | tilt on follow (every coin kept) | 19 / 28 | 27.5 to 27.9 % (tested) | 55 to 63 % | flat | none |
-| 11 | tilt away from costly coins | 19 / 28 | 21.6 to 26.9 % | 80 to 87 % | loses | none |
-| 13 | the ranking, as built / enhanced, pool 28 / inside the tested coins | 5 to 11 | 10.2 to 22.2 % | 61 to 93 % (below chance) | loses | remove |
-| 5 | random lists (reference): 7 / 11 / 15 tested coins | | 23.3 / 26.0 / 27.4 % | | | more coins pay |
+(The table of every rule tried, first written here at 00:50, is kept up to date at the end of this record.)
 
 ### Iteration 18: a list fixed with windows 1-18, judged unchanged on 19-32 (`iter18_fixed_split.py`)
 **Step back.** Every rule so far was reviewed at each window start. The night plan's simplest design is a list fixed
@@ -839,7 +826,7 @@ liquidity show it too. But **volume is not a stable predictor across coins**: it
 iteration 24: the lean's gain is BTC and ETH, not a slope of market size. The 18 venue coins (engine running) will
 give the decisive count for the universe boundary.
 
-## Recommendation (provisional, 02:15 UTC; final after iteration 16's 18 venue coins)
+## Recommendation (provisional, 02:15 UTC; superseded by the final recommendation at the end)
 **1. Which coins (the list): the research universe, all of it, nothing outside it, no ranking.** The live bot trades
 every coin of `common/coins.md`'s universe (a Kraken USD market, liquid enough, testable on half the check-half windows,
 with a perpetual) that has a common record and a measured cost, minus the operator's risk exclusions; the list is
@@ -944,3 +931,108 @@ choice on this frame (daily books) 1.37 / 30.5 %; all eligible 1.04 / 19.4 %):
 is a real filter on coins mostly never used.** Below the present choice by 2.5 to 3.3 points: it still admits 3 to 8
 outside coins (liquid for a year, yet weaker) and leaves out 3 tested coins in 2022-23 (then thinner on Kraken). The
 present choice adds what the liquidity test lacks: a long enough tested history (the universe's testability rule).
+
+## Every rule tried (one table; judged 2022-01 to 2026-08, walk-forward, one scale; Sharpe / yearly return at a 20 % fall; the present choice, the 19 tested non-final coins: 1.34 / 28.1 % with window reviews, 1.39 / 29.8 % with yearly reviews, 1.27 / 26.1 % after funding)
+| It. | Rule (chosen on data before each review) | Coins | Result | Luck (random lists or weights) | Across its band? | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | top half by past Sharpe after costs, yearly | 6 to 14 | 1.27 / 26.9 % | 15 % / 18 % | not run | below the present choice |
+| 3 | most market-like share (⅔, ½, ⅓), pool 28 or tested, window or yearly | 4 to 19 | 13.5 to 32.8 % | 4 to 95 % | no | none |
+| 5 | random lists of k tested coins (reference) | 7 / 11 / 15 / 19 | 23.3 / 26.0 / 27.4 / 28.1 % | | | more coins pay |
+| 6 | screens on follow, cost, both (entry and exit, or entry only), p 10 / 25 / 40 | 6 to 21 | 20.4 to 29.0 % (one cell 33.4 %) | 0 to 40 % | no | none |
+| 6 | screen on volume (shown only) | 12 to 20 | 26.1 to 28.4 % | 1 to 9 % | level | none |
+| 9 | the universe rule point in time (liquid, Y years old) | 6 to 23 | 26.5 to 32.5 % (30.5 % at the coins.md setting) | 1 to 7 % | no (2 years below); carried by 2022 | a setting |
+| 10 | traded once Y years old | 10 to 23 | 24.1 to 33.4 % | 2 to 5 % | no | none |
+| 11 | tilt on follow; tilt away from costly coins | 19 / 28 | 27.5 to 27.9 %; 21.6 to 26.9 % | 35 to 87 % | flat; loses | none |
+| 13 | the ranking (as built or enhanced; pool 28 or inside the tested coins), cut at its score's peak | 5 to 11 | 10.2 to 22.2 % | 61 to 93 % (below chance) | loses | **remove** |
+| 17 | the universe's liquidity test alone, point in time, 32 coins (daily books) | 18 to 24 | 27.2 to 28.0 % (present 30.5 % there) | 0 to 3 % | below the present choice | none |
+| 18 | a list fixed at 2022-01 (better half by follow, past, cost, volume, calm, age) | 6 | 26.9 to 46.4 % (volume 46.4 %, past 43.7 %) | 3.5 to 41 % | not run | a sign |
+| 19 | the most traded share (⅓, ½, ⅔), window or yearly | 3 to 19 | 25.9 to 65.8 % | 0 to 72 % | no (only ⅓) | a setting |
+| 20 | the N most traded, N 3 to 14 | 3 to 14 | 62.9 / 42.4 / 61.7 / 46.9 / 39.4 % (N 3, 4, 5, 6, 8); 26 to 28.5 % from 10 | 0 to 3 % (N 3 to 8) | yes for N 3 to 8 | **BTC and ETH** (it. 24) |
+| 21 | the same after funding | 3 to 12 | 54.6 % (N 5) against 26.1 % | 0 to 4 % | yes for N 3 to 8 | as above |
+| 22 / 23 | lean toward the most traded, every coin kept: rank^1 / ^2 / ^3, square root of value, value | 19 / 26 | 34.4 / 41.2 / 47.4 / 45.1 / 49.6 %; after funding 31.2 to 44.6 %; all years 62.0 to 80.9 % against 50.3 % | 0 to 4 % (paired 0.3 to 1.3 %) | **yes** (judge frame, all years and judge part) | **BTC and ETH alone** (it. 24: without them −0.5 to −0.9 points) |
+| 7, 14, 16 | coins outside the universe (not a rule: the boundary's test) | 32 | percentile 0.22 among tested coins after costs | 0 % | both parts | the boundary holds |
+
+## Reading of the night (07:30 UTC)
+Outcome (b) of the night's plan for a coin rule in the strict sense, with one candidate of the money's spread that
+does beat the present choice. Word by word:
+- **which coins:** the research universe. 32 coins outside it, of three origins (the ranking's picks, coins left out
+  for liquidity, the venue's other perpetuals), earn less for v8 than the tested coins on the same days, on both parts
+  (iterations 7, 14, 16). Inside it, no trait known in advance separates the coins (iterations 2, 3, 6, 10, 11, 12, 15),
+  except BTC and ETH.
+- **a rule:** every cut, screen and tilt by a trait was tried (the table); none beats the present choice across its
+  band, except the lean toward the most traded coins, whose gain is BTC and ETH alone.
+- **earns the most / for its risk:** more coins of the universe pay (0.2 to 0.4 point a year per coin at 19,
+  iteration 5); outside coins lower the result whatever the screen.
+- **after costs:** costs separate coins four times less than v8's results do (iteration 4); leaning away from costly
+  coins loses (iteration 11); funding (stage 1) costs the large coins most and changes no ranking of the rules.
+- **live:** the 5 final coins of the live list are not read; rounding at the account and live fills are not measured.
+
+## Final recommendation
+**1. The list: every coin of the research universe that qualifies, nothing outside it, no ranking, no cut.**
+*Rule:* the live bot trades every coin that passes `common/coins.md`'s universe rule (a Kraken USD market; liquid,
+100,000 USD a day over 12 months; testable on half the check-half windows; a perpetual on the venue) and has a common
+record and a measured cost, minus the operator's risk exclusions; reviewed with the universe, at each final draw.
+*Business reason:* v8's strategies are generic for mature, liquid markets: inside the universe the coins are alike for
+v8 (three quarters of their spread is luck, iteration 15), so each coin's main value is diversification; outside it,
+in thinner, younger or less market-led markets, v8 earns less (32 coins, luck under 0.01 %).
+*Proof against the present choice:* it is the present choice stated as a rule (the 24 today; BAT and MANA would join
+once the 2026-11-28 rule is applied, with their records and measured costs; MANA earned like a tested coin, BAT less).
+It does **not** beat the present choice; it makes it standard and tells future coins where the boundary is.
+*Risks:* the universe's liquidity is measured on the 12 months before the draw (in the backtest years, some hindsight:
+iteration 17 point in time admits weaker coins); its testability rule makes young coins wait.
+
+**2. The ranking (topic 71): remove it as a chooser of coins; keep its measured costs and its hard filters as
+readings.** Point in time its lists earn less than random lists of the same size in all four variants (iteration 13);
+its diversification term rewards the coins v8 earns least on (iteration 4: rank against market-following +0.68), its
+cost term is too small to matter, and the luck explanation is ruled out (iteration 16).
+
+**3. How many coins:** as many universe coins as qualify (iteration 5: the return at a 20 % fall still rises at 19
+coins, by 0.2 to 0.4 point a year per coin); never an outside coin to make up the number.
+
+**4. The candidate that beats the present choice, for the judge (`change.md`) and the operator, as a sizing, not a
+coin rule: lean each coin's money toward the largest markets.** Weight = (rank of the coin's Kraken traded value over
+the 365 days before each 4-month review)^2, averaging 1, every coin kept (the coin factor times this lean).
+*Numbers (19 tested coins, 2022-01 to 2026-08, walk-forward, one scale):* 41.2 % a year at a 20 % fall against 28.1 %
+(Sharpe 1.56 against 1.34), worst fall 9.7 % against 12.1 %; after funding 36.9 % against 26.1 %; paired luck 0.6 %;
+in the judge's frame higher on all years (72.8 % against 50.3 %) and on the judge part, at every setting of its band
+(rank^1: 34.4 %, rank^3: 47.4 %).
+*Its evidence is two coins:* without BTC and ETH the lean does nothing (iteration 24). BTC and ETH have been v8's best
+coins every year since 2019, inside the strategies' selection folds and after them (2026: 1.34 against −0.30 for the
+other tested coins, iteration 26), spread over 8 to 11 of the 14 books, and from 2022 mostly on the short side
+(iteration 25). The other selection coins (LTC, XRP, ZEC, XMR) do not show it, so it is not the strategies' selection.
+*Business reason (plausible, not proven):* BTC and ETH are the market's two reference assets (the deepest books, the
+institutional money and the funds built on them); a trend in them is the market's trend, and their falls are orderly
+enough for v8's shorts to follow.
+*Risks:* concentration (BTC and ETH from 10 % to about 29 % of the money); a bet that two coins stay special; the trait
+was noticed on the judge years; at a small account the least traded coins' money (rank^2 near 0) rounds to 0 units.
+*How to confirm before using it:* the judge on the live file (the 24, with the 5 final coins, which this session may
+not read); forward, the live record against a paper twin with the lean.
+
+## Untested
+- The 5 final coins of the live list (XLM, SOL, UNI, LINK, SHIB): never read; the lean on the 24 (SOL is a large
+  market) is unmeasured.
+- The outside coins on v8's 4 hourly and four-hour books (iterations 14, 16 used the 11 daily books, 75 % of the
+  weight, for every coin compared).
+- Live costs from the fills since 2026-12-09 (not in the repository); rounding at the live account for a leaned book.
+- A draw-by-draw count of how often each coin served a held strategy's selection (iteration 26 compares groups only).
+- Volume history on Kraken spot for coins whose files come from Binance or the futures (iteration 17 left them out).
+- Years after 2026-08: the only clean test of the BTC-ETH fact in time.
+
+## For the operator's approval (a list; nothing here is changed on the working branch)
+1. **Topic 71: remove the ranking as a chooser of coins**; keep `coin_choice`'s measured costs and hard filters as
+   readings for the live backtest.
+2. **Topic 69 / `live_preparation/coin_choice.md`: write the live list's rule** as recommendation 1 (the universe, all
+   of it, minus the risk exclusions, reviewed at each final draw); today's list is unchanged by it.
+3. **Apply the 2026-11-28 universe rule at the next portfolio change** (BAT and MANA enter; their common records and
+   measured costs first).
+4. **The lean toward the largest markets (recommendation 4): run it through the judge (`change.md`) on the live file**
+   (the designer's session can read the 24); if it helps there, decide on it knowing its evidence is BTC and ETH.
+5. **Record that these coins have now been read with v8's books** (a future final draw must know they are no longer
+   unseen for those books): on 2026-12-17, v8's 11 daily books (the 1d books of `combine/portfolios/v8`) on COMP, ETC,
+   OCEAN, SNX, STORJ, XTZ, YFI (the windows of `research_2016.json` their data allows, 2017 to 2026-08) and on OP, SAND,
+   DYDX, QTUM, JASMY, FLOW, GALA, STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX (2022 to 2026-08, some
+   from 2021); the records are in this session's git-ignored folder only, the price files were not kept.
+6. **The reasoning layer's "moving on its own" (t −14) is not a coin-choice finding** (iteration 12): if pursued, as a
+   coin-day sizing judged by `change.md`, never a strategy change (R4).
+7. Topic note: the operator's risk exclusions ZEC and XMR were among v8's best coins (information only; the exclusion
+   was decided on risk, whatever the results).
