@@ -993,3 +993,33 @@ alike (the days either is flat dilute the correlation), fewer pairs are called t
 as distinct, and C2's gain disappears (as with the bar 0.7). **Rule 4's measure on the days of the shared boxes is
 justified, and C2 needs it.** With rule 5 (iteration 5), this is the boxes' second measured role: they define where
 two strategies compete (rule 4) and where money is capped (rule 5).
+
+### Iteration 24's numbers and reading (C3)
+(`iter24_c3.py`, `iter24_output.txt`.) **Walk-forward from today's set:** +64.7 % at a 20 % fall over 9-32 against
++50.2 % (18 of 24 windows, luck 1.1 %; Sharpe 1.79 against 1.68); 9-18 +148.3 % (5 of 10); 19-32 +30.5 % (10 of 14,
+luck 9 %); kept per step 94.3 % (lowest 86.1 %), 35.2 held, 63 ever held. **Splits** (today's set on the estimation
+windows kept, the largest set of new distinct bets added):
+| Split | today | C3 | windows won (luck) | kept / added | Sharpe today / C3 |
+|---|---|---|---|---|---|
+| 1-18 → 19-32 | +21.0 % | +21.9 % | 9 of 14 (21 %) | 19 / 11 | 1.03 / 1.20 |
+| 19-32 → 1-18 | +87.1 % | +74.9 % | 5 of 18 | 18 / 8 | 2.33 / 2.41 |
+| odd → even | +38.1 % | +36.9 % | 8 of 16 | 15 / 10 | 1.72 / 1.81 |
+| even → odd | +54.5 % | +58.9 % | 10 of 16 (23 %) | 22 / 4 | 1.67 / 1.74 |
+**Reading: O24b.** Walk-forward, C3 equals C2 with today's churn. On the splits, one step of migration (today's set
+kept whole, 4 to 11 bets added) raises the Sharpe on all four but the return at the fall on only two: keeping every
+strategy brief order chose limits the new bets that fit. **C2 (order-free) stays the recommendation; C3 (or iteration
+21's heuristic form) is the option that keeps churn at today's level**, at the price of a slower move to C2's set.
+
+## Iteration 26 (02:56 UTC): C2's gain decomposed
+**Hypothesis (from iteration 15).** Neither change carries alone: the largest independent set on the paying pool alone
+is about today's. **Numbers** (`iter26_decompose.py`, `iter26_output.txt`; walk-forward, one scale):
+| | held, mean | 9-32 | 9-18 | 19-32 | Sharpe 9-32 |
+|---|---|---|---|---|---|
+| today's rules | 20.6 | +50.2 % | +143.1 % | +22.6 % | 1.68 |
+| A2's books added, rule 4's random orders (iteration 15) | | median +46.8 % | | | |
+| largest independent set, paying pool alone | 24.3 | +48.0 % | +153.6 % | +23.5 % | 1.70 |
+| **C2: both** | 37.2 | **+65.9 %** | +143.6 % | +30.4 % | 1.78 |
+**Reading: as expected.** Each change alone is at today's level or below; together they add +15.7 points. The paying
+pool has few distinct bets left to find (24 at most); A2's books bring new bets (C2 holds 37), but a random or
+historical order lets them take the place of paying versions of bets already held; the largest-set rule lets them in
+only as new bets. **One rule, two parts, inseparable.**
