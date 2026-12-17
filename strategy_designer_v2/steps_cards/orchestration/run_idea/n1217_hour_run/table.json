@@ -1,19 +1,5 @@
 [
   {
-    "idea": "133-01_quiet-hour-rise-reverses",
-    "backtest": "133-01_quiet-hour-rise-reverses_1h",
-    "parent": null,
-    "cost": 0.0883,
-    "step3": "missing-components",
-    "finished_at": "2026-12-17T00:09:50Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0883,
-        "seconds": 22.4
-      }
-    }
-  },
-  {
     "idea": "133-02_quiet-hour-fall-rebounds",
     "backtest": "133-02_quiet-hour-fall-rebounds_1h",
     "parent": null,
@@ -38,6 +24,76 @@
       "step3_plan": {
         "usd": 0.0804,
         "seconds": 18.4
+      }
+    }
+  },
+  {
+    "idea": "133-01_quiet-hour-rise-reverses",
+    "backtest": "133-01_quiet-hour-rise-reverses_1h",
+    "parent": null,
+    "cost": 2.0312,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "within a day",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 8,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.99)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-01.c1_quiet-hour-fall-rebounds, 133-01.c2_quiet-hour-move-fades-early"
+    },
+    "finished_at": "2026-12-17T01:13:05Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.4491,
+        "seconds": 60.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 1285.1
+      },
+      "step5_verdict": {
+        "usd": 0.1999,
+        "seconds": 46.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 15.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 9.7
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.3822,
+        "seconds": 65.3
       }
     }
   }

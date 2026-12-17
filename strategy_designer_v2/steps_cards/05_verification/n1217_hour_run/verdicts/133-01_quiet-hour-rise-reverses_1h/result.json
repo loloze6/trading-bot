@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9999932983956359,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 8-bar move of short bets, in the short direction, before costs",
+    "value": -0.0003050824462767386,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -0.9851974846427444
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and larger-|forecast| half above smaller half; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half mean minus smaller half mean",
+    "value": -0.0005351322420908077,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 3536,
+    "cases": 34709,
+    "larger half cases": 17354,
+    "smaller half cases": 17355
+  },
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -0.985 (below 1), 3536 cases (30 needed).",
+  "reading": "Busy hours are read from the detector's `regime` column (mean_reversion) because the detector's component is not recorded, the quiet-hour rise is raw quiet_rise > 0; a case is the first short bet (rise of the short forecast of >= 2 points from its low since the last bet) in each 8-bar grid cell of a window, t is the mean over a standard error with the cases' deviations summed per UTC day (clustered by day), the halves are |forecast| above the median vs at or below it, and the plan's 'fewer than 100 days' rule is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.985 (below 1), 3536 cases (30 needed)",
+    "t_in_idea_direction": -0.9851974846427444,
+    "cases": 3536
+  }
+}

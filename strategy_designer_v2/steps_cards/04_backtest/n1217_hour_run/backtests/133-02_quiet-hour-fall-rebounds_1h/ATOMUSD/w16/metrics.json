@@ -1,0 +1,285 @@
+{
+  "core": {
+    "net_return_pct": 53.12,
+    "sharpe": 2.593,
+    "max_drawdown_pct": -20.843,
+    "trade_count": 477,
+    "win_rate": 61.64,
+    "avg_trade_net_pnl": 1.111742,
+    "fees_paid": 93.810758,
+    "gross_pnl": 624.111716,
+    "net_pnl": 530.300958,
+    "cost_drag_pct": 15.0311,
+    "forecast_return_corr": 0.033659,
+    "forecast_return_corr_pvalue": 0.387597,
+    "forecast_return_corr_pvalue_block_adjusted": 0.871759,
+    "forecast_return_corr_n_eff": 26,
+    "forecast_return_corr_all_bars": 0.030132,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.745538,
+    "forecast_return_corr_all_bars_n_eff": 119,
+    "gap_skipped_pairs": 1,
+    "gap_skipped_pct": 0.0348,
+    "avg_trade_duration_bars": 9.15,
+    "sigma_bar_bps": 193.9905,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 19.7511,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 1.0676,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=0.0337, p=0.8718 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 73.5548,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 73.5548,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 7.3555,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.0337, p=0.8718 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "unknown": {
+      "bar_count": 2878,
+      "avg_forecast": 3.782289,
+      "trade_count": 477,
+      "total_net_pnl": 530.300957
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 17,
+      "profitable_trades": 10,
+      "success_rate_pct": 58.82,
+      "total_net_pnl_usd": -8.0501,
+      "avg_pnl_per_trade_usd": -0.4735
+    },
+    "5_to_10": {
+      "total_forecasts": 40,
+      "profitable_trades": 21,
+      "success_rate_pct": 52.5,
+      "total_net_pnl_usd": -80.2724,
+      "avg_pnl_per_trade_usd": -2.0068
+    },
+    "10_to_15": {
+      "total_forecasts": 55,
+      "profitable_trades": 34,
+      "success_rate_pct": 61.82,
+      "total_net_pnl_usd": 19.3351,
+      "avg_pnl_per_trade_usd": 0.3515
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 365,
+      "profitable_trades": 229,
+      "success_rate_pct": 62.74,
+      "total_net_pnl_usd": 599.2884,
+      "avg_pnl_per_trade_usd": 1.6419
+    }
+  },
+  "dynamic": {
+    "debug_info.components.quiet_fall.last_history_value": {
+      "unknown": {
+        "mean": 0.242213,
+        "std": 0.697453
+      }
+    },
+    "debug_info.components.quiet_fall.post_pipeline_value": {
+      "unknown": {
+        "mean": 3.782289,
+        "std": 7.491295
+      }
+    },
+    "debug_info.components.quiet_fall.weight_normalized": {
+      "unknown": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "debug_info.components.quiet_fall.weighted_contribution": {
+      "unknown": {
+        "mean": 3.782289,
+        "std": 7.491295
+      }
+    }
+  },
+  "regime_validity": {
+    "unknown": {
+      "forward_return_mean": 0.00062758,
+      "forward_return_std": 0.01939738,
+      "n_bars": 2877,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -24.4086,
+    "sharpe": 2.5206,
+    "sortino": 4.5645,
+    "exposure_pct": 67.1994,
+    "turnover": 125.296373,
+    "n_bars_total": 2878,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 119,
+    "n_downside_days": 53,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 16,
+    "events": [
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-01 03:00:00",
+        "previous_timestamp": "2020-11-01 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-01 12:00:00",
+        "previous_timestamp": "2020-11-01 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-04 22:00:00",
+        "previous_timestamp": "2020-11-04 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-05 10:00:00",
+        "previous_timestamp": "2020-11-05 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-05 22:00:00",
+        "previous_timestamp": "2020-11-05 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-08 06:00:00",
+        "previous_timestamp": "2020-11-08 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-09 03:00:00",
+        "previous_timestamp": "2020-11-09 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-13 20:00:00",
+        "previous_timestamp": "2020-11-13 18:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-15 06:00:00",
+        "previous_timestamp": "2020-11-15 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-11-16 12:00:00",
+        "previous_timestamp": "2020-11-16 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-12-01 06:00:00",
+        "previous_timestamp": "2020-12-01 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-12-24 19:00:00",
+        "previous_timestamp": "2020-12-24 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-12-25 05:00:00",
+        "previous_timestamp": "2020-12-25 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-12-26 03:00:00",
+        "previous_timestamp": "2020-12-26 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-12-26 14:00:00",
+        "previous_timestamp": "2020-12-26 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2021-01-29 17:00:00",
+        "previous_timestamp": "2021-01-29 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
