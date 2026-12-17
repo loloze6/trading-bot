@@ -4,6 +4,7 @@
 133-03.b1_thin-hour-falls-rebound_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.g1.g2_calm-day-turn-move-reverses_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.g1.g4.g1_deep-night-fall-day-rebound_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
+133-03.g1.g4.g2_choppy-night-move-day-reversal_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.g1.g4_deep-night-move-reverses_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03.g1_day-turn-move-reverses_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
 133-03_thinner-hours-larger-reversal_1h: plan (fit: exact) [LTC, ADA, XMR, CRV, FIL, DOGE, AVAX, ATOM, NEAR, GRT, XRP, TRX, 1h, folds A, B, C, D]
