@@ -1,0 +1,165 @@
+{
+  "run_id": "20261217T001811Z_4e3ded43",
+  "created_utc": "2026-12-17T00:18:15.674163+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "top2share",
+          "class": "strategies.strategy_components.TopVolumesShareComponent",
+          "params": {
+            "period": 24,
+            "top_k": 2
+          }
+        },
+        {
+          "id": "rise24",
+          "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+          "params": {
+            "comparison_period": 24
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "mean_reversion",
+          "any_of": [
+            [
+              {
+                "id": "top2share",
+                "op": "gte",
+                "value": 0.5
+              },
+              {
+                "id": "rise24",
+                "op": "gt",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "mean_reversion": {
+          "components": [
+            {
+              "id": "rise",
+              "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+              "params": {
+                "comparison_period": 24
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            },
+            {
+              "id": "burst",
+              "class": "strategies.strategy_components.TopVolumesShareComponent",
+              "params": {
+                "period": 24,
+                "top_k": 2
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20,
+                    "cap": 40
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 1440,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 8760,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 48
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 24,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "4e3ded431811a574aeff83b44d978f4ac21d1689968c7d575212f29f73d84b1c",
+  "data": {
+    "symbols": [
+      "AAVEUSD"
+    ],
+    "timeframe": "3600s",
+    "start": "2022-11-01 00:00:00",
+    "end": "2023-04-30 23:00:00",
+    "bar_count": 4300,
+    "data_sha256": "008295092718a47365ee848232a2de6909bf9f6b7df77708060d7cf724550400"
+  },
+  "git_sha": "393d47674cc7168552c6249396f486767524ddee-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": []
+  }
+}

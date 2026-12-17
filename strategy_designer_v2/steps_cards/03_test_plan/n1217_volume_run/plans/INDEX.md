@@ -1,0 +1,1 @@
+134-01_burst-rise-falls-back_1h: plan (fit: adapted) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]
