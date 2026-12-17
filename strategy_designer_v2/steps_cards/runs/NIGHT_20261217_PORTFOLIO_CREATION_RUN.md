@@ -971,3 +971,25 @@ today's on at least 3 of 4.
 **Expected outcomes:** O24a both: C3 is the recommended form (it keeps today's strategies and adds distinct bets: the
 smallest change to the live portfolio that carries the gain); O24b splits below on 2 or more: C2 (order-free) stays
 the recommendation and C3 an option.
+
+## Iteration 25 (02:50 UTC, run beside iteration 24): the boxes' role in "the same bet", under C2
+**The need, re-read.** A higher yearly return at the accepted fall on years not used to choose.
+**Step back.** C2 rests on rule 4's graph. Rule 4 measures "the same bet" on the days of the boxes two strategies
+share (the market states where both trade). A lead of the brief: does placement by box add over a plain correlation?
+**Hypothesis (business reason for the boxes).** Two strategies compete only where both trade; their correlation over
+all days is diluted by the days either is flat (rare traders look unrelated to everything), so a plain correlation
+calls fewer pairs related, holds more near-copies, and loses part of the gain (as the bar 0.7 did). **Variant (fixed
+before):** C2 with "related" = |correlation| >= 0.6 of the two daily series over all days of the estimation windows (no
+box), everything else equal. **Expected:** O25a below C2 (the boxes carry: rule 4's measure justified); O25b about C2
+(the boxes add nothing to "the same bet"; the simpler measure would do).
+**Numbers** (`iter25_plain_corr.py`, `iter25_output.txt`; walk-forward, one scale):
+| "The same bet" read as | held, mean | relations per strategy | 9-32 | 9-18 | 19-32 | Sharpe 9-32 |
+|---|---|---|---|---|---|---|
+| rule 4's measure, days of the shared boxes (C2) | 37.2 | about 60 | **+65.9 %** | +143.6 % | +30.4 % | 1.78 |
+| a plain correlation over all days | 41.3 | 44 | +49.2 % | +133.2 % | +25.2 % | 1.68 |
+| today's rules | 20.6 | | +50.2 % | +143.1 % | +22.6 % | 1.68 |
+**Reading: O25a — the boxes carry.** Read over all days, two strategies that trade the same market state look less
+alike (the days either is flat dilute the correlation), fewer pairs are called the same bet, more near-copies are held
+as distinct, and C2's gain disappears (as with the bar 0.7). **Rule 4's measure on the days of the shared boxes is
+justified, and C2 needs it.** With rule 5 (iteration 5), this is the boxes' second measured role: they define where
+two strategies compete (rule 4) and where money is capped (rule 5).
