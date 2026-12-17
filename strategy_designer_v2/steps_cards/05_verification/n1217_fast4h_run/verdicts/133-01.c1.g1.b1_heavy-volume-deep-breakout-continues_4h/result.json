@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 3-bar excess return of long bets over the coin's normal 3-bar drift",
+    "value": 0.00365867478393466,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": 3.594519300546182
+    },
+    "threshold": "confirm: mean > 0 with day-grouped t >= 2 and supporting check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess of cases above median forecast minus below median",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "cases": 6638,
+    "distinct days": 2220
+  },
+  "decided_by": "A confirming t, but the supporting check is at or below 0 (or not computable), so inconclusive.",
+  "reading": "A case is the first long bet (forecast rise >= 2 points from its lowest long level since the last bet) in each non-overlapping 3-bar grid cell, returned from its own close; drift is the coin's mean 3-bar return on that grid over all windows; t groups cases by UTC date with day-summed deviations and no small-sample factor; the median split uses strictly above/below; the plan's minimums (100 cases, 60 days) give 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.595 (not below 1), 6638 cases (30 needed)",
+    "t_in_idea_direction": 3.594519300546182,
+    "cases": 6638
+  }
+}

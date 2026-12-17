@@ -1,3 +1,4 @@
+133-01.c1.g1.b1_heavy-volume-deep-breakout-continues_4h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)
 133-01.c1.g1_far-close-above-high-continues_4h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 133-01.c1_heavy-volume-upper-sweep-continues_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 133-01_upper-sweep-reclaim-reversal_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)

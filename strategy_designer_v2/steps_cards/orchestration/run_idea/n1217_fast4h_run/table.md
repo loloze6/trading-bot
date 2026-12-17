@@ -10,20 +10,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-04_heavy-volume-lower-sweep-reversal | - | plan | no effect (-0.16) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c1_upper-breakout-close-continuation, 133-04.c2_calm-thin-volume-upper-sweep-reversal, 133-04.c3_rising-market-lower-reclaim-fades; 7.g: no ideas: The brief's reversal is absent on both sides, with no grading by depth, close-back distance or volume (F1–F3). Every other pattern found across sweep types, horizons, quantiles, regimes, coins, hours, weekdays and prior-move sizes is either unstable across windows and horizons or no larger than chance after this many looks (F4–F6), so none stands out enough to found an idea. | 1.20 | 20.1 |
 | 133-01.c1_heavy-volume-upper-sweep-continues | 133-01_upper-sweep-reclaim-reversal | plan | no effect (+0.44) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.c1.c1_falling-market-shallow-sweep-fades, 133-01.c1.c2_near-close-upper-sweep-fades; 7.g: 133-01.c1.g1_far-close-above-high-continues, 133-01.c1.g2_heavy-volume-high-break-continues | 1.21 | 20.1 |
 | 133-01.c1.g1_far-close-above-high-continues | 133-01.c1_heavy-volume-upper-sweep-continues | plan | inconclusive (+1.25) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues; 7.g: no ideas: The brief's stop-sweep reversal shows no lean back into the range on either side (F2), and the tested breakout continuation is too small for its cost (F1). The one cell that reaches t 2.8, a calm-market fade of a high-side sweep over 24h, is no more than the best of about 100 cells across situations, regimes, depth and volume tertiles, hours, years, coins and windows. It is also graded against the brief's claim (F4) and changes sign in 3 of 10 windows (F5), so it is not a finding I could write an idea on. | 1.30 | 19.6 |
+| 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues | 133-01.c1.g1_far-close-above-high-continues | plan | inconclusive (+3.59) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.08 | 20.9 |
 
 ## Consumption
-6 ideas, 5.99 USD, 113.9 minutes in all.
+7 ideas, 7.07 USD, 134.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.60 | 2.6 |
-| step4_backtest | 0.00 | 95.8 |
-| step5_verdict | 1.20 | 3.8 |
-| step6_check | 0.00 | 0.7 |
-| chart_files | 0.00 | 0.3 |
-| step7_7.g | 1.53 | 3.6 |
+| step3_plan | 0.71 | 3.1 |
+| step4_backtest | 0.00 | 113.3 |
+| step5_verdict | 1.41 | 4.5 |
+| step6_check | 0.00 | 0.8 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 2.03 | 4.9 |
 | step7_7.a | 0.00 | 0.1 |
-| step7_7.b | 0.39 | 1.1 |
+| step7_7.b | 0.64 | 1.8 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.c | 2.27 | 5.8 |
