@@ -265,9 +265,11 @@ class BacktestEngine:
             # block gate, so fetching and merging it only adds an unread column to
             # bars.csv and manifest feeds.registered. With no strategy (the exemption
             # above) there is no read-set to filter by: register everything, as before.
+            # A feed on the run's bar (window BAR: the market's columns) is computed for a strategy that reads it;
+            # with no strategy it is not registered (before 2026-12-17 the menu held none: unchanged).
             feeds_to_register = {
                 name: factory for name, factory in (extra_feeds or {}).items()
-                if self.strategy is None or name in required_feeds
+                if (self.strategy is None and FEED_WINDOW_SECONDS.get(name) != BAR) or name in required_feeds
             }
             for feed_name, factory in feeds_to_register.items():
                 # A feed on the run's bar (window BAR, data/feed_registry.py) is told the run's bar, and its window is
