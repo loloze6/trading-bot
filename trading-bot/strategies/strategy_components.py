@@ -14771,3 +14771,322 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.max_bars + self.period - 1 + self.exclude_current
+
+
+class HourVolumeProfileComponent(SubStrategyComponent):
+    """
+    The habitual volume of one hour of the day against the average bar of the same days:
+
+        e    = t - lag                       (lag -1: the coming bar t+1; lag 0: bar t)
+        same = volume[e - step*k], k = 1 .. days        (the bars sharing e's slot, every one at or before bar t)
+        base = volume[e - step*days .. e - 1]           (the days*step bars of those days, each starting on a slot bar)
+        raw_value = mean(same) / mean(base)
+
+    At the defaults on 1h bars: the mean volume of the coming bar's UTC hour over the last 30 days
+    (bars t-23, t-47, .. t-719) divided by the mean volume of bars t-719 .. t.
+    Range: above 0, up to step (the slot bars are inside the base); no direction. It is 1 for an hour that trades
+    the days' average volume, below 1 in habitually quiet hours, and grows as the hour is habitually busier.
+    Warm-up: step*days + lag + 1 rows (720 at the defaults).
+    NaN: a NaN volume among the rows read gives NaN; a base sum not above 0 gives NaN (never on real bars).
+    Hours are counted in bars (step), not read from the timestamp.
+
+    WHY THIS CANNOT LEAK: it reads only the `volume` column of rows t-lag-step*days .. t-lag-1. Because lag >= -1,
+    the last of these is at most bar t, the last row of data.
+    """
+
+    def __init__(self, name="HourVolumeProfile", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"HourVolumeProfileComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"HourVolumeProfileComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"HourVolumeProfileComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.days = _int("days", 30, 1)
+        self.step = _int("step", 24, 2)
+        self.lag = _int("lag", -1, -1)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        vol = data['volume'].astype(float).to_numpy()
+        t = len(vol) - 1
+        e = t - self.lag
+        start = e - self.step * self.days
+        base = vol[start:e]
+        same = base[0::self.step][:self.days]
+        if np.isnan(base).any():
+            self._raw_value = float("nan")
+        else:
+            total = float(base.sum())
+            if not total > 0:
+                self._raw_value = float("nan")
+            else:
+                self._raw_value = float(same.mean() / base.mean())
+        self.confidence = 1.0
+        self.debug_info = {'slot_mean_volume': float(np.mean(same)), 'base_mean_volume': float(np.mean(base)),
+                           'lag': self.lag, 'days': self.days, 'step': self.step}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.step * self.days + self.lag + 1
+
+
+class QuietHourLogReturnComponent(SubStrategyComponent):
+    """
+    The log return made in the habitually quiet hours of the last day, on every bar:
+
+        S = step, D = days, t = the last row of data
+        W = volume[t - D*S + 1 .. t]                                  (bar t included)
+        base = mean(W)
+        for each bar i in t-S+1 .. t (one bar per slot):
+            P(i) = mean(volume[i - S*m], m = 0 .. D-1) / base         (the slot's habitual volume, all inside W)
+        med = median of the S values P(i)                             (average of the two middle values for even S)
+        raw_value = sum of ln(close[i] / close[i-1]) over the bars i in t-S+1 .. t with P(i) < med
+
+    Range and sign: unbounded, signed like the quiet hours' net move; positive when they rose, negative when they
+    fell, 0 when no slot is strictly below the median. Its size is at most the sum of abs log returns of the window.
+    Graded: continuous in the closes; it steps when a slot's profile crosses the median.
+    Warm-up: max(D*S, S+1) rows, bar t included (720 at the defaults).
+    NaN: a NaN close among the last S+1 rows or a NaN volume among the last D*S rows gives NaN; a close not above 0
+    there, or a base mean not above 0, gives NaN (never on real bars).
+    Building the component raises for a days that is not an integer >= 1 or a step that is not an integer >= 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last S+1 rows and the `volume` column of the last
+    D*S rows of data, all at or before bar t (the last row); each bar's close and volume are known at its close.
+    """
+
+    def __init__(self, name="Quiet hour log return", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        d = self.parameters.get("days", 30)
+        s = self.parameters.get("step", 24)
+        for label, val, lo in (("days", d, 1), ("step", s, 2)):
+            if isinstance(val, bool):
+                raise ValueError(f"QuietHourLogReturnComponent: {label} must be an integer >= {lo}, got {val!r}")
+            try:
+                iv = int(val)
+            except (TypeError, ValueError):
+                raise ValueError(f"QuietHourLogReturnComponent: {label} must be an integer >= {lo}, got {val!r}")
+            if iv != val or iv < lo:
+                raise ValueError(f"QuietHourLogReturnComponent: {label} must be an integer >= {lo}, got {val!r}")
+        self.days = int(d)
+        self.step = int(s)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        D, S = self.days, self.step
+        n = len(data)
+        vw = data["volume"].astype(float).to_numpy()[n - D * S:]
+        c = data["close"].astype(float).to_numpy()[n - S - 1:]
+        if np.isnan(vw).any() or np.isnan(c).any() or not (c > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        base = float(vw.mean())
+        if not base > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        # slot j (0 .. S-1) is bar t-S+1+j; its D bars are vw[j], vw[j+S], ..., vw[j+(D-1)S]
+        prof = np.array([float(vw[j::S].mean()) / base for j in range(S)])
+        med = float(np.median(prof))
+        rets = np.log(c[1:] / c[:-1])  # rets[j] is the return of bar t-S+1+j
+        quiet = prof < med
+        self._raw_value = float(rets[quiet].sum()) if quiet.any() else 0.0
+        self.confidence = 1.0
+        self.debug_info = {"median_profile": med, "quiet_bars": int(quiet.sum())}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.days * self.step, self.step + 1)
+
+
+class QuietStretchFallInUsualMovesComponent(SubStrategyComponent):
+    """
+    The fall over the current run of consecutive habitually quiet hours ending at bar t, in usual one-bar moves:
+
+        Q(c) = mean(volume[t - c - step*m], m = 0 .. days-1),  c = 0 .. step-1   (the slot mean of bar t-c;
+               every slot is read over the same days x step bars ending at bar t)
+        bar t-c is quiet when Q(c) < median(Q(0) .. Q(step-1))   (the average of the two middle values for an even step)
+        n = the number of consecutive quiet bars ending at t (bar t included)
+        s = std (ddof 1) of the vol_period one-bar returns close[j] / close[j-1] - 1, j = t-vol_period+1 .. t
+        raw_value = max(0, -(close[t] / close[t-n] - 1)) / s;  0 when n = 0 or s = 0
+
+    Range: 0 and up, unbounded above, never negative; it grows with a fall. It is 0 when bar t is not a quiet hour or
+    the run did not fall. n is at most step/2, because a slot must be strictly below the median.
+    Warm-up: max(days * step, max(vol_period, step) + 1) rows (720 at the defaults).
+    NaN: a NaN volume in the last days * step rows, or a NaN close in the last max(vol_period, step) + 1 rows, gives
+    NaN. A close not above 0 there gives NaN (never on real bars). s = 0 gives 0.
+    Building the component raises for days not an integer >= 1, step not an integer >= 2, or vol_period not an
+    integer >= 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `volume` column of the last days * step rows and the `close` column of
+    the last max(vol_period, step) + 1 rows, all at or before bar t (the last row of data).
+    """
+
+    def __init__(self, name="QuietStretchFall", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"QuietStretchFallInUsualMovesComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"QuietStretchFallInUsualMovesComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"QuietStretchFallInUsualMovesComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.days = _int("days", 30, 1)
+        self.step = _int("step", 24, 2)
+        self.vol_period = _int("vol_period", 168, 2)
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        nrows = len(data)
+        vrows = data['volume'].astype(float).to_numpy()[nrows - self.days * self.step:]
+        crow_count = max(self.vol_period, self.step) + 1
+        crows = data['close'].astype(float).to_numpy()[nrows - crow_count:]
+        if np.isnan(vrows).any() or np.isnan(crows).any() or not (crows > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        # column k of the (days, step) grid holds the bars of the slot of bar t-(step-1-k)
+        slot_means = vrows.reshape(self.days, self.step).mean(axis=0)
+        med = float(np.median(slot_means))
+        n = 0
+        for k in range(self.step - 1, -1, -1):
+            if slot_means[k] < med:
+                n += 1
+            else:
+                break
+        rets = crows[-self.vol_period:] / crows[-self.vol_period - 1:-1] - 1.0
+        s = float(np.std(rets, ddof=1))
+        if n == 0 or not s > 0:
+            value = 0.0
+        else:
+            c_t = float(crows[-1])
+            c_0 = float(crows[-1 - n])
+            value = max(0.0, -(c_t / c_0 - 1.0)) / s
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {'run_length': n, 'median_slot_volume': med, 'std': s}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return max(self.days * self.step, max(self.vol_period, self.step) + 1)
+
+
+class QuietHoursScaledReversalComponent(SubStrategyComponent):
+    """
+    A move faded in usual moves, weighted by how habitually quiet its clock hours are:
+
+        P = period, W = window, D = days, S = step, t = the last row
+        R    = close[t] / close[t-P] - 1
+        m    = mean over i = t-W+1 .. t of abs(close[i] / close[i-P] - 1)   (bar t included)
+        slot = volume[t-S*k-P+1 .. t-S*k], k = 1 .. D   (the move's P clock hours on each of the D prior days)
+        base = volume[t-S*D-P+1 .. t-P]   (the D x S bars of those days, each starting on its first slot bar)
+        raw_value = -(R / m) * mean(base) / mean(slot)      (0.0 when m = 0)
+
+    Range and sign: unbounded and signed against the move. It is positive after a fall, negative after a rise, and
+    0 for a flat move. The move factor is at most W in size. The volume factor is at least P / S, is 1 when the
+    hours trade the days' average, and grows as they are habitually quieter.
+    Warm-up: max(W + P, S*D + P) rows, bar t included.
+    NaN: a NaN close or volume among the rows read gives NaN, and so does a close not above 0 among the closes read.
+    A base or slot mean volume not above 0 also gives NaN. m = 0 gives 0.0.
+    Building raises for period, window or days that is not an integer >= 1, step that is not an integer >= 2, or
+    period > step.
+
+    WHY THIS CANNOT LEAK: it reads the closes of rows t-W-P+1 .. t and the volumes of rows t-S*D-P+1 .. t-P, all
+    at or before the last row of data (bar t); a bar's close and volume are known at its close.
+    """
+
+    def __init__(self, name="QuietHoursScaledReversal", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def as_int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"QuietHoursScaledReversalComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"QuietHoursScaledReversalComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"QuietHoursScaledReversalComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.period = as_int("period", 4, 1)
+        self.window = as_int("window", 720, 1)
+        self.days = as_int("days", 30, 1)
+        self.step = as_int("step", 24, 2)
+        if self.period > self.step:
+            raise ValueError(
+                f"QuietHoursScaledReversalComponent: period must be <= step, got {self.period} > {self.step}")
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        P, W, D, S = self.period, self.window, self.days, self.step
+        close = data['close'].astype(float).to_numpy()
+        vol = data['volume'].astype(float).to_numpy()
+        n = len(close)
+        cw = close[n - W - P:]
+        base = vol[n - S * D - P: n - P]
+        if np.isnan(cw).any() or np.isnan(base).any() or not (cw > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        rets = cw[P:] / cw[:-P] - 1.0
+        m = float(np.mean(np.abs(rets)))
+        r = float(rets[-1])
+        slot = base.reshape(D, S)[:, :P]
+        vb = float(np.mean(base))
+        vs = float(np.mean(slot))
+        if not vb > 0 or not vs > 0:
+            self._raw_value = float("nan")
+        elif m == 0:
+            self._raw_value = 0.0
+        else:
+            self._raw_value = float(-(r / m) * vb / vs)
+        self.confidence = 1.0
+        self.debug_info = {'return': r, 'mean_abs_return': m, 'base_volume': vb, 'slot_volume': vs}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.window + self.period, self.step * self.days + self.period)
