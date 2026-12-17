@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.999124343257443,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual 5-day move per case",
+    "value": 0.0030338579878319344,
+    "statistic": {
+      "name": "t of the mean, cases of a day summed",
+      "value": 0.564148160191603
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "large-half minus small-half mean unusual move (median |forecast| split)",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 356,
+    "cases": 481
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.564 (below 1), 356 cases (30 needed).",
+  "reading": "Cases are the forecast's short-side bets (a rise of |forecast| of at least 2 points from its lowest level since the last bet) on bars whose regime_trend is 'falling', the first per 5-bar grid cell of each window; the t clusters case deviations by day with a G/(G-1) correction; the larger-forecast half is |forecast| above the median, the smaller half at or below it.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 1142,
+    "in_regime": 1142,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.564 (below 1), 356 cases (30 needed)",
+    "t_in_idea_direction": 0.564148160191603,
+    "cases": 356
+  }
+}

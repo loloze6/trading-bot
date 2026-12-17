@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar excess fall (drift removed, sign flipped) after short bets",
+    "value": 0.015478932879097337,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 2.2300882573026386
+    },
+    "threshold": "confirm: t >= +2 with positive slope; reject: t <= -2; at least 30 cases over 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess fall on touch count",
+    "value": -0.008238711027137373,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 690,
+    "distinct days": 511
+  },
+  "decided_by": "Main-measure t >= +2 but the slope on the touch count is not positive: the inconclusive rule.",
+  "reading": "A case is the first short bet (forecast rise of >= 2 points on the short side) in each 10-bar grid cell counted from each window's first row, its 10-bar return taken from that bet's close inside the window, the drift is the coin's mean of non-overlapping 10-bar grid returns pooled over all its windows, the t uses deviations summed per UTC day with a G/(G-1) correction, the slope is ordinary least squares on the recorded touch count at the signal bar, and the plan's 'fewer than 30 cases or 30 days' is reported as not observable.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.230 (not below 1), 690 cases (30 needed)",
+    "t_in_idea_direction": 2.2300882573026386,
+    "cases": 690
+  }
+}
