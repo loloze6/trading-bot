@@ -15284,3 +15284,170 @@ class AverageTradeSizeComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.base_period
+
+
+class MoveSignedTradeSizeRunExcessComponent(SubStrategyComponent):
+    """
+    A run of bars trading in larger-than-usual trades, signed by the recent move:
+
+        size(i) = volume[i] / trade_count[i]                     (the bar's average trade size)
+        r(i)    = size(i) / mean(size[i-period+1 .. i])           (bar i included in its own mean)
+        n       = number of consecutive bars i ending at t (bar t included) with r(i) > 1, capped at max_bars
+        raw     = 0                                               when n < min_run
+        raw     = sign(close[t] / close[t-return_period] - 1) x sum_{i=t-n+1..t} (r(i) - 1)   otherwise
+
+    Range and sign: unbounded in practice, signed like the return_period-bar return. It is 0 when the run is
+    shorter than min_run bars or when that return is 0. Its size is below max_bars x (period - 1), and it grows
+    with each further bar in the run and with each bar's excess trade size.
+    Warm-up: max(max_bars + period - 1, return_period + 1) rows, bar t included (89 at the defaults).
+    NaN: a NaN volume or trade_count among the last max_bars + period - 1 rows, a missing trade_count column,
+    a trade_count not above 0, a mean size not above 0, or a NaN or non-positive close at t-return_period
+    (or a NaN close[t]) gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads volume and trade_count over the last max_bars + period - 1 rows, and
+    close at bar t and bar t-return_period, all at or before bar t (the last row of data).
+    """
+
+    consumes_feeds = ("trade_count",)
+
+    def __init__(self, name="Move-signed trade size run excess", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def as_int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"MoveSignedTradeSizeRunExcessComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"MoveSignedTradeSizeRunExcessComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"MoveSignedTradeSizeRunExcessComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.period = as_int("period", 30, 2)
+        self.min_run = as_int("min_run", 3, 1)
+        self.max_bars = as_int("max_bars", 60, self.min_run)
+        self.return_period = as_int("return_period", 3, 1)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "trade_count" not in data.columns:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        n_rows = self.max_bars + self.period - 1
+        vol = data["volume"].astype(float).to_numpy()[-n_rows:]
+        tc = data["trade_count"].astype(float).to_numpy()[-n_rows:]
+        close = data["close"].astype(float).to_numpy()
+        c_now = float(close[-1])
+        c_ago = float(close[-1 - self.return_period])
+        if (np.isnan(vol).any() or np.isnan(tc).any() or not (tc > 0).all()
+                or np.isnan(c_now) or np.isnan(c_ago) or not c_ago > 0):
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        size = vol / tc
+        n = 0
+        total = 0.0
+        for k in range(self.max_bars):
+            idx = n_rows - 1 - k
+            m = float(size[idx - self.period + 1: idx + 1].mean())
+            if not m > 0:
+                self._raw_value = float("nan")
+                self.confidence = 1.0
+                return
+            r = float(size[idx]) / m
+            if r > 1.0:
+                n += 1
+                total += r - 1.0
+            else:
+                break
+        if n < self.min_run:
+            value = 0.0
+        else:
+            ret = c_now / c_ago - 1.0
+            sgn = 1.0 if ret > 0 else (-1.0 if ret < 0 else 0.0)
+            value = sgn * total
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {"run_length": n, "excess_sum": total}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.max_bars + self.period - 1, self.return_period + 1)
+
+
+class TradeCountRatioComponent(SubStrategyComponent):
+    """
+    Number of trades on bar t against its own prior norm, on every bar:
+
+        raw_value = trade_count[t] / mean(trade_count[t-period .. t-1]) - 1     (bar t excluded from the base)
+
+    At the default (period 30): trade_count[t] / mean(trade_count[t-30 .. t-1]) - 1.
+    Range and sign: -1 and up, unbounded above (the base excludes bar t), signed around 0, no direction.
+    It is 0 when bar t trades its usual number of times. It grows continuously as the count rises above
+    its prior mean, and it is negative on a thinner bar.
+    Warm-up: period + 1 rows, bar t included.
+
+    NaN: a NaN trade_count on bar t or in the base (a bar without trades, a coin without counts), or a
+    missing `trade_count` column, gives NaN. A base mean not above 0 gives NaN (never on real bars).
+    Building the component raises for a period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the `trade_count` column of the last period + 1 rows of data
+    (bars t-period .. t). A bar's trade count is known at that bar's close.
+    """
+
+    consumes_feeds = ("trade_count",)
+
+    def __init__(self, name="TradeCountRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 30)
+        if isinstance(p, bool):
+            raise ValueError(f"TradeCountRatioComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"TradeCountRatioComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"TradeCountRatioComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "trade_count" not in data.columns:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            self.debug_info = {"error": "missing trade_count column"}
+            return
+        tc = pd.to_numeric(data["trade_count"], errors="coerce").astype(float)
+        current = float(tc.iloc[-1])
+        base = tc.iloc[-(self.period + 1):-1]
+        if np.isnan(current) or base.isna().any():
+            self._raw_value = float("nan")
+        else:
+            den = float(base.mean())
+            if not den > 0:
+                self._raw_value = float("nan")
+            else:
+                self._raw_value = float(current / den - 1.0)
+        self.confidence = 1.0
+        self.debug_info = {"trade_count": current, "base_mean": float(base.mean(skipna=False))}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
