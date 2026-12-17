@@ -14,20 +14,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider | 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues | plan | inconclusive (+3.59) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g1.b1.b1.b1_rising-market-heavy-breakout-continuation; 7.g: 133-01.c1.g1.b1.b1.g1_calm-heavy-breakdown-continues | 1.20 | 19.9 |
 | 133-01.c1.g2_heavy-volume-high-break-continues | 133-01.c1_heavy-volume-upper-sweep-continues | plan | inconclusive (+1.86) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g2.b1_volume-breakout-more-coins; 7.g: 133-01.c1.g2.g3_pinned-failed-high-break-fades | 1.18 | 20.3 |
 | 133-01.c1.g2.b1_volume-breakout-more-coins | 133-01.c1.g2_heavy-volume-high-break-continues | plan | inconclusive (+1.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-01.c1.g2.b1.b1_volume-breakout-full-coin-set, 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation; 7.g: 133-01.c1.g2.b1.g1_deep-heavy-breakout-continues, 133-01.c1.g2.b1.g2_calm-deep-breakdown-continues | 1.15 | 20.8 |
+| 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation | 133-01.c1.g2.b1_volume-breakout-more-coins | plan | confirmed (+3.58) | profitable enough | not judged: the run serves no need | - | 7.g: 133-01.c1.g2.b1.b2.g1_calm-heavy-breakdown-continuation, 133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout | 0.99 | 48.8 |
 
 ## Consumption
-10 ideas, 10.60 USD, 195.8 minutes in all.
+11 ideas, 11.59 USD, 244.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.02 | 4.4 |
-| step4_backtest | 0.00 | 163.9 |
-| step5_verdict | 2.00 | 6.4 |
-| step6_check | 0.00 | 1.1 |
-| chart_files | 0.00 | 0.5 |
-| step7_7.g | 3.43 | 8.6 |
+| step3_plan | 1.13 | 4.9 |
+| step4_backtest | 0.00 | 180.9 |
+| step5_verdict | 2.21 | 7.0 |
+| step6_check | 0.00 | 1.3 |
+| chart_files | 0.00 | 0.6 |
+| step7_7.g | 4.10 | 10.1 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.b | 1.88 | 4.7 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 2.27 | 5.8 |
+| step7_7.c | 2.27 | 5.9 |
+| common_record | 0.00 | 24.2 |
+| similarity_check | 0.00 | 0.2 |
+| portfolio_update | 0.00 | 4.4 |
