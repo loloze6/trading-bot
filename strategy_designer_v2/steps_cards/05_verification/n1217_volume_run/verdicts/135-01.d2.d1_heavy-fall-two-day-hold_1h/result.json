@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 48-bar move of long bets (return minus normal 48-bar drift)",
+    "value": 0.006111299725232387,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 1.496907918735983
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 case-days and supporting check passes; reject: mean < 0 with t <= -2 over >= 30 case-days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, forecast above median minus below median",
+    "value": 0.005190559906606596,
+    "passed": true
+  },
+  "counts": {
+    "case-days": 432,
+    "cases": 961
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive.",
+  "reading": "Situation = raw component below 0 (last 24h down; 24-bar close return when the raw value is missing) on the long side; cases are the bets of the recorded forecast (rise >= 2 from its lowest positive level since the last bet, from 0 after a flat), first bet per 48-bar grid cell of each window, without any extra regime filter; normal drift = mean of non-overlapping 48-bar returns (positions 0, 48, ...) of all the coin's windows; day-clustered t with D/(D-1) correction; supporting check compares cases strictly above vs strictly below the median signal-bar forecast.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 25995,
+    "in_regime": 25995,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.497 (not below 1), 432 cases (30 needed)",
+    "t_in_idea_direction": 1.496907918735983,
+    "cases": 432
+  }
+}

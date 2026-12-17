@@ -1,13 +1,13 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 8.90 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 9.78 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 135-01.d2.d1_heavy-fall-two-day-hold | 7.d | 3 | 0.2836 | 0.0709 | candidate |
-| 2 | 135-01.d2.d2_strongest-heavy-falls-only | 7.d | 3 | 0.2836 | 0.0709 | candidate |
-| 3 | 135-02_spread-heavy-fall-rebounds | 7.g discovery | 1 | 0.1556 | 0.0778 | candidate |
-| 4 | 135-03_burst-fall-volume-rebounds | 7.g discovery | 1 | 0.1556 | 0.0778 | candidate |
+| 1 | 135-01.d2.d2_strongest-heavy-falls-only | 7.d | 3 | 0.2825 | 0.0706 | candidate |
+| 2 | 135-02_spread-heavy-fall-rebounds | 7.g discovery | 1 | 0.1556 | 0.0778 | candidate |
+| 3 | 135-03_burst-fall-volume-rebounds | 7.g discovery | 1 | 0.1556 | 0.0778 | candidate |
+| 4 | 135-01.d2.d1.b1_heavy-fall-rebound-more-coins | 7.b | 4 | 0.2246 | 0.0449 | candidate |
 | 5 | 135-01.g1_extreme-heavy-fall-rebound | 7.g | 2 | 0.1274 | 0.0425 | candidate |
 | 6 | 134-02.c1_evenly-spread-fall-rebounds | 7.c | 1 | 0.0625 | 0.0312 | candidate |
 | 7 | 134-03.c1_spread-fall-rebounds-next-day | 7.c | 1 | 0.0625 | 0.0312 | candidate |
@@ -24,5 +24,6 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 134-03_spread-rise-continues | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 no effect (+0.16); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 134-04_spread-fall-continues | step 2 | 0 | 0.2374 | 0.2374 | tested: step 5 no effect (-0.39); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 135-01_heavy-volume-fall-rebounds | 7.g discovery | 1 | 0.1556 | 0.0778 | tested: step 5 confirmed (+2.52); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
-| - | 135-01.d1_largest-heavy-falls-rebound | 7.d | 2 | 0.2836 | 0.0945 | tested: step 5 no effect (+0.90); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
-| - | 135-01.d2_heavy-falls-rebound-in-declines | 7.d | 2 | 0.2836 | 0.0945 | tested: step 5 confirmed (+2.64); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
+| - | 135-01.d1_largest-heavy-falls-rebound | 7.d | 2 | 0.2825 | 0.0942 | tested: step 5 no effect (+0.90); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 135-01.d2_heavy-falls-rebound-in-declines | 7.d | 2 | 0.2825 | 0.0942 | tested: step 5 confirmed (+2.64); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |
+| - | 135-01.d2.d1_heavy-fall-two-day-hold | 7.d | 3 | 0.2825 | 0.0706 | tested: step 5 inconclusive (+1.50); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe) |

@@ -4,5 +4,6 @@
 134-04_spread-fall-continues_1h: plan (fit: adapted) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]
 135-01.d1_largest-heavy-falls-rebound_1h: plan (fit: adapted) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]
 135-01.d2.d1_heavy-fall-two-day-hold_1h: plan (fit: adapted) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]
+135-01.d2.d2_strongest-heavy-falls-only_1h: plan (fit: adapted) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]
 135-01.d2_heavy-falls-rebound-in-declines_1h: plan (fit: exact) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]
 135-01_heavy-volume-fall-rebounds_1h: plan (fit: exact) [XRP, ADA, ZEC, AAVE, FIL, DOGE, BCH, GRT, CRV, INJ, AVAX, ATOM, 1h, folds A, B, C, D]

@@ -3,5 +3,7 @@
 134-03_spread-rise-continues_1h: not profitable enough [Sharpe 0.5729; Sharpe minus holding's Sharpe -0.1653; Calmar 0.2569]
 134-04_spread-fall-continues_1h: not profitable enough [Sharpe -0.4694; Sharpe minus holding's Sharpe -1.208; Calmar -0.09524]
 135-01.d1_largest-heavy-falls-rebound_1h: not profitable enough [Sharpe 0.3632; Sharpe minus holding's Sharpe -0.3751; Calmar 0.1371]
+135-01.d2.d1_heavy-fall-two-day-hold_1h: not profitable enough [Sharpe 0.7717; Sharpe minus holding's Sharpe -0.01633; Calmar 1.259]
+135-01.d2.d2_strongest-heavy-falls-only_1h: profitable enough [Sharpe 0.8091; Sharpe minus holding's Sharpe 0.02104; Calmar 1.878]
 135-01.d2_heavy-falls-rebound-in-declines_1h: not profitable enough [Sharpe 0.7717; Sharpe minus holding's Sharpe -0.01633; Calmar 1.259]
 135-01_heavy-volume-fall-rebounds_1h: not profitable enough [Sharpe 0.569; Sharpe minus holding's Sharpe -0.1692; Calmar 0.306]

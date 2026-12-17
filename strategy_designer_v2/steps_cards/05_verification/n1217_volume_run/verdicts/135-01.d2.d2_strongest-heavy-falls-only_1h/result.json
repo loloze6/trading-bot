@@ -1,0 +1,45 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 48-bar return over the coin's mean 48-bar return",
+    "value": 0.03443353469250529,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day taken together",
+      "value": 2.5488730716740107
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and top-minus-bottom third > 0); reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top third minus bottom third by forecast, mean excess 48-bar return",
+    "value": 0.02955010212496574,
+    "passed": true
+  },
+  "counts": {
+    "cases": 553,
+    "distinct days": 265
+  },
+  "reading": "Cases are grid bars (0, 48, 96, ... per window) with forecast > 0 and regime_trend 'falling' and regime_agitation 'agitated'; the coin's mean is over all its grid 48-bar returns; the t sums weighted deviations per UTC day (cluster-robust); thirds are the n//3 cases with the largest and smallest forecasts, compared by unweighted mean excess.",
+  "status": "confirmed",
+  "decided_by": "The weighted mean excess return is > 0 with t >= 2 and the top-minus-bottom third difference is > 0.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 25718,
+    "in_regime": 25718,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.03332 on the check half (2022 onward) against +0.03443 on every window",
+    "main": 0.033318242655283145,
+    "statistic": 2.227107623865035,
+    "counts": {
+      "cases": 478,
+      "distinct days": 206
+    }
+  }
+}
