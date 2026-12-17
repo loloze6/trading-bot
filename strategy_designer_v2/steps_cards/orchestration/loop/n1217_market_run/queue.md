@@ -1,15 +1,15 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 14.00 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 15.05 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 133-01.c1.d1.b2_lag-on-market-down-days | 7.b | 3 | 0.2241 | 0.056 | candidate |
-| 2 | 134-01_market-fall-day-rebounds-next | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
-| 3 | 134-02_held-up-coin-market-rebound | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
-| 4 | 134-03_agitated-market-fall-rebounds | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
-| 5 | 134-04_falling-market-fall-rebounds | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
-| 6 | 133-01.c1.d1.b1.b1_lag-on-market-down-days | 7.b | 4 | 0.2241 | 0.0448 | candidate |
+| 1 | 134-01_market-fall-day-rebounds-next | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
+| 2 | 134-02_held-up-coin-market-rebound | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
+| 3 | 134-03_agitated-market-fall-rebounds | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
+| 4 | 134-04_falling-market-fall-rebounds | 7.g discovery | 2 | 0.1567 | 0.0522 | candidate |
+| 5 | 133-01.c1.d1.b1.b1_lag-on-market-down-days | 7.b | 4 | 0.2241 | 0.0448 | candidate |
+| 6 | 133-01.c1.d1.b2.b1_lag-reversal-more-coins | 7.b | 4 | 0.2241 | 0.0448 | candidate |
 | 7 | 133-01.c1.d1.g1_agitated-market-lag-rebounds | 7.g | 3 | 0.1268 | 0.0317 | candidate |
 | 8 | 133-01.c1.d1.g2_agitated-down-day-overshoot-rebounds | 7.g | 3 | 0.1268 | 0.0317 | candidate |
 | 9 | 135-01_rising-market-dip-rebounds-next | 7.g discovery | 4 | 0.1567 | 0.0313 | candidate |
@@ -20,8 +20,9 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | 14 | 133-01.c2_market-day-gives-back | 7.c | 1 | 0.0606 | 0.0303 | candidate |
 | 15 | 133-03.c2_choppy-top-place-fades | 7.c | 1 | 0.0606 | 0.0303 | candidate |
 | 16 | 133-03.c3_rank-collapse-keeps-falling | 7.c | 1 | 0.0606 | 0.0303 | candidate |
-| 17 | 133-04.g1.c1_rank-jump-gives-back | 7.c | 2 | 0.0606 | 0.0202 | candidate |
-| 18 | 133-04.g1.c2_rank-change-reverses-ten-days | 7.c | 2 | 0.0606 | 0.0202 | candidate |
+| 17 | 133-01.c1.d1.b2.g1_agitated-market-down-lag-rebound | 7.g | 4 | 0.1268 | 0.0254 | candidate |
+| 18 | 133-04.g1.c1_rank-jump-gives-back | 7.c | 2 | 0.0606 | 0.0202 | candidate |
+| 19 | 133-04.g1.c2_rank-change-reverses-ten-days | 7.c | 2 | 0.0606 | 0.0202 | candidate |
 | - | 133-01_lag-market-day-rebounds | step 2 | 0 | 0.234 | 0.234 | tested: step 5 no effect (+0.77); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-02_outrun-market-day-falls-back | step 2 | 0 | 0.234 | 0.234 | tested: step 5 no effect (-0.81); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-03_rank-drop-day-rebounds | step 2 | 0 | 0.234 | 0.234 | tested: step 5 no effect (-0.40); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
@@ -30,3 +31,4 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 133-04.g1_rank-collapse-keeps-falling | 7.g | 1 | 0.1268 | 0.0634 | tested: step 5 no effect (+0.41); step 6 not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) |
 | - | 133-01.c1.d1_rising-market-lag-rebounds-next-day | 7.d | 2 | 0.2836 | 0.0945 | tested: step 5 inconclusive (+1.51); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-01.c1.d1.b1_market-lag-rebound-more-coins | 7.b | 3 | 0.2241 | 0.056 | tested: step 5 inconclusive (+1.51); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
+| - | 133-01.c1.d1.b2_lag-on-market-down-days | 7.b | 3 | 0.2241 | 0.056 | tested: step 5 inconclusive (+1.39); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |

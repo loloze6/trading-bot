@@ -1,4 +1,5 @@
 133-01.c1.d1.b1_market-lag-rebound-more-coins_1d: not profitable enough [Sharpe 0.4037; Sharpe minus holding's Sharpe -0.6168; Calmar 0.1401]
+133-01.c1.d1.b2_lag-on-market-down-days_1d: not profitable enough [Sharpe 0.322; Sharpe minus holding's Sharpe -0.6985; Calmar 0.1204]
 133-01.c1.d1_rising-market-lag-rebounds-next-day_1d: not profitable enough [Sharpe 0.4037; Sharpe minus holding's Sharpe -0.6168; Calmar 0.1401]
 133-01.c1_lag-rebounds-next-day_1d: not profitable enough [Sharpe 0.4237; Sharpe minus holding's Sharpe -0.3599; Calmar 0.1543]
 133-01_lag-market-day-rebounds_1d: not profitable enough [Sharpe 0.6706; Sharpe minus holding's Sharpe -0.113; Calmar 0.3618]

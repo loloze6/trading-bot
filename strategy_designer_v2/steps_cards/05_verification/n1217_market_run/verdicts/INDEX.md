@@ -1,4 +1,5 @@
 133-01.c1.d1.b1_market-lag-rebound-more-coins_1d: inconclusive (fit: adapted) [main: 0.00257829; t of the weighted mean, cases of one day together (n = days) 1.51376; cases 4494, distinct days 1962]
+133-01.c1.d1.b2_lag-on-market-down-days_1d: inconclusive (fit: exact) [main: 0.0047651; t of the mean, same-day cases summed 1.39105; cases 1864, distinct days 820]
 133-01.c1.d1_rising-market-lag-rebounds-next-day_1d: inconclusive (fit: adapted) [main: 0.00257829; t of weighted mean, same-day cases summed 1.51376; bars with forecast > 0 4494, distinct days 1962]
 133-01.c1_lag-rebounds-next-day_1d: confirmed (fit: exact) [main: 0.000243199; slope t (day-clustered) 2.53257; distinct days with forecast > 0 3584, cases (coin-bars with forecast > 0) 16398]
 133-01_lag-market-day-rebounds_1d: no effect (fit: exact) [main: 0.000211179; slope t (day-clustered) 0.768982; grid cases with forecast > 0 5432, distinct days 1182]

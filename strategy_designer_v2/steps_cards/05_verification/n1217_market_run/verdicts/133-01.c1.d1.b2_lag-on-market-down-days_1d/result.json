@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-bar return on forecast > 0 bars (vs coin's mean daily return)",
+    "value": 0.004765104545630292,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 1.391045150921458
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess above median forecast minus at/below median (> 0)",
+    "value": 0.003900838252393638,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1864,
+    "distinct days": 820
+  },
+  "decided_by": "The t of the mean excess lies between -2 and 2.",
+  "reading": "Cases are every bar with forecast > 0 whose next bar is in the same window, the coin's mean daily return is the mean of all its one-bar returns across its windows, the t uses a standard error with deviations summed per UTC day, and the median split puts cases equal to the median in the lower group.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 1897,
+    "in_regime": 1897,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.391 (not below 1), 1864 cases (30 needed)",
+    "t_in_idea_direction": 1.391045150921458,
+    "cases": 1864
+  }
+}
