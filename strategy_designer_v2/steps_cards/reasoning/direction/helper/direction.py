@@ -110,9 +110,11 @@ def run(campaign, budget=40):
 
 
 def command(campaign, words_file, budget):
-    """The research run's command: the words as its theme; no box (the operator's review, point 2)."""
+    """The research run's command: the words as its theme; no box (the operator's review, point 2); `--need` so that
+    every idea of the run is judged against the campaign's need (orchestration/run_brief/card.md)."""
     return ("python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py "
-            f"--run {campaign}_direction_run --theme \"$(cat {words_file})\" --data-use 2 --budget {budget} --python VENV_PYTHON")
+            f"--run {campaign}_direction_run --theme \"$(cat {words_file})\" --need {campaign} --data-use 2 "
+            f"--budget {budget} --python VENV_PYTHON")
 
 
 def main(argv=None):
