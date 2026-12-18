@@ -1,0 +1,40 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9852083050617452,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day excess return (vs coin's mean daily return) on forecast >= 10 cases",
+    "value": 0.007314751147622868,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 2.8370810383733094
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess, forecast >= 10 minus in-regime 0 < forecast < 10",
+    "value": 0.008021048046082491,
+    "passed": true
+  },
+  "counts": {
+    "distinct days among forecast >= 10 cases": 998,
+    "forecast >= 10 cases": 3037,
+    "0 < forecast < 10 in-regime cases": 4253
+  },
+  "decided_by": "The main mean is above 0 with a day-clustered t >= 2 and the supporting check passes.",
+  "reading": "Raw component values are taken from last_history_value where recorded and recomputed from closes (mean one-day log move of the coin and its 11 other coins, inside the window) elsewhere; horizon 1 so every bar is a case; the coin's mean daily return is the mean of its 1-day returns pooled over all its windows; the supporting check's small group is bars with regime 'mean_reversion' and 0 < forecast < 10; the day-clustered t sums each UTC day's deviations from the mean across coins, with a G/(G-1) cluster correction; the plan's 30-day minimum leads to 'not observable' as the workflow prescribes.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.002344 on the check half (2022 onward) against +0.007315 on every window",
+    "main": 0.0023436576879153352,
+    "statistic": 0.9916745043155273,
+    "counts": {
+      "distinct days among forecast >= 10 cases": 579,
+      "forecast >= 10 cases": 2209,
+      "0 < forecast < 10 in-regime cases": 2914
+    }
+  }
+}

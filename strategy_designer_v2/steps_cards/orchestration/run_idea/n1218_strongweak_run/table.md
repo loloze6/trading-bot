@@ -15,20 +15,29 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-06.b1_underrun-bounce-wider-market | 133-06_one-day-underrun-bounces-back | plan | no effect (+0.88) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 133-06.b1.c1_down-day-laggard-next-day-bounce, 133-06.b1.c2_up-day-leader-carries-on, 133-06.b1.c3_choppy-agitated-laggard-bounce | 0.69 | 4.2 |
 | 133-06.b2_underrun-bounce-on-market-falls | 133-06_one-day-underrun-bounces-back | plan | inconclusive (+1.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1_next-day-underrun-bounce-falling-market, 133-06.b2.b2_agitated-underrun-next-day-bounce; 7.g: no ideas: The tested underrun bounce is too small and too uncertain to cover the cost of a trade (F1). The one pattern of size, the 20-day laggards' rebound in agitated markets (F2, F4), is the whole market's own rise rather than a move against the other coins (F3), and it rests on one year among about 150 cells examined. The other angles I looked at (other lead lengths, the market's 1-day move, weekday, regime, the book by regime) showed nothing graded beyond chance (F5, F6). | 1.24 | 6.1 |
 | 133-06.b2.b1_next-day-underrun-bounce-falling-market | 133-06.b2_underrun-bounce-on-market-falls | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1.b1_underrun-bounce-more-coins, 133-06.b2.b1.b2_agitated-underrun-next-day-bounce, 133-06.b2.b1.b3_crash-day-laggard-next-day-bounce; 7.g: 133-06.b2.b1.g1_laggard-rebound-after-deep-market-fall | 1.57 | 6.9 |
+| 133-06.b2.b2_agitated-underrun-next-day-bounce | 133-06.b2_underrun-bounce-on-market-falls | plan | no verdict | not checked | not judged: the run serves no need | - | 7.g: no ideas: The backtest's bars table held 0 coins and 0 rows, so nothing could be examined (forecast, positions, trades, regimes, bars by volatility, weekday or around the book's largest days) and no pattern can be told from chance; this record should be rebuilt by step 4 before it is read again. | 0.47 | 7.4 |
+| 133-08.g1_choppy-weekly-lead-given-back | 133-08_monthly-laggard-bought-back | plan | inconclusive (+1.65) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-08.g1.b1_choppy-weekly-lead-more-coins; 7.g: 133-08.g1.g1_choppy-swing-scaled-lead-give-back, 133-08.g1.g2_unusual-weekly-leader-falls-back | 1.18 | 6.1 |
+| 133-08.g1.b1_choppy-weekly-lead-more-coins | 133-08.g1_choppy-weekly-lead-given-back | plan | inconclusive (+1.80) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-08.g1.b1.b1_choppy-weekly-lead-fade-broader; 7.g: no ideas: I scanned 20 lookback-horizon cells, three trend states, three agitation states, nine boxes, coins, years, regime age and window thirds. The only consistent pattern is the tested idea's own choppy fade (F2), which is concentrated in w13–w18 and 2021 (F3). Its calm-choppy narrowing (F4) and the market-momentum reading (F6) do not stand out from chance at this many angles. So no new idea rests on a finding that stands out. | 1.28 | 6.2 |
+| 133-06.b2.b1.b1_underrun-bounce-more-coins | 133-06.b2.b1_next-day-underrun-bounce-falling-market | plan | inconclusive (+1.68) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1.b1.b1_agitated-underrun-one-day-bounce; 7.g: 133-06.b2.b1.b1.g1_deep-market-sell-off-rebound, 133-06.b2.b1.b1.g2_deepest-laggard-sharp-sell-off | 1.22 | 6.3 |
+| 133-06.b2.b1.b3_crash-day-laggard-next-day-bounce | 133-06.b2.b1_next-day-underrun-bounce-falling-market | plan | confirmed (+2.84) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 133-06.b2.b1.b3.d1_agitated-crash-day-laggard-bounce, 133-06.b2.b1.b3.d2_crash-laggard-three-day-bounce, 133-06.b2.b1.b3.d3_agitated-crash-laggard-hold; 7.g: 133-06.b2.b1.b3.g1_agitated-crash-laggard-bounce | 1.44 | 6.9 |
+| 133-06.b2.b1.b3.d1_agitated-crash-day-laggard-bounce | 133-06.b2.b1.b3_crash-day-laggard-next-day-bounce | plan | no effect (+0.53) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 133-06.b2.b1.b3.d1.c1_agitated-crash-laggard-catch-up, 133-06.b2.b1.b3.d1.c2_crash-laggard-bounce-by-lag; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.44 | 8.0 |
+| 133-06.b2.b1.b3.d2_crash-laggard-three-day-bounce | 133-06.b2.b1.b3_crash-day-laggard-next-day-bounce | plan | inconclusive (+1.75) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1.b3.d2.b1_crash-laggard-bounce-more-coins; 7.g: no ideas: Across about 60 groupings (the market's move, the coin's lead over 1, 3 and 7 days, up and down market days, swing level, volume, regime, weekday, own move), no pattern is both graded and clearly beyond chance. The strongest readings (F3, F4, F6) have t under 2 or are not ordered, so none supports a new idea. | 1.17 | 6.5 |
+| 133-06.b2.b1.b3.d3_agitated-crash-laggard-hold | 133-06.b2.b1.b3_crash-day-laggard-next-day-bounce | plan | inconclusive (+1.38) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1.b3.d3.b1_agitated-crash-laggards-more-coins; 7.g: no ideas: Across about a hundred cells (market move, lead or lag over 1 and 3 days, agitation, trend, weekday, volatility, window), the only cells with |t| above 2 are either the tested crash rebound itself, concentrated in about 20 extreme agitated crash days with no grading (F1, F2), or non-monotonic middle quintiles (F5). None stands out from chance once that many angles are counted. The crash rebound in agitated falling markets is also already held on the regime map (for example 047-01.b1, 036-01.g1.b1, 058-02.b1.g1.b2.b1). | 1.25 | 7.8 |
 
 ## Consumption
-11 ideas, 8.51 USD, 46.3 minutes in all.
+19 ideas, 17.94 USD, 101.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 1.09 | 4.9 |
-| step4_backtest | 0.00 | 20.7 |
-| step5_verdict | 1.75 | 5.2 |
-| step6_check | 0.00 | 0.6 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 1.53 | 3.8 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.b | 1.44 | 3.4 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.c | 2.70 | 7.1 |
+| step3_plan | 2.19 | 10.9 |
+| step4_backtest | 0.00 | 46.2 |
+| step5_verdict | 3.18 | 9.9 |
+| step6_check | 0.00 | 1.0 |
+| chart_files | 0.00 | 0.4 |
+| step7_7.g | 5.03 | 13.3 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.b | 3.60 | 9.0 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.d | 0.62 | 1.5 |
+| step7_7.c | 3.32 | 8.7 |
+| similarity_check | 0.00 | 0.2 |

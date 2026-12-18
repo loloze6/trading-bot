@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean per-grid-day sum of forecast x (coin next 7d log return - mean other coins' next 7d log return)",
+    "value": 0.20687724580263006,
+    "statistic": {
+      "name": "t of the mean over grid days",
+      "value": 1.7981543129274693
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 30 grid days"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid days": 330,
+    "cases": 880
+  },
+  "decided_by": "The t lies between -2 and 2 (neither confirm nor reject) with at least 30 grid days.",
+  "reading": "Grid is positions 0,7,14,... of each window keeping only those with a full 7 bars ahead, a grid day is the bar's timestamp, the others' mean uses the other coins with both closes present, and choppy means regime_trend == 'choppy' on the grid bar.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 6325,
+    "in_regime": 6325,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.798 (not below 1), 880 cases (30 needed)",
+    "t_in_idea_direction": 1.7981543129274693,
+    "cases": 880
+  }
+}

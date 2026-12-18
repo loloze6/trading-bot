@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (forecast/10) x (coin 7-bar return minus other coins' mean 7-bar return), grid bars, before costs",
+    "value": 0.007836132385313836,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed into one deviation",
+      "value": 1.651705227790736
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; over >= 100 cases on >= 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "book Sharpe minus holding Sharpe on choppy coin-days, before costs",
+    "value": -0.12470380291459005,
+    "passed": false
+  },
+  "counts": {
+    "cases": 880,
+    "distinct days": 330
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are the grid bars 0,7,14,... of each window with a non-zero forecast and a bar 7 rows later in the same window, the peers' mean uses the other coins with both closes present, the day-clustered t uses a G/(G-1) correction, and the supporting check's book is position after the close x the next close-to-close return on coin-days with regime_trend 'choppy', averaged over coins per day.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 6325,
+    "in_regime": 6325,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.652 (not below 1), 880 cases (30 needed)",
+    "t_in_idea_direction": 1.651705227790736,
+    "cases": 880
+  }
+}

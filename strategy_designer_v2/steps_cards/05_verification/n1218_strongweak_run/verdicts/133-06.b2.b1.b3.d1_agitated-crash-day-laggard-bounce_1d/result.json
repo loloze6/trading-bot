@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess next-day return of long forecast-rise cases (coin return minus coin's mean daily return)",
+    "value": 0.003544406065447055,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.5262870608388004
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and deeper-fall half beats shallower half; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deeper-fall half mean excess minus shallower-fall half mean excess (split at median market move)",
+    "value": 0.021977969697806486,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 135,
+    "cases": 296
+  },
+  "decided_by": "t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.526 (below 1), 135 cases (30 needed).",
+  "reading": "Situation = market mean log move of all run coins <= -0.05 and the coin's raw lag < 0 with a long forecast, active bars without a previous bar in the window are left out of the share; cases are every bar where the forecast rises >= 2 points above its lowest long level since the last bet (reset at flat), not filtered by regime columns; the day-clustered t uses a D/(D-1) correction; the deeper half is cases with market move strictly below the median, the rest the shallower half; fewer than 30 case days is reported as not observable.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 371,
+    "in_regime": 371,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.526 (below 1), 135 cases (30 needed)",
+    "t_in_idea_direction": 0.5262870608388004,
+    "cases": 135
+  }
+}

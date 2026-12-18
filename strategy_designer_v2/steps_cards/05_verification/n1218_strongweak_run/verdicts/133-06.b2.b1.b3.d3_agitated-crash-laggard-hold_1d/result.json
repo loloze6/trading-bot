@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9973118279569892,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of long cases over the coin's normal 3-bar drift",
+    "value": 0.012805665297025398,
+    "statistic": {
+      "name": "t of the mean, deviations summed per day",
+      "value": 1.3783816009809196
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-bar return on the market's one-day fall (-crash raw)",
+    "value": 0.4295672100433702,
+    "passed": true
+  },
+  "counts": {
+    "crash days carrying cases": 143,
+    "cases": 327
+  },
+  "decided_by": "|t| < 2 (or t undefined): inconclusive.",
+  "reading": "Cases are long bets (forecast rise >= 2 points from its lowest long level since the last bet), the first bet of each 3-bar grid cell per window; the market's move is the mean one-day log move of the 12 coins (recorded raw values, recomputed from closes where missing); the day-clustered t uses deviations summed per UTC day with a D/(D-1) correction; the plan's 30-crash-day minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 372,
+    "in_regime": 372,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.378 (not below 1), 143 cases (30 needed)",
+    "t_in_idea_direction": 1.3783816009809196,
+    "cases": 143
+  }
+}
