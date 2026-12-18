@@ -187,8 +187,9 @@ note and the fields read the run's file, header lines and a plan's category.
 **A research direction is what a new strategy must do to reduce the need's metric (the portfolio's measured
 weakness), and where.** Written by `reasoning/direction/`'s code (`../reasoning/direction/card.md`,
 `helper/direction.py`) from the why's chain and the need, in `reasoning/direction/<campaign>_run/`:
-- `direction.json`, `direction.md`: the requirements (one per measured part of the need's split, each checked by the
-  need's metric), where (the coins the why named), and what is open;
+- `direction.json`, `direction.md`: the requirements (one per measured part of the need's split, each with the check
+  it names; the judge, `reasoning/check/`, reads none of them: it checks the idea's side points in the falls, total and
+  per coin group), where (the coins the why named), and what is open;
 - `research.txt`: the same requirements in words, the research run's theme;
 - `command.md`: the research run's command (`run_brief --theme "$(cat research.txt)" --need <campaign> --data-use 2`).
 - No box by default, no ranking. The operator launches the run with `run_brief`; its ideas are judged (`reasoning/check`)

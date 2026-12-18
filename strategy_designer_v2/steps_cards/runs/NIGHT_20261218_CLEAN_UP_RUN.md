@@ -197,9 +197,17 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | `76e30be362c` | b3 | `run_viewer/runs.html` untracked (the card's rule of 2026-11-17: committed on the run-visualizer branch, ignored elsewhere) | the file stays on disk |
 | `cde30f4e5f9` | a9 | **proposal**: CLAUDE.md and HOW_WE_DESIGN_A_CARD.md (see the commit message) | the bot's tests measured for it: from its folder 1,841 passed, 0 failed, 16 skipped; from the root 1,835 passed, 6 failed (3 `test_cul273b_reindex_wiring`, 1 `test_engine_warmth`, 2 `test_built_components`), 16 skipped |
 | `9e6f7ee914c` | e1 | topic 76 (the backtest's per-window files: 96 % of the repository) | |
-**The cards' tests after all the commits** (00:30, `-n 2`, 9 min 50 s): **531 passed, 5 failed, 2 skipped**. Expected:
+**The cards' tests after all the commits** (00:19, `-n 2`, 9 min 50 s): **531 passed, 5 failed, 2 skipped**. Expected:
 652 before + 1 (the designer's new test in `check`, merged) − 120 (b1) − 2 (b2) = 531. The 5 failures are the same 5
 known reference tests; nothing new fails.
+**An independent check of the documentation commits** (00:30, a reviewer that did not write them; its table:
+`night_20261218_clean_up/review_of_the_documentation.md`): 14 errors in the added lines, all corrected in two commits
+(a9 fix `90c4e3bca3d`, a fix, below). The two that changed the operator's meaning, both in the CLAUDE.md proposal:
+"the bot trades the live portfolio" (false: no real order sent, the host runs paper, its service never passes
+`--orders on`) and the ledger rule narrowed to "trial ledger" (back to "any ledger"). Others: facts has a
+`validation/`; the judge reads none of the direction's requirements; two more readers of the chart files; 32 runs in
+runs.html, not 33; 3 campaigns launched runs, not 4; replay reads portfolio_book; a link to a removed file; a planned
+use dropped without a record (restored as a quote).
 Not done tonight (after the merges or the operator's): a5, a11b, a12, c2-c5; (d) is a proposal.
 The commands of CLAUDE.md after the commits: `run_idea --help`, `loop --help` (with `--python`), `select_next --help`
 (with the venv), and the reasoning helpers' `--help`: all work.
@@ -210,7 +218,7 @@ The commands of CLAUDE.md after the commits: `run_idea --help`, `loop --help` (w
 - 23:49 note to "@parent": runs are judged only with `--need`, which the direction's command and the conductor never pass (f1), and f2.
 - 23:53 stage 2 written: (a) 13 rows, (b) 5, (c) 6, (d) 6 conventions, (e) 6, found 15; reported to "@parent".
 - 00:05 a container restart stopped a test run and the a9 commit; both redone.
-- 00:30 the cards' tests after (b): 531 passed, the same 5 failed, 2 skipped (as expected).
+- 00:19 the cards' tests after (b): 531 passed, the same 5 failed, 2 skipped (as expected).
 - 23:46 **the cards' tests before any change** (`pytest -q strategy_designer_v2/steps_cards -n 4`, 8 min 21 s):
   **652 passed, 5 failed, 2 skipped**. The 5 failures are the known v8 reference numbers
   (`common/test_portfolio_book.py` x2, `reasoning/judge/helper/test_judge.py` x1, `reasoning/replay/helper/test_part_sizing.py` x2;

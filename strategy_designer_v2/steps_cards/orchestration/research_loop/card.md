@@ -1,4 +1,4 @@
-# research_loop: runs, merges and the direction following one another by themselves (designed 2026-12-02; launched: 4 campaigns)
+# research_loop: runs, merges and the direction following one another by themselves (designed 2026-12-02; 4 campaigns started, 3 launched runs)
 
 (Function card, `../../HOW_WE_DESIGN_A_CARD.md`. No model call of its own, so no prompt or model sections; like `loop`
 it has what a step card has not: its turn (the tick), its rules, failures, where its state lives. Its design and the

@@ -61,4 +61,4 @@ VENV reasoning/information/helper/catalogue.py [--data DIR] [--out DIR]
 
 ## The layout (every step and tool)
 `card.md`, `helper/` (the code and its tests, `test_<module>.py`), `validation/` once validated, `<campaign>_run/` (a
-campaign's outputs). The facts, the why, the need, the direction and the judge have no `validation/` yet.
+campaign's outputs). The why, the need, the direction and the judge have no `validation/` yet (the facts have one, 2026-12-15).
