@@ -1,0 +1,211 @@
+{
+  "run_id": "20261218T070813Z_0b5987a7",
+  "created_utc": "2026-12-18T07:08:19.436930+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "regime_trend",
+          "class": "strategies.strategy_components.MovingAverageAgeComponent",
+          "params": {
+            "period": 200,
+            "max_bars": 20
+          }
+        }
+      ],
+      "rules": [],
+      "default_regime": "unknown",
+      "vetoes": [
+        {
+          "id": "regime_trend",
+          "transforms": [
+            {
+              "op": "identity"
+            }
+          ],
+          "rules": [
+            {
+              "op": "gt",
+              "value": -20
+            }
+          ],
+          "result": "chop"
+        }
+      ]
+    },
+    "strategies": {
+      "regimes": {
+        "unknown": {
+          "components": [
+            {
+              "id": "market_move",
+              "class": "strategies.strategy_components.MarketMoveComponent",
+              "params": {
+                "period": 3
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 5
+    },
+    "aux_feeds": [
+      "other_coins"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "0b5987a7f48aca4d450dc87a49e528c539ff15b98219805ea5dfc9afb1c9d73d",
+  "data": {
+    "symbols": [
+      "BCHUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2018-05-26 00:00:00",
+    "end": "2019-04-30 00:00:00",
+    "bar_count": 340,
+    "data_sha256": "d75e5ea0432a0932b38f6ce6279d6d90b289cd259ccd40fba49d690f5dbd84d7"
+  },
+  "git_sha": "e4f56ecf64990d57f5eff764bb85375599d3f041-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [
+      "other_close_1",
+      "other_close_10",
+      "other_close_11",
+      "other_close_2",
+      "other_close_3",
+      "other_close_4",
+      "other_close_5",
+      "other_close_6",
+      "other_close_7",
+      "other_close_8",
+      "other_close_9",
+      "other_high_1",
+      "other_high_10",
+      "other_high_11",
+      "other_high_2",
+      "other_high_3",
+      "other_high_4",
+      "other_high_5",
+      "other_high_6",
+      "other_high_7",
+      "other_high_8",
+      "other_high_9",
+      "other_low_1",
+      "other_low_10",
+      "other_low_11",
+      "other_low_2",
+      "other_low_3",
+      "other_low_4",
+      "other_low_5",
+      "other_low_6",
+      "other_low_7",
+      "other_low_8",
+      "other_low_9",
+      "other_open_1",
+      "other_open_10",
+      "other_open_11",
+      "other_open_2",
+      "other_open_3",
+      "other_open_4",
+      "other_open_5",
+      "other_open_6",
+      "other_open_7",
+      "other_open_8",
+      "other_open_9",
+      "other_volume_1",
+      "other_volume_10",
+      "other_volume_11",
+      "other_volume_2",
+      "other_volume_3",
+      "other_volume_4",
+      "other_volume_5",
+      "other_volume_6",
+      "other_volume_7",
+      "other_volume_8",
+      "other_volume_9"
+    ],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": [
+      "other_coins"
+    ],
+    "other_coins": {
+      "1": "ALGOUSD",
+      "2": "XMRUSD",
+      "3": "AAVEUSD",
+      "4": "FILUSD",
+      "5": "DOGEUSD",
+      "6": "LDOUSD",
+      "7": "ZECUSD",
+      "8": "GRTUSD",
+      "9": "LTCUSD",
+      "10": "TRXUSD",
+      "11": "BTCUSD"
+    },
+    "data": {
+      "other_coins": {
+        "source": "kraken_BCHUSD_other_coins_86400s",
+        "rows_sha256": "b03e5bae58a43c7101bc3739c8ed540399d5ee86d5daa771f8467d400c2e1593"
+      }
+    }
+  }
+}

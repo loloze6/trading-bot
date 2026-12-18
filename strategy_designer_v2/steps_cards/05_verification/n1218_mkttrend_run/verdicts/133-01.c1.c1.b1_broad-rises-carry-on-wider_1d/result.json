@@ -1,0 +1,33 @@
+{
+  "situation_check": {
+    "agreement": 0.9328001195993422,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 3-day excess return on grid bars with forecast > 0",
+    "value": 0.0012520142112612232,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.4126216448050627
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and top third > bottom third; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess return (by forecast)",
+    "value": 0.012173573565115125,
+    "passed": true
+  },
+  "counts": {
+    "distinct days carrying in-regime cases": 577,
+    "in-regime grid cases": 4551
+  },
+  "reading": "Situation recomputed from the coin's and other coins' closes (mean of available coins' daily log moves summed over 3 bars, breadth = share up minus share down over 3 bars), active bars where it cannot be computed (first 3 bars of a window) left out; excess return = grid 3-bar return minus the coin's mean grid 3-bar return over all its windows; t clustered by UTC day (deviations summed per day, G/(G-1) correction); thirds split by forecast rank (stable sort, np.array_split).",
+  "status": "no effect",
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.413 (below 1), 577 cases (30 needed).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.413 (below 1), 577 cases (30 needed)",
+    "t_in_idea_direction": 0.4126216448050627,
+    "cases": 577
+  }
+}

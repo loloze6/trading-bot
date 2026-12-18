@@ -1,3 +1,8 @@
+133-01.c1.c1.b1_broad-rises-carry-on-wider_1d: no effect (fit: exact) [main: 0.00125201; t of the mean, cases of one day summed 0.412622; distinct days carrying in-regime cases 577, in-regime grid cases 4551]
+133-01.c1.c1.g1.b1.b1.b1_laggards-follow-more-coins_1d: inconclusive (fit: exact) [main: 0.00675212; t of the mean, same-day cases summed 1.86282; cases 1937, distinct days 843]
+133-01.c1.c1.g1.b1.b1_laggards-follow-broad-market-moves_1d: inconclusive (fit: exact) [main: 0.00399417; t of the mean, cases summed per day 1.50087; cases 2385, distinct days 1250]
+133-01.c1.c1.g1.b1_broad-move-carries-more-coins_1d: inconclusive (fit: exact) [main: 0.0066709; day-clustered t 1.64128; distinct grid days holding cases in the rising regime 983, cases 3365]
+133-01.c1.c1.g1_rising-market-broad-move-carries_1d: inconclusive (fit: exact) [main: 0.0228358; t of the mean of day sums 1.63894; independent days 983, cases 3365]
 133-01.c1.c1_broad-rises-carry-on_1d: inconclusive (fit: exact) [main: 0.00408785; t of the weighted mean, cases grouped by day 1.08034; cases 4551, distinct days 577]
 133-01.c1_coins-follow-broad-common-moves_1d: no effect (fit: exact) [main: -0.000151104; day-clustered slope t -0.470858; cases 6021, distinct days 753]
 133-01.c2_laggard-rises-in-agitated-uptrend_1d: mismatch: the test does not match its plan (agreement 0.86582, regime 1) (fit: exact)

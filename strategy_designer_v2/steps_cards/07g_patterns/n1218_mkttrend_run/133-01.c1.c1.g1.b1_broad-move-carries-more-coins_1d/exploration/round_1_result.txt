@@ -1,0 +1,80 @@
+## signal x unusual fwd, clustered
+         set   signal      mean         t     n  days
+0        all     mkts  0.010696  1.836428  2764   634
+1        all      gap -0.001687 -0.308927  2764   634
+2        all     owns  0.011235  1.497282  2764   634
+3        all  breadth  0.005722  1.889836  2764   634
+4     rising     mkts  0.017220  2.199325  1155   426
+5     rising      gap -0.009733 -0.761657  1155   426
+6     rising     owns  0.023743  1.623653  1155   426
+7     rising  breadth  0.010235  2.406203  1155   426
+8    falling     mkts  0.012858  1.622043   950   286
+9    falling      gap  0.003345  1.558440   950   286
+10   falling     owns  0.007179  1.005960   950   286
+11   falling  breadth  0.007739  1.877218   950   286
+12    choppy     mkts -0.003858 -0.318389   659   310
+13    choppy      gap  0.005162  1.244845   659   310
+14    choppy     owns -0.004841 -0.407152   659   310
+15    choppy  breadth -0.005094 -0.902227   659   310
+16      calm     mkts  0.009135  1.270057  1058   380
+17      calm      gap  0.005235  1.844645  1058   380
+18      calm     owns  0.004875  0.744668  1058   380
+19      calm  breadth  0.005416  1.570416  1058   380
+20  agitated     mkts  0.006823  0.807293   932   373
+21  agitated      gap -0.011147 -0.750453   932   373
+22  agitated     owns  0.016919  0.986016   932   373
+23  agitated  breadth  0.005647  1.075515   932   373
+
+## broad moves: fwd in mkt dir by gap quintile
+        gap       fwd    n       hit
+q                                   
+0 -1.089305  0.008169  366  0.489071
+1 -0.187467  0.006184  365  0.471233
+2  0.135147  0.006991  365  0.534247
+3  0.517691  0.009586  365  0.523288
+4  1.641341  0.005896  366  0.527322
+
+## own scaled move quintile -> ufwd
+        owns      ufwd    n
+oq                         
+0  -1.725453 -0.001923  553
+1  -0.486290 -0.008536  553
+2   0.031205 -0.000567  552
+3   0.599169 -0.002166  553
+4   2.069732  0.013191  553
+
+## own quintile x trend
+oq              0         1         2         3         4
+trend                                                    
+choppy   0.005815 -0.002959 -0.008297 -0.016884 -0.004958
+falling -0.008543 -0.007518 -0.007190  0.004485 -0.001362
+rising  -0.000867 -0.012242  0.009452  0.001252  0.032069
+
+## vol rank quartile -> fwd
+Empty DataFrame
+Columns: [fwd, n]
+Index: []
+
+## weekday -> fwd
+         fwd    n
+wd               
+0  -0.000263  422
+1   0.030686  392
+2   0.009258  373
+3   0.001828  404
+4   0.003559  409
+5   0.027204  381
+6   0.008542  383
+
+## book bar return by agitation (in pos)
+              mean       std  size
+agit                              
+agitated  0.001809  0.030672  1908
+calm     -0.000343  0.033077  1086
+unknown   0.000208  0.039128  1474
+
+## book long vs short
+           mean       std  size
+alloc                          
+-1.0  -0.001493  0.036379  1970
+ 1.0   0.002533  0.032371  2498

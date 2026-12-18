@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.972745971888927,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed unusual 3-day move (net of coin drift) on bet-start cells",
+    "value": 0.003994168859095786,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.5008670370037576
+    },
+    "threshold": "confirm: t >= 2 with slope > 0; reject: t <= -2; otherwise inconclusive; minimum 200 cases over 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of signed unusual move on |forecast|",
+    "value": -0.00030586053227653717,
+    "passed": false
+  },
+  "counts": {
+    "cases": 2385,
+    "distinct days": 1250
+  },
+  "decided_by": "Inconclusive rule: the t of the mean signed unusual move lies between -2 and 2.",
+  "reading": "A cell of each window's 3-bar grid (from its first row) is a case when a bet (forecast rise of >= 2 points on its side from its low since the last bet, from 0 after flat or side change) starts in it, taking the first such bet's bar and its simple return to 3 bars later inside the window, drift being the coin's mean non-overlapping 3-bar return over all its windows, and the minimum counts giving 'not observable' rather than the plan's 'inconclusive'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 5834,
+    "in_regime": 5834,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.501 (not below 1), 2385 cases (30 needed)",
+    "t_in_idea_direction": 1.5008670370037576,
+    "cases": 2385
+  }
+}

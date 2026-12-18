@@ -1,0 +1,36 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean forecast-weighted unusual 3-day return",
+    "value": 0.0066709001909033535,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 1.641277447187042
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2; reject: mean < 0 with day-clustered t <= -2; else inconclusive; at least 100 distinct grid days with cases in the rising regime"
+  },
+  "supporting_check": null,
+  "counts": {
+    "distinct grid days holding cases in the rising regime": 983,
+    "cases": 3365
+  },
+  "decided_by": "The day-clustered t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation = market_move raw value nonzero with forecast sign equal to its sign (regime left to the regime columns); cases are grid bars (positions 0,3,6,... of each window) with regime_trend 'rising', nonzero forecast and a 3-bar forward close inside the window; the coin's mean 3-bar return is over all grid bars of all its windows; days are UTC calendar dates of the case bars; day-clustered t = mean / (sqrt(G/(G-1) * sum over days of summed deviations squared) / n).",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 10308,
+    "in_regime": 10308,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.641 (not below 1), 983 cases (30 needed)",
+    "t_in_idea_direction": 1.641277447187042,
+    "cases": 983
+  }
+}

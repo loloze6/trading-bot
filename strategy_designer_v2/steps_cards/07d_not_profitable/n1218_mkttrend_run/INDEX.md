@@ -1,3 +1,8 @@
+133-01.c1.c1.b1_broad-rises-carry-on-wider_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-01.c1.c1.g1.b1.b1.b1_laggards-follow-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-01.c1.c1.g1.b1.b1_laggards-follow-broad-market-moves_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-01.c1.c1.g1.b1_broad-move-carries-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-01.c1.c1.g1_rising-market-broad-move-carries_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 133-01.c1.c1_broad-rises-carry-on_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 133-01.c1_coins-follow-broad-common-moves_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 133-01.c2_laggard-rises-in-agitated-uptrend_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough; 1 of step 6's measures failed, at most 2)

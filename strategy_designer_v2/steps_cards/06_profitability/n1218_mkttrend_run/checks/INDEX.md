@@ -1,3 +1,8 @@
+133-01.c1.c1.b1_broad-rises-carry-on-wider_1d: not profitable enough [Sharpe 0.8529; Sharpe minus holding's Sharpe -0.0144; Calmar 0.5339]
+133-01.c1.c1.g1.b1.b1.b1_laggards-follow-more-coins_1d: not profitable enough [Sharpe 0.18; Sharpe minus holding's Sharpe -0.8664; Calmar 0.003905]
+133-01.c1.c1.g1.b1.b1_laggards-follow-broad-market-moves_1d: not profitable enough [Sharpe 0.18; Sharpe minus holding's Sharpe -0.8664; Calmar 0.003905]
+133-01.c1.c1.g1.b1_broad-move-carries-more-coins_1d: not profitable enough [Sharpe 0.1701; Sharpe minus holding's Sharpe -0.8763; Calmar -0.03389]
+133-01.c1.c1.g1_rising-market-broad-move-carries_1d: not profitable enough [Sharpe 0.1701; Sharpe minus holding's Sharpe -0.8763; Calmar -0.03389]
 133-01.c1.c1_broad-rises-carry-on_1d: not profitable enough [Sharpe 0.8529; Sharpe minus holding's Sharpe -0.0144; Calmar 0.5339]
 133-01.c1_coins-follow-broad-common-moves_1d: not profitable enough [Sharpe 0.1087; Sharpe minus holding's Sharpe -0.7587; Calmar -0.08869]
 133-01.c2_laggard-rises-in-agitated-uptrend_1d: not profitable enough [Sharpe 0.8511; Sharpe minus holding's Sharpe 0.1325; Calmar 0.5462]

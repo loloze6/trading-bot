@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the mean of per-day sums of (forecast/10) x (3-bar forward return minus coin's mean 3-bar return)",
+    "value": 0.022835787530406704,
+    "statistic": {
+      "name": "t of the mean of day sums",
+      "value": 1.6389353368407853
+    },
+    "threshold": "confirm: t >= 2 over at least 30 independent days with the supporting check passed; reject: t <= -2 over at least 30 days"
+  },
+  "supporting_check": {
+    "name": "largest third by |forecast| minus smallest third, mean forecast-signed excess 3-bar return",
+    "value": 0.0035622944065794053,
+    "passed": true
+  },
+  "counts": {
+    "independent days": 983,
+    "cases": 3365
+  },
+  "decided_by": "The t is between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation check: an active bar agrees when the recorded raw market_move (recomputed from the closes where not recorded) is nonzero with the forecast's sign; cases are bars at grid positions 0,3,6,... of each window with regime_trend 'rising', nonzero forecast and a forward 3-bar return inside the window; the coin's mean 3-bar return is over its non-overlapping grid returns in all windows; grid days are UTC dates of the case bars; thirds are floor(n/3) cases at each end of the |forecast| ordering (ties broken by time then coin); fewer than 30 days with cases is 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 10308,
+    "in_regime": 10308,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.639 (not below 1), 3365 cases (30 needed)",
+    "t_in_idea_direction": 1.6389353368407853,
+    "cases": 3365
+  }
+}

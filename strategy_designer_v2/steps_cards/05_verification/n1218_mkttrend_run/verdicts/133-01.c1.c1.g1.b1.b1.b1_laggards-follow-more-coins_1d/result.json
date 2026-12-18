@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed 3-bar forward return minus coin's holding mean, on nonzero-forecast grid bars",
+    "value": 0.0067521233923879785,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 1.8628247397573365
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting mean > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean signed 3-bar log move of coin minus other coins' average",
+    "value": 0.0007200064371583354,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1937,
+    "distinct days": 843
+  },
+  "decided_by": "The main t is between -2 and 2.",
+  "reading": "Coins' 3-bar moves are log moves within a window (bars without 3 prior bars in the window are left out of the situation check), the market move is the recorded market_move raw value (else the summed mean log move of the other_close coins), the t clusters cases by UTC day (day sums of deviations, D/(D-1) correction), and the plan's 'fewer than 100 cases or 50 days' is reported as not observable.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 5834,
+    "in_regime": 5834,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.863 (not below 1), 1937 cases (30 needed)",
+    "t_in_idea_direction": 1.8628247397573365,
+    "cases": 1937
+  }
+}
