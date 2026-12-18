@@ -14,6 +14,7 @@
 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: confirmed (fit: adapted) [main: 0.0463541; t of the weighted mean, cases of one day as one 2.66062; slide cases 94, days of slide cases 50, supporting slide cases 94, supporting rebound cases 90]
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: inconclusive (fit: adapted) [main: 0.029075; t of the weighted mean, cases summed per day 1.9704; cases 119, days with cases 70]
 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues_1d: confirmed (fit: adapted) [main: 0.0358423; t of the mean, cases summed per day 2.49633; cases 146, days 75, active bars 201, slope t 0.372472]
+134-01.g1.g1.g1.b1.b1.d2_slide-still-running-continues_1d: inconclusive (fit: adapted) [main: 0.0490157; t of the mean, cases of a day summed 2.73215; cases 110, distinct days 59]
 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues_1d: confirmed (fit: adapted) [main: 0.0420754; t of the mean, cases of one day together 2.31685; cases 94, days 50]
 134-01.g1.g1.g1.b1_calm-slide-on-more-coins_1d: inconclusive (fit: adapted) [main: 0.0257168; t of weighted mean, cases of a day summed 1.9895; distinct case days 80, cases 135]
 134-01.g1.g1.g1_calm-sharp-fall-slide-continues_1d: inconclusive (fit: adapted) [main: 0.0253019; t of the weighted mean, cases summed per day 1.97417; cases 158, distinct days 86]

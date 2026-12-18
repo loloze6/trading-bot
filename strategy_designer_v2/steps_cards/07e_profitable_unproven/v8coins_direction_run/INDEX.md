@@ -14,6 +14,7 @@
 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
+134-01.g1.g1.g1.b1.b1.d2_slide-still-running-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 134-01.g1.g1.g1.b1_calm-slide-on-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
 134-01.g1.g1.g1_calm-sharp-fall-slide-continues_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
