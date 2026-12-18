@@ -179,3 +179,27 @@ while the record is still "started", names the same versions in the same order a
 holds no result; the versions' strategies and weights must equal the record's. The partial record of the strategy
 that was running was deleted (step 4 skips a record that has one window run). Resumed 00:15:37 (`resumed_utc` in the
 record). Told the designer.
+
+## Stage 4 (01:27 UTC): the comparison, the main pair
+**Warnings first:** about 90 rule variants were tried by session 1 on these years (the luck figures count one
+comparison each); **the new rule is tested WITHOUT the 10 Calmar-only books that had no common record** (the new rule
+on the present pool, not on its full pool); step 5's verdicts, the ideas and the rules' design still read all years;
+2026 goes against the new rule.
+**The frame:** the 197 books with a common record and a research chart, the 25 portfolio coins, walk-forward k = 8..31
+(windows 9-32, 2018-04 to 2026-08), step 6 read only on the past; only the rule changes. 20 drawn tie-breaks per rule,
+paired by draw (`night_20261218/portfolio_rule/stage4_main.json`, 39 min, 2 workers; table by `stage4_table.py`).
+| Rule | held | 2018-2026 at a 20 % fall (Sharpe) | windows above today's (luck) | 2018-21 at one scale (Sharpe) | 2022-25 | 2026 | 20 drawn tie-breaks 10 / 50 / 90 % |
+|---|---|---|---|---|---|---|---|
+| today's rules | 19.2 | +41.4 % (1.56) | | +76.2 % (2.36) | +24.3 % (1.03) | **+2.0 %** (0.20) | +26.2 / +31.7 / +36.3 % (brief order above all 20) |
+| **distinct_bets** | 26.4 | **+59.2 % (2.01)** | **17 of 24 (3.2 %)** | +105.9 % (2.70); 7 of 10 | +40.4 % (1.62); 9 of 12 (7.3 %) | **-6.3 %** (-0.33); 1 of 2 | **+54.4 / +58.9 / +66.5 %**; 20 of 20 above today's paired draw; its own at the 55th percentile |
+(Worst fall at the one scale: today's 16.0 / 18.4 / 10.6 % by sub-period; the new rule's 16.7 / 18.8 / 14.5 %.)
+**Reading: O4a on 2018-2026, 2018-21 and 2022-25; 2026 against.** The new rule is above today's over 2018-2026 by
+17.8 points, in 17 of 24 windows, and above today's whatever the tie-break of either (every drawn new-rule set above
+every drawn order of today's but today's own brief order, which is above all 20 of its draws: brief order is lucky).
+On 2026 (8 months, 2 windows; the only span no step-6 verdict saw) it is 8.3 points below. **The card's tie-break**
+(least moving together) gives +59.2 %, the median of its draws; session 1's tie-break gave +68.3 % on the same
+frame (its 95th percentile: luck). The definitions card's choice costs nothing against a typical draw and drops a
+lucky one: the honest number for the new rule is about +59 %, not +68 %.
+**Not proven to optimality:** at 2 of the 24 steps (k = 22, 23) the tie-break's second stage stopped at its 5-minute
+limit and the best set found was used (the size is exact). The figure +59.2 % against +59.6 % in the proof run (where
+the last tie-break was by brief order, before it was set to the key's name) shows how little that changes.
