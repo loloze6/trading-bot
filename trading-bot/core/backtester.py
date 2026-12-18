@@ -20,7 +20,7 @@ from reporting.run_artifact import (
     write_metrics_json, write_forecast_distribution,
     build_core, build_per_regime, build_forecast_bins, build_dynamic, build_regime_validity,
     build_bar_equity,
-    _get_git_sha,
+    _get_git_sha, run_git_sha,
 )
 """
 Backtesting Engine
@@ -651,7 +651,7 @@ class BacktestEngine:
             ),
             symbols=self.symbols,
             timeframe=f"{self.data_manager.interval_seconds}s",
-            git_sha=_get_git_sha(),
+            git_sha=run_git_sha(),
             lookback=self.strategy.strategy_engine.lookback,
             warmup=self.strategy.strategy_engine._warmup,
             feeds=feeds,
