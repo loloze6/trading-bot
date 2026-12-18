@@ -29,6 +29,10 @@ Bars, one row per bar, in time order:
   where their regime was active (elsewhere the column is missing, which is not a value of zero). The regime
   detector's components are not recorded at all: its decision is `regime`. A measure on bars where a component is
   not recorded recomputes it from the prices.
+- `other_open_<k>`, `other_high_<k>`, `other_low_<k>`, `other_close_<k>`, `other_volume_<k>` (2026-12-18; only in a
+  record whose config reads the other coins of its run's list, `run_coins.md`): the k-th other coin's bar at the
+  same time, raw; empty where that coin had no bar. The window's `manifest.json` names coin k (`feeds.other_coins`).
+  A measure may read them (e.g. the coin's move against the other coins'); the book still trades the coin alone.
 - Do not use: `confidence`, `strategy`, `balances.*`, `postRebalance_balances.*` (known to be wrong), or other
   `debug_*` columns.
 
