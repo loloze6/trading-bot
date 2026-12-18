@@ -7,7 +7,7 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Next:** task 4 (cause found: 001-01's common record rerun on 2026-12-15 with the RSI fix; writing it up), task 5.
+- **Next:** task 5. Task 4 written (its commit).
   The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
   built (this commit).
 
@@ -21,7 +21,7 @@ years not used to choose.**
 | 1 | the new final draw, prepared for session A | done, for the operator's approval |
 | 2 | the 25 coins' price files stored | done (18 refetched; the 7's hourly files added) |
 | 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
-| 4 | why v8's five reference tests fail | not started |
+| 4 | why v8's five reference tests fail | done: cause proven; a decision for the operator |
 | 5 | why line 7.d did not run on 135-02.b1 | not started |
 
 ## Task 1: the new final draw
@@ -193,3 +193,45 @@ the span is found, an extension or a change after the span is not, a bar removed
 candidate until its record is a new one), `run_idea`'s set-aside; `select_next`, `run_idea`, `loop`: all pass.
 **Not covered:** a feed's values; step 7 is not called again; step 9's common records and the final tests (the same
 check applies; not wired).
+
+## Task 4: why v8's five reference tests fail
+**The five tests:** `common/test_portfolio_book.py` (the reference daily return; the worst fall at the factors 21.38 %),
+`reasoning/judge/helper/test_judge.py::test_the_frame_sizes_today_as_the_live_file`,
+`reasoning/replay/helper/test_part_sizing.py` (two). All compare what the code computes from today's records with
+the numbers of the live file `trading-bot/portfolios/v8_24coins/portfolio.json` (made 2026-12-08, `498e2eb7722`) and
+its reference daily file `runs/stage5_mock/expected_range.daily.csv.gz` (2026-12-08, `671c67d42b9`).
+
+**Which record changed, when, why (proven, not read from the code):** one record, **001-01.a1.c1 high-rsi-trend-
+continuation 1d's common record** (`paying_rerun_run`), rerun on 2026-12-15 (`6d3e53f3110`, the operator's go,
+`WHY_RECORDS_RUN.md`) on today's code, which includes the fix of `RSIPullbackComponent` (2026-12-04, `4fcd4949d9d`,
+`FIX_RSIPULLBACK_HISTORY_RUN.md`): before it, the RSI's value depended on how much history was loaded before the
+window (Wilder's average over the whole row buffer); after it, on a stated window of 141 bars. The rerun drops each
+coin's first window (465 to 442 coin-windows) and moves the values a little. The live file and the reference were made
+on the record of 2026-12-05 (`3b36226f814`), before the fix reached it.
+**Proof:** in a scratch checkout of the base commit with that one record (its record, verdict, check and index lines)
+put back as it was before `6d3e53f3110`: the worst fall at the factors is **0.2138** (the live file's 21.38 %), the size
+0.40 / (2 x fall) = **0.9355** (the live file's), the correlation factor 1.5633 (the live file's), the daily return
+equals the reference file within 5e-10 on all 3,864 days, and **the three test files pass, 21 of 21**. With today's
+record: 0.2169, 0.9221, 1.5764, and the five fail. No other record is involved.
+
+**Which side is right:** **today's record**: the old one carried a defect (a value that changed with the history
+loaded), fixed and proven on 2026-12-04/05. **The live file's numbers follow the old record** (its size, fall at the
+factors and correlation factor are reproduced exactly only with it).
+
+**The consequence, v8 on the live file's coins and weights, at the live size:**
+| | Old record (the live file) | Today's record |
+|---|---|---|
+| Worst fall at the factors (sets the size) | 21.38 % | 21.69 % |
+| Size for the accepted 40 % fall | 0.9355 | 0.9221 (−1.4 %) |
+| Correlation factor | 1.5633 | 1.5764 |
+| All years: yearly return, worst fall, Sharpe | 46.7 %, 17.2 %, 2.20 | 44.5 %, 17.4 %, 2.15 |
+| From 2022: yearly return, worst fall, Sharpe | 26.2 %, 17.2 %, 1.47 | 26.4 %, 17.4 %, 1.48 |
+The difference is in the years before 2022 (the dropped first windows); from 2022 v8 is the same.
+
+**Fixed:** nothing (nothing is certain to fix without a choice: the tests are right to say the live file no longer
+follows the records). **For the operator, one decision:** (A, recommended) measure the live file's sizing again on
+today's records (size 0.9221, fall 21.69 %, correlation factor 1.5764) and regenerate the stage 5 reference daily file;
+the five tests then compare against it again; consequence: the live size 1.4 % smaller, any stage 5 comparison made
+against the old reference made again; shared and live files, so the operator's go. (B) keep the live file as it is
+(portfolio creation's decision of 2026-12-15) and change the five tests to say so (they would then test nothing
+against the records). Until decided the five tests stay failing, by design.
