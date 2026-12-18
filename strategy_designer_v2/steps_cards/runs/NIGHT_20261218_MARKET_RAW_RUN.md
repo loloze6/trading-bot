@@ -406,3 +406,18 @@ refused by `test_aux_feed_agg_last_resample`). My error: I did not rerun the who
 saying the branch was proven. Told the designer at once with the remedy (bring `f97d28d80c5` into the runs' branches
 through the loop's conductor, then retry the builds). **Known gap, separate:** the leaders run asks for "the leaders'
 own move" as a condition; only the gap to the leaders exists in the catalogue.
+
+### P3, isolated (05:50-06:25 UTC, the same 30 days on Kraken's own candles, each run with its replay)
+| Portfolio | Trades of the added strategy | P1 | P2 | P3 before costs (residual daily max / cumulative; pass: 0.0005 / 0.5 point) | P3 after costs (shown) | Verdict |
+|---|---|---|---|---|---|---|
+| plain v8_12coins | | 180 of 180 | 0.495 | 0.000061 / +0.006 % | +0.048 % | **PASS** |
+| v8 + 135-02 (1d, reads the other coins) | 0 (its breadth regime never met in these 30 days) | 192 of 192 | 0.495 | 0.000061 / +0.006 % | +0.048 % | PASS (tests nothing of P3 for it) |
+| v8 + the 1h fixture rebuilt on the coin's own price (same transforms and sizing) | 2,767 | 192 of 192 | 0.500 | 0.000182 / +0.015 % | +0.125 % | **PASS** |
+| v8 + 135-02 + the 1h fixture **reading the other coins** | 3,119 | 204 of 204 | 0.500 | **0.000823 / +0.82 %** | +0.11 % | **FAIL (P3 before costs)** |
+**Reading, faithfully:** the decisions are the engine's in every run (P1), so the strategy reads the other coins live as
+in the backtest. The account's return after costs matches the records within the shown range in every run. The
+before-costs comparison fails only with the hourly strategy reading the other coins; turnover alone does not explain
+it (the own-price variant of the same turnover passes). The records' trade columns are present. **Cause not found
+tonight.** For the operator: stage 7's mock step is **not passed** for a portfolio holding such an hourly strategy until
+P3's before-costs gap is explained (the next check: P3 per coin and day, the account's fills against the records' cost
+estimate). The daily strategy reading the other coins passes, but it did not trade in the window.
