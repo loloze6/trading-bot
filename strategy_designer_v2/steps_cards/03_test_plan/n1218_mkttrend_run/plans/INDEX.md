@@ -1,3 +1,4 @@
+133-01.c1.c1_broad-rises-carry-on_1d: plan (fit: exact) [BCH, ALGO, XMR, AAVE, FIL, DOGE, LDO, ZEC, GRT, LTC, TRX, BTC, 1d, folds A, B, C, D]
 133-01.c1_coins-follow-broad-common-moves_1d: plan (fit: exact) [BCH, ALGO, XMR, AAVE, FIL, DOGE, LDO, ZEC, GRT, LTC, TRX, BTC, 1d, folds A, B, C, D]
 133-01.c2.g1_breadth-graded-laggard-catch-up_1d: missing-components: The laggard condition and the 10-day long can be built from CoinAgainstMarketComponent and the header regime. No component gives the [BCH, ALGO, XMR, AAVE, FIL, DOGE, LDO, ZEC, GRT, LTC, TRX, BTC, 1d, folds A, B, C, D]
 133-01.c2_laggard-rises-in-agitated-uptrend_1d: plan (fit: exact) [BCH, ALGO, XMR, AAVE, FIL, DOGE, LDO, ZEC, GRT, LTC, TRX, BTC, 1d, folds A, B, C, D]
