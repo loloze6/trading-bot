@@ -2,7 +2,7 @@
 
 (`00_plan.md`, stage 6. Words: `03_operations.md` (a run, a start, a clean stop, a hard stop), `03_live_mode.md`
 (the trading key, an order, a fill), `03_safety_stop.md`, `04_hosting.md` (the host, the service, `status`, the alert).)
-Status: **specification in discussion with the operator, decision by decision** (started 2026-12-08). Nothing built.
+Status: **live since 2026-12-09** (the first real order 2026-12-09 17:00 UTC); "closely watched" until about 2026-01-06 (L9). The specification and its build: below.
 
 ## Business objective, one question
 **Does the bot, trading the final portfolio with the account's real money, send the orders it computes, get them
@@ -19,10 +19,19 @@ something is broken and able to stop it in a minute?**
 | **Broken** | the bot does not do what it is built to do: any decision different from the replay (P1), an order the bot did not intend, an order refused hour after hour, a position far from its target, a cycle missing (the design session's reading): stop at once. The cap acting is *high exposure* and the safety stop acting a *big loss*, not broken (the operator, 2026-12-08: the alert categories below) |
 | **A bad stretch** | the bot does what it is built to do (decisions identical to the replay) and the money falls within the expected range: carry on; the fall alerts (20 %, 30 %: the operator looks) and the safety stop (40 %: it acts) are its limits |
 
-## Today (2026-12-08, measured)
+## Live now (2026-12-18, measured)
+| What | State |
+|---|---|
+| The run | `live_v8_24coins` on the host (netcup), mode `live` with `--orders on`, since **2026-12-09 15:50 UTC**; one session, never restarted |
+| The portfolio file it runs | **`trading-bot/portfolios/v8_24coins/portfolio.json`** (15 strategies on 24 coins; size 0.9357, `stop_fall` 0.4, `max_leverage` 3; master `4342b228232` on the host). Not `v8_20coins_sized`: that file was the host's paper run until 2026-12-09 |
+| The money | **538.60 USD** at the start (Kraken Futures, cross margin; about 495 EUR at the ECB rate of 2026-12-09, 1.0880); no money added or taken out since |
+| The first real order | **2026-12-09 17:00 UTC**: ALGOUSD +3, filled at 0.09676, fee 0.05 % (run log below) |
+| On 2026-12-18 12:00 UTC | 212 cycles, 0 hours missing, every decision 18 to 28 s after its hour; account **539.74 USD** (+1.14, +0.21 %); positions on all 24 coins, about 0.09 × the account; the nightly replay proof 360 of 360 identical; no broken, no high exposure since the check's fix (2026-12-10). Open: SHIBUSD's order not filled 9 hours in a row (being looked at) |
+
+## Before live (2026-12-08, measured)
 | Piece | State |
 |---|---|
-| `live` mode | built and tested on a fake Kraken (`03_live_mode.md`, tests A to E); **no real order ever sent** |
+| `live` mode | built and tested on a fake Kraken (`03_live_mode.md`, tests A to E); no real order sent before 2026-12-09 (see "Live now") |
 | The host | netcup, running `paper` on `v8_20coins_sized` since 2026-12-08; the connectivity run passed (`04_hosting.md`: replay 300 of 300) |
 | The service | passes `--mode ${MODE}` and **never `--orders on`**: with `MODE=live` the bot refuses to start (`deploy/trading_bot/trading-bot.service`) |
 | The key on the host | read only, restricted to the host's IPv4 |
