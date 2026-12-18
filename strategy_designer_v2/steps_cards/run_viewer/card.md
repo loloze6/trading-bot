@@ -114,8 +114,8 @@ steps_cards/run_viewer/
     build_page.py    reads the run folders, writes runs.html (Python standard library only)
     page.html        the page: style and code; build_page.py puts the data into it
     test_build_page.py
-  runs.html          the output, rebuilt by the script; committed so a phone can open it (operator, 2026-11-17): tracked
-                     on the working branch (11 MB), although run_viewer/.gitignore lists it
+  runs.html          the output, rebuilt by the script; committed on the run-visualizer branch so a phone can open it
+                     (operator, 2026-11-17); ignored elsewhere (.gitignore; untracked on the working branch 2026-12-18)
 ```
 Practice copied: a static report page (like a test coverage report): built from the files, one self-contained file,
 rebuilt in seconds, never edited by hand.
