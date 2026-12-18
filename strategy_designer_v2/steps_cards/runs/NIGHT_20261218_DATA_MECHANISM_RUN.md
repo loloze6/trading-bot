@@ -254,3 +254,16 @@ values against those published on 2022-01-03 (ALFRED, FRED's archive of past pub
 | S&P 500 (in use) | | | not measurable: ALFRED serves no vintage (404, its licence) | |
 **Reading:** index revisions exist but are rounding-sized; the yields are exact. For the rule (a revised history
 leaks), the dollar and the Nasdaq should be read from their vintages; their size could not move a decision.
+
+## (d) Series 12, 13, 15, 38 (01:30 to 01:40)
+- **12, FOMC dates:** the Fed's calendar pages give every meeting from 2016 (8 scheduled a year) and 2027's schedule
+  already; 2 of 50 meetings in 2016-2021 were unscheduled (2020-03-02, 2020-03-15), known only when held. CPI dates:
+  BLS refuses this host (session D). Usable.
+- **13, bitcoin's transactions and hash rate (blockchain.com):** daily from 2009, but at 01:30 UTC on 2026-12-18 the
+  newest value is 2026-12-08's: **10 days late**: not a live source; the raw chain (#41) would be.
+- **15, stablecoins (DefiLlama):** 3,307 days from 2017-11-29 to today's 00:00 row, 0 missing; no past publication kept
+  by the source, so revision cannot be measured tonight: **a first vintage saved**
+  (`stablecoins_usd_vintage_20261218.csv`) for a later comparison.
+- **38, Bitfinex's dollar lending rate** (`bitfinex_lending.py`, `.json`): 3,780 days from 2016-07-31, 12 missing (9 after
+  Bitfinex's 2016 hack); moves with our market's funding at 0.29 (weekly level) and 0.30 (weekly changes): a related
+  but distinct reading of leverage demand, live at once, 5 choose years. Usable as a market-wide series.
