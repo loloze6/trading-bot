@@ -1,0 +1,37 @@
+{
+  "line": "7.g",
+  "backtest": "134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4198728,
+  "findings": {
+    "F1": "In calm markets, a two-day fall of more than one usual daily move with no sharp fall two days earlier was followed by returns below the coin's normal drift: \u22123.32 % over the next 5 days (t \u22123.13, 76 non-overlapping cases) and \u22125.14 % over the next 10 days (t \u22122.53, 43 cases), against \u22120.59 % (t \u22121.13, 393 cases) and \u22121.75 % (t \u22121.62, 191 cases) for the other calm cases.",
+    "F2": "The tested situation, a sharp fall then a further slide in a calm market, is almost absent from a non-overlapping grid: 3 cases at 5 days and 3 at 10 days. In falling calm, none of the possible gradings tracked the 20-day excess: slide rho +0.03 (46 cases), z1 rho +0.03, prior 60-day return rho +0.14 (30 cases, p 0.46). So neither the slide grading nor the \"younger decline\" discount shows in the bars, which matches step 5's failed supporting check.",
+    "F3": "Calm regimes as a whole lagged the coin's drift over 20 days, and agitated regimes ran above it. Choppy calm was \u22127.3 % (t \u22122.43, 37 cases), rising calm \u22126.4 % (t \u22121.36, 29) and falling calm \u22123.0 % (t \u22121.06, 54). Choppy agitated was +8.4 %, falling agitated +6.5 % and rising agitated +4.4 % (all t under 1.2).",
+    "F4": "The book earned on falling coins, but its gain was carried by a few large trades. On 246 coin-days in a position, the book averaged +0.71 % a day while the coin averaged \u22120.67 %, and the coin fell on 55.7 % of those days. XMR's 9 trades averaged +13.2 % with a median of \u22121.3 %, and LTC's 12 averaged +9.2 % with a median of +3.8 %. This lumpiness fits the failed Calmar of 0.30.",
+    "F5": "In choppy agitated markets, a deeper two-day fall (in usual moves) was followed by a larger rise. Spearman rho was \u22120.27 at 5 days (77 cases, p 0.018), \u22120.38 at 10 days (37, p 0.021) and \u22120.53 at 20 days (18, p 0.023). This rebound already sits in the map's choppy agitated long cell (four wide-day/low-close rebound books), and with the many angles looked at, a p near 0.02 does not stand out. No idea is drawn from it.",
+    "F6": "Weekday effects looked consistent but do not stand out among the many angles tried. Cases starting on a Saturday close lagged drift by \u22121.9 % at 5 days (t \u22122.08), \u22125.4 % at 10 days (t \u22122.55) and \u22129.3 % at 20 days (t \u22122.15). No idea is drawn from it."
+  },
+  "ideas": [
+    {
+      "idea": "In a calm market, after a coin falls over two days, the deeper that two-day fall measured in its usual daily moves, the larger the coin's fall over the next five to ten days, whether or not a sharp one-day fall came before it.",
+      "consequence": "A trader in a calm market shorts coins that have just slid over two days, sizing the short by the depth of the slide in usual daily moves, instead of waiting for a sharp fall first.",
+      "name": "calm two-day slide continues",
+      "from": "F1, F2, F3",
+      "side": "short",
+      "regime": "calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "134-01.g1.b1.g1.d1.d2.b1.g1_calm-two-day-slide-continues"
+  ],
+  "no_ideas": null
+}

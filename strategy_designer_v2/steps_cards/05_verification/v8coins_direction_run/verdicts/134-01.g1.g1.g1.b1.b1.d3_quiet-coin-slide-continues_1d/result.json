@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of short-side excess 10-bar return on absolute forecast",
+    "value": 0.0003699099879412185,
+    "statistic": {
+      "name": "slope t",
+      "value": 0.1643411888514872
+    },
+    "threshold": "confirm if slope t >= 2 (with mean excess > 0); reject if slope t <= -2; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "mean short-side excess 10-bar return > 0",
+    "value": 0.04481478457996309,
+    "passed": true
+  },
+  "counts": {
+    "cases": 85
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.164 (below 1), 85 cases (30 needed).",
+  "reading": "Situation recomputed from closes inside each window (1-bar return over the 20-bar std, ddof 1, including the fall day, read 2 bars back, <= -2), active bars whose fall day lacks 20 returns of in-window history are left out of the agreement; a case is the first short bet (forecast falling at least 2 points below its least-negative level since the last bet, reset at 0 or a long) in each 10-bar grid cell of a window counted from its first row, its 10-bar return taken inside the window; the coin's mean 10-bar return is the mean over non-overlapping grid returns of all its windows pooled; the slope t is the OLS slope over its standard error.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.164 (below 1), 85 cases (30 needed)",
+    "t_in_idea_direction": 0.1643411888514872,
+    "cases": 85
+  }
+}

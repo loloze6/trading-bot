@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 20-day short return",
+    "value": 0.07981544891071499,
+    "statistic": {
+      "name": "t of weighted mean, clustered by day",
+      "value": 2.445731768820457
+    },
+    "threshold": "confirm: weighted mean > 0 with t >= 2 and check passes; reject: t <= -2; otherwise inconclusive; fewer than 30 cases: not observable"
+  },
+  "supporting_check": {
+    "name": "mean excess short return, |forecast| above median minus below median",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "cases": 60,
+    "days": 39,
+    "cases above median": 0,
+    "cases below median": 6
+  },
+  "decided_by": "The main measure meets the confirm rule but the supporting check fails.",
+  "reading": "Situation recomputed from closes inside each window (fall of bar t-2 scaled by the std of 20 daily returns ending at t-2 or at t-3, either accepted; active bars without enough history left out); a case is the first short bet (rise of |forecast| of at least 2 points) in each 20-bar grid cell of its window, weighted by |forecast| at that bar, with its 20-bar return from the signal close inside the window; drift is the coin's mean 20-bar grid return over all its windows; the t clusters cases by UTC day; the supporting check compares unweighted means of cases strictly above vs strictly below the median |forecast|.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 78,
+    "in_regime": 78,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.446 (not below 1), 0 cases (30 needed)",
+    "t_in_idea_direction": 2.445731768820457,
+    "cases": 0
+  }
+}

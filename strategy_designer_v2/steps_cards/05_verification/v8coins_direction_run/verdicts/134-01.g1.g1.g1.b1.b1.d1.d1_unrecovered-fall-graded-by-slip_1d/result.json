@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 10-bar short return vs the coin's normal drift, before costs",
+    "value": 0.04481478457996309,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 2.4610282043660106
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and rank correlation > 0; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman rank correlation of |forecast| at signal with excess short return",
+    "value": 0.09105932941598044,
+    "passed": true
+  },
+  "counts": {
+    "cases": 85,
+    "days": 48
+  },
+  "decided_by": "The mean excess short return is above 0 with t >= 2 and the rank correlation is positive.",
+  "reading": "Situation recomputed from closes within each window (fall-day return over std of 20 daily returns, any of incl./excl. the fall day and ddof 0/1, at most -2, and close below the close two bars before, short side), active bars too early in a window to recompute left out; a case is the first short bet (forecast rise of at least 2 points on the short side) in each 10-bar grid cell from each window's first row, drift is the coin's mean 10-bar return on that grid over all its windows, t is clustered by day, and fewer than 30 cases is not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (69 cases, 36 days)",
+    "main": 0.026089815008629492,
+    "statistic": 1.2942419742170637,
+    "counts": {
+      "cases": 69,
+      "days": 36
+    }
+  }
+}

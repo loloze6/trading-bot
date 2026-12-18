@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 20-bar excess move per case (cases of one day pooled), before costs",
+    "value": 0.059988826664808675,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 1.9999843104168742
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over at least 30 cases and slope > 0; reject: mean < 0 with t <= -2 over at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short excess move on |forecast| at entry",
+    "value": -0.0033030920102270467,
+    "passed": false
+  },
+  "counts": {
+    "cases": 81,
+    "days": 45
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed): inconclusive.",
+  "reading": "Situation recomputed from closes (20-day std of daily returns ending at, or just before, the fall day, either accepted; bars whose fall day is in warm-up left out); a case is a holding-period short bet (forecast falling by >= 2 points below its least-negative level since the last bet, from 0 after a flat), first bet per 20-bar grid cell of each window, with a full 20-bar return inside the window; drift is the coin's mean non-overlapping 20-bar return over all its windows; t pools the cases of one day (day-clustered standard error); the size of the forecast at entry is |forecast|; the 'falling calm' regime is not refiltered since the forecast is only active there by code.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.000 (not below 1), 81 cases (30 needed)",
+    "t_in_idea_direction": 1.9999843104168742,
+    "cases": 81
+  }
+}

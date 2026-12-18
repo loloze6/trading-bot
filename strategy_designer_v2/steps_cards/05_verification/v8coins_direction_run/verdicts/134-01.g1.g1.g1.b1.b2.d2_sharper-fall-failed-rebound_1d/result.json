@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of drift-adjusted 10-bar short return on |forecast|",
+    "value": 0.00115411422214016,
+    "statistic": {
+      "name": "t of the slope (cases of a day summed)",
+      "value": 0.9217840916790031
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and mean > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-adjusted short return > 0",
+    "value": 0.011369905781550373,
+    "passed": true
+  },
+  "counts": {
+    "cases": 569,
+    "distinct days": 311
+  },
+  "decided_by": "Inconclusive: the slope's |t| is below 2. No effect (common/verdicts.md): t in the idea's direction +0.922 (below 1), 569 cases (30 needed).",
+  "reading": "Situation check ignores the regime and leaves out active bars whose 2-bar return cannot be computed inside the window; a short bet is a rise of the forecast's short size of at least 2 points from its lowest short size since the last bet (0 after flat or long); a grid cell's case is its first bet bar with a full 10-bar return in the window; the coin's mean 10-bar return is taken on the non-overlapping grid of all its windows; the slope is pooled OLS of the drift-adjusted short return on |forecast| with its t from residual-score sums per day (day-clustered, factor G/(G-1)); the plan's minimum of 30 cases on 20 days gives 'not observable' when unmet.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 1891,
+    "in_regime": 1891,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.922 (below 1), 569 cases (30 needed)",
+    "t_in_idea_direction": 0.9217840916790031,
+    "cases": 569
+  }
+}

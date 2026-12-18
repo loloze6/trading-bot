@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar short excess return weighted by |forecast|",
+    "value": 0.025716844437996777,
+    "statistic": {
+      "name": "t of weighted mean, cases of a day summed",
+      "value": 1.9895022049009685
+    },
+    "threshold": "confirm: weighted mean > 0 with t >= 2 and slope > 0; reject: weighted mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short excess on |forecast|",
+    "value": -0.0007918377123913449,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 80,
+    "cases": 135
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "The situation is recomputed from closes as the bar-two-days-back simple one-day return over the 20-bar standard deviation (ddof 1) of daily returns ending on that bar, and active bars where it cannot be computed (first bars of a window) are left out of the agreement; cases are every bar with forecast <= -2 (not gridded, not refiltered by regime, as the plan counts each bar), the coin's mean 10-bar return uses the non-overlapping grid of all its windows, and the t is the weighted mean over its day-clustered standard error.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 171,
+    "in_regime": 171,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.990 (not below 1), 80 cases (30 needed)",
+    "t_in_idea_direction": 1.9895022049009685,
+    "cases": 80
+  }
+}

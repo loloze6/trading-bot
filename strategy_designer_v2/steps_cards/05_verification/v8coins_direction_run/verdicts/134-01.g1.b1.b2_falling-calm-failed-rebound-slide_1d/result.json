@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed unusual 20-bar move (return minus coin drift) per case",
+    "value": 0.06342102721789072,
+    "statistic": {
+      "name": "t of the mean, cases grouped by day",
+      "value": 1.9996413871375969
+    },
+    "threshold": "confirm: mean > 0 with day-grouped t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(|forecast|, short-signed unusual move) > 0",
+    "value": 0.10410641508671747,
+    "passed": true
+  },
+  "counts": {
+    "cases": 73,
+    "distinct days": 43
+  },
+  "decided_by": "Inconclusive: the t of the mean short-signed unusual move lies between -2 and 2 (or cannot be computed).",
+  "reading": "The detector's unrecorded fall2 is rebuilt per window from closes as the 1-bar return two bars earlier over the standard deviation (ddof 1) of the 20 one-bar returns ending on that bar, falling back to the detector's 'trending' slot only on early window bars where it cannot be rebuilt; a case is a short-side bet (a rise of |forecast| on the short side of at least 2 points from its lowest level since the last bet, reset at flat), kept once per 20-bar grid cell of each window (the first one); the drift is the coin's mean 20-bar return on the non-overlapping grid of all its windows; t groups cases by UTC day (clustered standard error with a G/(G-1) correction); fewer than 30 cases or 20 days gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.000 (not below 1), 73 cases (30 needed)",
+    "t_in_idea_direction": 1.9996413871375969,
+    "cases": 73
+  }
+}

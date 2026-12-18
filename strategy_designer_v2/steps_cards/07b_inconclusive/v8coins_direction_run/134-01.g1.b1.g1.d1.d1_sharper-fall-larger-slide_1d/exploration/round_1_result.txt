@@ -1,0 +1,58 @@
+## sets
+                               set   h    n  days  mean_short_unusual         t
+0            tested FC sharp+slide   5   16    12            0.096315  3.451891
+1            tested FC sharp+slide  10   15    11            0.115724  2.931008
+2            tested FC sharp+slide  20   13     9            0.196824  2.828868
+3                 FC sharp+rebound   5   18    13            0.008580  1.185874
+4                 FC sharp+rebound  10   18    13            0.003349  0.235335
+5                 FC sharp+rebound  20   14    10            0.026919  0.743159
+6   FC slide no sharp (slidez<=-2)   5   51    35            0.040597  2.274362
+7   FC slide no sharp (slidez<=-2)  10   43    29            0.047995  1.998859
+8   FC slide no sharp (slidez<=-2)  20   33    24            0.072919  2.022640
+9       calm any trend sharp+slide   5   26    19            0.054667  2.172403
+10      calm any trend sharp+slide  10   24    17            0.082171  2.745667
+11      calm any trend sharp+slide  20   22    15            0.158287  3.127608
+12  rising/choppy calm sharp+slide   5   10     8           -0.011971 -0.389374
+13  rising/choppy calm sharp+slide  10    9     7            0.026249  0.830392
+14  rising/choppy calm sharp+slide  20    9     7            0.102623  2.290521
+15                     FC all bars   5  218   129            0.015055  1.816194
+16                     FC all bars  10  115    71            0.025070  1.635765
+17                     FC all bars  20   64    41            0.034846  1.123071
+
+## by coin
+         count      mean
+coin                    
+DOGEUSD      1 -0.107309
+LTCUSD       5  0.270512
+XMRUSD       6  0.180226
+XRPUSD       1  0.232097
+
+## by year
+      count      mean
+year                 
+2018      9  0.231028
+2019      3  0.195589
+2021      1 -0.107309
+
+## spearman fallz vs un (neg=graded)
+SignificanceResult(statistic=np.float64(-0.5934065934065934), pvalue=np.float64(0.03252444027009706))
+
+## spearman slidez vs un (neg=graded)
+SignificanceResult(statistic=np.float64(-0.13186813186813187), pvalue=np.float64(0.6676075762175145))
+
+## by fall tercile
+          count      mean
+fq                       
+sharpest      5  0.401505
+mid           4  0.017014
+mildest       4  0.120782
+
+## by slide tercile
+         count      mean
+sq                      
+deepest      4  0.104077
+mid          5  0.401505
+shallow      4  0.033719
+
+## median/trim
+{'median': np.float64(0.23209659386130502), 'share_pos': np.float64(0.7692307692307693), 'mean_ex_top3': np.float64(0.12417423423252713)}

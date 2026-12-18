@@ -1,0 +1,153 @@
+## sharp fall events by agitation (ex10, long-side sign)
+             n  days      mean         t  share_neg
+agit                                               
+agitated  17.0  13.0  0.096629  1.805412   0.294118
+calm      43.0  28.0 -0.050240 -1.911333   0.674419
+unknown   18.0  14.0 -0.056211 -1.728927   0.722222
+
+## calm events by slide bucket
+              n  days      mean         t  share_neg
+slide_b                                             
+slide<-1   10.0   8.0 -0.067228 -2.227390   0.700000
+-1..0       9.0   7.0 -0.125782 -1.978755   0.888889
+0..1        8.0   6.0 -0.063370 -1.488865   0.625000
+rebound>1  16.0  11.0  0.009436  0.306153   0.562500
+
+## agitated events by slide bucket
+slide_b             
+slide<-1   n            1.000000
+-1..0      n            2.000000
+0..1       n            6.000000
+           days         4.000000
+           mean         0.015669
+           t            0.177957
+           share_neg    0.500000
+rebound>1  n            8.000000
+           days         7.000000
+           mean         0.175837
+           t            2.073987
+           share_neg    0.125000
+
+## calm events slide<0 by trend
+            n  days      mean         t  share_neg
+trend                                             
+choppy    3.0   3.0 -0.031643 -0.685533   0.666667
+falling  13.0  10.0 -0.129345 -2.971023   0.846154
+rising    3.0   3.0 -0.009302 -0.555513   0.666667
+
+## control: 2d slide no sharp fall, by agitation
+             n  days      mean         t  share_neg
+agit                                               
+agitated  52.0  41.0  0.024520  0.777017   0.519231
+calm      92.0  64.0 -0.039545 -2.894627   0.630435
+unknown   32.0  23.0 -0.033215 -0.991311   0.625000
+
+## day-of sharp fall, by agit x trend (ex10)
+agit      trend             
+agitated  choppy   n             7.000000
+                   days          5.000000
+                   mean         -0.012840
+                   t            -0.210844
+                   share_neg     0.428571
+          falling  n             1.000000
+          rising   n             9.000000
+                   days          8.000000
+                   mean          0.110116
+                   t             1.892962
+                   share_neg     0.333333
+calm      choppy   n            10.000000
+                   days          7.000000
+                   mean         -0.026573
+                   t            -0.618345
+                   share_neg     0.600000
+          falling  n            27.000000
+                   days         20.000000
+                   mean         -0.042493
+                   t            -1.225497
+                   share_neg     0.629630
+          rising   n             8.000000
+                   days          6.000000
+                   mean         -0.083557
+                   t            -1.655395
+                   share_neg     0.750000
+unknown   choppy   n             6.000000
+                   days          5.000000
+                   mean         -0.147646
+                   t            -1.617503
+                   share_neg     0.833333
+          falling  n             4.000000
+                   days          3.000000
+                   mean         -0.006027
+                   t            -0.240593
+                   share_neg     0.500000
+          rising   n             7.000000
+                   days          6.000000
+                   mean          0.034841
+                   t             1.117138
+... (41 rows, first 40 shown)
+
+## day-of sharp rise, by agit x trend (ex10)
+agit      trend             
+agitated  choppy   n            11.000000
+                   days         11.000000
+                   mean          0.026192
+                   t             0.909288
+                   share_neg     0.272727
+          falling  n            11.000000
+                   days          7.000000
+                   mean          0.062804
+                   t             1.060691
+                   share_neg     0.363636
+          rising   n            25.000000
+                   days         22.000000
+                   mean          0.096020
+                   t             1.311594
+                   share_neg     0.520000
+calm      choppy   n            10.000000
+                   days         10.000000
+                   mean         -0.026499
+                   t            -0.432229
+                   share_neg     0.700000
+          falling  n            23.000000
+                   days         18.000000
+                   mean         -0.043686
+                   t            -1.542494
+                   share_neg     0.695652
+          rising   n            11.000000
+                   days         11.000000
+                   mean          0.027453
+                   t             0.289882
+                   share_neg     0.454545
+unknown   choppy   n             5.000000
+                   days          4.000000
+                   mean          0.051128
+                   t             0.494069
+                   share_neg     0.400000
+          falling  n             1.000000
+          rising   n            10.000000
+                   days         10.000000
+                   mean          0.211233
+                   t             1.098441
+... (41 rows, first 40 shown)
+
+## calm spearman slide vs ex10
+SignificanceResult(statistic=np.float64(0.39142253095741464), pvalue=np.float64(0.009443360020309323))
+
+## book return by weekday (bps)
+wd
+0    4.718897
+1    0.258749
+2   -1.319707
+3    1.312790
+4    2.755859
+5    0.345898
+6    0.277473
+
+## windows per coin, event counts calm
+coin
+ADAUSD      2
+DOGEUSD     1
+LTCUSD     16
+TRXUSD      2
+XMRUSD     15
+XRPUSD      7

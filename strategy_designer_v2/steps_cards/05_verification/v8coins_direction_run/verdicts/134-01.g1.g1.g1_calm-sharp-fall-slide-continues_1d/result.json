@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side 10-bar excess return",
+    "value": 0.025301909621502992,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 1.97416543621151
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman of |forecast| vs short-side excess",
+    "value": 0.013896498927664551,
+    "passed": true
+  },
+  "counts": {
+    "cases": 158,
+    "distinct days": 86
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The situation is checked on active bars where the lagged fall (1-bar return two bars back over the 20-bar std of daily returns, recomputed from closes inside the window) and the slide (recorded raw value, else the 2-bar return) exist, every bar with forecast below 0 is a case (no grid, as the plan says 'each case'), the coin's mean 10-bar return is taken on the non-overlapping grid of all its windows, the weighted mean's t clusters the weighted deviations by UTC day, and the plan's 'fewer cases' minimum is reported as not observable.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 171,
+    "in_regime": 171,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.974 (not below 1), 158 cases (30 needed)",
+    "t_in_idea_direction": 1.97416543621151,
+    "cases": 158
+  }
+}
