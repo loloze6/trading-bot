@@ -22,6 +22,15 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **A second container restart at about 02:48 UTC.** The three parallel jobs had finished no coin in 48 minutes (12
   engine processes, each window's `git status` on the 425 MB index). Restarted 02:49 as **one job, one record at a
   time** (`--shard 1/1`, log scratchpad `cr_single.txt`): 2 coins in its first 4 minutes, about 30 to 50 minutes a record.
+- **03:05 UTC: B's fix taken, and the restarts' cause.** Session B's commit `51805165580` (the engine's commit mark
+  read once per process) cherry-picked as its own commit **`bc44d60c213`** (a session-branch commit; the operator
+  approves it with B's). Proof here: one coin (BTC) of an existing common record (`loop20261203b_r02_run`
+  103-02.g1.d1.b1) rerun before and after: 165 files, the same contents apart from run ids, times, temporary paths and
+  the commit mark itself (`c650fd10b0c` before, `bc44d60c213` after: the cherry-pick); 123 s before, 51 s after; its
+  tests pass (7). **Every one of task 6's 10 records is made with it** (none was finished before). **The restarts:**
+  not memory (13 GB free, no kill message in the kernel's log); each came when this session sat idle with only
+  `nohup` jobs, which the harness does not track, so the idle container was reclaimed; the job now runs as a tracked
+  background task (2-hour limit, restarted at each check).
 - **Task 6 is slow:** each backtest window runs `git status` (the engine's commit stamp, shared code), about 5 s on
   this repository's 1.75 million tracked files (a 425 MB index read each time; marking the old records unchanged did
   not help and was undone), longer with three shards; about 2 hours a record.
