@@ -10,7 +10,8 @@ from core.trading_bot import TradingBot
 from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
-    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
+    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_SCOPE, FEED_WINDOW_SECONDS,
+    build_daily_funding_series,
 )
 from data.data_manager import Candle
 from execution.portfolio_info import flatten_dict_columns
@@ -103,6 +104,7 @@ class BacktestEngine:
         # other coins of the list). None: the run has no list; a strategy reading a family is then refused at load.
         self.coin_list = None if coin_list is None else list(coin_list)
         self.feed_family_coins = {}   # family -> {k: coin}, for the manifest (which coin each column k is)
+        self.feed_family_columns = {}  # family -> its registered columns
         # 2026-07-07: bars with timestamp < warmup_cutoff_timestamp still update the
         # strategy (see TradingBot._process_symbol_candle_completion) but never trade
         # or touch portfolio state -- used to silently warm up indicator history from
@@ -296,6 +298,7 @@ class BacktestEngine:
                 fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
                 if family:
                     self.feed_family_coins[feed_name] = dict(fetcher.coins)
+                    self.feed_family_columns[feed_name] = list(fetcher.columns)
                 for column in (fetcher.columns if family else [feed_name]):
                     self.data_manager.register_feed(
                         name           = column,
@@ -305,6 +308,7 @@ class BacktestEngine:
                         fill           = FEED_FILL[feed_name],
                         delay_seconds  = FEED_DELAY_SECONDS[feed_name],
                         required       = feed_name in required_feeds,
+                        scope          = FEED_SCOPE[feed_name],
                     )
             self.logger.debug(f"Registered feeds before initialize: {list(self.data_manager._aux_feeds.keys())}")
 
@@ -624,6 +628,21 @@ class BacktestEngine:
         for family, coins in self.feed_family_coins.items():
             feeds = dict(feeds or {})
             feeds[family] = {str(k): coin for k, coin in coins.items()}
+        # 2026-12-18 (D4): the feed data the run read, per registered feed (a family as one): its source and the hash
+        # of its values as attached to the run's price rows. No feed registered: no block, the manifest as before.
+        aux = getattr(self.data_manager, "_aux_feeds", None) or {}
+        enrichment = (getattr(self.data_manager, "_enrichment_data", None) or {}).get(self.symbols[0])
+        if aux and enrichment is not None:
+            from reporting.run_artifact import feed_data_sha256
+            family_of = {c: f for f, cols in self.feed_family_columns.items() for c in cols}
+            groups = {}
+            for name, feed in aux.items():
+                groups.setdefault(family_of.get(name, name), (feed, []))[1].append(name)
+            feeds = dict(feeds or {})
+            feeds["data"] = {
+                key: {"source": feed.fetcher.cache_key(self.symbols[0]) if feed.fetcher is not None else None,
+                      "rows_sha256": feed_data_sha256(enrichment, [c for c in cols if c in enrichment.columns])}
+                for key, (feed, cols) in groups.items()}
         write_manifest(
             run_dir=run_dir,
             config=_provenance_config,
@@ -724,7 +743,9 @@ class BacktestEngine:
 
         # Write bars CSV and forecast distribution
         if flat_state_df is not None:
-            write_bars_csv(run_dir, flat_state_df)
+            # the registered feeds' columns at full precision (D3); none registered: the same file as before
+            write_bars_csv(run_dir, flat_state_df,
+                           full_precision=list(getattr(self.data_manager, "_aux_feeds", {}) or {}))
             write_forecast_distribution(run_dir, flat_state_df)
 
         # Write tracker CSV into run dir

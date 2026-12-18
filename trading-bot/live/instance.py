@@ -32,7 +32,7 @@ from core.launcher import DEFAULT_INITIAL_BALANCE, build_risk_and_forecast_manag
 from core.trading_bot import TradingBot
 from data.data_manager import DataManager
 from data.feed_registry import (BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_REGISTRY,
-                                FEED_WINDOW_SECONDS)
+                                FEED_SCOPE, FEED_WINDOW_SECONDS)
 from data.other_coins import columns as other_columns, others
 from execution.execution_handler import MockExecutionHandler
 from execution.portfolio_info import MockPortfolioInfo, PortfolioStateTracker
@@ -106,7 +106,8 @@ class Instance:
             for column in (other_columns(len(others(coin, coin_list))) if name in FEED_FAMILIES else [name]):
                 self.data_manager.register_feed(
                     name=column, fetcher=None, window_seconds=strategy.interval if window == BAR else window,
-                    agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True)
+                    agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True,
+                    scope=FEED_SCOPE[name])
                 self.feeds.append(column)
 
     @property

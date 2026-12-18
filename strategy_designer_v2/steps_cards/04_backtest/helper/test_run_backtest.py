@@ -101,7 +101,7 @@ def run_main(monkeypatch, plan, out_root, wrapper):
         calls.append((proto["symbols"][0], [w["label"] for w in windows]))
         return wrapper(proto["symbols"][0], windows, tmp / "out")
 
-    monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None: {
+    monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None, coin_list=None: {
         "symbols": [symbol], "windows": WINDOWS, "venue": {"label": "Kraken spot"}})
     monkeypatch.setattr(rb, "call_protocol", call_protocol)
     monkeypatch.setattr(sys, "argv", ["run_backtest.py", str(plan), "--python", "py", "--out-root", str(out_root), "--force"])
@@ -225,7 +225,7 @@ def test_each_call_has_its_own_interim_trades_file(monkeypatch, tmp_path):
 def test_coins_in_place_of_the_plans(monkeypatch, plan, tmp_path):
     """--coins: the same plan, config and folds on other coins; the record names them, and its rerun check reads them."""
     seen = []
-    monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None: seen.append((symbol, folds)) or {
+    monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None, coin_list=None: seen.append((symbol, folds)) or {
         "symbols": [symbol], "windows": WINDOWS, "venue": {"label": "Kraken spot"}})
     monkeypatch.setattr(rb, "call_protocol", lambda python, config_path, proto, windows, tmp: fake_call(tmp / "out", windows))
     out_root = tmp_path / "backtests"
@@ -259,7 +259,7 @@ def test_data_use_runs_the_runs_coins_on_its_windows_and_leaves_windows_out(monk
     monkeypatch.setattr(rb.coin_rules, "left_out", lambda coin, start, end, days=None, warmup_seconds=None, bar=None, bars=None:
                         reasons.get((coin, start)) if warmup_seconds == 777 else "no warm-up given")
     seen = []
-    monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None: {
+    monkeypatch.setattr(rb, "protocol", lambda python, symbol, bar, folds, windows=None, coin_list=None: {
         "symbols": [symbol], "windows": windows, "venue": {"label": "Kraken spot"}})
     monkeypatch.setattr(rb, "call_protocol", lambda python, config_path, proto, windows, tmp: seen.append(
         (proto["symbols"][0], [w["label"] for w in windows])) or fake_call(tmp / "out", windows))

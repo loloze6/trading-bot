@@ -140,7 +140,7 @@ def _register_other_coins(dm, strategy, candles_dir, coin, coin_list, interval, 
     by the same OtherCoinsFetcher from the session's recorded candles of each coin (candles/<COIN>.csv; a coin without
     a file has none)."""
     from data.feed_registry import BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_REGISTRY, \
-        FEED_WINDOW_SECONDS
+        FEED_SCOPE, FEED_WINDOW_SECONDS
     from data.fetchers import OtherCoinsFetcher
     needed = [n for n in FEED_REGISTRY if n in strategy.required_feeds and n in FEED_FAMILIES]
     if not needed:
@@ -160,7 +160,7 @@ def _register_other_coins(dm, strategy, candles_dir, coin, coin_list, interval, 
         for column in fetcher.columns:
             dm.register_feed(column, fetcher, window_seconds=interval if window == BAR else window,
                              agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name],
-                             required=True)
+                             required=True, scope=FEED_SCOPE[name])
 
 
 def p1_replay(run_dir, portfolio):

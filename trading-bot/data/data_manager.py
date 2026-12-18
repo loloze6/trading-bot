@@ -857,6 +857,7 @@ class DataManager:
         self._last_fed: Dict[str, pd.Timestamp] = {}
         # A feed's readings pushed by the live run (push_feed_rows): feed name -> [timestamp, name] rows.
         self._live_feed_rows: Dict[str, pd.DataFrame] = {}
+        self._aux_feed_scope: Dict[str, Optional[str]] = {}   # a feed's declared scope (register_feed, D1)
         self._live_grids: Dict[str, tuple] = {}   # a pushed feed's rows on the grid, per push (_attach_aux_columns)
 
         # ── Backtest-only state ────────────────────────────────────────────
@@ -879,6 +880,7 @@ class DataManager:
         required: bool = False,
         fill: str = "none",
         delay_seconds: float = 0.0,
+        scope: Optional[str] = None,
     ) -> None:
         """
         Register an auxiliary data feed.
@@ -921,6 +923,13 @@ class DataManager:
                             becomes usable only from T + delay_seconds. 0 for
                             a value known at its own timestamp; 86400 for
                             fear & greed (day D's value visible from D+1).
+            scope:          Whose rows the feed holds (2026-12-18, D1;
+                            data/feed_registry.py FEED_SCOPE): 'per coin' -- a
+                            symbol with no rows gets NaN (or the refusal of a
+                            required feed), never another symbol's rows;
+                            'market-wide' -- one series read whatever the
+                            symbol. None (a caller that does not declare it,
+                            the tests' direct registrations): as before 2026-12-18.
 
         Must be called before initialize() (backtest). Live runs do not
         support aux feeds yet (live/portfolio.py refuses a strategy needing one).
@@ -939,10 +948,13 @@ class DataManager:
                 "This is a required causality declaration, not an optional tuning knob: "
                 "see AuxFeedCausalityError / data/ADDING_A_FEED.md."
             )
+        if scope not in (None, "per coin", "market-wide"):
+            raise ValueError(f"scope must be 'per coin' or 'market-wide' — got {scope!r}")
         self._aux_feeds[name] = AuxFeedConfig(
             fetcher=fetcher, column=name, window_seconds=float(window_seconds), agg=agg,
             required=required, fill=fill, delay_seconds=float(delay_seconds),
         )
+        self._aux_feed_scope[name] = scope
         logger.info(
             f"DataManager: registered aux feed '{name}' "
             f"(agg={agg}, fill={fill}, delay_seconds={delay_seconds}, "
@@ -1118,7 +1130,9 @@ class DataManager:
             # per-symbol feeds (e.g. funding_rate) store under the trading symbol.
             feed_data = feed.fetcher.get_data(symbol)
 
-            if feed_data.empty:
+            # D1: only a feed not declared per coin falls back to the fetcher's other series (a market-wide one has
+            # one series under its own key); a per-coin feed with no rows for this symbol stays empty.
+            if feed_data.empty and self._aux_feed_scope.get(name) != "per coin":
                 all_data  = feed.fetcher.get_data()
                 feed_data = (
                     next(iter(all_data.values()), pd.DataFrame())
@@ -1208,6 +1222,10 @@ class DataManager:
                 enriched, feed_data, name, effective_window_seconds,
                 self.interval_seconds, feed_label=name,
             )
+            # D7 (2026-12-18, strategy_designer_v2/steps_cards/common/extra_series.md): a per-bar feed (fill 'none')
+            # after its last row is empty, never its last row repeated: the live attach's rule, one rule for both.
+            if feed.fill == "none" and len(feed_data):
+                enriched.loc[enriched["timestamp"] > feed_data["timestamp"].max(), name] = np.nan
             logger.info(
                 f"DataManager: pre-merged '{name}' into {symbol} "
                 f"({feed_data[name].notna().sum()} non-null values)"

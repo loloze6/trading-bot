@@ -188,7 +188,7 @@ class _RecordingDataManager:
         return pd.DataFrame({"timestamp": [pd.Timestamp("2022-01-01")], "close": [1.0]})
 
     def register_feed(self, name, fetcher, window_seconds, agg, required=False, fill="none",
-                      delay_seconds=0.0):
+                      delay_seconds=0.0, scope=None):
         self._aux_feeds[name] = fetcher
         self._required_flags[name] = required
         self._agg_fill = getattr(self, "_agg_fill", {})

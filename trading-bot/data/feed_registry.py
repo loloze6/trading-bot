@@ -173,9 +173,10 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 #     'none'          -- left empty (NaN) BETWEEN readings. For a per-bar COUNT
 #                        of what happened in that bar (the whale features: an
 #                        empty bar means 'nothing measured', never the previous
-#                        bar's count). Pre-existing, unchanged: bars AFTER the
-#                        feed's final reading still repeat that reading (the
-#                        backward as-of join), whatever the fill.
+#                        bar's count). Bars AFTER the feed's final reading
+#                        are empty too (2026-12-18, D7: before, the backward
+#                        as-of join repeated the final reading in a backtest,
+#                        while live left them empty).
 #   With 'carry_forward' a gap in the middle of the feed (a missing print)
 #   is filled with the last value too -- no age limit (operator 2026-09-30).
 # ---------------------------------------------------------------------------
@@ -220,6 +221,22 @@ FEED_FILL[OTHER_COINS] = 'none'         # a coin with no bar at a bar stays empt
 FEED_DELAY_SECONDS = {'funding_rate': 0, 'fear_greed': 86400}
 FEED_DELAY_SECONDS.update({name: 0 for name in WHALE_FOOTPRINT_FEEDS})
 FEED_DELAY_SECONDS[OTHER_COINS] = 0     # known at the bar's close: its window says so (BAR)
+
+
+# ---------------------------------------------------------------------------
+# FEED_SCOPE (2026-12-18, defect D1 of strategy_designer_v2/steps_cards/common/
+# extra_series.md) -- whose rows a feed holds, declared per feed like the four
+# declarations above (one entry per feed name in both registries; missing: a
+# KeyError at registration, deny by default).
+#   'per coin'    -- rows per traded symbol (funding, the whale columns, the
+#                    run's other coins): a symbol with no rows gets an empty
+#                    column (or a refusal when required), never another
+#                    symbol's rows.
+#   'market-wide' -- one series for every coin (Fear and Greed): read under
+#                    its own name whatever the symbol.
+# ---------------------------------------------------------------------------
+FEED_SCOPE = {'funding_rate': 'per coin', 'fear_greed': 'market-wide', OTHER_COINS: 'per coin'}
+FEED_SCOPE.update({name: 'per coin' for name in WHALE_FOOTPRINT_FEEDS})
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):
