@@ -1,5 +1,7 @@
 # The portfolio's gap: where its falls come from, and what it lacks there
 
+**2026-12-18: the code that computed the gap table (`portfolio_gap.py`) and its readers (the diagnosis and the cycle) were removed (`../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1, b2); today's chain does not use it. Still cited: its measure, points of return added, by the comparison (`../reasoning/comparison/`, `comparison.md`).**
+
 (Shared definition. **Status: proposed 2026-12-11** (session night20261210_layer_gap, from the night's step back,
 `../runs/NIGHT_20261210_REASONING_DIRECTION_RUN.md`, phase D); used by the reasoning layer's diagnosis and cycle;
 awaiting the operator. Code: `portfolio_gap.py`.)
