@@ -10,7 +10,8 @@ futures could read, each source really checked, so that the next data work goes 
 - **Running:** nothing.
 - **Done also:** stage 3's two measures (Gate funding: poor on 12 of 19; Binance perpetual flow: poor on 17 of 19).
 - **Done also:** stage 4, the table and the recommendations (first version).
-- **Next:** the mid-night table to "@parent"; then deeper checks where a choice depends on them (Bitfinex positions against Kraken's long/short; Coin Metrics revisions; Blockchair throughput).
+- **Done also:** the mid-night table sent to "@parent" (00:16); Bitfinex positions measured against Kraken's (poor on 12 of 12).
+- **Next:** deeper checks where a choice depends on them (Coin Metrics revisions; Kraken spot flow against the perpetual's; Blockchair throughput).
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -224,6 +225,21 @@ for the altcoins no other venue's history stands in for Kraken's.** For flow ide
 market starts when the market does (2022-03, Kraken Futures' analytics and its market history API), or 2021-05 for
 the old inverse BTC contract.
 
+**3. Bitfinex's margin positions against Kraken's own positioning** (`bitfinex_positions.py`,
+`bitfinex_positions.json`; 2023-05-31 to 2026-12-17, 1,298 days, the 12 non-final coins Bitfinex covers; Bitfinex:
+long share of position SIZE in coins, each day's last hourly value; Kraken: share of ACCOUNTS long, analytics
+`long-short-info`; rule fixed before: poor when the daily changes correlate below 0.3 or share their sign on less than
+60 % of days):
+| | Correlation of daily changes | Same sign of changes | Mean long share, Bitfinex / Kraken |
+|---|---|---|---|
+| BTC | -0.01 | 49 % | 0.99 / 0.68 |
+| ETH | -0.02 | 49 % | 0.97 / 0.72 |
+| All 12 | -0.08 (XRP) to 0.09 (FIL) | 49 % to 53 % | |
+**Poor on 12 of 12: Bitfinex's margin crowd (nearly all long, a few large accounts) moves unrelated to Kraken's
+perpetual traders.** The two measures differ (size against accounts; Kraken gives no size split), so this says
+"not the same crowd", not that Bitfinex carries no information. As a reading of our market it does not stand in;
+as an idea of its own (a large, slow crowd), it stays a free series from 2016, live, to test like any other.
+
 ## Stage 4. The result (2026-12-18 00:20 UTC; extended below if later checks change it)
 
 ### One table: the free sources checked tonight (and the night before's, where they stay the first choice)
@@ -274,7 +290,7 @@ Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **
 |---|---|---|---|
 | **Funding** | **Kraken's own** for the check years and live; **Binance's archive** for 2020-2021 (already in our files) | the venue's own is exact and live; Binance is the best measured stand-in (good on 10 of 19 non-final coins; Gate is worse: 12 poor; cryptohftdata only adds 2025-06 to 2025-12) | ask the operator to copy his Kraken export (from 2022-03, the night before's item) to replace the stand-in where it is poor; for 2016-2019, **none free** (BitMEX refused here; Deribit BTC from 2019-04, Bitfinex from 2019-08) |
 | **Open interest, liquidations** | **Kraken Futures analytics** (in use) | the venue's own, live, point in time; nothing free measures our market before 2022-03 | before 2022: Binance metrics (OI, 2020-09 BTC / 2021-12 most) as a stand-in, not measured; liquidations: **no free history before 2022** that is usable (BitMEX refused; Binance's snapshots 2023-2024 only) |
-| **Leverage and positioning before 2022** | **Bitfinex margin positions (2016-11) and lending rates (2016-07)** | the only free derivatives-like series reaching the choose years, point in time, live at once, no key; one exchange's margin traders (BTC, ETH, LTC from 2016) | measure it against Kraken's long/short accounts (2023-05 on) before trusting it as a reading of our market; **CFTC** weekly (2018) as a second, market-wide |
+| **Leverage and positioning before 2022** | **Bitfinex margin positions (2016-11) and lending rates (2016-07)**, as series of their own, not as a reading of our market | the only free positioning series reaching the choose years, point in time, live at once, no key; **measured: its daily changes are unrelated to Kraken's long/short accounts (correlation -0.08 to 0.09, 12 of 12 coins poor)**, so an idea on it bets on Bitfinex's crowd, not on Kraken's | **CFTC** weekly (2018) as a second, market-wide; Kraken's own long/short (2023-05) for the check years |
 | **Basis (perpetual against index)** | Kraken Futures charts (mark and index, 2021-07 on PI_, 2022-03 on PF_) | the venue's own | Binance premium index (2020) as a stand-in, not measured |
 | **Implied volatility** | **Deribit DVOL** (in use, BTC from 2021-03) | the market's reference, free, live | nothing free before 2021-03 (Deribit's option trades are served from 2024-11 only) |
 | **Buying against selling (flow)** | **Kraken's own**: the perpetual's analytics (2022-03), its market history API (every execution, 2022-03; inverse BTC 2021-05); Kraken **spot** trades with side for the choose years | measured tonight: another venue's flow does not stand in (Binance perpetual: poor on 17 of 19; Binance spot: 0.10 the night before); Kraken spot is the same venue's traders, from each pair's start | measure Kraken spot's daily buy share against the Kraken perpetual's (not done: needs the spot trade fetch, about 135 hours for 24 coins, the map) |
