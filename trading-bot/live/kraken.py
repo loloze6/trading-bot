@@ -20,6 +20,8 @@ KEY_VAR, SECRET_VAR = "KRAKEN_FUTURES_API_KEY", "KRAKEN_FUTURES_API_SECRET"
 REAL_HOST = "futures.kraken.com"
 TIMEFRAMES = {60: "1m", 300: "5m", 900: "15m", 1800: "30m", 3600: "1h", 14400: "4h", 43200: "12h", 86400: "1d"}
 COLUMNS = ["timestamp", "open", "high", "low", "close", "volume"]
+MIN_ORDER_VALUE = 0.01   # USD: Kraken Futures refuses an order worth less ("SMALL_ORDER_LIMIT_EXCEEDED: Notional size is
+                         # lower than the small order threshold of 0.01 USD"; REST: tooManySmallOrders; 06_live.md)
 
 
 def keys_present() -> bool:

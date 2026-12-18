@@ -190,7 +190,8 @@ class PaperRun:
                         [h, total, u.strategy.name, u.coin, u.value, self.scales[id(u)]])
 
     def _orders(self, h, account, send=True):
-        """Each coin's order: its target minus the account's position. The coins are the portfolio's and any other the
+        """Each coin's order: its target minus the account's position, not sent when worth less than Kraken's minimum
+        order value (kraken.MIN_ORDER_VALUE, at the coin's mark). The coins are the portfolio's and any other the
         account holds with a known step (target 0: closed; 06_live.md, cases 1 to 3). `send=False`: computed and
         recorded, not sent (a stop that keeps the positions). Returns the time of the decision."""
         decided = pd.Timestamp(self.clock())
@@ -204,7 +205,7 @@ class PaperRun:
                         [h, decided, account["total"], leverage, self.p.max_leverage, factor])
         for c, tgt in targets.items():
             pos = account["positions"].get(c, 0.0)
-            qty = pf.order(tgt, pos, self.steps[c])
+            qty = pf.order(tgt, pos, self.steps[c], self.marks.get(c), kraken.MIN_ORDER_VALUE)
             self.last_orders[c] = (tgt, pos, qty)
             sent = send and self.send is not None and qty != 0
             self._write("coins.csv", ["hour", "decided_utc", "coin", "target", "position", "order", "mark", "sent"],
@@ -223,8 +224,10 @@ class PaperRun:
         self.off_target_hours = self.off_target_hours + 1 if gap > OFF_TARGET_SHARE * account["total"] else 0
 
     def _open(self, account):
-        """The coins whose position is one step or more from flat."""
-        return {c: q for c, q in account["positions"].items() if c in self.steps and pf.order(0.0, q, self.steps[c])}
+        """The coins whose position an order could still close: one step or more from flat, and worth at least
+        Kraken's minimum order value (a smaller one no order can close; 06_live.md)."""
+        return {c: q for c, q in account["positions"].items()
+                if c in self.steps and pf.order(0.0, q, self.steps[c], self.marks.get(c), kraken.MIN_ORDER_VALUE)}
 
     def _alerts(self, h):
         """alerts.json: for each of the host's alert categories, the reasons that hold now (06_live.md)."""

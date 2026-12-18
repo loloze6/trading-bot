@@ -806,3 +806,40 @@ def test_a_running_record_is_compared_on_the_columns_both_have():
     no_forecast = "timestamp,close,postRebalance_current_allocation,postRebalance_total_value,dbg"
     a, b = _on_our_columns(ours, [no_forecast, "d1,10,0.2,1000,{}", "d2,11,0.2,1001,x"])
     assert a[0] != b[0] and "<absent>" in b[0]                        # a decision column missing: found
+
+
+# ---- Kraken's minimum order value (live_preparation/06_live.md, found live 2026-12-18) -----------------------------
+def test_an_order_worth_less_than_the_minimum_is_no_order():
+    from live import kraken
+    assert kraken.MIN_ORDER_VALUE == 0.01
+    shib = 3.153e-06                                                   # SHIBUSD's price on 2026-12-18, step 1,000
+    assert pf.order(-476754, -475000, 1000) == -2000                   # without a price: as before
+    assert pf.order(-476754, -475000, 1000, shib, 0.01) == 0.0         # 0.0063 USD: refused by Kraken, not sent
+    assert pf.order(-480000, -475000, 1000, shib, 0.01) == -5000       # 0.0158 USD: sent
+    assert pf.order(0.0102, 0.0, 0.0001, 100_000.0, 0.01) == 0.0102    # far above: unchanged
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_live_sends_no_order_worth_less_than_the_minimum(tmp_path, monkeypatch):
+    """A minimum far above the test's small orders (40 USD), so it acts often: no order below it is sent, none is
+    refused, the targets are still recorded; at the stop, what no order can close does not count as left open."""
+    import pandas as pd
+    from live import kraken
+    from live.portfolio_paper import PaperRun
+    monkeypatch.setattr(kraken, "MIN_ORDER_VALUE", 40.0)
+    clock = Clock("2025-05-20 14:20:07")
+    ex = TradingKraken(clock)
+    run = PaperRun(_three_strategies(tmp_path), "live", ex, ex.account, {"BTCUSD": 0.0001, "ETHUSD": 0.001},
+                   clock=clock, sleep=clock.sleep, root=tmp_path / "runs",
+                   send=lambda coin, qty: kraken.send_market_order(ex, coin, qty))
+    run.run(max_cycles=24 * 5)
+    coins = pd.read_csv(run.dir / "coins.csv")
+    fills = pd.read_csv(run.dir / "fills.csv")
+    assert (fills["order"].abs() * coins.set_index(["hour", "coin"]).loc[list(zip(fills["hour"], fills["coin"])), "mark"]
+            .values >= 40.0).all()                                       # every order sent is worth 40 USD or more
+    small = coins[(coins["order"] == 0) & ((coins["target"] - coins["position"]).abs() * coins["mark"].fillna(0) > 0)]
+    assert len(small) > 0, "the minimum never acted: the test proves little"
+    assert fills["error"].isna().all() and not any(run.unfilled.values())
+    assert run.left_open == {}                                          # leftovers under 40 USD: not "not flat"
