@@ -344,3 +344,6 @@ night20261217_market_layer | the market layer (no plan: built with the layer) | 
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
 n1218_together_run | 133-01_broad-fall-coin-rebounds_1d | OtherCoinsFallShareComponent | built: OtherCoinsFallShareComponent {"period": 3}
+n1218_together_run | 133-02_broad-rise-coin-pulls-back_1d | coins rising over period | built: OtherCoinsFallShareComponent {"coins": "all", "form": "centred", "side": "up"}
+n1218_together_run | 133-04_lone-fall-continues_1d | OtherCoinsFallShareComponent | exists: OtherCoinsFallShareComponent {"coins": "others", "form": "share", "period": 3, "side": "down"}
+n1218_together_run | 133-03.c1_broad-rise-fades-in-chop_1d | CoinsRisingShareOverPeriodComponent | built: OtherCoinsFallShareComponent {"coins": "others", "form": "net", "period": 3, "side": "up"}

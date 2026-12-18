@@ -1,40 +1,43 @@
 """Spec of OtherCoinsFallShareComponent for the standard checks (component_harness.py), written by the components step: its settings (the defaults first) and a hand computation that uses only the rows up to bar t."""
 CLASS = 'OtherCoinsFallShareComponent'
-SETTINGS = [{}, {"period": 3}, {"side": "up", "coins": "all", "form": "centred"}]
+SETTINGS = [{}, {"period": 3}, {"side": "up", "coins": "all", "form": "centred"}, {"period": 3, "side": "up", "coins": "others", "form": "net"}]
 
 
 def hand(df, params):
     import math
-    period = int(params.get("period", 20))
+    p = int(params.get("period", 20))
     side = params.get("side", "down")
     coins = params.get("coins", "others")
     form = params.get("form", "share")
-    names = []
+    names = [c for c in list(df.columns) if str(c).startswith("other_close_")]
     if coins == "all":
-        names.append("close")
-    for c in list(df.columns):
-        if str(c).startswith("other_close_"):
-            names.append(c)
-    t = len(df) - 1
-    n_counted = 0
-    n_moved = 0
+        names = ["close"] + names
+    counted = 0
+    rose = 0
+    fell = 0
     for name in names:
-        col = list(df[name])
+        values = list(df[name])
+        last = len(values) - 1
         try:
-            a = float(col[t])
-            b = float(col[t - period])
+            now = float(values[last])
+            then = float(values[last - p])
         except (TypeError, ValueError):
             continue
-        if math.isnan(a) or math.isnan(b) or math.isinf(a) or math.isinf(b):
+        if math.isnan(now) or math.isnan(then) or math.isinf(now) or math.isinf(then):
             continue
-        n_counted = n_counted + 1
-        if side == "up" and a > b:
-            n_moved = n_moved + 1
-        if side == "down" and a < b:
-            n_moved = n_moved + 1
-    if n_counted == 0:
+        counted += 1
+        if now > then:
+            rose += 1
+        if now < then:
+            fell += 1
+    if counted == 0:
         return float("nan")
-    value = n_moved / n_counted
+    if side == "up":
+        mine, theirs = rose, fell
+    else:
+        mine, theirs = fell, rose
+    if form == "net":
+        return (mine - theirs) / counted
     if form == "centred":
-        value = value - 0.5
-    return value
+        return mine / counted - 0.5
+    return mine / counted
