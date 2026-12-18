@@ -12,4 +12,7 @@
 133-03_heavy-volume-upper-sweep-reversal_4h: not profitable enough [Sharpe -2.268; Sharpe minus holding's Sharpe -3.185; Calmar -0.3214]
 133-04_heavy-volume-lower-sweep-reversal_4h: not profitable enough [Sharpe -1.118; Sharpe minus holding's Sharpe -2.035; Calmar -0.2109]
 136-01_breakout-volume-graded-follow-through_4h: not profitable enough [Sharpe 0.87; Sharpe minus holding's Sharpe -0.04735; Calmar 0.3145]
+136-02_heavy-volume-breakout-continuation_4h: profitable enough [Sharpe 1.274; Sharpe minus holding's Sharpe 0.357; Calmar 0.7866]
+137-01.b1_deep-heavy-breakout-more-coins_4h: not profitable enough [Sharpe 0.6158; Sharpe minus holding's Sharpe -0.3016; Calmar 0.1726]
+137-01.b2_extreme-deep-heavy-breakout_4h: not profitable enough [Sharpe 0.7346; Sharpe minus holding's Sharpe -0.1828; Calmar 0.2305]
 137-01_deep-heavy-breakout-joint-continuation_4h: not profitable enough [Sharpe 0.6116; Sharpe minus holding's Sharpe -0.3058; Calmar 0.1705]

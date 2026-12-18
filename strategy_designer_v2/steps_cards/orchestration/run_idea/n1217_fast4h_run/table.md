@@ -19,23 +19,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation | plan | confirmed (+3.47) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.d: 133-01.c1.g2.b1.b2.g2.d1_day-breakout-held-one-day, 133-01.c1.g2.b1.b2.g2.d2_falling-market-day-breakout; 7.g: 133-01.c1.g2.b1.b2.g2.g1_calm-heavy-low-break-continues | 1.53 | 20.4 |
 | 136-01_breakout-volume-graded-follow-through | - | plan | confirmed (+6.99) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 136-01.d1_heavy-breakout-long-only, 136-01.d2_rising-market-heavy-breakout-long; 7.g: 136-01.g1_rising-market-heavy-breakout-continuation, 136-01.g2_deep-heavy-breakout-continues, 136-01.g3_downtrend-heavy-breakout-rally | 1.54 | 19.3 |
 | 137-01_deep-heavy-breakout-joint-continuation | - | plan | inconclusive (+1.71) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 137-01.b1_deep-heavy-breakout-more-coins, 137-01.b2_extreme-deep-heavy-breakout; 7.g: 137-01.g1_extreme-deep-heavy-breakout-convex | 2.53 | 19.7 |
+| 137-01.b1_deep-heavy-breakout-more-coins | 137-01_deep-heavy-breakout-joint-continuation | plan | inconclusive (+1.76) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 137-01.b1.b1_deepest-heaviest-breakouts-continue, 137-01.b1.b2_deep-heavy-breakout-falling-market; 7.g: 137-01.b1.g1_deep-heavy-breakout-two-days, 137-01.b1.g2_falling-market-deep-breakout, 137-01.b1.g3_rising-market-deep-breakout | 1.37 | 16.4 |
+| 137-01.b2_extreme-deep-heavy-breakout | 137-01_deep-heavy-breakout-joint-continuation | plan | confirmed (+2.23) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 137-01.b2.d1_breakout-after-six-day-rise, 137-01.b2.d2_deep-breakout-held-three-days; 7.g: 137-01.b2.g1_rising-market-deep-heavy-breakout | 2.48 | 17.0 |
 
 ## Consumption
-15 ideas, 18.37 USD, 326.3 minutes in all.
+17 ideas, 22.22 USD, 359.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.84 | 7.0 |
-| step4_backtest | 0.00 | 245.9 |
-| step5_verdict | 2.99 | 9.6 |
-| step6_check | 0.00 | 1.7 |
-| chart_files | 0.00 | 0.9 |
-| step7_7.g | 6.06 | 14.8 |
+| step3_plan | 4.29 | 8.1 |
+| step4_backtest | 0.00 | 271.3 |
+| step5_verdict | 3.40 | 11.0 |
+| step6_check | 0.00 | 2.0 |
+| chart_files | 0.00 | 1.0 |
+| step7_7.g | 7.13 | 17.2 |
 | step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 2.87 | 7.2 |
+| step7_7.b | 3.31 | 8.4 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.d | 1.34 | 3.6 |
+| step7_7.d | 1.83 | 4.9 |
 | step7_7.c | 2.27 | 5.9 |
 | common_record | 0.00 | 24.2 |
-| similarity_check | 0.00 | 0.7 |
+| similarity_check | 0.00 | 0.9 |
 | portfolio_update | 0.00 | 4.4 |

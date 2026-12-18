@@ -12,4 +12,7 @@
 133-03_heavy-volume-upper-sweep-reversal_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-04_heavy-volume-lower-sweep-reversal_4h: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 136-01_breakout-volume-graded-follow-through_4h: 2 ideas (2 explorations)
+136-02_heavy-volume-breakout-continuation_4h: not run: entry condition not met (step 5: confirmed; step 6: profitable enough; 0 of step 6's measures failed, at most 2)
+137-01.b1_deep-heavy-breakout-more-coins_4h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+137-01.b2_extreme-deep-heavy-breakout_4h: 2 ideas (2 explorations)
 137-01_deep-heavy-breakout-joint-continuation_4h: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)

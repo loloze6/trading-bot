@@ -90,6 +90,8 @@ An idea's latest record counts once.
 | 133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout_4h | confirmed | n1217_fast4h_run | 4h | 12 | bb8437f06 | 2026-12-17T08:19:11 |
 | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h | paying | n1217_fast4h_run | 4h | 12 | 4c53954ac | 2026-12-17T03:46:53 |
 | 136-01_breakout-volume-graded-follow-through_4h | confirmed | n1217_fast4h_run | 4h | 12 | ec77104ee | 2026-12-17T08:37:59 |
+| 136-02_heavy-volume-breakout-continuation_4h | paying | n1217_fast4h_run | 4h | 12 | 4bf77e521 | 2026-12-18T00:15:56 |
+| 137-01.b2_extreme-deep-heavy-breakout_4h | confirmed | n1217_fast4h_run | 4h | 12 | 4bf77e521 | 2026-12-17T23:59:25 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |
 | 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d | confirmed | night20261203_r01_run | 1d | 12 | ffe72817a | 2026-12-03T01:28:08 |

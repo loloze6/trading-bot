@@ -42,3 +42,4 @@ the figures measured again are in its `measured_again.json`.
 | v23 | 0aa8fbad1b | 146 | 17 | 1.986 (1.064) | +57.3% (x 2.429) | ready | not made |
 | v24 | 52cf91cd69 | 148 | 18 | 2.006 (1.064) | +58.5% (x 2.426) | ready | not made |
 | v25 | 00bfc684bc | 149 | 19 | 2.002 (1.064) | +56.0% (x 2.454) | ready | not made |
+| v26 | 4bf77e5210 | 150 | 19 | 2.002 (1.064) | +56.0% (x 2.454) | ready | not made |

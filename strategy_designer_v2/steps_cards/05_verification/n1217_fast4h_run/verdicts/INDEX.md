@@ -12,4 +12,7 @@
 133-03_heavy-volume-upper-sweep-reversal_4h: no effect (fit: adapted) [main: -0.000165476; day-clustered OLS slope t -2.56564; independent cases 13342, distinct days 3177]
 133-04_heavy-volume-lower-sweep-reversal_4h: no effect (fit: adapted) [main: -1.3625e-05; slope t, cases clustered by day -0.159279; cases across all coins and windows 16196, days the cases fall on 3027, top-third cases 5399]
 136-01_breakout-volume-graded-follow-through_4h: confirmed (fit: adapted) [main: 6.98819; OLS slope t 6.98819; independent cases 13017, cases per third 4339]
+136-02_heavy-volume-breakout-continuation_4h: confirmed (fit: adapted) [main: 0.00302554; t of the mean, cases summed per day 3.48472; cases 8524, upper half cases 4262, lower half cases 4262, days 2472]
+137-01.b1_deep-heavy-breakout-more-coins_4h: inconclusive (fit: exact) [main: 0.00126857; t of the mean, cases grouped by day 1.761; cases 11847, distinct days 2782]
+137-01.b2_extreme-deep-heavy-breakout_4h: confirmed (fit: adapted) [main: 0.00168302; t of the mean, cases of one day pooled 2.2335; cases 10882, distinct days 2684, ordinary breakouts 1433]
 137-01_deep-heavy-breakout-joint-continuation_4h: inconclusive (fit: exact) [main: 0.00118008; t on per-day summed deviations 1.70867; cases 12609, distinct days with cases 2847]
