@@ -350,6 +350,16 @@ of the next trading day, when FRED publishes it. **Point in time:** FRED does no
 `tools/fetch_macro.py --feeds us_10y_yield us_2y_yield`, coverage recorded. **The data side only:** `DATA_SERIES` in
 `data/fetchers/macro_fetcher.py`, no feed name yet (left to the feed mechanism's merge).
 
+### 3.3i Attention — `wikipedia_<SYMBOL>_views_1d.csv` (2026-12-18)
+
+Each coin's English Wikipedia article's daily views by people (Wikimedia's pageviews API, agent `user`, no key;
+`timestamp, date, wiki_views`), **the article's and every title redirecting to it, summed** (a renamed article keeps its
+old views under its old title). The 8 coins whose history is whole and unbroken (BTC, ETH, LTC, DOGE, XRP from
+2015-07-01; BCH 2017-07, FIL 2017-08, ALGO 2021-02); a day without a row in the API is 0. **Stamped at the end of the
+next day** (00:00 UTC of D + 2): Wikimedia publishes a day during the next one. Automated traffic is split out only from
+2020-05 (8 to 22 % of the people's count since). Written by `tools/fetch_wikipedia_views.py` (slow: Wikimedia
+rate-limits this host), coverage recorded. **The data side only:** no feed name yet (left to the feed mechanism's merge).
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,
