@@ -7,7 +7,7 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Next:** task 5. Task 4 written (its commit).
+- **Next:** all five tasks done; the final message to "@parent" at 09:00 UTC; until then, checks of what is open.
   The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
   built (this commit).
 
@@ -22,7 +22,7 @@ years not used to choose.**
 | 2 | the 25 coins' price files stored | done (18 refetched; the 7's hourly files added) |
 | 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
 | 4 | why v8's five reference tests fail | done: cause proven; a decision for the operator |
-| 5 | why line 7.d did not run on 135-02.b1 | not started |
+| 5 | why line 7.d did not run on 135-02.b1 | done |
 
 ## Task 1: the new final draw
 **The seed, written before the draw (2026-12-17 23:45 UTC): `20261218`** (the draw's date, as the draw of 2026-11-26
@@ -235,3 +235,16 @@ the five tests then compare against it again; consequence: the live size 1.4 % s
 against the old reference made again; shared and live files, so the operator's go. (B) keep the live file as it is
 (portfolio creation's decision of 2026-12-15) and change the five tests to say so (they would then test nothing
 against the records). Until decided the five tests stay failing, by design.
+
+## Task 5: why line 7.d did not run on 135-02.b1 (`v8coins_direction_run`, its branch)
+1. Line 7.d's entry condition (`07d_not_profitable/card.md`, B12, the operator 2026-11-27) is three-fold: step 5
+   confirmed, step 6 not profitable enough, **and the book is close: at most 2 of step 6's measures failed**.
+2. 135-02.b1's check failed **4 of 5**: Sharpe −0.82, Sharpe minus holding's −1.43, lowest Sharpe with one window left
+   out −0.97, Calmar −0.71 (only the trades per day passed).
+3. The run's journal says so (2026-12-17 07:17:40): "step7_7.d: not run: entry condition not met (step 5: confirmed;
+   step 6: not profitable enough; 4 of step 6's measures failed, at most 2)"; 7.a, 7.b, 7.c and 7.e did not run either.
+4. Why the rule: of 135 repairs measured (nights 7 to 9), parents failing 3 or more measures became profitable 0 times
+   in 51; a repair is tuning, which reaches the bar only from near it. The card says the effect stays recorded and
+   "line 7.g still runs on it", which is what happened (7.g at 07:18:51, called by its own rule, B10).
+5. So it is the rule working as written, not a fault; whether a confirmed effect that loses this much (t −2.50, a book
+   at Sharpe −0.82) deserves another line is a question about the rule, not about this run.
