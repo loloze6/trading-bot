@@ -59,7 +59,7 @@ loses; it reduces the cause.
 |---|---|---|
 | **Portfolio candidates** (first user) | the ideas that reduce the cause | a candidate when it reduces the cause in the window and is confirmed outside; how it enters is portfolio creation's (topic 74) |
 | **The research run** (second user; built 2026-12-16: `helper/in_run.py`) | the answer for every backtested idea of a run that serves a need (`run_brief --need C`), right after its backtest, whatever steps 5 and 6 say | line 7.d's repair keeps the reduction; select_next puts the follow-ups of an idea that reduces the cause right after the brief's own ideas; the other lines do not read it. A run without a need: nothing judged (no need's metric to judge against) |
-| The reasoning layer | not now | none today |
+| The reasoning layer | not now | none today (it was planned "back with the ranking step": `rank/`, a replaced design) |
 
 ## 7. Logic (`helper/check.py`)
 `coins_read`, `market`, `positions`, `side_points`, `window_falls`, `portfolio_file`, `outside_falls`, `groups`,

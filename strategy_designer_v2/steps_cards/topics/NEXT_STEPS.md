@@ -95,7 +95,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T06 | [Brief management](06_brief-management.md) | briefs |
 | T07 | [Two loops calling the components step at the same time](07_two-loops-on-the-components-step.md) | components; overtaken since 2026-12-03 (loops on their own branches, `night_merge` merges class by class); left: two loops on one working tree |
 | T09 | [Futures candles for a pre-live check, and the short side](09_futures-candles-and-the-short-side.md) | research and live; open; in part: the funding cost measured (`live_preparation/01_funding_check.md`, 2026-12-02) |
-| T13 | [Research viewer, round 2](13_research-viewer-round-2.md) | visualizer session; open: `run_viewer/` exists but is out of date (33 runs in `runs.html`) |
+| T13 | [Research viewer, round 2](13_research-viewer-round-2.md) | visualizer session; open: `run_viewer/` exists but is out of date (32 runs in `runs.html`) |
 | T14 | [A viewer of the live bot](14_a-viewer-of-the-live-bot.md) | live; open, in part: `status` and the alert on the host (`deploy/trading_bot/`); no viewer |
 | T29 | [A model call ran away again](29_a-model-call-ran-away-again.md) | step 7, `common/lib.py` |
 | T30 | [Why hourly ideas rarely pay](30_why-hourly-ideas-rarely-pay.md) | the whole workflow ([30_review/STORYLINE.md](30_review/STORYLINE.md)) |
@@ -108,7 +108,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T48 | the trade analysis (topic 48) | trades inside a strategy |
 | T52 | [Decide-next as an agent step that reads why each idea exists](52_decide-next-as-an-agent-step.md) | select_next; parked (the operator, 2026-11-25) |
 | T53 | [Which coins, grouped how, weighted how](53_which-coins-grouped-and-weighted-how.md) | coins and weights; parked (the operator, 2026-11-25); the grouping answered in `../common/data_use.md` |
-| T54 | [The regime calculation, and a verdict on it against what the market really did](54_regime-calculation-against-the-market-s-reality.md) | the regime (`../common/market_profile.md`, the engine's detector); parked (the operator, 2026-11-25) |
+| T54 | [The regime calculation, and a verdict on it against what the market really did](54_regime-calculation-against-the-market-s-reality.md) | the regime (`../common/regime.md`; the engine's detector); parked (the operator, 2026-11-25) |
 | T56 | [Choppy markets, why no strategy pays](56_choppy-markets-why-no-strategy-pays.md) | the search (line C3) |
 | T57 | [What the falling years hold, and whether a run's test can see it](57_what-the-falling-years-hold.md) | the search (B15 to B19, night 11); open, waiting for the operator |
 | T67 | [Forecast range analysis, and progressive entry against allocation steps](67_do-weak-forecasts-pay.md) | dispatched 2026-12-07 to its own session (the card); no record of its result on this branch (no run record, no `67_review/`) |
