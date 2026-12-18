@@ -221,3 +221,19 @@ of `6be27ad047c`, `data/market.py`'s `market_frame`):
    choice "a coin with no bar at the row or the row before does not count there" (the old market counted its move
    since its last trade, over a longer span than the others'). Both are definitions a component can now choose: the
    old one needs a component reading 30 days of rows (720 hourly) back: possible, not built (simplest first).
+
+### The live path and session C's design for an outside series (`common/extra_series.md` section 5, branch `night20261218-data-mechanism`, `54a64e3f2ba`): compatible
+1. **The same push path:** the other coins' rows reach an instance by `DataManager.push_feed_rows`, are bucketed by
+   `_feed_on_grid` and joined by the backtest's causality guard, exactly the path section 5 uses for a series.
+2. **The same record without a `feeds/` folder:** the other coins are the portfolio's own coins, whose candles every
+   session already records (`candles/<COIN>.csv`); the replay (`portfolio_proof.py`) rebuilds the rows from them with
+   the same `OtherCoinsFetcher` (`rows_of`). A fetched series would add its own `feeds/` folder; nothing here conflicts.
+3. **Its declarations:** in C's terms the family is **per coin** (keyed by the traded coin) with the **cadence of the
+   run's bar** (built from candles the cycle already holds: no fetch, so C's "the cycle calls the feed's fetcher" does
+   not apply to it).
+4. **What would change with C's four later changes:** a `scope` and `cadence` entry for `other_coins` beside its four
+   declarations; `live/portfolio.py`'s acceptance would read "a family built from the run's candles, or a feed with a
+   live source" instead of "a family"; nothing else.
+5. **Shared ground already done here:** the live attach computes a pushed feed's grid once per push (not per bar), and
+   the family's backtest frame has a row at every bar of the grid, so after the other coins' files end a bar is empty,
+   as live (D7's rule, for this family).
