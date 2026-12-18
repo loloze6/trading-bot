@@ -52,11 +52,11 @@ VENV reasoning/replay/helper/replay.py SPEC.json --out RESULT.json
 VENV reasoning/information/helper/catalogue.py [--data DIR] [--out DIR]
 ```
 
-## Earlier designs (replaced; nothing in today's chain calls them; their removal is row b1 of `../runs/NIGHT_20261218_CLEAN_UP_RUN.md`)
+## Earlier designs (replaced; their cards and code removed 2026-12-18, in git at commit `1ba472b8d50`; each folder keeps its runs' records and a short card)
 | Design | Folders | Replaced by |
 |---|---|---|
 | 2026-12-10, the cycle: diagnose, write hypotheses, plan a test, compare, read, challenge | `cycle/`, `plan_test/`, `read_test/`, `challenge/` | the 2026-12-13 design |
-| 2026-12-13: diagnosis → hypotheses → the need by market type → rank, chained by `directions/` | `diagnosis/`, `hypotheses/`, `room/`, `rank/`, `directions/` | today's chain (the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how"); `facts/` still imports `room/helper/room.py`'s `observations` |
+| 2026-12-13: diagnosis → hypotheses → the need by market type → rank, chained by `directions/` | `diagnosis/`, `hypotheses/`, `room/`, `rank/`, `directions/` | today's chain (the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how") |
 | 2026-12-16 night: the how, the box, the theme | `how/`, `box/`, `theme/` | `direction/` (the operator, 2026-12-16: the how and the theme merged; the box absorbed by the why's "on which coins" level) |
 
 ## The layout (every step and tool)
