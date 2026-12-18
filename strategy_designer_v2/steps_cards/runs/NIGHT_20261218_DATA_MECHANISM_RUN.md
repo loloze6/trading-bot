@@ -1,11 +1,12 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-03:37 UTC. **On branch `night20261218-data-on-market-raw`** (the merge with session B's line, `97f576621bc`): merged and
-proven (same files against both parents; bot suite 1,959 passed, 0 failed); the data sides given feed names with two
-components; three themes and run commands ready (section "The merge", at the end). The branch
-`night20261218-data-mechanism` (`64709989813`) stays as it was, approvable apart. Running: the Wikipedia publication
-probe (to 08:00). Next: the final report to "@parent" at 09:00.
+06:00 UTC (the usage limit stopped every session from 03:37 to 05:40). **The operator approves one branch:
+`night20261218-data-on-market-raw`** (head: this commit), the merge of this session's line with session B's, proven
+(below). Done: (a) the review card; (b) the live design; (c) the list (42 rows); (d) one by one through the list; D2/D5
+fixed; D6 designed; the data sides of the lending rate, the yields and Wikipedia built and given feeds with two
+components; four runs' commands sent (three launched by the designer at 03:32, resumed after 05:40). Nothing running
+but the designer's runs. Next: the final message at 08:00 UTC.
 
 ## For the operator's review
 
@@ -73,6 +74,15 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | 10 | Bitfinex's lending rate, the data side | fetcher, data tool, `local_data/bitfinex_fUSD_p30_1d.csv` (2016-07-31 to 2026-12-16), coverage; no feed name | `1b6761eb45c` | 2 tests; nothing registered, so no run changes | none until a feed name is given (at the merge with B) |
 | 11 | The US yields, the data side | `MacroFetcher.DATA_SERIES` (10-year, 2-year), `fetch_macro.py --feeds`, two files from 2016, coverage; no feed name | `40c8199034d` | 2 tests; the registry unchanged (15 feeds before and after); S&P and VIX files untouched | the same |
 | 12 | Wikipedia views, the data side | fetcher, data tool, 8 files `local_data/wikipedia_<SYMBOL>_views_1d.csv` (BTC, ETH, LTC, DOGE, XRP from 2015-07; BCH, FIL 2017; ALGO 2021), redirects summed, stamped a day after the day's end; no feed name | `91ba53ae10a`, `64b73524327` | 9 tests; nothing registered | the same |
+**How to approve (the merge order).** The lines of the night, and what each holds:
+| Branch | Holds | Proof | For the operator |
+|---|---|---|---|
+| `night20261218-data-mechanism` (`64709989813`) | this session alone: items 1 to 12 above, on top of the night before's data map (`night20261217-data-map`, its own approval list) | its own: bot suite 1,928 passed, 0 failed | readable item by item; **not to be merged alone**: it conflicts with B's line in 14 files |
+| `night20261218-market-raw` (B, `80ec93e0825`) | the run's other coins (raw), D1, D3, D4, D7, the commit mark once per process | B's record; **4 of its own tests fail** (D7 against 4 older tests; fixed on the merged branch) | readable item by item, not to be merged alone |
+| **`night20261218-data-on-market-raw`** (this record's head) | both lines, the 14 conflicts resolved file by file ("The merge"), the 4 tests fixed, `OtherCoinsFetcher.outside_source`, then items 13 to 15 below | bot suite **1,959 passed, 0 failed**; cards: the 6 pre-existing failures only; same files against both parents (4 no-feed strategies; B's other-coins strategy; a funding strategy identical but for D3's precision and D4's hashes) | **the one to merge**, in place of the two above; a later tip of B's (its live steps) merges onto it with a small merge |
+| 13 | the merge itself | "The merge" | the proofs above | the resolution of each file |
+| 14 | feeds for the lending rate, the yields, Wikipedia; `LendingRateLevelComponent`, `YieldChangeComponent` | after the merge | the cut test on 15 outside feeds; known-at tests; the components' standard checks; strategies reading them run | the steps' sentence names them (more information rendered in steps 1 and 2) |
+| 15 | four run themes and commands (funding corrected, lending rate, yields, Wikipedia) | `runs/night_20261218/themes/` | | three launched by the designer at 03:32 (stopped 03:37, resumed after 05:40) |
 **Not usable, measured tonight:** Kraken spot's flow for our market (poor 3 of 4); blockchain.com live (10 days late).
 **For session B (via the designer):** D1, D3, D4, D7, D6's build, the live path's four additions (card section 5).
 
