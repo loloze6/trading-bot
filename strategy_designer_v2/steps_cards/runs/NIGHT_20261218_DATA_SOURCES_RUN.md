@@ -8,7 +8,8 @@ futures could read, each source really checked, so that the next data work goes 
 ## State (updated at each stage)
 - **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent"); stage 2, a first pass on every kind (2a to 2g).
 - **Running:** nothing.
-- **Next:** stage 3 (history, quality, live per source; overlap checks of the best stand-ins against Kraken's own); stage 4 the table and the recommendations; the mid-night table to "@parent".
+- **Done also:** stage 3's two measures (Gate funding: poor on 12 of 19; Binance perpetual flow: poor on 17 of 19).
+- **Next:** stage 4, the table and the recommendations; the mid-night table to "@parent"; then deeper checks where a choice depends on them.
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -188,3 +189,36 @@ when its method or its address labels change.
 | Coin Metrics community `volume_reported_spot_usd_1d` | **the coin's spot volume summed over exchanges** (market-wide activity, not one venue's) | **24 of 24**: BTC 2010, LTC, XRP 2013, DOGE, XLM 2014, ETH 2015, BCH, LINK, TRX, ADA 2017, ATOM, ALGO, DOT 2019, SOL, AVAX, SHIB, CRV, UNI, AAVE, NEAR, FIL, INJ, GRT 2020, LDO 2021-01 | free, no key, daily, 1 to 2 days late | probably revised when exchange coverage changes (not checked) | catalog read |
 | CoinGecko free API | prices, volumes | | **the last 365 days only** without a paid key (its error message) | | | probed |
 | CoinPaprika history | | | 402: paid | | | probed |
+
+## Stage 3. Quality: does a stand-in measure the market we trade? (2026-12-18 00:00 to 00:15 UTC)
+The night before found that funding carries across venues (Binance against Kraken: good on 14 of 24 coins) and
+that a day's buying against selling does not (Binance spot against the Kraken perpetual: median correlation 0.10).
+Two of tonight's long-history sources were measured the same way, with the night before's rule fixed before
+computing (poor stand-in: correlation below 0.3 or the same sign or lean on less than 60 %), on the 19 non-final
+coins (the five final coins never read). Scripts and outputs: `runs/night_20261218/data_sources/`.
+
+**1. Gate's funding against Kraken's own** (`funding_stand_ins.py`, `funding_stand_ins.json`; 2025-12-10 to
+2026-11-30, 1,060 to 2,229 periods per coin; Gate settles every 8 h, ADA and AVAX every hour in part):
+| | Gate | Binance (the night before, same coins) |
+|---|---|---|
+| Poor stand-in | **12 of 19** (AAVE, ADA, ALGO, AVAX, BCH, CRV, DOT, FIL, GRT, LDO, LTC, NEAR) | 9 of 19 (AAVE, ALGO, CRV, FIL, GRT, INJ, LDO, LTC, NEAR) |
+| Good on both | ATOM, BTC, DOGE, ETH, TRX, XRP (and INJ on Gate only) | |
+| Correlation, BTC / ETH | 0.47 / 0.39 | 0.53 / 0.48 |
+Gate is a worse stand-in than Binance and adds only two months of history before Binance's (2019-11 against
+2020-01, with holes in 2019-12 and 2020-12). **Binance stays the funding stand-in.** A level difference shows on both:
+Kraken's mean funding is negative on 15 of 19 coins while Gate's and Binance's are mostly positive (DOT: Kraken -0.69
+bp per 8 h, Gate -0.02); the correlation, not the level, carries across.
+
+**2. Binance's USD-M perpetual buy share against the Kraken perpetual's** (`perp_flow_stand_in.py`,
+`perp_flow_stand_in.json`; daily, 2022-03-23 to 2026-11-30, 1,334 to 1,714 days per coin; Binance's daily perpetual
+bars carry the taker-buy volume from 2020-01 for BTC, ETH, BCH, LTC, XRP, TRX, ADA, ATOM, mostly 2020 for the others):
+| | Correlation of the daily shares | Of their day-to-day changes | Same lean | Stand-in |
+|---|---|---|---|---|
+| BTC | 0.43 | 0.42 | 68 % | good |
+| ETH | 0.46 | 0.43 | 70 % | good |
+| The 17 others | 0.10 (GRT) to 0.25 (AVAX); **median of all 19: 0.175** | 0.09 to 0.25 | 57 % to 70 % | **poor** (17 of 19) |
+Perpetual against perpetual agrees more than spot against perpetual (0.175 against 0.10), but only on BTC and ETH
+enough to stand in. **Finding: a day's aggressor share is mostly local to its venue (each exchange's own traders);
+for the altcoins no other venue's history stands in for Kraken's.** For flow ideas, the history that measures our
+market starts when the market does (2022-03, Kraken Futures' analytics and its market history API), or 2021-05 for
+the old inverse BTC contract.
