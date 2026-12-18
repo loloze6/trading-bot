@@ -1,13 +1,11 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-02:45 UTC. Stages (a) to (d) done; the review section below is the operator's document. Built on the designer's go
-(data side only): Bitfinex's lending rate (`1b6761eb45c`), the US yields (`40c8199034d`), Wikipedia views for the 8
-clean coins (`64b73524327`, `f92e254788c`). **Suites on the final state:** the bot 1,928 passed, 0 failed, 16 skipped,
-3 xfailed (D1, D3, D4 for session B); the cards 6 failed, 657 passed, 2 collection errors: the same 6 tests and 2 files
-as the base the night before (`test_pinned`, `test_portfolio_book` x2, `test_judge`, `test_part_sizing` x2;
-`runs/reasoning_e2e/*_test.py`), none of this branch's. Running: the Wikipedia publication probe (to 08:00). Next: the
-final report to "@parent" at 09:00.
+03:37 UTC. **On branch `night20261218-data-on-market-raw`** (the merge with session B's line, `97f576621bc`): merged and
+proven (same files against both parents; bot suite 1,959 passed, 0 failed); the data sides given feed names with two
+components; three themes and run commands ready (section "The merge", at the end). The branch
+`night20261218-data-mechanism` (`64709989813`) stays as it was, approvable apart. Running: the Wikipedia publication
+probe (to 08:00). Next: the final report to "@parent" at 09:00.
 
 ## For the operator's review
 
