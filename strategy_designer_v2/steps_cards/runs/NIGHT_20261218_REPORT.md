@@ -323,3 +323,40 @@ session could be run as well, no ?"
 - **GitHub still reports a critical security alert** on master.
 
 Six runs still have budget left (about 100 USD in all).
+
+---
+
+## After the 11:40 reset: the final messages (added about 11:55 Paris)
+Sessions A, B, C and E sent their final messages; they match what is above. What is new:
+
+1. **v8's two honest figures (session A).** +26.3 % is v8 as it was built: its own rule for admitting a strategy (a
+   box return above 0) on the strategies made before it. The night before's +33.6 % was today's admission rule on
+   v8's candidates plus a few later strategies. Read +26.3 % as v8's figure.
+2. **The engine fix is proven (session C).**
+   - Its test fails on the old code and passes on the new.
+   - Of 1,795 strategy configurations with a market-state reader, 1,791 are unchanged and 2 changed (2 could not be
+     built, before or after).
+   - The 90 strategies held by portfolios are unchanged; v8's files are the same (46 of 46).
+   - The 2 old configurations that change were both refused at step 6 and are held by no portfolio.
+3. **A rule for you (session C, topic 77):** today, a calculation that lacks its history gives a silent 0. C
+   recommends one rule: no value, the bot holds, and it is counted.
+4. **The builder's instructions now say the other coins can be read (session B).** Asked again, it built "the share
+   of coins that rose over the period", which a market run needed.
+5. **A condition for live (session B):** before a portfolio trades a strategy that reads the other coins, that
+   strategy's research record must be remade on the portfolio's own coins (its "market" is the list it reads).
+6. **A fault in the loop (leaders run):** when the usage limit refuses the component step, the loop stops with "no
+   idea left" instead of asking again. Not fixed.
+
+**The runs, at the stop:**
+
+| Run | Ideas | Backtested | Real and profitable | USD spent / left | What is not tested yet |
+|---|---|---|---|---|---|
+| Market trend | 16 | 11 | 0 | 16.87 / 3.13 | 5 ideas wait for a component (now buildable) |
+| Coins moving together | 7 | 2 | 0 | 5.01 / 14.99 | **the core of the theme** (broad falls, broad rises): its component is built, 4 ideas unblocked |
+| Leaders and laggards | 9 | 2 | 0 | 3.9 / 16.1 | 7 ideas; "the leaders' own move" now built |
+| US rates | 6 | 6 | 0 | 7.4 / 12.6 | 2 records to retest (made with the engine defect), 1 cut mid-test |
+| Price of leverage | 2 | 1 retested | not judged yet | 5.31 / 14.69 | the fix works (0 trades before, 6,231 after); both ideas still need their verdict |
+| Funding (corrected) | | | | | no message yet |
+
+Two run sessions call the stop "the weekly limit". If so, the runs' own model calls may stay refused after today's
+reset. I do not know yet; the next run that makes a model call will tell.
