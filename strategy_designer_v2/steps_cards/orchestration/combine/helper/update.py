@@ -242,7 +242,7 @@ def judge_rule_of(p):
     return None, "its admission is not one the judge names"
 
 
-def honest(name, python=sys.executable):
+def honest(name, python=sys.executable, judge=True):
     """Two figures per version (the operator, 2026-12-17): the portfolio rule judge on the version's own rules, on the
     books made before the version (a register book with a common record and a research chart), step 6 read only on the
     past; written in the version's honest.json, beside the in-sample figure in its measures.json (`figures`), and its
@@ -250,7 +250,9 @@ def honest(name, python=sys.executable):
     folder = PORTFOLIOS / name
     p = json.loads((folder / "portfolio.json").read_text())
     rule, why = judge_rule_of(p)
-    if rule is None:
+    if not judge and (folder / "honest.json").exists():
+        pass                                              # the judgement made, only the figures written again
+    elif rule is None:
         cb.write_atomic(folder / "honest.json", json.dumps({"version": name, "why": why}, indent=1) + "\n")
     else:
         r = subprocess.run([python, str(JUDGE), "--rule", rule, "--made-before", p["made_utc"], "--out", str(folder / "honest.json")],
@@ -258,10 +260,12 @@ def honest(name, python=sys.executable):
         if r.returncode:
             raise RuntimeError(f"the judge failed on {name}: {(r.stderr or r.stdout)[-400:]}")
     m = json.loads((folder / "measures.json").read_text())
-    v = (m.get("portfolio_coins") or {}).get("this version") or {}
+    again = folder / "measured_again.json"            # the figure the INDEX shows when the version was measured again
+    v = ((json.loads(again.read_text()) if again.exists() else m).get("portfolio_coins") or {}).get("this version") or {}
     h = json.loads((folder / "honest.json").read_text())
     m["figures"] = {"in_sample": {"yearly_at_a_20pct_worst_fall": (v.get(AT_FALL) or {}).get("yearly"), "sharpe": v.get("sharpe"),
-                                  "what": "the version's books and weights as built, on every window of its records: its admission read step 6 on the years judged"},
+                                  "read_from": "measured_again.json" if again.exists() else "measures.json (as built)",
+                                  "what": "the version's books and weights, on every window of its records: its admission read step 6 on the years judged"},
                     "honest": ({"rule": rule, **{k: x for k, x in next(iter(h["rules"].values()))["figures"].items() if k != "scale"},
                                 "universe": h["universe"], "made_before": h["made_before"],
                                 "what": "the judge (orchestration/portfolio_rule_judge): the version's rules rebuilt at each window's end on what was known then (step 6 read only on the past), run on the next window, 2018-2026 at one scale"}
