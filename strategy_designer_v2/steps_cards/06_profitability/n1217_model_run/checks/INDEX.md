@@ -16,5 +16,7 @@
 136-01.g1.e2_convex-scaled-fall-rebound_1d: profitable enough [Sharpe 1.225; Sharpe minus holding's Sharpe 0.03138; Calmar 1.252]
 136-01.g1_choppy-agitated-scaled-fall-rebound_1d: profitable enough [Sharpe 1.323; Sharpe minus holding's Sharpe 0.1296; Calmar 1.145]
 136-01_choppy-market-fall-rebound_1d: not profitable enough [Sharpe 0.8297; Sharpe minus holding's Sharpe -0.007916; Calmar 0.827]
+138-01.e1.e1_choppy-volume-graded-fall-rebound_1d: profitable enough [Sharpe 0.9151; Sharpe minus holding's Sharpe 0.07748; Calmar 0.9359]
+138-01.e1_choppy-heavy-volume-fall-size-rebound_1d: profitable enough [Sharpe 0.9627; Sharpe minus holding's Sharpe 0.1251; Calmar 0.8225]
 138-01_choppy-fall-volume-compound-rebound_1d: profitable enough [Sharpe 1.037; Sharpe minus holding's Sharpe 0.1995; Calmar 1.254]
 138-02_choppy-heavy-volume-fall-rebound_1d: not checked: the record holds no window that ran

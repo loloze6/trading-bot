@@ -1,3 +1,4 @@
 135-01_rising-market-shock-next-rise_1d: confirmed (fit: exact) [main: 0.000477751; t of the slope 3.20362; rising-regime bars with a forecast 16851, top-fifth up-shock bars 2914, top-fifth down-shock bars 3717]
 136-01.g1.e2_convex-scaled-fall-rebound_1d: confirmed (fit: adapted) [main: 0.0162371; day-clustered t of the mean 2.15179; independent cases (distinct days) with forecast >= 5 132, cases with forecast >= 5 209, cases with 0 < forecast < 5 551]
+138-01.e1.e1_choppy-volume-graded-fall-rebound_1d: confirmed (fit: exact) [main: 0.00143305; OLS t, clustered by day 3.14968; independent cases 3012, distinct days 980, top-third cases 1004]
 138-02_choppy-heavy-volume-fall-rebound_1d: confirmed (fit: adapted) [main: 0.00125959; day-clustered t 3.85572; cases 4819, cases on distinct days 1684]

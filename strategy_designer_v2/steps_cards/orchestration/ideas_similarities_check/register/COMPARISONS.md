@@ -27,6 +27,7 @@
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d (1d) | 0.51 | same period | +0.0021 % (0.26) | 0.12 |
 | 135-01_rising-market-shock-next-rise_1d | n1217_model_run | 1d | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h (1h) | 0.65 | same period | -0.0093 % (-1.26) | 0.43 |
 | 136-01.g1.e2_convex-scaled-fall-rebound_1d | n1217_model_run | 1d | 077-03.d1_choppy-agitated-low-close-rebound_1d (1d) | 0.39 | same period | +0.0013 % (0.42) | 0.06 |
+| 138-01.e1.e1_choppy-volume-graded-fall-rebound_1d | n1217_model_run | 1d | 138-02_choppy-heavy-volume-fall-rebound_1d (1d) | 1.00 | same period | -0.0000 % (-0.00) | 0.21 |
 | 138-02_choppy-heavy-volume-fall-rebound_1d | n1217_model_run | 1d | 030-03_heavy-flat-high-close-reverses.b1_heavy-volume-high-close-continuation.b1_volume-surge-precedes-rise.d2_volume-surge-next-day-rise.g1_heavy-volume-selloff-next-day-rebound_1d (1d) | 0.36 | same period | +0.0110 % (1.29) | 0.21 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |

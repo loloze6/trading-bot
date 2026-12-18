@@ -1,0 +1,98 @@
+## choppy down h1 by vol-ratio quintile
+       n   days  mean%      t  vr_med   vq
+0  195.0  174.0 -0.345 -0.906   0.302  0.0
+1  195.0  160.0  0.088  0.182   0.554  1.0
+2  195.0  155.0  0.085  0.170   0.780  2.0
+3  195.0  153.0  0.474  0.955   1.121  3.0
+4  195.0  137.0  1.692  1.956   2.024  4.0
+
+## choppy down h1 reg ex ~ lv
+      coef       t
+c   0.0065  1.6494
+lv  0.0098  2.4244
+
+## choppy down h1 reg ex ~ fall*vr
+       coef       t
+c   -0.0011 -0.3294
+fxv  0.0042  5.9346
+
+## choppy heavy h1 reg ex ~ fall + lv
+        coef       t
+c    -0.0217 -1.0960
+fall  0.0170  1.7027
+lv    0.0222  1.4265
+
+## choppy down h2 by vol-ratio quintile
+       n   days  mean%      t  vr_med   vq
+0  155.0  141.0 -0.365 -0.628   0.304  0.0
+1  154.0  128.0 -0.442 -0.682   0.558  1.0
+2  154.0  127.0  0.666  1.074   0.790  2.0
+3  154.0  128.0  0.659  0.812   1.132  3.0
+4  154.0  110.0  2.502  2.677   2.129  4.0
+
+## choppy down h2 reg ex ~ lv
+      coef       t
+c   0.0089  1.9604
+lv  0.0117  2.8482
+
+## choppy down h2 reg ex ~ fall*vr
+       coef       t
+c    0.0017  0.4005
+fxv  0.0038  3.0075
+
+## choppy heavy h2 reg ex ~ fall + lv
+        coef       t
+c     0.0038  0.1620
+fall  0.0090  0.9777
+lv    0.0122  0.7026
+
+## choppy heavy h2 by year
+      n  days  mean%      t    year
+0   9.0   9.0  1.208  0.743  2016.0
+1  11.0  11.0  0.811  0.365  2017.0
+2  22.0  16.0  4.096  1.768  2018.0
+3   9.0   9.0  1.609  0.769  2019.0
+4  44.0  27.0  0.336  0.173  2020.0
+5  50.0  31.0  4.754  2.717  2021.0
+
+## choppy heavy h2 by coin
+      n  days  mean%      t     coin
+0   6.0   6.0  0.194  0.074   ADAUSD
+1  10.0  10.0  5.623  1.987  ATOMUSD
+2  15.0  15.0  2.816  1.773   BTCUSD
+3   7.0   7.0  1.664  0.400  DOGEUSD
+4   3.0   NaN    NaN    NaN   GRTUSD
+5  39.0  39.0  1.011  1.121   LTCUSD
+6   4.0   NaN    NaN    NaN   TRXUSD
+7  28.0  28.0  4.207  2.463   XRPUSD
+8  33.0  33.0  2.378  1.071   ZECUSD
+
+## choppy down h3 by vol-ratio quintile
+       n   days  mean%      t  vr_med   vq
+0  125.0  113.0 -0.222 -0.291   0.318  0.0
+1  124.0  100.0 -0.757 -0.643   0.555  1.0
+2  124.0   98.0 -0.050 -0.055   0.778  2.0
+3  124.0  103.0  1.345  1.525   1.117  3.0
+4  125.0   97.0  2.382  1.746   1.984  4.0
+
+## choppy down h3 reg ex ~ lv
+      coef       t
+c   0.0088  1.4130
+lv  0.0129  2.2275
+
+## choppy down h3 reg ex ~ fall*vr
+       coef       t
+c    0.0002  0.0285
+fxv  0.0049  2.7198
+
+## choppy heavy h3 reg ex ~ fall + lv
+        coef       t
+c     0.0079  0.2138
+fall  0.0160  1.0251
+lv    0.0035  0.1435
+
+## down h2 slope on log vol ratio by trend
+     trend     n   slope       t
+0   choppy   771  0.0117  2.8482
+1  falling  1024  0.0033  0.9705
+2   rising  1391  0.0058  0.6652

@@ -23,23 +23,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-03.g1.b1.d2_deep-choppy-fall-rebound | 133-03.g1.b1_choppy-fall-rebound-more-coins | plan | inconclusive (+1.67) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.b1.d2.b1_deep-choppy-fall-more-coins | 0.51 | 13.6 |
 | 133-03.g1.b1.d3_deep-agitated-choppy-rebound | 133-03.g1.b1_choppy-fall-rebound-more-coins | plan | inconclusive (+1.21) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-03.g1.b1.d3.b1_deep-choppy-agitated-rebound-more-coins, 133-03.g1.b1.d3.b2_deep-agitated-fall-rebound; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.13 | 14.6 |
 | 138-01_choppy-fall-volume-compound-rebound | - | plan | no effect (+3.22) | profitable enough | not judged: the run serves no need | - | 7.c: 138-01.c1_choppy-compound-rebound-next-day, 138-01.c2_choppy-agitated-heavy-fall-rebound, 138-01.c3_choppy-fall-plus-volume-rebound; 7.e: 138-01.e1_choppy-heavy-volume-fall-size-rebound; 7.g: 138-01.g1_agitated-chop-volume-fall-rebound | 1.76 | 16.5 |
+| 138-02_choppy-heavy-volume-fall-rebound | - | plan | confirmed (+3.83) | profitable enough | not judged: the run serves no need | - | - | 0.29 | 37.7 |
+| 138-01.e1_choppy-heavy-volume-fall-size-rebound | 138-01_choppy-fall-volume-compound-rebound | plan | inconclusive (+1.74) | profitable enough | not judged: the run serves no need | - | 7.b: 138-01.e1.b1_heavy-volume-fall-rebound-more-coins, 138-01.e1.b2_choppy-fall-size-plus-volume; 7.e: 138-01.e1.e1_choppy-volume-graded-fall-rebound, 138-01.e1.e2_choppy-fall-times-volume-rebound | 2.65 | 13.0 |
+| 138-01.e1.e1_choppy-volume-graded-fall-rebound | 138-01.e1_choppy-heavy-volume-fall-size-rebound | plan | confirmed (+3.21) | profitable enough | not judged: the run serves no need | - | - | 0.29 | 32.0 |
 
 ## Consumption
-19 ideas, 22.26 USD, 304.1 minutes in all.
+22 ideas, 25.50 USD, 386.8 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.40 | 8.6 |
-| step4_backtest | 0.00 | 204.5 |
-| step5_verdict | 3.74 | 12.5 |
-| step6_check | 0.00 | 1.2 |
-| chart_files | 0.00 | 0.4 |
+| step3_plan | 5.91 | 9.9 |
+| step4_backtest | 0.00 | 235.2 |
+| step5_verdict | 4.34 | 14.4 |
+| step6_check | 0.00 | 1.4 |
+| chart_files | 0.00 | 0.5 |
 | step7_7.g | 5.97 | 13.9 |
-| step7_7.a | 0.00 | 0.2 |
+| step7_7.a | 0.00 | 0.3 |
 | step7_7.d | 1.47 | 3.4 |
-| step7_7.e | 1.21 | 2.6 |
+| step7_7.e | 1.87 | 3.9 |
 | step7_7.c | 2.24 | 5.7 |
-| step7_7.b | 3.23 | 7.9 |
-| similarity_check | 0.00 | 0.6 |
-| common_record | 0.00 | 34.8 |
-| portfolio_update | 0.00 | 7.9 |
+| step7_7.b | 3.69 | 9.1 |
+| similarity_check | 0.00 | 1.0 |
+| common_record | 0.00 | 74.3 |
+| portfolio_update | 0.00 | 13.8 |

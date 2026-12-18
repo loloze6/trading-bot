@@ -16,5 +16,7 @@
 136-01.g1.e2_convex-scaled-fall-rebound_1d: confirmed (fit: adapted) [main: 0.0177046; day-clustered t of the mean 2.1105; independent cases (distinct days) with forecast >= 5 98, cases with forecast >= 5 132, cases with 0 < forecast < 5 341]
 136-01.g1_choppy-agitated-scaled-fall-rebound_1d: inconclusive (fit: adapted) [main: 0.00108417; day-clustered OLS t of slope 1.66767; independent days with cases 316, cases (forecast > 0, on the 2-bar grid) 473, supporting check cases (close >= mid-range) 117]
 136-01_choppy-market-fall-rebound_1d: confirmed (fit: adapted) [main: 2.35773; OLS slope t, day-clustered (slope=0.0005137623181294142) 2.35773; choppy grid bars 3421, days with forecast > 0 843, grid bars with forecast > 0 1686, days (clusters) 1415]
+138-01.e1.e1_choppy-volume-graded-fall-rebound_1d: confirmed (fit: exact) [main: 0.0013857; OLS t, clustered by day 3.20641; independent cases 1669, distinct days 834, top-third cases 557]
+138-01.e1_choppy-heavy-volume-fall-size-rebound_1d: inconclusive (fit: adapted) [main: 0.00127969; slope t, case deviations summed per day 1.74007; independent case-days 375, cases 557]
 138-01_choppy-fall-volume-compound-rebound_1d: no effect (fit: adapted) [main: 0.00109355; OLS slope t, same-day cases summed (day-clustered) 3.21732; cases 1686, days 843, supporting regression cases 1452]
 138-02_choppy-heavy-volume-fall-rebound_1d: confirmed (fit: adapted) [main: 0.00124205; day-clustered t 3.83357; cases 2605, cases on distinct days 1360]
