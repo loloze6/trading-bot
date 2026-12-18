@@ -4,8 +4,8 @@
 2026-12-18 00:24 UTC. Branch `night20261218-clean-up` (from `ccr-6624e33e-aakrpv` at `1ba472b8d50`; the working
 branch merged in once, `46f20845dbc`, the designer's fix of f1 and f2). **Stages 1, 2 and 3 done and pushed** (commits
 in "Stage 3"); the cards' tests after them: 531 passed, the same 5 known failures, 2 skipped; an independent check of
-the documentation found 14 errors, all corrected (`90c4e3bca3d`, `502912c9e49`). Nothing running. Next: the final
-message to "@parent" at 09:00 UTC; until then, only what a message asks.
+the documentation found 14 errors, all corrected (`90c4e3bca3d`, `502912c9e49`). Nothing running. 05:50: the final
+message sent to "@parent" (asked early by the orchestrator: the usage window may end near 08:40). Session ended.
 
 ## The need
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -218,6 +218,7 @@ The commands of CLAUDE.md after the commits: `run_idea --help`, `loop --help` (w
 - 23:49 note to "@parent": runs are judged only with `--need`, which the direction's command and the conductor never pass (f1), and f2.
 - 23:53 stage 2 written: (a) 13 rows, (b) 5, (c) 6, (d) 6 conventions, (e) 6, found 15; reported to "@parent".
 - 00:05 a container restart stopped a test run and the a9 commit; both redone.
+- 05:50 the final message to "@parent" (the orchestrator asked for it now, not at 09:00).
 - 00:19 the cards' tests after (b): 531 passed, the same 5 failed, 2 skipped (as expected).
 - 23:46 **the cards' tests before any change** (`pytest -q strategy_designer_v2/steps_cards -n 4`, 8 min 21 s):
   **652 passed, 5 failed, 2 skipped**. The 5 failures are the known v8 reference numbers
