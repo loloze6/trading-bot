@@ -40,7 +40,7 @@ verdict saw, the new rule is below today's (8 months).
 | 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | rules by version built; v24 rebuilt exactly 00:05; 10 common records: running |
 | 4 | today's rules against the new rule, same coins and windows, by the honest judge | done 01:44 (without the 10) |
 | 5 | the final test of both versions on the new final draw (session E's) | done 03:11: F2 leaning F1 |
-| 6 | the night before's finds, if the designer passes them | waits |
+| 6 | the night before's finds (E's 10, the direction run's 7) | done 06:50 (the 7's gain not out of sample) |
 
 ## Stage 1 (23:35 to 23:42 UTC): the definitions, before any code
 **Written:** `common/distinct_bets.md` (and its line in `common/README.md`): a bet, the same bet, a set of distinct bets,
@@ -356,3 +356,30 @@ money:** at the 20 %-fall scale both rules are under 100 % of capital on 95 % of
 days (up to 1.8 and 1.9 times capital): the same size of borrowing for both (its cost is not counted: funding is out of
 scope tonight). Capped at 100 % of capital on every day, both earn about half as much and the new rule stays ahead
 (+28.1 % against +22.6 %, with a shallower fall).
+
+## Stage 6 (06:50 UTC): what each rule does with the 17 records
+**Warning before the table:** the direction run's need was v8's side-loss in its five deepest falls (2016-2021,
+`orchestration/loop/v8coins_direction_run/need.json`), and its 7 were kept as "real AND reduces the cause in both
+windows": in 2016-2021 **and outside it**, so their choice read every year judged here, 2026 included. Step 6 is read
+honestly at each date, but **the choice of these 7 among the run's 36 ideas is not out of sample**: their part of the
+figures below is not evidence on years not used to choose. E's 10 carry no such choice (they are every Calmar-only book
+of the register that lacked a record).
+**By each rule's own admission, no special case** (built today, all windows: the third version; and walk-forward, the
+judge; the same 25 coins and windows; `with_10_calmar_only.json`, `with_17.json`):
+| | today's rules | the new rule |
+|---|---|---|
+| built today: of E's 10 | none (not paying on their own run) | 2 in (103-01.g2.d1.e1.e1.d1 3.2 %; 122-02's Calmar-only version 6.1 %, in place of 122-02.d1); 3 refused (step 5 inconclusive); 5 the same bet as a held strategy |
+| built today: of the direction run's 7 | none | 1 in (134-01.g1.g1.g1.b1.b1.d1, 4.9 %); 135-02.b1 refused (step 5 inconclusive); 5 the same bet as it |
+| walk-forward: held at some step | 103-01.g1.b2, 122-02 (when they pass all of step 6 at that date); 134-01.g1.b1.g1 at 17 steps | E's 4; the direction run's 6, one or two at a time (134-01.g1.b1.g1.d1 at 15 steps) |
+| **honest, 2018-2026 at a 20 % fall (Sharpe)**: without the 17 (197 books) | +41.4 % (1.56) | +59.6 % (2.02) |
+| with E's 10 (207) | +38.1 % (1.54) | +59.9 % (2.01); 20 of 24 windows above |
+| **with the 17 (214)** | +39.0 % (1.54) | **+70.5 % (2.06)**; 21 of 24 windows above (luck 0.01 %) |
+| with the 17: 2018-21 / 2022-25 / 2026 (each at its own scale) | +102.7 / +24.7 / +1.5 % | +143.2 / +47.3 / **+13.4 %** |
+**Reading.** Today's rules cannot take the direction run's strategies when built on all years (they do not pay alone),
+though the honest walk-forward lets one in at dates where it still passed all of step 6; the new rule takes one of
+each bet. With E's 10 the new rule barely moves (+0.3 point); with the direction run's 7 it gains 10.6 points and its
+2026 turns from -6.3 % to +13.4 % (today's rules +1.5 %). **The business point:** the strategies that reduce v8's
+cause but do not pay alone are refused by today's rule and taken by the new one, and the portfolio is better for it;
+**but this gain is not proven on unseen years**, because those 7 were chosen for reducing v8's loss on all years. The
+honest reading stays stage 4's (+59.6 % against +41.4 %); the next clean check of the direction run's strategies is a
+final draw or the months after 2026-08.
