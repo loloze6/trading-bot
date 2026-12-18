@@ -2,28 +2,36 @@
 
 ## What this repository is
 A research workflow that looks for trading ideas that are real and pay, and tests them on the bot's own backtest.
-Nothing here trades live.
+The research does not trade; the bot (`trading-bot/`) trades the live portfolio from its host (`deploy/trading_bot/`,
+the path to it in `live_preparation/`).
 
 | Folder | What it is | Status |
 |---|---|---|
-| `strategy_designer_v2/steps_cards/` | **The research workflow.** One card per step, the functions that chain them, the runs | current: start here |
+| `strategy_designer_v2/steps_cards/` | **The research workflow.** One card per step, the functions that chain them and build the portfolio, the reasoning layer, the runs' records, the topics | current: start here |
 | `trading-bot/` | The bot and its backtest engine; the components the cards' configs use; `backtest/` (the wrapper that runs the engine window by window, the folds, the holdout guard, the venue and costs) and their settings in `config/` | shared |
-| `strategy-research/` | The earlier research campaign, kept as reading material (its briefs, findings and results can feed ideas). Its code no longer runs since its backtest tools moved to `trading-bot/backtest/` (2026-11-16); its last runnable state is commit `c534774`. Still live inside it: the Kraken recorder (`tools/recorder/`) and the holdout-date check (`tools/holdout_date_gate.sh`) | reading material; not the current workflow |
+| `strategy-research/` | The earlier research campaign, kept as reading material (its briefs, findings and results can feed ideas). Its code no longer runs since its backtest tools moved to `trading-bot/backtest/` (2026-11-16); its last runnable state is commit `c534774`. Still live inside it: the Kraken recorder (`tools/recorder/`), the holdout-date check (`tools/holdout_date_gate.sh`, run by CI), and files the bot's backtest and CI read (`config/campaign_config.yaml`, `workflow_artifacts/schemas/`, `config/holdout_gate_exemptions.txt`, `config/requirements-mac.txt`) | reading material; not the current workflow |
 
-Also at the root: `deploy/kraken_recorder/` (records market data from Kraken), `run_tests.py` (runs the bot's, the
+Also at the root: `deploy/kraken_recorder/` (records market data from Kraken), `deploy/trading_bot/` (the live bot's
+host: service, install, health check, `status`), `.github/workflows/tests.yml` (CI), `run_tests.py` (runs the bot's, the
 recorder's and the cards' test suites), `live_preparation/` (the path from a portfolio that passed its final test to live trading: one card per stage, `00_plan.md` first), and `archive/` (history: the earlier session log and guided tour; read-only, do not follow
 its conventions or write to it).
 
 ## The workflow, in one paragraph
 Step 1 writes a brief, step 2 turns it into ideas, step 3 writes a test plan, step 4 runs the backtest, step 5 says
 whether the idea is real, step 6 whether its book pays, and the step 7 lines read the result and propose the next
-ideas. `orchestration/` chains them: `run_idea` (one idea through steps 3 to 7), `select_next` (which idea next, by one
-score), `loop` (run_idea on the next idea until stopped), `run_brief` (a brief's ideas, then the loop). `unseen_test`
-(called by `run_idea`) reruns a confirmed and profitable idea, unchanged, on the dates no fold covers. `ideas_similarities_check` (called by hand for
-now) compares a paying book with every other one: its nearest relative, how much that book explains, who acts first,
-what is left. The `components`
-step answers the measures step 3 lacked (exists, built, cannot build); `loop` calls it and its builds unblock ideas. Read first: `steps_cards/HOW_WE_DESIGN_A_CARD.md`, then the
-card of the step or function at hand, then `steps_cards/common/` (shared definitions). Improvements, open and decided,
+ideas. `orchestration/` chains them: `run_idea` (one idea through steps 3 to 7), `select_next` (which idea next: by
+group, then by one score), `loop` (run_idea on the next idea until stopped), `run_brief` (a brief's ideas, then the
+loop). `unseen_test` (called by `run_idea`) reruns a confirmed and profitable idea, unchanged, on the dates no fold
+covers. `ideas_similarities_check` (called by `run_idea` for every confirmed idea) compares a book with every other one:
+its nearest relative, how much that book explains, who acts first, what is left. The `components` step answers the
+measures step 3 lacked (exists, built, cannot build); `loop` calls it and its builds unblock ideas. The portfolio:
+`common_record` (step 9, an idea on the common windows and coins), `combine` (the portfolio's versions and the final
+test), `portfolio_analysis` (where a version earns and lacks); `research_loop` runs loops in parallel and `night_merge`
+merges their branches. The reasoning layer (`steps_cards/reasoning/`, its `README.md`) says why the portfolio loses
+money and what a new strategy must do (facts, why, need, direction); a research run started with `run_brief --need C`
+has each of its ideas judged against that need (`reasoning/check/`). Read first: `steps_cards/HOW_WE_DESIGN_A_CARD.md`, then the
+card of the step or function at hand, then `steps_cards/common/` (shared definitions and the code they share). The
+runs' records are in `steps_cards/runs/` (`INDEX.md`); `steps_cards/run_viewer/` draws them. Improvements, open and decided,
 are topic cards in `steps_cards/topics/` (`NEXT_STEPS.md` lists them with the plan; a decision is recorded in the card with its reason).
 
 ## Commands
@@ -32,7 +40,7 @@ python3 strategy_designer_v2/steps_cards/orchestration/run_idea/helper/run_idea.
 python3 strategy_designer_v2/steps_cards/orchestration/loop/helper/loop.py --run NAME_run --python VENV_PYTHON [IDEA_FILE] [--budget USD]
 VENV_PYTHON strategy_designer_v2/steps_cards/orchestration/select_next/helper/select_next.py --run NAME_run
 VENV_PYTHON -m pytest -q strategy_designer_v2/steps_cards     # the cards' tests
-cd trading-bot && VENV_PYTHON -m pytest -q                   # the bot's tests (from its folder: 4 fail from the root)
+cd trading-bot && VENV_PYTHON -m pytest -q                   # the bot's tests (from its folder: 0 fail; 6 fail from the root, 2026-12-18)
 ```
 `VENV_PYTHON` is a virtual environment with `trading-bot/requirements.txt`. Every helper runs only on it
 (`steps_cards/common/pinned_environment.md`): started with `python3 ... --python VENV_PYTHON` it starts again on the
@@ -42,7 +50,7 @@ venv; a helper with no `--python` (`select_next`, `combine`, a step by hand) is 
 - **No secrets, no venvs in git.** If you see a key, stop and tell the operator; never echo it.
 - **No lookahead.** A bar's decision uses only data timestamped at or before that bar's close. Every new feature,
   data source or change to how data is read carries a short "why this can't leak" note.
-- **No trial ledger.** Do not write to `research/TRIALS.csv` or any ledger. A run's own files are its record.
+- **No trial ledger.** Do not write to any trial ledger. A run's own files are its record.
 - **Shared code needs the operator's go.** A change to `trading-bot/` or `strategy-research/` reaches the
   campaign too. Before it is merged: proof that what runs today gives the same files (a rerun on fixed inputs,
   compared file by file, the allowed differences named), and what it changes elsewhere. Standing go (operator,
