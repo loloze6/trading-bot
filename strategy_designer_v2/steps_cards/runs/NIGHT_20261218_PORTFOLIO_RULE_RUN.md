@@ -203,3 +203,23 @@ lucky one: the honest number for the new rule is about +59 %, not +68 %.
 **Not proven to optimality:** at 2 of the 24 steps (k = 22, 23) the tie-break's second stage stopped at its 5-minute
 limit and the best set found was used (the size is exact). The figure +59.2 % against +59.6 % in the proof run (where
 the last tie-break was by brief order, before it was set to the key's name) shows how little that changes.
+
+**The exact figure is +59.6 %:** the parts run (below, lighter load) solved every set to optimality and reads the new
+rule at **+59.6 % (2.02), 17 of 24 windows**; the main run's +59.2 % came from its 2 time-limited steps. The solver's
+limit is raised to 15 minutes (`combine.largest_set`), so the answer does not depend on the machine's load.
+
+## Stage 4: what each part adds (01:44 UTC)
+(`night_20261218/portfolio_rule/stage4_parts.json`; the same frame; each rule's own tie-break; WITHOUT the 10.)
+| Rule | admission | rule 4 | weights | held | 2018-2026 at a 20 % fall (Sharpe) | windows above today's (luck) | 2018-21 / 2022-25 / 2026 at one scale |
+|---|---|---|---|---|---|---|---|
+| today's rules | paying | brief order | rule 5 | 19.2 | +41.4 % (1.56) | | +76.2 / +24.3 / +2.0 % |
+| + the admission alone | + Calmar-only | brief order | rule 5 | 23.4 | +42.4 % (1.70) | 13 of 24 (42 %) | +78.8 / +26.4 / -6.9 % |
+| + the largest set alone | paying | largest set | rule 5 | 20.7 | +24.3 % (1.59) | 6 of 24 | +45.8 / +14.0 / -5.7 % |
+| + equal risk alone | paying | brief order | ERC | 19.2 | +42.5 % (1.72) | 12 of 24 (58 %) | +76.9 / +26.8 / -2.7 % |
+| admission + largest set | + Calmar-only | largest set | rule 5 | 26.4 | +28.6 % (1.70) | 8 of 24 | +49.1 / +19.0 / -2.1 % |
+| **all three (distinct_bets)** | + Calmar-only | largest set | ERC | 26.4 | **+59.6 % (2.02)** | **17 of 24 (3.2 %)** | +105.9 / +41.0 / -6.3 % |
+**Reading: O4d holds.** No part alone beats today's beyond noise; the largest set with rule 5's weights is below
+today's (rule 5 gives a strategy alone in a box a full place: with many distinct bets the money goes to the ones alone
+in their box, whatever their risk); with equal risk contribution the many distinct bets carry the gain. One rule, three
+parts, as session 1 found; here with the definitions card's tie-break and the judge as a standard tool. Every part
+with the Calmar-only books is below today's on 2026.

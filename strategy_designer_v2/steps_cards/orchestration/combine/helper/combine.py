@@ -100,7 +100,7 @@ def same_bet_graph(keys, boxes, corr):
     return C, compared & (C >= RELATED - 1e-12), compared
 
 
-def largest_set(keys, C, R, compared, tie="least_together", seed=None, time_limit=300):
+def largest_set(keys, C, R, compared, tie="least_together", seed=None, time_limit=900):
     """Rule 4 of the distinct-bets rule (common/distinct_bets.md, "the largest set"): the largest set of `keys` no two
     of which are the same bet (R), solved exactly (an integer program, scipy's milp: the maximum independent set); among
     the sets of that size, the tie-break: "least_together", the lowest sum of C over the held pairs compared (pairs
