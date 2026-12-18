@@ -334,3 +334,25 @@ Against `a1218_distinct_bets` (34): 29 kept, 7 in, 5 out.
 (1.54; two of the 10, 103-01.g1.b2 and 122-02, pass all five checks of step 6 at some dates and today's honest
 admission takes them then), the new rule **+59.9 %** (2.01; 20 of 24 windows above today's, luck 0.08 %); 2026: +2.0
 against -6.7 %. With the 10, the new rule moves +0.3 point; today's rules -3.3.
+
+## The designer's question 3 (06:32 UTC): the scale x7.8 against x2.9: more return per dollar, or more dollars?
+For each rule, walk-forward as stage 4 (the 197 books; the same daily series as stage 4, to 1e-16), each day's **money
+in the market as a share of capital**: rule 6 gives each coin of the day an equal share of capital, in which each held
+strategy puts its weight x |its position at the previous close| (long and short both counted); the day's gross is the
+mean over the day's coins (`night_20261218/portfolio_rule/exposure.py`, `.json`; WITHOUT the 10).
+| | today's rules | the new rule |
+|---|---|---|
+| scale at a 20 % worst fall | x 2.93 | x 7.83 |
+| **money in the market at that scale, share of capital: mean / 95th percentile / largest day** | **41 % / 85 % / 176 %** | **43 % / 90 % / 194 %** |
+| the largest single coin's share of capital: mean / largest day | 6.8 % / 40 % | 7.2 % / 52 % |
+| yearly at a 20 % fall; per unit of mean money in the market | +41.4 %; 1.00 | +59.6 %; **1.39** |
+| **at the same money (the new rule scaled to today's mean, 41 %)**: yearly, worst fall | +41.4 %, 20.0 % | **+57.1 %, 19.3 %**; 17 of 24 windows above (luck 3.2 %) |
+| at most 100 % of capital on any day: scale, mean money, yearly, worst fall | x 1.67, 24 %, +22.6 %, 11.7 % | x 4.03, 22 %, **+28.1 %, 10.6 %**; 15 of 24 windows (luck 15 %) |
+**Reading, in plain words: the new rule earns more per dollar put in the market; it does not put more dollars in.** The
+scale x7.8 looks large only because equal-risk weights add up to 1 across about 26 strategies (each a small share),
+while rule 5's add up to about 2: in money actually in the market the two rules are the same (43 % against 41 % of
+capital on average). At the same money the new rule keeps most of its lead (+57.1 % against +41.4 %). **Borrowed
+money:** at the 20 %-fall scale both rules are under 100 % of capital on 95 % of days and above it on their busiest
+days (up to 1.8 and 1.9 times capital): the same size of borrowing for both (its cost is not counted: funding is out of
+scope tonight). Capped at 100 % of capital on every day, both earn about half as much and the new rule stays ahead
+(+28.1 % against +22.6 %, with a shallower fall).
