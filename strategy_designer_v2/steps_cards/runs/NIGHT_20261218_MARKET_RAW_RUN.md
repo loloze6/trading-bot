@@ -4,14 +4,11 @@ Branch `night20261218-market-raw`, from `night20261217-market-layer` (`6be27ad04
 `runs/night_20261218/prompts/00_common.md` and `B_market_raw.md` (working branch `ccr-6624e33e-aakrpv`). Times in UTC.
 
 ## State (updated at each stage; read first when resumed)
-- **Done (01:45 UTC):** stages 1 to 6; the report to "@parent" with the four run_brief commands (01:41); the feed
-  review's items D1, D3, D4, D7 (separate, with tests). Head `c673519fdb5` and the commit of this paragraph.
-- **Running:** nothing.
-- **Next:** stage 7 (the live steps for a portfolio reading the other coins: which to run, run backtest mode and mock);
-  hardening; the approval list (backtest side, live side, research rules, components, D items); the final message at
-  09:00 UTC.
-- Venv: `/home/user/venv` (made this session from `trading-bot/requirements.txt`). "Before" code: a worktree of
-  `6be27ad047c` in the session's scratch.
+- **Done (06:00 UTC):** stages 1 to 7 (stage 7: the runs made, one P3 question being isolated); items D1, D3, D4,
+  D7, G; the approval list. Head `f97d28d80c5` and the commits after it (record only). The usage limit stopped the
+  session 03:37 to 05:40; the container restarted, nothing lost.
+- **Running:** a mock of v8 + the daily strategy reading the other coins only (to isolate P3), `stage7_marketd_mock`.
+- **Next:** its reading; the final message to "@parent" at 08:00 UTC (moved from 09:00 by the designer).
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -368,3 +365,25 @@ and `feed_registry.py` (this line: `FEED_FAMILIES`, `OTHER_COINS`, `FEED_SCOPE`;
 | **G. The commit mark once per process** (shared code; the designer's ask, measured by session E) | `reporting/run_artifact.run_git_sha`: `_get_git_sha` read once per process and working directory (`git status` over 1.75 M tracked files: about 5 s per window); `_get_git_sha` unchanged | new; commit `51805165580`, takeable alone | 6 windows (4 daily, 2 hourly) old against new in one tree: 36 of 36 files identical, the mark included; a daily window 6.5 s → 1.2 s after the process's first, an hourly 11.0 → 5.7 s; 2 tests | a tracked file edited during a run: before, the windows ending after it were marked `-dirty`; now every window of the process keeps its first mark. Right for code (loaded at the process's start: the mark names the code that ran); for a tracked data file edited mid-run, the mark was only approximate before (read at the window's end) | the operator's go |
 **Not to merge:** the trial's run folders (`market_raw_trial_run`, 2.7 MB) are trial records (their reading is here).
 **Merge order with session C's branch:** both change `data_manager.py` and `feed_registry.py` (the functions named above).
+
+## Stage 7. The live steps for a portfolio holding a strategy that reads the other coins (02:00-06:00 UTC)
+**The operator:** "we do not need watched paper run - look at live trading steps we did for current bot version
+(baxktest on server, mock, etc..) we just need to do the same". **The test portfolio:** `v8_12coins` (15 strategies, 12
+coins) + two strategies reading the other coins: the trial's plan 135-02 (1d; breadth regime, gap to the leaders) and
+the bot's test fixture `reads_the_other_coins` run on **1h** bars (a daily fixture: it trades almost every hour there).
+Weight 0.3333 each, no cap; `live/portfolio.load` accepts it (17 strategies, 204 instances). Nothing on the host.
+
+### The steps, and what each must show
+| # | Step (`live_preparation/`) | What it must show for such a portfolio | Run here | Result |
+|---|---|---|---|---|
+| 1 | `02_backtest_mode.md` **Test 1** (`--bars own --period windows`: each record against the research's common record, byte for byte) | the research reproduced, **provided the common record was made with the same list as the portfolio** (`run_coins.md`: the common record's list is the 25 portfolio coins; a portfolio trading other coins reads another market) | no: the two strategies have no common record (not research results) | for the operator: a portfolio holding such a strategy either trades the common record's coins, or its strategy's common record is made again on the portfolio's coins before Test 1 |
+| 2 | `02_backtest_mode.md` **Test 2** (`--bars 1h --period continuous`: each record against the engine on the same hourly files, `portfolio_proof engine`) | P1 every record identical to the engine run with the portfolio's coins as its list | `stage7_market_bt`, w28 (2025-01..04), 204 instances, 51 min | **P1 191 of 204**; the 13 others all on **ZEC**, every daily or 4h strategy (v8's 12 and 135-02): the engine closes one more last bar (121 against 120). **Pre-existing:** the base code on plain v8 gives the same 12 ZEC records (168 of 180). The two strategies reading the other coins: identical on every other coin (135-02 on 11, the 1h one on 12). P2 passed (0.500 of a step). P3: see below |
+| 3 | `02_mock_mode.md` / stage 5 (`--mode mock --days 30`: Kraken Futures' own candles fetched once, served hour by hour; `portfolio_proof replay`) | P1 the replay identical on the recorded candles; Kraken asked for the portfolio's coins only; P2; P3 | `stage7_market_mock`, the last 30 days (cutoff 2026-11-18, end 2026-12-18), real Kraken (public candles), 15 min | **P1 204 of 204 identical** (both strategies reading the other coins included); **12 candle files only** (no other coin fetched); each record of such a strategy carries its 11 other coins (55 columns). P2 passed (0.500). **P3 failed:** residual before costs daily max 0.000823 (tolerance 0.0005), cumulative +0.82 % (tolerance 0.5 point); after costs daily max 0.000162, cumulative +0.11 % (shown) |
+| 3' | the same mock, **plain v8** (the base line for P3) | | `stage7_v8_mock`, same 30 days | **PASS**: P1 180 of 180, P2 0.495, P3 residual daily max 0.000061, cumulative +0.006 % |
+| 4 | `04_hosting.md` / `06_live.md` L4: a 1-day `paper` on the host before any live use | the paper proof's replay identical; the hour's requests = the portfolio's coins | no (nothing on the host tonight) | for the operator, as for any new portfolio |
+| 5 | `06_live.md`, live | unchanged | no | |
+**Reading:** every decision of a strategy reading the other coins is the engine's, in backtest mode and on Kraken's own
+candles (P1), with no coin fetched beyond the portfolio's. Two failures, neither from the layer's decisions: the ZEC
+last bar (pre-existing, plain v8 too) and P3 with the two added strategies (plain v8 passes it). P3 is the account's
+return against the records' arithmetic before costs: its after-costs gap is small; the before-costs one grows with
+the cost the proof adds back per trade, and the 1h fixture trades almost every hour.
