@@ -12,8 +12,9 @@ futures could read, each source really checked, so that the next data work goes 
 - **Done also:** stage 4, the table and the recommendations (first version).
 - **Done also:** the mid-night table sent to "@parent" (00:16); Bitfinex positions measured against Kraken's (poor on 12 of 12).
 - **Done also:** Deribit funding measured (good on BTC, ETH, from 2019-04-30); Binance announcements sampled (item 5); Coin Metrics snapshot 1 at 01:05.
-- **Running (background, scratch caches):** Kraken spot flow against the perpetual's (4 coins, 61 days); Bitfinex basis and OI change against Kraken's (the cross-venue rule's test).
-- **Next:** Coin Metrics snapshot 2 after 07:00 and the comparison; the answer to "@parent"'s question (what tells in advance whether a series carries across venues); the final table and message at 09:00.
+- **Done also:** basis and OI change across venues measured (item 6); the general rule written ("@parent"'s question); Kraken spot flow left to session C's measure (stopped, script removed).
+- **Running:** nothing.
+- **Next:** events known in advance (listings, delistings, unlocks, upgrades) and the kinds not covered, as "@parent" asked at 01:17; Coin Metrics snapshot 2 after 07:00 and the comparison; the final table and message at 09:00.
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -295,6 +296,56 @@ lists in the session's scratch, not committed):
   start.
 - Live: the same list, polled; the `www.binance.com` host answers from here (Binance's API host refuses: 451); from
   the live host, unknown.
+
+**6. Basis and open interest across venues, a test of the rule below written before computing**
+(`cross_venue_oi_basis.py`, `cross_venue_oi_basis.json`; Bitfinex's perpetual against Kraken's, daily, 2026-01-01 to
+2026-11-30, 334 days, the 7 non-final coins with a Bitfinex perpetual before 2022; predictions in the script and the
+json: basis carries, open interest change does not):
+| Coin | Basis: correlation | Basis: change correlation | Basis: same sign | OI change: correlation | OI change: same sign |
+|---|---|---|---|---|---|
+| BTC | **0.10** | 0.12 | 71 % | -0.00 | 55 % |
+| ETH | 0.48 | 0.29 | 79 % | 0.13 | 49 % |
+| LTC | 0.59 | 0.32 | 71 % | 0.06 | 48 % |
+| DOT | 0.62 | 0.39 | 69 % | 0.07 | 51 % |
+| XRP | 0.66 | 0.53 | 73 % | 0.07 | 55 % |
+| ADA | 0.47 | 0.46 | 70 % | 0.12 | 53 % |
+| DOGE | 0.38 | 0.27 | 72 % | -0.06 | 50 % |
+Basis carries on 6 of 7 (as predicted); the exception, BTC, is the most tightly arbitraged market, where the basis
+barely moves and each venue's index and mark formulas make most of what is left (a reading, not measured). Open
+interest change carries on 0 of 7 (as predicted): each venue's positions open and close on their own.
+(Kraken spot's flow against the perpetual's, started here, was stopped at 01:17: session C had measured it, 120
+random hours each, BTC 0.35, ETH 0.20, XRP 0.11, ADA 0.00, and the average trade size, poor on 19 of 19, while the
+level of activity agrees, 0.46 to 0.87; "@parent", 01:17. Its script was removed.)
+
+### The general rule: what tells in advance whether a series carries across venues (asked by "@parent")
+**A series carries from one venue to another when a trader earns money if the two venues disagree on it; it does
+not when it counts what one venue's own participants do or hold.** Arbitrage ties the first kind together; nothing
+ties the second, so it is local to its venue's crowd.
+| Series | A trade profits from a gap? | Measured | Carries? |
+|---|---|---|---|
+| The price itself | yes (buy cheap, sell dear) | Coinbase against Kraken, median gap 0.075 % (session C) | **yes** |
+| Funding | yes (hold the perpetual where it pays, hedge where it costs) | Binance good on 10 of 19, Deribit 2 of 2, Gate 7 of 19 (correlation 0.4 to 0.85) | **yes, partly**: the changes carry, the level does not (Kraken's mean is negative on 15 of 19 coins, the others' mostly positive: each venue's formula) |
+| Basis (perpetual over index) | yes (cash and carry) | Bitfinex good on 6 of 7 (0.38 to 0.66) | **yes, partly** (BTC 0.10) |
+| Level of activity (volume) | no, but news moves every venue at once | session C: 0.46 to 0.87 | **partly**, through common shocks |
+| Buying against selling (aggressor share) | no | Binance spot 0.10, Binance perpetual median 0.175 (17 of 19 poor), Kraken spot 0.00 to 0.35 (C) | **no** (BTC, ETH partly: 0.35 to 0.46) |
+| Average trade size | no | session C: poor on 19 of 19 | **no** |
+| Positioning (who is long) | no | Bitfinex against Kraken: -0.08 to 0.09, 12 of 12 poor | **no** |
+| Open interest change | no | Bitfinex against Kraken: -0.06 to 0.13, 7 of 7 poor | **no** |
+Not measured, predicted by the rule: implied volatility across option venues **carries** (options are arbitraged
+against each other and against realised moves); liquidations **do not** in amount (each venue's leverage), though
+the big days coincide (common price shocks); order-book depth **does not**.
+Series that belong to no venue (on-chain records, news and sentiment, macro, calendar events: listings, delistings,
+unlocks, upgrades) do not have the question at all: one source is the truth for everyone.
+
+**How to use it before fetching:** (1) ask the question of the table: is there a trade that profits from the gap?
+If not, only the venue's own history measures our market, and that history starts when Kraken's perpetuals did
+(2022-03), so an idea on it cannot be chosen on 2016-2021. (2) If yes, still measure the stand-in on the overlap
+with Kraken's own before a long fetch: two months of daily values (about 60 days) separate 0.1 from 0.5 (with 60
+days a correlation is known to about +/- 0.25), and Kraken's own recent values exist for every derivatives series.
+**The consequence for the data work:** long free history can serve for arbitraged series (price before Kraken's
+listing, funding, basis) and for venue-free ones (on-chain, sentiment, macro, events); for venue-local ones (flow,
+trade size, positioning, open interest, liquidations, the book) the history is Kraken's own from 2022-03, and a
+strategy on them must be chosen on fewer years (for instance 2022-2024, checked on 2025-2026) or wait.
 
 ## Stage 4. The result (2026-12-18 00:20 UTC; extended below if later checks change it)
 
