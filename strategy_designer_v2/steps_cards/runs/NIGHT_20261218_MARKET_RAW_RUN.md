@@ -4,11 +4,10 @@ Branch `night20261218-market-raw`, from `night20261217-market-layer` (`6be27ad04
 `runs/night_20261218/prompts/00_common.md` and `B_market_raw.md` (working branch `ccr-6624e33e-aakrpv`). Times in UTC.
 
 ## State (updated at each stage; read first when resumed)
-- **Done (06:00 UTC):** stages 1 to 7 (stage 7: the runs made, one P3 question being isolated); items D1, D3, D4,
-  D7, G; the approval list. Head `f97d28d80c5` and the commits after it (record only). The usage limit stopped the
-  session 03:37 to 05:40; the container restarted, nothing lost.
-- **Running:** a mock of v8 + the daily strategy reading the other coins only (to isolate P3), `stage7_marketd_mock`.
-- **Next:** its reading; the final message to "@parent" at 08:00 UTC (moved from 09:00 by the designer).
+- **Done (10:50 UTC):** stages 1 to 7; items D1, D3, D4, D7, G; the approval list; the known gaps K1 to K5; the final
+  message to "@parent". The usage limit stopped the session 03:37-05:40 and 07:15-10:40.
+- **Running:** nothing. **Open:** stage 7's P3 before costs with the hourly strategy reading the other coins (cause
+  not found); K5's first wish to ask again with the fixed harness.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -429,3 +428,5 @@ estimate). The daily strategy reading the other coins passes, but it did not tra
 | K2 | the builder answered "cannot build: needs other-coin data" for "three-day return rank among coins" (mkttrend run) | its own prompt hard-coded "computed from the coin's own bars" and "cannot build: another coin"; it was not derived from `data_available.md` as steps 1 and 2 are since the night before; the rework had updated the catalogue only | `components/helper/system_prompt.md`, `build_component.system_prompt` | **fixed** (the prompt renders `{{DATA_PROVIDED}}` and points to the catalogue's Feeds; one rule for every prompt); re-asked the run's two wishes (`n1218_reask_run`): the first now **built** (a setting of `CoinRankAmongCoinsComponent`), its checks below |
 | K3 | the leaders run needs "the leaders' own move" as a condition | not in the catalogue (only the gap to the leaders) | the catalogue | no (a wish for the components step) |
 | K4 | strongweak run, idea 133-06.b2.b2: every window "warmup_prefetch: strategy not ready after 475 warm-up bars" | **not the family:** its regime detector is in `score` mode, whose readiness needs `lookback` values of each component's history beyond the component's own warm-up; a 475-bar component (`VolatilityMedianAgeComponent`, the agitation) gets 1 value at the cut-off. Reproduced with the agitation component alone, no other coin read: the same assertion | `regime_engine.is_ready` (score mode) against `AdvancedStrategy.stable_bars` (does not add the score lookback) | no (an older limit; for the operator) |
+
+| K5 | the re-ask (`n1218_reask_run`, 1.63 USD): "share of coins up over the period" **built** (`CoinsMovingTogetherComponent`, settings `form`, `horizon`; its default output unchanged, re-checked with the other coins); "three-day return rank among coins" built 3 times and refused 3 times: "the new setting changes nothing on real data" | **this branch's harness gap:** `check_defaults` and `check_new_setting` read real data without the class's feeds (no other coin: both outputs equal); `check_real_data` had the rule, these two did not | `tests/component_harness.py` | **fixed** (the same `real_data(feeds=...)` rule); the wish not asked again (the usage limit) |
