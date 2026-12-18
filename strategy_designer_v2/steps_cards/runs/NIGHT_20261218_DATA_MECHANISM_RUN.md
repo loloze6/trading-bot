@@ -63,7 +63,7 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | # | Item | What it is | Commits | Proof | Risk |
 |---|---|---|---|---|---|
 | 1 | The review card | `common/extra_series.md`: how the bot takes a series that is not its coin's bars (12 elements, each tested), the defects D1 to D7, the live design (section 5), D6's design (4b) | `2059b552f82`, `54a64e3f2ba`, `acda9876572` | each claim tested on real files (`mechanism_checks.json`) | none: a card |
-| 2 | The review's tests | `trading-bot/tests/test_extra_series_review.py`: the point-in-time cut test for every feed read from outside (11 of 11 pass), the four declarations, D1, D3, D4 as strict xfails (they pass when session B fixes them) | `2059b552f82`, `acda9876572` | 11 passed, 3 xfailed | none: tests only |
+| 2 | The review's tests | `trading-bot/tests/test_extra_series_review.py`: the point-in-time cut test for every feed read from outside (11 of 11 pass), the four declarations, D1, D3, D4 as strict xfails here, rewritten to B's mechanisms on the merged branch, where they pass; known-at tests for the lending rate and Wikipedia | `2059b552f82`, `acda9876572`, merged branch | here 11 passed, 3 xfailed; merged branch all pass | none: tests only |
 | 3 | **Funding: a row is in force for its source's own period, then empty** (D2, D5) | `data_manager.accrue_on_grid`; `FEED_FILL['funding_rate']` 'none'; 3 tests updated with the reason | `acda9876572` | strategies not reading funding: same files (4 x 2 windows); 1,006,522 of 1,006,581 hourly values equal (59: Kraken's missing hours, now empty); stand-in years identical; bot suite 1,915 passed, 0 failed | a funding strategy changes where Kraken skipped an hour (it holds there) and on the last day of each daily window on the stand-in (before: undercounted by up to 7 of 24 hours) |
 | 4 | D6's design (option 1) | a daily series readable on hourly bars, from its known-at time; daily bars unchanged | (design only) | | to build on session B's line |
 | 5 | The list and each series one by one | `common/data_map.md`: one rule, 42 rows; history, quality, live for #1 to #18 and #35 to #42 | `08720eedc86` to this commit | scripts and their outputs in `runs/night_20261218/data_mechanism/` | none: a card |
@@ -454,11 +454,11 @@ python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --pyt
   2017-09-28**, each with Binance's own publication minute (26 spot listings, 47 futures contracts, 2 delistings, 50
   others); a median of 4 events a coin in the choose years (LDO 0, DOT 9). An event study of its own, not a feed; not
   built (`binance_events.py`, `.json`).
-- **#40, GDELT** (06:30): the 15-minute files are reachable from 2015-02-18; a quarter hour is listed within minutes
+- **#40, GDELT** (06:20): the 15-minute files are reachable from 2015-02-18; a quarter hour is listed within minutes
   (one sample); about 1,000 articles a file, 0 to 10 naming bitcoin (5 files). The full history is about 400,000 files
   to scan; GDELT's ready timeline (its DOC API) **failed at this host's proxy twice** (the tunnel closed): listed for
   the operator. Not built.
-- **#41, raw blocks (Blockchair's daily dumps)** (06:35): BTC, BCH from 2009, LTC 2011, DOGE 2013, ETH 2015, all to
+- **#41, raw blocks (Blockchair's daily dumps)** (06:20): BTC, BCH from 2009, LTC 2011, DOGE 2013, ETH 2015, all to
   yesterday; a block's counts, totals, fees and coin days destroyed; about 100 kB/s without a key (BTC's history under
   an hour, ETH's many hours). 5 of 24 coins: a market-wide reading or an idea of its own. Not built.
 - **Not checked further, with the reason:** #34 the venue's market history (session D sampled it: every execution
