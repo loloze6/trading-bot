@@ -1,13 +1,15 @@
 # Night of 2026-12-18, session A: the portfolio rule
 
 ## State (updated at each stage; read first when resumed)
-**2026-12-18 06:57 UTC.** Branch `night20261218-portfolio-rule`: session 1's branch + the working branch + session
-E's `night20261218-coins-rules` (to `c212313c424`) + `v8coins_direction_run` (`fba1150ecfb`, merged whole). Venv
-`/home/user/venv`; judge cache `PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`.
-**Done:** stages 1 to 6; the designer's questions 1 (2026: the weights), 2 (the final coins' gap: mostly the coins),
-3 (the scale: the same money in the market); the third version `a1218_distinct_bets_full` (36 strategies, honest
-+70.5 %, the direction run's part not out of sample). **Running:** the cards' tests without the known failure (check
-only). **Next:** the final message to the designer at 08:00 UTC (the designer, 05:47).
+**2026-12-18 10:50 UTC: the session's work is done** (stopped by the usage limit 07:17 to 10:40; nothing started
+after). Branch `night20261218-portfolio-rule`: session 1's branch + the working branch + session E's
+`night20261218-coins-rules` (to `c212313c424`) + `v8coins_direction_run` (`fba1150ecfb`). **Done:** stages 1 to 6; the
+designer's questions 1 to 3; the third version `a1218_distinct_bets_full`. **The cards' tests:** 668 passed, 5 failed,
+all five the live v8's reference tests (`common/test_portfolio_book.py` x2, `reasoning/judge/helper/test_judge.py`,
+`reasoning/replay/helper/test_part_sizing.py` x2): session E's finding, the live file's reference follows 001-01's
+record before its rerun of 2026-12-15; none touches this session's code. **v8's two honest figures:** +26.3 % here is
+v8's own rules (rule 2 "the return above 0 in each box", the sign) on the books made before v8; session 1's +33.6 % was
+today's rules (rule 2 "not shown to lose", t above -2) on v8's candidates and A2's books.
 
 ## The result in brief (06:47 UTC; the tables are in the stages below)
 **Warnings first:** session 1 tried about 90 rule variants on these years (the luck figures count one comparison
