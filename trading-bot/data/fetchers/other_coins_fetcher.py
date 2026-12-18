@@ -40,10 +40,13 @@ class OtherCoinsFetcher(BaseFetcher):
     """The other coins' bars for one traded symbol, on the run's bar (see the module's docstring)."""
 
     def __init__(self, start_date, end_date, symbols, exchange: str, bar_seconds=None, coin_list=None,
-                 localStorage: bool = False, data_dir: str = "data", rows_of=None):
-        """`coin_list`: the run's list of coins (symbols, e.g. 'BTCUSD'), required. `rows_of` (symbol -> completed
-        candles, or None): the coins' candles when they are not the local files (a live run's own candles; the live
-        proof's replay of a session's recorded candles); None: the files."""
+                 localStorage: bool = False, data_dir: str = "data", rows_of=None, file_bar_seconds=None):
+        """`coin_list`: the run's list of coins (symbols, e.g. 'BTCUSD'), required. `file_bar_seconds`: the bar of the
+        files the traded coin's own bars are built from in this run (its DataManager's fetch interval), so each other
+        coin is built from the same size of candles; None: the largest file bar dividing the run's bar
+        (data/coverage.data_bar), run_backtest's own default. `rows_of` (symbol -> completed candles, or None): the
+        coins' candles when they are not the local files (a live run's own candles; the live proof's replay of a
+        session's recorded candles); None: the files."""
         from data import other_coins
         super().__init__(start_date=start_date, end_date=end_date, symbols=symbols,
                          interval_seconds=bar_seconds or 0, localStorage=localStorage, data_dir=data_dir)
@@ -59,6 +62,7 @@ class OtherCoinsFetcher(BaseFetcher):
         self.bar_seconds = int(bar_seconds)
         self.coin_list = tuple(coin_list)
         self.rows_of = rows_of
+        self.file_bar_seconds = None if file_bar_seconds is None else int(file_bar_seconds)
         self.coins = dict(enumerate(other_coins.others(symbols[0], self.coin_list), start=1))
         self.columns = other_coins.columns(len(self.coins))
 
@@ -76,12 +80,13 @@ class OtherCoinsFetcher(BaseFetcher):
                                        # data.data_manager, which imports this package
         for symbol in self.symbols:
             key = (symbol, self.coin_list, str(self.start_date), str(self.end_date), self.bar_seconds,
-                   self.exchange_id, str(self.data_dir))
+                   self.file_bar_seconds, self.exchange_id, str(self.data_dir))
             frame = _LAST.pop(key, None) if self.rows_of is None else None
             if frame is None:
                 frame = other_coins.other_coins_frame(
                     symbol, self.coin_list, self.start_date, self.end_date, self.bar_seconds, self.exchange_id,
-                    other_coins.DATA_DIR if self.rows_of is not None else self.data_dir, rows_of=self.rows_of)
+                    other_coins.DATA_DIR if self.rows_of is not None else self.data_dir, rows_of=self.rows_of,
+                    file_bar_seconds=self.file_bar_seconds)
             if self.rows_of is None:
                 _LAST[key] = frame
                 while len(_LAST) > _LAST_SIZE:

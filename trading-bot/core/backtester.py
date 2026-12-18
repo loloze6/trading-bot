@@ -291,6 +291,8 @@ class BacktestEngine:
                             f"feed '{feed_name}' (required by: {', '.join(required_feeds.get(feed_name, []))}) reads "
                             "the run's list of coins, and this run was given none (run_backtest coin_list=...)")
                     bar_opt["coin_list"] = self.coin_list
+                    # the other coins are read at the traded coin's own file bar (the same candles, summed the same way)
+                    bar_opt["file_bar_seconds"] = getattr(self.data_manager, "fetch_interval_seconds", None)
                 fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
                 if family:
                     self.feed_family_coins[feed_name] = dict(fetcher.coins)

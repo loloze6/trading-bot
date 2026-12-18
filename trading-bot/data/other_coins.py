@@ -114,12 +114,14 @@ def _empty() -> pd.DataFrame:
                          **{f: pd.Series(dtype=np.float64) for f in FIELDS}})
 
 
-def coin_bars(symbol: str, start, end, bar_seconds: int, exchange: str, data_dir=DATA_DIR) -> pd.DataFrame:
+def coin_bars(symbol: str, start, end, bar_seconds: int, exchange: str, data_dir=DATA_DIR,
+              file_bar_seconds: Optional[int] = None) -> pd.DataFrame:
     """The coin's bars of `bar_seconds` (timestamp = the bar's start, FIELDS) from start's bar to end, read and built as
-    the traded coin's own bars are (see the module's docstring). Days outside its file's coverage are left out; an
-    empty frame when nothing is covered."""
-    file_bar = coverage.data_bar(str(data_dir), ("" if exchange == "binance" else f"{exchange}_") + symbol,
-                                 bar_seconds) or bar_seconds
+    the traded coin's own bars are (see the module's docstring): from the files of `file_bar_seconds` (the traded
+    coin's own in the run), else of the largest file bar dividing the run's bar (data/coverage.data_bar). Days outside
+    its file's coverage are left out; an empty frame when nothing is covered."""
+    file_bar = file_bar_seconds or coverage.data_bar(
+        str(data_dir), ("" if exchange == "binance" else f"{exchange}_") + symbol, bar_seconds) or bar_seconds
     name = file_name(symbol, exchange, file_bar)
     if not (Path(data_dir) / name).exists():
         return _empty()
@@ -159,13 +161,14 @@ def _align(ts: pd.Timestamp, bar_seconds: int) -> pd.Timestamp:
 
 
 def other_coins_frame(symbol: str, coin_list: Sequence[str], start, end, bar_seconds: int, exchange: str,
-                      data_dir=DATA_DIR, rows_of: Optional[Callable] = None) -> pd.DataFrame:
+                      data_dir=DATA_DIR, rows_of: Optional[Callable] = None,
+                      file_bar_seconds: Optional[int] = None) -> pd.DataFrame:
     """The other coins' bars for `symbol`'s run: one row per bar start in [start's bar, end], every bar of the run's
     grid (columns timestamp and columns(n)); a bar where no other coin traded is a row of empty values, so the feed
     path's backward join never repeats an earlier bar after the other coins' files end. The coins' bars: from the local files (coin_bars) in a backtest;
     with `rows_of` (symbol -> the completed candles a live run holds, or None), built from those candles by
-    bars_from_rows. A coin's values before its first used day (first_used_day, from its daily file in both) are left
-    empty."""
+    bars_from_rows. `file_bar_seconds`: the files' bar (coin_bars). A coin's values before its first used day
+    (first_used_day, from its daily file in both) are left empty."""
     if Path(data_dir).resolve() != DATA_DIR.resolve():
         raise ValueError(f"the other coins are read from the price path's folder {DATA_DIR} only, not {data_dir}")
     t0, t1 = _align(pd.Timestamp(start), bar_seconds), BaseFetcher._inclusive_end(pd.Timestamp(end))
@@ -173,7 +176,7 @@ def other_coins_frame(symbol: str, coin_list: Sequence[str], start, end, bar_sec
     parts = []
     for k, coin in enumerate(coins, start=1):
         if rows_of is None:
-            bars = coin_bars(coin, start, end, bar_seconds, exchange, data_dir)
+            bars = coin_bars(coin, start, end, bar_seconds, exchange, data_dir, file_bar_seconds)
         else:
             rows = rows_of(coin)
             bars = _empty() if rows is None or not len(rows) else bars_from_rows(

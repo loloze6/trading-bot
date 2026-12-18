@@ -857,6 +857,7 @@ class DataManager:
         self._last_fed: Dict[str, pd.Timestamp] = {}
         # A feed's readings pushed by the live run (push_feed_rows): feed name -> [timestamp, name] rows.
         self._live_feed_rows: Dict[str, pd.DataFrame] = {}
+        self._live_grids: Dict[str, tuple] = {}   # a pushed feed's rows on the grid, per push (_attach_aux_columns)
 
         # ── Backtest-only state ────────────────────────────────────────────
         self.historical_data: Dict[str, pd.DataFrame] = {}   # symbol → DataFrame
@@ -1049,15 +1050,25 @@ class DataManager:
                     result[name] = np.nan
 
             elif name in self._live_feed_rows:
-                # Live mode, a feed whose readings the run pushes (push_feed_rows; the market's columns): the
+                # Live mode, a feed whose readings the run pushes (push_feed_rows; the run's other coins): the
                 # backtest's own transform and causality guard on the rows pushed so far. A bar after the last
                 # pushed row of a per-bar feed (fill 'none') gets NaN: never an older bar's value as this bar's.
-                grid, window = self._feed_on_grid(name, feed, self._live_feed_rows[name])
-                result = _merge_asof_with_causality_guard(
-                    result, grid, name, window, self.interval_seconds, feed_label=name,
+                # The rows on the grid are computed once per push (2026-12-18: a family's many columns) and joined
+                # by the backtest's array lookup (the same join as merge_asof, _asof_lookup_with_causality_guard).
+                result = flush(result)
+                pushed = self._live_feed_rows[name]
+                grid = self._live_grids.get(name)
+                if grid is None or grid[0] is not pushed:
+                    on_grid, window = self._feed_on_grid(name, feed, pushed)
+                    on_grid = on_grid.sort_values("timestamp")
+                    grid = self._live_grids[name] = (
+                        pushed, on_grid["timestamp"].to_numpy(dtype="datetime64[ns]"),
+                        on_grid[name].to_numpy(dtype=np.float64), window, on_grid["timestamp"].max())
+                result = _asof_lookup_with_causality_guard(
+                    result, grid[1], grid[2], name, grid[3], self.interval_seconds, feed_label=name,
                 )
                 if feed.fill == "none":
-                    result.loc[result["timestamp"] > grid["timestamp"].max(), name] = np.nan
+                    result.loc[result["timestamp"] > grid[4], name] = np.nan
             else:
                 # Live mode: broadcast the latest polled value
                 result[name] = feed.live_value  # None becomes NaN automatically
@@ -1487,8 +1498,8 @@ class DataManager:
 
     def push_feed_rows(self, name: str, rows: pd.DataFrame) -> int:
         """
-        Live: a registered feed's readings, as the live run computes them (the market's columns, from the market
-        coins' completed candles: live/portfolio_run.py), columns `timestamp` and `name`. Rows at or before the last
+        Live: a registered feed's readings, as the live run computes them (the run's other coins, from their completed
+        candles: live/portfolio_run.py), columns `timestamp` and `name`. Rows at or before the last
         one pushed are skipped (a reading is pushed once). Returns the number of rows kept. They are attached at each
         bar close by _attach_aux_columns through the backtest's transform and causality guard.
 

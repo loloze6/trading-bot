@@ -103,9 +103,10 @@ OTHER_COINS = "other_coins"
 FEED_FAMILIES = (OTHER_COINS,)
 
 FEED_REGISTRY[OTHER_COINS] = (
-    lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, bar_seconds=None, coin_list=None:
+    lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, bar_seconds=None, coin_list=None,
+    file_bar_seconds=None:
     OtherCoinsFetcher(start, end, symbols=symbols, exchange=exchange, bar_seconds=bar_seconds, coin_list=coin_list,
-                      localStorage=localStorage, data_dir=data_dir))
+                      file_bar_seconds=file_bar_seconds, localStorage=localStorage, data_dir=data_dir))
 FEED_WINDOW_SECONDS[OTHER_COINS] = BAR
 
 # ---------------------------------------------------------------------------

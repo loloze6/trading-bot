@@ -144,8 +144,8 @@ D = T("2022-07-01")
 def _cut_others(monkeypatch, traded):
     real = O.coin_bars
 
-    def cut(symbol, start, end, bar_seconds, exchange, data_dir=O.DATA_DIR):
-        bars = real(symbol, start, end, bar_seconds, exchange, data_dir)
+    def cut(symbol, start, end, bar_seconds, exchange, data_dir=O.DATA_DIR, file_bar_seconds=None):
+        bars = real(symbol, start, end, bar_seconds, exchange, data_dir, file_bar_seconds)
         return bars if symbol == traded else bars[bars["timestamp"] < D].reset_index(drop=True)
 
     monkeypatch.setattr(O, "coin_bars", cut)
@@ -266,7 +266,7 @@ def test_load_data_gives_the_family_the_runs_bar_and_list_and_registers_each_col
     assert list(reg) == O.columns(2)                                   # read by the strategy: its columns; others not
     assert all(w == 14400 and kw["agg"] == "last" and kw["fill"] == "none" and kw["delay_seconds"] == 0
                for _, w, kw in reg.values())
-    assert calls == [{"bar_seconds": 14400, "coin_list": ["BTCUSD", "ETHUSD", "XRPUSD"]}]
+    assert calls == [{"bar_seconds": 14400, "coin_list": ["BTCUSD", "ETHUSD", "XRPUSD"], "file_bar_seconds": None}]
     assert engine.feed_family_coins == {OTHER_COINS: {1: "BTCUSD", 2: "XRPUSD"}}
 
 

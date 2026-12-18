@@ -99,13 +99,13 @@ def _engine_one(task):
     import os
     os.chdir(BOT)
     from core.launcher import run_backtest
-    path, bar, coin, start, end, rec, window, name = task
+    path, bar, coin, start, end, rec, window, name, coin_list = task
     iv = {"1h": 3600, "4h": 14400, "1d": 86400}
     with tempfile.TemporaryDirectory() as tmp:
         rd = run_backtest(config_path=str(path), symbol=coin, start=start, end=end, results_root=tmp,
                           trades_log_file=str(Path(tmp) / "t.json"), interval_seconds=iv[bar],
                           warmup_prefetch=True, exchange="kraken", market_type="futures",
-                          fetch_interval_seconds=3600)
+                          fetch_interval_seconds=3600, coin_list=coin_list)
         theirs = (Path(rd) / "portfolio_states.csv").read_text(encoding="utf-8").splitlines()
     ours = Path(rec).read_text(encoding="utf-8").splitlines()
     first = next((i for i, (x, y) in enumerate(zip(ours, theirs)) if x != y),
@@ -128,18 +128,21 @@ def p1_engine(run_dir, portfolio, workers=None):
         start, end = research_windows(a)[0][1], research_windows(b or a)[0][2]
         for rec in sorted((s / "records").glob("*/*/record.csv")):
             name, coin = rec.parent.parent.name, rec.parent.name
-            tasks.append((*cfg[name], coin, start, end, str(rec.resolve()), info["window"], name))
+            tasks.append((*cfg[name], coin, start, end, str(rec.resolve()), info["window"], name,
+                          list(portfolio["coins"])))     # the run's list: the portfolio's coins
     with ProcessPoolExecutor(max_workers=workers or os.cpu_count()) as pool:
         return list(pool.map(_engine_one, tasks))
 
 
-def _register_market(dm, strategy, candles_dir, coin, interval, day, data):
-    """For a strategy that reads the market's columns: the market feeds registered on the replay's DataManager as the
-    backtest registers them (BacktestEngine.load_data), computed by the same MarketFetcher from the session's recorded
-    candles of every market coin (candles/<COIN>.csv; a coin without a file has none)."""
-    from data.feed_registry import BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_REGISTRY, FEED_WINDOW_SECONDS
-    from data.fetchers import MarketFetcher
-    needed = [n for n in FEED_REGISTRY if n in strategy.required_feeds]
+def _register_other_coins(dm, strategy, candles_dir, coin, coin_list, interval, day, data):
+    """For a strategy that reads the other coins of its run's list (the portfolio's coins): their columns registered on
+    the replay's DataManager as the backtest registers them (BacktestEngine.load_data: a family column by column), built
+    by the same OtherCoinsFetcher from the session's recorded candles of each coin (candles/<COIN>.csv; a coin without
+    a file has none)."""
+    from data.feed_registry import BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_REGISTRY, \
+        FEED_WINDOW_SECONDS
+    from data.fetchers import OtherCoinsFetcher
+    needed = [n for n in FEED_REGISTRY if n in strategy.required_feeds and n in FEED_FAMILIES]
     if not needed:
         return
 
@@ -152,10 +155,12 @@ def _register_market(dm, strategy, candles_dir, coin, interval, day, data):
     rows_of = lambda m: data if m == coin else recorded(m)
     for name in needed:
         window = FEED_WINDOW_SECONDS[name]
-        dm.register_feed(name, MarketFetcher(day, str(data["timestamp"].max()), [coin], "kraken", interval,
-                                             rows_of=rows_of),
-                         window_seconds=interval if window == BAR else window, agg=FEED_AGG[name],
-                         fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True)
+        fetcher = OtherCoinsFetcher(day, str(data["timestamp"].max()), [coin], "kraken", interval, coin_list=coin_list,
+                                    rows_of=rows_of)
+        for column in fetcher.columns:
+            dm.register_feed(column, fetcher, window_seconds=interval if window == BAR else window,
+                             agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name],
+                             required=True)
 
 
 def p1_replay(run_dir, portfolio):
@@ -185,7 +190,8 @@ def p1_replay(run_dir, portfolio):
                 day = warmup_start(cutoff, parts["strategy"].required_bars, iv[bar])
                 data = candles[candles["timestamp"] >= pd.Timestamp(day)].reset_index(drop=True)
                 dm = parts.pop("data_manager")
-                _register_market(dm, parts["strategy"], s / "candles", coin, iv[bar], day, data)
+                _register_other_coins(dm, parts["strategy"], s / "candles", coin, list(portfolio["coins"]), iv[bar],
+                                      day, data)
                 engine = BacktestEngine(data_manager=dm, logger=logging.getLogger("trading_bot"),
                                         candle_interval_seconds=iv[bar], test_mode=True, symbols=[coin],
                                         initial_capital=RECORD_START, exchange="kraken",
