@@ -295,7 +295,9 @@ FEED_AGG.update({name: 'last' for name in MACRO_FEEDS})
 FEED_AGG.update({name: 'last' for name in DVOL_FEEDS})
 FEED_AGG['trade_count'] = 'last'      # one row per bar of the run
 
-FEED_FILL = {'funding_rate': 'carry_forward', 'fear_greed': 'carry_forward'}
+# funding_rate: 'none' (2026-12-18, D2): a rate that accrues has its own span (accrue_on_grid); a bar with no rate in
+# force paid none, and must not carry the last bar's sum (before: 'carry_forward').
+FEED_FILL = {'funding_rate': 'none', 'fear_greed': 'carry_forward'}
 FEED_FILL.update({name: 'none' for name in WHALE_FOOTPRINT_FEEDS})
 FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no market value stays empty, never the last
 FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty

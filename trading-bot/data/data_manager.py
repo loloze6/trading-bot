@@ -285,15 +285,25 @@ def accrue_on_grid(feed_data: pd.DataFrame, name: str, unit_seconds: float, bar_
     in force during it, each weighted by the share of its own period it held there (2026-12-17, the data map; the
     funding run found a daily bar carrying only the day's last hourly rate).
 
-    A row's rate is per `unit_seconds` (the feed fetcher's interval: one hour on Kraken Futures) and is in force from
-    its stamp to the next row's stamp (the last row: for one unit). So an hourly bar gets its own hour's rate (one row,
-    weight 1: the value the bar had before), a daily bar the day's 24 rates summed (the day's funding), and a declared
-    stand-in's 8-hour rows (stored per hour) count 8 hours each. The same rule as the cost
-    (feed_registry.FundingAccrual). One row per bucket touched, stamped at the bucket's start, on the epoch grid.
+    A row's rate is per `unit_seconds` (the feed fetcher's interval: one hour on Kraken Futures). **How long a row is
+    in force** (2026-12-18, the review of extra series, defects D2 and D5, common/extra_series.md): from its stamp for
+    its source's own period, until the next row if that comes earlier. The source's period is read from the rows
+    themselves: the spacing that brought the row (its stamp minus the previous row's), i.e.
+    the source's cadence at that time (Kraken's own rows 1 hour, the declared Binance stand-in's 8 hours, or 4 where a
+    contract settled every 4 hours); the file's first row, with none before it, the spacing to the second (one unit when
+    it is alone). Before 2026-12-18 a row was in force until the next row, whatever the wait, and the
+    last row for one unit: the value of a bar at a file's edge depended on whether the next row existed yet (D5), and
+    a missing hour took the previous rate.
+    So an hourly bar gets its own hour's rate (one row, weight 1), a daily bar the day's 24 rates summed (the day's
+    funding), a stand-in's 8-hour rows count 8 hours each. **A bucket with no rate in force is empty** (NaN): a missing
+    hour of Kraken's file, and every bucket after the last row's period (one NaN row after it, so that the as-of join
+    of later bars finds it: never the last bar's sum carried, D2). One row per bucket from the first to the one after
+    the last in force, stamped at the bucket's start, on the epoch grid.
 
-    WHY THIS CAN'T LEAK: a rate is published at its stamp; the bar [T, T + bar) sums only rates in force before its
-    close (a row stamped at the close itself starts the next bar); the causality guard then attaches the bucket
-    stamped T to the bar closing at T + bar."""
+    WHY THIS CAN'T LEAK: a rate is published at its stamp; a row's span is read from its own stamp and the previous
+    row's (both known at the row's stamp) and is cut at the next row's stamp; the bar [T, T + bar) sums only rates in
+    force before its close (a row stamped at the close itself starts the next bar); the causality guard then attaches
+    the bucket stamped T to the bar closing at T + bar."""
     import numpy as np
     x = feed_data[["timestamp", name]].dropna(subset=[name]).sort_values("timestamp")
     if x.empty:
@@ -302,7 +312,9 @@ def accrue_on_grid(feed_data: pd.DataFrame, name: str, unit_seconds: float, bar_
     rates = x[name].astype(float).to_numpy()
     unit = int(round(unit_seconds * 1e9))
     bar = int(bar_seconds) * 10**9
-    e = np.r_[s[1:], s[-1] + unit]                          # each row in force until the next row
+    gaps = np.diff(s)
+    own = np.r_[gaps[:1] if len(gaps) else [unit], gaps]   # each row's source period: the spacing that brought it
+    e = np.minimum(np.r_[s[1:], np.iinfo(np.int64).max], s + own)   # in force for it, until the next row if earlier
     b0, b1 = s // bar, (e - 1) // bar                       # the first and last bucket each row touches
     n = (b1 - b0 + 1).astype(np.int64)
     idx = np.repeat(np.arange(len(s)), n)
@@ -311,7 +323,9 @@ def accrue_on_grid(feed_data: pd.DataFrame, name: str, unit_seconds: float, bar_
     hi = np.minimum(e[idx], (bucket + 1) * bar)
     amount = rates[idx] * ((hi - lo) / unit)
     out = pd.Series(amount).groupby(bucket).sum()
-    return pd.DataFrame({"timestamp": pd.to_datetime(out.index.to_numpy() * bar), name: out.to_numpy()})
+    grid = np.arange(int(b0[0]), int(b1.max()) + 2)       # every bucket to the one after the last in force: empty ones NaN
+    out = out.reindex(grid)
+    return pd.DataFrame({"timestamp": pd.to_datetime(grid * bar), name: out.to_numpy()})
 
 
 class AuxFeedCausalityError(RuntimeError):

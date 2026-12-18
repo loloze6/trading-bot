@@ -167,7 +167,10 @@ def test_the_existing_on_off_components_are_unchanged(interval_seconds):
 
 def test_every_feed_declares_agg_and_fill():
     assert set(FEED_AGG) == set(FEED_WINDOW_SECONDS) == set(FEED_FILL)
-    assert FEED_FILL["funding_rate"] == FEED_FILL["fear_greed"] == "carry_forward"
+    assert FEED_FILL["fear_greed"] == "carry_forward"
+    # funding: 'none' since 2026-12-18 (D2, common/extra_series.md): a rate that accrues has its own span
+    # (data_manager.accrue_on_grid); a bar with no rate in force is empty, never the last bar's sum carried
+    assert FEED_FILL["funding_rate"] == "none"
     assert {FEED_FILL[n] for n in WHALE_FOOTPRINT_FEEDS} == {"none"}
     # agg was hard-coded 'last' for every feed before CUL-355: unchanged for every feed but the per-day volumes added
     # on 2026-12-17 (the data map), which a bar of several days adds up ('sum'); open interest, a level, keeps 'last'
@@ -187,6 +190,9 @@ def test_a_funding_rate_accrues_over_the_bar():
     t = pd.date_range("2024-01-01", periods=48, freq="h")
     x = pd.DataFrame({"timestamp": t, "funding_rate": [1e-5 * (i + 1) for i in range(48)]})
     h = accrue_on_grid(x, "funding_rate", 3600, 3600).set_index("timestamp")["funding_rate"]
+    # 2026-12-18 (D2): one empty row after the last rate's hour (so later bars read empty, never a carried value)
+    assert pd.isna(h.iloc[-1]) and h.index[-1] == t[-1] + pd.Timedelta(hours=1)
+    h = h.iloc[:-1]
     assert (h.to_numpy() == x["funding_rate"].to_numpy()).all()             # hourly: unchanged, exactly
     d = accrue_on_grid(x, "funding_rate", 3600, 86400).set_index("timestamp")["funding_rate"]
     assert d.iloc[0] == pytest.approx(sum(1e-5 * (i + 1) for i in range(24)))   # the day's 24 rates
@@ -196,7 +202,8 @@ def test_a_funding_rate_accrues_over_the_bar():
                       "funding_rate": [8e-5 / 8, 16e-5 / 8, 24e-5 / 8, 99.0]})
     sd = accrue_on_grid(s, "funding_rate", 3600, 86400).set_index("timestamp")["funding_rate"]
     assert sd.loc["2020-01-01"] == pytest.approx(48e-5)                 # the stand-in day: its three 8-hour rates
-    assert sd.loc["2020-01-02"] == pytest.approx(99.0)                  # the row stamped at the close: the next day
+    # the row stamped at the close: the next day; in force for its source's 8 hours (2026-12-18, D5; before: 1 hour)
+    assert sd.loc["2020-01-02"] == pytest.approx(8 * 99.0)
     s4 = accrue_on_grid(s, "funding_rate", 3600, 4 * 3600).set_index("timestamp")["funding_rate"]
     assert s4.loc["2020-01-01 08:00"] == pytest.approx(8e-5)            # 4 of its 8 hours
 
@@ -227,7 +234,7 @@ def test_backtester_passes_the_declared_agg_and_fill():
     engine.load_data(start_date="2022-01-01", end_date="2022-01-02",
                      extra_feeds={"fear_greed": factory, "funding_rate": factory})
     assert dm._agg_fill == {"fear_greed": ("last", "carry_forward"),
-                            "funding_rate": ("accrue", "carry_forward")}
+                            "funding_rate": ("accrue", "none")}   # 'none' since 2026-12-18 (D2)
 
 
 # ---------------------------------------------------------------------------

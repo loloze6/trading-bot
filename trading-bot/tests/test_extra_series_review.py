@@ -14,6 +14,7 @@ Pins, on the real local files where they exist:
       D3 bars.csv rounds every column to 6 decimals: an hourly funding rate (about 1e-5) loses its digits;
       D4 the run's manifest hashes the prices only: two runs on different feed files cannot be told apart;
       D5 a rate row is in force until the next row: the last stand-in 8-hour row before a cut counts one hour.
+      D2 and D5 are fixed on this branch (2026-12-18, data_manager.accrue_on_grid): their tests pass, unmarked.
 
 Why this can't leak: it reads stored files and runs no strategy.
 """
@@ -71,12 +72,7 @@ OUTSIDE_FEEDS = [n for n in FEED_REGISTRY if FEED_WINDOW_SECONDS[n] != BAR
                              "outside_source", False)]
 
 
-D5 = pytest.mark.xfail(strict=True, reason="D5 (common/extra_series.md): a rate row is in force until the NEXT row, so "
-                                          "the last 8-hour stand-in row of a bar counts 1 hour when the next row is "
-                                          "not there yet (the value of the bar at the file's edge depends on it)")
-
-
-@pytest.mark.parametrize("feed", [pytest.param(n, marks=D5) if FEED_AGG[n] == "accrue" else n for n in OUTSIDE_FEEDS])
+@pytest.mark.parametrize("feed", OUTSIDE_FEEDS)
 def test_cutting_a_feeds_file_changes_no_earlier_bar(feed):
     """(1) A daily bar [T, T + 1 day) closing at or before the cut D reads the same value with or without the rows
     stamped from D on. Window 2024-01 to 2024-03 (inside every BTC feed file's coverage), D = 2024-02-15."""
@@ -126,17 +122,44 @@ def test_a_coin_without_rows_never_gets_another_coins_rows():
     assert got.isna().all(), list(got)
 
 
-@pytest.mark.xfail(strict=True, reason="D2 (common/extra_series.md): past a rate file's last row a daily bar carries "
-                                       "the last day's sum; the rule says the last rate stays in force (or empty)")
-def test_a_rate_past_its_last_row_is_not_the_last_bars_sum():
+def _funding_grid(rows, bar_s):
+    """The funding feed's rows on the bar grid, by the engine's own transform (DataManager._feed_on_grid) and the
+    feed's declarations, then joined to bars as the backtest's pre-merge does."""
+    from data.data_manager import AuxFeedConfig
+    from data.fetchers.funding_rate_fetcher import FundingRateFetcher
+    dm = DataManager([SYMBOL], interval_seconds=bar_s, mode="backtest")
+    feed = AuxFeedConfig(fetcher=FundingRateFetcher("2024-01-01", "2024-01-05", symbols=[SYMBOL],
+                                                    exchange_id="krakenfutures", localStorage=False,
+                                                    data_dir=str(LOCAL)),
+                         column="funding_rate", window_seconds=0, agg=FEED_AGG["funding_rate"],
+                         fill=FEED_FILL["funding_rate"], delay_seconds=FEED_DELAY_SECONDS["funding_rate"])
+    grid, _ = dm._feed_on_grid("funding_rate", feed, rows)
+    bars = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=4 * 86400 // bar_s, freq=f"{bar_s}s")})
+    return pd.merge_asof(bars, grid, on="timestamp", direction="backward").set_index("timestamp")["funding_rate"]
+
+
+def test_a_rate_past_its_last_row_is_empty_never_the_last_bars_sum():
+    """D2 (fixed 2026-12-18): two days of hourly rows, then nothing: day 3 and 4 are empty (before: day 2's sum)."""
     rows = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=48, freq="h"),
                          "funding_rate": np.r_[np.full(24, 1e-5), np.r_[np.full(23, 1e-5), 5e-5]]})
-    g = accrue_on_grid(rows, "funding_rate", 3600, 86400)
-    grid = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=4, freq="D")})
-    m = pd.merge_asof(grid, g, on="timestamp", direction="backward")
-    m["funding_rate"] = m["funding_rate"].ffill()        # FEED_FILL 'carry_forward', as _feed_on_grid does
-    day3 = m.loc[2, "funding_rate"]
-    assert pd.isna(day3) or abs(day3 - 24 * 5e-5) < 1e-12, day3   # the last rate in force all day, or nothing
+    day = _funding_grid(rows, 86400)
+    assert abs(day.iloc[0] - 24e-5) < 1e-15 and abs(day.iloc[1] - (23e-5 + 5e-5)) < 1e-15
+    assert day.iloc[2:].isna().all(), list(day)
+
+
+def test_a_rate_row_is_in_force_for_its_sources_own_period():
+    """D5 (fixed 2026-12-18): a stand-in's 8-hour row (stored per hour) counts 8 hours whether or not the next row is
+    there yet; a missing hour of an hourly source is empty, not the previous rate; regular hourly rows unchanged."""
+    eight = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=6, freq="8h"),
+                          "funding_rate": [1e-5, 2e-5, 3e-5, 1e-5, 2e-5, 3e-5]})
+    day = _funding_grid(eight, 86400)
+    # each day's three rows count 8 hours each, the last (day 2, 16:00) too, though no row follows it; then empty
+    assert abs(day.iloc[0] - 8 * 6e-5) < 1e-15 and abs(day.iloc[1] - 8 * 6e-5) < 1e-15 and pd.isna(day.iloc[2])
+    hours = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=48, freq="h"), "funding_rate": 1e-5})
+    hours = hours.drop(index=[10])                                              # 10:00 missing
+    h = _funding_grid(hours, 3600)
+    assert pd.isna(h[pd.Timestamp("2024-01-01 10:00")])
+    assert (h[h.index != pd.Timestamp("2024-01-01 10:00")].iloc[:47] == 1e-5).all()
 
 
 @pytest.mark.xfail(strict=True, reason="D3 (common/extra_series.md): bars.csv is rounded to 6 decimals")
