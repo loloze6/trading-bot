@@ -267,3 +267,20 @@ at the accepted fall (+12.4 % against +8.3 %), and better years 2022, 2024, 2025
 -2.85 against -2.19), the same sign as on the research years. Both earn far less here than on the portfolio coins
 (Sharpe 0.6 to 0.7 against 1.6 to 2.0 honest): new coins, a short and hard span, and v8's earlier reading of these
 coins was weak too.
+
+## The designer's question 2 (03:25 UTC): the final coins' low figures: the coins or the dates?
+Both rules earn about +8 to +12 % a year at a 20 % fall on the four final coins against +41 to +60 % on the 25 research
+coins. The same two versions on the research coins **over the final test's own dates** (2021-01-02 to 2026-08-31,
+2,052 days) separate the two (`night_20261218/portfolio_rule/q2_like_for_like.py`, `.json`; each figure at its own
+scale on its span; the new rule WITHOUT the 10):
+| Yearly at a 20 % fall (Sharpe) | research coins, 2016-2026, as built | research coins, 2018-2026, honest | **research coins, 2021-01 to 2026-08, honest** | research coins, 2021-01 to 2026-08, as built | **final coins, 2021-01 to 2026-08** |
+|---|---|---|---|---|---|
+| today's rules | +54.8 % (1.94) | +41.4 % (1.56) | **+30.9 % (1.30)** | +38.2 % (1.62) | **+8.3 % (0.64)** |
+| the new rule | +84.3 % (2.41) | +59.6 % (2.02) | **+40.6 % (1.69)** | +56.5 % (2.03) | **+12.4 % (0.70)** |
+| holding the coins (Sharpe) | | | 0.62 | 0.62 | 0.69 |
+**Reading.** Like for like (honest, the same dates), the drop from the research coins to the final coins is about 23
+points for today's rules (+30.9 to +8.3 %) and 28 for the new rule (+40.6 to +12.4 %); the dates (2021-26 against
+2018-26) explain about 10 and 19 points before that. **Most of the gap is the coins, not a worse market:** holding the
+final coins did as well as holding the research coins on these dates (Sharpe 0.69 against 0.62). The strategies earn
+less on coins no step chose them on: the final test's very purpose. The new rule keeps its lead in both readings
+(+9.7 points honest on the research coins, +4.1 on the final coins, at the same dates).
