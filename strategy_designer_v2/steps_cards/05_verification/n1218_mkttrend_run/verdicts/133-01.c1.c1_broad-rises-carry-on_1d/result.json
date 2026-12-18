@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9351978663591148,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 3-day return of cases",
+    "value": 0.004087850790193013,
+    "statistic": {
+      "name": "t of the weighted mean, cases grouped by day",
+      "value": 1.0803353163217455
+    },
+    "threshold": "confirm: > 0 with t >= 2 and supporting check passing; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return above-median forecast minus below-median",
+    "value": 0.0005994662992236117,
+    "passed": true
+  },
+  "counts": {
+    "cases": 4551,
+    "distinct days": 577
+  },
+  "decided_by": "The t lies between -2 and 2 (or the sign and t do not meet a rule).",
+  "reading": "Cases are grid bars (positions 0,3,6,... of each window, with t+3 inside it) with forecast > 0; the coin's mean 3-day return is over its grid samples in all windows; the day-grouped t is a cluster-robust t of the weighted mean (weighted deviations summed per UTC day); the plan's 'fewer is inconclusive' minimum is reported as 'not observable' per the workflow; situation breadth computed from in-window closes, with the detector's 'trending' slot where it cannot be.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.080 (not below 1), 4551 cases (30 needed)",
+    "t_in_idea_direction": 1.0803353163217455,
+    "cases": 4551
+  }
+}

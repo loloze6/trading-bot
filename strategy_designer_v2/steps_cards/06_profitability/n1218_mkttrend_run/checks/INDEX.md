@@ -1,3 +1,4 @@
+133-01.c1.c1_broad-rises-carry-on_1d: not profitable enough [Sharpe 0.8529; Sharpe minus holding's Sharpe -0.0144; Calmar 0.5339]
 133-01.c1_coins-follow-broad-common-moves_1d: not profitable enough [Sharpe 0.1087; Sharpe minus holding's Sharpe -0.7587; Calmar -0.08869]
 133-01.c2_laggard-rises-in-agitated-uptrend_1d: not profitable enough [Sharpe 0.8511; Sharpe minus holding's Sharpe 0.1325; Calmar 0.5462]
 133-01.c3_broad-falls-keep-going_1d: not profitable enough [Sharpe -0.6088; Sharpe minus holding's Sharpe -1.476; Calmar -0.2901]
