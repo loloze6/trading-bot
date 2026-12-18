@@ -15589,9 +15589,6 @@ class LendingRateLevelComponent(SubStrategyComponent):
 # COMPONENT: US YIELDS (2026-12-18, session C: the 10-year and 2-year yields, data_map.md #11)
 # ============================================================================
 
-_YIELD_MATURITIES = ("2y", "10y", "10y-2y")
-
-
 class YieldChangeComponent(SubStrategyComponent):
     """
     The change of a US Treasury yield over the last `period` bars, in percentage points:
@@ -15610,14 +15607,15 @@ class YieldChangeComponent(SubStrategyComponent):
     (2016-2021 as published on 2022-01-03 equal today's on 1,501 of 1,501 days each).
     """
 
+    MATURITIES = ("2y", "10y", "10y-2y")   # inside the class: a rebuild of the class above cannot remove it
     consumes_feeds = ("us_10y_yield", "us_2y_yield")
 
     def __init__(self, name="Yield change", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
         self.period = _list_period("YieldChangeComponent", self.parameters.get("period", 20))
         self.maturity = self.parameters.get("maturity", "2y")
-        if self.maturity not in _YIELD_MATURITIES:
-            raise ValueError(f"YieldChangeComponent: maturity must be one of {_YIELD_MATURITIES}, got {self.maturity!r}")
+        if self.maturity not in self.MATURITIES:
+            raise ValueError(f"YieldChangeComponent: maturity must be one of {self.MATURITIES}, got {self.maturity!r}")
         self._raw_value = 0.0
 
     def _y(self, data, i):
