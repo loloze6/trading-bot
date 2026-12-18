@@ -1,2 +1,3 @@
 036-01.g1.b1_scaled-fall-rebound-more-coins_1d: confirmed (fit: adapted) [main: 2.47519; slope t, cases of a day summed 2.47519; cases on distinct days 485, cases 1330]
 122-02.d1_concentrated-fall-of-real-size_1d: confirmed (fit: exact) [main: 0.00258355; OLS slope t, day-clustered 2.65872; grid cases in regime 1016, grid cases with forecast above 0 485, distinct days of cases with forecast above 0 161, distinct days in sample 234]
+122-02_concentrated-fall-share-rebound_1d: confirmed (fit: exact) [main: 0.00259047; OLS slope t 5.95273; grid cases with a forecast above 0 485, regime grid cases 1016]

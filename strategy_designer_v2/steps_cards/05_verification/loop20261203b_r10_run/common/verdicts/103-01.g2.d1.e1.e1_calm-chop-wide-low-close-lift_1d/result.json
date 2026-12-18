@@ -1,0 +1,37 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the OLS slope of 2-bar excess return on the forecast, pooled, on the 2-bar grid in choppy calm",
+    "value": 4.588615480263281,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 4.588615480263281
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; on at least 100 grid cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 2780
+  },
+  "decided_by": "The slope is positive with t = 4.59 >= 2 on 2780 grid cases (confirm rule).",
+  "reading": "Regime bars are regime_trend 'choppy' and regime_agitation 'calm'; 'forecast recorded' means a non-missing forecast (zeros included); grid cells are positions 0, 2, 4, ... of each window with a full 2-bar return inside it; the coin's mean is that of its grid 2-bar returns over all its windows; t is the ordinary OLS slope t.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 5556,
+    "in_regime": 5556,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

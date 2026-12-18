@@ -4,38 +4,32 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 `night_20261218/prompts/00_common.md` and `E_coins_rules.md`.
 
 ## State (read first when resumed)
-- **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
-  coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
-- **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Running:** task 6, the 10 common records (`common_record.py --register --keys-file
-  runs/night_20261218/coins_rules/calmar_only_without_common_record.json --shard i/3`, logs scratchpad `cr_shard*.txt`;
-  resumable: a record whose result exists is not run again). **Next:** commit each record as it lands; the final
-  message at 09:00 UTC.
-- **The cards' suite on this branch** (01:22): 660 passed, 1 skipped, **6 failed**: the 5 v8 reference tests (task 4)
-  and `test_night_merge.py::test_rule8_replays_the_two_real_cases...` (it replays real commits; in no file this branch
-  changed; the night before's report also counts 6 standing failures; its check on the base was stopped to give the CPU
-  to task 6). The suite's run on the base did not happen (the job's time limit).
-- **Container restart at about 01:59 UTC** killed task 6's jobs; restarted 02:00 (the same three commands, `nohup`,
-  logs scratchpad `cr_shard1..3.txt`; the tool deletes a partial record and remakes it). In-progress records are listed
-  in this checkout's `.git/info/exclude` (local only) until committed. Expected: 3 records about 04:05, 6 about 06:10,
-  9 about 08:15 UTC.
-- **A second container restart at about 02:48 UTC.** The three parallel jobs had finished no coin in 48 minutes (12
-  engine processes, each window's `git status` on the 425 MB index). Restarted 02:49 as **one job, one record at a
-  time** (`--shard 1/1`, log scratchpad `cr_single.txt`): 2 coins in its first 4 minutes, about 30 to 50 minutes a record.
-- **03:05 UTC: B's fix taken, and the restarts' cause.** Session B's commit `51805165580` (the engine's commit mark
-  read once per process) cherry-picked as its own commit **`bc44d60c213`** (a session-branch commit; the operator
-  approves it with B's). Proof here: one coin (BTC) of an existing common record (`loop20261203b_r02_run`
-  103-02.g1.d1.b1) rerun before and after: 165 files, the same contents apart from run ids, times, temporary paths and
-  the commit mark itself (`c650fd10b0c` before, `bc44d60c213` after: the cherry-pick); 123 s before, 51 s after; its
-  tests pass (7). **Every one of task 6's 10 records is made with it** (none was finished before). **The restarts:**
-  not memory (13 GB free, no kill message in the kernel's log); each came when this session sat idle with only
-  `nohup` jobs, which the harness does not track, so the idle container was reclaimed; the job now runs as a tracked
-  background task (2-hour limit, restarted at each check).
-- **Task 6 is slow:** each backtest window runs `git status` (the engine's commit stamp, shared code), about 5 s on
-  this repository's 1.75 million tracked files (a 425 MB index read each time; marking the old records unchanged did
-  not help and was undone), longer with three shards; about 2 hours a record.
-  The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
-  built (this commit).
+**2026-12-18 06:00 UTC. All seven tasks done and pushed** (the five of the brief, and the designer's 6 and 7); nothing
+running. Branch `night20261218-coins-rules`, last commits: the draw `d1b2996c5e7`; the price files `54eee516af4`,
+`d8ba6439d8f`; the rules (i) `62e717c3ed5`, (ii) `668bcaf5432`, (iii) `b0ca2d5d26f`; task 4 `f8cf3d36ae8`; task 5
+`7944889dfbd`; option A as a proposal `a59d3b97f48`; B's git-mark fix taken `bc44d60c213`; the 10 common records
+`be57efd8f86`, `6f6d8b2400f`, `c212313c424`. What is left is the operator's (the list below). The night's events: the
+usage limit stopped the session about 00:32 and 03:37 (resumed 00:47 and 05:48); the container was reclaimed twice
+while the session sat idle with untracked `nohup` jobs (01:59, 02:48: not memory; jobs since run as tracked tasks).
+The cards' suite on the branch (01:22): 660 passed, 1 skipped, 6 failed (the 5 v8 reference tests of task 4 and
+`test_night_merge.py::test_rule8_replays...`, which replays real commits, in no file this branch changed; the night
+before counted 6 standing failures; not rerun on the base for lack of CPU). The bot's suite: 1,841 passed, 0 failed.
+
+## For the operator (each item decided apart; nothing here reaches the working branch or master without your go)
+| # | Item | What it changes | Recommended |
+|---|---|---|---|
+| 1 | **The second final draw** (task 1): final group ICP, CVX, QNT, MANA; XLM, SOL, DASH, UNI, LINK, FET, SHIB, APT, JASMY, BAT join the portfolio group; the universe 39 coins by the rule of 2026-11-28 | `coins.py`, `coins.md`, `data_use.md`; the common records stay on their 25 coins; live preparation reads every final test's records | yes |
+| 1a | ICP's category | platforms (as drawn); infrastructure gives APT, CVX, QNT, MANA; AI gives 5 coins | platforms |
+| 1b | TAO, ONDO, SUI, PEPE no longer pass the universe's rule | kept (the card's "a coin already in stays") | keep |
+| 1c | The common records extended to the 10 coins that joined | every candidate rerun on them: engine time (about 4 minutes a record with the git fix) | yes, after item 6 |
+| 2 | **The 25 coins' price files** (task 2): 18 refetched, the 7's hourly files; +170 MB in git | `trading-bot/local_data/`, `coverage.yaml`, README | yes (or keep them out and keep the command) |
+| 3 | **A run's subject first** (task 3 i) | `select_next`, `theme.md`; 47 of 96 runs' orders interleave differently | yes |
+| 4 | **A limit of the data asked again** (task 3 ii) | the components step's prompt (one line), index line, `wishes.open_wishes` | yes |
+| 5 | **Corrected data retested** (task 3 iii) | `common/corrections.py`, loop, `select_next`, `run_idea`; today nothing to retest (0 of 385,829 windows) | yes |
+| 6 | **The engine's git mark read once per process** (B's `51805165580`, here `bc44d60c213`) | shared code; manifests the same; step 4 about 2 to 4 times faster | yes (with B's proof and this one) |
+| 7 | **v8's reference numbers** (task 4): the live file `v8_24coins` follows 001-01's record from before the RSI fix | A: measure the live file again (size 0.9357 to 0.9222; proposal `option_a/`, 19 of 21 tests pass, 2 test numbers to update); B: keep it and rewrite the 5 tests | A; and confirm which file the host runs (`v8_20coins_sized`, paper, per `06_live.md`) |
+| 8 | **The size of the repository's index** (the git finding): 1.67 M of 1.75 M tracked files are step 4's window folders | stop tracking them, keep each record's summaries (this night's 10 records already follow that), or a sparse checkout | decide where the window files live |
+| 9 | Line 7.d's rule (task 5): working as written | none | none |
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -49,7 +43,7 @@ years not used to choose.**
 | 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
 | 4 | why v8's five reference tests fail | done: cause proven; a decision for the operator |
 | 5 | why line 7.d did not run on 135-02.b1 | done |
-| 6 | (the designer, 00:53) the 10 Calmar-only common records session A lacks | running (3 shards) |
+| 6 | (the designer, 00:53) the 10 Calmar-only common records session A lacks | done: 10 of 10 (`c212313c424`) |
 | 7 | (the designer, 00:53) task 4's option A as a proposal | prepared as new files; the change of the live file blocked, for the operator |
 
 ## Task 1: the new final draw
@@ -350,3 +344,34 @@ or replaced by its value read once; no code changed).
    speeds up; (b) a sparse checkout or sparse index of `04_backtest/` (the files stay in history, not in the work tree);
    (c) the fix of 3 alone (the engine stops paying; every other git command stays slow). (a) needs a decision on where
    the window files live (git history keeps them).
+
+## Task 6 (the designer, 00:53): the 10 Calmar-only common records session A lacked
+**Done: 10 of 10**, by the standard tool (`orchestration/common_record/helper/common_record.py --register --keys-file
+runs/night_20261218/coins_rules/calmar_only_without_common_record.json`, A's list, copied), on the common records' 25
+coins (`coins.common_record_coins()`), **all made with the git-mark fix `bc44d60c213`** (about 210 to 250 s a record,
+against about 2 hours before it under three jobs). Commits `be57efd8f86` (3), `6f6d8b2400f` (5), `c212313c424` (2).
+| Record | Step 5 on the common record | Step 6 |
+|---|---|---|
+| loop20261203b_r02 103-01.g1.b2_range-multiple-three-day-li | confirmed | not profitable enough |
+| loop20261203b_r02 103-01.g2_wide-cluster-short-lift | confirmed | not profitable enough |
+| loop20261203b_r02 103-02.g1_calm-chop-width-graded-rise | inconclusive | not profitable enough |
+| loop20261203b_r03 103-02.d1.e1.d1_wide-day-with-strong-mom | confirmed | profitable enough |
+| loop20261203b_r03 103-02.d1.e1_wide-day-three-day-rise | confirmed | not profitable enough |
+| loop20261203b_r03 103-02_range-over-return-swing-rise | inconclusive | not profitable enough |
+| loop20261203b_r03 104-02_three-day-range-over-swing-rise | inconclusive | profitable enough |
+| loop20261203b_r10 103-01.g2.d1.e1.e1.d1_unusually-wide-low | confirmed | not profitable enough |
+| loop20261203b_r10 103-01.g2.d1.e1.e1_calm-chop-wide-low-cl | confirmed | not profitable enough |
+| night20261210_c2b 122-02_concentrated-fall-share-rebound | confirmed | not profitable enough |
+(25 of 25 coins, 391 coin-windows each.) Three are inconclusive on the common record though confirmed in their research
+runs; two pay on it (103-02.d1.e1.d1, 104-02).
+**What is committed for each:** `run.md`, `config.json`, `chart_bars.csv.gz`, `chart_trades.csv.gz`, its step 5 folder
+(`measure.py`, `result.json`, `size.json`, `verdict.md`), its step 6 folder (`check.md`, `result.json`), its result
+`orchestration/common_record/<run>/<id>.json` and the four INDEX lines. **Not committed:** the record's per-window files
+(about 1,250 a record: `wK/manifest.json`, `metrics.json`, `forecast_distribution.csv`, `windows/` logs), which the
+common records made before did commit (the designer's instruction and "records stay small"; they stay in this
+container, listed in its `.git/info/exclude`). **Checked from a clean checkout of `c212313c424`** (a sparse worktree,
+not this container's files): `combine/update.has_common_record` is true for all 10, `lib.coin_days` (what `combine` and
+A's judge read, `orchestration/portfolio_rule_judge/helper/judge_rule.py`) gives 47,605 coin-days on 25 coins from the
+chart file of each, `update.record_sha256` reads each: **no per-window file is needed** (they are read only when a chart
+file is missing). One consequence: task 3 (iii)'s check of corrected data reads the per-window manifests, so it cannot
+check these 10 records from a clone (it can in this container).
