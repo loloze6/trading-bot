@@ -1,14 +1,63 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-01:35 UTC. Done: (a) review card (2059b552f82); (b) live design (54a64e3f2ba); (c) the list with sessions D's findings;
-D2/D5 fixed with proof, D6 designed (acda9876572); (d) one by one: #1 funding, #2 trade count (and the futures' own),
-#3 Wikipedia, #4 Coinbase, #5 spot flow (sampled), #6 the perpetual's day, #7 to #10 (listed), #11 FRED, #12 FOMC,
-#13 blockchain.com, #14 S&P/VIX, #15 stablecoins, #16 Fear and Greed, #18 DVOL, #38 Bitfinex lending, #39 CFTC; the
-approval list above. Running: the Wikipedia publication probe (to 08:00). Next: #36 Upbit, #35 Binance announcements,
-#34 the venue's market history; final report to "@parent" at 09:00.
+01:50 UTC. Stages (a) to (d) done; the review section below is the operator's document. Built on the designer's go
+(data side only): Bitfinex's lending rate (`1b6761eb45c`), the US yields (`40c8199034d`). Running: the Wikipedia views'
+data tool for the 8 clean coins (slow: Wikimedia rate-limits this host), the Wikipedia publication probe (to 08:00).
+Next: Wikipedia's files and test when the fetch ends; the final report to "@parent" at 09:00.
 
-## For the operator's approval (separate items; each with its commit, proof and risk)
+## For the operator's review
+
+### In one table
+| Asked (the operator's plan, 2026-12-17) | Done | Where |
+|---|---|---|
+| a) is the bot's mechanism right to take a new series (frequency, aggregation, strategy update, backtest output)? | a review card: 12 elements, each tested on real files; **7 defects found**; 2 fixed here with proof, 4 passed to session B, 1 designed | `common/extra_series.md`; tests `trading-bot/tests/test_extra_series_review.py` |
+| b) how would live take it? | one path for every series, funding first; each usable series' live call measured (when its value is there) | `common/extra_series.md` section 5 |
+| c) list and order each series | 41 rows ordered by one rule written before ranking, session D's sources included | `common/data_map.md`, "The list" |
+| d) one by one: history, quality, live | done on #1 to #18, #36, #38, #39 (checks fixed before reading); the data side built for #38 and #11 | `common/data_map.md`, "Each series taken one by one"; scripts and outputs `runs/night_20261218/data_mechanism/` |
+
+### The review's defects, and who fixes them
+| # | Defect (measured) | Who | State |
+|---|---|---|---|
+| D1 | a per-coin series with no rows for a coin silently takes another coin's rows | session B (its line holds the code) | passed; a strict xfail test waits for it |
+| D2 | funding past its file's last row carried the last bar's sum | here | **fixed**, proof below (item 3) |
+| D5 | a funding row was in force "until the next row": the stand-in's last 8-hour row counted 1 hour, so **the last day of every daily window on the stand-in was undercounted** | here | **fixed**, same proof |
+| D3 | `bars.csv` rounds to 6 decimals: hourly funding 136 of 2,880 values become 0 (not auditable) | session B | passed, xfail test |
+| D4 | the manifest identifies the price data only, not the series files read | session B | passed, xfail test |
+| D6 | a daily series (the perpetual's flow, liquidations, open interest) is refused on hourly bars | design here (option 1: read at its known time; daily bars unchanged) | designed, card 4b |
+| D7 | a count series past its file's end: repeated in a backtest, empty live | session B | passed |
+
+### Live, in five lines
+1. A series' live rows come from its own fetcher, the function that wrote the backtest's file: same stamps and units.
+2. Each hourly cycle, after the candles: one call a coin (or one for a market-wide series), one retry; the rows stamped
+   before the bar's close are pushed through the backtest's own transform and guard (already built for the market).
+3. Late or missing: the backtest's rule for a missing value; the instance holds.
+4. Every row received is recorded under the data tool's file name, so the replay reads it as its file.
+5. Measured: funding's row is there at H:00:00; the spot trade count 7 s after the hour; Coinbase's candle about 5
+   minutes late; blockchain.com 10 days late (not live). **Condition:** v8's longest warm-up (962 days) exceeds Kraken's
+   rolling year of funding: the funding file must be kept current on the host.
+
+### The list, in order (the first rows; the rule: point in time, live, per coin before market-wide, choose years, effort)
+| # | Series | Choose years | State after tonight |
+|---|---|---|---|
+| 1 | Funding rate | 1 (Binance's stand-in: Kraken's perpetuals opened 2022-03) | usable; not revised (0 of 166,229 hours) |
+| 2 | Trade count | 1 | usable **as Kraken spot's crowd**: its trade size does not carry to the perpetual's (poor 19 of 19) |
+| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; data side being written |
+| 4 | Coinbase against Kraken | 1 | usable on 14 of 18; the gap is below a round trip's cost |
+| 5 | Kraken spot trades with side | 1 | spot's flow does not stand for the perpetual's (poor 3 of 4): not fetched |
+| 6 | The perpetual's day | 0 | usable (daily), check years only |
+| 11 | US yields | 6 | **data ready**, feed entry at the merge |
+| 12 | FOMC dates | 6 | usable (2 unscheduled meetings) |
+| 14 | S&P 500, VIX | 5 | usable, not revised |
+| 16 | Fear and Greed | 3 | usable, not revised (0 of 3,237) |
+| 36 | Korean premium | 4 (4 coins) | one market-wide premium |
+| 38 | Bitfinex lending rate | 5 | **data ready**, feed entry at the merge |
+| 39 | CFTC on CME bitcoin | 3 | usable weekly, stamped at publication |
+**For v8** (it loses when the market falls hard, mostly on coins moving on their own): the lending rate (crowded
+leverage before cascades) and the yields (tightening, when everything falls together) are market-wide filters for
+the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
+
+### For the operator's approval (separate items, each approvable apart: its commit, proof and risk)
 | # | Item | What it is | Commits | Proof | Risk |
 |---|---|---|---|---|---|
 | 1 | The review card | `common/extra_series.md`: how the bot takes a series that is not its coin's bars (12 elements, each tested), the defects D1 to D7, the live design (section 5), D6's design (4b) | `2059b552f82`, `54a64e3f2ba`, `acda9876572` | each claim tested on real files (`mechanism_checks.json`) | none: a card |
@@ -20,8 +69,12 @@ approval list above. Running: the Wikipedia publication probe (to 08:00). Next: 
 | 7 | The trade count is Kraken spot's crowd | a strategy on the average trade size reads spot's count; live needs one Kraken spot call a coin a cycle (the live candles are the futures', without count) | (finding) | spot's trade size against the perpetual's: 0.00 to 0.26 (poor 19 of 19); spot's archive against spot's live API: within 1 % on 370 of 370 days | a decision: keep the spot count (tradable, another market's crowd) or wait for the perpetual's own (2022-03 on) |
 | 8 | The operator's bulk Kraken funding export | would replace 2,940 to 4,074 stand-in rows a coin (each coin's Kraken listing to 2025-12-10); never 2020-2021 | (proposal) | | none |
 | 9 | A month from now | re-check the stablecoins' history against tonight's saved vintage (revision) | (proposal) | | none |
+| 10 | Bitfinex's lending rate, the data side | fetcher, data tool, `local_data/bitfinex_fUSD_p30_1d.csv` (2016-07-31 to 2026-12-16), coverage; no feed name | `1b6761eb45c` | 2 tests; nothing registered, so no run changes | none until a feed name is given (at the merge with B) |
+| 11 | The US yields, the data side | `MacroFetcher.DATA_SERIES` (10-year, 2-year), `fetch_macro.py --feeds`, two files from 2016, coverage; no feed name | `40c8199034d` | 2 tests; the registry unchanged (15 feeds before and after); S&P and VIX files untouched | the same |
 **Not usable, measured tonight:** Kraken spot's flow for our market (poor 3 of 4); blockchain.com live (10 days late).
 **For session B (via the designer):** D1, D3, D4, D7, D6's build, the live path's four additions (card section 5).
+
+# The night's record
 
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
