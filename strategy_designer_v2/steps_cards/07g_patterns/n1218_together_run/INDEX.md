@@ -1,0 +1,1 @@
+133-03.c2_lone-rise-in-uptrend_1d: no ideas: Over more than 60 groupings checked across breadth, direction, regime, agitation, volatility, weekday, relative strength and the book's extreme days, no pattern reached a day-clustered t of 2. The best were +1.65 and -1.78, which is about what chance gives across that many cuts, so no finding can support a new idea.

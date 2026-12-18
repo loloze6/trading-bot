@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 10-bar move after each case",
+    "value": 0.010357268369125146,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.6756680707811658
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of unusual move on forecast at case > 0",
+    "value": 0.0011122973636990244,
+    "passed": true
+  },
+  "counts": {
+    "cases": 437,
+    "distinct days": 310
+  },
+  "decided_by": "Inconclusive rule: t between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.676 (below 1), 437 cases (30 needed).",
+  "reading": "Band taken as the workflow default of 2 forecast points; a case is the first bet in each 10-bar grid cell counted from each window's first row, with its 10-bar return inside the window; the day-clustered t uses per-day summed deviations with a D/(D-1) correction; too few cases is reported as not observable.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 1131,
+    "in_regime": 1131,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.676 (below 1), 437 cases (30 needed)",
+    "t_in_idea_direction": 0.6756680707811658,
+    "cases": 437
+  }
+}

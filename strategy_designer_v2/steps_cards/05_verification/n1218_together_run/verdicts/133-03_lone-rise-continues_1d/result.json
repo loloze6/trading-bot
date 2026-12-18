@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-bar return on cases",
+    "value": -0.004033473487020444,
+    "statistic": {
+      "name": "t of the mean, cases of a day summed into one",
+      "value": -0.5003709465557891
+    },
+    "threshold": "confirm: mean excess > 0 with t >= 2 and upper half beats lower half; reject: mean excess < 0 with t <= -2; else inconclusive; needs >= 100 cases on >= 60 days"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return",
+    "value": 0.014895774461512943,
+    "passed": true
+  },
+  "counts": {
+    "cases": 617,
+    "distinct days": 213
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.500 (below 1), 617 cases (30 needed).",
+  "reading": "Situation raw values are the recorded rise/lone last_history_value (recomputed from closes only where missing); cases are grid bars (positions 0,5,10,... per window) with forecast > 0 and a close 5 bars later in the same window; the coin's drift is the mean 5-bar return over all grid bars of all its windows; the t sums each UTC day's deviations into one (clustered standard error with D/(D-1) correction); the upper half is forecast strictly above the median, the lower half at or below it; too few cases gives 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.500 (below 1), 617 cases (30 needed)",
+    "t_in_idea_direction": -0.5003709465557891,
+    "cases": 617
+  }
+}

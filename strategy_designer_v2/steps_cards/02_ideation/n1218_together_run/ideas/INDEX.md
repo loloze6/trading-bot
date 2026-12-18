@@ -1,0 +1,4 @@
+133-01_broad-fall-coin-rebounds: A coin's 3-day fall shared by most coins rebounds over 5 days, more so the deeper the fall and wider the breadth. [instruments: LTC, TRX, XMR, LDO, GRT, DOGE, INJ, AVAX, CRV, AAVE, NEAR, BCH, side: long]
+133-02_broad-rise-coin-pulls-back: A coin's 3-day rise shared by most coins pulls back over 5 days, more so the bigger the rise and wider the breadth. [instruments: LTC, TRX, XMR, LDO, GRT, DOGE, INJ, AVAX, CRV, AAVE, NEAR, BCH, side: short]
+133-03_lone-rise-continues: A coin's 3-day rise made while most coins did not rise continues over 5 days, more so the fewer coins rose with it. [instruments: LTC, TRX, XMR, LDO, GRT, DOGE, INJ, AVAX, CRV, AAVE, NEAR, BCH, side: long]
+133-04_lone-fall-continues: A coin's 3-day fall made while most coins did not fall continues over 5 days, more so the fewer coins fell with it. [instruments: LTC, TRX, XMR, LDO, GRT, DOGE, INJ, AVAX, CRV, AAVE, NEAR, BCH, side: short]
