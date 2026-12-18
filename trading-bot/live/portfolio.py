@@ -248,7 +248,8 @@ def order(target_qty: float, position: float, step: float, price: float | None =
     """The order for a coin: target - position, rounded to the nearest exchange step; 0 means no order
     (02_execution.md). The result is written with the step's own decimals, so 0.0007 stays 0.0007.
     With a price: an order worth less than `min_value` (quantity x price) is no order either: the exchange refuses
-    it (Kraken: 0.01 USD, its "small order threshold"; live_preparation/06_live.md, found live 2026-12-18)."""
+    it (Kraken: 0.01 USD, its "small order threshold"; live_preparation/06_live.md, found live 2026-12-18). No price
+    (or 0): the order is computed as without a minimum, and the exchange refuses it at worst."""
     steps = round((target_qty - position) / step)
     if steps == 0 or (price and abs(steps * step) * price < min_value):
         return 0.0
