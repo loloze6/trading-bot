@@ -12,6 +12,31 @@ designer, 05:47). The cards' tests: 441 passed, 1 failed (`common/test_portfolio
 the live v8's reference, session E's finding: 001-01's record rerun on 2026-12-15; not touched here); run with `-x`, so
 the tests after it were not run.
 
+## The result in brief (07:00 UTC; the tables are in the stages below)
+**Warnings first:** session 1 tried about 90 rule variants on these years (the luck figures count one comparison
+each); step 5's verdicts, the ideas and the rules' design still read all years; 2026 (2 windows, 8 months) goes
+against the new rule; the final draw is weak evidence.
+| | today's rules | the new rule ("distinct bets") |
+|---|---|---|
+| **honest, same 25 coins and windows, 2018-2026, at a 20 % worst fall (stage 4)** | +41.4 % (Sharpe 1.56) | **+59.6 % (2.02)**; 17 of 24 windows (luck 3.2 %); 20 of 20 drawn tie-breaks above |
+| 2018-21 / 2022-25 / 2026 at one scale | +76.2 / +24.3 / **+2.0 %** | +105.9 / +41.0 / **-6.3 %** |
+| at the same money in the market (41 % of capital on average) | +41.4 % | +57.1 %; return per dollar 1.39 against 1.00 |
+| final test, ICP, CVX, QNT, MANA (2021-01 to 2026-08) | Sharpe 0.64 (holding 0.69); +8.3 % at a 20 % fall | Sharpe 0.70; +12.4 %; 10 of 17 windows (luck 31 %): cannot tell them apart |
+| each part alone (admission / largest set / equal risk) | | +42.4 / +24.3 / +42.5 %: only the three together carry |
+| with E's 10 records / with the direction run's 7 too | +38.1 / +39.0 % | +59.9 / +70.5 % (the 7's part not out of sample) |
+| the live v8, honest (its own rules, the books before it) | +26.3 % (1.40) against +68.2 % stored | |
+**Ready and proven:** the definitions card (`common/distinct_bets.md`); the judge (`orchestration/portfolio_rule_judge/`,
+session 1's numbers exactly); the rules by version in `combine` (today's rebuild v24 exactly); two figures per
+version (v8 onward); the final test of several versions in one test event, with `--resume`. **Not proven:** the new
+rule on 2026 and on a strong new draw; the direction run's strategies on unseen years; the cards' tests after the one
+known failure (run with `-x`).
+**For the operator** (each for approval): (1) adopt "distinct_bets" as the rules in force, or keep today's: the main
+evidence (stage 4) says adopt, the draw cannot tell, 2026 says caution (its loss comes from the equal-risk weights:
+question 1); (2) the honest figure beside every version (INDEX column, `measures.json`), and step 10 running the judge
+after each version; (3) the final test's two changes: several versions in one test event (versions and expected
+outcomes fixed before the first run) and the narrow `--resume` after a machine stop; (4) merge into master: nothing
+tonight.
+
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
 years not used to choose.**
