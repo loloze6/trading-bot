@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 5-bar return over cases with forecast > 0",
+    "value": 0.0038449297686471897,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 0.5805155693652756
+    },
+    "threshold": "confirm: positive with t >= 2 and slope > 0; reject: negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 5-bar return on forecast",
+    "value": 0.0005990624337960436,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1143,
+    "distinct days with cases": 288
+  },
+  "decided_by": "The t lies between -2 and 2, which is inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.581 (below 1), 288 cases (30 needed).",
+  "reading": "Cases are grid bars at positions 0, 5, 10, ... of each window with forecast > 0 and a 5-bar forward close inside the window; the coin's mean 5-bar return pools the same grid over all its windows; the t of the weighted mean uses a day-clustered standard error (per-day sums of w*(x - mean), scaled by K/(K-1)); the situation is the raw component value > 0 (funding_rate < 0 where the raw value is missing); the plan's 'fewer than 30 distinct days' rule is treated as a minimum count, so it gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.581 (below 1), 288 cases (30 needed)",
+    "t_in_idea_direction": 0.5805155693652756,
+    "cases": 288
+  }
+}

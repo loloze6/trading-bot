@@ -1,0 +1,29 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 5-bar excess return on forecast (non-overlapping grid)",
+    "value": -0.00042757268213134433,
+    "statistic": {
+      "name": "slope t, cases of a day clustered",
+      "value": -0.656702376845234
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "non-overlapping cases with a non-zero forecast": 4627,
+    "distinct days": 451
+  },
+  "decided_by": "Inconclusive rule: t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -0.657 (below 1), 4627 cases (30 needed).",
+  "reading": "Grid at positions 0,5,10,... of each window; coin mean 5-bar return over all grid cases of all its windows; regression on grid cases with a non-zero forecast only (the plan's cases); t from a day-clustered standard error with a G/(G-1) correction; plan's 'fewer than that is inconclusive' reported as 'not observable' per the workflow.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.657 (below 1), 4627 cases (30 needed)",
+    "t_in_idea_direction": -0.656702376845234,
+    "cases": 4627
+  }
+}

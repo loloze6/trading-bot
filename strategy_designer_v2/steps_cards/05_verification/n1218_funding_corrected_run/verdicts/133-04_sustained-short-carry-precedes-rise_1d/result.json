@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of demeaned 5-day forward return on forecast (pooled grid cases)",
+    "value": -0.00013951984849268549,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": -0.23393838572263775
+    },
+    "threshold": "confirm t >= +2 with supporting check passing; reject t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean demeaned 5-day return on cases with forecast >= +5 above 0",
+    "value": 0.007466959076669241,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a recorded forecast": 4509,
+    "grid cases with forecast >= +5": 616,
+    "days of the grid cases": 427
+  },
+  "decided_by": "The slope's t lies between -2 and +2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.234 (below 1), 427 cases (30 needed).",
+  "reading": "Situation read as the graded shortfall (standardised 7-day minus standardised 90-day funding, from post_pipeline values, rebuilt from raw values where missing): long expected where funding is below usual and, by the plan's 'grows with the shortfall', short where above; grid cases are rows 0,5,10,... of each window with close[t+5] in the same window, the coin's mean 5-day return is the mean over its grid cases in all windows, the slope is OLS with intercept on the forecast and its t uses standard errors clustered by UTC day, and an unmet minimum count gives 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.234 (below 1), 427 cases (30 needed)",
+    "t_in_idea_direction": -0.23393838572263775,
+    "cases": 427
+  }
+}

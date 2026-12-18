@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move over the cases",
+    "value": -0.0011058456592581514,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -0.3567143964678755
+    },
+    "threshold": "t >= 2 (with the supporting check) confirms; t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, upper minus lower half of forecast",
+    "value": 0.00713840298369519,
+    "passed": true
+  },
+  "counts": {
+    "independent days with cases": 1636,
+    "cases": 5276
+  },
+  "decided_by": "The t of the mean unusual move is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.357 (below 1), 1636 cases (30 needed).",
+  "reading": "A case is a long bet (a forecast rise of at least 2 points from its lowest level since the last bet, from 0 after a flat), taken once per 5-bar grid cell of each window (its first bet), with the 5-bar return inside the window minus the coin's mean non-overlapping 5-bar return over all its windows; the t clusters cases by UTC day; the median split puts cases at or above the median forecast in the upper half; fewer than 100 days with cases is reported as not observable, as the workflow's minimum-count rule asks.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.357 (below 1), 1636 cases (30 needed)",
+    "t_in_idea_direction": -0.3567143964678755,
+    "cases": 1636
+  }
+}

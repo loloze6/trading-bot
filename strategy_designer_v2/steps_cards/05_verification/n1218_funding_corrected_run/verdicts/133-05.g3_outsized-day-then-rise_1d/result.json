@@ -1,0 +1,36 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top third minus bottom third of forecast: mean excess 5-bar return",
+    "value": 0.014185743297337305,
+    "statistic": {
+      "name": "Welch t",
+      "value": 3.2564874641161032
+    },
+    "threshold": "confirm if t >= 2 (top minus bottom), reject if t <= -2, otherwise inconclusive; at least 300 grid cases in each group"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases": 5699,
+    "top third cases": 1899,
+    "bottom third cases": 1899
+  },
+  "decided_by": "The top third's excess 5-bar return exceeds the bottom third's with Welch t >= 2.",
+  "reading": "Thirds are formed by ranking all pooled grid cases by forecast (stable tie-break by coin, window, position) and taking the lowest and highest floor(N/3) cases; the coin's mean 5-bar return is the mean over its non-overlapping 5-bar grid returns of all its windows.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.005848 on the check half (2022 onward) against +0.01419 on every window",
+    "main": 0.0058484090097925415,
+    "statistic": 1.3868284871119774,
+    "counts": {
+      "grid cases": 3843,
+      "top third cases": 1281,
+      "bottom third cases": 1281
+    }
+  }
+}

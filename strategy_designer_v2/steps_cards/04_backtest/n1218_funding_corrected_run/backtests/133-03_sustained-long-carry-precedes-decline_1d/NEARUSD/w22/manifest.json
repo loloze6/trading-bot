@@ -1,0 +1,131 @@
+{
+  "run_id": "20261218T055645Z_ebfbf140",
+  "created_utc": "2026-12-18T05:56:48.865622+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [],
+      "rules": [],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "unknown": {
+          "components": [
+            {
+              "id": "funding7",
+              "class": "strategies.strategy_components.FundingRateComponent",
+              "params": {
+                "period": 7
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 90,
+                    "min_periods": 22
+                  }
+                }
+              ]
+            },
+            {
+              "id": "usual_offset",
+              "class": "strategies.strategy_components.BuyAndHoldStrategy",
+              "params": {},
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 90,
+                    "min_periods": 22
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 5
+    },
+    "aux_feeds": [
+      "funding_rate"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "ebfbf1403560cced607deb1ea9af56c08edf1f0552c480b7110844d9e5d64281",
+  "data": {
+    "symbols": [
+      "NEARUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2022-09-26 00:00:00",
+    "end": "2023-04-30 00:00:00",
+    "bar_count": 217,
+    "data_sha256": "869b71b6a5d3ec698b1789b7b252837b9f365ff13a45482e703cc3c01fff3fe3"
+  },
+  "git_sha": "4538f08976f4ceb2d046043c00f512f87f9e7318-dirty",
+  "engine": {
+    "lookback": 91,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [
+      "funding_rate"
+    ],
+    "dropped": [],
+    "required": [
+      "funding_rate"
+    ],
+    "data": {
+      "funding_rate": {
+        "source": "krakenfutures_NEARUSD_funding_1h",
+        "rows_sha256": "f23431eeb000fd523295569e0747498fbf9ef70c5a0420d32b2295e34e171e37"
+      }
+    }
+  }
+}
