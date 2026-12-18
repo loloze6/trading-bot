@@ -416,3 +416,14 @@ python3 orchestration/run_brief/helper/run_brief.py --run n1218_lending_rate_run
 python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --python VENV_PYTHON \
     --theme "$(cat runs/night_20261218/themes/yields.theme.txt)" --budget 20 --data-use 2
 ```
+
+## After the merge (03:40 to 03:45, then 05:48 on; the usage limit stopped every session from 03:37 to 05:40)
+- **#42, scheduled events on the venue (Kraken's status page)** (`kraken_events.py`, `kraken_events.json`): 46 pages,
+  4,093 incidents; on the 24 live coins 132 scheduled events from 2018-11-14 (most are deposit, withdrawal or funding
+  maintenance), 14 network events (BTC 5, ETH 2, FIL 2, BCH 2, ATOM 2, INJ 1). Announced before the planned start on
+  132 of 132 (median 10.5 hours ahead); **rescheduled after the announcement on 69 of 132**: a backtest must read each
+  event at its announcement minute with the planned time as it stood then, never today's planned time. Verdict: a
+  candidate, not built: 14 network events in 8 years are too few for a per-coin idea.
+- **Wikipedia's publication, measured** (the probe, every 15 minutes): 2026-12-17's views absent at 01:32 UTC on 12-18,
+  present at 03:47 (between, Wikimedia refused this host): a day is known 2 to 4 hours after its end; the feed's stamp
+  (the end of the next day) keeps a day of margin.
