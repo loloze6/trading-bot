@@ -427,3 +427,12 @@ python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --pyt
 - **Wikipedia's publication, measured** (the probe, every 15 minutes): 2026-12-17's views absent at 01:32 UTC on 12-18,
   present at 03:47 (between, Wikimedia refused this host): a day is known 2 to 4 hours after its end; the feed's stamp
   (the end of the next day) keeps a day of margin.
+- **A Wikipedia run** (the designer's item 3; theme `runs/night_20261218/themes/wikipedia.theme.txt`): the feed exists for
+  8 coins only, so a run tests only its drawn coins that have one. Three run names were tried for their draw (the draw
+  depends on the name; the criterion was data only, never a result): `n1218_wiki_views_run` 3 of 12 (BCH, DOGE, LTC),
+  `n1218_attention_run` 5 (ALGO, DOGE, FIL, LTC, XRP), **`n1218_wikipedia_run` 5 (BCH, DOGE, ETH, LTC, XRP)**, the
+  larger coins, each with views from 2015-2017. **What it can show:** whether a coin's attention leads its own next
+  move on 5 large coins, chosen on 2016-2021 and judged from 2022; **what it cannot:** smaller coins (no clean article
+  history), the 7 other drawn coins (their windows are not run: "the dates were not fetched"), so a find trades live on
+  8 coins at most. Researchable, narrowly:
+  `python3 orchestration/run_brief/helper/run_brief.py --run n1218_wikipedia_run --python VENV_PYTHON --theme "$(cat runs/night_20261218/themes/wikipedia.theme.txt)" --budget 20 --data-use 2`
