@@ -77,6 +77,8 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | 13 | The merge with session B's line | both lines, 14 conflicts resolved file by file, 4 of B's tests read D7's rule, `OtherCoinsFetcher.outside_source = False` | `e58c9be75c8`, `4513736e593` | bot 1,959 passed, 0 failed; same files against both parents | the resolution of each file ("The merge") |
 | 14 | Feeds for the lending rate, the yields and Wikipedia; `LendingRateLevelComponent`, `YieldChangeComponent` | five declarations each; the steps' sentence names them | `b46ee474b3c`, `0ff741706bc` | the cut test on 15 outside feeds; known-at tests on real rows; standard checks; strategies reading them run | steps 1 and 2 render more information |
 | 15 | Four run themes and commands | funding corrected, lending rate, yields, Wikipedia (5 coins) | `97f576621bc`, `87f80cc09ab` | | three launched by the designer at 03:32 |
+| 16 | YieldChangeComponent's maturities inside the class | the lending-rate run's 3 build attempts all failed on this class's standard check: the components step takes a class's source up to the next class, so rewriting LendingRateLevelComponent deleted the module-level constant below it | `978e01af341` | on the run's branch with the third attempt applied: component checks 1 failed before, 177 passed after; here 202 passed; output unchanged | none |
+| 17 | **Proposal, not committed:** the regime engine counts each veto's transforms in its history length | a veto with `standardise` over 90 bars got a history of 4 values and read 0 on every bar (lending run: 133-01 in chop 122 of 122 bars, 0 trades; 133-02's 'rate below its mean' never applied); 2 of 1,068 earlier configs with vetoes do the same | (waits for the designer's or the operator's go: shared engine code) | to give: same files for configs without a history transform in a veto | the 2 old configs and the 2 lending plans change |
 **How to approve (the merge order).** The lines of the night, and what each holds:
 | Branch | Holds | Proof | For the operator |
 |---|---|---|---|
@@ -426,6 +428,21 @@ python3 orchestration/run_brief/helper/run_brief.py --run n1218_lending_rate_run
 python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --python VENV_PYTHON \
     --theme "$(cat runs/night_20261218/themes/yields.theme.txt)" --budget 20 --data-use 2
 ```
+
+## The lending-rate run's two faults (06:45 to 06:56, the designer's request)
+The run stopped after 2 ideas ("no candidate left"). **1. 133-01: 0 trades in every window; 133-02: in position 73 %.**
+Not the feed, the component or the units: the regime engine keeps a detector component's history for its own warm-up
+and the score regimes' transforms, not the vetoes' (`strategies/regime_engine.py`, phase 2). Both plans put
+`standardise` over 90 bars on the rate inside a veto; the engine kept 4 values (measured on both configs), standardise
+needs 22 (or 30) past values and returns 0. So 133-01's veto "below 10" fired on 122 of 122 bars and 133-02's "at or
+above 10" never fired. The plans were right (standardise gives 10 at the rate's mean). Fix proposed (item 17), not
+committed: shared engine code. **2. The wished 'rate against its 90-day mean' was not built in 3 attempts.** Every
+attempt failed on `YieldChangeComponent`'s standard check (NameError `_YIELD_MATURITIES`), not on the builder's class:
+the components step takes a class's source from its line to the next class, and my constant sat between the two
+classes. Fixed (item 16). The same trap holds for older helpers placed under a class (whale constants, 
+`trailing_return_stds`, B's `_list_period`, `other_coins`, `coin_moves`): a rebuild of the class above them would
+delete them; recommended general fix: the builder's class source stops at the first top-level statement that is not
+the class's.
 
 ## After the merge (03:40 to 03:45, then 05:48 on; the usage limit stopped every session from 03:37 to 05:40)
 - **#42, scheduled events on the venue (Kraken's status page)** (`kraken_events.py`, `kraken_events.json`): 46 pages,
