@@ -8,12 +8,11 @@ session E's `night20261218-coins-rules`, merged at `b4194f26507`, no conflict). 
 `a1218_distinct_bets` built: 34 strategies); the final test of several versions (code, tests, resume). **A container
 restart at about 00:13 UTC** stopped stage 4 and the final test (started 00:13:04, its record written, one strategy
 partly run, no result); the final test resumed at 00:15:37 (`--resume`, below), stage 4 restarted at 00:15 (2
-workers). **Running:** stage 4 (`judge_rule.py`, 7 rules x 21 draws, `night_20261218/portfolio_rule/stage4_comparison.json`,
-log `/tmp/claude-0/s/609300344799/scratchpad/stage4.txt`); stage 5 (`final_test.py a1218_today a1218_distinct_bets
---expected ... --resume`, group ICP-CVX-QNT-MANA, record `orchestration/combine/final_tests/final_ICP-CVX-QNT-MANA.json`,
-log `night_20261218/portfolio_rule/final_test_log.txt`; about 3 hours of engine). If stopped again: delete the
-partial `04_backtest/*/final_ICP-CVX-QNT-MANA/backtests/<id>` of the strategy running at the stop (step 4 skips a
-record with one window run), then the same command with `--resume`. **Stopped, to resume after the final test:** the
+workers). **Two more stops:** the usage limit (about 00:30) and a second container restart (before 00:47). At 00:48: the
+final test resumed again (7 of its 39 strategies done; the partial 022-02 record deleted); stage 4 split (the main
+pair first, `today` and `distinct_bets` with 20 draws, `night_20261218/portfolio_rule/stage4_main.json`, log
+`/tmp/claude-0/s/609300344799/scratchpad/stage4_main.txt`; the parts after); the judge now keeps each walk-forward
+step's result (`$PORTFOLIO_RULE_JUDGE_CACHE/steps/`), so the same command rerun continues where it stopped. **Stopped, to resume after the final test:** the
 10 Calmar-only common records (delete the partial `04_backtest/loop20261203b_r02_run/common/backtests/103-01.g1.b2...`
 first; then `common_record.py --register --keys-file night_20261218/portfolio_rule/calmar_only_without_common_record.json
 --shard 1/1 --python /home/user/venv/bin/python`). **Next:** read stage 4; the honest figure of every version

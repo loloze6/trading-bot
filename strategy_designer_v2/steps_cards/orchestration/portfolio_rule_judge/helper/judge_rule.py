@@ -297,6 +297,16 @@ def step(args):
     """Step k: for each rule and each draw of its tie-breaks, the portfolio built on windows 1..k, run on window k+1.
     Returns k, {(rule, draw): (out-of-sample daily returns, the books held)}."""
     k, keys, rules, draws = args
+    done = CACHE / "steps" / (hashlib.md5(json.dumps([k, keys, rules, draws], sort_keys=True).encode()).hexdigest() + ".pkl")
+    if done.exists():                                    # a step already judged with these inputs (a stopped run, rerun)
+        return pickle.load(open(done, "rb"))
+    res = _step(k, keys, rules, draws)
+    done.parent.mkdir(parents=True, exist_ok=True)
+    tmp = done.with_suffix(f".{os.getpid()}.tmp"); pickle.dump(res, open(tmp, "wb")); tmp.replace(done)
+    return res
+
+
+def _step(k, keys, rules, draws):
     W, WJ = frozenset(range(1, k + 1)), frozenset([k + 1])
     cutoff = day_window(keys)[day_window(keys) <= k].index.max()
     need6 = any(not r["admit"].startswith("register") for r in rules.values())
