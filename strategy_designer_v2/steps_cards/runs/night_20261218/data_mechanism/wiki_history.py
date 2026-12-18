@@ -74,12 +74,16 @@ def views(title, agent="user", start="20150701", end="20261216"):
 
 
 def main():
-    out = {}
+    path = HERE / "wiki_history.json"
+    out = json.loads(path.read_text()) if path.exists() else {}   # resumable: a coin done is kept, not fetched again
     for coin in COINS:
+        if coin in out:
+            continue
         base = coin[:-3]
         title, redirects = titles(WIKI[base])
         if title is None:
             out[coin] = {"article": None}
+            path.write_text(json.dumps(out, indent=1))
             continue
         own = views(title)
         total = dict(own)
@@ -104,7 +108,7 @@ def main():
                 "missing_days_after_first": (len(set(_range(days[0], days[-1]))) - len(days))})
         out[coin] = rec
         print(coin, rec, flush=True)
-    (HERE / "wiki_history.json").write_text(json.dumps(out, indent=1))
+        path.write_text(json.dumps(out, indent=1))
 
 
 def _range(a, b):

@@ -1,12 +1,13 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-00:27 UTC. Done: (a) review card `common/extra_series.md` (2059b552f82); (b) live design, card section 5
-(54a64e3f2ba); (c) the list in `common/data_map.md` (08720eedc86), with session D's findings; the designer's
-assignment: D2/D5 fixed with proof (bot suite 1,915 passed, 0 failed), D6 designed (card 4b); (d) funding and trade
-count: history, quality, live source done (this commit). Running: `wiki_history.py` (Wikimedia rate-limits this host:
-slow) and the Wikipedia publication probe (every 15 min to 08:00). Next: (d) #3 Wikipedia views written up; then #4
-Coinbase premium.
+01:00 UTC. Done: (a) review card `common/extra_series.md` (2059b552f82); (b) live design, card section 5
+(54a64e3f2ba); (c) the list in `common/data_map.md` with sessions D's findings (#33 to #41); D2/D5 fixed with proof,
+D6 designed (acda9876572); (d) #1 funding, #2 trade count (with the futures' own count: the trade size does not carry,
+poor on 19 of 19), #4 Coinbase: in `data_map.md` "Each series taken one by one" (this commit). Running:
+`wiki_history.py` (resumable; Wikimedia rate-limits this host), the Wikipedia publication probe (every 15 min), the
+Coinbase live probe (00:59 to 01:06). Next: #3 Wikipedia written up, Coinbase's live source, then #5 Kraken spot trades
+with side (a sample: its buy share against the perpetual's).
 
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -158,3 +159,38 @@ polls. **The live path differs from the price path:** the live bot's candles are
 `live/kraken.py`), while the backtest's count is Kraken **spot**'s: live needs one more call a coin a cycle, to Kraken
 spot's OHLC (public, no key), recorded beside the candles; a futures count would be another market's (the flow
 finding of 2026-12-17: one market's flow does not stand for another's).
+
+**Stopped by the usage limit about 00:30 to 00:45 UTC**: the background jobs died (the Wikipedia history after 8
+coins, the publication probe after 00:29, the Coinbase probe before its start); restarted at 00:48, the Wikipedia fetch
+made resumable (a coin done is kept).
+
+## (d) Series 2, the designer's addition (00:47): the futures' own trade count
+**The question:** the backtest's count is Kraken **spot**'s; the bot trades Kraken **Futures**' perpetual. Does the
+perpetual's own count exist, and does spot's agree with it? **Found:** Kraken Futures analytics `trade-count` and
+`trade-volume` (public, daily and hourly buckets, from each perpetual's opening, 2022-03-23 on 10 of 19 coins).
+**The check, fixed before reading** (the stand-in rule: poor below 0.3 correlation or 60 % same sign;
+`trade_count_venue.py`, `trade_count_venue.json`; 19 portfolio coins, 2022-04 to 2026-11, 1,323 to 1,692 days a coin):
+| Measure | Correlation (19 coins) | Same sign | Poor |
+|---|---|---|---|
+| A. the day's change in log trade count | 0.457 (TRX) to 0.867 (BTC) | 66 to 84 % | **0 of 19** |
+| B. the average trade size against its 30-day base (what `AverageTradeSizeComponent` reads) | 0.002 (NEAR) to 0.255 (BTC) | 51 to 59 % | **19 of 19** |
+The perpetual counts 0.15 (TRX) to 2.17 (CRV) times spot's trades a day. **Reading:** activity moves together on the
+two markets, but who trades (the size of a trade) is each market's own crowd, like the buying against selling of the
+night before. A strategy found on the average trade size is a strategy on **Kraken spot's** crowd; it can trade live
+(spot's count is fetched from Kraken spot's OHLC, measured equal to the archive), but it says nothing about the
+perpetual's crowd, whose own count exists from 2022-03 only (check years).
+
+## (d) Series 4: Coinbase against Kraken (the list's #4; #3 Wikipedia still fetching)
+**History** (`coinbase_history.py`, `coinbase_history.json`): Coinbase Exchange's daily candles, 23 of 24 live coins (no
+TRX), BTC from 2015-07, median coin 2020-12, 0 missing days on every coin.
+**Quality** (rule fixed before: usable when the median gap to Kraken's close is below 0.5 % and fewer than 1 % of days
+are beyond 2 %): **usable on 14 of 18** portfolio coins; BTC (1.2 % of days beyond 2 %), ETH (1.8 %), LTC (2.3 %) fail
+on 2015-2017's large gaps between venues, INJ (1.3 %); median gap 0.075 % (XRP 0.027 % to CRV 0.13 %), shrinking each
+year (BTC 0.39 % in 2017, 0.02 % in 2024). Point in time: a past month fetched twice a minute apart: 31 of 31 days equal.
+**Reading:** against Kraken (another US venue) the "premium" is mostly below a round trip's cost; its large moves are
+the only part a strategy could use. Live: the 01:00 probe (below).
+
+**Session D's new candidates placed in the list** (#34 to #41 in `data_map.md`): the venue's market history (every
+execution, 2022-03), Binance's listing announcements (2017-10), Upbit's won premium, Bitfinex's margin positions (another
+market's positioning: poor against Kraken's, D), Bitfinex's dollar lending rate (2016-07), CFTC's CME positions (2018,
+weekly), GDELT news (2015), raw blocks for 5 coins.
