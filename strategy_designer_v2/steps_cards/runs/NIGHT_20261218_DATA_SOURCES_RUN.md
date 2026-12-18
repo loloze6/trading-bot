@@ -11,7 +11,9 @@ futures could read, each source really checked, so that the next data work goes 
 - **Done also:** stage 3's two measures (Gate funding: poor on 12 of 19; Binance perpetual flow: poor on 17 of 19).
 - **Done also:** stage 4, the table and the recommendations (first version).
 - **Done also:** the mid-night table sent to "@parent" (00:16); Bitfinex positions measured against Kraken's (poor on 12 of 12).
-- **Next:** deeper checks where a choice depends on them (Coin Metrics revisions; Kraken spot flow against the perpetual's; Blockchair throughput).
+- **Done also:** Deribit funding measured (good on BTC, ETH, from 2019-04-30); Binance announcements sampled (item 5); Coin Metrics snapshot 1 at 01:05.
+- **Running (background, scratch caches):** Kraken spot flow against the perpetual's (4 coins, 61 days); Bitfinex basis and OI change against Kraken's (the cross-venue rule's test).
+- **Next:** Coin Metrics snapshot 2 after 07:00 and the comparison; the answer to "@parent"'s question (what tells in advance whether a series carries across venues); the final table and message at 09:00.
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -250,6 +252,27 @@ same rule):
 Deribit's BTC and ETH funding is public from **2019-04-30** (both, bisection), against 2020-01 for Binance's archive:
 **it extends the funding stand-in of BTC and ETH by 8 months into the choose years**, as good as Binance's.
 
+**5. Binance's listing and delisting announcements, sampled (asked by "@parent", 00:47)** (fetched 00:50 to 00:55;
+lists in the session's scratch, not committed):
+- The lists: `catalogId=48` (new listings) has **2,322** articles, `catalogId=161` (delistings) **455**, each with an
+  `id`, a `code` and a title, newest first, 50 a page (all pages fetched: 47 and 10 calls).
+- The detail call (`.../cms/article/detail/query?articleCode=<code>`) gives `publishDate`: **a Unix time in
+  milliseconds, UTC**, and `lastUpdateTime` (empty on the 18 sampled: no later edit recorded). The body holds the
+  trading start when the article states one (e.g. LDO: "2022-05-09 11:00 (UTC)").
+- The sample: the oldest listing article of each of 17 non-final coins whose name is in a title (one delisting:
+  CRV's coin-margined perpetual, published 2022-06-23 03:00, delisting on 2022-06-30 09:00: **7 days ahead**).
+- **Is the publish time the time it became known?** Checked against each coin's first hourly bar on Binance spot
+  (Binance's archive): the announcement comes **0 to 25 hours before trading** (hours ahead: XRP -0.9, TRX 0.3, AVAX
+  0.4, NEAR 1.6, GRT 2.2, LDO 4.0, DOGE 4.8, FIL 5.8, DOT 9.5, ADA 11.6, ATOM 19.3, ALGO 21.4, CRV 25.5; LDO's stated
+  start 11:00 = its first bar). Never days later, so the stamp is not a later re-dating; "Binance Lists X" titles
+  (2017) are published as trading opens (XRP's first bar starts the hour before its publish minute).
+- **What it means:** a listing is known a few hours ahead (for hourly bars: usable after the publish time; for daily
+  bars: mostly the same day as trading); a delisting is known about a week ahead. Binance's listings matter for every
+  venue's price, not only Binance's. A strategy reads an event from its `publishDate` on, never from the trading
+  start.
+- Live: the same list, polled; the `www.binance.com` host answers from here (Binance's API host refuses: 451); from
+  the live host, unknown.
+
 ## Stage 4. The result (2026-12-18 00:20 UTC; extended below if later checks change it)
 
 ### One table: the free sources checked tonight (and the night before's, where they stay the first choice)
@@ -289,7 +312,7 @@ Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **
 | GDELT 2.0 | sentiment and news | world news, themes, tone | | 2015-02 | **yes** | 15 min | yes | free; query API one call / 5 s | | yes | L (file list) |
 | Wikipedia page views | sentiment | attention | 21 | 2015-07 | yes | daily | next day | free | | yes | the map |
 | FRED | macro | S&P 500, VIX, dollar, rates, won rate | market-wide | decades (S&P 10 years) | yes | daily | next day | free | | yes (closes) | the map (in use) |
-| **Binance announcements** (www host) | calendar events | listings (2,322 articles) and delistings, each with its publication time | | **2017-10** | **yes** | event | yes | free | | yes (publish time kept) | S |
+| **Binance announcements** (www host) | calendar events | listings (2,322 articles) and delistings (455), each with its publication time (ms, UTC) | | **2017-10** | **yes** | event | yes (poll) | free | | yes: 0 to 25 h before the first trade on 13 sampled listings; delistings 7 days ahead | S |
 | Federal Reserve | calendar events | FOMC meeting dates | | decades | yes | | | free | | yes | L |
 | Santiment (no key) | sentiment, on-chain | social volume etc. | | the last 12 months minus 30 days | no | | | key for more | | | S (its limits) |
 | Glassnode, CryptoQuant, Coinglass, Coinalyze, CryptoCompare, Messari, LunarCrush, CryptoPanic | all kinds | | | | | | | **key or payment** | | | X / L |
