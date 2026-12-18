@@ -348,3 +348,73 @@ leaks), the dollar and the Nasdaq should be read from their vintages; their size
   without a trade. **The premium is the same on every coin** (median by year within 0.2 point across coins: 2017 about
   3 %, 2020 about -0.5 %, 2021 about 3.3 %, 2026 0.3 %): the won market's premium, one market-wide value. The 35 to 37
   days beyond 20 % are 2017-2018's boom (real). Usable as a market-wide series; moved to that group of the list.
+
+## The merge with session B's line (02:50 to 03:35; the designer's request of 02:46)
+**Branch `night20261218-data-on-market-raw`**, created from this branch's head (`64709989813`), session B's
+`night20261218-market-raw` merged at **`80ec93e0825`** (B still adds its live steps: a later merge of its tip will be
+small). This branch (`night20261218-data-mechanism`) stays as it is, approvable apart. Merge base: session 3's head
+`762984d5b46`.
+
+**What each side changed, and how they were combined** (14 files in conflict, `data_manager.py` merged without one):
+| File | B (the run's other coins; the review's D1, D3, D4, D7) | C (the outside series; D2/D5; the data sides) | Combined |
+|---|---|---|---|
+| `data/data_manager.py` | `register_feed(scope=)`, `_premerge_aux_feeds` falls back to another symbol's rows only for a feed not declared per coin (D1); D7: a 'none' feed after its last row is empty; the per-bar join of several columns at once; the commit mark once per process | `accrue_on_grid` (a rate in force for its source's own period, then empty: D2/D5); agg `'accrue'` accepted | both, untouched (no overlapping lines) |
+| `data/feed_registry.py` | the market's three feeds removed; the family `other_coins`; `FEED_SCOPE` | the outside feeds (taker, perpetual, S&P/VIX, DVOL, trade count); funding `accrue` and fill `none` | B's structure + C's feeds; **each of C's feeds given its scope** (taker, perpetual, trade count: per coin; S&P, VIX, DVOL: market-wide) |
+| `core/backtester.py` | families registered column by column, with `scope` | a feed fetched from outside read from its file only (`outside_source`) | B's loop + C's file-only rule after the fetcher's creation |
+| `backtest/run_protocol.py` | the protocol's `coin_list` | `model_funding` (funding as a cost, off) | both |
+| `data/fetchers/__init__.py`, `market_fetcher.py` | `OtherCoinsFetcher`; `MarketFetcher` deleted | C's fetchers | both; `market_fetcher.py` deleted |
+| `data/fetchers/other_coins_fetcher.py` | new | | **`outside_source = False` added** (found by the merge's tests: C's rule would have read B's computed feed from a file that does not exist) |
+| `strategies/strategy_components.py` | market components rewritten on the raw columns, 2 new, `_market_period` renamed `_list_period` | 8 components of the outside series, `FundingRateComponent(period)` | B's file + C's `FundingRateComponent` + C's 8 classes appended, using `_list_period` (the same rule) |
+| tests (`component_harness.py`, `test_aux_feed_localstorage_flag.py`, `test_whale_footprint_fetcher.py`, `test_funding_feed_local_read.py`) | other coins | outside feeds | both; the market's names removed; registry counts updated |
+| cards (`data_available.md`, `target_box.py`, `component_catalogue.md`, `idea_category_components.csv`, `components/INDEX.md`) | other coins rows | outside feeds rows | both; the market's three columns' rows removed |
+**Two pre-existing tests read D7's rule** (they fail on B's own head too: 4 failed, 1,882 passed in a worktree of
+`80ec93e0825`): `test_aux_feed_agg_last_resample` now declares the level it means (`carry_forward`);
+`test_aux_feed_fill::test_the_existing_on_off_components_are_unchanged` compares the two fills up to the last reading.
+**The review's xfails:** D1, D3, D4 now pass, unmarked, on B's mechanism (a feed's declared scope;
+`write_bars_csv(full_precision=)`; `feed_data_sha256` in the manifest's `feeds.data`): the tests were written against
+the defect, B's fixes take another form; they now read B's form.
+
+**Then, on the merged branch:**
+- **Feed entries for the data sides:** `bitfinex_usd_lending` (market-wide; window 0, last, carry forward, delay 0:
+  stamped at its day's end), `us_10y_yield`, `us_2y_yield` (moved into `MacroFetcher.SERIES`; market-wide; stamped
+  when FRED publishes), `wiki_views` (per coin, 8 coins; stamped at the end of the next day). The cut test now covers
+  15 outside feeds (all pass); a known-at test on real rows (the lending rate's day D - 1 and Wikipedia's D - 2 read by
+  the daily bar of D, 80+ days each).
+- **Two components** (the components step's standards: catalogue rows, 201 classes; classing rows; build records;
+  specs; standard checks passed): `LendingRateLevelComponent` (mean rate over `period`, percent a year: 3.6 / 11.0 /
+  31.4 at the 5th / 50th / 95th percentile), `YieldChangeComponent` (`maturity` 2y, 10y or the curve 10y-2y; change
+  over `period` in points). A strategy reading each runs through step 4's call (`reads_new_feeds.json`: BTC and ETH,
+  2021-01 and 2024-05, a value on every bar, 16 to 66 trades).
+- **What steps 1 and 2 then say a strategy reads** (`{{DATA_PROVIDED}}`, rendered by `target_box`): "... derivatives:
+  ... its funding paid over each bar ..., and bitcoin's options-implied volatility (DVOL) ...; and the price of
+  leverage: the rate traders pay on Bitfinex to borrow dollars for 30 days to trade on margin, at each day's end, for
+  every coin; sentiment and news: the market's mood: the Fear and Greed index ...; the attention a coin gets: the views
+  of its Wikipedia article each day, read two days after (8 coins: BTC, ETH, LTC, DOGE, XRP, BCH, FIL, ALGO); macro and
+  other markets: the other coins of the run's own list ...; the S&P 500, the VIX and the US 10-year and 2-year yields
+  at each day's close, read the next trading day; ...". Provided: price, volume, trades and the order book,
+  derivatives, sentiment and news, macro and other markets, calendar.
+- **D6 is still not built** (designed, `extra_series.md` 4b).
+
+**The proofs on the merged code:**
+| Against | Case | Result |
+|---|---|---|
+| B's head `80ec93e0825` | 4 v8 strategies reading nothing x 2 windows; B's other-coins strategy (BTC, a list of 12, 2 windows) | **same files** (12 or 13 a case; only run ids, times, commit mark apart) (`proof_merge_against_B.json`) |
+| C's head `64709989813` | the same 4 v8 strategies | **same files** (`proof_merge_against_C.json`) |
+| C's head | a funding strategy, BTC, 1d and 1h, 2021-01 and 2026-01 | trades, metrics, forecasts identical; `bars.csv` differs only in the funding column, now full precision (rounded to 6 decimals it equals C's on every bar): D3; the manifest gains `feeds.data` (the file and its rows' hash): D4 |
+**Suites:**
+| Suite | C's head | B's head | Merged |
+|---|---|---|---|
+| the bot (`-n 4`) | 1,928 passed, 0 failed, 3 xfailed | 1,882 passed, **4 failed** (D7 against 4 pre-existing tests) | **1,959 passed, 0 failed**, 16 skipped |
+| the cards | 657 passed, 6 failed (pre-existing) | (B's record: 651 passed with `--ignore` runs, the same 6) | 656 passed, the same 6 failed, the same 2 collection errors |
+The live tests are in the bot's suite (`test_live_portfolio`, `test_live_other_coins`): passed.
+
+**Run commands for the designer** (from `strategy_designer_v2/steps_cards`, on branch `night20261218-data-on-market-raw`;
+themes in `runs/night_20261218/themes/`):
+```
+python3 orchestration/run_brief/helper/run_brief.py --run n1218_funding_corrected_run --python VENV_PYTHON \
+    --theme "$(cat runs/night_20261218/themes/funding_corrected.theme.txt)" --budget 20 --data-use 2
+python3 orchestration/run_brief/helper/run_brief.py --run n1218_lending_rate_run --python VENV_PYTHON \
+    --theme "$(cat runs/night_20261218/themes/lending_rate.theme.txt)" --budget 20 --data-use 2
+python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --python VENV_PYTHON \
+    --theme "$(cat runs/night_20261218/themes/yields.theme.txt)" --budget 20 --data-use 2
+```
