@@ -1,0 +1,408 @@
+{
+ "warmup_days": 475,
+ "groups": {
+  "ICP,CVX,QNT,MANA": {
+   "ICP": {
+    "1d": {
+     "rows": 1715,
+     "first": "2022-03-18,18.99,18",
+     "last": "2026-11-26,2.011,2.",
+     "source": [
+      "Kraken OHLCVT archive ICPUSD_1440.csv (tools/ingest_kraken_archive.py)",
+      "Kraken public OHLC API (tools/extend_kraken_daily.py)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 40687,
+     "first": "2022-03-18 15:00:00",
+     "last": "2026-11-17 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive ICPUSD_60.csv (tools/ingest_kraken_archive.py)",
+      "Kraken OHLCVT archive 2026Q1 (tools/extend_kraken_hourly.py)",
+      "Kraken OHLCVT archive 2026Q2 (tools/extend_kraken_hourly.py)",
+      "Kraken OHLCVT archive 2026Q3 (tools/extend_kraken_hourly.py)",
+      "Kraken public trades, made into hourly bars (tools/extend_kraken_hourly.py)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 10230,
+     "first": "2022-03-18 12:00:00",
+     "last": "2026-11-17 20:00:00",
+     "source": [
+      "derived from kraken_ICPUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "CVX": {
+    "1d": {
+     "rows": 1800,
+     "first": "2021-12-23 00:00:00",
+     "last": "2026-11-26 00:00:00",
+     "source": [
+      "Binance spot CVXUSDT klines (data.binance.vision)"
+     ],
+     "windows_used": 10,
+     "first_window": "2023-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 43185,
+     "first": "2021-12-23 14:00:00",
+     "last": "2026-11-26 23:00:00",
+     "source": [
+      "Binance spot CVXUSDT klines (data.binance.vision)"
+     ],
+     "windows_used": 10,
+     "first_window": "2023-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 10797,
+     "first": "2021-12-23 12:00:00",
+     "last": "2026-11-26 20:00:00",
+     "source": [
+      "derived from kraken_CVXUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 10,
+     "first_window": "2023-05",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "QNT": {
+    "1d": {
+     "rows": 1704,
+     "first": "2022-03-29,164.99,1",
+     "last": "2026-11-26,144.8,15",
+     "source": [
+      "Kraken OHLCVT archive QNTUSD_1440.csv (tools/ingest_kraken_archive.py)",
+      "Kraken public OHLC API (tools/extend_kraken_daily.py)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 40159,
+     "first": "2022-03-29 15:00:00",
+     "last": "2026-11-17 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive QNTUSD_60.csv (tools/ingest_kraken_archive.py)",
+      "Kraken OHLCVT archive 2026Q1 (tools/extend_kraken_hourly.py)",
+      "Kraken OHLCVT archive 2026Q2 (tools/extend_kraken_hourly.py)",
+      "Kraken OHLCVT archive 2026Q3 (tools/extend_kraken_hourly.py)",
+      "Kraken public trades, made into hourly bars (tools/extend_kraken_hourly.py)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 10159,
+     "first": "2022-03-29 12:00:00",
+     "last": "2026-11-17 20:00:00",
+     "source": [
+      "derived from kraken_QNTUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "MANA": {
+    "1d": {
+     "rows": 2304,
+     "first": "2020-08-06 00:00:00",
+     "last": "2026-11-26 00:00:00",
+     "source": [
+      "Binance spot MANAUSDT klines (data.binance.vision)"
+     ],
+     "windows_used": 14,
+     "first_window": "2022-01",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 55267,
+     "first": "2020-08-06 10:00:00",
+     "last": "2026-11-26 23:00:00",
+     "source": [
+      "Binance spot MANAUSDT klines (data.binance.vision)"
+     ],
+     "windows_used": 14,
+     "first_window": "2022-01",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 13822,
+     "first": "2020-08-06 08:00:00",
+     "last": "2026-11-26 20:00:00",
+     "source": [
+      "derived from kraken_MANAUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 14,
+     "first_window": "2022-01",
+     "longest_hole_days_in_used_windows": 0
+    }
+   }
+  },
+  "XLM,SOL,DASH,UNI,LINK,FET,SHIB": {
+   "XLM": {
+    "1d": {
+     "rows": 3419,
+     "first": "2017-01-17,0.002251",
+     "last": "2026-11-25,0.124054",
+     "source": [
+      "Kraken OHLCVT archive XLMUSD_1440.csv (tools/ingest_kraken_archive.py)",
+      "Kraken public OHLC API (tools/extend_kraken_daily.py)"
+     ],
+     "windows_used": 23,
+     "first_window": "2019-01",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 72202,
+     "first": "2017-01-17 20:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive XLMUSD_60.csv (tools/ingest_kraken_archive.py)"
+     ],
+     "windows_used": 20,
+     "first_window": "2019-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 18349,
+     "first": "2017-01-17 20:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_XLMUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 21,
+     "first_window": "2019-01",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "SOL": {
+    "1d": {
+     "rows": 1980,
+     "first": "2021-06-17,40.23,40",
+     "last": "2026-11-17,71.52,75",
+     "source": [
+      "Kraken OHLCVT archive, the pair's whole history to 2025-12-31, then the Kraken public OHLC"
+     ],
+     "windows_used": 11,
+     "first_window": "2023-01",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 39743,
+     "first": "2021-06-17 15:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive, the pair's whole history to 2025-12-31 (recorded from the file, 202"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-01",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 9942,
+     "first": "2021-06-17 12:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_SOLUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-01",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "DASH": {
+    "1d": {
+     "rows": 3514,
+     "first": "2017-04-12,66.85,79",
+     "last": "2026-11-25,34.509,3",
+     "source": [
+      "Kraken OHLCVT archive DASHUSD_1440.csv (tools/ingest_kraken_archive.py)",
+      "Kraken public OHLC API (tools/extend_kraken_daily.py)"
+     ],
+     "windows_used": 24,
+     "first_window": "2018-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 72082,
+     "first": "2017-04-12 17:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive DASHUSD_60.csv (tools/ingest_kraken_archive.py)"
+     ],
+     "windows_used": 22,
+     "first_window": "2018-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 19082,
+     "first": "2017-04-12 16:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_DASHUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 22,
+     "first_window": "2018-09",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "UNI": {
+    "1d": {
+     "rows": 2225,
+     "first": "2020-10-15,3.21,3.7",
+     "last": "2026-11-17,5.1611,5",
+     "source": [
+      "Kraken OHLCVT archive, the pair's whole history to 2025-12-31, then the Kraken public OHLC"
+     ],
+     "windows_used": 13,
+     "first_window": "2022-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 45507,
+     "first": "2020-10-15 13:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive, the pair's whole history to 2025-12-31 (recorded from the file, 202"
+     ],
+     "windows_used": 11,
+     "first_window": "2022-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 11418,
+     "first": "2020-10-15 12:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_UNIUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 11,
+     "first_window": "2022-05",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "LINK": {
+    "1d": {
+     "rows": 2611,
+     "first": "2019-09-25,1.9,2.09",
+     "last": "2026-11-17,9.13539,",
+     "source": [
+      "Kraken OHLCVT archive, the pair's whole history to 2025-12-31, then the Kraken public OHLC"
+     ],
+     "windows_used": 16,
+     "first_window": "2021-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 54430,
+     "first": "2019-09-25 14:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive, the pair's whole history to 2025-12-31 (recorded from the file, 202"
+     ],
+     "windows_used": 14,
+     "first_window": "2021-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 13730,
+     "first": "2019-09-25 12:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_LINKUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 14,
+     "first_window": "2021-05",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "FET": {
+    "1d": {
+     "rows": 1665,
+     "first": "2022-05-06,1.0,1.0,",
+     "last": "2026-11-25,0.1065,0",
+     "source": [
+      "Kraken OHLCVT archive FETUSD_1440.csv (tools/ingest_kraken_archive.py)",
+      "Kraken public OHLC API (tools/extend_kraken_daily.py)"
+     ],
+     "windows_used": 9,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 30466,
+     "first": "2022-05-06 14:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive FETUSD_60.csv (tools/ingest_kraken_archive.py)"
+     ],
+     "windows_used": 6,
+     "first_window": "2024-01",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 7981,
+     "first": "2022-05-06 12:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_FETUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 7,
+     "first_window": "2023-09",
+     "longest_hole_days_in_used_windows": 0
+    }
+   },
+   "SHIB": {
+    "1d": {
+     "rows": 1822,
+     "first": "2021-11-30,4.933e-0",
+     "last": "2026-11-25,3.535e-0",
+     "source": [
+      "Kraken OHLCVT archive SHIBUSD_1440.csv (tools/ingest_kraken_archive.py)",
+      "Kraken public OHLC API (tools/extend_kraken_daily.py)"
+     ],
+     "windows_used": 10,
+     "first_window": "2023-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "1h": {
+     "rows": 35791,
+     "first": "2021-11-30 15:00:00",
+     "last": "2025-12-31 23:00:00",
+     "source": [
+      "Kraken OHLCVT archive SHIBUSD_60.csv (tools/ingest_kraken_archive.py)"
+     ],
+     "windows_used": 8,
+     "first_window": "2023-05",
+     "longest_hole_days_in_used_windows": 0
+    },
+    "4h": {
+     "rows": 8952,
+     "first": "2021-11-30 12:00:00",
+     "last": "2025-12-31 20:00:00",
+     "source": [
+      "derived from kraken_SHIBUSD_1h.csv by tools/derive_kraken_bars.py (4-hour UTC blocks)"
+     ],
+     "windows_used": 8,
+     "first_window": "2023-05",
+     "longest_hole_days_in_used_windows": 0
+    }
+   }
+  }
+ }
+}

@@ -11,25 +11,59 @@ DATA = STEPS.parents[1] / "trading-bot" / "local_data"
 WINDOWS = STEPS / "04_backtest" / "windows" / "research_2016.json"
 BT = STEPS.parents[1] / "trading-bot" / "backtest"   # the backtest wrapper (read only: its warm-up is asked, never changed)
 
-# coins.md, the draw of 2026-11-26 (seed 20261126): categories in the table's order
+# coins.md, the universe and the categories at the draw of 2026-12-18 (the 32 coins of 2026-11-26 and the 7 that
+# entered by the rule of 2026-11-28: APT, ICP, CVX, JASMY, QNT, BAT, MANA): categories in the table's order
 CATEGORIES = {
     "payments": ["BTC", "LTC", "XRP", "XLM", "BCH"],
-    "platforms": ["ETH", "ADA", "ATOM", "ALGO", "TRX", "DOT", "SOL", "AVAX", "NEAR", "SUI"],
+    "platforms": ["ETH", "ADA", "ATOM", "ALGO", "TRX", "DOT", "SOL", "AVAX", "NEAR", "SUI", "APT", "ICP"],
     "privacy": ["ZEC", "XMR", "DASH"],
-    "finance": ["CRV", "UNI", "AAVE", "INJ", "LDO", "ONDO"],
-    "infrastructure": ["LINK", "FIL", "GRT"],
+    "finance": ["CRV", "UNI", "AAVE", "INJ", "LDO", "ONDO", "CVX"],
+    "infrastructure": ["LINK", "FIL", "GRT", "JASMY", "QNT"],
     "ai": ["FET", "TAO"],
     "meme": ["DOGE", "SHIB", "PEPE"],
+    "applications": ["BAT", "MANA"],
 }
-FINAL = ["XLM", "SOL", "DASH", "UNI", "LINK", "FET", "SHIB"]
+# coins.md, the draw of 2026-12-18 (seed 20261218), in the categories' order. The draw of 2026-11-26 (seed 20261126:
+# XLM, SOL, DASH, UNI, LINK, FET, SHIB), used by v8's final test (2026-12-02), joined the portfolio group.
+FINAL = ["ICP", "CVX", "QNT", "MANA"]
+DRAWS = {   # coins.md, "The final draw": each draw's seed and the coins eligible in each category (sorted by name)
+    20261126: {"payments": ["BCH", "BTC", "LTC", "XLM", "XRP"],
+               "platforms": ["ADA", "ALGO", "ATOM", "AVAX", "DOT", "ETH", "NEAR", "SOL", "TRX"],
+               "privacy": ["DASH", "XMR", "ZEC"], "finance": ["AAVE", "CRV", "INJ", "LDO", "UNI"],
+               "infrastructure": ["FIL", "GRT", "LINK"], "ai": ["FET"], "meme": ["DOGE", "SHIB"]},
+    20261218: {"payments": [], "platforms": ["APT", "ICP"], "privacy": [], "finance": ["CVX"],
+               "infrastructure": ["JASMY", "QNT"], "ai": [], "meme": [], "applications": ["BAT", "MANA"]},
+}
 LISTING_DAYS = 90          # data_use.md: a coin's first 90 days are never used
 RESEARCH_SIZE = 12         # data_use.md, 1.2: coins per research run (8 until 2026-11-28; runs/B15_RUN.md)
 DRAW_SHARE = 0.5           # data_use.md, 1.3: a research coin can be tested on at least this share of the check half's windows
 
 
+def final_draw(seed, eligible):
+    """coins.md, "The final draw": one coin per category that has an eligible coin, random.Random(seed), the categories
+    in the table's order, each category's eligible coins sorted by name, one choice each (a category with no eligible
+    coin is skipped: no draw is made for it)."""
+    rng = random.Random(seed)
+    return [rng.choice(sorted(v)) for v in eligible.values() if v]
+
+
 def portfolio_group():
     """Every universe coin not in the final group, in the categories' order."""
     return [c for v in CATEGORIES.values() for c in v if c not in FINAL]
+
+
+# The coins every candidate's common record covers (step 9, data_use.md): the portfolio group of the draw of 2026-11-26.
+# The 10 coins that joined the portfolio group at the draw of 2026-12-18 (XLM, SOL, DASH, UNI, LINK, FET, SHIB, APT,
+# JASMY, BAT) enter it when every candidate's record is extended to them (coins.md, Open 3: the operator's choice);
+# until then step 9, the forward record and the readers of the common records keep these 25, so a new candidate's
+# record and the earlier ones cover the same coins.
+RECORDED = ["BTC", "LTC", "XRP", "BCH", "ETH", "ADA", "ATOM", "ALGO", "TRX", "DOT", "AVAX", "NEAR", "SUI", "ZEC", "XMR",
+            "CRV", "AAVE", "INJ", "LDO", "ONDO", "FIL", "GRT", "TAO", "DOGE", "PEPE"]
+
+
+def common_record_coins():
+    """The coins of the common records (RECORDED), in the categories' order; never a final coin."""
+    return [c for v in CATEGORIES.values() for c in v if c in RECORDED and c not in FINAL]
 
 
 def research_draw(run_name, drawable):

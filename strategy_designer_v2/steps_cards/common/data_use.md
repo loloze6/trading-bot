@@ -30,14 +30,15 @@ coins were picked for their long history; the new years were looked at when port
 
 **1.1 The universe:** every coin that trades against USD on Kraken with at least 3 years of daily data and a median
 daily traded value of at least 100,000 USD over the last 12 months, listed with its category in `common/coins.md`
-(the rules, the categories and the final draw of 2026-11-26; fixed until the next final draw). On 2026-11-26: 32
-coins; final group XLM, SOL, DASH, UNI, LINK, FET, SHIB; portfolio group the other 25. The 39 coins with files (19 earlier, 20 fetched on 2026-11-26, `runs/DATA_COINS_RUN.md`) and their
+(the rules, the categories and the final draws; fixed until the next final draw). On 2026-11-26: 32
+coins; final group XLM, SOL, DASH, UNI, LINK, FET, SHIB; portfolio group the other 25. **On 2026-12-18 (the second
+draw, after v8's final test): 39 coins; final group ICP, CVX, QNT, MANA; portfolio group the other 35.** The 39 coins with files (19 earlier, 20 fetched on 2026-11-26, `runs/DATA_COINS_RUN.md`) and their
 categories are listed there.
 
 **1.2 Three groups, with three roles:**
 | Group | Role | How it is chosen | When it changes |
 |---|---|---|---|
-| **Final** | the one confirmation before live | one coin per category, drawn at random among the category's coins with at least 4 years of data; the seed is written in `common/coins.md` | only after it has been used (rule 6): a new draw, the used coins join the portfolio group |
+| **Final** | the one confirmation before live | one coin per category, drawn at random among the category's coins that are in no group yet (no research step and no final test has read them) and have at least 4 years of data; the seed is written in `common/coins.md` before the draw | only after it has been used (rule 6): a new draw, the used coins join the portfolio group |
 | **Portfolio** | every candidate's common record; building and adjusting the portfolio | every coin not in the final group | when the final group changes |
 | **Research, for one run** | finding and checking strategies | 12 coins drawn at random among the **drawable** coins of the portfolio group (1.3): one in each category that has a drawable coin, the rest among all the remaining drawable coins; the seed is the run's name | at the start of every run, written in the run's `data_use.json`; a run already started keeps its coins |
 
