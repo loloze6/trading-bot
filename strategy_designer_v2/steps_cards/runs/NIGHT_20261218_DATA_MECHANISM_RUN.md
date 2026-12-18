@@ -1,13 +1,27 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-01:00 UTC. Done: (a) review card `common/extra_series.md` (2059b552f82); (b) live design, card section 5
-(54a64e3f2ba); (c) the list in `common/data_map.md` with sessions D's findings (#33 to #41); D2/D5 fixed with proof,
-D6 designed (acda9876572); (d) #1 funding, #2 trade count (with the futures' own count: the trade size does not carry,
-poor on 19 of 19), #4 Coinbase: in `data_map.md` "Each series taken one by one" (this commit). Running:
-`wiki_history.py` (resumable; Wikimedia rate-limits this host), the Wikipedia publication probe (every 15 min), the
-Coinbase live probe (00:59 to 01:06). Next: #3 Wikipedia written up, Coinbase's live source, then #5 Kraken spot trades
-with side (a sample: its buy share against the perpetual's).
+01:35 UTC. Done: (a) review card (2059b552f82); (b) live design (54a64e3f2ba); (c) the list with sessions D's findings;
+D2/D5 fixed with proof, D6 designed (acda9876572); (d) one by one: #1 funding, #2 trade count (and the futures' own),
+#3 Wikipedia, #4 Coinbase, #5 spot flow (sampled), #6 the perpetual's day, #7 to #10 (listed), #11 FRED, #12 FOMC,
+#13 blockchain.com, #14 S&P/VIX, #15 stablecoins, #16 Fear and Greed, #18 DVOL, #38 Bitfinex lending, #39 CFTC; the
+approval list above. Running: the Wikipedia publication probe (to 08:00). Next: #36 Upbit, #35 Binance announcements,
+#34 the venue's market history; final report to "@parent" at 09:00.
+
+## For the operator's approval (separate items; each with its commit, proof and risk)
+| # | Item | What it is | Commits | Proof | Risk |
+|---|---|---|---|---|---|
+| 1 | The review card | `common/extra_series.md`: how the bot takes a series that is not its coin's bars (12 elements, each tested), the defects D1 to D7, the live design (section 5), D6's design (4b) | `2059b552f82`, `54a64e3f2ba`, `acda9876572` | each claim tested on real files (`mechanism_checks.json`) | none: a card |
+| 2 | The review's tests | `trading-bot/tests/test_extra_series_review.py`: the point-in-time cut test for every feed read from outside (11 of 11 pass), the four declarations, D1, D3, D4 as strict xfails (they pass when session B fixes them) | `2059b552f82`, `acda9876572` | 11 passed, 3 xfailed | none: tests only |
+| 3 | **Funding: a row is in force for its source's own period, then empty** (D2, D5) | `data_manager.accrue_on_grid`; `FEED_FILL['funding_rate']` 'none'; 3 tests updated with the reason | `acda9876572` | strategies not reading funding: same files (4 x 2 windows); 1,006,522 of 1,006,581 hourly values equal (59: Kraken's missing hours, now empty); stand-in years identical; bot suite 1,915 passed, 0 failed | a funding strategy changes where Kraken skipped an hour (it holds there) and on the last day of each daily window on the stand-in (before: undercounted by up to 7 of 24 hours) |
+| 4 | D6's design (option 1) | a daily series readable on hourly bars, from its known-at time; daily bars unchanged | (design only) | | to build on session B's line |
+| 5 | The list and each series one by one | `common/data_map.md`: one rule, 41 rows; history, quality, live for #1 to #18, #38, #39 | `08720eedc86` to this commit | scripts and their outputs in `runs/night_20261218/data_mechanism/` | none: a card |
+| 6 | Keep Kraken's funding file current on the host | the capture tool daily (the night before's improvement 4): **now a condition of live funding**: v8's longest warm-up (962 days) is longer than Kraken's rolling year | (proposal) | Kraken's API now starts 2025-12-17 09:00; the file keeps 7 more days | none until built |
+| 7 | The trade count is Kraken spot's crowd | a strategy on the average trade size reads spot's count; live needs one Kraken spot call a coin a cycle (the live candles are the futures', without count) | (finding) | spot's trade size against the perpetual's: 0.00 to 0.26 (poor 19 of 19); spot's archive against spot's live API: within 1 % on 370 of 370 days | a decision: keep the spot count (tradable, another market's crowd) or wait for the perpetual's own (2022-03 on) |
+| 8 | The operator's bulk Kraken funding export | would replace 2,940 to 4,074 stand-in rows a coin (each coin's Kraken listing to 2025-12-10); never 2020-2021 | (proposal) | | none |
+| 9 | A month from now | re-check the stablecoins' history against tonight's saved vintage (revision) | (proposal) | | none |
+**Not usable, measured tonight:** Kraken spot's flow for our market (poor 3 of 4); blockchain.com live (10 days late).
+**For session B (via the designer):** D1, D3, D4, D7, D6's build, the live path's four additions (card section 5).
 
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
