@@ -349,6 +349,12 @@ interest change carries on 0 of 7 (as predicted): each venue's positions open an
 random hours each, BTC 0.35, ETH 0.20, XRP 0.11, ADA 0.00, and the average trade size, poor on 19 of 19, while the
 level of activity agrees, 0.46 to 0.87; "@parent", 01:17. Its script was removed.)
 
+**7. How fresh Binance's archive is (the live question for every Binance stand-in; checked 01:30 UTC)**: the daily
+files of 2026-12-17 were not there yet (404: spot and perpetual bars, perpetual metrics); those of 2026-12-16 were
+stamped `Last-Modified: 17 Dec 2026 09:48 GMT`, **about 10 hours after the day ended**. The funding archive is
+**monthly only** (no daily funding folder; November's file stamped 1 Dec 08:09). So a Binance stand-in serves history
+only; live, the bot reads the venue's own series (Kraken), or Binance's API from the live host (refused here, 451).
+
 ### The general rule: what tells in advance whether a series carries across venues (asked by "@parent")
 **A series carries from one venue to another when a trader earns money if the two venues disagree on it; it does
 not when it counts what one venue's own participants do or hold.** Arbitrage ties the first kind together; nothing
