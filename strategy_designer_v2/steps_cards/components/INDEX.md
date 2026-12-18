@@ -348,3 +348,5 @@ night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinA
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinsMovingTogetherComponent | built: CoinsMovingTogetherComponent {"period": 20}
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinBehindLeadersComponent | built: CoinBehindLeadersComponent {"period": 20}
+n1218_reask_run | 133-03_bottom-rank-in-rally-rises_1d | three-day return rank among coins | cannot build: no answer passed the checks after 3 attempts
+n1218_reask_run | 133-03_bottom-rank-in-rally-rises_1d | share of coins up over the period | built: CoinsMovingTogetherComponent {"form": "share", "horizon": "period", "period": 20}
