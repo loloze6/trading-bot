@@ -50,17 +50,12 @@ class OtherCoinsFetcher(BaseFetcher):
         from data import other_coins
         super().__init__(start_date=start_date, end_date=end_date, symbols=symbols,
                          interval_seconds=bar_seconds or 0, localStorage=localStorage, data_dir=data_dir)
-        if not bar_seconds:
-            raise ValueError("OtherCoinsFetcher needs the run's bar (bar_seconds): it is a feed on the run's bar "
-                             "(data/feed_registry.py, BAR)")
-        if coin_list is None:
-            raise ValueError("OtherCoinsFetcher needs the run's list of coins (coin_list): the other coins are the "
-                             "list's (common/run_coins.md)")
         if len(symbols) != 1:
             raise ValueError(f"OtherCoinsFetcher reads the other coins of one traded symbol, got {list(symbols)}")
         self.exchange_id = exchange
-        self.bar_seconds = int(bar_seconds)
-        self.coin_list = tuple(coin_list)
+        self.bar_seconds = None if bar_seconds is None else int(bar_seconds)
+        self.coin_list = () if coin_list is None else tuple(coin_list)
+        self._given = bar_seconds is not None and coin_list is not None   # checked when read (_load_all)
         self.rows_of = rows_of
         self.file_bar_seconds = None if file_bar_seconds is None else int(file_bar_seconds)
         self.coins = dict(enumerate(other_coins.others(symbols[0], self.coin_list), start=1))
@@ -78,6 +73,9 @@ class OtherCoinsFetcher(BaseFetcher):
         """Build the other coins' frame for the traded symbol over the window; nothing is fetched or written."""
         from data import other_coins   # here, not at the top: data.other_coins reads bars through
                                        # data.data_manager, which imports this package
+        if not self._given:
+            raise ValueError("OtherCoinsFetcher needs the run's bar (bar_seconds: a feed on the run's bar, "
+                             "data/feed_registry.py, BAR) and the run's list of coins (coin_list: common/run_coins.md)")
         for symbol in self.symbols:
             key = (symbol, self.coin_list, str(self.start_date), str(self.end_date), self.bar_seconds,
                    self.file_bar_seconds, self.exchange_id, str(self.data_dir))
