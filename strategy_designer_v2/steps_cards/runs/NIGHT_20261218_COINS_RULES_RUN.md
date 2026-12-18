@@ -15,8 +15,13 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
   and `test_night_merge.py::test_rule8_replays_the_two_real_cases...` (it replays real commits; in no file this branch
   changed; the night before's report also counts 6 standing failures; its check on the base was stopped to give the CPU
   to task 6). The suite's run on the base did not happen (the job's time limit).
+- **Container restart at about 01:59 UTC** killed task 6's jobs; restarted 02:00 (the same three commands, `nohup`,
+  logs scratchpad `cr_shard1..3.txt`; the tool deletes a partial record and remakes it). In-progress records are listed
+  in this checkout's `.git/info/exclude` (local only) until committed. Expected: 3 records about 04:05, 6 about 06:10,
+  9 about 08:15 UTC.
 - **Task 6 is slow:** each backtest window runs `git status` (the engine's commit stamp, shared code), about 5 s on
-  this repository's 1.75 million tracked files, longer with three shards; 9 of 25 coins per book in 40 minutes.
+  this repository's 1.75 million tracked files (a 425 MB index read each time; marking the old records unchanged did
+  not help and was undone), longer with three shards; about 2 hours a record.
   The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
   built (this commit).
 
