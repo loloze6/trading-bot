@@ -15090,3 +15090,103 @@ class CoinBehindLeadersComponent(SubStrategyComponent):
         k = int(np.ceil(moved.size / 3))
         leaders = float(np.sort(moved)[-k:].mean())
         return leaders - own, {"leaders_move": leaders, "coin_move": own, "leaders": k}
+
+
+class OtherCoinsFallShareComponent(SubStrategyComponent):
+    """
+    Breadth of the run's coins' move over `period` bars, on bar t:
+
+        candidates: the other coins k of the run's list (columns other_close_<k>, feed family `other_coins`);
+                    with coins = "all", the traded coin (column `close`) as well
+        counted:    the candidates whose close is finite at both bar t and bar t-period;  N = their number
+        side = "down" (default): F = number of counted coins with close[t] < close[t-period]
+        side = "up":             F = number of counted coins with close[t] > close[t-period]
+        form = "share" (default):  raw_value = F / N
+        form = "centred":          raw_value = F / N - 0.5
+
+    The defaults (side "down", coins "others", form "share") are the original output, unchanged. An unchanged
+    coin (equal closes) counts on neither side, so "up" is not 1 minus "down".
+    Range: "share" 0 to 1 in steps of 1/N, never negative; "centred" -0.5 to +0.5, signed. "down" grows with a
+    broad fall of the run's coins, "up" with a broad rise. Graded in steps of 1/N.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: a coin with a NaN close at bar t or bar t-period does not count. NaN when no coin counts (no
+    other_close_ column with "others", or every candidate missing at one of the two bars). With coins "all", a
+    missing `close` column raises.
+    Building the component raises for a period that is not an integer >= 1, a side other than "down" or "up",
+    a coins other than "others" or "all", and a form other than "share" or "centred".
+
+    WHY THIS CANNOT LEAK: it reads only the other_close_<k> columns (and `close` with coins "all") of two rows,
+    the last row of data (bar t) and the row period bars before it; each coin's candle at a row is closed by
+    that row's close.
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="Other coins fall share", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool):
+            raise ValueError(f"OtherCoinsFallShareComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"OtherCoinsFallShareComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"OtherCoinsFallShareComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self.side = self.parameters.get("side", "down")
+        if self.side not in ("down", "up"):
+            raise ValueError(f"OtherCoinsFallShareComponent: side must be 'down' or 'up', got {self.side!r}")
+        self.coins = self.parameters.get("coins", "others")
+        if self.coins not in ("others", "all"):
+            raise ValueError(f"OtherCoinsFallShareComponent: coins must be 'others' or 'all', got {self.coins!r}")
+        self.form = self.parameters.get("form", "share")
+        if self.form not in ("share", "centred"):
+            raise ValueError(f"OtherCoinsFallShareComponent: form must be 'share' or 'centred', got {self.form!r}")
+        self._raw_value = 0.0
+
+    @staticmethod
+    def _as_float(x):
+        try:
+            v = float(x)
+        except (TypeError, ValueError):
+            return float("nan")
+        return v
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        cols = [c for c in data.columns if str(c).startswith("other_close_")]
+        if self.coins == "all":
+            cols = ["close"] + cols
+        n = self.period
+        counted = 0
+        moved = 0
+        for c in cols:
+            now = self._as_float(data[c].iloc[-1])
+            then = self._as_float(data[c].iloc[-1 - n])
+            if not (np.isfinite(now) and np.isfinite(then)):
+                continue
+            counted += 1
+            if self.side == "down":
+                if now < then:
+                    moved += 1
+            else:
+                if now > then:
+                    moved += 1
+        if counted == 0:
+            self._raw_value = float("nan")
+        else:
+            share = moved / counted
+            self._raw_value = float(share - (0.5 if self.form == "centred" else 0.0))
+        self.confidence = 1.0
+        self.debug_info = {"counted": counted, "moved": moved, "side": self.side, "coins": self.coins}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
