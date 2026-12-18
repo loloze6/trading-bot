@@ -12,7 +12,7 @@ workers). **Two more stops:** the usage limit (about 00:30) and a second contain
 final test resumed again (7 of its 39 strategies done; the partial 022-02 record deleted); stage 4 split (the main
 pair first, `today` and `distinct_bets` with 20 draws, `night_20261218/portfolio_rule/stage4_main.json`, log
 `/tmp/claude-0/s/609300344799/scratchpad/stage4_main.txt`; the parts after); the judge now keeps each walk-forward
-step's result (`$PORTFOLIO_RULE_JUDGE_CACHE/steps/`), so the same command rerun continues where it stopped. **Stopped, to resume after the final test:** the
+step's result (`$PORTFOLIO_RULE_JUDGE_CACHE/steps/`), so the same command rerun continues where it stopped. **Made by session E (the designer, 00:53), not here:** the
 10 Calmar-only common records (delete the partial `04_backtest/loop20261203b_r02_run/common/backtests/103-01.g1.b2...`
 first; then `common_record.py --register --keys-file night_20261218/portfolio_rule/calmar_only_without_common_record.json
 --shard 1/1 --python /home/user/venv/bin/python`). **Next:** read stage 4; the honest figure of every version
@@ -138,7 +138,18 @@ reason. **v24's own books and weights measured on today's records give `a1218_to
 step 6 on the Calmar alone; 111 had a common record (made for A2, 2026-11-29); **10 had none** (all from
 `loop20261203b_r02/r03/r10` and one `night20261210_c2b`, each with a research chart):
 `night_20261218/portfolio_rule/calmar_only_without_common_record.json`. Made by the standard tool
-(`common_record.py --register --keys-file`, engine time, no model call): running (log `common_records_log.txt`).
+(`common_record.py --register --keys-file`, engine time, no model call). **The 10, by register key:**
+- `loop20261203b_r02_run__103-01.g1.b2_range-multiple-three-day-lift_1d`
+- `loop20261203b_r02_run__103-01.g2_wide-cluster-short-lift_1d`
+- `loop20261203b_r02_run__103-02.g1_calm-chop-width-graded-rise_1d`
+- `loop20261203b_r03_run__103-02.d1.e1.d1_wide-day-with-strong-momentum_1d`
+- `loop20261203b_r03_run__103-02.d1.e1_wide-day-three-day-rise_1d`
+- `loop20261203b_r03_run__103-02_range-over-return-swing-rise_1d`
+- `loop20261203b_r03_run__104-02_three-day-range-over-swing-rise_1d`
+- `loop20261203b_r10_run__103-01.g2.d1.e1.e1.d1_unusually-wide-low-close-lift_1d`
+- `loop20261203b_r10_run__103-01.g2.d1.e1.e1_calm-chop-wide-low-close-lift_1d`
+- `night20261210_c2b_run__122-02_concentrated-fall-share-rebound_1d`
+**How a common record is made** (the standard tool, unchanged; its card `orchestration/common_record/card.md`): from `strategy_designer_v2/steps_cards/`, `/home/user/venv/bin/python orchestration/common_record/helper/common_record.py --register --keys-file runs/night_20261218/portfolio_rule/calmar_only_without_common_record.json --shard 1/1 --python /home/user/venv/bin/python` (each book's plan and step 5's `measure.py` found as step 9 finds them; the 25 portfolio coins, the windows of `research_2016.json`; it writes `04_backtest/<run>/common/backtests/<id>/`, `orchestration/common_record/<run>/<id>.json`, steps 5 and 6 on it, its INDEX line; a book whose result exists is not run again). Started here 23:58, stopped 00:08 for the final test (no record finished, the partial one deleted). **Session E makes them on its branch** (the designer, 00:53); I merge its commits and build a third version with them.
 
 **The new rule's version** (00:15 UTC): `update.py --rules distinct_bets --name a1218_distinct_bets` (5 min): 259
 candidates (148 paying + 111 Calmar-only with a common record), **34 strategies** (13 shared with `a1218_today`), ready
