@@ -1,6 +1,6 @@
 # Topic 61: our ideas are almost all alike (price, trend)
 
-Status: **decided 2026-12-04: try and observe, alternating; built** (`runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`), not yet launched  
+Status: **decided 2026-12-04: try and observe, alternating; built** (`runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`); launched 2026-12-06 in `loop20261206_campaign` (`"variety": "alternate"`: r01 and r03 variety, r02 and r04 normal, its `journal.jsonl`); left: the observation per variant (its impact is item 2 of topic 68)  
 Where: step 1 (briefs), step 2 (ideas), the step 7 lines, the components available to step 3  
 Opened: 2026-12-04, by the designer, on `runs/MEASURE_HELP_BOX_KIND_FIT_RUN.md`; the operator: "go" (a topic card)
 

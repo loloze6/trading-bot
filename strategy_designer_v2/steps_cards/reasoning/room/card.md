@@ -1,5 +1,7 @@
 # Step card: the need (the reasoning layer's step 3, folder `room/`)
 
+**Replaced by today's chain (facts → why → need → direction → check; the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how"); nothing in today's chain calls it but `facts/` imports its `observations`; its need is replaced by `../need/`; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 (Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: no model call, so no prompt, model or variants. Rewritten
 2026-12-14 after the operator's review of the step; the definitions it applies are `../../common/hypothesis.md`. The
 folder keeps its first name, `room/`, until the clean-up list; the step is "the need".)

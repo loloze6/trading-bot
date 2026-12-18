@@ -1,7 +1,7 @@
 # Data use: which coins and years each research step uses, how they are chosen, when they change
 
 (Shared definition, `../HOW_WE_DESIGN_A_CARD.md`. **Status: built, parts 1 to 5 joined on the working branch
-(2026-11-27, `runs/BUILD_A4_JOIN.md`); part 6 nearly done; part 7, the watched pilot, not run** (agreed by the operator,
+(2026-11-27, `runs/BUILD_A4_JOIN.md`); part 6 nearly done; part 7, the watched pilot, run (pilot A4, `runs/PILOT_A4_RUN.md`)** (agreed by the operator,
 2026-11-26, next steps A4; designed in the review of night 8, from the draft in `topics/55_data-use-and-stage-moves.md`).
 A run uses it only when started with `run_brief --data-use 2`; every other run is unchanged: 6 coins, folds 2018 to
 2025, `explore_and_check.md`, `unseen_dates.md`, `unseen_coins.md`. Topic 53 (which coins, grouped how) is answered here
@@ -195,7 +195,7 @@ it, each branch holds only its own candidates). No person builds a version; ever
 7. A watched pilot of the whole chain before the next batch (NIGHT_RULES).
 
 ## Open (for the operator)
-1. The number of research coins per run: 8 (proposed).
+1. ~~The number of research coins per run~~: settled, 12 (section 1; `coins.py`, `RESEARCH_SIZE`).
 2. The category source.
 3. Step 11's bar: earns more than holding (proposed), or a fixed target.
 4. The 90-day exclusion after a coin's listing.

@@ -1,6 +1,6 @@
 # Topic 10: Several coins in one bot
 
-Status: open  
+Status: built: one bot runs a portfolio of strategies on several coins, in `backtest`, `mock` and `paper` (`live_preparation/02_bot_portfolio.md`, 2026-12-03) and `live` mode (`live_preparation/03_live_mode.md`, 2026-12-04); its portfolio files in `trading-bot/portfolios/` (e.g. `v8_24coins/`); left: nothing named in this card  
 Where: live session  
 Opened: 2026-11-18 (operator's next topics)
 

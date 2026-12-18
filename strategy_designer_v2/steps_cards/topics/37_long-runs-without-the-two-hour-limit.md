@@ -1,6 +1,6 @@
 # Topic 37: long runs without the two-hour limit
 
-Status: open (parked)  
+Status: open (parked); in part done 2026-12-04: a loop run's session keeps its machine awake, and a run that stalls stops (`runs/LOOP_RUN_KEEPALIVE_STALL_BUILD_RUN.md`); left: a standard runner for any long queue (option C) and the two-hour limit itself  
 Where: research: how runs are launched (the cloud session, the CLI)  
 Opened: 2026-11-20, the operator: "can we increase the two-hour limit, or have an automatic way? You are here now, but
 what about fully CLI tomorrow? To be parked."

@@ -77,7 +77,7 @@ worth a chart), so the record is read on any machine (`orchestration/combine/hel
   `"version": 2` (the loop's data-use mode). Any other run is unchanged. Journal line `common_record`; the row's field
   `common_record` (in `table.json`, not a column of `table.md`).
 - **The operator, for the existing candidates:** `--register --shard i/n`, every `paying` book of
-  `orchestration/ideas_similarities_check/register/books.json` (120 on 2026-11-26). **Its plan and `measure.py`**
+  `orchestration/ideas_similarities_check/register/books.json` (148 on 2026-12-18). **Its plan and `measure.py`**
   (designer, 2026-11-27): each found by the plan id in the book's own run first; else in the one other run whose
   plan's config equals the book's record config (`04_backtest/<run>/backtests/<id>/config.json`); none or several:
   refused, the message naming them, and the shard goes on; several matches whose plan and `measure.py` are

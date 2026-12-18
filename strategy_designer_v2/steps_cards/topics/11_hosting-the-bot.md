@@ -1,6 +1,6 @@
 # Topic 11: Hosting the bot
 
-Status: open  
+Status: done: the bot is hosted on netcup since 2026-12-06 (`deploy/trading_bot/`); the connectivity run passed 2026-12-08 (`live_preparation/04_hosting.md`); left: nothing named in this card  
 Where: hosting research session  
 Opened: 2026-11-18 (operator's next topics)
 

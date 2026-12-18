@@ -1,6 +1,6 @@
 # Topic 44: combining strategies in one bot
 
-Status: open (design direction decided; nothing built)  
+Status: built: the combination by rule (`orchestration/combine/`, built 2026-11-26, rules 2026-12-01; versions v1 to v24 in `combine/portfolios/`) and one bot that runs a portfolio of strategies (`live_preparation/02_bot_portfolio.md`, 2026-12-03); open questions on the portfolio's rules: topics 73 and 74  
 Where: engine (shared code: a portfolio layer above the strategies); research: which strategies to combine  
 Opened: 2026-11-22, the operator: "the potential of combining two strategies together", then "tomorrow we would like
 to combine two intraday books in one live bot".

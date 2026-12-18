@@ -96,7 +96,7 @@ recommended target for the next run.** Standard practice: **performance attribut
 ```
 orchestration/portfolio_analysis/
   card.md
-  helper/analyse_portfolio.py        (when built) the analysis of one version; test_analyse_portfolio.py
+  helper/analyse_portfolio.py        the analysis of one version (called by combine/helper/update.py); test_analyse_portfolio.py
   <v>/analysis.md, periods.csv, contributions.csv.gz, supply.csv, direction.json
   INDEX.md                           one line per version: weak windows (by number), the direction, the gap
 ```

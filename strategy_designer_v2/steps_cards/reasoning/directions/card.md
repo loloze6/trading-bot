@@ -1,5 +1,7 @@
 # Function card: directions (the reasoning layer's chain; built 2026-12-13 on the decided design)
 
+**Replaced by today's chain (facts → why → need → direction → check; the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how"); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 (Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: it calls the steps, it has no model call of its own. **Why this
 name:** the folder is named after what it writes, the layer's one output, research directions (`common/direction.md`);
 the old chain, `cycle/`, chose one hypothesis per turn and tested it by comparison and challenge, a different design

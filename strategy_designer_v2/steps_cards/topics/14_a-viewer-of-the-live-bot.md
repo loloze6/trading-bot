@@ -1,6 +1,6 @@
 # Topic 14: A viewer of the live bot
 
-Status: open  
+Status: open, in part: on the host, a read-only `status` command (`deploy/trading_bot/status.py`, `live_preparation/04_hosting.md` D8) and the alert (`deploy/trading_bot/healthcheck.sh`); left: a viewer of the live runs' books and decisions, day by day (none found)  
 Where: live and visualizer sessions  
 Opened: 2026-11-18 (operator's next topics)
 

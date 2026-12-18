@@ -58,12 +58,13 @@ brief's theme is the run's question; a theme about another market would set ever
 In a boxed run, **the theme's situation includes the box's regime and side** (`theme.md`). One note, written by code
 from the run's `target_box.json` (`target_box.py`, `theme_note`), is pasted after the brief wherever a prompt is given
 the brief: step 1 when it writes the run's brief or a discovery's brief (`01_brief/helper/make_brief.py --run`, which
-`run_brief` passes only for a boxed run; the brief then has `regime:` and `side:` header lines), step 2
+`run_brief` passes for a run given a direction (a box or kinds) or a data use; a boxed run's brief then has `regime:` and `side:` header lines), step 2
 (`02_ideation/helper/make_ideas.py`) and every step 7 line (`07_common/helper/analyse.py`, the
 lines 7.a to 7.g). It asks every idea to keep to the box: its situation in the box's regime, named in a `regime:`
 line, its position on the box's side, named in its `side:` line; and a discovery (a pattern off the theme) to be looked for inside the box only.
-Without a box the note is empty and the prompts are byte for byte as before. A variety run's note adds, after the box's part, the kinds the
-portfolio lacks (`direction.md`, "A variety run"; 2026-12-04); a normal run's note is unchanged.
+Without a box the box's part is empty. A variety run's note adds, after the box's part, the kinds the
+portfolio lacks (`direction.md`, "A variety run"; 2026-12-04), and a run given kinds of idea adds them last
+(`direction.md`); a run given no direction gets no note, and the prompts are byte for byte as before.
 
 ## A boxed run starts from the ideas already written in its box (next steps B13; the operator, 2026-11-27)
 **Before its first turn, a boxed run takes the untested ideas of every other run that name its box exactly**; they are

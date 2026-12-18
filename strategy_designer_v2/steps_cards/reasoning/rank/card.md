@@ -1,5 +1,7 @@
 # Function card: rank (the reasoning layer's step 4; built 2026-12-13 on the decided rule)
 
+**Replaced by today's chain (facts → why → need → direction → check; the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how"); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 (Sections of `../../HOW_WE_DESIGN_A_CARD.md`, adapted: no model call. The rule is `../../common/reasoning_cycle.md`,
 "The research directions, ranked"; this card applies it and adds no rule of its own, except where "Choices made in the
 build" says so.)

@@ -14,6 +14,8 @@ Run briefs, one per run, are in `../runs/`; the cards of the steps and functions
 - **A topic's working files** (its analysis scripts, tables, discovery tools, reviews) are in a folder `NN_review/`
   next to its card (`30_review/`, `34_review/`, `36_review/`): what helps decide a topic, not a step of the workflow. A
   tool that becomes part of a step moves to that step or to `../common/` (2026-11-21).
+  Two folders also hold run working files: `08_review/` holds `../runs/COMBINE_TEST_RUN.md`'s script and configs (topic
+  44), and `57_review/` the working files of 22 run records (listed in `../runs/INDEX.md`).
 - **Decisions** are one row each: date, decision, by whom, why, and what was rejected and why. A ruling the operator
   gives in conversation is written there the same day.
 

@@ -1,5 +1,7 @@
 # read_test: the verdict on a hypothesis, by its expected outcomes, and what the result points to next
 
+**Replaced by the 2026-12-13 design, itself replaced by today's chain (facts → why → need → direction → check, `../README.md`); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 **Reframed 2026-12-10 (the operator's R4; `../cycle/validation/r4_frame.md`).** A result is a comparison's. **A
 supported verdict ends in its research direction:** one new hypothesis of test kind `pipeline`, with `gap_points` (the
 gap's size in points of return, read from the result, never estimated; null when the result measures no return) and

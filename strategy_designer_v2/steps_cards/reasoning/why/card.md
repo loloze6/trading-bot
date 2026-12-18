@@ -1,15 +1,16 @@
 # Step card: the why (folder `why/`)
 
 Status: designed step by step with the operator (2026-12-14); the rules added in the night's rounds
-(`runs/WHY_STEP_NIGHT_RUN.md`) were reviewed and approved by the operator on 2026-12-15, rule 10 replaced (no filter). The step before is the facts
-(`../facts/card.md`); the step after is the need (`../room/card.md`).
+(`runs/WHY_STEP_NIGHT_RUN.md`) were reviewed and approved by the operator on 2026-12-15, rule 10 replaced (no filter). It reads none of the facts'
+files (`../facts/card.md` describes the same explore half and frame, for the operator); the step after is the need
+(`../need/card.md`).
 
 ## 1. Objective
 The first step of the loss-remediation workflow (`../README.md`, "Scope", the operator 2026-12-16).
 **Why does the portfolio lose money?** Answered as a chain of measured "why / because", down to the first "because"
 that names an element of the held strategies' design (their config). That element is what the next steps (the need,
-then the how) can ask a new strategy to have differently. The why never proposes the solution: finding the signal
-that would have avoided the loss is the how, and the research workflow's job.
+then the direction) can ask a new strategy to have differently. The why never proposes the solution: finding the signal
+that would have avoided the loss is the research workflow's job.
 
 ## 2. Input
 | Input | What | Where |
@@ -101,7 +102,7 @@ Proof: the need's and the direction's outputs on v8 are identical before and aft
 - Costs as the main term: not measured beyond level 1 yet.
 
 ## 8. First run (v8, 2026-12-15, after the operator's review)
-1. Why does the portfolio lose money? Because it is long when the market falls (the side held: -331 points on 668 days).
+1. Why does the portfolio lose money? Because it is long when the market falls (the side held: -334.2 points on 668 days).
 2. Why "it is long when the market falls"? Because its strategies keep 75 % of their long exposure before the market
    falls (t and halves in the counts).
 3. Why "its strategies keep 75 % of their long exposure before the market falls"? Because of that exposure, 52 % is
@@ -137,7 +138,7 @@ characteristics? (`helper/coin_traits.py`.)
 |---|---|---|
 | 1 | long when the market falls hard or falls (side -334.2 points) | the same, **mostly on coins moving on their own** (-204.4 of the position's -298.6 points with 52 % of the exposure; -1.28 usual moves per unit of risk against -0.63, t -14.0), **coins in rising agitated markets** (-75.8 with 17 %; -1.54, t -10.5) **and more volatile coins** (-155.1 with 31 %; -1.16, t -9.1) |
 | 2 | keeps 75 % of its long exposure before falls (t -4.2) | on coins moving on their own: keeps 77 % (t -3.3) |
-| 3 | signals 52 % of the exposure, keep 69 %; holding periods 49 %, keep 82 % | signals 60 %, keep 78 %; holding periods 42 %, keep 78 %; loss in those moves: signals -115.4, holding periods -90.4 |
+| 3 | signals 52 % of the exposure, keep 69 %; holding periods 49 %, keep 82 % | signals 60 %, keep 78 %; holding periods 42 %, keep 78 %; loss in the worst falls on coins moving on their own: signals -35.2, holding periods -14.8, trade gate +0.3 |
 What it adds: the loss is concentrated, per unit of risk, on coins that move on their own (twice the loss of coins
 following the market), in rising agitated markets (the night's box chose rising calm by points; per unit of risk,
 rising agitated loses more, -1.54 against -1.19, and rising calm does not hold in 2016-2018), and on volatile coins.

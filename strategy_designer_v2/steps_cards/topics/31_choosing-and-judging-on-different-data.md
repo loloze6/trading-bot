@@ -1,6 +1,6 @@
 # Topic 31: Choosing and judging an idea on different data (folds)
 
-Status: decided 2026-11-24 (built: 795d4409a6, caf071fb1b)  
+Status: decided 2026-11-24 (built: 795d4409a6, caf071fb1b); left: read again once change 1 has produced profitable ideas and their unseen tests ("Status and next")  
 Where: research: step 7, step 5, the folds  
 Opened: 2026-11-19 (operator, from topic 30)
 

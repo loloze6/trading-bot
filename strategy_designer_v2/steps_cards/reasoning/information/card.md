@@ -38,15 +38,15 @@ One more row says whether a strategy can read **other assets at the same time** 
 ## 5. The fields of a row
 | Field | What it is for / who uses it / what goes wrong without it |
 |---|---|
-| `kind` | one of the 8 kinds of `idea_category.md`, question 1 / the diagnosis and plan_test steps / a hypothesis cannot say what it lacks |
+| `kind` | one of the 8 kinds of `idea_category.md`, question 1 / the operator (no step of today's chain reads the catalogue) / a hypothesis cannot say what it lacks |
 | `coin` | the coin (the file's symbol without its quote, `USD` or `USDT`); `all` for a feed with no coin / the same / a request cannot name its coins |
 | `available` | yes when a file of that kind holds a value for the coin / the same / a test is planned on data that is not there |
-| `from`, `to` | the first and last day with a value, over the kind's files / the plan_test step (does it cover the choose part?) / a test is run on a history too short |
+| `from`, `to` | the first and last day with a value, over the kind's files / the operator (does it cover the choose part?) / a test is run on a history too short |
 | `bar` | the bars of the kind's files (`1d`, `4h`, `1h`, `8h`) / the same / a plan on a bar with no file |
 | `source` | the files, each with its venue, bar, from, to / the auditor / a row cannot be checked against the disk |
-| `read_by_the_workflow` | yes when one of its files is on the workflow's venue and its feed is not dropped there; else no, with the line that says why / plan_test / a hypothesis is tested on data the engine never hands to a strategy |
-| `live` | what the live bot fetches of the kind today: source, bar, how long after the bar's close it is known; `no` for a kind not in `information.md`'s table / plan_test, the operator / a hypothesis is tested on information that can never be traded |
-| `readable` | the components of `idea_category_components.csv` that read the kind (count here, names in the json's `components`) / plan_test, the components step / a kind looks usable when no component reads it |
+| `read_by_the_workflow` | yes when one of its files is on the workflow's venue and its feed is not dropped there; else no, with the line that says why / the operator / a hypothesis is tested on data the engine never hands to a strategy |
+| `live` | what the live bot fetches of the kind today: source, bar, how long after the bar's close it is known; `no` for a kind not in `information.md`'s table / the operator / a hypothesis is tested on information that can never be traded |
+| `readable` | the components of `idea_category_components.csv` that read the kind (count here, names in the json's `components`) / the operator / a kind looks usable when no component reads it |
 | `request` | for a kind not available (or not read by the workflow): the history needed, from `max(2016-01-01, the coin's first price day)` to its last price day, the choose part being 2016-2021 / the operator (an information request, `information.md`) / a request asks for less than the choose part |
 
 ## 6. The rules (one rule each, never a case)

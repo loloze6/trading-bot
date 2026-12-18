@@ -1,6 +1,6 @@
 # Step card 7.d: Confirmed, not profitable (2026-11-12; entry and proposals changed 2026-11-22)
 
-(Line card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
+(Line card. Sections adapted from `../HOW_WE_DESIGN_A_CARD.md`: no "What an analysis is", "The fields of an analysis", "Storage and naming" or "Quality criteria"; the card says the output, the storage and the quality criteria are shared, and they are in `../07_common/card.md`.)
 
 ## Business objective
 **Establish why the book of an idea confirmed real does not pay, starting from the measures that failed, and propose repairs: the same idea traded another way so that it pays (`../common/idea_created_from.md`, "A repair of a confirmed idea"), or, rarely, say that none would.**
@@ -9,7 +9,7 @@ The parts every line shares (input, output, how the data is read, the model, sto
 
 ## Entry condition
 Step 5's verdict is **confirmed**, step 6's check is **not profitable enough** (operator, 2026-11-22), and the book is
-**close**: it fails **at most 2** of step 6's 6 measures (`../06_profitability/helper/rule.yaml`; B12, operator
+**close**: it fails **at most 2** of step 6's 5 measures (`../06_profitability/helper/rule.yaml`; B12, operator
 2026-11-27: `step6_failed_at_most: 2`). Otherwise the line does not run, and its index line says so, with the count of
 failed measures (`helper/line.yaml`). A strategy that is not close gets no repair: its effect stays recorded
 (confirmed) for the combination, and line 7.g still runs on it.
