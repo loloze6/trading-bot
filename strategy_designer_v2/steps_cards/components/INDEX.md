@@ -343,4 +343,3 @@ live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1
 night20261217_market_layer | the market layer (no plan: built with the layer) | MarketMoveComponent | built: MarketMoveComponent {"period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
-n1218_together_run | 133-01_broad-fall-coin-rebounds_1d | OtherCoinsFallShareComponent | cannot build: no answer passed the checks after 3 attempts
