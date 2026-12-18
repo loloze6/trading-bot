@@ -251,3 +251,66 @@ of `6be27ad047c`, `data/market.py`'s `market_frame`):
 | `DataManager._attach_aux_columns` | backtest: consecutive float feeds of one frame batched (`flush`); live: the pushed grid computed once per push and joined by the array lookup |
 | `DataManager.push_feed_rows` | docstring only |
 Session C's `accrue_on_grid` (D2/D5) is in `_feed_on_grid`'s neighbourhood, which this branch does not change.
+
+### (a) Strategies that read nothing: the same files (scratch `rerun.py`, `cmp.py`, `live_proof.py`, `live_cmp.py`)
+"Before" = a worktree of `6be27ad047c` (this branch's start, proven equal to master's `d79b65ea1c1` the night before);
+"after" = this branch, the final code of the engine path. Same venv.
+| What | Runs | Result |
+|---|---|---|
+| v8 strategies (they read no feed), `core.launcher.run_backtest` as the live proof calls it | 8: 077-01 1d (BTC 2019-25, ETH 2022, DOGE 2021-25), 031-01 1d (BTC 2019-25, XRP 2023), 067-02 1d (LTC 2020-24), 026-04 **1h** (ETH 2022-01..08, BTC 2024-05..08) | `bars.csv`, `trades.json`, `metrics.json`, `portfolio_states.csv`, `forecast_distribution.csv`, `manifest.json` (less `run_id`, `created_utc`, `git_sha`): **48 of 48 identical** |
+| a feed-reading strategy (the batched join is on its path): funding + price, Binance AVAXUSDT | 1h 2024-03..06, **4h** 2024-04..12 | **12 of 12 identical** |
+| the live portfolio v8_12coins (reads no other coin): `backtest` mode (bars 1h, continuous, w28) and `mock` mode (10 days, a fake Kraken serving the local hourly files) | 180 + 180 instances | every session file (records, candles, account, orders; `session.json` less its commit and times): **414 of 414 identical** |
+
+### (b) The suites, counted before and after (same venv, `-n 4`; a "Timeout (>30 s)" under load rerun alone)
+| Suite | Before (`6be27ad047c`) | After (this branch) |
+|---|---|---|
+| the bot's (`cd trading-bot && VENV -m pytest -q -n 4`) | 1,864 passed, 16 skipped, 3 timeouts (passed alone): **1,867 passed** | 1,868 passed, 16 skipped, 5 timeouts (passed alone), 1 failure fixed (`test_aux_feed_venue`: the family's fetcher refused at construction without a bar and a list; now when read): **1,874 passed** = 1,867 − 22 removed (`test_market_layer` 14, `test_live_market` 8) + 29 new (`test_other_coins` 19, `test_live_other_coins` 8, 2 component specs) |
+| the live tests (inside the bot's) | 103 + 8 market | the same 103 + 8 (rewritten) |
+| the cards' (`--ignore=…/runs`) | 651 passed, 6 failed (the six pre-existing of the night before), 2 skipped | see below |
+
+### (c) No lookahead
+`tests/test_other_coins.py`: cutting the other coins' files after D = 2022-07-01 changes no row before D (1d 2022 and
+1h 2022-06-20..07-10) and no decision before D (ETH 2022, every column of `bars.csv` and `portfolio_states.csv` but
+the two columns of the pre-existing final-balance defect); a row does not depend on the window's start (1d, 1h); each
+column is registered with a window of one bar (the guard).
+
+### (e) Live
+`tests/test_live_other_coins.py` (8): a strategy reading only the other coins accepted, funding still refused;
+**backtest mode = the engine** (Test 2); **mock fetches only the portfolio's coins** and replays identically; **paper
+(simulated clock) asks Kraken only for the portfolio's coins**, gives no row before its bar has ended, replays
+identically; a late last hour of the traded coin; another coin without candles gives live the backtest's frame with
+the same bars missing.
+
+## Stage 5. The components (the components step's standards)
+| Component | Measures | 1d (period 20), 98 % / 80 % of values | 1h (period 24), 98 % / 80 % |
+|---|---|---|---|
+| `MarketMoveComponent` (rebuilt) | the run's coins' average log move over the period | −0.46..+0.48 / −0.21..+0.25 | −0.11..+0.09 / −0.04..+0.04 |
+| `CoinAgainstMarketComponent` (rebuilt) | the coin's move minus the market's | −0.34..+0.53 / −0.15..+0.17 | −0.08..+0.12 / −0.03..+0.03 |
+| `CoinRankAmongCoinsComponent` (rebuilt) | the coin's mean rank among the other coins − 0.5 | −0.15..+0.17 / −0.08..+0.09 | −0.13..+0.14 / −0.07..+0.07 |
+| `CoinsMovingTogetherComponent` (new) | (coins rising − falling) / counted, averaged | −0.29..+0.35 / −0.16..+0.20 | −0.24..+0.25 / −0.14..+0.15 |
+| `CoinBehindLeadersComponent` (new) | the leading third's move − the coin's | −0.40..+0.66 / −0.05..+0.33 | −0.09..+0.13 / −0.01..+0.07 |
+(Measured on the 25 portfolio coins as the list, each as the traded coin; 1d 2019-01..2025-10, 45,682 values; 1h
+2024-01..06, 101,137 values.) Each: the standard checks passed (warm-up, hand computation from the raw columns at 3
+bars × 3 settings, engine, validator); real data passed (every cached Kraken coin as the list; the harness now starts
+a family from the bar after which another coin always has a close: before it, BTC and LTC in 2013-15 had one or two
+other coins with empty days, an honest no-market); a catalogue row with the spread (191 classes); a classing row; a
+build record (`components/builds/<Class>/answer.md`), `INDEX.md` and `journal.jsonl` lines. `data_available.md`'s row
+says what a strategy reads.
+**The four research questions are testable:** (1) the market's own trend: `MarketMoveComponent`; (2) strong and weak
+coins: `CoinRankAmongCoinsComponent`, `CoinAgainstMarketComponent`; (3) how many coins move together:
+`CoinsMovingTogetherComponent`; (4) leaders and laggards: `CoinBehindLeadersComponent`.
+
+## Stage 6. The trial (`market_raw_trial_run`, data use 2; 00:48 to 01:20 UTC)
+**Purpose and expected outcome (written before):** see every step accept an idea that reads the other coins of its
+run's list, end to end, in the research run's form (`--data-use 2`); a few USD. Expected: step 3 plans it with the new
+components, steps 4 to 7 run on it.
+| Idea | Step 3 | Step 4 | Step 5 | Step 6 | Step 7 | USD |
+|---|---|---|---|---|---|---|
+| 135-01: in a broad rise, a laggard does better **than the leaders** over 5 days | **untestable**: the outcome is relative (a one-coin book cannot hold it; topic 76 of the night before) | | | | | 1.39 |
+| 135-02: in a broad rise, a laggard **rises** over 5 days, more the larger its gap | **plan** (fit adapted): regime `CoinsMovingTogetherComponent` (10) ≥ 0.2; forecast `CoinBehindLeadersComponent` (10), standardised, long only, `signed_power` 2; the supporting check reads the record's other-coin columns | 12 drawn coins (XRP, ALGO, ZEC, CRV, GRT, DOGE, TRX, BCH, DOT, ADA, ATOM, ETH) as the list, 32 windows each less the data use's; every record holds its 11 other coins (55 columns), the manifest names them; 27 min beside the suites | **no effect** (t 0.95, 136 days) | not profitable enough (Sharpe 0.71; holding's 1.17) | 7.c, 7.g ran; 7.a, b, d, e: entry not met | 2.83 |
+**Reading: every step accepted the idea that reads the other coins; nothing broke.** The idea itself is not real on
+these coins (t 0.95): the research's answer, not the layer's. Two findings: (1) step 3's reason for 135-01 said "the
+record holds no other coin's prices": no longer true; `common/backtest_record.md` now names the other coins' columns
+(a definition, not a rule change); a relative outcome stays untestable while the book trades one coin (topic 76, for
+the operator). (2) Step 3's regime threshold (0.2 on a 10-day breadth) is inside the measure's spread (the catalogue's
+1d values: 80 % within −0.16..+0.20 at period 20): the spread in the catalogue did its job.
