@@ -4,14 +4,12 @@ Branch `night20261218-market-raw`, from `night20261217-market-layer` (`6be27ad04
 `runs/night_20261218/prompts/00_common.md` and `B_market_raw.md` (working branch `ccr-6624e33e-aakrpv`). Times in UTC.
 
 ## State (updated at each stage; read first when resumed)
-- **Done (00:35 UTC):** stages 1, 2; stage 3 built (backtest side, live side, tests); stage 4 partly (v8 reruns 48 of
-  48 identical on the first build; the old values reproduced; live tests 8 of 8); stage 5 partly (5 components, their
-  specs and standard checks; classing rows; `data_available.md`; `common/run_coins.md`). Commits on
-  `night20261218-market-raw` up to the one of this paragraph.
-- **Running:** the hourly measured spreads (`spread.py`), the components' real-data checks, the cards' suite "before",
-  the funding reruns "before" (all in this session's scratch).
-- **Next:** the catalogue rows with the spreads, the build records; the suites "after"; the final reruns; report to
-  "@parent"; stage 6 (the trial); stage 7 (the live steps).
+- **Done (01:45 UTC):** stages 1 to 6; the report to "@parent" with the four run_brief commands (01:41); the feed
+  review's items D1, D3, D4, D7 (separate, with tests). Head `c673519fdb5` and the commit of this paragraph.
+- **Running:** nothing.
+- **Next:** stage 7 (the live steps for a portfolio reading the other coins: which to run, run backtest mode and mock);
+  hardening; the approval list (backtest side, live side, research rules, components, D items); the final message at
+  09:00 UTC.
 - Venv: `/home/user/venv` (made this session from `trading-bot/requirements.txt`). "Before" code: a worktree of
   `6be27ad047c` in the session's scratch.
 
@@ -314,3 +312,29 @@ record holds no other coin's prices": no longer true; `common/backtest_record.md
 (a definition, not a rule change); a relative outcome stays untestable while the book trades one coin (topic 76, for
 the operator). (2) Step 3's regime threshold (0.2 on a 10-day breadth) is inside the measure's spread (the catalogue's
 1d values: 80 % within −0.16..+0.20 at period 20): the spread in the catalogue did its job.
+
+## The report to "@parent" (01:41 UTC) and the four research runs (launched by the designer, from this branch)
+Themes in the operator's words, by `common/idea_category.md`'s definitions; each names only what a strategy reads; each
+asks for the coin's own next move (the trial: a relative outcome is untestable while the book trades one coin).
+```
+python3 strategy_designer_v2/steps_cards/orchestration/run_brief/helper/run_brief.py --run n1218_mkttrend_run --python VENV_PYTHON --data-use 2 --budget 20 --theme "The market's own trend read for a coin (macro and other markets): how the other coins of the run's list moved on average over the last days or hours (the trend of their market, its strength, a turn in it) and what follows for one coin's own next move. A strategy reads its coin's bars and the other coins' bars of the run's list, together, never one coin by name; the outcome is the coin's own next move."
+python3 ... --run n1218_strongweak_run ... --theme "Strong and weak coins (relative value between assets, compared with other assets at the same time): a coin that has moved ahead of the other coins of the run's list (its place among them, its move against their average) keeps going or falls back over the next bars. Read from the coin's bars and the other coins' bars at the same time, never one coin by name; the outcome is the coin's own next move."
+python3 ... --run n1218_together_run ... --theme "How many coins move together (macro and other markets): on a bar or over a few bars, how many of the run's coins rose and how many fell (a broad move against a split one), and what follows for one coin's own next move. Read from the coin's bars and the other coins' bars of the run's list, never one coin by name."
+python3 ... --run n1218_leaders_run ... --theme "Leaders and laggards (relative value between assets): the coins of the run's list that have already moved most, and a coin that has not moved yet: does the laggard follow the leaders, or stay behind. Read from the coin's bars and the other coins' bars at the same time, never one coin by name; the outcome is the coin's own next move."
+```
+(`...` = the first line's `--python VENV_PYTHON --data-use 2 --budget 20`.)
+
+## The feed review's defects on this line (session C's review, `common/extra_series.md` section 4; the designer: "D1
+inside the design; D3, D4, D7 after your proofs"), each a separate item
+| # | Defect | Fix | Test | What it changes elsewhere (measured) |
+|---|---|---|---|---|
+| D1 | a per-coin feed with no rows for a coin took another coin's rows | `feed_registry.FEED_SCOPE` (per coin: funding, whale, the other coins; market-wide: Fear and Greed); `register_feed(scope=)`; the engine, the live instance and the replay pass it; a per-coin feed with no rows stays empty (or is refused if required) | `test_feed_review_fixes.py` (3) | nothing that runs today (one coin per run; this layer keys its family by the traded coin). Five test doubles of `register_feed` given the new parameter |
+| D3 | `bars.csv` rounded every column to 6 decimals | the run's registered feeds' columns at full precision (`write_bars_csv(full_precision=)`) | 1 | a run reading no feed: the same file; a feed-reading run: only the feed's columns (2 funding runs: only `funding_rate` differs, equal once rounded); the other coins' raw prices keep their digits (PEPE ~1.4e-06 was 0.000001) |
+| D4 | the manifest identified the price data only | `manifest.feeds.data`: per registered feed (a family as one) its source and the hash of the rows attached (`run_artifact.feed_data_sha256`) | 1 + the D146 test | a run reading no feed: the same manifest; a feed-reading run: the `data` block added |
+| D7 | a per-bar feed (fill `none`) after its last row was repeated in a backtest, empty live | empty in both (`_premerge_aux_feeds`) | 1 | nothing that runs today (funding is `carry_forward` on this line; the other coins' frame has a row at every bar) |
+Not taken: session C's strict-xfail tests as they are (their D3 case calls `write_bars_csv` with no feed named, their
+D4 case asks `data_sha256` to hash every column: that would change every run's manifest); the same defects are tested
+here on the fixed functions. **For the merge with session C's line:** both change `data_manager.py` (this line:
+`_asof_lookup*`, `_attach_aux_columns`, `register_feed`, `_premerge_aux_feeds`'s fallback and D7 lines, `__init__`)
+and `feed_registry.py` (this line: `FEED_FAMILIES`, `OTHER_COINS`, `FEED_SCOPE`; C: `FEED_FILL['funding_rate']`,
+`accrue`).
