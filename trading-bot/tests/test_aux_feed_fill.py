@@ -138,6 +138,12 @@ def test_fill_none_keeps_empty_bars_empty():
 def test_fill_changes_only_the_bars_that_were_empty(interval_seconds):
     none = _enriched(interval_seconds, "none")
     carry = _enriched(interval_seconds, "carry_forward")
+    # 2026-12-18 (D7, common/extra_series.md, session B's fix): after a feed's LAST reading a 'none' feed is empty
+    # (before: the last reading repeated), so the two fills agree up to the bar holding the last reading only
+    # (session C's fix)
+    last = max(_funding()["timestamp"].max(), _fear_greed()["timestamp"].max())
+    keep = int((none["timestamp"] <= last).sum())
+    none, carry = none.iloc[:keep], carry.iloc[:keep]
     for col in ("funding_rate", "fear_greed"):
         was_set = none[col].notna()
         assert (carry.loc[was_set, col] == none.loc[was_set, col]).all(), col
@@ -150,6 +156,12 @@ def test_the_existing_on_off_components_are_unchanged(interval_seconds):
     their outputs are identical with and without the fill."""
     none = _enriched(interval_seconds, "none")
     carry = _enriched(interval_seconds, "carry_forward")
+    # 2026-12-18 (D7, common/extra_series.md, session B's fix): after a feed's LAST reading a 'none' feed is empty
+    # (before: the last reading repeated), so the two fills agree up to the bar holding the last reading only
+    # (session C's fix)
+    last = max(_funding()["timestamp"].max(), _fear_greed()["timestamp"].max())
+    keep = int((none["timestamp"] <= last).sum())
+    none, carry = none.iloc[:keep], carry.iloc[:keep]
     for make in (lambda: FundingRateMeanReversionComponent(parameters={"threshold": 0.0}),
                  lambda: FearGreedContrarianComponent(parameters={"fear_threshold": 30.0,
                                                                   "greed_threshold": 50.0})):
