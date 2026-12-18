@@ -359,6 +359,23 @@ stamped `Last-Modified: 17 Dec 2026 09:48 GMT`, **about 10 hours after the day e
 **monthly only** (no daily funding folder; November's file stamped 1 Dec 08:09). So a Binance stand-in serves history
 only; live, the bot reads the venue's own series (Kraken), or Binance's API from the live host (refused here, 451).
 
+**8. Are Coin Metrics' free values rewritten after publication?** (`coinmetrics_revisions.py`,
+`coinmetrics_revisions.json`; the same 45 days of BTC, ETH, LTC and USDT values fetched at 00:49 and 05:48 UTC:
+active addresses, transactions, MVRV, supply, exchange inflow, reported spot volume)
+- **In 5 hours, nothing was rewritten**: 0 of 1,069 values changed except one (reported spot volume of 2026-12-17,
+  by 1 part in 100 million); 17 values were filled in for the newest day.
+- The exchange inflow carries a status: **every value of the 45 days is `flash`** (preliminary), with a
+  `status-time` about 26 hours after the day starts (ETH, day 2026-12-16: 2026-12-17 01:54 UTC). None reached
+  "reviewed" within 45 days, so the free tier publishes preliminary values that its paid tier may later replace.
+- Coin Metrics publishes no revision policy (no document found); a status note of 2026-09-17 says daily network
+  metrics from 2026-05-20 on were "corrected" and can be "backfilled", and an outside report (cryptodaily.co.uk,
+  2026-09) says 19 months of ETF wallet data were revised without before-and-after values. Its point-in-time flow
+  series exist in its paid tier only (the free catalog has none).
+- **Reading:** short-term, the values are stable once published (a day's value is known about 26 hours after the
+  day starts); long-term, the vendor corrects history without keeping the old versions. So for a backtest: read a
+  day's value one day late at least, and treat the history as "revised" (the map's rating stands) unless every
+  value is recorded as fetched from now on.
+
 ### The general rule: what tells in advance whether a series carries across venues (asked by "@parent")
 **A series carries from one venue to another when a trader earns money if the two venues disagree on it; it does
 not when it counts what one venue's own participants do or hold.** Arbitrage ties the first kind together; nothing
@@ -421,7 +438,7 @@ Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **
 | Tardis.dev | trades, order book, derivatives | 40+ exchanges, Kraken Futures from 2019-03 | | 2019 | **first day of each month only** for free | tick | | other days paid | | yes | S |
 | Coinbase Exchange API | trades, other markets | spot trades (maker side), candles | 23 | 2014-12 (BTC) | **yes** | tick | yes | free | | yes | S |
 | Upbit API | other markets | Korean won prices (the "Korean premium") | 22 | 2017-09 (BTC, ETH, XRP), others later | partly | 1 m to 1 d | yes | free | | yes | S |
-| Coin Metrics community | on-chain, volume, stablecoins | activity, MVRV (16 coins); spot volume over exchanges (24); USDT supply (2014-10), USDC (2018-08) | 16 to 24 | 2010 to 2021 | **yes** | daily | 1-2 days late | free, no key | non-commercial (the map) | **no**: recomputed | L (catalog) |
+| Coin Metrics community | on-chain, volume, stablecoins | activity, MVRV (16 coins); spot volume over exchanges (24); USDT supply (2014-10), USDC (2018-08) | 16 to 24 | 2010 to 2021 | **yes** | daily | a day's value ~26 h after it starts | free, no key | non-commercial (the map) | **no** long-term (corrections overwrite history; values are `flash`), yes short-term (0 of 1,069 changed in 5 h) | S (two snapshots) |
 | **Blockchair dumps** | on-chain | raw blocks and transactions | BTC, BCH, DOGE, ETH, LTC | 2009 (BTC), 2015 (ETH) | **yes** | per block, daily files | daily | free, 10 kB/s | | **yes** (raw chain) | S |
 | DefiLlama | on-chain, stablecoins | TVL (revised); stablecoin supply by chain | market-wide | 2017-11 (USDT) | yes | daily | yes | free; unlocks paid (402) | | mostly (stablecoins) | S |
 | alternative.me Fear and Greed | sentiment | index | market-wide | 2018-02 | yes | daily | yes | free | | unknown | the map (in use) |
