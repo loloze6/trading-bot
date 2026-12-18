@@ -843,3 +843,29 @@ def test_live_sends_no_order_worth_less_than_the_minimum(tmp_path, monkeypatch):
     assert len(small) > 0, "the minimum never acted: the test proves little"
     assert fills["error"].isna().all() and not any(run.unfilled.values())
     assert run.left_open == {}                                          # leftovers under 40 USD: not "not flat"
+
+
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_ETHUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
+@pytest.mark.timeout(900)
+def test_mock_fills_no_order_worth_less_than_the_minimum(tmp_path, monkeypatch):
+    """Mock is the rehearsal against Kraken: Kraken's minimum applies there too (the operator, 2026-12-18); a minimum
+    far above the test's orders (40 USD) so it acts: no order under it filled; the targets still recorded."""
+    import pandas as pd
+    from live import kraken
+    from live.portfolio_run import run_mock_mode
+    monkeypatch.setattr(kraken, "MIN_ORDER_VALUE", 40.0)
+    folder = tmp_path / "pf"
+    (folder / "strategies").mkdir(parents=True)
+    doc = json.loads((V8 / "portfolio.json").read_text())
+    keep = [s for s in doc["strategies"] if Path(s["config"]).name.startswith(("074-01", "018-05"))]
+    for s in keep:
+        shutil.copyfile(V8 / s["config"], folder / s["config"])
+    (folder / "portfolio.json").write_text(json.dumps(dict(doc, coins=["BTCUSD", "ETHUSD"], strategies=keep)))
+    run = run_mock_mode(folder / "portfolio.json", "mock", 20, 10_000, {"BTCUSD": 0.0001, "ETHUSD": 0.001},
+                        FakeKraken(), now=pd.Timestamp("2025-06-10 13:27:11"), root=tmp_path / "runs")
+    coins = pd.read_csv(run / "session_01" / "coins.csv")
+    filled = coins[coins["order"] != 0]
+    assert len(filled) > 0 and (filled["order"].abs() * filled["price"] >= 40.0 * 0.99).all()   # price: with slippage
+    held_back = coins[(coins["order"] == 0) & (coins["gap_left"].abs() > 0)]
+    assert len(held_back) > 0, "the minimum never acted: the test proves little"
