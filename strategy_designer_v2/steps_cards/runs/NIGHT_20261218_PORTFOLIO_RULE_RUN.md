@@ -45,7 +45,7 @@ verdict saw, the new rule is below today's (8 months).
 | 2 | the honest judge, a standard tool; two figures per version | done 02:14 |
 | 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | rules by version built; v24 rebuilt exactly 00:05; 10 common records: running |
 | 4 | today's rules against the new rule, same coins and windows, by the honest judge | done 01:44 (without the 10) |
-| 5 | the final test of both versions on the new final draw (session E's) | running since 00:21 (expected outcomes written before) |
+| 5 | the final test of both versions on the new final draw (session E's) | done 03:11: F2 leaning F1 |
 | 6 | the night before's finds, if the designer passes them | waits |
 
 ## Stage 1 (23:35 to 23:42 UTC): the definitions, before any code
@@ -248,3 +248,26 @@ rule 2 "by the sign" (v8 to v17: the honest level is about +26 %, half of rule 2
 books made before v8. The honest figures read **today's records** (001-01's common record rerun on 2026-12-15, session
 E's finding on v8's reference tests): the stored v8 figure reads the older one. Uncorrected in every honest figure:
 step 5's verdicts, the ideas, the rules' design. The new rule's honest figure is the highest of every version.
+
+## Stage 5's reading (03:12 UTC): the final test on ICP, CVX, QNT, MANA
+**Said before reading (the expected outcomes file):** weak evidence: 4 coins, short history, v8's books already read
+on these coins outside the workflow; fair between the two versions, little power. **The new rule is tested without the
+10 Calmar-only books** (the present pool). About 90 variants were tried by session 1 on the research years; this draw
+is the one check none of that search saw.
+Done 03:11 UTC (the record `orchestration/combine/final_tests/final_ICP-CVX-QNT-MANA.json`, the reports
+`final_ICP-CVX-QNT-MANA/<version>/report.md`; the reading `night_20261218/portfolio_rule/final_test_reading.py`, `.json`).
+The coins have data from 2021-01 (17 windows, w16 to w32), not only from 2022.
+| On the final coins, 2021-01 to 2026-08 | today's rules (`a1218_today` = v24) | the new rule (`a1218_distinct_bets`) |
+|---|---|---|
+| strategies | 18 | 34 |
+| Sharpe after costs (holding the same coins 0.688) | 0.642 (below holding: the workflow's bar not met) | **0.703** (above holding by 0.015: met) |
+| yearly return / worst fall, as built | +12.1 % / 28.5 % | +5.3 % / **8.7 %** |
+| yearly at a 20 % worst fall (scale) | +8.3 % (x 0.67) | **+12.4 %** (x 2.43) |
+| windows above the other, each at its own scale | | **10 of 17** (luck 31 %) |
+| Sharpe by year 2021 / 22 / 23 / 24 / 25 / 26 | 1.70 / -0.21 / 1.80 / 0.67 / -1.31 / **-2.19** | 1.55 / 1.07 / 0.97 / 0.92 / -0.03 / **-2.85** |
+**Reading: F2, leaning to F1, as expected; F4 for today's rules.** The draw cannot tell the two apart (Sharpe within
+0.06; 10 of 17 windows, luck 31 %). What leans to the new rule: a fall three times shallower as built, so more return
+at the accepted fall (+12.4 % against +8.3 %), and better years 2022, 2024, 2025. Against it: **2026 again** (Sharpe
+-2.85 against -2.19), the same sign as on the research years. Both earn far less here than on the portfolio coins
+(Sharpe 0.6 to 0.7 against 1.6 to 2.0 honest): new coins, a short and hard span, and v8's earlier reading of these
+coins was weak too.
