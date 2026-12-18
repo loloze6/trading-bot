@@ -332,6 +332,15 @@ which equals the index's value at that instant, measured 2026-12-17); the curren
 `tools/fetch_dvol.py`, coverage recorded. **Why this can't leak:** each value is the index's at its stamp; the first
 bar that starts at or after the stamp reads it (on daily bars, day D reads the value at D's start, the end of D - 1). Two fetches on 2026-12-17 gave the same 2,093 days.
 
+### 3.3g The price of leverage — `bitfinex_fUSD_p30_1d.csv` (2026-12-18)
+
+Bitfinex's 30-day dollar lending rate (no key; `timestamp, date, bitfinex_usd_lending`), a rate per day: what traders
+pay to borrow dollars for margin, market-wide. One row a day from 2016-07-31 (12 days missing, 9 after Bitfinex's hack
+of 2016-08; 31 days at exactly 0 in 2016-2017), **stamped at the day's end** (the daily candle's close, the last loan of
+the day); the current day is not written. Written by `tools/fetch_bitfinex_lending.py`, coverage recorded. **The data
+side only:** no feed name yet in `data/feed_registry.py` (left to the feed mechanism's merge, 2026-12-18). **Why this
+can't leak:** a day's last traded loan is final at the day's end, the row's stamp.
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,
