@@ -85,8 +85,8 @@ def other_assets(data=DATA):
     yes = OTHER in target_box.available_information(data)[0]
     return {"kind": OTHER, "coin": "all", "available": "yes" if yes else "no",
             "read_by_the_workflow": "yes" if yes else "no", "lines": [],
-            "why": ("the market's columns are handed to a strategy (trading-bot/data/market.py)" if yes else
-                    "no strategy is handed another asset's bars or the market's columns")}
+            "why": ("the other coins of the run's list are handed to a strategy, raw (trading-bot/data/other_coins.py)"
+                    if yes else "no strategy is handed another asset's bars")}
 
 
 def name_parts(path):

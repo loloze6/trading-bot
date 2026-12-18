@@ -30,7 +30,7 @@ reaches the steps with no other edit; a branch adds its row here.
 | derivatives | the coin's perpetual future: its funding rate | |
 | on-chain | what the coin's own blockchain records | |
 | sentiment and news | the market's mood: a sentiment index, the news | |
-| macro and other markets | the crypto market as a whole at the same time: its move over each bar (the average move of 25 large coins, each counting equally) and the coin's place among those coins | another single coin's own bars (one coin leading another, a spread between two coins) |
+| macro and other markets | the other coins of the run's own list at the same time (the market of a run is the coins it trades: 12 drawn coins in a research run, 25 in a common record), each one's bars (open, high, low, close, volume), read together, never one coin by name: how the coins moved on average, how many rose or fell together, the coin's place among them, the coins that moved most | one named coin's own bars (BTC's trend for an altcoin, a spread between two named coins); a coin outside the run's list |
 | calendar | the time of each bar: its hour, weekday and date | |
 
 ## The information the data provides (2026-12-04; topic 61, the designer's amendment)
@@ -41,11 +41,12 @@ that has a value on at least one bar, classed by the table below (the classing r
 information). **Provided means a strategy can read it:** until 2026-12-17 the backtest gave a strategy one coin's bars
 only, so **macro and other markets** (another coin, BTC's trend for an altcoin) was not provided, though the files hold
 several coins (2026-12-06, the operator's go: `loop20261206_r01_run`, a variety run aimed at it, stopped at step 1, "not
-researchable": each coin is tested on its own bars). **Since 2026-12-17 (the market layer, branch
-`night20261217-market-layer`, `runs/NIGHT_20261217_MARKET_LAYER_RUN.md`) a strategy reads the market's columns**, which
-the bot builds from these same files (`trading-bot/data/market.py`: the average move of the portfolio group's coins,
-the coin's place among them); they are classed below and count as provided when they hold a value (`target_box.py`,
-`market_columns`). A strategy still reads no other coin's own bars.
+researchable": each coin is tested on its own bars). **Since 2026-12-18 (branch `night20261218-market-raw`,
+`runs/NIGHT_20261218_MARKET_RAW_RUN.md`; the night before's market of 25 fixed coins replaced) a strategy reads the
+other coins of its run's own list, raw** (`run_coins.md`): each other coin's candle at each bar, built by the bot from
+these same files (`trading-bot/data/other_coins.py`, the feed family `other_coins`); its components aggregate them.
+The family is classed below and counts as provided when it holds a value (`target_box.py`, `feed_columns`). A strategy
+reads no coin by name and no coin outside its run's list.
 | Column | Information | Why |
 |---|---|---|
 | timestamp | calendar | the time itself |
@@ -60,9 +61,7 @@ the coin's place among them); they are classed below and count as provided when 
 | taker_buy_base_asset_volume | trades and the order book | the aggressor side (buying against selling volume) |
 | taker_buy_quote_asset_volume | trades and the order book | the same in dollars |
 | funding | derivatives | the perpetual's funding rate |
-| market_return | macro and other markets | the market's move over the bar (other coins' moves), built by the bot from the coins' files |
-| market_coins | macro and other markets | how many coins the market counts at the bar |
-| coin_rank | macro and other markets | the coin's place among the other coins over the bar |
+| other_coins | macro and other markets | a feed family: each other coin of the run's list, its candle at the bar (`other_<field>_<k>`), built by the bot from the coins' files |
 A column with values that the table does not class is reported beside the result (`unclassed`), not guessed.
 Measured 2026-12-04 (85 Kraken files, 19 coins): values in timestamp, open, high, low, close, volume, close_time,
 quote_asset_volume, number_of_trades; the taker-buy columns are empty, `ignore` is always 0. **Provided: price,
@@ -70,5 +69,6 @@ volume, calendar.** Not provided: trades and the order book, derivatives, on-cha
 markets (no strategy reads another asset's bars; above) (a funding feed and a Fear and Greed fetcher exist in the bot, but no file of them is
 read for the workflow's coins).
 Measured 2026-12-17 on branch `night20261217-market-layer` (`target_box.available_information()`): **Provided: price,
-volume, macro and other markets, calendar**; unclassed: none.
+volume, macro and other markets, calendar**; unclassed: none. The same on 2026-12-18, branch `night20261218-market-raw`
+(the family `other_coins` in place of the three market columns).
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.

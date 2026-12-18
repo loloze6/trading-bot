@@ -4,11 +4,16 @@ Branch `night20261218-market-raw`, from `night20261217-market-layer` (`6be27ad04
 `runs/night_20261218/prompts/00_common.md` and `B_market_raw.md` (working branch `ccr-6624e33e-aakrpv`). Times in UTC.
 
 ## State (updated at each stage; read first when resumed)
-- **Done:** stage 1 (the picture), stage 2 (the design) written. Commit: see `git log` (this paragraph's commit).
-- **Running:** nothing.
-- **Next:** stage 3, the build (the list carried to the engine; the other coins' raw columns as one feed family; the
-  components rewritten; the old three feeds removed).
-- Venv: `/home/user/venv` (made this session from `trading-bot/requirements.txt`).
+- **Done (00:35 UTC):** stages 1, 2; stage 3 built (backtest side, live side, tests); stage 4 partly (v8 reruns 48 of
+  48 identical on the first build; the old values reproduced; live tests 8 of 8); stage 5 partly (5 components, their
+  specs and standard checks; classing rows; `data_available.md`; `common/run_coins.md`). Commits on
+  `night20261218-market-raw` up to the one of this paragraph.
+- **Running:** the hourly measured spreads (`spread.py`), the components' real-data checks, the cards' suite "before",
+  the funding reruns "before" (all in this session's scratch).
+- **Next:** the catalogue rows with the spreads, the build records; the suites "after"; the final reruns; report to
+  "@parent"; stage 6 (the trial); stage 7 (the live steps).
+- Venv: `/home/user/venv` (made this session from `trading-bot/requirements.txt`). "Before" code: a worktree of
+  `6be27ad047c` in the session's scratch.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -159,3 +164,60 @@ and no decision before it.
 A daily and an hourly window of a strategy reading the 24 other coins: time and memory with close and volume, and
 with the whole candle; `bars.csv` size. Decision rule (written before): the whole candle if it costs less than a
 quarter more time and memory than close and volume.
+
+---
+
+## Stage 3. The build (00:00-00:20 UTC; commits `a32f3d6902c`, then two more)
+
+| File | What | New or changed |
+|---|---|---|
+| `trading-bot/data/other_coins.py` | the definition and the read: the other coins of a list (`others`), their columns (`column`, `columns`), a coin's bars by the price path (`coin_bars`, at the traded coin's file bar), bars from any completed candles (`bars_from_rows`, live), a coin's first used day (91st), the run's frame (`other_coins_frame`: every bar of the grid, a row of empty values where no other coin traded) | new (replaces `data/market.py`) |
+| `trading-bot/data/fetchers/other_coins_fetcher.py` | `OtherCoinsFetcher`: the frame as one feed family; names its columns and which coin each k is | new (replaces `MarketFetcher`) |
+| `trading-bot/data/feed_registry.py` | `FEED_FAMILIES`, `OTHER_COINS` (window `BAR`, delay 0, agg last, fill none); the three market feeds removed | changed |
+| `trading-bot/core/backtester.py` | `BacktestEngine(coin_list=)`; `load_data`: a family gets the run's bar, list and file bar, and each of its columns is registered; refused with no list; the manifest's `feeds.other_coins` (k → coin) | changed |
+| `trading-bot/core/launcher.py` | `run_backtest(coin_list=)`, passed to the engine | changed: 2 lines and the docstring |
+| `trading-bot/backtest/run_protocol.py` | the protocol's `coin_list` handed to every `run_backtest` call; absent: nothing changes | changed: 2 lines |
+| `trading-bot/data/data_manager.py` | the per-bar join: the float feeds of one pre-merged frame joined in one lookup (`_asof_lookup_many_with_causality_guard`, the same values and refusals as one per column); live: a pushed feed's grid computed once per push | changed (speed; found needed: 50 s → 7.6 s for a daily year with 24 other coins) |
+| `trading-bot/strategies/strategy_components.py` | the old three components rewritten on the raw columns + `CoinsMovingTogetherComponent`, `CoinBehindLeadersComponent`; shared `other_coins`, `coin_moves`, `market_moves` | changed (the night before's section replaced) |
+| `trading-bot/live/instance.py`, `portfolio_run.py`, `portfolio_paper.py`, `portfolio.py`, `proof/portfolio_proof.py` | the other coins from the portfolio's own candles (no extra fetch: `market_coins`, the `extra` fetch, `extra_rows` removed); the instance registers a family column by column; the proof registers it as the engine | changed |
+| `strategy_designer_v2/.../04_backtest/helper/run_backtest.py`, `orchestration/common_record/helper/common_record.py` | every wrapper call's protocol carries the run's list | changed: a parameter each |
+| removed | `config/market.yaml`, `data/market.py`, `data/fetchers/market_fetcher.py`, `tests/test_market_layer.py`, `common/test_market_coins.py` | git keeps them |
+| tests | `tests/test_other_coins.py` (19), `tests/test_live_other_coins.py` (8, from `test_live_market.py`), the 5 specs, the harness (synthetic and real other coins), two registry counts | |
+
+**Found by the live proof and fixed (not a patch: one rule):** the engine read the other coins from the largest file
+dividing the bar (the daily file) while the traded coin was built from hourly candles (`fetch_interval_seconds=3600`):
+the same day's volume summed differently in the last digits (7408.80205789 against 7408.802057889999). Rule: the other
+coins are read at the traded coin's own file bar (`file_bar_seconds`, the run's DataManager's).
+
+### The cost of the raw candle, measured (ETH, the 25 portfolio coins as the list: 24 other coins)
+| Run | close and volume | the whole candle | more |
+|---|---|---|---|
+| daily, 2022 (365 bars + warm-up) | 7.6 s, 257 MB, `bars.csv` 238 KB (99 columns) | 7.6 s, 265 MB, 385 KB (171 columns) | +0 % time, +3 % memory |
+| hourly, 2022-01..04 (2,880 bars + warm-up) | 31.3 s, 437 MB, 1.85 MB | 34.5 s, 472 MB, 2.98 MB | +10 % time, +8 % memory, +61 % `bars.csv` |
+**By the rule written before (less than a quarter more time and memory): the whole candle.** The record grows with
+the list (120 columns for 24 other coins); step 4 keeps `bars.csv` gzipped. (Measured beside the reruns: times are
+indicative.)
+
+## Stage 4. The proofs
+
+### (d) The night before's three values, from the raw data (scratch `repro/`)
+Two checks, the 25 portfolio coins as the list, each coin as the traded coin, old values from the base code (worktree
+of `6be27ad047c`, `data/market.py`'s `market_frame`):
+1. **Completeness: the old definition recomputed from the raw columns alone** (the family's frame and the traded
+   coin's bars; a coin's move since its last bar up to 30 days, the 91st-day rule on every coin) against the old
+   `market_return`, `market_coins` and `coin_rank`:
+   | Bar, span | Old rows | Identical (all three) | Different |
+   |---|---|---|---|
+   | 1h, 2024-01..06 | 108,925 | **108,925** | 0 |
+   | 1d, 2019-01..2025-10 | 62,400 | **61,992** | 408, each on a coin's 91st day: its first move used its 90th day's close, a day the raw layer never shows (`data_use.md`: never used) |
+   The raw layer holds everything the old values were made of.
+2. **The components as built** (the simpler definition of stage 2: every coin's move over the traded coin's bar,
+   computed on the strategy's own rows) against the old per-bar values, at the traded coin's bars:
+   | Bar | Bars | Market move identical | Rank identical | Differences, by cause |
+   |---|---|---|---|---|
+   | 1d | 46,157 | 44,330 (96.0 %) | 45,862 (99.4 %) | market: the traded coin in its first 90 days (old: not counted; now always counted) 1,498, another coin with a hole at the row or the row before 327, the traded coin's own hole 2; rank: another coin's hole 293, own hole 2; **unexplained 0** |
+   | 1h | 101,689 | 92,716 (91.2 %) | 95,157 (93.6 %) | market: another coin's empty hour 7,027, the traded coin's first 90 days 1,555, own hole 391; rank: another coin's empty hour 6,241, own hole 291; **unexplained 0** |
+   The traded coin's first 90 days are never traded (`data_use.md`), only read as warm-up. The hourly gap is the
+   choice "a coin with no bar at the row or the row before does not count there" (the old market counted its move
+   since its last trade, over a longer span than the others'). Both are definitions a component can now choose: the
+   old one needs a component reading 30 days of rows (720 hourly) back: possible, not built (simplest first).

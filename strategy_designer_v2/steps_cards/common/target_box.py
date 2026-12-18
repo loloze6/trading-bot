@@ -153,7 +153,7 @@ def available_information(data=DATA):
     """The information the workflow's data provides to a strategy (common/data_available.md, "The information the data
     provides"): what a strategy is HANDED (2026-12-17): the columns of a bar the engine gives a strategy
     (handed_bar_columns) that hold a value in the Kraken bar files, and the feeds the bot builds for the workflow's
-    coins that hold a value (feed_columns), each classed by the card's table. A column the files hold but the engine
+    coins that hold a value (feed_columns, a family by its name), each classed by the card's table. A column the files hold but the engine
     does not hand a strategy (number_of_trades, close_time...) is not provided.
     (the question 1 values, in the standard's order; the columns with values the table does not class)."""
     import pandas as pd
@@ -197,31 +197,35 @@ def handed_bar_columns():
 
 def feed_columns(data=DATA):
     """Whether each feed the bot can register (trading-bot/data/feed_registry.py, FEED_REGISTRY) holds a value for the
-    workflow's coins (column -> bool): built as a backtest builds it, from the local files only (no exchange call), for
-    the first market coin over the last 90 days of its daily file; a feed that cannot be built there holds none. Empty
-    when `data` is not the folder the bot reads.
+    workflow's coins (feed name -> bool): built as a backtest builds it, from the local files only (no exchange call),
+    for the first portfolio coin (coins.py) over the last 90 days of its daily file; a feed family (the other coins of
+    the run's list) with the portfolio group as the list, holding a value when one of its columns does; a feed that
+    cannot be built there holds none. Empty when `data` is not the folder the bot reads.
     Why this cannot leak: it reads whether the columns hold values, never a value used by a decision."""
     if Path(data).resolve() != DATA.resolve():
         return {}
     _bot()
     import logging
     import pandas as pd
-    from data.feed_registry import BAR, FEED_REGISTRY, FEED_WINDOW_SECONDS
-    from data.market import load_market
+    import coins
+    from data.feed_registry import BAR, FEED_FAMILIES, FEED_REGISTRY, FEED_WINDOW_SECONDS
     logging.getLogger("trading_bot").setLevel(logging.ERROR)
-    market = load_market()
-    symbol = market.symbols[0]
-    last = pd.read_csv(Path(data) / f"{market.exchange}_{symbol}_1d.csv", usecols=["timestamp"])["timestamp"].iloc[-1]
+    coin_list = [f"{c}USD" for c in coins.portfolio_group()]
+    symbol = coin_list[0]
+    last = pd.read_csv(Path(data) / f"kraken_{symbol}_1d.csv", usecols=["timestamp"])["timestamp"].iloc[-1]
     end = pd.Timestamp(last).normalize()
     start = end - pd.Timedelta(days=90)
     out = {}
     for name, factory in FEED_REGISTRY.items():
         try:
             kw = {"bar_seconds": 86400} if FEED_WINDOW_SECONDS[name] == BAR else {}
-            fetcher = factory([symbol], str(start.date()), str(end.date()), str(DATA), exchange=market.exchange, **kw)
+            if name in FEED_FAMILIES:
+                kw["coin_list"] = coin_list
+            fetcher = factory([symbol], str(start.date()), str(end.date()), str(DATA), exchange="kraken", **kw)
             fetcher.remote = False                       # the local files only, as a backtest reads them
             frame = fetcher.get_data(symbol)
-            out[name] = bool(name in frame.columns and frame[name].notna().any())
+            cols = fetcher.columns if name in FEED_FAMILIES else [name]
+            out[name] = bool(any(c in frame.columns and frame[c].notna().any() for c in cols))
         except Exception:                                # not buildable from the files: it holds no value here
             out[name] = False
     return out
