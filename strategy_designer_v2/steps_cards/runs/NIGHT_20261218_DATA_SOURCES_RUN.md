@@ -5,18 +5,17 @@ higher yearly return at the accepted worst fall, on years not used to choose."
 **This session's own need:** know what data exists for free, on the web, that a trading strategy on crypto perpetual
 futures could read, each source really checked, so that the next data work goes to the right source first.
 
-## State (updated at each stage)
-- **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent"); stage 2, a first pass on every kind (2a to 2g).
-- **Running:** nothing.
-- **Done also:** stage 3's two measures (Gate funding: poor on 12 of 19; Binance perpetual flow: poor on 17 of 19).
-- **Done also:** stage 4, the table and the recommendations (first version).
-- **Done also:** the mid-night table sent to "@parent" (00:16); Bitfinex positions measured against Kraken's (poor on 12 of 12).
-- **Done also:** Deribit funding measured (good on BTC, ETH, from 2019-04-30); Binance announcements sampled (item 5); Coin Metrics snapshot 1 at 01:05.
-- **Done also:** basis and OI change across venues measured (item 6); the general rule written ("@parent"'s question); Kraken spot flow left to session C's measure (stopped, script removed).
-- **Running:** nothing.
-- **Done also:** events known in advance (2i: KuCoin, OKX, DefiLlama unlocks, CoinMarketCap unlocks, ALFRED vintages).
-- **Done also:** Binance's price measured as a stand-in before Kraken's listing (close on 7 of 7); alt options checked (Deribit lists AVAX, TRX, XRP, SOL options today; no implied-volatility history for them: DVOL BTC, ETH, SOL only).
-- **Next:** Coin Metrics snapshot 2 after 07:00 and the comparison; the final table and message at 09:00.
+## State (updated at each stage; 2026-12-18 01:32 UTC)
+- **Done (all committed):** stage 1 (cryptohftdata.com, read and sampled); stage 2, every kind (2a to 2i);
+  stage 3, seven measures against Kraken's own or the venue's first trade (Gate funding; Binance perpetual flow;
+  Bitfinex positions; Deribit funding; Binance announcements; basis and open interest across venues; Binance's
+  price before Kraken's listing) and the archive's freshness; the general rule ("@parent"'s question); stage 4, the
+  table and the first source per kind. Reported to "@parent": stage 1 (23:44), the table (00:16), the Bitfinex
+  correction (00:21), the rule (01:20).
+- **Running:** nothing. A scheduled check-in at 07:05 UTC (`trig_0197hdCRjmdfusSeQvjCb9CG`).
+- **Next:** at 07:05, Coin Metrics snapshot 2 (`coinmetrics_revisions.py snap <cache> t0705`, then `compare <cache>
+  t0105 t0705`; snapshot 1 is in the session's scratch cache: if it is lost, say so and skip); then the final
+  message to "@parent" at 09:00 UTC.
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
