@@ -18,7 +18,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from data.fetchers.macro_fetcher import SERIES, MacroFetcher  # noqa: E402
+from data.fetchers.macro_fetcher import DATA_SERIES, SERIES, MacroFetcher  # noqa: E402
 
 FIRST = "2016-01-01"            # the workflow's first year (FRED's S&P 500 starts 2016-12)
 
@@ -27,10 +27,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--until", help="the last day fetched (default: two days ago, UTC)")
     ap.add_argument("--data-dir", default=str(PROJECT_ROOT / "local_data"))
+    ap.add_argument("--feeds", nargs="*", default=list(SERIES) + list(DATA_SERIES),
+                    help="the series to fetch (default: every one; DATA_SERIES have a file but no feed name yet)")
     a = ap.parse_args(argv)
     until = a.until or str(dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1))
     failed = 0
-    for feed in SERIES:
+    for feed in a.feeds:
         f = MacroFetcher(FIRST, until, feed=feed, localStorage=True, data_dir=a.data_dir)
         d = f.get_data(feed)
         if d.empty:

@@ -341,6 +341,15 @@ the day); the current day is not written. Written by `tools/fetch_bitfinex_lendi
 side only:** no feed name yet in `data/feed_registry.py` (left to the feed mechanism's merge, 2026-12-18). **Why this
 can't leak:** a day's last traded loan is final at the day's end, the row's stamp.
 
+### 3.3h US yields — `fred_DGS10_1d.csv`, `fred_DGS2_1d.csv` (2026-12-18)
+
+The 10-year and 2-year Treasury yields from FRED (no key; `timestamp, date, us_10y_yield` / `us_2y_yield`), percent,
+market-wide, from 2016-01 (the files; FRED has decades). Stamped like the S&P 500 (3.3e): the close of day D at 23:00 UTC
+of the next trading day, when FRED publishes it. **Point in time:** FRED does not revise them (2016-2021 as published on
+2022-01-03 equal today's on 1,501 of 1,501 days each); the revised dollar index and Nasdaq are left out. Written by
+`tools/fetch_macro.py --feeds us_10y_yield us_2y_yield`, coverage recorded. **The data side only:** `DATA_SERIES` in
+`data/fetchers/macro_fetcher.py`, no feed name yet (left to the feed mechanism's merge).
+
 ### 3.4 Sentiment — `FearGreedFetcher`
 
 `fear_greed_daily.csv` — produced by `trading-bot/data/fetchers/fear_greed_fetcher.py:54`,

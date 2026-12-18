@@ -32,6 +32,15 @@ logger = logging.getLogger("trading_bot")
 
 URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
 SERIES = {"sp500": "SP500", "vix": "VIXCLS"}     # feed name -> FRED series id
+#: Series with a data tool and a local file but no feed name yet (2026-12-18, session C, the data side only: a feed name
+#: in data/feed_registry.py, which reads SERIES only, is left to the feed mechanism's merge). Only series FRED does not
+#: revise: the yields' values of 2016-2021 as published on 2022-01-03 (ALFRED) equal today's on 1,501 of 1,501 days
+#: each (runs/night_20261218/data_mechanism/fred_more.json); the broad dollar (DTWEXBGS, revised on 1,472 of 1,492 days)
+#: and the Nasdaq (617 of 1,512) are left out, as is Fed funds (DFF: a value every calendar day, published the next
+#: business day, which the next-row stamp below does not express).
+#:   us_10y_yield -- the 10-year Treasury yield, percent (FRED DGS10; from 1962)
+#:   us_2y_yield  -- the 2-year Treasury yield, percent (FRED DGS2; from 1976)
+DATA_SERIES = {"us_10y_yield": "DGS10", "us_2y_yield": "DGS2"}
 
 
 def _get(url, tries=3):
@@ -64,7 +73,7 @@ class MacroFetcher(BaseFetcher):
         super().__init__(start_date=start_date, end_date=end_date, symbols=[feed], interval_seconds=86400,
                          localStorage=localStorage, data_dir=data_dir)
         self.feed = feed
-        self.series = SERIES[feed]
+        self.series = SERIES[feed] if feed in SERIES else DATA_SERIES[feed]
 
     def cache_key(self, symbol: str) -> str:
         """One file per series, whatever the traded symbol (a market-wide value)."""
