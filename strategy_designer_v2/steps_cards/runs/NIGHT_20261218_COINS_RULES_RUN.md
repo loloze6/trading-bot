@@ -7,7 +7,10 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Next:** all five tasks done; the final message to "@parent" at 09:00 UTC; until then, checks of what is open.
+- **Running:** task 6, the 10 common records (`common_record.py --register --keys-file
+  runs/night_20261218/coins_rules/calmar_only_without_common_record.json --shard i/3`, logs scratchpad `cr_shard*.txt`;
+  resumable: a record whose result exists is not run again). **Next:** commit each record as it lands; the final
+  message at 09:00 UTC.
   The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
   built (this commit).
 
@@ -23,6 +26,8 @@ years not used to choose.**
 | 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
 | 4 | why v8's five reference tests fail | done: cause proven; a decision for the operator |
 | 5 | why line 7.d did not run on 135-02.b1 | done |
+| 6 | (the designer, 00:53) the 10 Calmar-only common records session A lacks | running (3 shards) |
+| 7 | (the designer, 00:53) task 4's option A as a proposal | prepared as new files; the change of the live file blocked, for the operator |
 
 ## Task 1: the new final draw
 **The seed, written before the draw (2026-12-17 23:45 UTC): `20261218`** (the draw's date, as the draw of 2026-11-26
@@ -248,3 +253,45 @@ against the records). Until decided the five tests stay failing, by design.
    "line 7.g still runs on it", which is what happened (7.g at 07:18:51, called by its own rule, B10).
 5. So it is the rule working as written, not a fault; whether a confirmed effect that loses this much (t −2.50, a book
    at Sharpe −0.82) deserves another line is a question about the rule, not about this run.
+
+## Task 7 (the designer, 00:53): task 4's option A, prepared as a proposal
+**What happened:** writing the measured-again file over `trading-bot/portfolios/v8_24coins/portfolio.json` and the
+stage-5 references was **blocked by the session's permission guard** (a change to a live portfolio file). It was not
+done another way. Instead the proposal is **new files only**, in `runs/night_20261218/coins_rules/option_a/`, made by
+the repository's own tools, and the tests were run pointed at them (no repository file changed).
+**The tools:** `trading-bot/live/tools/portfolio_from_research.py v8 --coins "AAVE, ADA, ALGO, ATOM, AVAX, BCH, BTC,
+CRV, DOGE, DOT, ETH, FIL, GRT, INJ, LDO, LTC, NEAR, TRX, XRP, XLM, SOL, UNI, LINK, SHIB" --out <new folder>` (the
+command of the file's own commit `498e2eb7722`), then `runs/stage5_mock/expected_range.py <portfolio.json> --account
+538 --days 98` and `--days 28`. The same file comes out of the base commit's code (field by field, the code's commit
+aside): the change is the record's alone.
+**Before and after (every number of the live file that changes):**
+| Field | Today (old record) | Option A (today's records) |
+|---|---|---|
+| `size` | 0.9357 | 0.9222 |
+| `sizing_source.worst_fall_at_the_factors` | 0.2138 | 0.2169 |
+| `coin_scaling.correlation_factor` | 1.5633 | 1.5764 |
+| `coin_scaling.default_scalar` (XLM, SOL, UNI, LINK, SHIB) | 1.2816 | 1.2997 |
+| `coin_scaling.coin_scalar` (19 coins) | e.g. AAVE 1.3644, DOGE 0.7729, XRP 0.9512, TRX 1.2039 | 1.3796, 0.7829, 0.9693, 1.2236 (all 19: `option_a/portfolio.json`) |
+| `sizing_source.commit` | `f429e3566da` | the commit that writes it |
+| coins, strategies, weights, `stop_fall`, `max_leverage` | unchanged | unchanged |
+The judge's figures at the accepted 40 % fall (`test_judge`): yearly all years 46.72 % to 44.49 %, from 2022 26.24 %
+to 26.47 %.
+**The files option A changes:** `trading-bot/portfolios/v8_24coins/portfolio.json`; `runs/stage5_mock/expected_range.json`,
+`expected_range_28d.json`, `expected_range.daily.csv.gz` (the proposal's three files, their `portfolio` field to be
+the live path when written in place); two tests' numbers: `common/test_portfolio_book.py` (0.2138: better read from the
+file's `sizing_source`) and `reasoning/judge/helper/test_judge.py` (0.4672 and 0.2624 to 0.4449 and 0.2647).
+**Proof:** the three test files run against the proposed files (portfolio_book's live file and reference pointed at
+them, nothing in the repository changed): **19 of 21 pass; the 2 others fail only on those numbers written in the tests**
+(0.2169 against 0.2138; 0.4449 against 0.4672).
+**What the host runs, as far as the repository tells** (`live_preparation/06_live.md`, 2026-12-08): the host (netcup)
+runs **`paper` on `v8_20coins_sized`**, not `v8_24coins`; **"no real order ever sent"**; the service never passes
+`--orders on`. `v8_24coins` is the file of stage 5's mock (its expected range). So option A changes no file the host
+runs. `v8_20coins_sized` has its own older sizing (size 1.4664, fall at the factors 13.64 %, 2026-12-07, another code
+and coin list): not reproduced here. **The operator must confirm what the host runs today.**
+**If the operator approves A:** (1) take this branch's proposal into the working branch: the four files written in
+place and the two tests' numbers (a commit the operator's session makes; the guard asks the operator); (2) nothing on
+the host, as long as it runs `v8_20coins_sized`; if it runs `v8_24coins`, a clean stop, the new `portfolio.json`
+copied, a 1-day `paper` with its replay proof, then the run again (`03_operations.md`, cases 6 and 7). **If not
+(option B):** the live file stays; `test_portfolio_book`'s two tests, `test_judge`'s frame test and `test_part_sizing`'s
+two tests are rewritten to compare with the record the live file was made on (the old record, no longer in the
+repository's files: they would test nothing against today's records), or marked as known differences.
