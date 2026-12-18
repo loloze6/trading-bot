@@ -436,3 +436,10 @@ python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --pyt
   history), the 7 other drawn coins (their windows are not run: "the dates were not fetched"), so a find trades live on
   8 coins at most. Researchable, narrowly:
   `python3 orchestration/run_brief/helper/run_brief.py --run n1218_wikipedia_run --python VENV_PYTHON --theme "$(cat runs/night_20261218/themes/wikipedia.theme.txt)" --budget 20 --data-use 2`
+- **#17, gold (PAXG on Kraken):** daily from 2019-10-29, 0 missing days; hourly thin (4,233 hours without a trade).
+  Against Coinbase's PAXG (from 2025-05 only): median gap 0.036 %, 0 days beyond 2 %; against gold itself not measured
+  (no free gold history reachable: FRED's series discontinued, Yahoo refuses this host). Not built: the run's other
+  coins read only the run's list, where PAXG is not; a market-wide feed of its close would be the way (2 choose years).
+- **Not checked further tonight, with the reason:** #40 GDELT and #41 raw blocks (each a day or more of fetching);
+  #35 Binance's announcements and #34 the venue's market history (session D sampled them; few events a coin, or check
+  years only).
