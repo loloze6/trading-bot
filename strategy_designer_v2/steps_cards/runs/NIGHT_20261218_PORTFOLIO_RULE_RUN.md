@@ -1,16 +1,13 @@
 # Night of 2026-12-18, session A: the portfolio rule
 
 ## State (updated at each stage; read first when resumed)
-**2026-12-18 05:58 UTC** (resumed 05:48 after the usage limit, 03:37 to 05:40, and a fresh container). Branch
-`night20261218-portfolio-rule`, now with session E's branch to `6f6d8b2400f` (merged at `4835cb8e280`: 8 of the 10
-Calmar-only common records). Venv `/home/user/venv`; judge cache
-`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`. **Done:** stages 1 to 5 (see the
-table of stages); the designer's question 2. **Running:** question 1 (`q1_2026_by_strategy.py`, tracked task). **Next:**
-question 1's reading; the judge on `today` and `distinct_bets` with the 8 new records; at 07:15 the third version
-`a1218_distinct_bets_full` with the records that exist then; **the final message to the designer at 08:00 UTC** (the
-designer, 05:47). The cards' tests: 441 passed, 1 failed (`common/test_portfolio_book.py::test_reproduces_the_reference_daily_return`:
-the live v8's reference, session E's finding: 001-01's record rerun on 2026-12-15; not touched here); run with `-x`, so
-the tests after it were not run.
+**2026-12-18 06:57 UTC.** Branch `night20261218-portfolio-rule`: session 1's branch + the working branch + session
+E's `night20261218-coins-rules` (to `c212313c424`) + `v8coins_direction_run` (`fba1150ecfb`, merged whole). Venv
+`/home/user/venv`; judge cache `PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`.
+**Done:** stages 1 to 6; the designer's questions 1 (2026: the weights), 2 (the final coins' gap: mostly the coins),
+3 (the scale: the same money in the market); the third version `a1218_distinct_bets_full` (36 strategies, honest
++70.5 %, the direction run's part not out of sample). **Running:** the cards' tests without the known failure (check
+only). **Next:** the final message to the designer at 08:00 UTC (the designer, 05:47).
 
 ## The result in brief (06:47 UTC; the tables are in the stages below)
 **Warnings first:** session 1 tried about 90 rule variants on these years (the luck figures count one comparison
