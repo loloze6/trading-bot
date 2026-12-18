@@ -21,23 +21,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 137-01_deep-heavy-breakout-joint-continuation | - | plan | inconclusive (+1.71) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 137-01.b1_deep-heavy-breakout-more-coins, 137-01.b2_extreme-deep-heavy-breakout; 7.g: 137-01.g1_extreme-deep-heavy-breakout-convex | 2.53 | 19.7 |
 | 137-01.b1_deep-heavy-breakout-more-coins | 137-01_deep-heavy-breakout-joint-continuation | plan | inconclusive (+1.76) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 137-01.b1.b1_deepest-heaviest-breakouts-continue, 137-01.b1.b2_deep-heavy-breakout-falling-market; 7.g: 137-01.b1.g1_deep-heavy-breakout-two-days, 137-01.b1.g2_falling-market-deep-breakout, 137-01.b1.g3_rising-market-deep-breakout | 1.37 | 16.4 |
 | 137-01.b2_extreme-deep-heavy-breakout | 137-01_deep-heavy-breakout-joint-continuation | plan | confirmed (+2.23) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 137-01.b2.d1_breakout-after-six-day-rise, 137-01.b2.d2_deep-breakout-held-three-days; 7.g: 137-01.b2.g1_rising-market-deep-heavy-breakout | 2.48 | 17.0 |
+| 136-02_heavy-volume-breakout-continuation | - | plan | confirmed (+3.48) | profitable enough | not judged: the run serves no need | - | 7.g: 136-02.g1_light-volume-breakout-fades, 136-02.g2_heavy-breakout-wick-continuation | 0.93 | 41.2 |
 
 ## Consumption
-17 ideas, 22.22 USD, 359.7 minutes in all.
+18 ideas, 23.15 USD, 400.9 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.29 | 8.1 |
-| step4_backtest | 0.00 | 271.3 |
-| step5_verdict | 3.40 | 11.0 |
-| step6_check | 0.00 | 2.0 |
+| step3_plan | 4.39 | 8.5 |
+| step4_backtest | 0.00 | 284.3 |
+| step5_verdict | 3.60 | 11.7 |
+| step6_check | 0.00 | 2.1 |
 | chart_files | 0.00 | 1.0 |
-| step7_7.g | 7.13 | 17.2 |
+| step7_7.g | 7.75 | 18.5 |
 | step7_7.a | 0.00 | 0.2 |
 | step7_7.b | 3.31 | 8.4 |
 | step7_7.e | 0.00 | 0.2 |
 | step7_7.d | 1.83 | 4.9 |
 | step7_7.c | 2.27 | 5.9 |
-| common_record | 0.00 | 24.2 |
-| similarity_check | 0.00 | 0.9 |
-| portfolio_update | 0.00 | 4.4 |
+| common_record | 0.00 | 46.2 |
+| similarity_check | 0.00 | 1.1 |
+| portfolio_update | 0.00 | 7.8 |
