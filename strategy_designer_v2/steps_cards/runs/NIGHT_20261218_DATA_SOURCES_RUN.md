@@ -14,7 +14,8 @@ futures could read, each source really checked, so that the next data work goes 
 - **Done also:** Deribit funding measured (good on BTC, ETH, from 2019-04-30); Binance announcements sampled (item 5); Coin Metrics snapshot 1 at 01:05.
 - **Done also:** basis and OI change across venues measured (item 6); the general rule written ("@parent"'s question); Kraken spot flow left to session C's measure (stopped, script removed).
 - **Running:** nothing.
-- **Next:** events known in advance (listings, delistings, unlocks, upgrades) and the kinds not covered, as "@parent" asked at 01:17; Coin Metrics snapshot 2 after 07:00 and the comparison; the final table and message at 09:00.
+- **Done also:** events known in advance (2i: KuCoin, OKX, DefiLlama unlocks, CoinMarketCap unlocks, ALFRED vintages).
+- **Next:** Coin Metrics snapshot 2 after 07:00 and the comparison; a last look at options and implied volatility on alt coins; the final table and message at 09:00.
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -218,6 +219,22 @@ markdown page; answered) lists every fork with its block number and a link to it
 date (e.g. London, block 12,965,000, announced 2021-07-15). For the other chains, no machine-readable free list was
 found in one search (not checked further). Halvings and options expiries are fixed by rule (the calendar, the map).
 
+### 2i. Events known in advance, deeper (asked by "@parent", 01:17: they belong to no venue)
+| Source | Events | History | Our coins | Stamp | Access | Point in time | Checked how |
+|---|---|---|---|---|---|---|---|
+| **Binance announcements** | listings 2,322, delistings 455 | 2017-10 | all listed there | `publishDate`, ms UTC; 0 to 25 h before the first trade (13 checked), delistings ~7 days ahead | free (www host) | yes | S (item 5 of stage 3) |
+| **KuCoin announcements** `www.kucoin.com/_api/cms/articles?category=listing` | listings, 843 articles (169 pages of 5) | about 2019 (oldest: "Fantom (FTM) Gets Listed on KuCoin") | | `publish_at` and the trading time in the summary ("Trading: 10:00 on June 14, 2023 (UTC)") | free, no key | yes (publication kept) | L (first and last page) |
+| OKX announcements API `www.okx.com/api/v5/support/announcements` | listings, delistings | **2025-06** only (5 and 2 pages) | | `pTime`, `businessPTime` (ms) | free | yes | L |
+| Bitget announcements API | listings | the latest 10 only | | `cTime` | free | | L |
+| Kraken status page `status.kraken.com/api/v2/incidents.json` | incidents (not listings) | the latest 50 (one month) | | | free | | L |
+| Kraken's own listings | spot: each pair's first trade; futures: `openingDate` (current contracts) | 2013 on / 2022-03 on | 24 | the trade or opening time (not the announcement) | free | yes | the map; S |
+| Kraken's blog, listing page | announcements | | | | a JavaScript page; not read | | probed |
+| **DefiLlama unlock schedules** `https://defillama-datasets.llama.fi/emissions/<protocol>` (list: `.../emissionsProtocolsList`, 367 protocols) | each allocation's unlocks: cliffs and linear streams, with dates and amounts; `kind: scheduled` | the token's launch on (AVAX 2020-07, NEAR 2020-04, GRT 2020-12, INJ 2020-10, LDO 2021-01) to the schedule's end (2030) | 13 of 24 by name (AAVE, AVAX, CRV, DOGE, FIL, GRT, INJ, LDO, LTC, NEAR, TRX; final: SOL, UNI, LINK) and DOT's treasury; events per coin: AVAX 126, INJ 42, GRT 31, AAVE 26, DOT 18, FIL 13, NEAR 13, DOGE 8, CRV 6, LTC 5, LDO 4, TRX 3 | a date per event (day) | **served without a key, but DefiLlama sells the same data on its paid API (402): ask the operator before relying on it** | **partly**: a vesting schedule is set at launch (known in advance), but this is today's version, and its notes say several dates are assumed ("Exact dates for Seed and Private sales couldn't be found, so we've given them the latest dates", AVAX; "we have taken an average of 18 months lock up", NEAR) | S (5 protocols read; event counts for 12) |
+| CoinMarketCap token unlocks `api.coinmarketcap.com/data-api/v3/token-unlock/listing` | the next unlock per token (amount, date, allocation) | forward only (the next event), no past list found | | ms | answers without a key | forward only: usable live, no history | S (one page) |
+| Ethereum upgrades `ethereum.org/ethereum-forks.md` | every fork, block number, announcement link | 2015 on | ETH | the announcement date (blog link) | free | yes | S |
+| FOMC meetings | `federalreserve.gov/monetarypolicy/fomchistorical<YEAR>.htm` | decades | market-wide | dates set about a year ahead | free | yes | L |
+| **US CPI as known at each date** `alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCSL&vintage_date=YYYY-MM-DD` | the CPI series as it was published on a date (ALFRED vintages), hence the release dates (a new month appears) | decades | market-wide | daily vintage | free, no key (curl's default client; a browser-like client was cut) | **yes** (vintages are point in time by design) | S (vintage 2020-01-15 ends at 2019-12, released 2020-01-14) |
+
 ## Stage 3. Quality: does a stand-in measure the market we trade? (2026-12-18 00:00 to 00:15 UTC)
 The night before found that funding carries across venues (Binance against Kraken: good on 14 of 24 coins) and
 that a day's buying against selling does not (Binance spot against the Kraken perpetual: median correlation 0.10).
@@ -406,7 +423,7 @@ Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **
 | **Stablecoins** | **Coin Metrics community** USDT supply (2014-10), USDC (2018-08); DefiLlama by chain (2017-11) | free, daily, long; supply follows the chain | |
 | **Sentiment and news** | alternative.me (in use); **GDELT** for news volume and tone from 2015 | GDELT is the only free news history reaching 2016, point in time | GDELT needs a heavy scan (every 15-min file, ~10 MB); Wikipedia views (the map) as the light attention series |
 | **Macro and other markets** | FRED (in use); **Upbit** for the Korean premium (2017-09); Coinbase (2014-12); **CFTC** (2018) | free, long, live | |
-| **Calendar events known in advance** | **Binance announcements** (listings and delistings with publication time, 2017-10 on); Kraken's instruments and first trades; FOMC dates | free, point in time | token unlocks: **no free source reachable** (DefiLlama paid, CryptoRank refused, the open-source schedules on github.com refused here); CPI dates: BLS refused (FRED's API needs a key) |
+| **Calendar events known in advance** | **Binance announcements** (listings and delistings, publish time, 2017-10 on), KuCoin's (2019 on); Kraken's instruments and first trades; **DefiLlama's unlock schedules** (13 coins, from launch; the operator's go needed: the same data is sold on its paid API); Ethereum's upgrades; FOMC dates; **CPI from ALFRED vintages** | free, point in time (announcements, vintages); unlock schedules are known in advance but this is today's version, with some dates assumed | unlocks for the other 11 coins: none found; other chains' upgrades: no list found |
 | **Volume in detail** | Kraken's own (count in the bars, in use); Coin Metrics' **spot volume over exchanges** (24 coins, 2010-2021 starts) | the market-wide volume of every coin, free | revision not checked |
 
 ### What is not available for free (as checked from here)
@@ -416,4 +433,4 @@ Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **
 - Order book history before 2023, except Tardis.dev's first day of each month.
 - Implied volatility before 2021-03 (Deribit DVOL), option trades before 2024-11.
 - Point-in-time exchange flows and holder metrics (Glassnode, CryptoQuant: paid; free vendors recompute).
-- Token unlock calendars; social media history (Reddit, X); search interest (Google Trends).
+- Social media history (Reddit, X); search interest (Google Trends). Token unlocks: only DefiLlama's dataset bucket (13 of our coins), whose same data is sold on its paid API.
