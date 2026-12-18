@@ -11,6 +11,12 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
   runs/night_20261218/coins_rules/calmar_only_without_common_record.json --shard i/3`, logs scratchpad `cr_shard*.txt`;
   resumable: a record whose result exists is not run again). **Next:** commit each record as it lands; the final
   message at 09:00 UTC.
+- **The cards' suite on this branch** (01:22): 660 passed, 1 skipped, **6 failed**: the 5 v8 reference tests (task 4)
+  and `test_night_merge.py::test_rule8_replays_the_two_real_cases...` (it replays real commits; in no file this branch
+  changed; the night before's report also counts 6 standing failures; its check on the base was stopped to give the CPU
+  to task 6). The suite's run on the base did not happen (the job's time limit).
+- **Task 6 is slow:** each backtest window runs `git status` (the engine's commit stamp, shared code), about 5 s on
+  this repository's 1.75 million tracked files, longer with three shards; 9 of 25 coins per book in 40 minutes.
   The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
   built (this commit).
 
