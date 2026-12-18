@@ -118,6 +118,24 @@ def catalogue_version(path=CATALOGUE):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
 
 
+# What the data provides to a component (common/data_available.md, "What the data gives a component, and its version"):
+# the rows a component is given at a bar, built by the bot's data code; its version is that code's.
+DATA_CODE = [COMMON.parents[2] / "trading-bot" / "data" / f for f in ("data_manager.py", "feed_registry.py")]
+DATA_FETCHERS = COMMON.parents[2] / "trading-bot" / "data" / "fetchers"
+
+
+def data_version(files=None):
+    """The version of what the data provides to a component: the first 12 hex digits of the SHA-256 of the bot's code
+    that builds the rows a component is given (data_manager.py, feed_registry.py and every fetcher, by name, in order).
+    The components step writes it on a "cannot build" that is a limit of the data, and asks the wish again once it
+    differs (components/card.md, "A limit of the data")."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in (files if files is not None else DATA_CODE + sorted(DATA_FETCHERS.glob("*.py"))):
+        h.update(Path(f).name.encode() + b"\0" + Path(f).read_bytes() + b"\0")
+    return h.hexdigest()[:12]
+
+
 def utc_now():
     """The time a record line is written: a full UTC timestamp, YYYY-MM-DDTHH:MM:SSZ (the journals' "at"; operator,
     2026-11-17: a run's dates come from its record, not from git)."""

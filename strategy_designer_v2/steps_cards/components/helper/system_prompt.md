@@ -35,6 +35,8 @@ answer: exists | built | cannot build
 class: <ClassName>                 (exists, built)
 settings: {"param": value, ...}    (exists, built: a JSON object, the settings that give the wished measure)
 reason: <one or two sentences>     (always: why this answer)
+limit: data | method               (cannot build: data when the rows you are given do not hold what the measure
+                                    needs; method when they do and you do not know how to compute it exactly)
 ```
 For **built**, then:
 ```

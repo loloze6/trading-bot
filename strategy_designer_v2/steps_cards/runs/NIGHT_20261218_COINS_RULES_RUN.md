@@ -8,7 +8,7 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
 - **Next:** task 2's last part (the 7 illiquid coins' hourly files, `coins_rules/hourly_7.py`, after the bot suite);
-  task 3 (ii) and (iii); then tasks 4 and 5.
+  task 3 (iii); then tasks 4 and 5. Task 3 (ii) done (its commit).
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -19,7 +19,7 @@ years not used to choose.**
 |---|---|---|
 | 1 | the new final draw, prepared for session A | done, for the operator's approval |
 | 2 | the 25 coins' price files stored | fetched (18), proof in progress |
-| 3 | three gaps in the workflow's rules | (i) done; (ii), (iii) in progress |
+| 3 | three gaps in the workflow's rules | (i), (ii) done; (iii) in progress |
 | 4 | why v8's five reference tests fail | not started |
 | 5 | why line 7.d did not run on 135-02.b1 | not started |
 
@@ -140,3 +140,25 @@ the 5 discovery ideas (0.0261), then 133-06.c2, 133-06.c3 (0.0152); after, 133-0
 133-06.c1.c1, 133-06.c1.c2, then the 5. Tests: `select_next` 14 passed (one new).
 **Not covered:** the box's ideas a boxed run takes from earlier runs are on its subject (its box); A33's question
 (what a run does once its subject is used up) stays open for the operator.
+
+### (ii) A component refused for a limit of the data is asked again when the data changes
+**Business definition first** (`common/data_available.md`, "What the data gives a component, and its version"): the
+rows a component is handed at a bar, as the bot's data code builds them; its version is that code's (`lib.data_version`:
+SHA-256 of `trading-bot/data/data_manager.py`, `feed_registry.py` and `fetchers/*.py`; today `687a7cf4f9e2`). It is narrower
+than "the information the data provides" (topic 61): on 2026-12-17 the column `funding_rate` was there before and after
+the fix; what changed is the value a daily bar carries. **The one rule** (`components/card.md`, "A limit of the data"):
+a "cannot build" that is a limit of the data is asked again, once, when what the data gives a component has changed
+since the answer. The model says data or method (`limit:` in its answer; a missing line reads as method); code writes
+the version on the index line; `wishes.open_wishes` reopens the wish when today's version differs; the new answer is a
+new line (the last wins).
+| Option | Gain | Effort | Risk |
+|---|---|---|---|
+| **A, recommended and built:** the code's version and the model's word | the 5 funding wishes of 2026-12-17 would have been asked again by themselves after `93fdec8ce4a` | a prompt line, a field, a version, a test | a data-code change that gives nothing new asks those wishes once for nothing (one call each) |
+| B: every "cannot build" asked again on a data change | no model word | smaller | calls for method limits a data change cannot help |
+| C: the information set (topic 61) as the version | already computed | small | it did not change on 2026-12-17: misses the very case |
+| D: by hand (today) | none | none | a session or the operator removes lines each time |
+**Proof (what runs today):** the open wishes of the 96 runs with a wish list, before and after: **identical** (39; no
+line of today's index carries a version, so none is reopened). Tests: `components` and `loop` 41 passed (2 new:
+a limit of the data reopened once at another version, a limit of the method and a failed build never; the version
+changes with any byte of the data code). The prompt gains one line (`limit:`); a model call's answer is otherwise read
+as before.

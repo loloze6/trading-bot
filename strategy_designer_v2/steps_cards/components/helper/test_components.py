@@ -279,3 +279,39 @@ def test_an_extended_class_keeps_its_row_and_its_new_setting_goes_in_the_per_set
     assert B.with_classing(out, model, new) == out, "the same build again changes nothing"
     assert B.with_classing(text, {**model, "direction": "-1", "information": "price"}, new) == text.replace("\r\n", "\n")
     assert B.new_settings_of("", "FallCloseLocationComponent", {"side": "up"}) == {}, "a new class: no setting is new"
+
+
+def test_a_limit_of_the_data_is_asked_again_once_the_data_changes(tmp_path, monkeypatch):
+    """card, "A limit of the data" (session E, 2026-12-18): a "cannot build" the model calls a limit of the data carries
+    the data's version; the wish is open again when the version differs, once (the new line wins); a limit of the
+    method, a failed build and a line written before the rule are never reopened by it."""
+    replies = iter(["answer: cannot build\nreason: a daily bar holds only the last hourly rate\nlimit: data",
+                    "answer: cannot build\nreason: no exact formula\nlimit: method"])
+    monkeypatch.setattr(B, "call", lambda model, system, request: (next(replies), 0.01))
+    monkeypatch.setattr(B, "data_version", lambda: "aaaaaaaaaaaa")
+    data_line, *_ = B.answer_wish(("x_run", "003-01_a_1d", "VolumeRatio", "- ..."), "python", "m")
+    assert data_line == "cannot build: a daily bar holds only the last hourly rate [a limit of the data; data version aaaaaaaaaaaa]"
+    method_line, *_ = B.answer_wish(("x_run", "012-01_b_1d", "VolumeRatio", "- ..."), "python", "m")
+    assert method_line == "cannot build: no exact formula"
+    run_with_wishes(tmp_path)
+    index(tmp_path, f"x_run | 003-01_a_1d | VolumeRatio | {data_line}", f"x_run | 012-01_b_1d | VolumeRatio | {method_line}",
+          "x_run | 012-01_b_1d | LowerWick | cannot build: no answer passed the checks after 3 attempts")
+    assert W.open_wishes(["x_run"], tmp_path, version="aaaaaaaaaaaa") == []                 # the data as it was
+    assert [w[1:3] for w in W.open_wishes(["x_run"], tmp_path, version="bbbbbbbbbbbb")] == [("003-01_a_1d", "VolumeRatio")]
+    index(tmp_path, f"x_run | 003-01_a_1d | VolumeRatio | {data_line}", f"x_run | 012-01_b_1d | VolumeRatio | {method_line}",
+          "x_run | 012-01_b_1d | LowerWick | cannot build: no answer passed the checks after 3 attempts",
+          "x_run | 003-01_a_1d | VolumeRatio | exists: FundingRateComponent {}")             # answered again: closed
+    assert W.open_wishes(["x_run"], tmp_path, version="bbbbbbbbbbbb") == []
+    assert B.parse("answer: cannot build\nreason: r", CAT)["limit"] == "method"          # no limit line: read as method
+
+
+def test_the_data_version_is_the_data_code_s(tmp_path):
+    """common/data_available.md: the version of what the data gives a component is its code's: any byte changes it."""
+    import lib
+    a, b = tmp_path / "data_manager.py", tmp_path / "feed_registry.py"
+    a.write_text("x = 1\n"); b.write_text("y = 2\n")
+    v = lib.data_version([a, b])
+    assert len(v) == 12 and v == lib.data_version([a, b])
+    a.write_text("x = 2\n")
+    assert lib.data_version([a, b]) != v
+    assert len(lib.data_version()) == 12                                                    # today's, from the bot's files
