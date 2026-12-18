@@ -321,7 +321,10 @@ def final_test_versions(versions, python, run_book=run_book, coin_list=None, dat
         per = rec["by_version"]
     cb.write_atomic(mark(coin_list), json.dumps(rec, indent=1))           # before any run: the group is used from here
     keys = sorted({k for v in versions for k in per[v]["books"]})
-    ran = {k: run_book(rows[k], found_all[k][0], python, coin_list) for k in keys}
+    def finished(k):                     # resumed: a strategy whose chart file was written ran to its end (the chart
+        chart = up.record_dir(rows[k], g) / "chart_bars.csv.gz"     # files are made after every coin)
+        return sorted(pd.read_csv(chart).coin.unique()) if resume and chart.exists() else None
+    ran = {k: (f if (f := finished(k)) is not None else run_book(rows[k], found_all[k][0], python, coin_list)) for k in keys}
     idx = up.PORTFOLIOS / "INDEX.md"
     for v in versions:
         folder = cb.FUNC / "portfolios" / v
