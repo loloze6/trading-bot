@@ -243,6 +243,23 @@ the record: `runs/NIGHT_20261218_DATA_MECHANISM_RUN.md`. The five final coins: d
 | 16 | Fear and Greed | alternative.me from 2018-02-01 | revision: **0 of 3,237** values changed against a new call (the night before: unknown) | the API at 01:18 UTC: the newest value is 2026-12-17's, and its own `time_until_update` says the next one is 78 minutes overdue: publication is not at 00:00 sharp; the engine's one-day delay covers it | usable |
 | 18 | DVOL (bitcoin's implied volatility) | Deribit, from 2021-03-24 | revision: **0 of 2,093** values changed | Deribit's daily candle: the current day served while it forms (the fetcher keeps closed days); closed at 00:00 UTC | usable |
 
+## What the next research runs could test, from this map (2026-12-18)
+The need: a higher yearly return at the accepted worst fall on years not used to choose. v8 loses when the market falls
+hard, mostly on coins moving on their own. A run needs a series a strategy can read (a feed) with choose years; the
+order follows the list's rule and what each series aims at in v8.
+| Order | Series (state) | Choose years | What it aims at in v8 | Ready for a run |
+|---|---|---|---|---|
+| 1 | Funding (feed `funding_rate`) | 1 (stand-in) | crowded longs paying to hold: carry, and the reversal after crowding; per coin | now (the funding run exists; its 10 poor stand-in coins named in `coverage.yaml`) |
+| 2 | Bitfinex's lending rate (data ready) | 5 | expensive leverage before liquidation cascades: a filter for the hard falls, market-wide | after its feed entry (the merge with session B) |
+| 3 | US yields (data ready) | 6 | tightening, when every coin falls at once: a regime filter | the same |
+| 4 | S&P 500, VIX (feeds) | 5 | risk appetite outside crypto: a regime filter | now |
+| 5 | Wikipedia views (data ready, 8 coins) | 1 to 6 by coin | the crowd arriving on one coin, near its own top: per coin, for a coin's own falls | after its feed entry |
+| 6 | The trade count (feed `trade_count`) | 1 | Kraken spot's crowd (large against small trades); per coin | now (the trade-size run exists) |
+| 7 | Fear and Greed (feed) | 3 | the crowd's mood: contrarian at extremes | now |
+| 8 | The perpetual's day (feeds, daily) | 0 | forced flow, crowding on our venue | now, judged on the check years only |
+A run on a market-wide series makes one bet on every coin: its value for the portfolio is in the falls it avoids, read
+on the worst stretches (`period.md`), more than in its own return.
+
 ## What the repository already holds (checked)
 | Item | What it holds | Read by the workflow? |
 |---|---|---|
