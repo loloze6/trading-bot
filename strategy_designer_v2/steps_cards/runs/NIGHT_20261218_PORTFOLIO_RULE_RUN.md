@@ -1,18 +1,16 @@
 # Night of 2026-12-18, session A: the portfolio rule
 
 ## State (updated at each stage; read first when resumed)
-**2026-12-18 03:20 UTC.** Branch `night20261218-portfolio-rule` (session 1's + the working branch + session E's
-`night20261218-coins-rules` at `b4194f26507`). Venv `/home/user/venv`; judge cache
-`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`. **Done:** stage 1 (the card
-`common/distinct_bets.md`); stage 2 (the judge `orchestration/portfolio_rule_judge/`, proven; both figures in every
-version v8 onward); stage 3 (rules by version; `a1218_today` = v24 exactly; `a1218_distinct_bets`, 34 strategies);
-stage 4 (new rule +59.6 % against +41.4 % honest, 17 of 24 windows, 20 of 20 draws; each part alone at or below
-today's; 2026 against); stage 5 (final test on ICP, CVX, QNT, MANA: F2 leaning F1; 2026 against). All WITHOUT the 10
-Calmar-only books. Three container stops (two restarts, one usage limit) handled by `--resume` and the judge's kept
-steps. **Running:** the cards' tests (check). **Waiting:** session E's 10 Calmar-only common records (5 to 8 by 09:00;
-the designer passes the commits): then a third version `a1218_distinct_bets_full` (`update.py --rules distinct_bets
---name ...`) and the judge on `today` and `distinct_bets` with them; stage 6 if the designer passes the finds.
-**Next at 09:00:** one final message to the designer.
+**2026-12-18 05:58 UTC** (resumed 05:48 after the usage limit, 03:37 to 05:40, and a fresh container). Branch
+`night20261218-portfolio-rule`, now with session E's branch to `6f6d8b2400f` (merged at `4835cb8e280`: 8 of the 10
+Calmar-only common records). Venv `/home/user/venv`; judge cache
+`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`. **Done:** stages 1 to 5 (see the
+table of stages); the designer's question 2. **Running:** question 1 (`q1_2026_by_strategy.py`, tracked task). **Next:**
+question 1's reading; the judge on `today` and `distinct_bets` with the 8 new records; at 07:15 the third version
+`a1218_distinct_bets_full` with the records that exist then; **the final message to the designer at 08:00 UTC** (the
+designer, 05:47). The cards' tests: 441 passed, 1 failed (`common/test_portfolio_book.py::test_reproduces_the_reference_daily_return`:
+the live v8's reference, session E's finding: 001-01's record rerun on 2026-12-15; not touched here); run with `-x`, so
+the tests after it were not run.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
