@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean lag: coin 5-day return minus market mean, minus coin's mean relative return",
+    "value": 0.000735280344469426,
+    "statistic": {
+      "name": "t clustered by day",
+      "value": 0.25930679780548554
+    },
+    "threshold": "confirm: mean < 0 with t <= -2 over >= 30 cases; reject: mean > 0 with t >= +2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "OLS slope of lag on raw gap (behind) below 0",
+    "value": 0.01218913722597873,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1251,
+    "distinct days": 379
+  },
+  "decided_by": "The day-clustered t lies between -2 and +2. No effect (common/verdicts.md): t in the idea's direction -0.259 (below 1), 1251 cases (30 needed).",
+  "reading": "situation = raw gap >= k*0.10 and coin 5-day log move >= -k*0.10 for some k in 1..3, side short; active bars in a window's first 5 rows (coin move unreadable) are left out of the check; the market mean averages the coin's and every other coin's 5-day simple return available at both ends, the coin's mean relative return is taken over its grid bars of all windows, and the clustered t is the mean over sqrt(sum of per-day summed deviations squared)/n.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.259 (below 1), 1251 cases (30 needed)",
+    "t_in_idea_direction": -0.25930679780548554,
+    "cases": 1251
+  }
+}

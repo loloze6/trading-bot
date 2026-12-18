@@ -1,0 +1,108 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "gap",
+        "class": "strategies.strategy_components.CoinBehindLeadersComponent",
+        "params": {
+          "period": 5
+        }
+      },
+      {
+        "id": "coin5",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 5
+        }
+      }
+    ],
+    "vetoes": [],
+    "rules": [
+      {
+        "regime": "trending",
+        "any_of": [
+          [
+            {
+              "id": "gap",
+              "op": "gte",
+              "value": 0.1
+            },
+            {
+              "id": "coin5",
+              "op": "gte",
+              "value": -9.516
+            }
+          ],
+          [
+            {
+              "id": "gap",
+              "op": "gte",
+              "value": 0.2
+            },
+            {
+              "id": "coin5",
+              "op": "gte",
+              "value": -18.127
+            }
+          ],
+          [
+            {
+              "id": "gap",
+              "op": "gte",
+              "value": 0.3
+            },
+            {
+              "id": "coin5",
+              "op": "gte",
+              "value": -25.918
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "trending": {
+        "components": [
+          {
+            "id": "behind",
+            "class": "strategies.strategy_components.CoinBehindLeadersComponent",
+            "params": {
+              "period": 5
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_reversion": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 5
+  },
+  "aux_feeds": [
+    "other_coins"
+  ]
+}

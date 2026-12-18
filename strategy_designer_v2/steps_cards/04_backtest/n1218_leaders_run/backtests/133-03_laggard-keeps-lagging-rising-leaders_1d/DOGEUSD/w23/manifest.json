@@ -1,0 +1,246 @@
+{
+  "run_id": "20261218T025521Z_fd18af59",
+  "created_utc": "2026-12-18T02:55:21.174761+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "gap",
+          "class": "strategies.strategy_components.CoinBehindLeadersComponent",
+          "params": {
+            "period": 5
+          }
+        },
+        {
+          "id": "coin5",
+          "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+          "params": {
+            "comparison_period": 5
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "trending",
+          "any_of": [
+            [
+              {
+                "id": "gap",
+                "op": "gte",
+                "value": 0.1
+              },
+              {
+                "id": "coin5",
+                "op": "gte",
+                "value": -9.516
+              }
+            ],
+            [
+              {
+                "id": "gap",
+                "op": "gte",
+                "value": 0.2
+              },
+              {
+                "id": "coin5",
+                "op": "gte",
+                "value": -18.127
+              }
+            ],
+            [
+              {
+                "id": "gap",
+                "op": "gte",
+                "value": 0.3
+              },
+              {
+                "id": "coin5",
+                "op": "gte",
+                "value": -25.918
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "trending": {
+          "components": [
+            {
+              "id": "behind",
+              "class": "strategies.strategy_components.CoinBehindLeadersComponent",
+              "params": {
+                "period": 5
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "mean_reversion": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 5
+    },
+    "aux_feeds": [
+      "other_coins"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "fd18af59a80ac8e4077084145d0944b5ca7df32274c406b9247eb98551afc461",
+  "data": {
+    "symbols": [
+      "DOGEUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2023-02-24 00:00:00",
+    "end": "2023-08-31 00:00:00",
+    "bar_count": 189,
+    "data_sha256": "1b773fb6357031fb0d7ce9628947e827505dc52175a160cb3bcbc36d13bb3e8a"
+  },
+  "git_sha": "3a4b1e8374bbc4110861adce740bc914323e55fc-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [
+      "other_close_1",
+      "other_close_10",
+      "other_close_11",
+      "other_close_2",
+      "other_close_3",
+      "other_close_4",
+      "other_close_5",
+      "other_close_6",
+      "other_close_7",
+      "other_close_8",
+      "other_close_9",
+      "other_high_1",
+      "other_high_10",
+      "other_high_11",
+      "other_high_2",
+      "other_high_3",
+      "other_high_4",
+      "other_high_5",
+      "other_high_6",
+      "other_high_7",
+      "other_high_8",
+      "other_high_9",
+      "other_low_1",
+      "other_low_10",
+      "other_low_11",
+      "other_low_2",
+      "other_low_3",
+      "other_low_4",
+      "other_low_5",
+      "other_low_6",
+      "other_low_7",
+      "other_low_8",
+      "other_low_9",
+      "other_open_1",
+      "other_open_10",
+      "other_open_11",
+      "other_open_2",
+      "other_open_3",
+      "other_open_4",
+      "other_open_5",
+      "other_open_6",
+      "other_open_7",
+      "other_open_8",
+      "other_open_9",
+      "other_volume_1",
+      "other_volume_10",
+      "other_volume_11",
+      "other_volume_2",
+      "other_volume_3",
+      "other_volume_4",
+      "other_volume_5",
+      "other_volume_6",
+      "other_volume_7",
+      "other_volume_8",
+      "other_volume_9"
+    ],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": [
+      "other_coins"
+    ],
+    "other_coins": {
+      "1": "LTCUSD",
+      "2": "NEARUSD",
+      "3": "XMRUSD",
+      "4": "INJUSD",
+      "5": "GRTUSD",
+      "6": "ZECUSD",
+      "7": "XRPUSD",
+      "8": "ADAUSD",
+      "9": "ALGOUSD",
+      "10": "BTCUSD",
+      "11": "ETHUSD"
+    },
+    "data": {
+      "other_coins": {
+        "source": "kraken_DOGEUSD_other_coins_86400s",
+        "rows_sha256": "2ab67414d88f68668484dbc617db29783bbb6e3ff1a66a92a1f978142e05bedd"
+      }
+    }
+  }
+}

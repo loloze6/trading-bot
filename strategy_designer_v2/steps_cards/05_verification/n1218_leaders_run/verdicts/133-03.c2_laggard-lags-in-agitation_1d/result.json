@@ -1,0 +1,27 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.4780361757105943,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "mean 5-day return of the coin minus the market after a short case",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm t <= -2 (with supporting check < 0); reject t >= +2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active bars": 387,
+    "active bars in situation on short side": 185
+  },
+  "decided_by": "Fewer than 90% of the bars with a non-zero forecast are bars where the gap's z-score is 2 or more with a negative forecast.",
+  "reading": "Situation = gap (leaders = top ceil(n/3) of the other coins with data, mean 5-day log move, minus the coin's) with a rolling 60-bar z-score (min 20, current bar included) >= 2, short side; a case is the first negative-side bet (rise of at least 2 points) in each 5-bar grid cell, its return taken from that bar's close; the market is the equal-weight mean of the coin and other coins' simple 5-day returns; t is the mean over its standard error with deviations summed per day; 'larger' cases are those strictly above the median absolute forecast; fewer than 30 case-days is 'not observable'.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 387,
+    "in_regime": 387,
+    "share": 1.0,
+    "passed": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "line": "7.c",
+  "backtest": "133-03_laggard-keeps-lagging-rising-leaders_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4564332,
+  "findings": {
+    "F1": "When the top three coins rose and this coin trailed them by at least 0.10 log over 5 days, the coin's next 5-day return against the market average, net of its own mean relative return, was +0.005 % (t 0.01 by day, 492 cases on 155 days), and its slope on the gap was +0.054 (t 0.73), so a wider gap brought no further lag. Over 10 days it was +0.53 % (t 0.47, 233 cases) and over 20 days +3.07 % (t 0.79, 92 cases).",
+    "F2": "In those same rising-leader cases the coin's own raw return was +2.75 % over 5 days, +7.9 % over 10 and +16.5 % over 20. Its return against the market sat near zero, so the market's rise carried it along. The short book bet against that rise (total move \u22120.91 % per case in its direction, \u22123.4 times the 0.27 % trade cost) and lost: Sharpe \u22121.02, yearly return \u221228.2 %.",
+    "F3": "The rising-leader lag shows only over 1 day: \u22120.21 % against the market (t \u22122.28, 2516 cases on 784 days). It does not grow with the gap (slope +0.0004, t 0.05), and it is smaller than the 0.27 % cost of a trade.",
+    "F4": "The mirror case, where the three weakest coins fell and this coin stood at least 0.10 log above them over 5 days, points the catch-up way. The coin then lagged the market by \u22120.94 % over 5 days (t \u22121.84, 314 cases on 153 days), \u22122.10 % over 10 days (t \u22121.46, 146 cases) and \u22125.91 % over 20 days (t \u22121.09, 59 cases). Its slope on the gap was negative at every horizon (\u22120.013, \u22120.030 and \u22121.36, the last with t \u22121.91).",
+    "F5": "That falling-leader catch-up is not monotone in the gap: over 10 days the quartiles give \u22120.52 %, \u22124.76 %, +3.38 % and \u22126.39 %. It is also uneven by coin: over 20 days DOGE gives \u221232.1 % on 5 cases and XRP \u221217.3 % on 9, against ETH +7.4 % and ALGO +7.2 %. Over 5 days it is negative in every trend: rising \u22121.21 % (t \u22121.50, 201 cases), choppy \u22120.78 % and falling \u22120.99 %.",
+    "F6": "Among the rising-leader cases, agitated markets gave \u22121.30 % against the market over 5 days (t \u22121.32, 215 cases) and calm markets \u22120.05 % (t \u22120.08, 135 cases). This is the persistence direction, but too weak to tell from zero."
+  },
+  "ideas": [
+    {
+      "idea": "When the coins that fell most in the market over the past 5 days fell far more than this coin, the coin's return over the next 10 days falls below the market's average return, and the further it stood above those falling leaders, the further it falls behind.",
+      "consequence": "A coin that held up while the weakest coins slid is a candidate to short against the market, because it tends to follow the fall late.",
+      "name": "holdout follows falling leaders",
+      "from": "F4, F5",
+      "side": "short",
+      "refs": [
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "idea": "When the coins that rose most in the market over the past 5 days rose far more than this coin, in an agitated market, the coin's return over the next 5 days falls further below the market's average return, and the wider the gap, the further it falls behind.",
+      "consequence": "Only in agitated markets is a coin that sat still while the leaders ran worth underweighting against the market, never as an outright short against the market's rise.",
+      "name": "laggard lags in agitation",
+      "from": "F1, F2, F6",
+      "side": "short",
+      "regime": "agitated",
+      "refs": [
+        "F1",
+        "F2",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-03.c1_holdout-follows-falling-leaders",
+    "133-03.c2_laggard-lags-in-agitation"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
