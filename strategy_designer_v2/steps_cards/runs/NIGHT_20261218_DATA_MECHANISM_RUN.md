@@ -44,16 +44,16 @@ but the designer's runs. Next: the final message at 08:00 UTC.
 |---|---|---|---|
 | 1 | Funding rate | 1 (Binance's stand-in: Kraken's perpetuals opened 2022-03) | usable; not revised (0 of 166,229 hours) |
 | 2 | Trade count | 1 | usable **as Kraken spot's crowd**: its trade size does not carry to the perpetual's (poor 19 of 19) |
-| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; **data ready**, feed entry at the merge |
+| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; **readable** (merged branch: feed) |
 | 4 | Coinbase against Kraken | 1 | usable on 14 of 18; the gap is below a round trip's cost |
 | 5 | Kraken spot trades with side | 1 | spot's flow does not stand for the perpetual's (poor 3 of 4): not fetched |
 | 6 | The perpetual's day | 0 | usable (daily), check years only |
-| 11 | US yields | 6 | **data ready**, feed entry at the merge |
+| 11 | US yields | 6 | **readable** (merged branch: feed, component) |
 | 12 | FOMC dates | 6 | usable (2 unscheduled meetings) |
 | 14 | S&P 500, VIX | 5 | usable, not revised |
 | 16 | Fear and Greed | 3 | usable, not revised (0 of 3,237) |
 | 36 | Korean premium | 4 (4 coins) | one market-wide premium |
-| 38 | Bitfinex lending rate | 5 | **data ready**, feed entry at the merge |
+| 38 | Bitfinex lending rate | 5 | **readable** (merged branch: feed, component) |
 | 39 | CFTC on CME bitcoin | 3 | usable weekly, stamped at publication |
 **For v8** (it loses when the market falls hard, mostly on coins moving on their own): the lending rate (crowded
 leverage before cascades) and the yields (tightening, when everything falls together) are market-wide filters for
