@@ -236,3 +236,21 @@ Not fetched.
 The 4: the API answers that day differently depending on the query's start (BTC 3.86 from an earlier start, 7.72 asked
 from that day, which is the sum of its 24 hourly buckets; the file holds 7.70): an inconsistent day of the API, not a
 history rewritten later; building a day from its hourly buckets would avoid it (not done: one day of 1,729).
+
+## (d) Series 7 to 10, and 11 (01:25 to 01:35)
+**7 to 10** (the recorder; Kraken Futures' basis, long/short, top traders, book depth; Hyperliquid funding): their
+history is the map's checks (first days 2021-07 to 2026-07, 0 holes); none has a choose year on any coin, so no further
+check tonight (a find on them can be judged, never chosen).
+**11, the dollar, rates, the Nasdaq (FRED; `fred_more.py`, `fred_more.json`).** The revision check, fixed before: today's
+values against those published on 2022-01-03 (ALFRED, FRED's archive of past publications), every day of 2016-2021:
+| Series | From | Days compared | Revised | Size |
+|---|---|---|---|---|
+| 10-year yield | 1962 | 1,501 | 0 | |
+| 2-year yield | 1976 | 1,501 | 0 | |
+| Fed funds | 1954 | 2,192 | 0 | |
+| Broad dollar index | 2006 | 1,492 | **1,472** | median 0.002 %, at most 0.05 % |
+| Nasdaq composite | 1971 | 1,512 | **617** | median 0.00004 %, one day 0.38 % |
+| VIX (in use) | 1990 | 1,511 | 1 | 0.54 % |
+| S&P 500 (in use) | | | not measurable: ALFRED serves no vintage (404, its licence) | |
+**Reading:** index revisions exist but are rounding-sized; the yields are exact. For the rule (a revised history
+leaks), the dollar and the Nasdaq should be read from their vintages; their size could not move a decision.
