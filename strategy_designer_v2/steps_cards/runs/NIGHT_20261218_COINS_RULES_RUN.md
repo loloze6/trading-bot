@@ -4,11 +4,10 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 `night_20261218/prompts/00_common.md` and `E_coins_rules.md`.
 
 ## State (read first when resumed)
-- **Done:** nothing yet.
-- **Running:** the fetch of the 18 venue coins' price files (task 2), a background job in this container
-  (`live_preparation/coin_choice/helper/coin_choice.py prices`, log in the scratchpad).
-- **Next:** task 1, the draw: the seed is written before the draw (this commit), then the universe at the draw, the
-  eligible coins, the draw, the data of each new final coin.
+- **Done:** task 1, the draw (commit below, "Task 1"): final group ICP, CVX, QNT, MANA. The 18 venue coins' files
+  fetched (task 2, to commit with its proof).
+- **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch.txt`).
+- **Next:** task 2's commit and README; then task 3.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -17,8 +16,8 @@ years not used to choose.**
 ## The five tasks
 | # | Task | Status |
 |---|---|---|
-| 1 | the new final draw, prepared for session A | in progress |
-| 2 | the 25 coins' price files stored | fetch running |
+| 1 | the new final draw, prepared for session A | done, for the operator's approval |
+| 2 | the 25 coins' price files stored | fetched (18), proof in progress |
 | 3 | three gaps in the workflow's rules | not started |
 | 4 | why v8's five reference tests fail | not started |
 | 5 | why line 7.d did not run on 135-02.b1 | not started |
@@ -27,3 +26,76 @@ years not used to choose.**
 **The seed, written before the draw (2026-12-17 23:45 UTC): `20261218`** (the draw's date, as the draw of 2026-11-26
 used `20261126`). The rule is `common/coins.md`'s: `random.Random(seed)`, the categories in the table's order, each
 category's eligible coins sorted by name, one `choice` each.
+
+### The result, for the operator's approval as one item: "the second final draw"
+**Why a draw now:** the group of 2026-11-26 (XLM, SOL, DASH, UNI, LINK, FET, SHIB) was used by v8's final test
+(2026-12-02; the operator's go 2026-12-03); `data_use.md` step 13: after a used final test the group is redrawn and
+the used coins join the portfolio group. Session A will test two portfolio versions on the new group (the operator:
+"Still ok to test it also on new draw as well").
+
+**Step back on the rule (a dead end found and how it is resolved).** `coins.md`'s draw takes "the category's coins with
+at least 4 years": at the first draw every coin was unused. Now every one of the 32 coins of 2026-11-26 has been used
+(25 by research, 7 by the final test), so a draw by the words alone would return used coins: the final test would
+answer on seen data. The business definition (`data_use.md`: "confirmed once on data nobody used") gives the one
+general rule written in `coins.md`: **drawn among the universe's coins that are in no group yet**. With the universe
+of 2026-11-26 that is no coin at all; the universe's own rule (applied once per final draw) is the rule of 2026-11-28,
+decided by the operator, so it is applied at this draw, with today's warm-up (475 days): 7 coins enter (APT, ICP, CVX,
+JASMY, QNT, BAT, MANA), all checked again on the day (liquidity on Kraken's candles to 2026-12-16, perpetuals on Kraken
+Futures). None leaves (the card: "a coin already in stays").
+
+| | Coins |
+|---|---|
+| **Seed** | 20261218, committed before the draw (`5a0fdecdedf`) |
+| **Eligible** (in no group, 4 years at the draw) | platforms APT, ICP; finance CVX; infrastructure JASMY, QNT; applications BAT, MANA; payments, privacy, AI, meme: none |
+| **New final group** | **ICP, CVX, QNT, MANA** (4 coins, 4 of 8 categories) |
+| **Joins the portfolio group** | XLM, SOL, DASH, UNI, LINK, FET, SHIB (used final) and APT, JASMY, BAT: 35 coins |
+| **Universe** | 39 coins (32 + 7) |
+
+Proof of the rule's code (`coins.final_draw`, `test_coins.py`): it gives the draw of 2026-11-26 from its seed
+(XLM, SOL, DASH, UNI, LINK, FET, SHIB) and this one from 20261218.
+
+**Each new final coin's data** (`runs/night_20261218/coins_rules/final_coins_data.py` and `.json`; windows usable with
+the regime detector's warm-up, 475 days; no hole of more than one day in any usable window, in any file):
+| Coin | Source of the files | 1d: rows, first, last | 1h: rows, last | 4h | Windows usable (1d / 1h), from |
+|---|---|---|---|---|---|
+| ICP | Kraken spot (archive, then the public API) | 1,715, 2022-03-18, 2026-11-26 | 40,687, 2026-11-17 | from 1h | 9 / 9, 2023-09 |
+| CVX | Binance spot CVXUSDT (the source rule of `coin_choice`: the longest history) | 1,800, 2021-12-23, 2026-11-26 | 43,185, 2026-11-26 | from 1h | 10 / 10, 2023-05 |
+| QNT | Kraken spot (archive, then the public API) | 1,704, 2022-03-29, 2026-11-26 | 40,159, 2026-11-17 | from 1h | 9 / 9, 2023-09 |
+| MANA | Binance spot MANAUSDT (the same rule) | 2,304, 2020-08-06, 2026-11-26 | 55,267, 2026-11-26 | from 1h | 14 / 14, 2022-01 |
+So the final test reads **2022 to 2026-08 only** (42 coin-windows a daily book, 42 an hourly one), against 106 and 90
+for the group of 2026-11-26 (which ran from 2018). ICP and QNT were stored on 2026-12-07 (coin-choice replay); CVX and
+MANA are task 2's files (committed with it).
+
+**What the final test needs** (`orchestration/combine/helper/final_test.py`, unchanged): `coins.FINAL` (this commit),
+the four coins' files (above), each strategy's plan found by `common_record.find_plan`; it writes
+`combine/final_tests/final_ICP-CVX-QNT-MANA.json` and the records in
+`04_backtest/<run>/final_ICP-CVX-QNT-MANA/backtests/<plan id>/`. **Engine time:** v8's test on the 7 old coins took
+2 h 29 min (15 books); the new group has about 40 % of the daily and 47 % of the hourly coin-windows: **about 1 to
+1.2 hours per version of v8's size**, so 2 to 2.5 hours for session A's two versions.
+**One thing A must know:** `final_test.py` refuses a second test on the same group ("one test per group", the card):
+A's second version would be refused. Comparing two versions on one group needs the card's rule to say so (both
+versions fixed and written before the first runs); that is A's change to make, not made here.
+
+**What the reading must weigh:** the four coins were read outside the workflow: v8's books on ICP and QNT (live
+backtest, 2026-12-07: ICP Sharpe 0.38, QNT −0.46 after costs) and on CVX and MANA (2026-12-17: the venue coins earned
+less than the tested ones). No version was built or weighed on them, but a version of v8's books is expected to earn
+less there than on the portfolio coins: the test is fair between two versions, and low for both.
+
+**What changes in what runs (proven by the tests and a rerun):**
+- `coins.py`: `CATEGORIES` (39 coins, an eighth category "applications"), `FINAL`, `DRAWS`, `final_draw`. New runs draw
+  their research coins among 31 drawable portfolio coins (was 19 of 25); a run already started keeps its coins.
+- **The common records stay on the 25 coins they cover** (`coins.common_record_coins()`, `RECORDED`): step 9, the
+  forward record, `portfolio_book`'s sizing frame and the reasoning layer's check read them, so a new candidate's record
+  covers the same coins as the earlier ones. Extending every record to the 10 coins that joined is the operator's
+  choice (`coins.md`, Open 3; engine time).
+- `live_preparation/coin_choice/helper/backtest.py`: a book's records were looked up in the *current* final group's
+  folder; after the draw it lost the 5 old final coins of v8's live list. It now reads every final test's records
+  (`final_groups()`, from `combine/final_tests/*.json`). Proof: `portfolio_book.Book(538)` gives the same daily
+  returns (sum 4.065862765621161, the same largest gap to the reference file) and the same worst fall at the factors
+  (0.2169) as the base commit; without this fix they changed (sum 4.0294).
+- Tests: the cards' tests of `common`, `common_record`, `forward_record`, `combine`, `reasoning`: 399 passed, 5 failed,
+  the same 5 as on the base commit (task 4); `coin_choice`'s 8 pass.
+
+**Open for the operator** (`coins.md`, Open): 1. TAO, ONDO, SUI, PEPE no longer pass the universe's rule: kept (the
+card's words). 2. ICP's category: platforms (its main use); in infrastructure the draw gives APT, CVX, QNT, MANA, in AI
+it gives 5 coins. 3. The common records' extension to the 10 coins.

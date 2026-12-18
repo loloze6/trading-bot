@@ -10,9 +10,10 @@ import common_record as C  # noqa: E402
 WINDOWS = json.loads(C.WINDOWS.read_text())
 
 
-def test_the_coins_are_the_portfolio_group_and_the_windows_the_research_file():
-    assert len(C.coins.portfolio_group()) == 25 and len(WINDOWS) == 32
-    assert not set(C.coins.portfolio_group()) & set(C.coins.FINAL)
+def test_the_coins_are_the_common_records_coins_and_the_windows_the_research_file():
+    assert len(C.coins.common_record_coins()) == 25 and len(WINDOWS) == 32    # coins.md, the draw of 2026-12-18, Open 3
+    assert not set(C.coins.common_record_coins()) & set(C.coins.FINAL)
+    assert set(C.coins.common_record_coins()) <= set(C.coins.portfolio_group())
 
 
 def test_a_coin_window_only_after_the_coins_first_90_days_numbered_as_in_the_file(monkeypatch):
@@ -34,7 +35,7 @@ def test_the_final_coins_are_never_read(monkeypatch):
     read = []
     real = C.coins.first_day
     monkeypatch.setattr(C.coins, "first_day", lambda coin, data=C.coins.DATA: read.append(coin) or real(coin, data))
-    C.coin_windows(WINDOWS, C.coins.portfolio_group())
+    C.coin_windows(WINDOWS, C.coins.common_record_coins())
     assert read and not set(read) & set(C.coins.FINAL)
     assert "FINAL" not in Path(C.__file__).read_text()
     assert not any(f"{c}USD" in Path(C.__file__).read_text() for c in C.coins.FINAL)

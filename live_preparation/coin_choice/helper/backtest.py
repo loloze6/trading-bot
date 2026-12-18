@@ -38,7 +38,14 @@ import sizing as sz  # noqa: E402
 import coins as coin_rules  # noqa: E402
 
 ENGINE = json.loads((REPO / "trading-bot/config/cost_model.json").read_text())["kraken"]["futures"]
-FINAL_GROUP = "final_" + "-".join(coin_rules.FINAL)
+FINAL_TESTS = STEPS / "orchestration" / "combine" / "final_tests"   # one record per final test made (group, coins)
+
+
+def final_groups():
+    """[(group, its coins)] of every final test made (orchestration/combine/final_tests/<group>.json): a used final
+    group's records stay a book's records after the group is redrawn (common/coins.md, the draw of 2026-12-18)."""
+    return [(r["group"], set(r["coins"])) for r in
+            (json.loads(f.read_text()) for f in sorted(FINAL_TESTS.glob("final_*.json")))]
 
 
 # ---- pure parts -------------------------------------------------------------------------------------------------
@@ -88,8 +95,8 @@ def version_books(version):
 
 def record_sources(row):
     """[(record folder, its coins)] for one book: common, final test, this tool's records."""
-    out = [(STEPS / "04_backtest" / row["run"] / "common/backtests" / row["id"], set(coin_rules.portfolio_group())),
-           (STEPS / "04_backtest" / row["run"] / FINAL_GROUP / "backtests" / row["id"], set(coin_rules.FINAL))]
+    out = [(STEPS / "04_backtest" / row["run"] / "common/backtests" / row["id"], set(coin_rules.common_record_coins()))]
+    out += [(STEPS / "04_backtest" / row["run"] / g / "backtests" / row["id"], cs) for g, cs in final_groups()]
     for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/")) if (RECORDS / row["run"] / row["id"]).exists() else []:
         out.append((d, {p.name[:-3] for p in d.iterdir() if p.is_dir() and p.name.endswith("USD")}))
     return out

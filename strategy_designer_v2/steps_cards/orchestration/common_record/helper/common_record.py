@@ -1,5 +1,5 @@
 """common_record: a candidate's common record (common/data_use.md, step 9). One plan, its config unchanged, on every
-portfolio coin (common/coins.py, portfolio_group(): 25 coins) over the 32 windows of
+portfolio coin with a common record (common/coins.py, common_record_coins(): 25 coins) over the 32 windows of
 04_backtest/windows/research_2016.json, a (coin, window) pair only when coins.usable(coin, window start) (after the
 coin's first 90 days); then the record's chart files, step 5's measure (the plan's own measure.py, no model call:
 information) and step 6's check.
@@ -23,7 +23,7 @@ A step whose output exists is not called again. Prints one last line: the result
 
 Why this cannot leak: no bar is read here; the engine runs each window as step 4 does (its own dates and warm-up), and
 the 90-day rule reads only each coin's first day. The final group's coins are never read: the coins come from
-portfolio_group(), which leaves them out.
+common_record_coins(), which leaves them out.
 """
 import argparse, contextlib, fcntl, json, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -242,7 +242,7 @@ def record_one(plan, run, python, steps=None, coin_list=None, usable=coins.usabl
     measure_py = measure_py or steps / "05_verification" / run / "verdicts" / rid / "measure.py"
     if not measure_py.exists():
         sys.exit(f"no in-sample measure.py for {rid} in {run}")
-    coin_list = coin_list or coins.portfolio_group()
+    coin_list = coin_list or coins.common_record_coins()
     windows = json.loads(WINDOWS.read_text(encoding="utf-8"))
     t0, made_by = time.time(), commit()      # the code, read before this call writes any (tracked) index
     record = f["backtests"] / rid
