@@ -206,9 +206,10 @@ def test_reserved_feeds_are_not_in_the_default_registry():
 
 
 def test_the_pre_existing_feeds_are_untouched():
-    # the open registry: funding, fear & greed and the market's columns (2026-12-17); never a reserved whale column
-    from data.feed_registry import MARKET_FEEDS
-    assert set(FEED_REGISTRY) == {"funding_rate", "fear_greed", *MARKET_FEEDS}
+    # the open registry: funding, fear & greed and the run's other coins (a family, 2026-12-18); never a reserved
+    # whale column
+    from data.feed_registry import OTHER_COINS
+    assert set(FEED_REGISTRY) == {"funding_rate", "fear_greed", OTHER_COINS}
     assert not set(FEED_REGISTRY) & set(RESERVED_FEED_REGISTRY)
 
 

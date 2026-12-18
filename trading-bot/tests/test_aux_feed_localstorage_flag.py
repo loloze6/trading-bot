@@ -10,8 +10,8 @@ which hardcoded localStorage=True with no way to override it.
 
 This suite proves the fix threads a `localStorage` opt-out end to end:
 
-  * test_every_registry_factory_threads_localStorage — all 11 factory entries in
-    both registries (5 in FEED_REGISTRY, 6 in RESERVED_FEED_REGISTRY) forward the
+  * test_every_registry_factory_threads_localStorage — all 9 factory entries in
+    both registries (3 in FEED_REGISTRY, 6 in RESERVED_FEED_REGISTRY) forward the
     flag to their fetcher. Per-factory: reverting the threading in one lambda
     turns exactly this test red for that feed. Uses recorder stubs, so no reserved
     designation gate and no network are touched.
@@ -70,10 +70,10 @@ def test_every_registry_factory_threads_localStorage(monkeypatch):
     monkeypatch.setattr(feed_registry, "FundingRateFetcher", _Recorder)
     monkeypatch.setattr(feed_registry, "FearGreedFetcher", _Recorder)
     monkeypatch.setattr(feed_registry, "WhaleFootprintFetcher", _Recorder)
-    monkeypatch.setattr(feed_registry, "MarketFetcher", _Recorder)   # the market's 3 columns (2026-12-17)
+    monkeypatch.setattr(feed_registry, "OtherCoinsFetcher", _Recorder)   # the run's other coins (2026-12-18)
 
     factories = list(FEED_REGISTRY.items()) + list(RESERVED_FEED_REGISTRY.items())
-    assert len(factories) == 11, "expected 5 FEED_REGISTRY (2 + the market's 3) + 6 RESERVED_FEED_REGISTRY entries"
+    assert len(factories) == 9, "expected 3 FEED_REGISTRY (2 + the other coins' family) + 6 RESERVED_FEED_REGISTRY entries"
 
     for name, factory in factories:
         built_false = factory(["BTCUSD"], T0, T0 + pd.Timedelta(8, unit="h"), "d", localStorage=False)

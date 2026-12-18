@@ -160,8 +160,9 @@ def _align(ts: pd.Timestamp, bar_seconds: int) -> pd.Timestamp:
 
 def other_coins_frame(symbol: str, coin_list: Sequence[str], start, end, bar_seconds: int, exchange: str,
                       data_dir=DATA_DIR, rows_of: Optional[Callable] = None) -> pd.DataFrame:
-    """The other coins' bars for `symbol`'s run: one row per bar start in [start's bar, end] where at least one other
-    coin has a bar (columns timestamp and columns(n)). The coins' bars: from the local files (coin_bars) in a backtest;
+    """The other coins' bars for `symbol`'s run: one row per bar start in [start's bar, end], every bar of the run's
+    grid (columns timestamp and columns(n)); a bar where no other coin traded is a row of empty values, so the feed
+    path's backward join never repeats an earlier bar after the other coins' files end. The coins' bars: from the local files (coin_bars) in a backtest;
     with `rows_of` (symbol -> the completed candles a live run holds, or None), built from those candles by
     bars_from_rows. A coin's values before its first used day (first_used_day, from its daily file in both) are left
     empty."""
@@ -185,8 +186,7 @@ def other_coins_frame(symbol: str, coin_list: Sequence[str], start, end, bar_sec
             keep &= bars["timestamp"] >= since
         bars = bars[keep].set_index("timestamp")[list(FIELDS)]
         parts.append(bars.rename(columns={f: column(f, k) for f in FIELDS}))
-    if not parts:
-        return pd.DataFrame(columns=["timestamp"])
-    frame = pd.concat(parts, axis=1).sort_index()
-    frame = frame.reindex(columns=columns(len(coins)))
-    return frame.rename_axis("timestamp").reset_index()
+    grid = pd.date_range(t0, _align(t1, bar_seconds), freq=f"{int(bar_seconds)}s", name="timestamp")
+    frame = pd.concat(parts, axis=1) if parts else pd.DataFrame(index=grid)
+    frame = frame.reindex(index=grid, columns=columns(len(coins))).astype(np.float64)
+    return frame.reset_index()
