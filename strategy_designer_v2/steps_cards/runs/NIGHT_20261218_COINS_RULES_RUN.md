@@ -7,8 +7,8 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Next:** task 3 (iii)'s all-runs result into its section (`coins_rules/corrections_all_runs.py`, running in the
-  background); tasks 4 and 5. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
+- **Next:** task 4 (cause found: 001-01's common record rerun on 2026-12-15 with the RSI fix; writing it up), task 5.
+  The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
   built (this commit).
 
 ## The need (re-read at each stage)
@@ -20,7 +20,7 @@ years not used to choose.**
 |---|---|---|
 | 1 | the new final draw, prepared for session A | done, for the operator's approval |
 | 2 | the 25 coins' price files stored | done (18 refetched; the 7's hourly files added) |
-| 3 | three gaps in the workflow's rules | (i), (ii), (iii) built; (iii)'s all-runs check running |
+| 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
 | 4 | why v8's five reference tests fail | not started |
 | 5 | why line 7.d did not run on 135-02.b1 | not started |
 
@@ -142,8 +142,10 @@ waiting, the subject's ideas keep their order among themselves and the discoveri
 changes; the first idea changes in 28. The funding run replayed on its commit `3ce5f916919`: before, 133-02, 133-07, then
 the 5 discovery ideas (0.0261), then 133-06.c2, 133-06.c3 (0.0152); after, 133-02, 133-07, 133-06.c2, 133-06.c3,
 133-06.c1.c1, 133-06.c1.c2, then the 5. Tests: `select_next` 14 passed (one new).
+**A run whose own subject is used up** (the designer's question, 00:47): it then takes the discoveries' ideas, in their
+own order (groups 2 then 3, by priority among themselves); it does not stop while one waits (one line in the card).
 **Not covered:** the box's ideas a boxed run takes from earlier runs are on its subject (its box); A33's question
-(what a run does once its subject is used up) stays open for the operator.
+(what a run does once its subject is used up: end, or a new brief) stays open for the operator.
 
 ### (ii) A component refused for a limit of the data is asked again when the data changes
 **Business definition first** (`common/data_available.md`, "What the data gives a component, and its version"): the
@@ -182,6 +184,9 @@ record, verdict, check and judge's answer aside (`superseded/`) and runs steps 4
 | B: declared by the data tool (a "corrected" mark in `coverage.yaml`) | no rehash | shared code (`trading-bot/data/coverage.py`) | a correction made by another path is missed |
 | C: rerun every idea after any data change | simple | none | the engine time of a whole run, for nothing in most cases |
 | D: by hand (today) | none | none | the funding run's ideas were rerun by a person's decision |
+**Every record checked today** (`coins_rules/corrections_all_runs.py`): 118 runs, 2,097 tested ideas, 385,829
+windows, 558 seconds (about 5 seconds a run: the cost of the loop's check at its start): **0 windows corrected**. So
+no idea is to test again today, and the rule reruns nothing until data is corrected.
 **Proof (what runs today):** no `corrections.json` exists in any run, so every run's ranking is unchanged: the 96 runs
 ranked after this change give the same file as after (i) (byte for byte). Tests: `test_corrections.py` (a change inside
 the span is found, an extension or a change after the span is not, a bar removed is found; a listed idea is a

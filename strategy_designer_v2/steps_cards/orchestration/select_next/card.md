@@ -114,7 +114,8 @@ no line but the neutral 0.5.
 subject"); a discovery's brief is off it, and so is every idea written from it. **Every idea of a discovery's brief,
 and every follow-up of one, ranks after every idea on the run's subject**; among themselves, the same groups and
 priorities. Nothing is dropped: a discovery's ideas are tested when the subject's are used up, and they wait in the run
-otherwise. Line 7.g's call follows the same order: while an idea on the subject waits, only an on-theme follow-up
+otherwise. **A run with no idea of its subject left takes the discoveries' ideas, in their own order**: the
+same groups (2 then 3) and priorities among themselves, so a run never stops while a discovery's idea waits. Line 7.g's call follows the same order: while an idea on the subject waits, only an on-theme follow-up
 (record "7.g") could be next, so its score uses that record, and after an idea already off the subject it is not called.
 - **Why:** on 2026-12-17 the funding run (brief 133, funding) had, after its brief's ideas, 5 price-only ideas of two
   discovery briefs (134, 135) at priority 0.0261 (score 0.0522), ahead of its own funding follow-ups 133-06.c2 and
