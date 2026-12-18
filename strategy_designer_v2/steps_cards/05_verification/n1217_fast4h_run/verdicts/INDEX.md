@@ -19,3 +19,8 @@
 137-01.b2_extreme-deep-heavy-breakout_4h: confirmed (fit: adapted) [main: 0.00168302; t of the mean, cases of one day pooled 2.2335; cases 10882, distinct days 2684, ordinary breakouts 1433]
 137-01_deep-heavy-breakout-joint-continuation_4h: inconclusive (fit: exact) [main: 0.00118008; t on per-day summed deviations 1.70867; cases 12609, distinct days with cases 2847]
 137-02_deep-heavy-breakout-delayed-follow_4h: confirmed (fit: exact) [main: 0.00172721; t of the mean, cases of one day summed 2.2899; separate days with cases 2847, cases 12609]
+140-01.b1.d1_heavy-up-bar-rising-market_4h: inconclusive (fit: adapted) [main: 0.004009; t of the mean, cases of one day pooled 2.09647; cases 3609, distinct days 1736]
+140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h: confirmed (fit: adapted) [main: 0.00341741; t of the mean, cases pooled by day 2.72912; cases 7183, days 2382]
+140-01.b1.d3_rising-market-heavy-up-momentum_4h: confirmed (fit: adapted) [main: 0.0102652; t of the mean, cases summed per day 2.71905; cases 1464, distinct days 892]
+140-01.b1_heavy-volume-up-bar-more-coins_4h: confirmed (fit: adapted) [main: 0.00258008; t of the mean, cases summed per day 2.24186; distinct days with cases 2869, cases 8718]
+140-01_heavy-volume-up-bar-continuation_4h: inconclusive (fit: adapted) [main: 0.00138518; t of the mean, cases of one day taken together 1.45129; distinct days with cases 3293, cases 12838, cases with raw volume ratio 12838]

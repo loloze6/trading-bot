@@ -27,6 +27,7 @@
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | loop20261206_r04_run | 1d | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d (1d) | 0.51 | same period | +0.0021 % (0.26) | 0.12 |
 | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h | n1217_fast4h_run | 4h | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h (4h) | 0.32 | same period | +0.0024 % (1.59) | 0.14 |
 | 136-02_heavy-volume-breakout-continuation_4h | n1217_fast4h_run | 4h | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h (4h) | 0.95 | same period | -0.0008 % (-1.60) | 0.15 |
+| 140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h | n1217_fast4h_run | 4h | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h (4h) | 0.56 | same period | +0.0003 % (0.12) | 0.23 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b2_thirty-day-trend-continues_4h (4h) | 0.82 | same period | -0.0166 % (-1.47) | 0.34 |
@@ -309,6 +310,7 @@
 | 003-01_thin-volume-rise-reverses.g1_sharp-rises-carry-on_1d | volume_run | 1d | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h (4h) | 0.45 | same period | -0.0555 % (-3.04) | 0.29 |
 | 005-02_bullish-rsi-divergence-rebound.d2_shallow-new-lows-keep-falling.g1_one-day-vol-scaled-reversal.g1_high-volatility-one-day-reversal_1d | night_005_run | 1d | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal.g2_volatile-reversal-completes-quickly_1d (1d) | 0.45 | same period | -0.0268 % (-2.18) | 0.01 |
 | 106-01.b2.g2_scaled-fall-two-day-rebound_1d | loop20261203b_r07_run | 1d | 077-03.d1_choppy-agitated-low-close-rebound_1d (1d) | 0.46 | same period | -0.0000 % (-0.01) | 0.07 |
+| 140-01.b1_heavy-volume-up-bar-more-coins_4h | n1217_fast4h_run | 4h | 136-02_heavy-volume-breakout-continuation_4h (4h) | 0.46 | same period | +0.0005 % (0.23) | 0.38 |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal.g2_volatile-reversal-completes-quickly.g1_volatile-fall-next-day-rebound_1d | night_005_run | 1d | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d (1d) | 0.46 | same period | -0.0053 % (-0.30) | 0.20 |
 | 031-03.g1.b1.d2.e2.g1.g1_reversal-scaled-by-volatility-excess_1d | night6_longreversal_run | 1d | 031-03.g1.b1.d2.e2.g1.g1.d1_xmr-rebound-after-volatility-scaled-falls_1d (1d) | 0.46 | same period | -0.0146 % (-0.43) | 0.00 |
 | 003-03_heavy-volume-rise-continues_1d | night_run | 1d | 031-01.b1.e2_wide-day-in-strong-run_1d (1d) | 0.47 | same period | -0.0313 % (-2.50) | 0.17 |

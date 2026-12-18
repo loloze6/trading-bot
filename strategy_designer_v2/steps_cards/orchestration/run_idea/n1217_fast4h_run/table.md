@@ -25,23 +25,27 @@ One row per idea run; every status is read from the step's own result file. Each
 | 137-02_deep-heavy-breakout-delayed-follow | - | plan | confirmed (+2.29) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 137-02.d1_strong-breakout-held-days, 137-02.d2_rising-market-deep-heavy-breakout, 137-02.d3_falling-market-deep-heavy-breakout; 7.g: 137-02.g1_weaker-leg-breakout-continuation, 137-02.g2_shallow-light-breakout-fades | 1.48 | 17.3 |
 | 136-03_light-volume-breakout-failure | - | plan | inconclusive (+1.87) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 136-03.b1_light-breakout-fails-more-coins, 136-03.b2_light-breakout-fades-within-4h; 7.g: 136-03.g1_heavy-far-breakout-continues | 1.05 | 15.9 |
 | 136-03.b1_light-breakout-fails-more-coins | 136-03_light-volume-breakout-failure | plan | inconclusive (+1.77) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 136-03.b1.b1_breakout-volume-grades-follow-through, 136-03.b1.b2_heavy-breakout-keeps-rising, 136-03.b1.b3_light-breakout-fails-fast; 7.g: 136-03.b1.g1_heavy-breakout-volume-carries, 136-03.b1.g2_breakout-volume-signs-follow-through | 1.24 | 16.6 |
+| 140-01_heavy-volume-up-bar-continuation | - | plan | inconclusive (+1.45) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 140-01.b1_heavy-volume-up-bar-more-coins, 140-01.b2_big-heavy-volume-up-bar-continues, 140-01.b3_rising-market-big-up-bar-continues; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.53 | 17.4 |
+| 140-01.b1_heavy-volume-up-bar-more-coins | 140-01_heavy-volume-up-bar-continuation | plan | confirmed (+2.24) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 140-01.b1.d1_heavy-up-bar-rising-market, 140-01.b1.d2_heavy-up-bar-after-5-day-rise, 140-01.b1.d3_rising-market-heavy-up-momentum; 7.g: 140-01.b1.g1_light-volume-rise-fades, 140-01.b1.g2_up-bar-volume-grades-direction | 1.31 | 18.4 |
+| 140-01.b1.d1_heavy-up-bar-rising-market | 140-01.b1_heavy-volume-up-bar-more-coins | plan | inconclusive (+2.10) | profitable enough | not judged: the run serves no need | - | 7.b: 140-01.b1.d1.b1_heavy-up-bar-more-coins; 7.e: 140-01.b1.d1.e1_wide-heavy-up-bar-carries, 140-01.b1.d1.e2_expanding-swing-heavy-up-bar | 1.60 | 18.1 |
+| 140-01.b1.d2_heavy-up-bar-after-5-day-rise | 140-01.b1_heavy-volume-up-bar-more-coins | plan | confirmed (+2.73) | profitable enough | not judged: the run serves no need | - | - | 0.31 | 38.6 |
 
 ## Consumption
-21 ideas, 26.93 USD, 450.7 minutes in all.
+25 ideas, 31.67 USD, 543.2 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.69 | 9.8 |
-| step4_backtest | 0.00 | 322.7 |
-| step5_verdict | 4.20 | 13.7 |
-| step6_check | 0.00 | 2.3 |
-| chart_files | 0.00 | 1.2 |
-| step7_7.g | 9.31 | 22.4 |
+| step3_plan | 5.10 | 11.6 |
+| step4_backtest | 0.00 | 376.4 |
+| step5_verdict | 5.04 | 16.7 |
+| step6_check | 0.00 | 2.8 |
+| chart_files | 0.00 | 1.4 |
+| step7_7.g | 10.25 | 24.8 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.b | 3.93 | 10.0 |
-| step7_7.e | 0.00 | 0.2 |
-| step7_7.d | 2.52 | 6.8 |
+| step7_7.b | 5.31 | 13.0 |
+| step7_7.e | 0.66 | 1.5 |
+| step7_7.d | 3.05 | 8.4 |
 | step7_7.c | 2.27 | 6.0 |
-| common_record | 0.00 | 46.2 |
-| similarity_check | 0.00 | 1.3 |
-| portfolio_update | 0.00 | 7.8 |
+| common_record | 0.00 | 67.0 |
+| similarity_check | 0.00 | 1.7 |
+| portfolio_update | 0.00 | 11.4 |

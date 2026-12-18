@@ -16,3 +16,5 @@
 137-01.b2_extreme-deep-heavy-breakout_4h: 1 ideas, 1 discoveries (2 explorations)
 137-01_deep-heavy-breakout-joint-continuation_4h: 1 ideas (2 explorations)
 137-02_deep-heavy-breakout-delayed-follow_4h: 2 ideas (2 explorations)
+140-01.b1_heavy-volume-up-bar-more-coins_4h: 2 ideas (2 explorations)
+140-01_heavy-volume-up-bar-continuation_4h: 0 ideas, 1 discoveries (2 explorations)

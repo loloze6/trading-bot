@@ -19,3 +19,8 @@
 137-01.b2_extreme-deep-heavy-breakout_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 137-01_deep-heavy-breakout-joint-continuation_4h: plan (fit: exact) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 137-02_deep-heavy-breakout-delayed-follow_4h: plan (fit: exact) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+140-01.b1.d1_heavy-up-bar-rising-market_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+140-01.b1.d3_rising-market-heavy-up-momentum_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+140-01.b1_heavy-volume-up-bar-more-coins_4h: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 4h, folds A, B, C, D]
+140-01_heavy-volume-up-bar-continuation_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]

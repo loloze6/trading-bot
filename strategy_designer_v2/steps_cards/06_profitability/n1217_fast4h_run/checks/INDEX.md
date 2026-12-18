@@ -19,3 +19,8 @@
 137-01.b2_extreme-deep-heavy-breakout_4h: not profitable enough [Sharpe 0.7346; Sharpe minus holding's Sharpe -0.1828; Calmar 0.2305]
 137-01_deep-heavy-breakout-joint-continuation_4h: not profitable enough [Sharpe 0.6116; Sharpe minus holding's Sharpe -0.3058; Calmar 0.1705]
 137-02_deep-heavy-breakout-delayed-follow_4h: not profitable enough [Sharpe 0.6116; Sharpe minus holding's Sharpe -0.3058; Calmar 0.1705]
+140-01.b1.d1_heavy-up-bar-rising-market_4h: profitable enough [Sharpe 1.147; Sharpe minus holding's Sharpe 0.0179; Calmar 1.072]
+140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h: profitable enough [Sharpe 1.288; Sharpe minus holding's Sharpe 0.3707; Calmar 1.281]
+140-01.b1.d3_rising-market-heavy-up-momentum_4h: profitable enough [Sharpe 1.291; Sharpe minus holding's Sharpe 0.162; Calmar 1.297]
+140-01.b1_heavy-volume-up-bar-more-coins_4h: not profitable enough [Sharpe 0.8992; Sharpe minus holding's Sharpe -0.01817; Calmar 0.6616]
+140-01_heavy-volume-up-bar-continuation_4h: not profitable enough [Sharpe 0.8619; Sharpe minus holding's Sharpe -0.05546; Calmar 0.5593]
