@@ -2,8 +2,8 @@
 
 ## What this repository is
 A research workflow that looks for trading ideas that are real and pay, and tests them on the bot's own backtest.
-The research does not trade; the bot (`trading-bot/`) trades the live portfolio from its host (`deploy/trading_bot/`,
-the path to it in `live_preparation/`).
+Nothing here trades live yet: the bot (`trading-bot/`) runs the portfolio in paper mode on its host
+(`deploy/trading_bot/`, whose service never sends a real order); the path to live trading is `live_preparation/`.
 
 | Folder | What it is | Status |
 |---|---|---|
@@ -22,7 +22,7 @@ whether the idea is real, step 6 whether its book pays, and the step 7 lines rea
 ideas. `orchestration/` chains them: `run_idea` (one idea through steps 3 to 7), `select_next` (which idea next: by
 group, then by one score), `loop` (run_idea on the next idea until stopped), `run_brief` (a brief's ideas, then the
 loop). `unseen_test` (called by `run_idea`) reruns a confirmed and profitable idea, unchanged, on the dates no fold
-covers. `ideas_similarities_check` (called by `run_idea` for every confirmed idea) compares a book with every other one:
+covers. `ideas_similarities_check` (called by `run_idea` for every confirmed idea) compares a book with the held books and holding:
 its nearest relative, how much that book explains, who acts first, what is left. The `components` step answers the
 measures step 3 lacked (exists, built, cannot build); `loop` calls it and its builds unblock ideas. The portfolio:
 `common_record` (step 9, an idea on the common windows and coins), `combine` (the portfolio's versions and the final
@@ -50,7 +50,7 @@ venv; a helper with no `--python` (`select_next`, `combine`, a step by hand) is 
 - **No secrets, no venvs in git.** If you see a key, stop and tell the operator; never echo it.
 - **No lookahead.** A bar's decision uses only data timestamped at or before that bar's close. Every new feature,
   data source or change to how data is read carries a short "why this can't leak" note.
-- **No trial ledger.** Do not write to any trial ledger. A run's own files are its record.
+- **No trial ledger.** Do not write to any ledger. A run's own files are its record.
 - **Shared code needs the operator's go.** A change to `trading-bot/` or `strategy-research/` reaches the
   campaign too. Before it is merged: proof that what runs today gives the same files (a rerun on fixed inputs,
   compared file by file, the allowed differences named), and what it changes elsewhere. Standing go (operator,

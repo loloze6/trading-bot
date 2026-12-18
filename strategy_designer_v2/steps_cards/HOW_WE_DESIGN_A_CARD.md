@@ -42,8 +42,8 @@ Every card has these sections, in this order (step 1 and step 2 are the worked e
 ```
 steps_cards/NN_step/
   card.md          the card
-  helper/          system_prompt.md, the script that calls the model and saves the output (`def main(argv=None)`,
-                   `pinned.ensure()` first), and its tests (`test_<module>.py`)
+  helper/          system_prompt.md, the script that calls the model and saves the output (`pinned.ensure()` first
+                   in its main block), and its tests (`test_<module>.py`)
   <outputs>/       the step's artifact folder: one file (or folder) per output, INDEX.md (one line per output),
                    and, once a real run has filled it, REVIEW.md (its reading) and run_log*.txt (its logs)
   exercise_k/      while the card is designed: inputs, outputs, costs, side_by_side.md, reading.md
@@ -54,12 +54,7 @@ steps_cards/NN_step/
                    pre-registered outcomes, review) is steps_cards/runs/<NAME>_RUN.md, or, for a run a loop or a
                    night launched, the record of that night or campaign (`runs/NIGHT_<date>_RUN.md`)
 ```
-A function whose outputs are not per run keeps them per portfolio version in `<folder>/<version>/`
-(`orchestration/portfolio_analysis/v24/`, `forward_record/v4/`, `combine/portfolios/v24/`) or per campaign in
-`<folder>/<campaign>_campaign/` (`orchestration/research_loop/`). The same layout serves the orchestration's functions
-and the reasoning layer's steps (`<campaign>_run/`).
-A run's record is `steps_cards/runs/<NAME>_RUN.md` (a build's: `<NAME>_BUILD_RUN.md`), its working files in
-`steps_cards/runs/<name>/` (the same words, lower case), and one line in `runs/INDEX.md`.
+A reasoning step keeps a campaign's outputs as a named run's: `<step>/<campaign>_run/`.
 
 ## How to talk to the operator
 - Simple, concrete, concise. A table or a few lines, not a speech.
