@@ -42,9 +42,9 @@ verdict saw, the new rule is below today's (8 months).
 | # | Stage | Status |
 |---|---|---|
 | 1 | the definitions card (`common/distinct_bets.md`) | done 23:42 |
-| 2 | the honest judge, a standard tool; two figures per version | judge built and proven 23:57; the figures per version: running |
+| 2 | the honest judge, a standard tool; two figures per version | done 02:14 |
 | 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | rules by version built; v24 rebuilt exactly 00:05; 10 common records: running |
-| 4 | today's rules against the new rule, same coins and windows, by the honest judge | to do |
+| 4 | today's rules against the new rule, same coins and windows, by the honest judge | done 01:44 (without the 10) |
 | 5 | the final test of both versions on the new final draw (session E's) | running since 00:21 (expected outcomes written before) |
 | 6 | the night before's finds, if the designer passes them | waits |
 
@@ -223,3 +223,28 @@ today's (rule 5 gives a strategy alone in a box a full place: with many distinct
 in their box, whatever their risk); with equal risk contribution the many distinct bets carry the gain. One rule, three
 parts, as session 1 found; here with the definitions card's tie-break and the judge as a standard tool. Every part
 with the Calmar-only books is below today's on 2026.
+
+## Stage 2, the two figures per version (02:14 UTC)
+`update.py --honest a1218_today a1218_distinct_bets v24 v8 v18 v9 ... v23 v3 ... v7` (`honest_versions_log.txt`, 28
+min): each version's own rules, on the books made before it (with a common record and a research chart), step 6 read
+only on the past; `honest.json` (with its daily series and held names) in the version's folder, `measures.json`'s
+`figures`, the INDEX's new column. **The in-sample figure is the one the INDEX showed** (its `measured_again.json` when
+the version was measured again: v3, v4, v8, v15; else as built).
+| Version | its rules | in sample: yearly at a 20 % fall (Sharpe) | **honest: 2018-2026 at a 20 % fall (Sharpe)** | gap |
+|---|---|---|---|---|
+| **v8 (live)** | rule 2 by the sign, brief order, rule 5 | +68.2 % (2.08) | **+26.3 % (1.40)** | -41.9 |
+| v9 to v14 | the same | +78.7 to +80.4 % | +25.7 to +27.0 % | about -53 |
+| v15 to v17 | the same | +65.5 to +66.7 % | +27.0 % (1.43) | about -39 |
+| v18 to v20 | rule 2 by evidence (t), brief order, rule 5 | +57.3 % (1.99) | +33.9 % (1.53) | -23.4 |
+| v21, v22, v23 | the same | +57.3 % | +34.7 / +43.4 / +41.4 % | |
+| v24 (today's rules) | the same | +58.5 % (2.01) | **+41.4 % (1.56)** | -17.1 |
+| a1218_today (= v24's books, today's records) | the same | +54.8 % (1.94) | +41.4 % (1.56) | -13.4 |
+| **a1218_distinct_bets** | the new rule | +84.4 % (2.41) | **+59.6 % (2.02)** | -24.8 |
+| v3 to v7 | not recorded (v1, v2 on the research records) | +47.9 to +60.8 % | not judged | |
+**Reading.** Every version's stored figure is far above its honest one, and the gap is largest for the versions of
+rule 2 "by the sign" (v8 to v17: the honest level is about +26 %, half of rule 2 "by evidence"'s about +34 to +41 %).
+**The live v8's honest expectation is about +26 % a year at a 20 % worst fall (Sharpe 1.4), not +68 %.** Session 1's
++33.6 % for "v8's list" was today's rules (rule 2 by evidence) on v8's books and A2's; this is v8's own rule on the
+books made before v8. The honest figures read **today's records** (001-01's common record rerun on 2026-12-15, session
+E's finding on v8's reference tests): the stored v8 figure reads the older one. Uncorrected in every honest figure:
+step 5's verdicts, the ideas, the rules' design. The new rule's honest figure is the highest of every version.
