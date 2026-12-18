@@ -194,3 +194,8 @@ the only part a strategy could use. Live: the 01:00 probe (below).
 execution, 2022-03), Binance's listing announcements (2017-10), Upbit's won premium, Bitfinex's margin positions (another
 market's positioning: poor against Kraken's, D), Bitfinex's dollar lending rate (2016-07), CFTC's CME positions (2018,
 weekly), GDELT news (2015), raw blocks for 5 coins.
+**Coinbase's live source, really called** (`live_probe/coinbase_probe.py`, every 10 s, 00:59 to 01:06 UTC, hourly
+candles): at 00:59:52 the 00:00 candle read volume 864.23 BTC; the 01:00 candle first appeared **at 01:04:53**, when the
+00:00 candle became final (close 45,196.76, volume 864.86): the candles endpoint is refreshed about every 5 minutes. A
+bar deciding a few seconds after the hour cannot have that hour's Coinbase close: the feed must declare a 5-minute delay
+(in practice: read one bar later) or take the price from the trades endpoint at the hour.
