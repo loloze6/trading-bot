@@ -1,7 +1,7 @@
 # Night of 2026-12-18, session F: the clean-up (documentation as-is, structure, names)
 
 ## State (updated at each stage)
-2026-12-18 00:35 UTC. Branch `night20261218-clean-up` (from `ccr-6624e33e-aakrpv` at `1ba472b8d50`; the working
+2026-12-18 00:24 UTC. Branch `night20261218-clean-up` (from `ccr-6624e33e-aakrpv` at `1ba472b8d50`; the working
 branch merged in once, `46f20845dbc`, the designer's fix of f1 and f2). **Stages 1, 2 and 3 done and pushed** (commits
 in "Stage 3"); the cards' tests after them: 531 passed, the same 5 known failures, 2 skipped; an independent check of
 the documentation found 14 errors, all corrected (`90c4e3bca3d`, `502912c9e49`). Nothing running. Next: the final
