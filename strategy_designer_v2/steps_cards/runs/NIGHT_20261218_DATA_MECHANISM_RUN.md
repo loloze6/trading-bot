@@ -8,8 +8,8 @@ B's later tip `92a059aa2c7`, 6 commits more, merges onto it with 2 conflicts, bo
 (d) one by one through the list (#1 to #18, #35 to #42; #34 as session D sampled it); D2/D5 fixed; D6 designed; the
 data sides of the lending rate, the yields and Wikipedia built and given feeds with two components; four runs'
 commands sent (three launched at 03:32). The lending-rate run stopped after 2 ideas on two faults, both found
-(item 16 fixed and proven; item 17, the regime engine's veto history, proposed, waiting for a go). Nothing of this
-session is running.
+(item 16 fixed and proven; item 17, the regime engine's veto history, fixed on the designer's go and proven:
+`f047643c781`). Nothing of this session is running.
 
 ## For the operator's review
 
@@ -81,7 +81,7 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | 14 | Feeds for the lending rate, the yields and Wikipedia; `LendingRateLevelComponent`, `YieldChangeComponent` | five declarations each; the steps' sentence names them | `b46ee474b3c`, `0ff741706bc` | the cut test on 15 outside feeds; known-at tests on real rows; standard checks; strategies reading them run | steps 1 and 2 render more information |
 | 15 | Four run themes and commands | funding corrected, lending rate, yields, Wikipedia (5 coins) | `97f576621bc`, `87f80cc09ab` | | three launched by the designer at 03:32 |
 | 16 | YieldChangeComponent's maturities inside the class | the lending-rate run's 3 build attempts all failed on this class's standard check: the components step takes a class's source up to the next class, so rewriting LendingRateLevelComponent deleted the module-level constant below it | `978e01af341` | on the run's branch with the third attempt applied: component checks 1 failed before, 177 passed after; here 202 passed; output unchanged | none |
-| 17 | **Proposal, not committed:** the regime engine counts each veto's transforms in its history length | a veto with `standardise` over 90 bars got a history of 4 values and read 0 on every bar (lending run: 133-01 in chop 122 of 122 bars, 0 trades; 133-02's 'rate below its mean' never applied); 2 of 1,068 earlier configs with vetoes do the same | (waits for the designer's or the operator's go: shared engine code) | measured in memory: both lending plans' history goes from 4 to 91 values; to give before merging: same files for configs without a history transform in a veto (not run tonight: the disk filled) | the 2 old configs and the 2 lending plans change |
+| 17 | The regime engine counts each veto's transforms in its history length (the designer's go, 06:52) | a veto with `standardise` over 90 bars got a history of 4 values and read 0 on every bar (lending run: 133-01 in chop 122 of 122 bars, 0 trades; 133-02's 'rate below its mean' never applied) | `f047643c781` (alone in its commit: `regime_engine.py` and `tests/test_regime_veto_history.py`) | test: 2 fail on the code before, 2 pass after; history length before and after over **every config on disk: 1,795 with a detector, 1,791 unchanged** (the 90 portfolio strategies included), 2 not buildable in either, 2 changed (`proof_veto_lookback.json`); same files on rerun for v8's 4 strategies of the night before (46 files, 0 differ); the 4 that change rerun before and after (`proof_veto_runs.json`); bot suite at the head **1,969 passed, 0 failed** | the 2 old configs and the 2 lending plans change; any later plan with a history transform in a veto now reads its value |
 **How to approve (the merge order).** The lines of the night, and what each holds:
 | Branch | Holds | Proof | For the operator |
 |---|---|---|---|
@@ -446,6 +446,36 @@ classes. Fixed (item 16). The same trap holds for older helpers placed under a c
 `trailing_return_stds`, B's `_list_period`, `other_coins`, `coin_moves`): a rebuild of the class above them would
 delete them; recommended general fix: the builder's class source stops at the first top-level statement that is not
 the class's.
+
+## The engine fix's proof (07:08 to 07:13, written 10:50; the usage limit stopped this session 07:13 to 10:40)
+Commit `f047643c781`, alone: the detector's history length counts each veto's transforms (`component_effective_lookback`,
+as for the score regimes). Test `tests/test_regime_veto_history.py` on real rows (Bitfinex's lending rate): 2 fail on
+the code before, 2 pass after. The commit changes one thing, the history's length, so where the length is the same the
+engine runs the same:
+- **Every config on disk** (`proof_veto_lookback.py`, `.json`; the engine before taken from git): 2,185 read, 1,795
+  with a detector, **1,791 the same length**, 2 not buildable before or after, **2 changed**: night6_indecision
+  031-02.g1.b1 (2 to 50) and night6_yearlow 031-02.b1.b2.b2 (365 to 366). The 90 portfolio strategies (`portfolios/*/
+  strategies/`, 84 with a detector): 0 changed. The lending run's 2 plans (on its branch): 4 to 91.
+- **Same files on rerun** (`proof_veto_runs.py`, `.json`; step 4's exact call in a tree before the commit and in this
+  one, windows 2021-01 and 2023-01): v8's 4 strategies of the night before's proof, **46 of 46 files the same**.
+- **The 4 that change**, BTC 1d, the same two windows (trades; net return %; Sharpe):
+| Config | Before | After |
+|---|---|---|
+| lending 133-01 (short a fall when the rate is high) | 0 and 0 trades | 16 (+2.4 %, 1.48) and 18 (-9.7 %, -2.90) |
+| lending 133-02 (long, rate below its mean) | 27 trades (+10.5 %, 2.72); the other window gave no result | 27 (+6.2 %, 3.36) and 18 (+25.7 %, 2.64) |
+| night6_indecision 031-02.g1.b1 | 0 and 0 trades | 2 (+6.3 %, 3.44) and 5 (-1.0 %, -0.65) |
+| night6_yearlow 031-02.b1.b2.b2 | 20 and 26 trades | the same files, 13 of 13 (history 365 to 366: the extra value changes nothing here) |
+- **Bot suite at the head:** 1,969 passed, 8 skipped, 0 failed.
+- **The 2 old configs and the portfolios:** neither is held by a portfolio (`trading-bot/portfolios`, v8 to the live
+  files in this checkout: 0 references); both were rejected at step 6 ("not profitable enough", `07c_rejected`), so
+  their verdicts were made on a silent 0 (031-02.g1.b1 traded 0 times where it should have traded) but no paying book
+  is built on them. Whether they sit in session A's pool of 197 books: not found in this checkout (rejected ideas are
+  not paying books); A's list not read.
+- **The silent 0 in general:** yes, it is the engine's behaviour, not one case: `standardise` short of its history
+  returns 0.0, `zscore` and `ratio_to_mean` return 0.0 on a flat or one-value history, `percentile` and `ema` read a
+  shorter history than meant; only `vol_target` refuses. Written as a fault for the operator: topic 77
+  (`topics/77_a-transform-without-its-history.md`), recommended rule "a transform without its history gives no value
+  (the bot holds, counted), never 0"; not built.
 
 ## After the merge (03:40 to 03:45, then 05:48 on; the usage limit stopped every session from 03:37 to 05:40)
 - **#42, scheduled events on the venue (Kraken's status page)** (`kraken_events.py`, `kraken_events.json`): 46 pages,
