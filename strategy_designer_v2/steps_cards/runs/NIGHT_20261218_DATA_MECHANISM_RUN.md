@@ -1,12 +1,15 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-06:00 UTC (the usage limit stopped every session from 03:37 to 05:40). **The operator approves one branch:
-`night20261218-data-on-market-raw`** (head: this commit), the merge of this session's line with session B's, proven
-(below). Done: (a) the review card; (b) the live design; (c) the list (42 rows); (d) one by one through the list; D2/D5
-fixed; D6 designed; the data sides of the lending rate, the yields and Wikipedia built and given feeds with two
-components; four runs' commands sent (three launched by the designer at 03:32, resumed after 05:40). Nothing running
-but the designer's runs. Next: the final message at 08:00 UTC.
+07:30 UTC, the night's end for new work (the usage limit stopped every session from 03:37 to 05:40). **The operator
+approves one branch: `night20261218-data-on-market-raw`** (head: this commit), the merge of this session's line with
+session B's, proven (below); it replaces `night20261218-data-mechanism` and B's `night20261218-market-raw` (`80ec93e0825`;
+B's later tip `92a059aa2c7`, 6 commits more, merges onto it with 2 conflicts, both in D7's two older tests, which both lines fixed for the same reason: not resolved tonight). Done: (a) the review card; (b) the live design; (c) the list (42 rows);
+(d) one by one through the list (#1 to #18, #35 to #42; #34 as session D sampled it); D2/D5 fixed; D6 designed; the
+data sides of the lending rate, the yields and Wikipedia built and given feeds with two components; four runs'
+commands sent (three launched at 03:32). The lending-rate run stopped after 2 ideas on two faults, both found
+(item 16 fixed and proven; item 17, the regime engine's veto history, proposed, waiting for a go). Nothing of this
+session is running.
 
 ## For the operator's review
 
@@ -78,7 +81,7 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | 14 | Feeds for the lending rate, the yields and Wikipedia; `LendingRateLevelComponent`, `YieldChangeComponent` | five declarations each; the steps' sentence names them | `b46ee474b3c`, `0ff741706bc` | the cut test on 15 outside feeds; known-at tests on real rows; standard checks; strategies reading them run | steps 1 and 2 render more information |
 | 15 | Four run themes and commands | funding corrected, lending rate, yields, Wikipedia (5 coins) | `97f576621bc`, `87f80cc09ab` | | three launched by the designer at 03:32 |
 | 16 | YieldChangeComponent's maturities inside the class | the lending-rate run's 3 build attempts all failed on this class's standard check: the components step takes a class's source up to the next class, so rewriting LendingRateLevelComponent deleted the module-level constant below it | `978e01af341` | on the run's branch with the third attempt applied: component checks 1 failed before, 177 passed after; here 202 passed; output unchanged | none |
-| 17 | **Proposal, not committed:** the regime engine counts each veto's transforms in its history length | a veto with `standardise` over 90 bars got a history of 4 values and read 0 on every bar (lending run: 133-01 in chop 122 of 122 bars, 0 trades; 133-02's 'rate below its mean' never applied); 2 of 1,068 earlier configs with vetoes do the same | (waits for the designer's or the operator's go: shared engine code) | to give: same files for configs without a history transform in a veto | the 2 old configs and the 2 lending plans change |
+| 17 | **Proposal, not committed:** the regime engine counts each veto's transforms in its history length | a veto with `standardise` over 90 bars got a history of 4 values and read 0 on every bar (lending run: 133-01 in chop 122 of 122 bars, 0 trades; 133-02's 'rate below its mean' never applied); 2 of 1,068 earlier configs with vetoes do the same | (waits for the designer's or the operator's go: shared engine code) | measured in memory: both lending plans' history goes from 4 to 91 values; to give before merging: same files for configs without a history transform in a veto (not run tonight: the disk filled) | the 2 old configs and the 2 lending plans change |
 **How to approve (the merge order).** The lines of the night, and what each holds:
 | Branch | Holds | Proof | For the operator |
 |---|---|---|---|
