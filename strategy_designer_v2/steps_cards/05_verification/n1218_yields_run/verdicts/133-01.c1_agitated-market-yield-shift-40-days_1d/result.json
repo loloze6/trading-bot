@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean over dates of the daily sum of (forecast/10) x (40-bar return minus coin's mean 40-bar return)",
+    "value": 0.212809423082777,
+    "statistic": {
+      "name": "t of the mean over dates",
+      "value": 0.9327307516807974
+    },
+    "threshold": "confirm: mean of daily sums > 0 with t >= 2.0; reject: mean < 0 with t <= -2.0; at least 30 distinct case dates"
+  },
+  "supporting_check": null,
+  "counts": {
+    "distinct case dates": 52,
+    "cases": 189
+  },
+  "decided_by": "The t of the mean of the daily sums is between -2.0 and +2.0 (or undefined), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.933 (below 1), 52 cases (30 needed).",
+  "reading": "The coin's mean 40-bar return is the mean over all its windows' non-overlapping 40-bar grid returns (every grid bar, whatever its forecast), dates are the case bars' UTC days, and fewer than 30 dates is reported as 'not observable' per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 8019,
+    "in_regime": 8019,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.933 (below 1), 52 cases (30 needed)",
+    "t_in_idea_direction": 0.9327307516807974,
+    "cases": 52
+  }
+}

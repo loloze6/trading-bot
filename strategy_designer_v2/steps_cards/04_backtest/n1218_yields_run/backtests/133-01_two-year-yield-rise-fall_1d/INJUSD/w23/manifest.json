@@ -1,0 +1,126 @@
+{
+  "run_id": "20261218T055009Z_248322c8",
+  "created_utc": "2026-12-18T05:50:09.613449+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [],
+      "rules": [],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "unknown": {
+          "components": [
+            {
+              "id": "y2_change",
+              "class": "strategies.strategy_components.YieldChangeComponent",
+              "params": {
+                "period": 20,
+                "maturity": "2y"
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 365,
+                    "min_periods": 91
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 20
+    },
+    "aux_feeds": [
+      "us_2y_yield"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "248322c8bb35fe7faf1537b64f6e76ccdcafd4773015d3141ed3284bd6e3ca3d",
+  "data": {
+    "symbols": [
+      "INJUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2022-04-10 00:00:00",
+    "end": "2023-08-31 00:00:00",
+    "bar_count": 509,
+    "data_sha256": "2f9d616d55cdb5a1348bc51ceea67cb48b02ee869a24a82799996f487cab4082"
+  },
+  "git_sha": "8b5d7a5a9ed063c629578e420d79213cc4986fa8",
+  "engine": {
+    "lookback": 366,
+    "warmup": 112
+  },
+  "feeds": {
+    "registered": [
+      "us_10y_yield",
+      "us_2y_yield"
+    ],
+    "dropped": [],
+    "required": [
+      "us_10y_yield",
+      "us_2y_yield"
+    ],
+    "data": {
+      "us_10y_yield": {
+        "source": "fred_DGS10_1d",
+        "rows_sha256": "758a5bd98a4ba4bb0888f832e129278d71f860ac998dc6edda4159950a0ed43d"
+      },
+      "us_2y_yield": {
+        "source": "fred_DGS2_1d",
+        "rows_sha256": "272bb9c7a56d0e9f83c85ecf108bd54c7e86a494a9fcefaebb136b0dcadc823a"
+      }
+    }
+  }
+}

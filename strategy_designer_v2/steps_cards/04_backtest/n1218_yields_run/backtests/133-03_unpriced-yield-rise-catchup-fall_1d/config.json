@@ -1,0 +1,124 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "y2_regime",
+        "class": "strategies.strategy_components.YieldChangeComponent",
+        "params": {
+          "period": 20,
+          "maturity": "2y"
+        }
+      },
+      {
+        "id": "ret_regime",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 20
+        }
+      }
+    ],
+    "vetoes": [
+      {
+        "id": "y2_regime",
+        "transforms": [
+          {
+            "op": "standardise",
+            "params": {
+              "window": 365,
+              "min_periods": 91,
+              "cap": 40
+            }
+          }
+        ],
+        "rules": [
+          {
+            "op": "lt",
+            "value": 20.0
+          }
+        ],
+        "result": "chop"
+      },
+      {
+        "id": "ret_regime",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "lt",
+            "value": 0.0
+          }
+        ],
+        "result": "chop"
+      }
+    ],
+    "rules": [],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "unknown": {
+        "components": [
+          {
+            "id": "yield_rise",
+            "class": "strategies.strategy_components.YieldChangeComponent",
+            "params": {
+              "period": 20,
+              "maturity": "2y"
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          },
+          {
+            "id": "coin_held_up",
+            "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+            "params": {
+              "comparison_period": 20
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "mean_reversion": null,
+      "chop": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 20
+  },
+  "aux_feeds": [
+    "us_2y_yield"
+  ]
+}

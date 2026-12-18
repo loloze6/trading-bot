@@ -1,0 +1,7 @@
+133-01.c1_agitated-market-yield-shift-40-days_1d: plan (fit: exact) [BTC, ATOM, ZEC, INJ, GRT, DOGE, ADA, FIL, NEAR, CRV, AAVE, LTC, 1d, folds A, B, C, D]
+133-01_two-year-yield-rise-fall_1d: plan (fit: exact) [BTC, ATOM, ZEC, INJ, GRT, DOGE, ADA, FIL, NEAR, CRV, AAVE, LTC, 1d, folds A, B, C, D]
+133-02.c1_two-year-yield-fall-3-day_1d: plan (fit: exact) [BTC, ATOM, ZEC, INJ, GRT, DOGE, ADA, FIL, NEAR, CRV, AAVE, LTC, 1d, folds A, B, C, D]
+133-02_two-year-yield-fall-rise_1d: plan (fit: exact) [BTC, ATOM, ZEC, INJ, GRT, DOGE, ADA, FIL, NEAR, CRV, AAVE, LTC, 1d, folds A, B, C, D]
+133-03.a1_yield-rise-catch-up-all-coins_1d: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
+133-03_unpriced-yield-rise-catchup-fall_1d: plan (fit: adapted) [BTC, ATOM, ZEC, INJ, GRT, DOGE, ADA, FIL, NEAR, CRV, AAVE, LTC, 1d, folds A, B, C, D]
+133-04_unpriced-yield-fall-catchup-rise_1d: plan (fit: adapted) [BTC, ATOM, ZEC, INJ, GRT, DOGE, ADA, FIL, NEAR, CRV, AAVE, LTC, 1d, folds A, B, C, D]

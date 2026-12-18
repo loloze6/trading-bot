@@ -1,0 +1,208 @@
+{
+  "run_id": "20261218T062853Z_21c1aa52",
+  "created_utc": "2026-12-18T06:28:57.476524+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "y2",
+          "class": "strategies.strategy_components.YieldChangeComponent",
+          "params": {
+            "period": 20,
+            "maturity": "2y"
+          }
+        },
+        {
+          "id": "coin_ret",
+          "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+          "params": {
+            "comparison_period": 20
+          }
+        }
+      ],
+      "vetoes": [
+        {
+          "id": "y2",
+          "transforms": [
+            {
+              "op": "percentile"
+            }
+          ],
+          "rules": [
+            {
+              "op": "gt",
+              "value": 0.1
+            }
+          ],
+          "consecutive_bars": 1,
+          "result": "chop"
+        },
+        {
+          "id": "coin_ret",
+          "transforms": [
+            {
+              "op": "identity"
+            }
+          ],
+          "rules": [
+            {
+              "op": "gt",
+              "value": 0.0
+            }
+          ],
+          "consecutive_bars": 1,
+          "result": "chop"
+        }
+      ],
+      "rules": [],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "unknown": {
+          "components": [
+            {
+              "id": "yield_fall",
+              "class": "strategies.strategy_components.YieldChangeComponent",
+              "params": {
+                "period": 20,
+                "maturity": "2y"
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                },
+                {
+                  "op": "clip",
+                  "params": {
+                    "min": 0.0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "coin_shortfall",
+              "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+              "params": {
+                "comparison_period": 20
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                },
+                {
+                  "op": "clip",
+                  "params": {
+                    "min": 0.0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 20
+    },
+    "aux_feeds": [
+      "us_2y_yield"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "21c1aa52c78b25003941ac7b184aefd5197488272cac579015b744f39a17a8a1",
+  "data": {
+    "symbols": [
+      "ZECUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2024-06-12 00:00:00",
+    "end": "2024-12-31 00:00:00",
+    "bar_count": 203,
+    "data_sha256": "4ce88562025602a025bddd1f855b42b85cdd24adac58a38f43f0819cf0e344fc"
+  },
+  "git_sha": "8b5d7a5a9ed063c629578e420d79213cc4986fa8-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [
+      "us_10y_yield",
+      "us_2y_yield"
+    ],
+    "dropped": [],
+    "required": [
+      "us_10y_yield",
+      "us_2y_yield"
+    ],
+    "data": {
+      "us_10y_yield": {
+        "source": "fred_DGS10_1d",
+        "rows_sha256": "670f42c60384fb285fb5782b17027ac3077b7cc67c020a97d2b2e0eb635bda84"
+      },
+      "us_2y_yield": {
+        "source": "fred_DGS2_1d",
+        "rows_sha256": "3fd98a0c5f02414730dbeaffa4f44bb1c514270089a89c919b1e3d53e7238d3c"
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "y2",
+        "class": "strategies.strategy_components.YieldChangeComponent",
+        "params": {
+          "period": 20,
+          "maturity": "2y"
+        }
+      },
+      {
+        "id": "coin_ret",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 20
+        }
+      }
+    ],
+    "vetoes": [
+      {
+        "id": "y2",
+        "transforms": [
+          {
+            "op": "percentile"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gt",
+            "value": 0.1
+          }
+        ],
+        "consecutive_bars": 1,
+        "result": "chop"
+      },
+      {
+        "id": "coin_ret",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gt",
+            "value": 0.0
+          }
+        ],
+        "consecutive_bars": 1,
+        "result": "chop"
+      }
+    ],
+    "rules": [],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "unknown": {
+        "components": [
+          {
+            "id": "yield_fall",
+            "class": "strategies.strategy_components.YieldChangeComponent",
+            "params": {
+              "period": 20,
+              "maturity": "2y"
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "id": "coin_shortfall",
+            "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+            "params": {
+              "comparison_period": 20
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "mean_reversion": null,
+      "chop": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 20
+  },
+  "aux_feeds": [
+    "us_2y_yield"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 20-bar move on short-signal grid cells",
+    "value": 0.12798667782979792,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 18.441760335800765
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and supporting check passes; reject: mean < 0 with t <= -2; at least 20 distinct case days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short-direction unusual move on |forecast| (fails if < 0 with t <= -2)",
+    "value": 0.028604129741113943,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 2,
+    "cases": 6
+  },
+  "decided_by": "Only 2 distinct case days, below the plan's minimum of 20.",
+  "reading": "Cases are grid cells at positions 0, 20, 40, ... of each window with forecast < 0 at the starting bar and a close 20 bars later in the same window; the drift is the coin's mean return over all such grid cells of all its windows; t uses deviations summed per UTC day (clustered standard error); the slope's t is ordinary OLS; fewer than 20 case days gives 'not observable' per the workflow's minimum-count rule; a supporting check that cannot be computed does not count as passed."
+}

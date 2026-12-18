@@ -1,0 +1,20 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.3313752591568763,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "mean 20-bar excess return of forecast>0 grid cases over the coin's mean 20-bar return",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": null,
+    "distinct grid days": null
+  },
+  "decided_by": "Fewer than 90% of bars with a non-zero forecast are long bars where the 2-year yield's 20-day change is at or below its 10th percentile and the coin's 20-day return is <= 0",
+  "reading": "The yield's 'own history' percentile is the expanding rank of the 20-bar change of the record's us_2y_yield (pooled across coins by timestamp, each change inside one window, whole record when under 20 past values), the coin's mean 20-bar return is taken over all its non-overlapping grid cells, day-clustered t's use a G/(G-1) correction, and the plan's 'fewer cases is inconclusive' is reported as not observable per the workflow."
+}

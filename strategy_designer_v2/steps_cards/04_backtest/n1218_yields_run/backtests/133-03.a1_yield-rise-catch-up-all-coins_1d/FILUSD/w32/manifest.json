@@ -1,0 +1,181 @@
+{
+  "run_id": "20261218T064626Z_a135f997",
+  "created_utc": "2026-12-18T06:46:30.477417+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "yc",
+          "class": "strategies.strategy_components.YieldChangeComponent",
+          "params": {
+            "period": 20,
+            "maturity": "2y"
+          }
+        },
+        {
+          "id": "ret",
+          "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+          "params": {
+            "comparison_period": 20
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "mean_reversion",
+          "any_of": [
+            [
+              {
+                "id": "yc",
+                "op": "gte",
+                "value": 0.46
+              },
+              {
+                "id": "ret",
+                "op": "gte",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "mean_reversion": {
+          "components": [
+            {
+              "id": "yield_rise",
+              "class": "strategies.strategy_components.YieldChangeComponent",
+              "params": {
+                "period": 20,
+                "maturity": "2y"
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            },
+            {
+              "id": "not_given_back",
+              "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+              "params": {
+                "comparison_period": 20
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 20
+    },
+    "aux_feeds": [
+      "us_2y_yield"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "a135f997a43473bcf4e852c4138e8f691c4c58668d982de6036d00a83733e3dc",
+  "data": {
+    "symbols": [
+      "FILUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2026-02-09 00:00:00",
+    "end": "2026-08-31 00:00:00",
+    "bar_count": 204,
+    "data_sha256": "f74f873e7f3e15e4de417472fe3bfe141c9bb847abbba3bd556329415f0adac5"
+  },
+  "git_sha": "8b5d7a5a9ed063c629578e420d79213cc4986fa8-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [
+      "us_10y_yield",
+      "us_2y_yield"
+    ],
+    "dropped": [],
+    "required": [
+      "us_10y_yield",
+      "us_2y_yield"
+    ],
+    "data": {
+      "us_10y_yield": {
+        "source": "fred_DGS10_1d",
+        "rows_sha256": "74ba1c4cb55c5b1b59520c83bbc4feaa22fe81d3a2cbb42e909ab60d9df728dd"
+      },
+      "us_2y_yield": {
+        "source": "fred_DGS2_1d",
+        "rows_sha256": "0c9fd8d646feb40fdae3b868836c2fbfba2b0f099ddc782d4d3faa40d880aa93"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+133-01.c1_agitated-market-yield-shift-40-days_1d: not profitable enough [Sharpe -0.4116; Sharpe minus holding's Sharpe -1.306; Calmar -0.3148]
+133-01_two-year-yield-rise-fall_1d: not profitable enough [Sharpe 0.3807; Sharpe minus holding's Sharpe -0.3434; Calmar 0.07877]
+133-02_two-year-yield-fall-rise_1d: not profitable enough [Sharpe 0.3807; Sharpe minus holding's Sharpe -0.3434; Calmar 0.07877]
+133-03.a1_yield-rise-catch-up-all-coins_1d: not profitable enough [Sharpe -0.03504; Sharpe minus holding's Sharpe -0.9462; Calmar -0.02041]
+133-03_unpriced-yield-rise-catchup-fall_1d: not profitable enough [Sharpe 0; Sharpe minus holding's Sharpe -0.9112; Calmar 0]
+133-04_unpriced-yield-fall-catchup-rise_1d: not profitable enough [Sharpe 0.8722; Sharpe minus holding's Sharpe -0.03901; Calmar 0.5831]

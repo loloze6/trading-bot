@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of drift-removed next 20-bar return on post_pipeline_value (non-overlapping grid)",
+    "value": 0.0010318590253394397,
+    "statistic": {
+      "name": "slope t, date-clustered",
+      "value": 0.7582082056199239
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (dates as cases) and supporting difference > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 20-bar return, forecast >= +5 minus forecast <= -5",
+    "value": 0.017464942864605027,
+    "passed": true
+  },
+  "counts": {
+    "distinct grid dates with a nonzero forecast": 158,
+    "cases with forecast >= +5": 334,
+    "cases with forecast <= -5": 457,
+    "grid cases": 1211,
+    "grid dates": 165
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (dates as cases), meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction +0.758 (below 1), 334 cases (30 needed).",
+  "reading": "The slope is an OLS slope with intercept over all grid cases with a recorded post_pipeline_value (zeros included), its t uses a date-clustered standard error (score deviations summed per grid date, G/(G-1) correction), the drift is each coin's mean grid 20-bar return over all its windows, and the plan's minimum counts lead to 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.758 (below 1), 334 cases (30 needed)",
+    "t_in_idea_direction": 0.7582082056199239,
+    "cases": 334
+  }
+}
