@@ -1,0 +1,2 @@
+133-01_expensive-leverage-fall-continues: A 3-day fall made while the margin lending rate is high against its 90-day past continues over the next 5 days. [instruments: BCH, ATOM, ZEC, LDO, FIL, DOGE, GRT, CRV, TRX, ETH, XMR, BTC, bar: 1d, side: short]
+133-02_cheap-leverage-fall-rebounds: A 3-day fall made while the margin lending rate is low against its 90-day past rebounds over the next 5 days. [instruments: BCH, ATOM, ZEC, LDO, FIL, DOGE, GRT, CRV, TRX, ETH, XMR, BTC, bar: 1d, side: long]
