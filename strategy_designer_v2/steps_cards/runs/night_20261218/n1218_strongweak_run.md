@@ -49,7 +49,7 @@ step 1 brief 2.26, step 2 ideas 0.34, step 3 plan 2.19, step 5 verdict 3.18, ste
 3. **Usage limit** stopped the run at 04:00 to 05:49 (components step).
 4. **Test broken by D7:** the orchestrator's instruction; I cherry-picked `f97d28d80c5` as `78ff9a36014` (two test files, no code); the two test files pass (30 passed). No wish of this run had been answered "cannot build" (no not_built folder, no index or journal line), so nothing was re-opened.
 5. The step 7.g line answered "bars table held 0 coins and 0 rows" for 133-06.b2.b2 (from failure 1).
-6. 12 ideas were chased on the 133-06 line (one-day laggard bounces after market falls): 10 of the 19 ideas stayed on one theme root, all still about the coin's own next move against the others.
+6. 10 of the 19 ideas stayed on the 133-06 line (one-day laggard bounces after market falls), all still about the coin's own next move against the others.
 
 ## My reading in five lines
 1. The new layer works end to end: briefs, ideas and plans read the other coins (17 of 17), and the outcome stayed the coin's own next move; steps 3 to 7 ran on it.
