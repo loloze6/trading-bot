@@ -1,11 +1,11 @@
 # Night of 2026-12-18, session F: the clean-up (documentation as-is, structure, names)
 
 ## State (updated at each stage)
-2026-12-17 23:53 UTC. Branch `night20261218-clean-up` from the working branch `ccr-6624e33e-aakrpv` at `1ba472b8d50`.
-Done: the tests' baseline (652 passed, 5 known failures, 2 skipped); stage 1 (the picture) and stage 2 (the list) written
-and pushed; the list's counts reported to "@parent". Next: stage 3 in order: (a) documentation (a1-a4, a6-a8, a10, a11),
-(a9) CLAUDE.md as a proposal, (b0+b1+b2) the ties moved then the earlier designs' code removed, (b3), (c6); the tests
-after each commit.
+2026-12-18 00:15 UTC. Branch `night20261218-clean-up` (from `ccr-6624e33e-aakrpv` at `1ba472b8d50`; the working
+branch merged in once, `46f20845dbc`, the designer's fix of f1 and f2). Done and pushed: stages 1 and 2; stage 3 commits
+c1 `f3bbc7356b5`, (a) `895e6ae766e`, b1 `5a64c448e54`, b2 `8146d1f195c`, b3 `76e30be362c`, a9 (proposal)
+`cde30f4e5f9`, e1 (topic 76) `9e6f7ee914c`. Tests after (b): 531 passed, the same 5 failed, 2 skipped, as expected. Running: an independent check of the documentation commits. Next: their results in the journal; the final message
+to "@parent" at 09:00 UTC. A container restart at about 00:05 stopped one test run (rerun).
 
 ## The need
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -187,11 +187,30 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | f17 | `topics/NEXT_STEPS.md`: T67's "measured, allocation steps: no gain" has no record on this branch; T65 (the 24 coins' history against the 962-day warm-up) not recorded | NEXT_STEPS |
 | f12 | every `campaign.json` names `/home/user/venv/bin/python`, absent in a fresh container | `research_loop/*_campaign/campaign.json` |
 
+## Stage 3. Done on this branch (one commit per kind; each can be approved or dropped apart)
+| Commit | Row | What | Proof |
+|---|---|---|---|
+| `f3bbc7356b5` | c1 (b0) | the need's 5 tests moved to `need/helper/test_need.py`; `observations` moved from `room/` into `facts/helper/facts.py`; `room/helper` off the paths of facts and why | facts rerun on v8 before and after: `days.csv`, `facts.json`, `facts.md` byte-identical; the 6 folders' tests 50 passed. (Committed before (a), because the corrected cards describe it.) |
+| `895e6ae766e` | a1-a4, a6-a8, a10, a11 | 72 files of words: reasoning README rewritten and 18 cards; orchestration README and 9 cards; steps 04-07g; common README and 7 cards; NEXT_STEPS (75 topics listed), 19 topic status lines; runs/INDEX (143 records) | no `.py` changed; the tests below |
+| `5a64c448e54` | b1 | the 12 earlier-design folders' code and cards (104 files, 9,978 lines) removed; a short card in each; their records kept | the tests below (120 removed with the code) |
+| `8146d1f195c` | b2 | `common/portfolio_gap.py` (+2 tests), `reasoning_cycle.md`, lib's frame functions removed; `hypothesis.md`, `portfolio_gap.md`, `trading_principles.md` kept (still cited, or the operator's principles), with a status line | the tests below |
+| `76e30be362c` | b3 | `run_viewer/runs.html` untracked (the card's rule of 2026-11-17: committed on the run-visualizer branch, ignored elsewhere) | the file stays on disk |
+| `cde30f4e5f9` | a9 | **proposal**: CLAUDE.md and HOW_WE_DESIGN_A_CARD.md (see the commit message) | the bot's tests measured for it: from its folder 1,841 passed, 0 failed, 16 skipped; from the root 1,835 passed, 6 failed (3 `test_cul273b_reindex_wiring`, 1 `test_engine_warmth`, 2 `test_built_components`), 16 skipped |
+| `9e6f7ee914c` | e1 | topic 76 (the backtest's per-window files: 96 % of the repository) | |
+**The cards' tests after all the commits** (00:30, `-n 2`, 9 min 50 s): **531 passed, 5 failed, 2 skipped**. Expected:
+652 before + 1 (the designer's new test in `check`, merged) − 120 (b1) − 2 (b2) = 531. The 5 failures are the same 5
+known reference tests; nothing new fails.
+Not done tonight (after the merges or the operator's): a5, a11b, a12, c2-c5; (d) is a proposal.
+The commands of CLAUDE.md after the commits: `run_idea --help`, `loop --help` (with `--python`), `select_next --help`
+(with the venv), and the reasoning helpers' `--help`: all work.
+
 ## Journal (UTC)
 - 23:40 started; read CLAUDE.md, HOW_WE_DESIGN_A_CARD.md, the night's plan, the brief. A pinned venv built in the
   session's scratch folder (`trading-bot/requirements.txt`, pandas 2.3.3).
 - 23:49 note to "@parent": runs are judged only with `--need`, which the direction's command and the conductor never pass (f1), and f2.
 - 23:53 stage 2 written: (a) 13 rows, (b) 5, (c) 6, (d) 6 conventions, (e) 6, found 15; reported to "@parent".
+- 00:05 a container restart stopped a test run and the a9 commit; both redone.
+- 00:30 the cards' tests after (b): 531 passed, the same 5 failed, 2 skipped (as expected).
 - 23:46 **the cards' tests before any change** (`pytest -q strategy_designer_v2/steps_cards -n 4`, 8 min 21 s):
   **652 passed, 5 failed, 2 skipped**. The 5 failures are the known v8 reference numbers
   (`common/test_portfolio_book.py` x2, `reasoning/judge/helper/test_judge.py` x1, `reasoning/replay/helper/test_part_sizing.py` x2;
