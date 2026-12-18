@@ -15090,3 +15090,73 @@ class CoinBehindLeadersComponent(SubStrategyComponent):
         k = int(np.ceil(moved.size / 3))
         leaders = float(np.sort(moved)[-k:].mean())
         return leaders - own, {"leaders_move": leaders, "coin_move": own, "leaders": k}
+
+
+class LeadersMoveComponent(SubStrategyComponent):
+    """
+    The move of the run's leading coins over the period, on every bar:
+
+        for each other coin k of the run's list (columns other_close_<k>):
+            m_k = ln(close_k[t] / close_k[t - period])   when both closes are finite and above 0
+        n = the number of other coins with an m_k
+        L = the ceil(n / 3) largest m_k (the leaders, as CoinBehindLeadersComponent picks them)
+        raw_value = mean(L)
+
+    Range and sign: unbounded, signed. Above 0 when the leading third of the other coins rose, below 0 when even
+    they fell. It grows as the leaders rise more. Ties among the leaders do not change the mean.
+    Units: log return.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: a coin with a missing, NaN or non-positive close at bar t or bar t-period does not count. When no other
+    coin has a move (or the data holds no other_close_ column), the value is NaN.
+    Building the component raises for a period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the other_close_<k> columns at two rows, the last row of data (bar t) and
+    the row period bars before it. Each other coin's bar at a row is closed by that row's close.
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="LeadersMove", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool):
+            raise ValueError(f"LeadersMoveComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"LeadersMoveComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"LeadersMoveComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        prefix = "other_close_"
+        cols = [c for c in data.columns
+                if isinstance(c, str) and c.startswith(prefix) and c[len(prefix):].isdigit()]
+        moves = []
+        for c in cols:
+            pair = pd.to_numeric(data[c].iloc[[-(self.period + 1), -1]], errors="coerce").to_numpy(dtype=float)
+            b, a = float(pair[0]), float(pair[1])
+            if np.isfinite(a) and np.isfinite(b) and a > 0 and b > 0:
+                moves.append(float(np.log(a / b)))
+        if not moves:
+            self._raw_value = float("nan")
+            n_lead = 0
+        else:
+            n_lead = -(-len(moves) // 3)
+            top = sorted(moves, reverse=True)[:n_lead]
+            self._raw_value = float(sum(top) / n_lead)
+        self.confidence = 1.0
+        self.debug_info = {'coins_with_move': len(moves), 'leaders': n_lead}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1

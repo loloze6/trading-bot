@@ -348,3 +348,4 @@ night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinA
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinsMovingTogetherComponent | built: CoinsMovingTogetherComponent {"period": 20}
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinBehindLeadersComponent | built: CoinBehindLeadersComponent {"period": 20}
+n1218_leaders_run | 133-01_laggard-catches-up-rising-leaders_1d | LeadersMoveComponent | built: LeadersMoveComponent {"period": 20}
