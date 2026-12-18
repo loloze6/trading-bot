@@ -397,3 +397,12 @@ but `data_manager.py` and `feed_registry.py` carry both lines: the funding feed'
 funding-reading run differs there by C's D2/D5, not by mine). Two items can be taken alone from this branch if the
 operator wants them before the rest: **G** (commit `51805165580`, the commit mark once per process) and **E'** (the
 batched join, inside `a32f3d6902c`, not separable without a cherry-pick of part of a commit: I would take it with A').
+
+### A defect of this branch that reached the market runs (found 06:00 UTC)
+The four market runs were launched from this branch after D7 (`c673519fdb5`) and before its two older tests were
+fixed (`f97d28d80c5`). The components step's checks run bot tests; one of them failed on D7's change, so every build
+in those runs failed whatever the class (the together run's `OtherCoinsFallShareComponent`: "built" three times, each
+refused by `test_aux_feed_agg_last_resample`). My error: I did not rerun the whole bot suite after the D items before
+saying the branch was proven. Told the designer at once with the remedy (bring `f97d28d80c5` into the runs' branches
+through the loop's conductor, then retry the builds). **Known gap, separate:** the leaders run asks for "the leaders'
+own move" as a condition; only the gap to the leaders exists in the catalogue.
