@@ -9,7 +9,8 @@ futures could read, each source really checked, so that the next data work goes 
 - **Done:** stage 1 (cryptohftdata.com read and sampled; reported to "@parent"); stage 2, a first pass on every kind (2a to 2g).
 - **Running:** nothing.
 - **Done also:** stage 3's two measures (Gate funding: poor on 12 of 19; Binance perpetual flow: poor on 17 of 19).
-- **Next:** stage 4, the table and the recommendations; the mid-night table to "@parent"; then deeper checks where a choice depends on them.
+- **Done also:** stage 4, the table and the recommendations (first version).
+- **Next:** the mid-night table to "@parent"; then deeper checks where a choice depends on them (Bitfinex positions against Kraken's long/short; Coin Metrics revisions; Blockchair throughput).
 - **Commit:** see the latest commit on `night20261218-data-sources`.
 
 ## Purpose and expected outcomes (written before the search)
@@ -222,3 +223,74 @@ enough to stand in. **Finding: a day's aggressor share is mostly local to its ve
 for the altcoins no other venue's history stands in for Kraken's.** For flow ideas, the history that measures our
 market starts when the market does (2022-03, Kraken Futures' analytics and its market history API), or 2021-05 for
 the old inverse BTC contract.
+
+## Stage 4. The result (2026-12-18 00:20 UTC; extended below if later checks change it)
+
+### One table: the free sources checked tonight (and the night before's, where they stay the first choice)
+"Choose years" = values in 2016-2021 on our coins. "PIT" = point in time (a past value is what was known then).
+Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **R** read (documentation only),
+**X** refused from here.
+| Source | Kind | Series | Our coins | History from | Choose years? | Grain | Live (delay) | Access | Terms | PIT | Checked |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Kraken Futures `historicalfundingrates` | derivatives | funding | 24 | rolling 12 months (2025-12-17 on) | no | 1 h | yes, at once | free | Kraken's | yes | S |
+| Kraken Futures analytics | derivatives, trades | open interest, buy/sell volume, liquidations, basis, long/short, book depth | 24 | 2022-03 to 2023-05 (5 coins 2020-02 on the old inverse) | 5 coins, poor stand-in | 1 h | yes, at once | free | Kraken's | yes | S (the map; tonight's hour matched cryptohftdata) |
+| **Kraken Futures market history API** | trades, order book | every execution (maker, taker, type) and every order event of the venue | 24 | **2022-03-23** (PF_); 2021-05-27 (PI_XBTUSD) | no | tick | yes, at once | free | Kraken's | yes | S |
+| Kraken Futures instruments | calendar | contracts' opening dates | 24 | 2022-03 | no | | yes | free | | yes (current contracts only) | S |
+| Kraken Futures charts | derivatives | trade, mark, index candles (basis) | 24 | 2020-02 (PI_ trades), 2021-07 (mark, index), 2022-03 (PF_) | partly, 5 coins | 1 m to 1 d | yes | free | | yes | S |
+| Kraken spot `Trades`, OHLCVT files | trades, volume | trades with side; bars with count | 24 | each pair's start (BTC 2013) | **yes** | tick | yes | free | | yes | S (the map) |
+| **cryptohftdata.com** | trades, order book, derivatives | Kraken Futures trades, full book, funding, mark/index, OI, liquidations; 8 other exchanges | 24 | **2025-06-28** | no | tick, hourly files | **no** (a file 1 min after each hour) | free, 60 files/min without a key | internal use; no redistribution | yes as recorded; corrections overwrite files | S |
+| Binance archive `data.binance.vision` | derivatives, trades, volume | funding (2020-01), premium index, metrics (OI 2020-09/2021-12), perpetual and spot bars with taker buy volume, trades | 24 | 2017-08 (spot), 2020-01 (perpetual) | **yes** | 1 m to 8 h | the archive: next day; Binance's API: refused here (451), from the live host unknown | free | | yes | S (the map; tonight's perpetual bars) |
+| Binance archive, options | derivatives | BVOL index, options summary | BTC, ETH | 2023-05/06 | no | | | free | | yes | L |
+| **Bybit archive** `public.bybit.com` | trades | perpetual trades with the aggressor side | 24 | 2019-10 (inverse BTC, XRP), 2020-03 (BTCUSDT), median 2021 | partly (2020-2021 on most) | tick, daily files | next day; Bybit's API refused here (403) | free | | yes | S |
+| **Gate archive** `download.gatedata.org` | derivatives, trades, order book | funding, mark price, trades, hourly order book | 22 from 2021-01 (INJ, LDO, SHIB later) | 2019-11 (BTC, ETH; holes 2019-12, 2020-12) | partly | 8 h funding; tick | Gate's API answers | free | | yes | S (funding measured: poor on 12 of 19) |
+| OKX archive and API | trades, derivatives | perpetual trades; funding (API: 3 months) | | trades 2021-10 | no | | yes | free | | yes | L |
+| **Bitfinex API** | derivatives, sentiment | perpetuals: price, spot, mark, funding, OI per minute | 22 | 2019-08 (BTC, ETH), most 2021 | partly | 1 m | yes, at once | free | | yes | S |
+| **Bitfinex API** `stats1 pos.size` | derivatives (positioning) | margin longs and shorts open | 17 (not AAVE, ATOM, CRV, GRT, INJ, LDO, NEAR) | **2016-11** (BTC, ETH, LTC), 2017-08 (BCH, XRP), 2019-2021 others | **yes** | 1 m | yes, at once | free | | yes | S |
+| **Bitfinex API** lending candles `fUSD`, `fBTC` | derivatives (leverage demand) | the rate to borrow dollars or BTC for margin | market-wide | **2016-07** | **yes** | 1 m to 1 d | yes | free | | yes | S |
+| Deribit API | derivatives | perpetual funding (hourly); DVOL (the map); option trades with implied volatility | BTC (ETH likely, not checked) | funding 2019-04-30; options trades 2024-11-21 only | partly | 1 h | yes, at once | free | | yes | S |
+| KuCoin futures API | derivatives | funding | BTC checked | 2020-09 answered | partly | 8 h | yes | free | | yes | L |
+| dYdX v4 indexer | derivatives | funding | | 2023 (v4) | no | 1 h | yes | free | | yes | L (answered) |
+| Hyperliquid | derivatives | funding | 23 | 2023-05 | no | 1 h | yes | free | | yes | the map |
+| **CFTC Commitments of Traders** | derivatives, macro | CME bitcoin futures positions by trader group | market-wide | 2018-04 (CME), 2017-12 (Cboe) | **yes** | weekly (published Friday) | yes, Friday | free | public | yes at publication | S |
+| Tardis.dev | trades, order book, derivatives | 40+ exchanges, Kraken Futures from 2019-03 | | 2019 | **first day of each month only** for free | tick | | other days paid | | yes | S |
+| Coinbase Exchange API | trades, other markets | spot trades (maker side), candles | 23 | 2014-12 (BTC) | **yes** | tick | yes | free | | yes | S |
+| Upbit API | other markets | Korean won prices (the "Korean premium") | 22 | 2017-09 (BTC, ETH, XRP), others later | partly | 1 m to 1 d | yes | free | | yes | S |
+| Coin Metrics community | on-chain, volume, stablecoins | activity, MVRV (16 coins); spot volume over exchanges (24); USDT supply (2014-10), USDC (2018-08) | 16 to 24 | 2010 to 2021 | **yes** | daily | 1-2 days late | free, no key | non-commercial (the map) | **no**: recomputed | L (catalog) |
+| **Blockchair dumps** | on-chain | raw blocks and transactions | BTC, BCH, DOGE, ETH, LTC | 2009 (BTC), 2015 (ETH) | **yes** | per block, daily files | daily | free, 10 kB/s | | **yes** (raw chain) | S |
+| DefiLlama | on-chain, stablecoins | TVL (revised); stablecoin supply by chain | market-wide | 2017-11 (USDT) | yes | daily | yes | free; unlocks paid (402) | | mostly (stablecoins) | S |
+| alternative.me Fear and Greed | sentiment | index | market-wide | 2018-02 | yes | daily | yes | free | | unknown | the map (in use) |
+| CoinMarketCap Fear and Greed | sentiment | index | market-wide | 2023-06 | no | daily | yes | free | | unknown | S |
+| GDELT 2.0 | sentiment and news | world news, themes, tone | | 2015-02 | **yes** | 15 min | yes | free; query API one call / 5 s | | yes | L (file list) |
+| Wikipedia page views | sentiment | attention | 21 | 2015-07 | yes | daily | next day | free | | yes | the map |
+| FRED | macro | S&P 500, VIX, dollar, rates, won rate | market-wide | decades (S&P 10 years) | yes | daily | next day | free | | yes (closes) | the map (in use) |
+| **Binance announcements** (www host) | calendar events | listings (2,322 articles) and delistings, each with its publication time | | **2017-10** | **yes** | event | yes | free | | yes (publish time kept) | S |
+| Federal Reserve | calendar events | FOMC meeting dates | | decades | yes | | | free | | yes | L |
+| Santiment (no key) | sentiment, on-chain | social volume etc. | | the last 12 months minus 30 days | no | | | key for more | | | S (its limits) |
+| Glassnode, CryptoQuant, Coinglass, Coinalyze, CryptoCompare, Messari, LunarCrush, CryptoPanic | all kinds | | | | | | | **key or payment** | | | X / L |
+| BitMEX (API and `public.bitmex.com`), Binance API, Bybit API, Reddit, Google Trends, BLS, Farside, SoSoValue, Upbit notices, github.com | | | | | | | | **refused from here** | | | X |
+
+### For each kind: the first source to use, and why
+| Kind | First source | Why | Then |
+|---|---|---|---|
+| **Funding** | **Kraken's own** for the check years and live; **Binance's archive** for 2020-2021 (already in our files) | the venue's own is exact and live; Binance is the best measured stand-in (good on 10 of 19 non-final coins; Gate is worse: 12 poor; cryptohftdata only adds 2025-06 to 2025-12) | ask the operator to copy his Kraken export (from 2022-03, the night before's item) to replace the stand-in where it is poor; for 2016-2019, **none free** (BitMEX refused here; Deribit BTC from 2019-04, Bitfinex from 2019-08) |
+| **Open interest, liquidations** | **Kraken Futures analytics** (in use) | the venue's own, live, point in time; nothing free measures our market before 2022-03 | before 2022: Binance metrics (OI, 2020-09 BTC / 2021-12 most) as a stand-in, not measured; liquidations: **no free history before 2022** that is usable (BitMEX refused; Binance's snapshots 2023-2024 only) |
+| **Leverage and positioning before 2022** | **Bitfinex margin positions (2016-11) and lending rates (2016-07)** | the only free derivatives-like series reaching the choose years, point in time, live at once, no key; one exchange's margin traders (BTC, ETH, LTC from 2016) | measure it against Kraken's long/short accounts (2023-05 on) before trusting it as a reading of our market; **CFTC** weekly (2018) as a second, market-wide |
+| **Basis (perpetual against index)** | Kraken Futures charts (mark and index, 2021-07 on PI_, 2022-03 on PF_) | the venue's own | Binance premium index (2020) as a stand-in, not measured |
+| **Implied volatility** | **Deribit DVOL** (in use, BTC from 2021-03) | the market's reference, free, live | nothing free before 2021-03 (Deribit's option trades are served from 2024-11 only) |
+| **Buying against selling (flow)** | **Kraken's own**: the perpetual's analytics (2022-03), its market history API (every execution, 2022-03; inverse BTC 2021-05); Kraken **spot** trades with side for the choose years | measured tonight: another venue's flow does not stand in (Binance perpetual: poor on 17 of 19; Binance spot: 0.10 the night before); Kraken spot is the same venue's traders, from each pair's start | measure Kraken spot's daily buy share against the Kraken perpetual's (not done: needs the spot trade fetch, about 135 hours for 24 coins, the map) |
+| **Order book** | Kraken Futures analytics depth (2023-05) and the market history order events (2022-03, rebuild not tried) | the venue's own | cryptohftdata's full book from 2025-06; **no free order book history before 2023** (Tardis: first day of each month only) |
+| **On-chain** | **Blockchair dumps** for BTC, ETH, LTC, BCH, DOGE (raw blocks) | the only free point-in-time on-chain history; daily, no key | Coin Metrics community for the other coins, with the revision noted (recomputed history) |
+| **Stablecoins** | **Coin Metrics community** USDT supply (2014-10), USDC (2018-08); DefiLlama by chain (2017-11) | free, daily, long; supply follows the chain | |
+| **Sentiment and news** | alternative.me (in use); **GDELT** for news volume and tone from 2015 | GDELT is the only free news history reaching 2016, point in time | GDELT needs a heavy scan (every 15-min file, ~10 MB); Wikipedia views (the map) as the light attention series |
+| **Macro and other markets** | FRED (in use); **Upbit** for the Korean premium (2017-09); Coinbase (2014-12); **CFTC** (2018) | free, long, live | |
+| **Calendar events known in advance** | **Binance announcements** (listings and delistings with publication time, 2017-10 on); Kraken's instruments and first trades; FOMC dates | free, point in time | token unlocks: **no free source reachable** (DefiLlama paid, CryptoRank refused, the open-source schedules on github.com refused here); CPI dates: BLS refused (FRED's API needs a key) |
+| **Volume in detail** | Kraken's own (count in the bars, in use); Coin Metrics' **spot volume over exchanges** (24 coins, 2010-2021 starts) | the market-wide volume of every coin, free | revision not checked |
+
+### What is not available for free (as checked from here)
+- Any derivatives series of **our market** (Kraken's linear perpetuals) before **2022-03-22**: the market did not exist.
+- Funding history from 2016 to 2019 (BitMEX's is the only one; refused here).
+- Liquidations before 2022 (BitMEX's feed; refused here).
+- Order book history before 2023, except Tardis.dev's first day of each month.
+- Implied volatility before 2021-03 (Deribit DVOL), option trades before 2024-11.
+- Point-in-time exchange flows and holder metrics (Glassnode, CryptoQuant: paid; free vendors recompute).
+- Token unlock calendars; social media history (Reddit, X); search interest (Google Trends).
