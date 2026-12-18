@@ -105,8 +105,8 @@ it gives 5 coins. 3. The common records' extension to the 10 coins.
 - **Fetched again** (`live_preparation/coin_choice/helper/coin_choice.py prices`, the night before's command and dates:
   `--daily-until 2026-11-26 --hourly-until 2026-11-26`): the 18 venue coins OP, SAND, DYDX, QTUM, JASMY, FLOW, GALA, STX,
   MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX, daily, hourly and four-hour (54 files). **No host refused**
-  (Kraken's archive, Kraken Futures' charts, data.binance.vision). Sources: Binance spot 13, Kraken Futures 2 (OP, APE),
-  Kraken spot 2 (FLOW, LPT)... as `prices_18_venue_coins.jsonl` records coin by coin.
+  (Kraken's archive, Kraken Futures' charts, data.binance.vision). Sources: Binance spot 14, Kraken Futures 2 (OP, APE),
+  Kraken spot 2 (FLOW, LPT), as `prices_18_venue_coins.jsonl` records coin by coin.
 - **The same files as the night before:** all 18 coins have the same source, rows, first and last bar as the night
   before's record (`night20261217-coin-selection`, `coin_selection/fetch/prices.jsonl`).
 - **The 7 illiquid coins** (COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI) were never deleted: their daily files have been in
