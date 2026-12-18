@@ -24,6 +24,8 @@ from data.fetchers.dvol_fetcher import FEEDS as _DVOL_FEEDS
 from data.fetchers.macro_fetcher import SERIES as _MACRO_SERIES
 from data.fetchers import TradeCountFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher, OtherCoinsFetcher, WhaleFootprintFetcher
+from data.fetchers.bitfinex_lending_fetcher import BitfinexLendingFetcher, SERIES as _LENDING_SERIES
+from data.fetchers.wikipedia_views_fetcher import WikipediaViewsFetcher
 from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_BAR_SECONDS
 
 # Price venue → funding venue. Spot `kraken` has no funding endpoint at all;
@@ -214,6 +216,35 @@ FEED_REGISTRY['trade_count'] = (
 FEED_WINDOW_SECONDS['trade_count'] = BAR
 
 # ---------------------------------------------------------------------------
+# THE PRICE OF LEVERAGE AND ATTENTION (2026-12-18, session C: the data sides
+# built that night, given feed names in the merge with session B's line;
+# strategy_designer_v2/steps_cards/common/data_map.md #38 and #3).
+#   bitfinex_usd_lending -- Bitfinex's 30-day dollar loan rate, per day, the
+#                           day's last loan (data/fetchers/bitfinex_lending_
+#                           fetcher.py); market-wide; each row stamped at its
+#                           day's end. A level: window 0, agg 'last', fill
+#                           'carry_forward', delay 0.
+#   wiki_views           -- the coin's Wikipedia article's views of a day,
+#                           redirects summed (data/fetchers/wikipedia_views_
+#                           fetcher.py); per coin (8 coins); each day stamped
+#                           at the end of the next day, when Wikimedia has
+#                           published it. A published value about a past day:
+#                           window 0, agg 'last', fill 'carry_forward' (the
+#                           file has every day, zeros included), delay 0.
+# ---------------------------------------------------------------------------
+LENDING_FEEDS = tuple(_LENDING_SERIES)
+FEED_REGISTRY.update({
+    name: (lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, _name=name:
+           BitfinexLendingFetcher(start, end, series=_name, localStorage=localStorage, data_dir=data_dir))
+    for name in LENDING_FEEDS
+})
+FEED_WINDOW_SECONDS.update({name: 0 for name in LENDING_FEEDS})
+FEED_REGISTRY['wiki_views'] = (
+    lambda symbols, start, end, data_dir, exchange="binance", localStorage=True:
+    WikipediaViewsFetcher(start, end, symbols=symbols, localStorage=localStorage, data_dir=data_dir))
+FEED_WINDOW_SECONDS['wiki_views'] = 0
+
+# ---------------------------------------------------------------------------
 # RESERVED FEEDS — a SECOND registry, deliberately not merged into the first.
 #
 # `FEED_REGISTRY` is not an opt-in menu. `launcher.py:311` and `launcher.py:596`
@@ -295,6 +326,8 @@ FEED_AGG.update({name: 'last' for name in MACRO_FEEDS})
 FEED_AGG.update({name: 'last' for name in DVOL_FEEDS})
 FEED_AGG['trade_count'] = 'last'      # one row per bar of the run
 FEED_AGG[OTHER_COINS] = 'last'          # one row per bar: 'last' keeps it as it is
+FEED_AGG.update({name: 'last' for name in LENDING_FEEDS})
+FEED_AGG['wiki_views'] = 'last'
 
 # funding_rate: 'none' (2026-12-18, D2): a rate that accrues has its own span (accrue_on_grid); a bar with no rate in
 # force paid none, and must not carry the last bar's sum (before: 'carry_forward').
@@ -306,6 +339,8 @@ FEED_FILL.update({name: 'carry_forward' for name in MACRO_FEEDS})   # a level: w
 FEED_FILL.update({name: 'carry_forward' for name in DVOL_FEEDS})   # a level: kept until the next day's end
 FEED_FILL['trade_count'] = 'none'     # a per-bar count: a bar without a row has none, never the last bar's
 FEED_FILL[OTHER_COINS] = 'none'         # a coin with no bar at a bar stays empty, never its last bar
+FEED_FILL.update({name: 'carry_forward' for name in LENDING_FEEDS})   # a level: kept until the next day's end
+FEED_FILL['wiki_views'] = 'carry_forward'   # the last published day's views, until the next day's are published
 
 # ---------------------------------------------------------------------------
 # FEED_DELAY_SECONDS (CUL-356) -- publication delay: a reading stamped T is
@@ -345,6 +380,8 @@ FEED_DELAY_SECONDS['trade_count'] = 0   # known at the bar's close: its window s
 FEED_DELAY_SECONDS.update({name: 0 for name in MACRO_FEEDS})   # each row stamped when FRED publishes it (the fetcher)
 FEED_DELAY_SECONDS.update({name: 0 for name in DVOL_FEEDS})   # each row stamped at the day's end (the fetcher)
 FEED_DELAY_SECONDS[OTHER_COINS] = 0     # known at the bar's close: its window says so (BAR)
+FEED_DELAY_SECONDS.update({name: 0 for name in LENDING_FEEDS})   # each row stamped at its day's end (the fetcher)
+FEED_DELAY_SECONDS['wiki_views'] = 0   # each day stamped at the end of the next day (the fetcher)
 
 
 # ---------------------------------------------------------------------------
@@ -367,6 +404,8 @@ FEED_SCOPE.update({name: 'per coin' for name in PERP_FEEDS})       # each coin's
 FEED_SCOPE.update({name: 'market-wide' for name in MACRO_FEEDS})   # one FRED series for every coin
 FEED_SCOPE.update({name: 'market-wide' for name in DVOL_FEEDS})    # bitcoin's DVOL, read by every coin
 FEED_SCOPE['trade_count'] = 'per coin'                             # each coin's own price file
+FEED_SCOPE.update({name: 'market-wide' for name in LENDING_FEEDS})  # one Bitfinex rate for every coin
+FEED_SCOPE['wiki_views'] = 'per coin'                              # each coin's own article
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

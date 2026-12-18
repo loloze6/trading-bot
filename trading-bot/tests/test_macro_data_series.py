@@ -24,13 +24,14 @@ from data.fetchers.macro_fetcher import DATA_SERIES, SERIES  # noqa: E402
 LOCAL = PROJECT_ROOT / "local_data"
 
 
-def test_data_only_series_have_no_feed_name():
+def test_the_yields_are_feeds_since_the_merge():
+    """Built as data only (DATA_SERIES), given feed names in the merge with session B's line (2026-12-18)."""
+    assert {"us_10y_yield", "us_2y_yield"} <= set(FEED_REGISTRY) and {"us_10y_yield", "us_2y_yield"} <= set(SERIES)
     assert not set(DATA_SERIES) & set(FEED_REGISTRY)
-    assert not set(DATA_SERIES) & set(SERIES)
 
 
 def test_each_yield_is_stamped_when_fred_publishes_it_and_is_covered():
-    for name, sid in DATA_SERIES.items():
+    for name, sid in {"us_10y_yield": "DGS10", "us_2y_yield": "DGS2"}.items():
         d = pd.read_csv(LOCAL / f"fred_{sid}_1d.csv", parse_dates=["timestamp", "date"])
         assert len(d) > 2700, sid
         nxt = d["date"].shift(-1)

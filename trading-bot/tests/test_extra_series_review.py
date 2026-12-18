@@ -178,3 +178,20 @@ def test_the_manifest_tells_two_feed_files_apart():
                       "low": 1.0, "close": 1.0, "volume": 1.0, "funding_rate": [1e-5, 2e-5, 3e-5]})
     b = a.assign(funding_rate=[9e-5, 9e-5, 9e-5])
     assert data_sha256(a, ["funding_rate"]) != data_sha256(b, ["funding_rate"])
+
+
+@pytest.mark.parametrize("feed,file,lag_days", [("bitfinex_usd_lending", "bitfinex_fUSD_p30_1d.csv", 1),
+                                                 ("wiki_views", "wikipedia_BTCUSD_views_1d.csv", 2)])
+def test_the_new_feeds_read_their_day_when_it_is_known(feed, file, lag_days):
+    """The feeds named in the merge (2026-12-18): on daily bars, the bar of day D (decided at D + 1 day, 00:00) reads
+    the value of day D - lag: the lending rate's day ends at D's start (stamped there), Wikipedia's day D - 2 is stamped
+    at D's start (published during D - 1). Never a later day's."""
+    rows = pd.read_csv(LOCAL / file, parse_dates=["timestamp", "date"]).set_index("date")[feed]
+    got = _view(feed, 86400, "2024-01-01", "2024-03-31")
+    n = 0
+    for t, v in got.items():
+        day = t - pd.Timedelta(days=lag_days)
+        if day in rows.index:
+            assert v == rows[day], (t, v, rows[day])
+            n += 1
+    assert n >= 80
