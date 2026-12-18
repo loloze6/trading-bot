@@ -27,8 +27,6 @@ import argparse, gzip, hashlib, json, math, os, pickle, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
-from scipy.optimize import milp, LinearConstraint, Bounds, minimize
-from scipy.sparse import lil_matrix
 from scipy.stats import binom
 
 HERE = Path(__file__).resolve().parent
@@ -235,17 +233,8 @@ class SameBet:
         return bool(n >= cb.MIN_DAYS and c >= cb.RELATED)
 
     def graph(self, adm, boxes):
-        """C: the correlation in size of each pair compared (a shared box, MIN_DAYS days); R: the same bet."""
-        n = len(adm); C = np.zeros((n, n)); cmp_ = np.zeros((n, n), bool)
-        for i in range(n):
-            for j in range(i + 1, n):
-                sh = set(boxes[adm[i]]) & set(boxes[adm[j]])
-                if sh:
-                    m, c = self.corr(adm[i], adm[j], {p for p, _ in sh})
-                    if m >= cb.MIN_DAYS and c == c:
-                        C[i, j] = C[j, i] = c; cmp_[i, j] = cmp_[j, i] = True
-        R = cmp_ & (C >= cb.RELATED - 1e-12)
-        return C, R, cmp_
+        """combine.same_bet_graph on these windows: C, R (the same bet), compared."""
+        return cb.same_bet_graph(adm, boxes, self.corr)
 
 
 # ---- rule 4: brief order, or the largest set of distinct bets ----
@@ -258,47 +247,11 @@ def brief(adm, boxes, same, order=None):
     return chosen
 
 
-def _independent_constraint(R, nv):
-    n = len(R); edges = [(i, j) for i in range(n) for j in range(i + 1, n) if R[i, j]]
-    A = lil_matrix((max(len(edges), 1), nv))
-    for r, (i, j) in enumerate(edges):
-        A[r, i] = 1; A[r, j] = 1
-    return A, len(edges)
-
-
-def largest(adm, boxes, same, tie="least_together", seed=None, time_limit=300):
-    """The largest set of distinct bets (no two the same bet; an exact integer program), and among the largest the
-    tie-break: "least_together" (the lowest sum of the correlations over the held pairs compared: the card's),
-    "related_strength" (the lowest sum of each held book's correlations with the books it is the same bet as: session
-    1's), or a random second weight (`seed`: the rule's own tie-breaks, drawn). Returns (held keys, solved to optimality)."""
-    n = len(adm)
-    if n == 0:
-        return [], True
-    C, R, cmp_ = same.graph(adm, boxes)
-    A, ne = _independent_constraint(R, n)
-    cons = [LinearConstraint(A.tocsr(), -np.inf, 1)] if ne else []
-    if seed is not None or tie == "related_strength":
-        s = np.random.default_rng(seed).random(n) if seed is not None else np.where(R, C, 0).sum(axis=1)
-        eps = 1e-3 / (1 + s.max()) / n
-        res = milp(-(1.0 - eps * s), constraints=cons, integrality=np.ones(n), bounds=Bounds(0, 1), options={"time_limit": time_limit})
-        x = np.round(res.x).astype(int)
-        return [adm[i] for i in range(n) if x[i]], bool(res.status == 0)
-    res = milp(-np.ones(n), constraints=cons, integrality=np.ones(n), bounds=Bounds(0, 1), options={"time_limit": time_limit})
-    size = int(round(-res.fun))
-    pr = [(i, j) for i in range(n) for j in range(i + 1, n) if cmp_[i, j] and not R[i, j]]
-    nv = n + len(pr)
-    A2 = lil_matrix((ne + len(pr) + 1, nv))
-    for r, (i, j) in enumerate((i, j) for i in range(n) for j in range(i + 1, n) if R[i, j]):
-        A2[r, i] = 1; A2[r, j] = 1
-    for r, (i, j) in enumerate(pr):                       # y_ij >= x_i + x_j - 1
-        A2[ne + r, i] = 1; A2[ne + r, j] = 1; A2[ne + r, n + r] = -1
-    A2[ne + len(pr), :n] = 1                              # exactly the largest size
-    lo = np.r_[-np.inf * np.ones(ne + len(pr)), size]; hi = np.r_[np.ones(ne + len(pr)), size]
-    c = np.r_[np.zeros(n), [C[i, j] for i, j in pr]] + np.r_[1e-9 * np.arange(n), np.zeros(len(pr))]   # then by key order
-    res2 = milp(c, constraints=[LinearConstraint(A2.tocsr(), lo, hi)], integrality=np.r_[np.ones(n), np.zeros(len(pr))],
-                bounds=Bounds(0, 1), options={"time_limit": time_limit})
-    x = np.round(res2.x[:n]).astype(int)
-    return [adm[i] for i in range(n) if x[i]], bool(res.status == 0 and res2.status == 0)
+def largest(adm, boxes, same, tie="least_together", seed=None):
+    """The largest set of distinct bets and its tie-break: combine.largest_set (the one copy of the rule) on the graph
+    read on these windows. Returns (held keys, solved to optimality)."""
+    C, R, compared = same.graph(adm, boxes)
+    return cb.largest_set(adm, C, R, compared, tie, seed)
 
 
 # ---- the weights ----
@@ -310,23 +263,13 @@ def alone(k):
     return _x[k]
 
 
-def erc(S):
-    """Equal risk contribution on the covariance S (Spinu's convex form; Maillard, Roncalli, Teiletche 2010)."""
-    n = len(S); b = np.ones(n) / n
-    f = lambda y: 0.5 * y @ S @ y - b @ np.log(y)
-    g = lambda y: S @ y - b / y
-    r = minimize(f, np.ones(n) / np.sqrt(np.diag(S).mean()) / n, jac=g, bounds=[(1e-10, None)] * n, method="L-BFGS-B",
-                 options={"maxiter": 5000, "ftol": 1e-15, "gtol": 1e-12})
-    return r.x / r.x.sum()
-
-
 def weights(chosen, boxes, how, W, keys):
     if not chosen:
         return {}
     if how == "rule5":
         return cb.rule5({k: boxes[k] for k in chosen})[0]
     Xm = on(pd.concat({k: alone(k) for k in chosen}, axis=1).fillna(0.0), W, keys)
-    return dict(zip(chosen, erc(Xm.cov().to_numpy())))
+    return dict(zip(chosen, cb.erc(Xm.cov().to_numpy())))
 
 
 # ---- rule 6: the portfolio's daily return ----

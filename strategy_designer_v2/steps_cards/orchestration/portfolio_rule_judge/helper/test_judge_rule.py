@@ -38,7 +38,8 @@ def test_least_together_tie_break():
     # {c, d} (0.3); a~b, c~d, a~d? no. Graph: a~b, c~d the same bet. Sets of 2: ac .1, ad .2, bc 0 (not compared), bd 0.
     K2 = ["a", "b", "c", "d"]; C2 = [[0, .9, .1, .2], [.9, 0, 0, 0], [.1, 0, 0, .9], [.2, 0, .9, 0]]
     held, _ = J.largest(K2, {}, FakeSame(K2, C2))
-    assert sorted(held) in (["b", "c"], ["b", "d"])                        # 0 together; then the first by key: b, c
+    assert sorted(held) == ["b", "c"]                                      # 0 together; then the first by key: b, c
+    held, _ = J.largest(["d", "c", "b", "a"], {}, FakeSame(K2, C2))       # the order given does not matter
     assert sorted(held) == ["b", "c"]
 
 
@@ -52,5 +53,5 @@ def test_random_tie_breaks_keep_the_size():
 def test_erc_equal_shares():
     rng = np.random.default_rng(0)
     X = rng.normal(size=(500, 4)) @ np.diag([1, 2, 3, 0.5]); X[:, 1] += 0.5 * X[:, 0]
-    S = np.cov(X.T); w = J.erc(S); m = w * (S @ w); m = m / m.sum()
+    S = np.cov(X.T); w = J.cb.erc(S); m = w * (S @ w); m = m / m.sum()
     assert np.allclose(m, 0.25, atol=1e-4) and abs(w.sum() - 1) < 1e-9

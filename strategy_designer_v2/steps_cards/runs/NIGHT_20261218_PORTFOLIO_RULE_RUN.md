@@ -36,8 +36,8 @@ verdict saw, the new rule is below today's (8 months).
 | # | Stage | Status |
 |---|---|---|
 | 1 | the definitions card (`common/distinct_bets.md`) | done 23:42 |
-| 2 | the honest judge, a standard tool; two figures per version | to do |
-| 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | to do |
+| 2 | the honest judge, a standard tool; two figures per version | judge built and proven 23:57; the figures per version: running |
+| 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | rules by version built; v24 rebuilt exactly 00:05; 10 common records: running |
 | 4 | today's rules against the new rule, same coins and windows, by the honest judge | to do |
 | 5 | the final test of both versions on the new final draw (session E's) | waits for E |
 | 6 | the night before's finds, if the designer passes them | waits |
@@ -84,3 +84,52 @@ alone or by two: `today_plus_admission`, `today_plus_largest`, `today_plus_erc`,
 **My expectation:** O4a over 2018-2026, 2018-21 and 2022-25, with the new rule below today's on 2026 (session 1:
 +68.3 % against +41.4 % with its own tie-break; its random tie-breaks +54.9 to +63.8 %; I expect the card's tie-break
 inside that spread, not at its top). O4d.
+
+## Stage 2 (23:43 to 00:05 UTC): the honest judge, a standard tool
+**Built:** `orchestration/portfolio_rule_judge/` (card, `helper/judge_rule.py`, `helper/test_judge_rule.py`, 4 tests
+passing). A rule is named by its parts (admission, box exclusion, rule 4 and its tie-break, weights); the judge rebuilds
+it at every window's end from what was known then (step 6 recomputed on the research records cut at that date; boxes,
+"the same bet" and covariances on common windows 1..k), runs the next window, and judges 2018-2026 at one scale, by
+sub-period, window by window against another rule, and over the rule's own tie-breaks (paired by draw). The largest set
+and equal risk contribution are **one copy**, in `combine.py` (`largest_set`, `erc`), called by the judge and by the
+version builder.
+**Proof: session 1's numbers on fixed inputs** (the 197 books with a research chart, today's records;
+`night_20261218/portfolio_rule/proof_judge.json`; 9 min 24 s, 3 workers):
+| Rule (judge's name) | Session 1 (iteration 37) | The judge | 2018-21 / 2022-25 / 2026 (own scale): session 1 → judge |
+|---|---|---|---|
+| today's rules, honest (`today`) | +41.4 % (1.56) | **+41.4 % (1.563)** | +103.2 / +26.4 / +1.5 → +103.2 / +26.4 / +1.5 % |
+| today's rules, register kinds (`today_in_sample`) | +61.0 % (1.85) | **+61.0 % (1.851)** | +162.7 / +42.2 / +10.2 → +162.7 / +42.3 / +10.2 % |
+| C2, rule 5 (`distinct_bets_session1_tie_rule5`) | +48.4 % (1.85) | **+48.4 % (1.848)** | +140.4 / +35.3 / -3.3 → +140.4 / +35.3 / -3.3 % |
+| C2 + ERC (`distinct_bets_session1_tie`) | +68.3 % (2.09) | **+68.3 % (2.088)** | +176.5 / +42.7 / -4.6 → +176.5 / +42.7 / -4.6 % |
+Held on average 19.2 and 26.4 strategies, as session 1. Every set solved to optimality. **Held.**
+**The card's tie-break, first reading** (not yet the comparison: stage 4 adds the draws and the 10 new records):
+`distinct_bets` (least moving together, ERC) **+59.6 % (Sharpe 2.02)**, 17 of 24 windows above today's (luck 3.2 %);
+inside session 1's random tie-break spread with ERC (+54.9 / +57.3 / +63.8 %), as I expected. With rule 5 the card's
+tie-break gives +28.6 % (1.70), at the bottom of session 1's rule-5 spread (+27.5 / +35.8 / +41.3 %): with rule 5 the
+tie-break decides a great deal, with ERC little (session 1's iteration 36 again).
+**What stays uncorrected** (on every judgement, in the card): step 5's verdicts (common and research records), the
+ideas (explored on 2018-21), the rules' own design; 62 books without a research chart are out of the universe.
+**Two figures per version:** `update.py --honest VERSION ...` runs the judge on the version's own rules (`today` for
+v18 onward, `today_sign` for v8 to v17: rule 2 by the sign), on the books made before the version, and writes
+`honest.json`, `measures.json`'s `figures` (in sample, honest, uncorrected) and the INDEX's new column; step 10 now does
+it after each new version (recorded, not a gate). v1 to v7: "not judged" (rules not recorded, or built on the research
+records). Running after stage 3's records.
+
+## Stage 3 (23:50 to 00:05 UTC, records running): the new rule as a version of the rules
+**Built** (`combine.py`, `update.py`, the combine card's section "The rules, by version"): the rules are named sets,
+`RULE_SETS` (text) and `PARTS` (the switchable parts): `today` (in force; step 10 builds by it, unchanged) and
+`distinct_bets` (admission paying or Calmar-only, `combine.calmar_only`; rule 4 the largest set, `combine.largest_set`,
+the card's tie-break; weights `combine.erc_weights`). `combine.choose(..., parts=)` switches each part alone. A version
+by another set is asked by name, `update.py --rules NAME --name NAME`, and refused under a name "v" + a number. The
+combine tests pass (38).
+**Proof by rebuild:** `update.py --rules today --name a1218_today` gives **v24's 18 books, the same weights, the same
+boxes, the same box counts and the same "left out" lines** (`portfolio.json` compared field by field: only `version`,
+`made_utc`, `commit`, `built_because` and one `records_sha256` differ). The one record that differs is 001-01's
+trend-continuation book, remade on 2026-12-15 after v24 (commit `6d3e53f3110`); its boxes.csv rows differ for that
+reason. **v24's own books and weights measured on today's records give `a1218_today`'s measures exactly** (Sharpe
+1.939, +54.8 % at a 20 % fall, against v24's stored 2.006 and +58.5 %: the record's change, not the code). **Held.**
+**The Calmar-only books' common records** (session 1's improvement 6): of 322 confirmed books in the register, 121 failed
+step 6 on the Calmar alone; 111 had a common record (made for A2, 2026-11-29); **10 had none** (all from
+`loop20261203b_r02/r03/r10` and one `night20261210_c2b`, each with a research chart):
+`night_20261218/portfolio_rule/calmar_only_without_common_record.json`. Made by the standard tool
+(`common_record.py --register --keys-file`, engine time, no model call): running (log `common_records_log.txt`).

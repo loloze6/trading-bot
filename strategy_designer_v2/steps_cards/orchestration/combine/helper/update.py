@@ -38,8 +38,11 @@ import combine as cb  # noqa: E402
 COMMON = "common"                                   # the common record's folder under 04_backtest/<run>/
 PORTFOLIOS = cb.FUNC / "portfolios"
 SECTION = "## Versions by rule, on the common records (common/data_use.md, steps 10 to 12)"
-HEADER = ["| Version | Commit | Candidates | Books | Portfolio coins: Sharpe (holding) | Yearly at a 20 % worst fall (scale) | Ready | Final test |",
-          "|---|---|---|---|---|---|---|---|"]
+HEADER = ["| Version | Commit | Candidates | Books | Portfolio coins: Sharpe (holding) | In sample: yearly at a 20 % worst fall (scale) | Honest: 2018-2026 at a 20 % worst fall (Sharpe) | Ready | Final test |",
+          "|---|---|---|---|---|---|---|---|---|"]
+JUDGE = cb.STEPS / "orchestration" / "portfolio_rule_judge" / "helper" / "judge_rule.py"
+UNCORRECTED = ["step 5's verdict on the common record (all 32 windows)", "step 5's verdict on the research record (which books exist)",
+               "the ideas (step 7 explored 2018-2021)", "the rules' own design (chosen after reading these years)"]
 HOLDING = "holding the same coins, equal weight, the same days"
 VERSION_LINE = re.compile(r"^\| (v\d+\w*) \|")
 # The rules in force (the card, "The rules"): one place, written in each version's portfolio.json (`rules`); step 10
@@ -204,17 +207,99 @@ def measure(weights, rows, records=COMMON, data=None):
             "ready": bool(sv > sh), "above_0": bool(sv > 0)}
 
 
+def honest_cell(name):
+    """The version's honest figure (its honest.json, the judge's), as the INDEX shows it; "not judged" without one."""
+    f = PORTFOLIOS / name / "honest.json"
+    if not f.exists():
+        return "not judged"
+    h = json.loads(f.read_text())
+    if "rules" not in h:
+        return f"not judged: {h.get('why', '')}"
+    r = next(iter(h["rules"].values()))["figures"]["2018-2026"]
+    return f"{r['at_20pct_own_scale']:+.1%} ({r['sharpe']})"
+
+
 def index_line(name, sha, n_cand, n_books, m, final="not made"):
     v, h = m["this version"], m[HOLDING]
     sharpe = f"{v['sharpe']} ({h['sharpe']})" if v else "-"
     a = v.get(AT_FALL) if v else None
     at = f"{a['yearly']:+.1%} (x {a['scale']})" if a else "-"
-    return f"| {name} | {sha[:10]} | {n_cand} | {n_books} | {sharpe} | {at} | {'ready' if m['ready'] else 'not ready'} | {final} |"
+    return (f"| {name} | {sha[:10]} | {n_cand} | {n_books} | {sharpe} | {at} | {honest_cell(name)} | "
+            f"{'ready' if m['ready'] else 'not ready'} | {final} |")
+
+
+def judge_rule_of(p):
+    """The portfolio rule judge's name for a version's rules (its portfolio.json), or None with the reason."""
+    if p.get("rule_set") == "distinct_bets":
+        return "distinct_bets", None
+    r = p.get("rules")
+    if not r or "brief order" not in r.get("4 unrelated", "") or "1 / the number" not in r.get("5 weights", ""):
+        return None, "built before its rules were recorded, or by rules the judge does not name"
+    if "not shown to lose" in r["2 admit"]:
+        return "today", None
+    if "its return above 0 in each of its boxes" in r["2 admit"]:
+        return "today_sign", None
+    return None, "its admission is not one the judge names"
+
+
+def honest(name, python=sys.executable):
+    """Two figures per version (the operator, 2026-12-17): the portfolio rule judge on the version's own rules, on the
+    books made before the version (a register book with a common record and a research chart), step 6 read only on the
+    past; written in the version's honest.json, beside the in-sample figure in its measures.json (`figures`), and its
+    INDEX line."""
+    folder = PORTFOLIOS / name
+    p = json.loads((folder / "portfolio.json").read_text())
+    rule, why = judge_rule_of(p)
+    if rule is None:
+        cb.write_atomic(folder / "honest.json", json.dumps({"version": name, "why": why}, indent=1) + "\n")
+    else:
+        r = subprocess.run([python, str(JUDGE), "--rule", rule, "--made-before", p["made_utc"], "--out", str(folder / "honest.json")],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"the judge failed on {name}: {(r.stderr or r.stdout)[-400:]}")
+    m = json.loads((folder / "measures.json").read_text())
+    v = (m.get("portfolio_coins") or {}).get("this version") or {}
+    h = json.loads((folder / "honest.json").read_text())
+    m["figures"] = {"in_sample": {"yearly_at_a_20pct_worst_fall": (v.get(AT_FALL) or {}).get("yearly"), "sharpe": v.get("sharpe"),
+                                  "what": "the version's books and weights as built, on every window of its records: its admission read step 6 on the years judged"},
+                    "honest": ({"rule": rule, **{k: x for k, x in next(iter(h["rules"].values()))["figures"].items() if k != "scale"},
+                                "universe": h["universe"], "made_before": h["made_before"],
+                                "what": "the judge (orchestration/portfolio_rule_judge): the version's rules rebuilt at each window's end on what was known then (step 6 read only on the past), run on the next window, 2018-2026 at one scale"}
+                               if rule else {"why": why}),
+                    "uncorrected": UNCORRECTED}
+    cb.write_atomic(folder / "measures.json", json.dumps(m, indent=1))
+    old = next((l for l in (PORTFOLIOS / "INDEX.md").read_text().splitlines() if l.startswith(f"| {name} |")), None)
+    cells = [c.strip() for c in old.strip().strip("|").split("|")] if old else None
+    if cells:
+        cells = cells[:6] + [honest_cell(name)] + cells[-2:]
+        write_index_line(name, "| " + " | ".join(cells) + " |")
+    return m["figures"]
+
+
+def add_honest_column():
+    """Once: the INDEX's section of versions by rule gets the honest column ("not judged" until judged)."""
+    idx = PORTFOLIOS / "INDEX.md"
+    lines = idx.read_text().splitlines()
+    if HEADER[0] in lines:
+        return
+    out = []
+    for l in lines:
+        if l.startswith("| Version | Commit | Candidates |"):
+            out += HEADER; continue
+        if l.startswith("|---|---|---|---|---|---|---|---|"):
+            continue
+        cells = [c.strip() for c in l.strip().strip("|").split("|")]
+        if l.startswith("| ") and len(cells) == 8 and not l.startswith("| Version"):
+            l = "| " + " | ".join(cells[:6] + ["not judged"] + cells[6:]) + " |"
+        out.append(l)
+    cb.write_atomic(idx, "\n".join(out) + "\n")
 
 
 def write_index_line(name, line):
     """The version's line in INDEX.md's section of versions by rule (the section added after the older table)."""
     idx = PORTFOLIOS / "INDEX.md"
+    if idx.exists() and SECTION in idx.read_text():
+        add_honest_column()
     lines = idx.read_text().splitlines() if idx.exists() else ["# Portfolio versions (every version tried stays listed)"]
     if SECTION not in lines:
         lines += ["", SECTION, ""] + HEADER
@@ -318,8 +403,17 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--measure-again", nargs="+", metavar="VERSION", default=[])
     a.add_argument("--rules", choices=sorted(RULE_SETS), help="build one version by this rule set, on its candidates")
+    a.add_argument("--honest", nargs="+", metavar="VERSION", default=[], help="the honest figure of these versions (the judge)")
     a.add_argument("--name", help="with --rules: the version's name (not 'v' and a number: those are the set in force's)")
     args = a.parse_args()
+    if args.honest:
+        add_honest_column()
+        for v in args.honest:
+            f = honest(v)
+            h = f["honest"]
+            print(f"update: {v}: in sample {f['in_sample']['yearly_at_a_20pct_worst_fall']}; honest "
+                  + (f"{h['2018-2026']['at_20pct_own_scale']} (Sharpe {h['2018-2026']['sharpe']})" if "2018-2026" in h else h.get("why", "")), flush=True)
+        return
     if args.rules:
         if not args.name or OWN_NAME.match(args.name):
             sys.exit("update: --rules needs --name, not starting with 'v' and a number (the set in force's versions)")
@@ -344,6 +438,12 @@ def main():
     else:
         v = m["portfolio_coins"]["this version"]
         why = json.loads((PORTFOLIOS / name / "portfolio.json").read_text())["built_because"]
+        try:                                               # two figures per version (the operator, 2026-12-17)
+            f = honest(name)["honest"]
+            print(f"update: {name}'s honest figure: " + (f"{f['2018-2026']['at_20pct_own_scale']} at a 20 % worst fall, 2018-2026"
+                                                          if "2018-2026" in f else f.get("why", "")))
+        except Exception as e:                             # recorded, not a gate: the version stands without it
+            print(f"update: {name}'s honest figure not made: {e}")
         print(f"update: {name} built; {'ready' if m['ready'] else 'not ready'} for the final test"
               + (f" (Sharpe {v['sharpe']}, holding {m['portfolio_coins'][HOLDING]['sharpe']})" if v else "")
               + f"; changed: {'; '.join(w.split(':')[0] for w in why)}")
