@@ -407,7 +407,11 @@ def main():
     res["made_before"] = args.made_before
     txt = json.dumps(res, indent=1, default=str)
     if args.out:
+        held = {n: r.pop("held_by_step") for n, r in res["rules"].items()}   # the names held, by step: beside, compressed
+        txt = json.dumps(res, indent=1, default=str)
         Path(args.out).write_text(txt + "\n")
+        with gzip.open(Path(args.out).with_suffix(".held.json.gz"), "wt") as g:
+            json.dump(held, g)
         pd.DataFrame({n: S[(n, 0)] for n in args.rule}).to_csv(Path(args.out).with_suffix(".daily.csv.gz"))
     for n, r in res["rules"].items():
         f = r["figures"]

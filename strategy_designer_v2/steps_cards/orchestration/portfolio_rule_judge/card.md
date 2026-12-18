@@ -33,7 +33,7 @@ can win by its lookahead. One judge, one frame, the same for every rule.
 - `--against NAME`: the rule the others are compared with, window by window.
 
 ## Output
-One file (`--out FILE.json`) and the daily out-of-sample series beside it (`FILE.daily.csv.gz`), and one line per rule
+One file (`--out FILE.json`), the daily out-of-sample series beside it (`FILE.daily.csv.gz`) and the strategies held at each step (`FILE.held.json.gz`), and one line per rule
 on the screen. Per rule: its parts; the strategies held and admitted (mean over the steps) and the held strategies by
 step; whether every set was solved to optimality; **the figures** (below); with `--draws`, the spread of the drawn
 tie-breaks (10 / 50 / 90 %) and the own tie-break's percentile; with `--against`, the windows won (2018-2026 and by
