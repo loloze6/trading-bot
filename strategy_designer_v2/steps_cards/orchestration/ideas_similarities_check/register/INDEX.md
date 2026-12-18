@@ -470,8 +470,10 @@ An idea's latest record counts once.
 | 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins_1d | confirmed | v8coins_direction_run | 1d | 12 | cd4059732 | 2026-12-17T07:46:09 |
 | 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:40:07 |
 | 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:25:40 |
+| 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip_1d | confirmed | v8coins_direction_run | 1d | 12 | be5df3726 | 2026-12-18T01:12:22 |
 | 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues_1d | confirmed | v8coins_direction_run | 1d | 12 | 209b29da4 | 2026-12-18T00:01:41 |
 | 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues_1d | confirmed | v8coins_direction_run | 1d | 12 | 209b29da4 | 2026-12-17T23:50:25 |
+| 134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days_1d | confirmed | v8coins_direction_run | 1d | 12 | be5df3726 | 2026-12-18T01:57:59 |
 | 135-02.b1_two-day-rise-reversal-more-coins_1d | confirmed | v8coins_direction_run | 1d | 12 | 356f9b0ed | 2026-12-17T03:50:14 |
 | 135-02.b2_choppy-agitated-two-day-reversal_1d | confirmed | v8coins_direction_run | 1d | 12 | 5f09e7ea1 | 2026-12-17T07:34:01 |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | confirmed | validation_run | 1d | 15 | 0e3ee75cd | 2026-11-15T14:20:04 |

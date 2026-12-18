@@ -25,29 +25,37 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins | 134-01.g1.b1.g1.d1.d1_sharper-fall-larger-slide | plan | confirmed (+2.39) | not profitable enough (failed: Calmar) | reduces the cause (+2.09 in the window, -2.83 outside, not confirmed outside) | - | 7.d: 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide, 134-01.g1.b1.g1.d1.d1.b1.d2_sharpest-falls-carry-the-slide; 7.g: 134-01.g1.b1.g1.d1.d1.b1.g1_calm-slide-depth-fall-continues, 134-01.g1.b1.g1.d1.d1.b1.g2_choppy-calm-slide-continues | 1.27 | 13.8 |
 | 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide | 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins | plan | inconclusive (+2.45) | not profitable enough (failed: Calmar) | reduces the cause (+5.22 in the window, -3.41 outside, not confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d1.b1.d1.b1_sharp-fall-shallow-slide-wider, 134-01.g1.b1.g1.d1.d1.b1.d1.b2_sharper-unrebounded-fall-continues | 1.93 | 12.9 |
 | 134-01.g1.b1.g1.d1.d1.b1.d2_sharpest-falls-carry-the-slide | 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins | plan | no effect (-0.88) | not profitable enough (failed: Calmar) | reduces the cause (+3.27 in the window, -4.24 outside, not confirmed outside) | - | 7.c: 134-01.g1.b1.g1.d1.d1.b1.d2.c1_failed-rebound-slide-proportional-grade, 134-01.g1.b1.g1.d1.d1.b1.d2.c2_calm-fall-and-slide-severity; 7.g: 134-01.g1.b1.g1.d1.d1.b1.d2.g1_slide-depth-sets-the-fall | 1.47 | 14.5 |
-| 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins | 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further | missing-components | - | - | - | - | - | 0.15 | 0.9 |
 | 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide | 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further | plan | inconclusive (+1.41) | not profitable enough (failed: Calmar) | reduces the cause (+8.30 in the window, -6.18 outside, not confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b2.b1_sharper-unbounced-fall-more-coins; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.18 | 13.9 |
 | 134-01.g1.b1.g1.d1.d2.b2.b1_sharper-unbounced-fall-more-coins | 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide | plan | inconclusive (+2.03) | not profitable enough (failed: Calmar) | reduces the cause (+19.45 in the window, -8.55 outside, not confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b2.b1.b1_unbounced-sharp-fall-all-coins; 7.g: 134-01.g1.b1.g1.d1.d2.b2.b1.g1_deeper-slide-after-calm-drop, 134-01.g1.b1.g1.d1.d2.b2.b1.g2_falling-calm-unbounced-slide | 1.19 | 14.4 |
 | 134-01.g1.g1.g1_calm-sharp-fall-slide-continues | 134-01.g1.g1_calm-downtrend-failed-rebound-slide | plan | inconclusive (+1.97) | not profitable enough (failed: Calmar) | reduces the cause (+1.19 in the window, +0.95 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1_calm-slide-on-more-coins; 7.g: 134-01.g1.g1.g1.g1_falling-calm-failed-rebound-slide, 134-01.g1.g1.g1.g2_calm-two-day-slide-continues | 1.01 | 13.1 |
 | 134-01.g1.g1.g1.b1_calm-slide-on-more-coins | 134-01.g1.g1.g1_calm-sharp-fall-slide-continues | plan | inconclusive (+1.99) | not profitable enough (failed: Calmar) | reduces the cause (+1.19 in the window, +0.95 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues, 134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days; 7.g: 134-01.g1.g1.g1.b1.g1_falling-calm-failed-rebound | 1.44 | 11.8 |
 | 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues | 134-01.g1.g1.g1.b1_calm-slide-on-more-coins | plan | confirmed (+2.32) | not profitable enough (failed: Calmar) | reduces the cause (+0.67 in the window, +6.31 outside, confirmed outside) | - | 7.d: 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues, 134-01.g1.g1.g1.b1.b1.d2_slide-still-running-continues, 134-01.g1.g1.g1.b1.b1.d3_quiet-coin-slide-continues; 7.g: 134-01.g1.g1.g1.b1.b1.g1_choppy-calm-deep-discount-fades, 134-01.g1.g1.g1.b1.b1.g2_calm-failed-rebound-twenty-days | 2.81 | 12.5 |
 | 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues | 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues | plan | confirmed (+2.50) | not profitable enough (failed: Calmar) | reduces the cause (+1.88 in the window, +2.87 outside, confirmed outside) | - | 7.d: 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip, 134-01.g1.g1.g1.b1.b1.d1.d2_unrecovered-fall-after-slide | 1.00 | 10.6 |
+| 134-01.g1.g1.g1.b1.b1.d2_slide-still-running-continues | 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues | plan | inconclusive (+2.73) | not profitable enough (failed: Calmar) | reduces the cause (+0.89 in the window, +8.15 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1.b1.d2.b1_deeper-slide-falls-further, 134-01.g1.g1.g1.b1.b1.d2.b2_slide-continues-more-coins | 0.55 | 12.6 |
+| 134-01.g1.g1.g1.b1.b1.d3_quiet-coin-slide-continues | 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues | plan | no effect (+0.16) | not profitable enough (failed: Calmar) | reduces the cause (+0.67 in the window, +6.31 outside, confirmed outside) | - | 7.c: 134-01.g1.g1.g1.b1.b1.d3.c1_falling-calm-slide-grades-fall, 134-01.g1.g1.g1.b1.b1.d3.c2_failed-rebound-five-day-fall, 134-01.g1.g1.g1.b1.b1.d3.c3_calm-sharp-fall-slide-continues | 2.23 | 12.3 |
+| 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip | 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues | plan | confirmed (+2.46) | not profitable enough (failed: Calmar) | reduces the cause (+0.67 in the window, +6.31 outside, confirmed outside) | - | 7.d: 134-01.g1.g1.g1.b1.b1.d1.d1.d1_unrecovered-fall-short-three-days, 134-01.g1.g1.g1.b1.b1.d1.d1.d2_unrecovered-fall-after-mild-slide | 0.96 | 12.5 |
+| 134-01.g1.g1.g1.b1.b1.d1.d2_unrecovered-fall-after-slide | 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues | plan | mismatch | not profitable enough (failed: Calmar) | reduces the cause (+4.52 in the window, +1.82 outside, confirmed outside) | - | - | 0.32 | 10.4 |
+| 134-01.g1.g1.g1.b1.b1.d1.d1.d1_unrecovered-fall-short-three-days | 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip | plan | inconclusive (+3.09) | not profitable enough (failed: Calmar) | reduces the cause (+1.82 in the window, +1.70 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1.b1.d1.d1.d1.b1_sharper-unrecovered-fall-slides-more | 0.74 | 11.4 |
+| 134-01.g1.g1.g1.b1.b1.d1.d1.d2_unrecovered-fall-after-mild-slide | 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip | plan | inconclusive (+2.23) | not profitable enough (failed: Calmar) | reduces the cause (+6.77 in the window, +5.48 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1.b1.d1.d1.d2.b1_unrecovered-fall-more-coins | 0.70 | 11.3 |
+| 134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days | 134-01.g1.g1.g1.b1_calm-slide-on-more-coins | plan | confirmed (+2.10) | not profitable enough (failed: Calmar) | reduces the cause (+1.55 in the window, +1.88 outside, confirmed outside) | - | 7.d: 134-01.g1.g1.g1.b1.b2.d1_falling-calm-slide-ten-days, 134-01.g1.g1.g1.b1.b2.d2_sharper-fall-failed-rebound; 7.g: 134-01.g1.g1.g1.b1.b2.g1_falling-calm-slide-ten-days | 1.44 | 13.4 |
+| 134-01.g1.g1.g1.b1.b2.d2_sharper-fall-failed-rebound | 134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days | plan | no effect (+0.92) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | reduces the cause (+10.52 in the window, +30.93 outside, confirmed outside) | - | 7.c: 134-01.g1.g1.g1.b1.b2.d2.c1_deeper-slide-falls-further, 134-01.g1.g1.g1.b1.b2.d2.c2_deep-slide-week-follow-through; 7.g: 134-01.g1.g1.g1.b1.b2.d2.g1_calm-unretraced-sharp-fall-slides | 1.30 | 13.4 |
+| 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins | 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further | plan | inconclusive (+2.00) | not profitable enough (failed: Calmar) | reduces the cause (+7.51 in the window, +1.05 outside, confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b1.b1_sharper-fall-deeper-slide, 134-01.g1.b1.g1.d1.d2.b1.b2_calm-failed-rebound-fall-graded; 7.g: 0 ideas, 1 discoveries (2 explorations) | 1.32 | 13.5 |
 
 ## Consumption
-28 ideas, 33.25 USD, 374.6 minutes in all.
+36 ideas, 42.67 USD, 484.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 7.43 | 19.7 |
-| step4_backtest | 0.00 | 278.6 |
-| step5_verdict | 5.62 | 18.9 |
-| step6_check | 0.00 | 0.8 |
-| chart_files | 0.00 | 0.4 |
-| judge | 0.00 | 5.7 |
-| step7_7.g | 9.84 | 23.8 |
-| step7_7.d | 2.84 | 7.3 |
-| step7_7.a | 0.35 | 0.9 |
-| step7_7.b | 4.85 | 11.7 |
-| step7_7.e | 0.00 | 0.3 |
-| step7_7.c | 2.31 | 5.6 |
-| similarity_check | 0.00 | 0.7 |
+| step3_plan | 9.76 | 25.0 |
+| step4_backtest | 0.00 | 360.2 |
+| step5_verdict | 7.52 | 25.5 |
+| step6_check | 0.00 | 1.2 |
+| chart_files | 0.00 | 0.6 |
+| judge | 0.00 | 7.7 |
+| step7_7.g | 11.40 | 27.5 |
+| step7_7.d | 3.99 | 10.8 |
+| step7_7.a | 0.35 | 1.0 |
+| step7_7.b | 6.30 | 15.6 |
+| step7_7.e | 0.00 | 0.4 |
+| step7_7.c | 3.34 | 8.1 |
+| similarity_check | 0.00 | 1.0 |

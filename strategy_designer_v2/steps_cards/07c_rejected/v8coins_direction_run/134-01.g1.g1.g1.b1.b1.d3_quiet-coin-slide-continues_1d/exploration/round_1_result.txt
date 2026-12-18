@@ -1,0 +1,71 @@
+## groups
+                      grp   h    n  short_excess     t   hit
+0           fc sharp fail   5   16        0.0963  4.16  0.94
+1        fc sharp rebound   5   18        0.0086  1.24  0.56
+2   fc noSharp slide<-1.5   5   73        0.0269  2.50  0.55
+3            fc all other   5  218        0.0137  2.26  0.60
+4           fc sharp fail  10   15        0.1157  3.72  0.87
+5        fc sharp rebound  10   18        0.0033  0.23  0.56
+6   fc noSharp slide<-1.5  10   60        0.0428  2.61  0.63
+7            fc all other  10  115        0.0242  2.11  0.60
+8           fc sharp fail  20   13        0.1968  3.37  0.77
+9        fc sharp rebound  20   14        0.0269  0.85  0.57
+10  fc noSharp slide<-1.5  20   39        0.0859  2.94  0.64
+11           fc all other  20   64        0.0307  1.31  0.61
+
+## by_slide
+         count      mean
+slide_q                 
+deep         5  0.117568
+mid          5  0.179074
+shallow      5  0.050531
+
+## by_falldepth
+         count      mean
+fz_q                    
+hardest      5  0.188385
+mid          5  0.039333
+mild         5  0.119455
+
+## by_sd20
+       count      mean
+sd_q                  
+quiet      5  0.157613
+mid        5  0.131994
+loud       5  0.057566
+
+## by_coin
+         count      mean
+coin                    
+DOGEUSD      1  0.004845
+LTCUSD       6  0.137778
+XMRUSD       6  0.124099
+XRPUSD       2  0.079879
+
+## corr_slide
+SignificanceResult(statistic=np.float64(-0.2285714285714285), pvalue=np.float64(0.4125661704963605))
+
+## corr_fz
+SignificanceResult(statistic=np.float64(-0.06785714285714285), pvalue=np.float64(0.8101088187105132))
+
+## corr_sd
+SignificanceResult(statistic=np.float64(-0.3214285714285714), pvalue=np.float64(0.24271904680166828))
+
+## fail_by_regime
+               grp   h   n  short_excess     t   hit
+0  choppy agitated  10   2           NaN   NaN   NaN
+1      choppy calm  10   4        0.0369  1.12  0.75
+2   choppy unknown  10   4        0.2002  3.98  1.00
+3     falling calm  10  15        0.1157  3.72  0.87
+4  falling unknown  10   2           NaN   NaN   NaN
+5  rising agitated  10   1           NaN   NaN   NaN
+6      rising calm  10   5        0.0177  0.35  0.60
+7   rising unknown  10   1           NaN   NaN   NaN
+
+## allsharp_by_slide
+                   count      mean
+slide_q                           
+(-2.157, -0.855]       7  0.137015
+(-0.855, -0.0677]      7  0.110273
+(-0.0677, 1.027]       7  0.011539
+(1.027, 4.723]         7 -0.016243

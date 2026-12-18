@@ -341,3 +341,4 @@ night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountC
 night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}
 live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d | CloseOffMidRangePercentComponent | built: CloseFromMidRangeInMeanRangesComponent {"base": "percent"}
 v8coins_direction_run | 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide_1d | LaggedFallToSlideRatio | built: LaggedFallToSlideRatioComponent {"lag": 2, "vol_period": 20}
+v8coins_direction_run | 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins_1d | SlideAfterSharpFallDiscountedByPriorFallComponent | built: SlideAfterSharpFallDiscountedByPriorFallComponent {"k": 2.0, "lag": 2, "prior_period": 60, "vol_period": 20}

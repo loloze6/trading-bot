@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction unusual 10-day move (return minus coin's mean 10-day return)",
+    "value": 0.04137792147770762,
+    "statistic": {
+      "name": "t of the mean, same-day deviations summed",
+      "value": 2.2277415675343923
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and larger-forecast half beats smaller half; reject: mean < 0 with t <= -2; minimum 30 cases and 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger |forecast| half minus smaller half (split at median)",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "cases": 93,
+    "distinct days": 50
+  },
+  "decided_by": "Inconclusive rule: confirming t but the supporting check failed.",
+  "reading": "A case is the first short bet (forecast falling >= 2 points from its lowest short level since the last bet, reset at flat) in each 10-bar grid cell from each window's first row, needing 10 bars ahead in the window; the larger half is |forecast| strictly above the median, the smaller half at or below it; the clustered t uses a D/(D-1) correction over days.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 111,
+    "in_regime": 111,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.228 (not below 1), 93 cases (30 needed)",
+    "t_in_idea_direction": 2.2277415675343923,
+    "cases": 93
+  }
+}

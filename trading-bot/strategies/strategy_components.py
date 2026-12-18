@@ -14841,3 +14841,98 @@ class LaggedFallToSlideRatioComponent(SubStrategyComponent):
 
     def get_required_periods(self) -> int:
         return self.vol_period + self.lag + 1
+
+
+class SlideAfterSharpFallDiscountedByPriorFallComponent(SubStrategyComponent):
+    """
+    The slide of the close below the close of a sharp-fall day `lag` bars ago, in usual one-bar moves,
+    discounted by the fall that came before that day:
+
+        e = t - lag
+        r[j] = close[j] / close[j-1] - 1
+        s = std (ddof 1) of r[e-vol_period+1 .. e]            (bar e's own return included)
+        gate: s > 0 and r[e] / s <= -k
+        slide  = max(0, (close[e] - close[t]) / close[e] / s)
+        prior  = max(0, -(close[e-1] / close[e-1-prior_period] - 1)) x 100   (percent)
+        raw_value = slide / (1 + prior) inside the gate, 0 outside it
+
+    Range: 0 and up, unbounded above, never negative. It is 0 unless bar e fell k usual moves or more, and 0 when
+    close[t] is at or above close[e]. It grows as the close slides further below close[e], and the weight
+    1 / (1 + prior) is above 0 and up to 1, shrinking as the prior fall deepens. Use `negate` for a short forecast.
+    Warm-up: lag + max(vol_period, prior_period + 1) + 1 rows (64 at the defaults), bar t included.
+    NaN: a NaN close among the closes read (bars e-vol_period .. e, bar e-1-prior_period, bar t) gives NaN,
+    whatever the gate. A close not above 0 among them also gives NaN (never on real bars). s = 0 gives 0.
+    Building the component raises for a lag that is not an integer >= 1, a vol_period that is not an integer >= 2,
+    a k that is not a finite number above 0, or a prior_period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of rows up to and including bar t (the last row of
+    data): bars e-vol_period .. e, bar e-1-prior_period and bar t, all at or before t.
+    """
+
+    def __init__(self, name="SlideAfterSharpFall", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.lag = _int("lag", 2, 1)
+        self.vol_period = _int("vol_period", 20, 2)
+        self.prior_period = _int("prior_period", 60, 1)
+        k = self.parameters.get("k", 2.0)
+        try:
+            kf = float(k)
+        except (TypeError, ValueError):
+            raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: k must be a finite number above 0, got {k!r}")
+        if isinstance(k, bool) or not np.isfinite(kf) or not kf > 0:
+            raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: k must be a finite number above 0, got {k!r}")
+        self.k = kf
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        c = data['close'].astype(float).to_numpy()
+        t = len(c) - 1
+        e = t - self.lag
+        win = c[e - self.vol_period:e + 1]
+        base = c[e - 1 - self.prior_period]
+        prev = c[e - 1]
+        ce = c[e]
+        ct = c[t]
+        vals = np.concatenate([win, np.array([base, ct])])
+        if np.isnan(vals).any() or not (vals > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = win[1:] / win[:-1] - 1.0
+        s = float(np.std(r, ddof=1))
+        z = float(r[-1] / s) if s > 0 else float("nan")
+        if not s > 0 or not z <= -self.k:
+            value = 0.0
+            slide = 0.0
+            prior = 0.0
+        else:
+            slide = max(0.0, (ce - ct) / ce / s)
+            prior = max(0.0, -(prev / base - 1.0)) * 100.0
+            value = slide / (1.0 + prior)
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {'s': s, 'fall_z': z, 'slide': slide, 'prior_fall_pct': prior}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.lag + max(self.vol_period, self.prior_period + 1) + 1
