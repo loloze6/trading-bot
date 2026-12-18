@@ -58,7 +58,8 @@ budget is reached. Its cost counts in the run's spend. Each call is one line in 
 A discovery is a pattern off a brief's theme that line 7.e or 7.g found (`../../common/theme.md`), written in its
 analysis's `discoveries/` folder. Before each turn, the loop turns every discovery of the run not yet handled into a
 brief: `run_brief`'s step 1 with the discovery as its source (the brief gets its own number and its own theory), then
-its step 2 (the brief's first ideas, in the run). `select_next` ranks those ideas like any brief's: group 1. Once per
+its step 2 (the brief's first ideas, in the run). `select_next` ranks those ideas as follow-ups of the idea the
+discovery was found in (next steps 1n), and after every idea on the run's subject (next steps A33, 2026-12-18). Once per
 discovery: one line in `loop.jsonl` (`"discovery"`: its file, the brief, the number of ideas, or why none). Not once
 the budget is reached; a refused model call stops the loop, and the discovery is handled when it resumes. Steps 1 and
 2 count in the run's spend.

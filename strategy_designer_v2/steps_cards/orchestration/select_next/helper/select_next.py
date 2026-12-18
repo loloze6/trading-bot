@@ -17,6 +17,9 @@ need, the follow-ups of an idea the judge says reduces the cause right after gro
   2. ideas written from a confirmed idea whose book is more different from the held books than no evidence (w > 0.5):
      real ideas unlike what we hold, by priority;
   3. the others, by priority (an idea written from a confirmed idea we already hold, w < 0.5, after the unproven ones).
+The run's subject first (common/theme.md, "A run's subject"; next steps A33; session E, 2026-12-18): an idea of a
+brief written from a discovery, and every idea written from it, ranks after every idea of the run's own briefs (the
+same groups and priorities among themselves): the run spends its budget on what it was started to test.
 score = record of the line that wrote the idea / (1 + the idea's generation); priority = score x w
 w = the parent's difference = 1 - the share of the parent's book its nearest held book explains (the paying books and
 the portfolio's books, register/held.json, 2026-11-24; the similarity
@@ -259,8 +262,9 @@ def rank(run, root=STEPS, exclude=()):
         rows.append(row)
     # a brief's own ideas first (operator, 2026-11-17); then the real ideas unlike what we earn; then the others
     # (operator, 2026-11-22); within a group, by priority; ties: the lower number first
+    # the run's subject first (common/theme.md; next steps A33): a discovery's ideas after every idea of the run's briefs
     cands = sorted((r for r in rows if r["status"] == "candidate"),
-                   key=lambda r: (r["group"], -r["priority"], r["number"], r["idea"]))
+                   key=lambda r: ("discovery" in r, r["group"], -r["priority"], r["number"], r["idea"]))
     return cands + [r for r in rows if r["status"] != "candidate"]
 
 
@@ -276,15 +280,22 @@ def discovery_call(run, idea_id, root=STEPS, exclude=()):
     recs = records(root)
     me = next((r for r in ranking if r["idea"] == idea_id), None)
     gen = (me["generation"] if me else id_parts(idea_id)[3]) + 1
-    line = max(("7.g", DISCOVERY), key=lambda l: record_of(l, recs))
+    cands = [r for r in ranking if r["status"] == "candidate"]
+    subject_waits = bool(cands) and "discovery" not in cands[0]
+    # the run's subject first (rank): while an idea of the run's own briefs waits, only an idea on the subject can be
+    # next: 7.g's on-theme follow-up of an idea on the subject (record "7.g"), never a discovery (it gets a brief off
+    # the subject) nor a follow-up of an idea already off it
+    lines = ("7.g",) if subject_waits else ("7.g", DISCOVERY)
+    line = max(lines, key=lambda l: record_of(l, recs))
     rec = record_of(line, recs)
     score = round(rec / (1 + gen), 4)
     mine = f"an idea of 7.g would score {score} = record {round(rec, 4)} ({line}) / (1 + generation {gen})"
-    cands = [r for r in ranking if r["status"] == "candidate"]
     if not cands:
         return True, f"{mine}; nothing waits"
     best = cands[0]
     theirs = f"the best waiting idea, {best['idea']}, has priority {best['priority']}"
+    if subject_waits and me is not None and "discovery" in me:
+        return False, f"{mine}; {theirs} and is on the run's subject; {idea_id} is off it: its follow-up waits"
     if best["group"] == 1:
         return False, f"{mine}; {theirs} and is a brief's own idea: it goes first"
     if score >= best["priority"]:

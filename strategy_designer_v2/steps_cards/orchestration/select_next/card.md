@@ -108,6 +108,32 @@ A put first every confirmed parent, those we already earn too; B let unproven id
 real ones; C keeps the real ideas unlike what we earn first and puts those we already earn after the unproven ones, with
 no line but the neutral 0.5.
 
+**The run's subject first (next steps A33, "a direction's run spends its money on its direction"; session E,
+2026-12-18).** A run's subject is the themes of the briefs it was started with (`../../common/theme.md`, "A run's
+subject"); a discovery's brief is off it, and so is every idea written from it. **Every idea of a discovery's brief,
+and every follow-up of one, ranks after every idea on the run's subject**; among themselves, the same groups and
+priorities. Nothing is dropped: a discovery's ideas are tested when the subject's are used up, and they wait in the run
+otherwise. Line 7.g's call follows the same order: while an idea on the subject waits, only an on-theme follow-up
+(record "7.g") could be next, so its score uses that record, and after an idea already off the subject it is not called.
+- **Why:** on 2026-12-17 the funding run (brief 133, funding) had, after its brief's ideas, 5 price-only ideas of two
+  discovery briefs (134, 135) at priority 0.0261 (score 0.0522), ahead of its own funding follow-ups 133-06.c2 and
+  133-06.c3 at 0.0152 (score 0.0304); the designer ordered them by hand, and 133-06.c3 was the run's one real and
+  paying find (replayed on the run's commit `3ce5f916919`).
+- **Not changed here:** the box's ideas a boxed run takes from earlier runs (`../loop/card.md`, B13) are in its box,
+  part of its theme (`target_box.md`): on its subject, ranked as before. What a run does once its subject is used up
+  (A33's evidence: 40 of a night's 111 turns on those taken ideas, none paying directly; its options: the run ends, or
+  step 1 writes another brief on the same direction) stays A33's open choice for the operator.
+- **What it costs:** a discovery's record is 0.157 today (20 of 132 analyses), below step 2's 0.239, 7.b's 0.225 and
+  7.d's 0.285: putting it after the subject gives up little in expected finds.
+- **Options weighed:** (A, kept) the subject first, the discoveries after: one key in the order, nothing dropped;
+  (B) a share of the budget for discoveries: a limit nobody asked for, and a number to choose; (C) discoveries handed
+  to a run of their own, untested here: a pool, a new hand-over in `loop` (more effort; possible later, as their
+  briefs already exist); (D) the run ends when its subject is used up (A33's first option): a stop rule, not asked.
+- **Proof** (`../../runs/NIGHT_20261218_COINS_RULES_RUN.md`, task 3; `runs/night_20261218/coins_rules/rank_all_runs.py`):
+  every named run ranked before and after: 49 of 96 the same; in the 47 others (each with a discovery's ideas waiting)
+  the subject's ideas keep their order among themselves and the discoveries theirs, only their interleaving changes;
+  the first idea changes in 28. Test: `test_the_run_s_subject_first`.
+
 **Ties:** the lower number first (the order in which the brief or the line wrote them).
 
 **An idea whose plan's files cannot be written is not offered** (2026-11-23, night 5; topic 46): the longest file name its test

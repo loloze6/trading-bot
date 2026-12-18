@@ -4,10 +4,11 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 `night_20261218/prompts/00_common.md` and `E_coins_rules.md`.
 
 ## State (read first when resumed)
-- **Done:** task 1, the draw (commit below, "Task 1"): final group ICP, CVX, QNT, MANA. The 18 venue coins' files
-  fetched (task 2, to commit with its proof).
-- **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch.txt`).
-- **Next:** task 2's commit and README; then task 3.
+- **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
+  coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
+- **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
+- **Next:** task 2's last part (the 7 illiquid coins' hourly files, `coins_rules/hourly_7.py`, after the bot suite);
+  task 3 (ii) and (iii); then tasks 4 and 5.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -18,7 +19,7 @@ years not used to choose.**
 |---|---|---|
 | 1 | the new final draw, prepared for session A | done, for the operator's approval |
 | 2 | the 25 coins' price files stored | fetched (18), proof in progress |
-| 3 | three gaps in the workflow's rules | not started |
+| 3 | three gaps in the workflow's rules | (i) done; (ii), (iii) in progress |
 | 4 | why v8's five reference tests fail | not started |
 | 5 | why line 7.d did not run on 135-02.b1 | not started |
 
@@ -99,3 +100,43 @@ less there than on the portfolio coins: the test is fair between two versions, a
 **Open for the operator** (`coins.md`, Open): 1. TAO, ONDO, SUI, PEPE no longer pass the universe's rule: kept (the
 card's words). 2. ICP's category: platforms (its main use); in infrastructure the draw gives APT, CVX, QNT, MANA, in AI
 it gives 5 coins. 3. The common records' extension to the 10 coins.
+
+## Task 2: the 25 coins' price files
+- **Fetched again** (`live_preparation/coin_choice/helper/coin_choice.py prices`, the night before's command and dates:
+  `--daily-until 2026-11-26 --hourly-until 2026-11-26`): the 18 venue coins OP, SAND, DYDX, QTUM, JASMY, FLOW, GALA, STX,
+  MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX, daily, hourly and four-hour (54 files). **No host refused**
+  (Kraken's archive, Kraken Futures' charts, data.binance.vision). Sources: Binance spot 13, Kraken Futures 2 (OP, APE),
+  Kraken spot 2 (FLOW, LPT)... as `prices_18_venue_coins.jsonl` records coin by coin.
+- **The same files as the night before:** all 18 coins have the same source, rows, first and last bar as the night
+  before's record (`night20261217-coin-selection`, `coin_selection/fetch/prices.jsonl`).
+- **The 7 illiquid coins** (COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI) were never deleted: their daily files have been in
+  the repository since 2026-11-26. They have no hourly file; adding them (`coins_rules/hourly_7.py`, the archive's
+  hourly path) is the last part.
+- **Stored the standard way** (`54eee516af4`): `trading-bot/local_data/kraken_<COIN>USD_<bar>.csv`, their ranges in
+  `coverage.yaml` (310 lines added, none changed), a paragraph in the README (both the 9 coins of 2026-12-07 and these
+  18, with the command). **Size added: 114 MB on disk** (54 files; `local_data/` was 312 MB; the largest new file
+  under 6 MB, GitHub's limit is 100 MB); committed like the 9 coins of 2026-12-07. If that is too large for the
+  operator, the alternative is to keep them out (a `.gitignore` line) and keep the command in the README: a refetch
+  takes about 25 minutes.
+- **Proof nothing that runs today changes:** the 137 data files that existed are byte-identical (sha256 before and
+  after); `coverage.yaml` only gains lines; the bot's data tests (37) pass; the full bot suite: below.
+
+## Task 3: three gaps in the workflow's rules
+### (i) A run spends its budget on its own subject first
+**Business definition first** (`common/theme.md`, "A run's subject"): the themes of the briefs the run was started
+with; a discovery's brief is off it, and every idea written from it. **The one rule:** every idea off the subject ranks
+after every idea on it (`select_next`); nothing is dropped. **Options** (gain, effort, risk):
+| Option | Gain | Effort | Risk |
+|---|---|---|---|
+| **A, recommended and built:** the subject first, the discoveries after | the run tests what it was started for; the funding run would have tested 133-06.c3 (its one find) at its 4th turn, not after 5 price-only ideas | one key in the order, 7.g's call to match, a test | a discovery waits; its record (0.157, 20 of 132) is below step 2's (0.239), 7.b's, 7.d's |
+| B: a budget share for discoveries | some discoveries tested in every run | a number to choose and enforce | a limit nobody asked for |
+| C: discoveries handed to a run of their own | each run on one subject; discoveries tested by a run made for them | a pool and a hand-over in `loop` | larger; a later step if A leaves too many waiting |
+| D: the run ends when its subject is used up | no spend off subject | a stop rule | a gate nobody asked for (A33's open option) |
+**Proof (what runs today):** every named run ranked with the base code and with the change
+(`coins_rules/rank_all_runs.py`): **49 of 96 runs give the same order**; in the 47 others, each with discovery ideas
+waiting, the subject's ideas keep their order among themselves and the discoveries theirs: only the interleaving
+changes; the first idea changes in 28. The funding run replayed on its commit `3ce5f916919`: before, 133-02, 133-07, then
+the 5 discovery ideas (0.0261), then 133-06.c2, 133-06.c3 (0.0152); after, 133-02, 133-07, 133-06.c2, 133-06.c3,
+133-06.c1.c1, 133-06.c1.c2, then the 5. Tests: `select_next` 14 passed (one new).
+**Not covered:** the box's ideas a boxed run takes from earlier runs are on its subject (its box); A33's question
+(what a run does once its subject is used up) stays open for the operator.
