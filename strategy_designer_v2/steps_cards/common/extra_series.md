@@ -140,6 +140,22 @@ the four of `feed_registry.py`: **its cadence** (when a new row can exist: its k
   candles: like the market, from Kraken's OHLC count; the live futures candles carry no count today:
   `ccxt_fetcher.py` sets it NaN).
 
+**Each usable series' live call, measured** (stage d, 2026-12-18; the details in `data_map.md`, "Each series taken one
+by one"):
+| Series (feed) | Live call (public, no key) | Cadence | Measured: when the value is there | Known-at rule the backtest uses | Fits the hourly cycle? |
+|---|---|---|---|---|---|
+| Funding (`funding_rate`) | Kraken Futures `historicalfundingrates` or `tickers` | hourly | the row stamped H at H:00:00; the ticker by H:00:12 | row H in force [H, H + 1 h): read by the bar closing at H + 1 h | yes, an hour of margin |
+| Trade count (`trade_count`) | **Kraken spot** OHLC (the live candles are the futures', without count) | per bar | the hour's count final 7 s after the hour, unchanged after | the bar's own count, at its close | yes, one more call a coin |
+| The perpetual's day (`perp_*`, `open_interest`) | Kraken Futures analytics | daily (hourly buckets exist) | the current day's bucket is served while it forms; closed after 00:00 UTC | the day's row read by the daily bar closing at its end | yes (daily bars) |
+| S&P 500, VIX (`sp500`, `vix`) | FRED csv | US trading days | the close of day D is not there at 01:17 UTC on D + 1; comes during D + 1 | stamped 23:00 UTC of the publishing day | yes |
+| Fear and Greed (`fear_greed`) | alternative.me | daily | the day's value was 78 minutes overdue at 01:18 UTC (publication not at 00:00 sharp) | day D's value read from D + 1 (one-day delay) | yes, the delay covers it |
+| DVOL (`dvol`) | Deribit `get_volatility_index_data` | daily | the current day's candle served while it forms | stamped at the day's end | yes |
+| Coinbase (not built) | Coinbase Exchange candles | hourly | the hour's candle about 5 minutes after the hour | would need a 5-minute delay (one bar later) | only one bar late |
+| Wikipedia views (not built) | Wikimedia pageviews | daily | the next day (hour not measured: 429) | a day late | yes (daily) |
+| Bitfinex lending rate (not built) | Bitfinex candles | minute | at once | the candle's close | yes |
+| CFTC (not built) | CFTC public API | weekly | Friday after the Tuesday's positions | stamped at publication | yes (weekly) |
+| blockchain.com chain data | its charts API | daily | **10 days late** | | **no** |
+
 **Which live steps prove it** (the steps the current bot went through; the operator: "we just need to do the same"):
 | Step | Proof for a series |
 |---|---|
