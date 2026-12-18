@@ -201,8 +201,8 @@ def check_engine(cls, params, df=None):
 def real_data(bar="1d", feeds=(), coins=None):
     """Every cached Kraken coin's bars, by coin (or only `coins`, e.g. ['BTCUSD']). With `feeds`, the run's other
     coins (the family 'other_coins') are added as the engine adds them (data/other_coins.py), the list being the coins
-    read here, from the coin's first bar where another coin has a close (before it such a component has nothing to
-    read); another feed is not computable here and raises."""
+    read here, from the bar after which another coin always has a close (before it such a component has nothing to
+    read at some bars); another feed is not computable here and raises."""
     files = [f for f in sorted(DATA.glob(f"kraken_*_{bar}.csv"))
              if coins is None or f.stem.split("_")[1] in coins]
     listed = [f.stem.split("_")[1] for f in files]
@@ -222,7 +222,9 @@ def real_data(bar="1d", feeds=(), coins=None):
                                   seconds, "kraken")
             d = d.merge(m, on="timestamp", how="left")
             has = d[[c for c in m.columns if c.startswith("other_close_")]].notna().any(axis=1)
-            d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
+            # from the bar after which another coin always has a close (before it the run has no market at some
+            # bars: a component reading it has nothing to read there, an honest NaN, not a defect)
+            d = d[has[::-1].cummin()[::-1]].reset_index(drop=True) if has.iloc[-1] else d.iloc[:0]
         out[coin] = d
     return out
 

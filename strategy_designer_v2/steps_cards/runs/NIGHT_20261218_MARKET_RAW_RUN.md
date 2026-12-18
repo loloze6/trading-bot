@@ -237,3 +237,17 @@ of `6be27ad047c`, `data/market.py`'s `market_frame`):
 5. **Shared ground already done here:** the live attach computes a pushed feed's grid once per push (not per bar), and
    the family's backtest frame has a row at every bar of the grid, so after the other coins' files end a bar is empty,
    as live (D7's rule, for this family).
+6. **Session C's D6 design (section 4b, option 1: a daily series read on hourly bars from the first bar ending at or
+   after its known-at time)** lives in the same mechanism: the other coins' family declares a window of one bar of the
+   run (`BAR`), so its rows always fit their bar and take today's bucket path, which option 1 leaves unchanged; option 1
+   adds a branch only where a feed's window exceeds the bar. No conflict either way.
+
+### For the merge with session C's branch: what this branch changes in `trading-bot/data/data_manager.py`
+| Function | Change |
+|---|---|
+| `_asof_lookup_with_causality_guard` | now a one-column call of the next one (same values, same refusal) |
+| `_asof_lookup_many_with_causality_guard` | new: several columns of one pre-merged frame joined in one lookup |
+| `DataManager.__init__` | `_live_grids` (a pushed feed's rows on the grid, per push); `_enrichment_arrays` keyed by the frame's key (was by key and column) |
+| `DataManager._attach_aux_columns` | backtest: consecutive float feeds of one frame batched (`flush`); live: the pushed grid computed once per push and joined by the array lookup |
+| `DataManager.push_feed_rows` | docstring only |
+Session C's `accrue_on_grid` (D2/D5) is in `_feed_on_grid`'s neighbourhood, which this branch does not change.
