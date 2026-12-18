@@ -194,6 +194,29 @@ when its method or its address labels change.
 | CoinGecko free API | prices, volumes | | **the last 365 days only** without a paid key (its error message) | | | probed |
 | CoinPaprika history | | | 402: paid | | | probed |
 
+### 2h. The kinds not covered above (asked by "@parent", 00:47)
+**Price before Kraken lists a coin.** The bot's bars are Kraken spot's; for coins Kraken listed late, Binance's
+archive (spot, USDT pairs; BTC-quoted pairs from 2017 not counted here) starts earlier. First daily bar, our files
+(`trading-bot/local_data/kraken_<COIN>USD_1d.csv`, `binance_<COIN>USDT_taker_1d.csv`; dates only, also for the
+final coins, as the night before did):
+| Coin | Kraken | Binance USDT | Months earlier on Binance |
+|---|---|---|---|
+| TRX | 2020-03-05 | 2018-06-11 | 21 |
+| NEAR | 2022-06-16 | 2020-10-14 | 20 |
+| AVAX | 2021-12-21 | 2020-09-22 | 15 |
+| INJ | 2021-08-10 | 2020-10-21 | 10 |
+| SOL (final) | 2021-06-17 | 2020-08-11 | 10 |
+| LINK (final), ALGO, SHIB (final), ADA, DOGE | 2018-09 to 2021-11 | 2018-04 to 2021-05 | 5 to 8 |
+| AAVE, CRV, UNI (final) | | | 1 to 2 |
+| BTC, ETH, LTC, BCH, XRP, XLM, ATOM, DOT, FIL, GRT, LDO | earlier or the same on Kraken | | 0 |
+Price is held together across venues by arbitrage, so it should stand in closely (not measured tonight). This would
+give 10 coins more choose-year history (2020-2021).
+
+**Network upgrades (calendar).** Ethereum's: `https://ethereum.org/ethereum-forks.md` (redirects to an agent
+markdown page; answered) lists every fork with its block number and a link to its announcement, a known-in-advance
+date (e.g. London, block 12,965,000, announced 2021-07-15). For the other chains, no machine-readable free list was
+found in one search (not checked further). Halvings and options expiries are fixed by rule (the calendar, the map).
+
 ## Stage 3. Quality: does a stand-in measure the market we trade? (2026-12-18 00:00 to 00:15 UTC)
 The night before found that funding carries across venues (Binance against Kraken: good on 14 of 24 coins) and
 that a day's buying against selling does not (Binance spot against the Kraken perpetual: median correlation 0.10).
