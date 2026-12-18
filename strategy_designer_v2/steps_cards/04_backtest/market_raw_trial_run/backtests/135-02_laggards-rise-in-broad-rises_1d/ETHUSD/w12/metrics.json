@@ -1,0 +1,145 @@
+{
+  "core": {
+    "net_return_pct": -3.707,
+    "sharpe": -0.441,
+    "max_drawdown_pct": -13.089,
+    "trade_count": 6,
+    "win_rate": 16.67,
+    "avg_trade_net_pnl": -6.253009,
+    "fees_paid": 4.370094,
+    "gross_pnl": -33.147963,
+    "net_pnl": -37.518056,
+    "cost_drag_pct": 13.1836,
+    "forecast_return_corr": 0.212418,
+    "forecast_return_corr_pvalue": 0.555741,
+    "forecast_return_corr_pvalue_block_adjusted": 0.574113,
+    "forecast_return_corr_n_eff": 10,
+    "forecast_return_corr_all_bars": -0.034811,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.705324,
+    "forecast_return_corr_all_bars_n_eff": 121,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 7.5,
+    "sigma_bar_bps": 365.5573,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 212.6559,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 11.4949,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=0.2124, p=0.5741 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -166.1135,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -166.1135,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 16.6113,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=0.2124, p=0.5741 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "trending": {
+      "bar_count": 12,
+      "avg_forecast": 16.43828,
+      "trade_count": 6,
+      "total_net_pnl": -37.518057
+    },
+    "unknown": {
+      "bar_count": 110,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "15_to_very_positive": {
+      "total_forecasts": 6,
+      "profitable_trades": 1,
+      "success_rate_pct": 16.67,
+      "total_net_pnl_usd": -37.5181,
+      "avg_pnl_per_trade_usd": -6.253
+    }
+  },
+  "dynamic": {
+    "debug_info.components.gap.last_history_value": {
+      "trending": {
+        "mean": 0.093848,
+        "std": 0.059581
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.gap.post_pipeline_value": {
+      "trending": {
+        "mean": 23.926156,
+        "std": 13.224222
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.gap.weight_normalized": {
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.gap.weighted_contribution": {
+      "trending": {
+        "mean": 23.926156,
+        "std": 13.224222
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "trending": {
+      "forward_return_mean": -0.00783244,
+      "forward_return_std": 0.0245523,
+      "n_bars": 12,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.0010232,
+      "forward_return_std": 0.03766647,
+      "n_bars": 109,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -16.0406,
+    "sharpe": -0.3803,
+    "sortino": -0.6033,
+    "exposure_pct": 26.2295,
+    "turnover": 8.499018,
+    "n_bars_total": 122,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 22,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
