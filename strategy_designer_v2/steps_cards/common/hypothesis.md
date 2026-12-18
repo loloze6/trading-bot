@@ -1,5 +1,7 @@
 # Hypothesis: a new strategy the portfolio lacks, and why adding it would make the portfolio stronger
 
+**2026-12-18: the reasoning layer's steps that applied this definition (diagnosis, hypotheses, room, rank, directions, read_test, challenge, plan_test, cycle) were removed (`../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1); today's chain (`../reasoning/README.md`) does not use it. Still cited: the aspects that are rules of the workflow, by `replay.md`.**
+
 (Shared definition. **The design below: decided 2026-12-13 (the operator's review of the reasoning layer, section 3:
 "Ok, go"); built: not yet.** Until the layer is rebuilt on it (the operator's go, with its proof), the layer's code
 reads the earlier frame, kept at the end of this card under "Read by the code until the rebuild". Notion A of topic 72.)
