@@ -7,8 +7,9 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Next:** task 2's last part (the 7 illiquid coins' hourly files, `coins_rules/hourly_7.py`, after the bot suite);
-  task 3 (iii); then tasks 4 and 5. Task 3 (ii) done (its commit).
+- **Next:** task 3 (iii)'s all-runs result into its section (`coins_rules/corrections_all_runs.py`, running in the
+  background); tasks 4 and 5. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
+  built (this commit).
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -18,8 +19,8 @@ years not used to choose.**
 | # | Task | Status |
 |---|---|---|
 | 1 | the new final draw, prepared for session A | done, for the operator's approval |
-| 2 | the 25 coins' price files stored | fetched (18), proof in progress |
-| 3 | three gaps in the workflow's rules | (i), (ii) done; (iii) in progress |
+| 2 | the 25 coins' price files stored | done (18 refetched; the 7's hourly files added) |
+| 3 | three gaps in the workflow's rules | (i), (ii), (iii) built; (iii)'s all-runs check running |
 | 4 | why v8's five reference tests fail | not started |
 | 5 | why line 7.d did not run on 135-02.b1 | not started |
 
@@ -110,8 +111,9 @@ it gives 5 coins. 3. The common records' extension to the 10 coins.
 - **The same files as the night before:** all 18 coins have the same source, rows, first and last bar as the night
   before's record (`night20261217-coin-selection`, `coin_selection/fetch/prices.jsonl`).
 - **The 7 illiquid coins** (COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI) were never deleted: their daily files have been in
-  the repository since 2026-11-26. They have no hourly file; adding them (`coins_rules/hourly_7.py`, the archive's
-  hourly path) is the last part.
+  the repository since 2026-11-26. Their hourly and four-hour files were added (`d8ba6439d8f`, `coins_rules/hourly_7.py`:
+  Kraken's archive to 2025-12-31, then its quarterly archives to 2026-11-26; 14 files, 56 MB); every existing file
+  byte-identical, `coverage.yaml` only gains lines, the coverage tests pass. **Size added in all: 170 MB.**
 - **Stored the standard way** (`54eee516af4`): `trading-bot/local_data/kraken_<COIN>USD_<bar>.csv`, their ranges in
   `coverage.yaml` (310 lines added, none changed), a paragraph in the README (both the 9 coins of 2026-12-07 and these
   18, with the command). **Size added: 114 MB on disk** (54 files; `local_data/` was 312 MB; the largest new file
@@ -119,7 +121,9 @@ it gives 5 coins. 3. The common records' extension to the 10 coins.
   operator, the alternative is to keep them out (a `.gitignore` line) and keep the command in the README: a refetch
   takes about 25 minutes.
 - **Proof nothing that runs today changes:** the 137 data files that existed are byte-identical (sha256 before and
-  after); `coverage.yaml` only gains lines; the bot's data tests (37) pass; the full bot suite: below.
+  after); `coverage.yaml` only gains lines; the bot's data tests (37) pass; **the full bot suite: 1,841 passed, 16
+  skipped, 0 failed** (serial; a parallel run had 2 timeouts in `test_built_components`, which pass alone, on this
+  branch and on the base).
 
 ## Task 3: three gaps in the workflow's rules
 ### (i) A run spends its budget on its own subject first
@@ -162,3 +166,25 @@ line of today's index carries a version, so none is reopened). Tests: `component
 a limit of the data reopened once at another version, a limit of the method and a failed build never; the version
 changes with any byte of the data code). The prompt gains one line (`limit:`); a model call's answer is otherwise read
 as before.
+
+### (iii) An idea tested again when the data it read was corrected
+**Business definition first** (`common/data_use.md`, section 3, "Corrected data"): a window's data is corrected when
+the rows its test read are no longer the rows the file holds over the same span. **Measured, not declared:** each
+window's manifest already keeps its span and the bot's own digest of the rows (`data_sha256`); 400 windows drawn at
+random from all records (daily, hourly, four-hour) are all reproduced from today's files, so a different digest is a
+real change of those rows. Rows added after the span are not a correction. **The one rule:** an idea whose record read
+corrected data is tested again, once, from step 4: the loop's check at its start (`common/corrections.py` writes
+`corrections.json` only when it finds one); `select_next` counts it as a candidate again; `run_idea` sets its old
+record, verdict, check and judge's answer aside (`superseded/`) and runs steps 4 to 6 on today's data.
+| Option | Gain | Effort | Risk |
+|---|---|---|---|
+| **A, recommended and built:** measured by the records' own digests, checked at the loop's start | any correction found, whoever made it; nothing to declare | a module, three call sites, tests | a check at each loop start (time: below); feeds not covered (their values are not digested) |
+| B: declared by the data tool (a "corrected" mark in `coverage.yaml`) | no rehash | shared code (`trading-bot/data/coverage.py`) | a correction made by another path is missed |
+| C: rerun every idea after any data change | simple | none | the engine time of a whole run, for nothing in most cases |
+| D: by hand (today) | none | none | the funding run's ideas were rerun by a person's decision |
+**Proof (what runs today):** no `corrections.json` exists in any run, so every run's ranking is unchanged: the 96 runs
+ranked after this change give the same file as after (i) (byte for byte). Tests: `test_corrections.py` (a change inside
+the span is found, an extension or a change after the span is not, a bar removed is found; a listed idea is a
+candidate until its record is a new one), `run_idea`'s set-aside; `select_next`, `run_idea`, `loop`: all pass.
+**Not covered:** a feed's values; step 7 is not called again; step 9's common records and the final tests (the same
+check applies; not wired).

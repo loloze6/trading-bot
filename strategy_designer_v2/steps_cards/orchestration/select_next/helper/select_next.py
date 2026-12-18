@@ -43,6 +43,7 @@ sys.path.insert(0, str(STEPS / "components" / "helper"))
 import wishes  # noqa: E402  (the components step: which refusals are unblocked)
 sys.path.insert(0, str(STEPS / "reasoning" / "check" / "helper"))
 import in_run  # noqa: E402  (the judge inside a run: reasoning/check/card.md)
+import corrections  # noqa: E402  (corrected data: common/data_use.md, section 3)
 
 SEG = re.compile(r"\.([a-g])(\d+)(?=[._])")          # one analysis in an id: .<line letter><number>, then _ or .
 BRIEF_IDEA = re.compile(r"^(\d{3})-(\d{2})_")          # an idea created from a brief: NNN-KK_
@@ -189,8 +190,8 @@ def written_in(run, root=STEPS):
 
 def tested_in(run, root=STEPS):
     """The ids of the ideas tested in the run: those with a plan in it, but a missing-components refusal the components
-    step has unblocked (every wish answered built or exists, the catalogue changed since): that idea is a candidate
-    again."""
+    step has unblocked (every wish answered built or exists, the catalogue changed since), and an idea whose record
+    read data since corrected (corrections.json): that idea is a candidate again."""
     out = set()
     for plan in (root / "03_test_plan" / run / "plans").glob("*.md"):
         if plan.name in ("INDEX.md", "COMPONENT_WISHLIST.md"):
@@ -198,7 +199,9 @@ def tested_in(run, root=STEPS):
         if wishes.unblocked(plan, root):
             continue
         out.add(header_fields(plan.read_text()).get("idea") or BAR.sub("", plan.stem))
-    return out
+    # an idea whose record read data since corrected, not yet tested again, is a candidate again (common/data_use.md,
+    # section 3, "Corrected data"; listed by the loop's check, common/corrections.py)
+    return out - set(corrections.to_test_again(run, root))
 
 
 def rank(run, root=STEPS, exclude=()):

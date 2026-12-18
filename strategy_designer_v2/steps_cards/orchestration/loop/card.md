@@ -64,6 +64,11 @@ discovery: one line in `loop.jsonl` (`"discovery"`: its file, the brief, the num
 the budget is reached; a refused model call stops the loop, and the discovery is handled when it resumes. Steps 1 and
 2 count in the run's spend.
 
+**Corrected data (2026-12-18):** at its start (and on resume), the loop checks its run's tested ideas
+(`../../common/corrections.py`): an idea whose step 4 record read rows the data files no longer hold is listed in
+`corrections.json` and one line in `loop.jsonl` (`"corrections"`); `select_next` offers it again and `run_idea` tests
+it again from step 4 (`../../common/data_use.md`, section 3, "Corrected data"). Code only.
+
 **In a run with a target box** (`../../common/target_box.md`, written by `run_brief --target-box`; next steps B2.1,
 the operator 2026-11-27): the box is part of the brief's theme, so the steps that write ideas keep to it (their prompt
 says so); the loop adds no filter. Visibility, not control: each turn's line in `loop.jsonl` (the starting idea, a

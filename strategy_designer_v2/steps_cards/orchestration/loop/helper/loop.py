@@ -22,6 +22,7 @@ sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(ORCH / "select_next" / "helper"))
 from lib import write_atomic, utc_now, SERVICE_REFUSED, header_fields, with_header_field  # noqa: E402
 import select_next  # noqa: E402
+import corrections  # noqa: E402  (corrected data: common/data_use.md, section 3)
 sys.path.insert(0, str(STEPS / "components" / "helper"))
 import wishes  # noqa: E402
 sys.path.insert(0, str(ORCH / "run_brief" / "helper"))
@@ -266,6 +267,10 @@ def main():
         sys.exit("a new run needs a starting idea, or ideas already written in it (run_brief's step 2)")
 
     take_box_ideas(args.run)                            # a boxed run: the ideas already written in its box (B13)
+    found = corrections.write(args.run)                 # corrected data: its tested ideas to test again (data_use.md, 3)
+    if found:
+        log_turn(args.run, {"corrections": {i: x["backtest"] for i, x in found.items()},
+                            "why": "their records read rows the data files no longer hold (corrections.json)"})
     if args.idea is not None and args.idea.stem not in {r["idea"] for r in table_rows(args.run)}:
         used = spent(args.run)
         log_turn(args.run, {"turn": next_turn(args.run), "idea": args.idea.stem, "why": "the starting idea", "spent_before": used,
