@@ -1,7 +1,7 @@
 # portfolio_rule_judge: is a rule of portfolio creation better on years not used to choose it?
 
-**Status: built 2026-12-18 (night of 2026-12-18, session A, `../../runs/NIGHT_20261218_PORTFOLIO_RULE_RUN.md`), its
-proof below; for the operator's review.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`); no model call, so the AI
+**Status: built and proven 2026-12-18 (night of 2026-12-18, session A, `../../runs/NIGHT_20261218_PORTFOLIO_RULE_RUN.md`),
+its proof below; called by `../combine/helper/update.py --honest` (two figures per version); for the operator's review.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`); no model call, so the AI
 section says why it has none. It makes standard the method of the night of 2026-12-17 (session 1,
 `../../runs/NIGHT_20261217_PORTFOLIO_CREATION_RUN.md`, iterations 28 to 43) and adds nothing of its own to it but the
 named rules and one file per judgement.
@@ -77,7 +77,14 @@ About 4 minutes for the cache the first time, then about 1 to 3 minutes per rule
 None: the judge computes. A model would add nothing a rule cannot state.
 
 ## Quality criteria, and its proof (2026-12-18)
-- **It gives session 1's numbers on fixed inputs** (the 197 books, the records of 2026-12-17): see the record, stage 2.
+- **It gives session 1's numbers on fixed inputs** (the 197 books, the records of 2026-12-17; the record, stage 2;
+  `runs/night_20261218/portfolio_rule/proof_judge.json`): today's rules +41.4 % (Sharpe 1.563), with the register's
+  kinds +61.0 % (1.851), session 1's C2 +48.4 % (1.848), C2 + ERC +68.3 % (2.088), every sub-period equal to session
+  1's iteration 37. **Held.**
+- **Exact where it says so:** every set solved to optimality, or said otherwise (`all_solved_to_optimality`); under a
+  heavy load a 5-minute limit stopped 2 of 24 sets once (+59.2 % against +59.6 % exact): the limit is now 15 minutes.
+- **A stopped run continues:** each walk-forward step's result is kept (`$PORTFOLIO_RULE_JUDGE_CACHE/steps/`, keyed by
+  the step, the universe, the rules and the draws), so the same command after a restart starts where it stopped.
 - Its own mechanisms tested: the largest set beats brief order on a path graph; the tie-break; random tie-breaks keep
   the size; equal risk contribution gives equal shares (`test_judge_rule.py`).
 

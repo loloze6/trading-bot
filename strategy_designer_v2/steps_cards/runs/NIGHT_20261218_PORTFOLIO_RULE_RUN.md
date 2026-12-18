@@ -1,22 +1,18 @@
 # Night of 2026-12-18, session A: the portfolio rule
 
 ## State (updated at each stage; read first when resumed)
-**2026-12-18 00:17 UTC.** Branch `night20261218-portfolio-rule` (session 1's branch + the working branch +
-session E's `night20261218-coins-rules`, merged at `b4194f26507`, no conflict). Venv `/home/user/venv`; judge cache
-`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`. **Done:** stage 1 (the card); stage 2
-(the judge, proven: session 1's numbers exactly); stage 3 (rules by version; `a1218_today` = v24's books and weights;
-`a1218_distinct_bets` built: 34 strategies); the final test of several versions (code, tests, resume). **A container
-restart at about 00:13 UTC** stopped stage 4 and the final test (started 00:13:04, its record written, one strategy
-partly run, no result); the final test resumed at 00:15:37 (`--resume`, below), stage 4 restarted at 00:15 (2
-workers). **Two more stops:** the usage limit (about 00:30) and a second container restart (before 00:47). At 00:48: the
-final test resumed again (7 of its 39 strategies done; the partial 022-02 record deleted); stage 4 split (the main
-pair first, `today` and `distinct_bets` with 20 draws, `night_20261218/portfolio_rule/stage4_main.json`, log
-`/tmp/claude-0/s/609300344799/scratchpad/stage4_main.txt`; the parts after); the judge now keeps each walk-forward
-step's result (`$PORTFOLIO_RULE_JUDGE_CACHE/steps/`), so the same command rerun continues where it stopped. **Made by session E (the designer, 00:53), not here:** the
-10 Calmar-only common records (delete the partial `04_backtest/loop20261203b_r02_run/common/backtests/103-01.g1.b2...`
-first; then `common_record.py --register --keys-file night_20261218/portfolio_rule/calmar_only_without_common_record.json
---shard 1/1 --python /home/user/venv/bin/python`). **Next:** read stage 4; the honest figure of every version
-(`update.py --honest v8 ... v24 a1218_today a1218_distinct_bets`); then the records.
+**2026-12-18 03:20 UTC.** Branch `night20261218-portfolio-rule` (session 1's + the working branch + session E's
+`night20261218-coins-rules` at `b4194f26507`). Venv `/home/user/venv`; judge cache
+`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`. **Done:** stage 1 (the card
+`common/distinct_bets.md`); stage 2 (the judge `orchestration/portfolio_rule_judge/`, proven; both figures in every
+version v8 onward); stage 3 (rules by version; `a1218_today` = v24 exactly; `a1218_distinct_bets`, 34 strategies);
+stage 4 (new rule +59.6 % against +41.4 % honest, 17 of 24 windows, 20 of 20 draws; each part alone at or below
+today's; 2026 against); stage 5 (final test on ICP, CVX, QNT, MANA: F2 leaning F1; 2026 against). All WITHOUT the 10
+Calmar-only books. Three container stops (two restarts, one usage limit) handled by `--resume` and the judge's kept
+steps. **Running:** the cards' tests (check). **Waiting:** session E's 10 Calmar-only common records (5 to 8 by 09:00;
+the designer passes the commits): then a third version `a1218_distinct_bets_full` (`update.py --rules distinct_bets
+--name ...`) and the judge on `today` and `distinct_bets` with them; stage 6 if the designer passes the finds.
+**Next at 09:00:** one final message to the designer.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
