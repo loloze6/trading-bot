@@ -1,11 +1,11 @@
 # Night of 2026-12-18, session F: the clean-up (documentation as-is, structure, names)
 
 ## State (updated at each stage)
-2026-12-18 00:15 UTC. Branch `night20261218-clean-up` (from `ccr-6624e33e-aakrpv` at `1ba472b8d50`; the working
-branch merged in once, `46f20845dbc`, the designer's fix of f1 and f2). Done and pushed: stages 1 and 2; stage 3 commits
-c1 `f3bbc7356b5`, (a) `895e6ae766e`, b1 `5a64c448e54`, b2 `8146d1f195c`, b3 `76e30be362c`, a9 (proposal)
-`cde30f4e5f9`, e1 (topic 76) `9e6f7ee914c`. Tests after (b): 531 passed, the same 5 failed, 2 skipped, as expected. Running: an independent check of the documentation commits. Next: their results in the journal; the final message
-to "@parent" at 09:00 UTC. A container restart at about 00:05 stopped one test run (rerun).
+2026-12-18 00:35 UTC. Branch `night20261218-clean-up` (from `ccr-6624e33e-aakrpv` at `1ba472b8d50`; the working
+branch merged in once, `46f20845dbc`, the designer's fix of f1 and f2). **Stages 1, 2 and 3 done and pushed** (commits
+in "Stage 3"); the cards' tests after them: 531 passed, the same 5 known failures, 2 skipped; an independent check of
+the documentation found 14 errors, all corrected (`90c4e3bca3d`, `502912c9e49`). Nothing running. Next: the final
+message to "@parent" at 09:00 UTC; until then, only what a message asks.
 
 ## The need
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -150,7 +150,7 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | Convention | Variants found | Keep | Why |
 |---|---|---|---|
 | helper's name | verb (`make_brief`), folder name (`run_idea.py`), other (`conductor.py`, `analyse_portfolio.py`, `compare.py`, `catalogue.py`, `diagnose.py`) | steps: the verb (as today); functions and reasoning steps: `<folder>.py` | the command names the folder twice, nothing to remember |
-| the main block | 55 `def main()` + `pinned.ensure()` first; 5 not | `def main(argv=None)`, `pinned.ensure()` first | the pinned rule; tests call `main([...])` |
+| the main block | `pinned.ensure()` first: 55 of 60; `def main()` 35, `def main(argv=None)` 7 | `def main()`, `pinned.ensure()` first | the most common form; the pinned rule |
 | tests | `helper/test_<module>.py` (most); need's in how's file; `test_part_*.py` | `helper/test_<module>.py` | the module's tests beside it |
 | validation | `validation/reading.md` once validated; none in 15 folders | `validation/` for every validated card | HOW_WE_DESIGN |
 | run records | 5 name patterns | `runs/<NAME>_RUN.md`, its folder `runs/<name>/` (lower case, same words) | HOW_WE_DESIGN |
@@ -183,7 +183,7 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | f13 | `07_common/helper/analyse.py:209` takes the coins a `same-idea-on:` block may name from the text of `data_available.md`, which names 19 coins: lines 7.a and 7.b cannot propose the 29 other coins with data | `analyse.py:209` |
 | f14 | `07d_not_profitable/helper/line.yaml`: "at most 2 of step 6's 6 measures" (5) | |
 | f15 | `common/engine_changes.md` has no line after 2026-11-20; topic 62 (2026-12-04) changed the warm-up the wrapper loads; not verified whether results changed | `data_use.md:55,101` |
-| f16 | is the bot trading live? `topics/NEXT_STEPS.md` says "v8, now live" and "first live order 2026-12-09", the night's need speaks of "the live trading", but `live_preparation/06_live.md` (status 2026-12-08) says "Nothing built", no real order sent; CLAUDE.md's proposal (a9) takes the first: the operator to confirm | the files named |
+| f16 | is the bot trading live? `topics/NEXT_STEPS.md` says "v8, now live" and "first live order 2026-12-09", the night's need speaks of "the live trading", but `live_preparation/06_live.md` (status 2026-12-08) says "Nothing built", no real order sent; the repository shows no real order: the host runs paper and its service never passes `--orders on` (`deploy/trading_bot/trading-bot.service`); CLAUDE.md's proposal (a9, fixed) says so: the operator to confirm | the files named |
 | f17 | `topics/NEXT_STEPS.md`: T67's "measured, allocation steps: no gain" has no record on this branch; T65 (the 24 coins' history against the 962-day warm-up) not recorded | NEXT_STEPS |
 | f12 | every `campaign.json` names `/home/user/venv/bin/python`, absent in a fresh container | `research_loop/*_campaign/campaign.json` |
 
