@@ -22,23 +22,26 @@ One row per idea run; every status is read from the step's own result file. Each
 | 137-01.b1_deep-heavy-breakout-more-coins | 137-01_deep-heavy-breakout-joint-continuation | plan | inconclusive (+1.76) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 137-01.b1.b1_deepest-heaviest-breakouts-continue, 137-01.b1.b2_deep-heavy-breakout-falling-market; 7.g: 137-01.b1.g1_deep-heavy-breakout-two-days, 137-01.b1.g2_falling-market-deep-breakout, 137-01.b1.g3_rising-market-deep-breakout | 1.37 | 16.4 |
 | 137-01.b2_extreme-deep-heavy-breakout | 137-01_deep-heavy-breakout-joint-continuation | plan | confirmed (+2.23) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 137-01.b2.d1_breakout-after-six-day-rise, 137-01.b2.d2_deep-breakout-held-three-days; 7.g: 137-01.b2.g1_rising-market-deep-heavy-breakout | 2.48 | 17.0 |
 | 136-02_heavy-volume-breakout-continuation | - | plan | confirmed (+3.48) | profitable enough | not judged: the run serves no need | - | 7.g: 136-02.g1_light-volume-breakout-fades, 136-02.g2_heavy-breakout-wick-continuation | 0.93 | 41.2 |
+| 137-02_deep-heavy-breakout-delayed-follow | - | plan | confirmed (+2.29) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 137-02.d1_strong-breakout-held-days, 137-02.d2_rising-market-deep-heavy-breakout, 137-02.d3_falling-market-deep-heavy-breakout; 7.g: 137-02.g1_weaker-leg-breakout-continuation, 137-02.g2_shallow-light-breakout-fades | 1.48 | 17.3 |
+| 136-03_light-volume-breakout-failure | - | plan | inconclusive (+1.87) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 136-03.b1_light-breakout-fails-more-coins, 136-03.b2_light-breakout-fades-within-4h; 7.g: 136-03.g1_heavy-far-breakout-continues | 1.05 | 15.9 |
+| 136-03.b1_light-breakout-fails-more-coins | 136-03_light-volume-breakout-failure | plan | inconclusive (+1.77) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.b: 136-03.b1.b1_breakout-volume-grades-follow-through, 136-03.b1.b2_heavy-breakout-keeps-rising, 136-03.b1.b3_light-breakout-fails-fast; 7.g: 136-03.b1.g1_heavy-breakout-volume-carries, 136-03.b1.g2_breakout-volume-signs-follow-through | 1.24 | 16.6 |
 
 ## Consumption
-18 ideas, 23.15 USD, 400.9 minutes in all.
+21 ideas, 26.93 USD, 450.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 4.39 | 8.5 |
-| step4_backtest | 0.00 | 284.3 |
-| step5_verdict | 3.60 | 11.7 |
-| step6_check | 0.00 | 2.1 |
-| chart_files | 0.00 | 1.0 |
-| step7_7.g | 7.75 | 18.5 |
-| step7_7.a | 0.00 | 0.2 |
-| step7_7.b | 3.31 | 8.4 |
+| step3_plan | 4.69 | 9.8 |
+| step4_backtest | 0.00 | 322.7 |
+| step5_verdict | 4.20 | 13.7 |
+| step6_check | 0.00 | 2.3 |
+| chart_files | 0.00 | 1.2 |
+| step7_7.g | 9.31 | 22.4 |
+| step7_7.a | 0.00 | 0.3 |
+| step7_7.b | 3.93 | 10.0 |
 | step7_7.e | 0.00 | 0.2 |
-| step7_7.d | 1.83 | 4.9 |
-| step7_7.c | 2.27 | 5.9 |
+| step7_7.d | 2.52 | 6.8 |
+| step7_7.c | 2.27 | 6.0 |
 | common_record | 0.00 | 46.2 |
-| similarity_check | 0.00 | 1.1 |
+| similarity_check | 0.00 | 1.3 |
 | portfolio_update | 0.00 | 7.8 |

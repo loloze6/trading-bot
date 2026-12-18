@@ -13,6 +13,8 @@
 133-04_heavy-volume-lower-sweep-reversal_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 136-01_breakout-volume-graded-follow-through_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 136-02_heavy-volume-breakout-continuation_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
+136-03.b1_light-breakout-fails-more-coins_4h: plan (fit: adapted) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 4h, folds A, B, C, D]
+136-03_light-volume-breakout-failure_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 137-01.b1_deep-heavy-breakout-more-coins_4h: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 4h, folds A, B, C, D]
 137-01.b2_extreme-deep-heavy-breakout_4h: plan (fit: adapted) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]
 137-01_deep-heavy-breakout-joint-continuation_4h: plan (fit: exact) [LTC, ADA, ZEC, AAVE, GRT, DOGE, DOT, ATOM, BCH, XRP, BTC, INJ, 4h, folds A, B, C, D]

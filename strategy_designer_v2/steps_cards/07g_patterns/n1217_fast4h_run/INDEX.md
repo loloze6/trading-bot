@@ -10,6 +10,9 @@
 133-04_heavy-volume-lower-sweep-reversal_4h: no ideas: The brief's reversal is absent on both sides, with no grading by depth, close-back distance or volume (F1–F3). Every other pattern found across sweep types, horizons, quantiles, regimes, coins, hours, weekdays and prior-move sizes is either unstable across windows and horizons or no larger than chance after this many looks (F4–F6), so none stands out enough to found an idea.
 136-01_breakout-volume-graded-follow-through_4h: 3 ideas (3 explorations)
 136-02_heavy-volume-breakout-continuation_4h: 2 ideas (2 explorations)
+136-03.b1_light-breakout-fails-more-coins_4h: 2 ideas, 2 discoveries (2 explorations)
+136-03_light-volume-breakout-failure_4h: 1 ideas (2 explorations)
 137-01.b1_deep-heavy-breakout-more-coins_4h: 3 ideas (2 explorations)
 137-01.b2_extreme-deep-heavy-breakout_4h: 1 ideas, 1 discoveries (2 explorations)
 137-01_deep-heavy-breakout-joint-continuation_4h: 1 ideas (2 explorations)
+137-02_deep-heavy-breakout-delayed-follow_4h: 2 ideas (2 explorations)
