@@ -70,20 +70,6 @@
     }
   },
   {
-    "idea": "133-03_small-trade-burst-move-reverts",
-    "backtest": "133-03_small-trade-burst-move-reverts_1d",
-    "parent": null,
-    "cost": 0.0843,
-    "step3": "missing-components",
-    "finished_at": "2026-12-17T03:35:33Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0843,
-        "seconds": 19.6
-      }
-    }
-  },
-  {
     "idea": "133-01.c1_crowd-selloff-rebounds-two-days",
     "backtest": "133-01.c1_crowd-selloff-rebounds-two-days_1d",
     "parent": "133-01_large-trade-move-continues",
@@ -698,6 +684,431 @@
       "step7_7.g": {
         "usd": 0.4261,
         "seconds": 72.3
+      }
+    }
+  },
+  {
+    "idea": "133-03_small-trade-burst-move-reverts",
+    "backtest": "133-03_small-trade-burst-move-reverts_1d",
+    "parent": null,
+    "cost": 2.7925,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.55)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "133-03.b1_small-trade-burst-reverts-more-coins, 133-03.b2_small-trade-sell-off-rebounds",
+      "7.g": "133-03.g1_crowd-selloff-burst-rebounds, 133-03.g2_uptrend-crowd-selloff-rebound"
+    },
+    "finished_at": "2026-12-18T01:01:18Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.4399,
+        "seconds": 41.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 591.2
+      },
+      "step5_verdict": {
+        "usd": 0.2077,
+        "seconds": 42.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.4122,
+        "seconds": 69.8
+      },
+      "step7_7.b": {
+        "usd": 0.7327,
+        "seconds": 91.0
+      }
+    }
+  },
+  {
+    "idea": "133-03.b1_small-trade-burst-reverts-more-coins",
+    "backtest": "133-03.b1_small-trade-burst-reverts-more-coins_1d",
+    "parent": "133-03_small-trade-burst-move-reverts",
+    "cost": 0.8103,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.99)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-03.b1.c1_small-trade-selloff-rebounds, 133-03.b1.c2_uptrend-small-trade-dip-rebounds"
+    },
+    "finished_at": "2026-12-18T01:12:40Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0836,
+        "seconds": 17.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 560.0
+      },
+      "step5_verdict": {
+        "usd": 0.1926,
+        "seconds": 37.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.5341,
+        "seconds": 59.4
+      }
+    }
+  },
+  {
+    "idea": "133-03.b2_small-trade-sell-off-rebounds",
+    "backtest": "133-03.b2_small-trade-sell-off-rebounds_1d",
+    "parent": "133-03_small-trade-burst-move-reverts",
+    "cost": 1.0658,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+3.16)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-03.b2.b1_agitated-crowd-sell-off-rebounds",
+      "7.g": "133-03.b2.g1_trade-count-burst-fall-rebound"
+    },
+    "finished_at": "2026-12-18T01:24:24Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0865,
+        "seconds": 20.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 564.3
+      },
+      "step5_verdict": {
+        "usd": 0.2218,
+        "seconds": 50.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.3755,
+        "seconds": 60.2
+      },
+      "step7_7.g": {
+        "usd": 0.382,
+        "seconds": 63.6
+      }
+    }
+  },
+  {
+    "idea": "133-03.b2.b1_agitated-crowd-sell-off-rebounds",
+    "backtest": "133-03.b2.b1_agitated-crowd-sell-off-rebounds_1d",
+    "parent": "133-03.b2_small-trade-sell-off-rebounds",
+    "cost": 1.0521,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.70)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.b": "133-03.b2.b1.b1_crowd-sell-off-more-coins",
+      "7.g": "0 ideas, 2 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-18T01:36:01Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0968,
+        "seconds": 24.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 541.2
+      },
+      "step5_verdict": {
+        "usd": 0.2178,
+        "seconds": 48.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.3368,
+        "seconds": 56.3
+      },
+      "step7_7.g": {
+        "usd": 0.4007,
+        "seconds": 63.3
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1_crowd-selloff-burst-rebounds",
+    "backtest": "133-03.g1_crowd-selloff-burst-rebounds_1d",
+    "parent": "133-03_small-trade-burst-move-reverts",
+    "cost": 1.0671,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+3.16)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-03.g1.b1_crowd-selloff-rebounds-agitated",
+      "7.g": "133-03.g1.g1_agitated-crowd-selloff-rebound"
+    },
+    "finished_at": "2026-12-18T01:49:03Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0893,
+        "seconds": 20.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 568.6
+      },
+      "step5_verdict": {
+        "usd": 0.1936,
+        "seconds": 36.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.3524,
+        "seconds": 54.2
+      },
+      "step7_7.g": {
+        "usd": 0.4318,
+        "seconds": 76.3
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1.b1_crowd-selloff-rebounds-agitated",
+    "backtest": "133-03.g1.b1_crowd-selloff-rebounds-agitated_1d",
+    "parent": "133-03.g1_crowd-selloff-burst-rebounds",
+    "cost": 1.9295,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume + trades and the order book",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+2.33)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.b": "133-03.g1.b1.b1_crowd-selloff-rebound-more-coins",
+      "7.g": "0 ideas, 2 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-18T02:05:37Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0825,
+        "seconds": 18.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 555.5
+      },
+      "step5_verdict": {
+        "usd": 0.221,
+        "seconds": 49.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.4097,
+        "seconds": 67.0
+      },
+      "step7_7.b": {
+        "usd": 1.2163,
+        "seconds": 309.8
       }
     }
   }

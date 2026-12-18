@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9971988795518207,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-bar move (long)",
+    "value": 0.009273101453773771,
+    "statistic": {
+      "name": "day-clustered t",
+      "value": 3.1633332417900246
+    },
+    "threshold": "positive with day-clustered t >= 2 to confirm; negative with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "Welch t, upper minus lower half by median forecast",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1685,
+    "distinct days": 924
+  },
+  "decided_by": "Main measure meets the confirm rule but the supporting check fails, which the plan calls inconclusive.",
+  "reading": "Situation: raw component > 0 on a falling close, trade count above its prior 30-bar mean and average trade size (volume/trade_count) below either its prior 30-bar mean or prior 30-bar volume/count ratio, each gate checked only where computable inside the window, long side = forecast > 0; a case is the first bet (forecast rise of >= 2 points from its lowest positive level since the last bet, from 0 after flat) in each cell of the window's 2-bar grid, its return taken from that bet bar's close over 2 bars within the window; drift = coin's mean 2-bar return on the grid over all windows; day-clustered t uses deviations summed per UTC date with a G/(G-1) correction; median split puts forecast > median in the upper half and <= median in the lower half; the plan's minimum counts give 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.163 (not below 1), 1685 cases (30 needed)",
+    "t_in_idea_direction": 3.1633332417900246,
+    "cases": 1685
+  }
+}

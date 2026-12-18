@@ -1,0 +1,55 @@
+{
+  "line": "7.g",
+  "backtest": "133-03.g1.b1_crowd-selloff-rebounds-agitated_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.40964540000000005,
+  "findings": {
+    "F1": "On down days (all regimes, 2-day grid, 782 cases), the next-2-day unusual move rises with the day's trade-count ratio to its prior 30-day mean: the top count quintile (mean ratio 2.13) gains +2.32 % (day-pooled t 2.06, 157 cases on 97 days), while the second quintile (ratio 0.55) loses -1.42 % (t -2.22). The least-squares slope of the move on the count ratio is +0.020 per unit (t 5.11).",
+    "F2": "The average trade size adds nothing once the count is known. In a joint regression of the down-day 2-day move on count ratio, size ratio and the fall in usual moves, the count keeps its weight (+0.0199, t 3.71) while the size ratio does not (+0.00008, t 0.01) and neither does the fall's depth (-0.0023, t -0.40). Alone, the size ratio's slope is t 0.46, and on down days the size quartiles span only +0.18 % to +0.73 % (all t < 1.3).",
+    "F3": "The tested forecast's own grading fails while the plain count jump holds. The step-5 slope of the move on the forecast size is negative (-0.00106). In the joint score fall \u00d7 count excess \u00d7 size shortfall, the slope weakens to t 1.40, against t 2.22 for fall \u00d7 count excess and t 5.11 for the count ratio alone.",
+    "F4": "The count effect points the same way across coins and in three of four years. Top-two count-quintile down days gain +0.88 % to +2.78 % on each of the five coins (BCH 86, XRP 89, ZEC 111, DOGE 16, TRX 11 cases). By year they gain +0.61 % (2019), +1.61 % (2020) and +3.17 % (2021), but lose -1.18 % in 2018 (25 cases).",
+    "F5": "The rebound after high-count down days is not confined to agitated markets.",
+    "F6": "Down-day volume against its 30-day norm grades the same way, from -0.69 % in the lowest quintile to +3.03 % in the top quintile (t 2.71, 157 cases; slope t 3.63). The trade count carries it more strongly in the joint fit (F2).",
+    "F7": "The mirror case does not hold. Up days with a trade-count jump show no continuation and no reversal: every count quintile is between -0.92 % and +0.47 % over 2 days, all |t| < 1.3.",
+    "F8": "Other angles I looked at gave nothing that clears the many-angles bar: weekday (Saturday +1.01 %, t 2.01, alone among 7), 5-day moves by agitation or volatility tercile (all |t| < 1.7), and trend \u00d7 agitation regimes (all |t| < 1.7)."
+  },
+  "ideas": [
+    {
+      "idea": "A coin's one-day fall made on a day when its number of trades rises above its own 30-day norm is followed by a rise over the next 2 days. The more the trade count exceeds its norm on the falling day, the larger the rise.",
+      "consequence": "A trader buys a falling day that drew an unusual number of trades, whatever the average trade size, and sizes by how far the count is above its norm. A falling day on thin trading is a reason to stay out.",
+      "name": "crowded fall count graded rebound",
+      "from": "F1, F2, F3, F4, F5",
+      "side": "long",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "idea": "A coin's one-day fall made on a day when its number of trades rises above its own 30-day norm is followed by a rise over the next 2 days in a calm market. The more the trade count exceeds its norm, the larger the rise.",
+      "consequence": "In a calm market, a trader buys a sell-off day that drew unusual trading activity, scaled by the count jump, and leaves alone a calm fall on below-norm activity.",
+      "name": "calm crowded fall rebound",
+      "from": "F1, F2, F5",
+      "side": "long",
+      "regime": "calm",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "133-03.g1.b1.g1_crowded-fall-count-graded-rebound",
+    "133-03.g1.b1.g2_calm-crowded-fall-rebound"
+  ],
+  "no_ideas": null
+}

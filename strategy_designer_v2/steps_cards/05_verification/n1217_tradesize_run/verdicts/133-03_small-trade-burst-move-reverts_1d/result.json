@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean directed 2-bar excess return of cases",
+    "value": 0.003193007573006515,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.5467015024740864
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and corr > 0; reject: mean < 0 with t <= -2; else inconclusive"
+  },
+  "supporting_check": {
+    "name": "corr(|forecast|, directed excess return) > 0",
+    "value": -0.011828110248290728,
+    "passed": false
+  },
+  "counts": {
+    "cases": 3130,
+    "distinct days": 1607
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation = raw component non-zero with the forecast against the close-to-close day's move (windows' first bars left out); cases = the first bet in each 2-bar grid cell from each window's first row, the coin's mean 2-bar return from that grid pooled over its windows; t uses a standard error from per-day sums of deviations; the plan's 'inconclusive with too few cases' is reported as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.547 (not below 1), 3130 cases (30 needed)",
+    "t_in_idea_direction": 1.5467015024740864,
+    "cases": 3130
+  }
+}

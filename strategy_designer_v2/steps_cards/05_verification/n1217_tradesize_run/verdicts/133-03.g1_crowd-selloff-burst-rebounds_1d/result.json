@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-bar return after a forecast rise of at least 2 points (long)",
+    "value": 0.009273101453773771,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 3.1633332417900246
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of unusual 2-bar return on forecast at signal bar, t >= 2 (day-clustered)",
+    "value": -0.032606251523657946,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1685,
+    "distinct days": 924
+  },
+  "decided_by": "The mean unusual 2-bar return is positive with t >= 2 but the slope check fails.",
+  "reading": "Cases are the first long bet (forecast rise >= 2 from its lowest level since the last bet, from 0 after flat) in each 2-bar grid cell of a window with its 2-bar return inside the window, drift is the coin's mean non-overlapping 2-bar return over all its windows, t's use day-clustered standard errors with a D/(D-1) correction, and the plan's minimum of 100 cases on 60 days yields 'not observable' when unmet.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.163 (not below 1), 1685 cases (30 needed)",
+    "t_in_idea_direction": 3.1633332417900246,
+    "cases": 1685
+  }
+}
