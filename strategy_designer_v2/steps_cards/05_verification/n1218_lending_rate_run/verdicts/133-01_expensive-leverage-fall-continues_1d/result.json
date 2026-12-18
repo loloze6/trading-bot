@@ -1,0 +1,24 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move of short cases (fall counted positive)",
+    "value": null,
+    "statistic": null,
+    "threshold": "mean > 0 with t >= 2 to confirm; mean < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger minus smaller |forecast| half",
+    "value": null,
+    "passed": null
+  },
+  "counts": {
+    "independent case-days": 0,
+    "cases": 0
+  },
+  "decided_by": "Fewer than 30 independent case-days, all coins together (0), so the data cannot show the idea.",
+  "reading": "The situation is rebuilt per window from the recorded bitfinex_usd_lending rate (rate x 10 / mean of its up to 90 previous absolute values, at least 22, >= 10) and the 3-bar close return < 0, side short; active bars whose rate history is under 22 values inside the window are left out of the agreement; cases are bars with forecast < 0 at window positions 0, 5, 10, ... with a full 5-bar return inside the window, the drift is each coin's mean 5-bar return on that grid over all its windows, the t sums deviations per UTC day, and the larger-forecast half is |forecast| above the median, the smaller half at or below it."
+}
