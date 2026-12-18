@@ -1,0 +1,807 @@
+{
+  "core": {
+    "net_return_pct": 21.013,
+    "sharpe": 1.375,
+    "max_drawdown_pct": -15.891,
+    "trade_count": 211,
+    "win_rate": 33.65,
+    "avg_trade_net_pnl": 0.993318,
+    "fees_paid": 48.120525,
+    "gross_pnl": 257.710668,
+    "net_pnl": 209.590144,
+    "cost_drag_pct": 18.6723,
+    "forecast_return_corr": -0.068615,
+    "forecast_return_corr_pvalue": 0.456482,
+    "forecast_return_corr_pvalue_block_adjusted": 0.945296,
+    "forecast_return_corr_n_eff": 3,
+    "forecast_return_corr_all_bars": -0.017155,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.856574,
+    "forecast_return_corr_all_bars_n_eff": 114,
+    "gap_skipped_pairs": 14,
+    "gap_skipped_pct": 0.4806,
+    "avg_trade_duration_bars": 26.89,
+    "sigma_bar_bps": 113.758,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 40.4759,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 2.1879,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=3 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": -79.4431,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": -79.4431,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 7.9443,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=3 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 122,
+      "avg_forecast": -2.18753,
+      "trade_count": 211,
+      "total_net_pnl": 209.590141
+    },
+    "unknown": {
+      "bar_count": 2792,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "very_negative_lt_minus_15": {
+      "total_forecasts": 47,
+      "profitable_trades": 17,
+      "success_rate_pct": 36.17,
+      "total_net_pnl_usd": 33.4385,
+      "avg_pnl_per_trade_usd": 0.7115
+    },
+    "minus_15_to_minus_10": {
+      "total_forecasts": 29,
+      "profitable_trades": 6,
+      "success_rate_pct": 20.69,
+      "total_net_pnl_usd": -148.8396,
+      "avg_pnl_per_trade_usd": -5.1324
+    },
+    "minus_10_to_minus_5": {
+      "total_forecasts": 36,
+      "profitable_trades": 8,
+      "success_rate_pct": 22.22,
+      "total_net_pnl_usd": 8.7204,
+      "avg_pnl_per_trade_usd": 0.2422
+    },
+    "minus_5_to_0": {
+      "total_forecasts": 21,
+      "profitable_trades": 1,
+      "success_rate_pct": 4.76,
+      "total_net_pnl_usd": -177.9573,
+      "avg_pnl_per_trade_usd": -8.4742
+    },
+    "0_to_5": {
+      "total_forecasts": 11,
+      "profitable_trades": 7,
+      "success_rate_pct": 63.64,
+      "total_net_pnl_usd": 30.9541,
+      "avg_pnl_per_trade_usd": 2.814
+    },
+    "5_to_10": {
+      "total_forecasts": 22,
+      "profitable_trades": 12,
+      "success_rate_pct": 54.55,
+      "total_net_pnl_usd": 193.0704,
+      "avg_pnl_per_trade_usd": 8.7759
+    },
+    "10_to_15": {
+      "total_forecasts": 18,
+      "profitable_trades": 9,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": 50.6245,
+      "avg_pnl_per_trade_usd": 2.8125
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 27,
+      "profitable_trades": 11,
+      "success_rate_pct": 40.74,
+      "total_net_pnl_usd": 219.5791,
+      "avg_pnl_per_trade_usd": 8.1326
+    }
+  },
+  "dynamic": {
+    "debug_info.components.settle_fade.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.160067,
+        "std": 1.275369
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.settle_fade.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": -2.18753,
+        "std": 11.645104
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.settle_fade.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.settle_fade.weighted_contribution": {
+      "mean_reversion": {
+        "mean": -2.18753,
+        "std": 11.645104
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": 0.00106539,
+      "forward_return_std": 0.01254991,
+      "n_bars": 122,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00051352,
+      "forward_return_std": 0.01129794,
+      "n_bars": 2791,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -24.9716,
+    "sharpe": 1.2083,
+    "sortino": 1.8914,
+    "exposure_pct": 89.7735,
+    "turnover": 84.569619,
+    "n_bars_total": 2914,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 121,
+    "n_downside_days": 60,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 68,
+    "events": [
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-01 10:00:00",
+        "previous_timestamp": "2023-07-01 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-01 23:00:00",
+        "previous_timestamp": "2023-07-01 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-02 12:00:00",
+        "previous_timestamp": "2023-07-02 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-05 04:00:00",
+        "previous_timestamp": "2023-07-05 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-08 21:00:00",
+        "previous_timestamp": "2023-07-08 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-09 05:00:00",
+        "previous_timestamp": "2023-07-09 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-09 11:00:00",
+        "previous_timestamp": "2023-07-09 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-09 14:00:00",
+        "previous_timestamp": "2023-07-09 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-12 12:00:00",
+        "previous_timestamp": "2023-07-12 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-13 02:00:00",
+        "previous_timestamp": "2023-07-13 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-19 16:00:00",
+        "previous_timestamp": "2023-07-19 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-22 17:00:00",
+        "previous_timestamp": "2023-07-22 15:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-25 02:00:00",
+        "previous_timestamp": "2023-07-25 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-26 08:00:00",
+        "previous_timestamp": "2023-07-26 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-26 13:00:00",
+        "previous_timestamp": "2023-07-26 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-29 07:00:00",
+        "previous_timestamp": "2023-07-29 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-29 10:00:00",
+        "previous_timestamp": "2023-07-29 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-29 19:00:00",
+        "previous_timestamp": "2023-07-29 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-30 09:00:00",
+        "previous_timestamp": "2023-07-30 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-07-31 00:00:00",
+        "previous_timestamp": "2023-07-30 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-02 03:00:00",
+        "previous_timestamp": "2023-08-02 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-02 21:00:00",
+        "previous_timestamp": "2023-08-02 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-03 02:00:00",
+        "previous_timestamp": "2023-08-03 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-03 18:00:00",
+        "previous_timestamp": "2023-08-03 16:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-04 04:00:00",
+        "previous_timestamp": "2023-08-04 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-04 07:00:00",
+        "previous_timestamp": "2023-08-04 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-05 10:00:00",
+        "previous_timestamp": "2023-08-05 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-06 11:00:00",
+        "previous_timestamp": "2023-08-06 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-07 05:00:00",
+        "previous_timestamp": "2023-08-07 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-08 05:00:00",
+        "previous_timestamp": "2023-08-08 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 14400.0,
+        "bars_missing": 3,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-08 08:00:00",
+        "previous_timestamp": "2023-08-08 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-10 03:00:00",
+        "previous_timestamp": "2023-08-10 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-10 10:00:00",
+        "previous_timestamp": "2023-08-10 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-11 02:00:00",
+        "previous_timestamp": "2023-08-11 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-11 08:00:00",
+        "previous_timestamp": "2023-08-11 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-11 13:00:00",
+        "previous_timestamp": "2023-08-11 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-11 19:00:00",
+        "previous_timestamp": "2023-08-11 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-12 00:00:00",
+        "previous_timestamp": "2023-08-11 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-12 02:00:00",
+        "previous_timestamp": "2023-08-12 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-12 11:00:00",
+        "previous_timestamp": "2023-08-12 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-13 01:00:00",
+        "previous_timestamp": "2023-08-12 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-13 08:00:00",
+        "previous_timestamp": "2023-08-13 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-13 10:00:00",
+        "previous_timestamp": "2023-08-13 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-13 14:00:00",
+        "previous_timestamp": "2023-08-13 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-13 21:00:00",
+        "previous_timestamp": "2023-08-13 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-14 21:00:00",
+        "previous_timestamp": "2023-08-14 19:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-15 11:00:00",
+        "previous_timestamp": "2023-08-15 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-20 00:00:00",
+        "previous_timestamp": "2023-08-19 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-20 11:00:00",
+        "previous_timestamp": "2023-08-20 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-21 07:00:00",
+        "previous_timestamp": "2023-08-21 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-21 10:00:00",
+        "previous_timestamp": "2023-08-21 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-22 06:00:00",
+        "previous_timestamp": "2023-08-22 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-26 11:00:00",
+        "previous_timestamp": "2023-08-26 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-08-27 05:00:00",
+        "previous_timestamp": "2023-08-27 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-05 14:00:00",
+        "previous_timestamp": "2023-09-05 12:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-09 07:00:00",
+        "previous_timestamp": "2023-09-09 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-10 07:00:00",
+        "previous_timestamp": "2023-09-10 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-17 08:00:00",
+        "previous_timestamp": "2023-09-17 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-23 09:00:00",
+        "previous_timestamp": "2023-09-23 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-24 05:00:00",
+        "previous_timestamp": "2023-09-24 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-24 13:00:00",
+        "previous_timestamp": "2023-09-24 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-25 06:00:00",
+        "previous_timestamp": "2023-09-25 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-25 23:00:00",
+        "previous_timestamp": "2023-09-25 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-09-27 03:00:00",
+        "previous_timestamp": "2023-09-27 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-10-01 16:00:00",
+        "previous_timestamp": "2023-10-01 14:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-10-09 00:00:00",
+        "previous_timestamp": "2023-10-08 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-10-12 09:00:00",
+        "previous_timestamp": "2023-10-12 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ICPUSD",
+        "timestamp": "2023-10-13 02:00:00",
+        "previous_timestamp": "2023-10-13 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}
