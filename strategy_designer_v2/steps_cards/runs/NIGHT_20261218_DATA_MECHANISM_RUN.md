@@ -224,3 +224,15 @@ taker buy share against the perpetual's (analytics `cvd` hourly buckets), the st
 spot's flow 0.00 to 0.35): who trades and which side they take belong to each market. The full fetch (about 135 hours)
 would give spot's own crowd in the choose years, not our market's; our market's flow exists from 2022-03 only (#6, #34).
 Not fetched.
+
+## (d) The built series' revision and live freshness (01:17 UTC; `live_and_revision.py`, `live_and_revision.json`)
+| Series | Values compared (stored 2026-12-17 against a new call) | Changed | Newest value at 01:17 UTC |
+|---|---|---|---|
+| S&P 500 (FRED) | 2,511 | 0 | 2026-12-16 (12-17's comes during 12-18) |
+| VIX (FRED) | 2,789 | 0 | 2026-12-16 |
+| Fear and Greed | 3,237 | 0 | 2026-12-17; the 12-18 value 78 minutes overdue by the API's own count |
+| DVOL | 2,093 | 0 | 2026-12-18 (forming; the fetcher keeps closed days) |
+| The perpetual's day, 19 coins x 4 columns | 120,493 | **4**: the liquidations of 2026-03-27 on BTC, LDO, NEAR, XRP | 2026-12-18 (forming) |
+The 4: the API answers that day differently depending on the query's start (BTC 3.86 from an earlier start, 7.72 asked
+from that day, which is the sum of its 24 hourly buckets; the file holds 7.70): an inconsistent day of the API, not a
+history rewritten later; building a day from its hourly buckets would avoid it (not done: one day of 1,729).
