@@ -65,6 +65,10 @@ SYNTHETIC_FEEDS = {
     "open_interest": lambda rng, n: 3000.0 * np.exp(np.cumsum(rng.normal(0.0, 0.03, n))),
     "sp500": lambda rng, n: 4000.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, n))),
     "vix": lambda rng, n: 12.0 + rng.gamma(2.0, 4.0, n),
+    "bitfinex_usd_lending": lambda rng, n: rng.uniform(0.0001, 0.001, n),
+    "us_10y_yield": lambda rng, n: 3.0 + np.cumsum(rng.normal(0.0, 0.05, n)),
+    "us_2y_yield": lambda rng, n: 2.5 + np.cumsum(rng.normal(0.0, 0.05, n)),
+    "wiki_views": lambda rng, n: rng.integers(100, 20000, n).astype(float),
     "trade_count": lambda rng, n: rng.integers(50, 5000, n).astype(float),
 }
 

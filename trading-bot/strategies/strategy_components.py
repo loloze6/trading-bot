@@ -15529,3 +15529,123 @@ class AverageTradeSizeComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.base_period
+
+
+# ============================================================================
+# COMPONENT: THE PRICE OF LEVERAGE (2026-12-18, session C: the dollar lending rate, data_map.md #38)
+# ============================================================================
+
+class LendingRateLevelComponent(SubStrategyComponent):
+    """
+    The price of leverage over the last `period` bars, on average, in percent a year:
+
+        raw_value = mean of bitfinex_usd_lending over the last `period` rows, bar t included, x 365 x 100
+
+    The rate traders pay on Bitfinex to borrow dollars for 30 days to trade on margin (the day's last loan): high when
+    many want leverage (crowded longs, the ground of a liquidation cascade), low when few do. A market-wide reading,
+    the same for every coin. Measured (2026-12-18): its weekly mean moves with the 19 portfolio coins' mean funding at
+    0.29; median by year 26 % (2017), 7 % (2018, 2021), 17 % (2023), 9 % since. The value of each day is read from its
+    end on (on daily bars, day D reads the value of D - 1); between two ends the last one is kept. Units: percent a
+    year. Warm-up: `period` rows. NaN: a NaN among the rows read (before 2016-07-31), or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads only the bitfinex_usd_lending column of the last `period` rows; a day's value is
+    the last loan traded that day, stamped at the day's end, and attached only to a bar closing at or after it.
+    """
+
+    consumes_feeds = ("bitfinex_usd_lending",)
+
+    def __init__(self, name="Lending rate level", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _list_period("LendingRateLevelComponent", self.parameters.get("period", 1))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "bitfinex_usd_lending" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'lending_rate_missing'}
+            return
+        v = pd.to_numeric(data["bitfinex_usd_lending"].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
+        if np.isnan(v).any():
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'lending_rate_missing'}
+            return
+        self._raw_value = float(v.mean() * 365.0 * 100.0)
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period
+
+
+# ============================================================================
+# COMPONENT: US YIELDS (2026-12-18, session C: the 10-year and 2-year yields, data_map.md #11)
+# ============================================================================
+
+_YIELD_MATURITIES = ("2y", "10y", "10y-2y")
+
+
+class YieldChangeComponent(SubStrategyComponent):
+    """
+    The change of a US Treasury yield over the last `period` bars, in percentage points:
+
+        y(t)      = us_2y_yield, us_10y_yield, or us_10y_yield - us_2y_yield (the curve), by `maturity`
+        raw_value = y(t) - y(t - period)
+
+    A rising 2-year yield marks tightening (money getting dearer), when risk assets tend to fall together; the curve
+    (10-year minus 2-year) steepening or flattening reads the same cycle from another side. A market-wide reading, the
+    same for every coin. Each close is read once FRED publishes it (stamped 23:00 UTC of the next US trading day);
+    weekends and holidays keep the last close. Units: percentage points (0.25 = a quarter point). Warm-up: `period` + 1
+    rows. NaN: a NaN among the two rows read (before 2016-01), or a missing column.
+
+    WHY THIS CANNOT LEAK: it reads only the yield columns of rows t and t - period; each close is stamped when FRED
+    publishes it and attached only to a bar closing at or after that time. FRED does not revise these two series
+    (2016-2021 as published on 2022-01-03 equal today's on 1,501 of 1,501 days each).
+    """
+
+    consumes_feeds = ("us_10y_yield", "us_2y_yield")
+
+    def __init__(self, name="Yield change", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _list_period("YieldChangeComponent", self.parameters.get("period", 20))
+        self.maturity = self.parameters.get("maturity", "2y")
+        if self.maturity not in _YIELD_MATURITIES:
+            raise ValueError(f"YieldChangeComponent: maturity must be one of {_YIELD_MATURITIES}, got {self.maturity!r}")
+        self._raw_value = 0.0
+
+    def _y(self, data, i):
+        ten = pd.to_numeric(data["us_10y_yield"].iloc[i], errors="coerce")
+        two = pd.to_numeric(data["us_2y_yield"].iloc[i], errors="coerce")
+        return {"2y": two, "10y": ten, "10y-2y": ten - two}[self.maturity]
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if not all(c in data.columns for c in self.consumes_feeds):
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'yield_missing'}
+            return
+        now, then = float(self._y(data, -1)), float(self._y(data, -(self.period + 1)))
+        if now != now or then != then:
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'yield_missing'}
+            return
+        self._raw_value = now - then
+        self.confidence = 1.0
+        self.debug_info = {'period': self.period, 'maturity': self.maturity}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
