@@ -1,1 +1,2 @@
+134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d: confirmed (fit: adapted) [main: 0.0660705; t of the weighted mean, clustered by day 2.82641; cases 132, distinct days 58]
 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: confirmed (fit: adapted) [main: 0.0532817; t of the weighted mean, cases of one day as one 3.56235; slide cases 170, days of slide cases 71, supporting slide cases 170, supporting rebound cases 162]
