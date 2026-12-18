@@ -19,6 +19,9 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
   logs scratchpad `cr_shard1..3.txt`; the tool deletes a partial record and remakes it). In-progress records are listed
   in this checkout's `.git/info/exclude` (local only) until committed. Expected: 3 records about 04:05, 6 about 06:10,
   9 about 08:15 UTC.
+- **A second container restart at about 02:48 UTC.** The three parallel jobs had finished no coin in 48 minutes (12
+  engine processes, each window's `git status` on the 425 MB index). Restarted 02:49 as **one job, one record at a
+  time** (`--shard 1/1`, log scratchpad `cr_single.txt`): 2 coins in its first 4 minutes, about 30 to 50 minutes a record.
 - **Task 6 is slow:** each backtest window runs `git status` (the engine's commit stamp, shared code), about 5 s on
   this repository's 1.75 million tracked files (a 425 MB index read each time; marking the old records unchanged did
   not help and was undone), longer with three shards; about 2 hours a record.
