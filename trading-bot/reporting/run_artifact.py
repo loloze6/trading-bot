@@ -7,6 +7,7 @@ forecast_distribution.csv, and tradesxl.xlsx.
 """
 
 import json
+import os
 import subprocess
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -153,6 +154,22 @@ def _get_git_sha() -> str:
         return f"{sha}-dirty" if dirty else sha
     except Exception:
         return "unknown"
+
+
+#: The commit mark of this process, by working directory (run_git_sha).
+_RUN_GIT_SHA: dict = {}
+
+
+def run_git_sha() -> str:
+    """The commit mark a run's manifests carry (`_get_git_sha`), read once per process and working directory
+    (2026-12-18, measured by session E: `git status` over this repository's 1.75 million tracked files took 4.2 to
+    5.8 s, 78 % of a daily window's time when read for every window's manifest). Python loads the engine's code once,
+    when the process starts: the mark read at the process's first manifest names the code that ran in every window of
+    the process. A tracked file changed after it (code or data) is not marked on the later windows of that process."""
+    key = os.getcwd()
+    if key not in _RUN_GIT_SHA:
+        _RUN_GIT_SHA[key] = _get_git_sha()
+    return _RUN_GIT_SHA[key]
 
 
 # ---------------------------------------------------------------------------
