@@ -29,22 +29,25 @@ One row per idea run; every status is read from the step's own result file. Each
 | 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide | 134-01.g1.b1.g1.d1.d2_fresh-slide-falls-further | plan | inconclusive (+1.41) | not profitable enough (failed: Calmar) | reduces the cause (+8.30 in the window, -6.18 outside, not confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b2.b1_sharper-unbounced-fall-more-coins; 7.g: 0 ideas, 2 discoveries (2 explorations) | 1.18 | 13.9 |
 | 134-01.g1.b1.g1.d1.d2.b2.b1_sharper-unbounced-fall-more-coins | 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide | plan | inconclusive (+2.03) | not profitable enough (failed: Calmar) | reduces the cause (+19.45 in the window, -8.55 outside, not confirmed outside) | - | 7.b: 134-01.g1.b1.g1.d1.d2.b2.b1.b1_unbounced-sharp-fall-all-coins; 7.g: 134-01.g1.b1.g1.d1.d2.b2.b1.g1_deeper-slide-after-calm-drop, 134-01.g1.b1.g1.d1.d2.b2.b1.g2_falling-calm-unbounced-slide | 1.19 | 14.4 |
 | 134-01.g1.g1.g1_calm-sharp-fall-slide-continues | 134-01.g1.g1_calm-downtrend-failed-rebound-slide | plan | inconclusive (+1.97) | not profitable enough (failed: Calmar) | reduces the cause (+1.19 in the window, +0.95 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1_calm-slide-on-more-coins; 7.g: 134-01.g1.g1.g1.g1_falling-calm-failed-rebound-slide, 134-01.g1.g1.g1.g2_calm-two-day-slide-continues | 1.01 | 13.1 |
+| 134-01.g1.g1.g1.b1_calm-slide-on-more-coins | 134-01.g1.g1.g1_calm-sharp-fall-slide-continues | plan | inconclusive (+1.99) | not profitable enough (failed: Calmar) | reduces the cause (+1.19 in the window, +0.95 outside, confirmed outside) | - | 7.b: 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues, 134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days; 7.g: 134-01.g1.g1.g1.b1.g1_falling-calm-failed-rebound | 1.44 | 11.8 |
+| 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues | 134-01.g1.g1.g1.b1_calm-slide-on-more-coins | plan | confirmed (+2.32) | not profitable enough (failed: Calmar) | reduces the cause (+0.67 in the window, +6.31 outside, confirmed outside) | - | 7.d: 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues, 134-01.g1.g1.g1.b1.b1.d2_slide-still-running-continues, 134-01.g1.g1.g1.b1.b1.d3_quiet-coin-slide-continues; 7.g: 134-01.g1.g1.g1.b1.b1.g1_choppy-calm-deep-discount-fades, 134-01.g1.g1.g1.b1.b1.g2_calm-failed-rebound-twenty-days | 2.81 | 12.5 |
+| 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues | 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues | plan | confirmed (+2.50) | not profitable enough (failed: Calmar) | reduces the cause (+1.88 in the window, +2.87 outside, confirmed outside) | - | 7.d: 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip, 134-01.g1.g1.g1.b1.b1.d1.d2_unrecovered-fall-after-slide | 1.00 | 10.6 |
 
 ## Consumption
-25 ideas, 28.00 USD, 339.8 minutes in all.
+28 ideas, 33.25 USD, 374.6 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 5.87 | 18.0 |
-| step4_backtest | 0.00 | 255.2 |
-| step5_verdict | 5.00 | 16.9 |
-| step6_check | 0.00 | 0.7 |
+| step3_plan | 7.43 | 19.7 |
+| step4_backtest | 0.00 | 278.6 |
+| step5_verdict | 5.62 | 18.9 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.4 |
-| judge | 0.00 | 5.0 |
-| step7_7.g | 8.79 | 21.5 |
-| step7_7.d | 1.37 | 4.0 |
-| step7_7.a | 0.35 | 0.8 |
-| step7_7.b | 4.32 | 10.8 |
+| judge | 0.00 | 5.7 |
+| step7_7.g | 9.84 | 23.8 |
+| step7_7.d | 2.84 | 7.3 |
+| step7_7.a | 0.35 | 0.9 |
+| step7_7.b | 4.85 | 11.7 |
 | step7_7.e | 0.00 | 0.3 |
 | step7_7.c | 2.31 | 5.6 |
-| similarity_check | 0.00 | 0.5 |
+| similarity_check | 0.00 | 0.7 |

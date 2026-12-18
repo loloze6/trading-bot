@@ -8,6 +8,8 @@
 134-01.g1.b1.g1.d1.d2.b2_sharper-unbounced-fall-deeper-slide_1d: 0 ideas, 2 discoveries (2 explorations)
 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d: 0 ideas, 1 discoveries (2 explorations)
 134-01.g1.b1_calm-failed-rebound-more-coins_1d: 1 ideas (2 explorations)
+134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues_1d: 2 ideas (2 explorations)
+134-01.g1.g1.g1.b1_calm-slide-on-more-coins_1d: 1 ideas, 1 discoveries (2 explorations)
 134-01.g1.g1.g1_calm-sharp-fall-slide-continues_1d: 2 ideas (2 explorations)
 134-01.g1.g1_calm-downtrend-failed-rebound-slide_1d: 1 ideas (2 explorations)
 134-01.g1_calm-sharp-fall-recovery-shortfall_1d: 1 ideas (2 explorations)
