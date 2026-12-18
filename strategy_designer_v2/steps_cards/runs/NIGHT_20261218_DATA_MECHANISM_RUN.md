@@ -281,3 +281,13 @@ leaks), the dollar and the Nasdaq should be read from their vintages; their size
 - **38, Bitfinex's dollar lending rate** (`bitfinex_lending.py`, `.json`): 3,780 days from 2016-07-31, 12 missing (9 after
   Bitfinex's 2016 hack); moves with our market's funding at 0.29 (weekly level) and 0.30 (weekly changes): a related
   but distinct reading of leverage demand, live at once, 5 choose years. Usable as a market-wide series.
+
+## (d) Series 39 and 36 (01:35 to 01:45)
+- **39, CFTC positions on CME bitcoin futures:** 454 weekly reports, 2018-04-10 to 2026-12-14, no week missing. A
+  report's positions are a Tuesday's, published the Friday after: a backtest must stamp each at its publication (about
+  3.5 days after its date). Usable as a weekly market-wide reading; revision not measured.
+- **36, Upbit's won premium** (`upbit_premium.py`, `upbit_premium.json`; the won rate from FRED): 17 of 19 portfolio
+  coins listed (not LDO, LTC), from 2017-09-25 (BTC, ETH, XRP, BCH) to 2026-08 (CRV); 0 to 3 missing days, 0 days
+  without a trade. **The premium is the same on every coin** (median by year within 0.2 point across coins: 2017 about
+  3 %, 2020 about -0.5 %, 2021 about 3.3 %, 2026 0.3 %): the won market's premium, one market-wide value. The 35 to 37
+  days beyond 20 % are 2017-2018's boom (real). Usable as a market-wide series; moved to that group of the list.
