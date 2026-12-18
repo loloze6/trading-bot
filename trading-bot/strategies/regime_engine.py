@@ -57,6 +57,13 @@ class ConfigDrivenRegimeEngine:
                 cid = c_spec["id"]
                 needed = component_effective_lookback(c_spec, base_periods.get(cid, 1))
                 base_periods[cid] = max(base_periods.get(cid, 1), needed)
+        # Vetoes: a veto's transforms read the same history deque, so their minimums count as the score
+        # regimes' do. Before, a veto standardised over 90 bars on a 4-value history read 0 on every bar
+        # (night of 2026-12-18, run n1218_lending_rate_run).
+        for veto in self._veto_cfgs:
+            cid = veto["id"]
+            needed = component_effective_lookback(veto, base_periods.get(cid, 1))
+            base_periods[cid] = max(base_periods.get(cid, 1), needed)
         # At least 1: a component that needs 0 bars (BuyAndHoldStrategy) still has a
         # value to keep. With deque(maxlen=0) every value was dropped, is_ready()
         # (len >= 1) could never hold, and the strategy never became ready
