@@ -14,20 +14,21 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-08_monthly-laggard-bought-back | - | plan | no effect (+0.30) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 133-08.c1_agitated-laggard-bought-back, 133-08.c2_calm-laggard-keeps-lagging, 133-08.c3_two-month-leader-gives-back, 133-08.c4_two-month-laggard-catches-up; 7.g: 133-08.g1_choppy-weekly-lead-given-back | 1.17 | 5.6 |
 | 133-06.b1_underrun-bounce-wider-market | 133-06_one-day-underrun-bounces-back | plan | no effect (+0.88) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 133-06.b1.c1_down-day-laggard-next-day-bounce, 133-06.b1.c2_up-day-leader-carries-on, 133-06.b1.c3_choppy-agitated-laggard-bounce | 0.69 | 4.2 |
 | 133-06.b2_underrun-bounce-on-market-falls | 133-06_one-day-underrun-bounces-back | plan | inconclusive (+1.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1_next-day-underrun-bounce-falling-market, 133-06.b2.b2_agitated-underrun-next-day-bounce; 7.g: no ideas: The tested underrun bounce is too small and too uncertain to cover the cost of a trade (F1). The one pattern of size, the 20-day laggards' rebound in agitated markets (F2, F4), is the whole market's own rise rather than a move against the other coins (F3), and it rests on one year among about 150 cells examined. The other angles I looked at (other lead lengths, the market's 1-day move, weekday, regime, the book by regime) showed nothing graded beyond chance (F5, F6). | 1.24 | 6.1 |
+| 133-06.b2.b1_next-day-underrun-bounce-falling-market | 133-06.b2_underrun-bounce-on-market-falls | plan | inconclusive (+1.78) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 133-06.b2.b1.b1_underrun-bounce-more-coins, 133-06.b2.b1.b2_agitated-underrun-next-day-bounce, 133-06.b2.b1.b3_crash-day-laggard-next-day-bounce; 7.g: 133-06.b2.b1.g1_laggard-rebound-after-deep-market-fall | 1.57 | 6.9 |
 
 ## Consumption
-10 ideas, 6.94 USD, 39.4 minutes in all.
+11 ideas, 8.51 USD, 46.3 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 0.96 | 4.1 |
-| step4_backtest | 0.00 | 18.0 |
-| step5_verdict | 1.53 | 4.6 |
+| step3_plan | 1.09 | 4.9 |
+| step4_backtest | 0.00 | 20.7 |
+| step5_verdict | 1.75 | 5.2 |
 | step6_check | 0.00 | 0.6 |
 | chart_files | 0.00 | 0.2 |
-| step7_7.g | 0.91 | 2.5 |
+| step7_7.g | 1.53 | 3.8 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.b | 0.84 | 2.2 |
+| step7_7.b | 1.44 | 3.4 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.c | 2.70 | 7.1 |

@@ -2,6 +2,8 @@
 133-02_medium-lag-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-05_one-day-outrun-falls-back_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-06.b1_underrun-bounce-wider-market_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-06.b2.b1_next-day-underrun-bounce-falling-market_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-06.b2.b2_agitated-underrun-next-day-bounce_1d: not run: entry condition not met (step 5: none; step 6: none; None of step 6's measures failed, at most 2)
 133-06.b2_underrun-bounce-on-market-falls_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 133-06_one-day-underrun-bounces-back_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
 133-07_monthly-leader-rebalanced-down_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)

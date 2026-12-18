@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9843969637334833,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "position x (next-day return - coin mean daily return), summed per day, on forecast > 0 bars",
+    "value": 0.004410406574425562,
+    "statistic": {
+      "name": "t of the mean over days",
+      "value": 1.7823457811468664
+    },
+    "threshold": "confirm t >= 2 over >= 100 days with supporting check > 0; reject t <= -2 over >= 100 days"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return, top half of forecast minus bottom half",
+    "value": 0.006583912220804827,
+    "passed": true
+  },
+  "counts": {
+    "days": 1702,
+    "cases": 7038
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "Position is postRebalance_current_allocation; the coin's mean daily return is the mean of all its within-window 1-day close-to-close returns; days are UTC calendar days of the bar timestamp; the top and bottom halves are the upper and lower floor(n/2) pooled cases sorted by forecast (middle case dropped when n is odd); the situation is read from the raw components (others' average = mkt - gap/11 < 0 and gap < 0), from prices where they are missing.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.782 (not below 1), 7038 cases (30 needed)",
+    "t_in_idea_direction": 1.7823457811468664,
+    "cases": 7038
+  }
+}

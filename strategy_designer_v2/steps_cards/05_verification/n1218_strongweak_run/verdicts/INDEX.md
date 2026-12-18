@@ -2,6 +2,8 @@
 133-02_medium-lag-keeps-falling_1d: no effect (fit: adapted) [main: 0.00476941; t of the mean, cases of one day summed 0.673235; distinct days with cases 1013, cases 1516, grid bars in the regression 1044]
 133-05_one-day-outrun-falls-back_1d: no effect (fit: exact) [main: 0.000895147; t of the mean, cases of one day summed 0.717251; distinct days carrying cases 3081, cases 7799]
 133-06.b1_underrun-bounce-wider-market_1d: no effect (fit: exact) [main: 0.00160921; t of the weighted mean, cases of each day summed 0.877953; positive-forecast grid cases 7855, distinct days 1689]
+133-06.b2.b1_next-day-underrun-bounce-falling-market_1d: inconclusive (fit: exact) [main: 0.00441041; t of the mean over days 1.78235; days 1702, cases 7038]
+133-06.b2.b2_agitated-underrun-next-day-bounce_1d: no verdict: no backtest record
 133-06.b2_underrun-bounce-on-market-falls_1d: inconclusive (fit: adapted) [main: 0.00340022; t of the mean, cases of one day taken together 1.08464; cases 3482, distinct days 850]
 133-06_one-day-underrun-bounces-back_1d: inconclusive (fit: exact) [main: 0.000193975; day-clustered OLS t 1.75988; distinct days with forecast > 0 on the grid 1689, grid cases 14541, grid cases with forecast > 0 7855]
 133-07_monthly-leader-rebalanced-down_1d: no effect (fit: exact) [main: -0.00574486; t of the mean, cases of one day summed -0.813638; distinct days with short cases 478, cases across all coins 1773]

@@ -5,6 +5,7 @@
 133-05_one-day-outrun-falls-back_1d: plan (fit: exact) [LTC, ADA, XMR, INJ, GRT, DOGE, TRX, LDO, ATOM, DOT, FIL, XRP, 1d, folds A, B, C, D]
 133-06.b1_underrun-bounce-wider-market_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 133-06.b2.b1_next-day-underrun-bounce-falling-market_1d: plan (fit: exact) [LTC, ADA, XMR, INJ, GRT, DOGE, TRX, LDO, ATOM, DOT, FIL, XRP, 1d, folds A, B, C, D]
+133-06.b2.b2_agitated-underrun-next-day-bounce_1d: plan (fit: adapted) [LTC, ADA, XMR, INJ, GRT, DOGE, TRX, LDO, ATOM, DOT, FIL, XRP, 1d, folds A, B, C, D]
 133-06.b2_underrun-bounce-on-market-falls_1d: plan (fit: adapted) [LTC, ADA, XMR, INJ, GRT, DOGE, TRX, LDO, ATOM, DOT, FIL, XRP, 1d, folds A, B, C, D]
 133-06_one-day-underrun-bounces-back_1d: plan (fit: exact) [LTC, ADA, XMR, INJ, GRT, DOGE, TRX, LDO, ATOM, DOT, FIL, XRP, 1d, folds A, B, C, D]
 133-07_monthly-leader-rebalanced-down_1d: plan (fit: exact) [LTC, ADA, XMR, INJ, GRT, DOGE, TRX, LDO, ATOM, DOT, FIL, XRP, 1d, folds A, B, C, D]
