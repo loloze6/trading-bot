@@ -45,7 +45,7 @@ def one(k):
 if __name__ == "__main__":
     J.build_cache(KEYS)
     res = {}
-    with ProcessPoolExecutor(3) as ex:
+    with ProcessPoolExecutor(2) as ex:
         for k, out in ex.map(one, range(18, 32)):
             res[k] = out; print(k, flush=True)
     parts = json.loads((HERE / "stage4_parts.json").read_text())["rules"]

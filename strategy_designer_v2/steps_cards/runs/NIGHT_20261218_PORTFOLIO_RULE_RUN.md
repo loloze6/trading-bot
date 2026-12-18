@@ -282,3 +282,30 @@ points for today's rules (+30.9 to +8.3 %) and 28 for the new rule (+40.6 to +12
 final coins did as well as holding the research coins on these dates (Sharpe 0.69 against 0.62). The strategies earn
 less on coins no step chose them on: the final test's very purpose. The new rule keeps its lead in both readings
 (+9.7 points honest on the research coins, +4.1 on the final coins, at the same dates).
+
+## The designer's question 1 (06:10 UTC): where 2026's difference between the two rules comes from
+**2026 is 2 windows of the 24 judged (w31 and w32, 2026-01 to 2026-08: 8 months of about 8 years).** For each step
+k = 18..31, each rule's held strategies and weights were rebuilt (the judge's own functions) and each strategy's
+contribution to the portfolio's return in window k+1 read (`common/contribution.md`: weight x return on a coin-day /
+the coins of that day), at the rule's own one scale (`night_20261218/portfolio_rule/q1_2026_by_strategy.py`, `.json`;
+WITHOUT the 10). Sums of daily contributions, in points of return; 2022-25 as the control.
+| | today's rules | the new rule | today's + equal risk only |
+|---|---|---|---|
+| 2026: all held strategies | **+2.2** | **-3.5** | -1.0 |
+| 2026: strategies held by both rules | +0.6 | **-5.2** | |
+| 2026: strategies held by one rule only | +1.5 | +1.7 | |
+| 2026: the Calmar-only strategies (the new admission) | | -0.2 | |
+| 2026: losing strategies (of those held); the worst 3's share of the losses | 7; 86 % | 15; 53 % | 6; 90 % |
+| 2022-25 (control): all held / held by both / one rule only | +97.7 / +60.1 / +37.7 | +146.4 / +82.0 / +64.4 | +103.9 |
+**The strategies that carry 2026's loss** (new rule, points): 074-01.b1.d2 (the short "run-break fade") -3.9 (today's
+-2.0), 031-01.g1.g1.g2 (volatile weekends) -3.1 (-2.4), 011-01's Calmar-only weekend version -1.9, 031-01.g1 (weekly
+gains into Saturday) -1.9 (-1.6), 017-01.g2 -1.8; the winners 122-02.d1 +2.5, 031-01.g1.d3 +2.3.
+**Reading.** The difference is **the weights, not the admission nor the set**: the strategies only one rule holds
+cancel out in 2026 (+1.5 against +1.7), the Calmar-only strategies add -0.2, and the strategies both rules hold turn
+from +0.6 to -5.2. Equal risk contribution gives the quiet strategies more money and the portfolio a larger scale to
+reach the same 20 % fall (x 7.8 against x 2.9); the short 074-01.b1.d2 holds 12 % of the money against 9 to 10 % under
+today's, and the weekend 031-01 books keep their share at the larger scale; in 2026 they lost. Today's rules with
+equal risk alone show the same turn (+2.2 to -1.0). It is spread (15 losers; the worst 3 are half the losses), not one
+strategy. In the control years the same mechanism is the gain (+82.0 against +60.1 on the shared strategies). **It is
+the price of equal risk on a stretch where the quiet strategies and the short lose together;** 2 windows cannot tell
+whether that is a change or a draw.
