@@ -306,3 +306,35 @@ copied, a 1-day `paper` with its replay proof, then the run again (`03_operation
 (option B):** the live file stays; `test_portfolio_book`'s two tests, `test_judge`'s frame test and `test_part_sizing`'s
 two tests are rewritten to compare with the record the live file was made on (the old record, no longer in the
 repository's files: they would test nothing against today's records), or marked as known differences.
+
+## Finding for the operator (the designer's question, 02:02): the engine's `git status` per window (a proposed topic)
+Measured 2026-12-18 02:05 UTC, this container, the three record jobs of task 6 running (load 50 to 78 on 4 cores, as
+in a night of runs); harness `coins_rules/git_cost_harness.py` (runs `run_protocol.py` in one process, the git call timed
+or replaced by its value read once; no code changed).
+1. **Where:** `trading-bot/reporting/run_artifact.py`, `_get_git_sha()`: `git rev-parse HEAD` (the commit) and `git
+   status --porcelain --untracked-files=no` (the "-dirty" mark when a tracked file differs), for each window's
+   `manifest.json` (`git_sha`), called by `core/backtester.py` once per `run_backtest` call: **one `git status` per
+   window**, in every engine process (a record runs its coins in parallel, one process each).
+2. **Its time:** `rev-parse` 0.009 s; `status` **4.2 to 5.8 s** (4.25 s alone; it reads the 425 MB index of 1.75
+   million tracked files). One coin, the same windows, with git and with it read once:
+   | Plan | Windows | With git | Git read once | Git's share |
+   |---|---|---|---|---|
+   | daily (001-01.a1.c1, BTC, w27 to w30) | 4 | 23.7 s | 4.9 s | **78 %** (4.6 s a window against 1.2 s of backtest) |
+   | hourly (018-05.b1, BTC, w27, w28) | 2 | 23.6 s | 15.3 s | **36 %** (4.2 s a window against 7.6 s) |
+   A research run backtests mostly daily plans (12 coins, up to 32 windows each): most of step 4's time is this call,
+   and step 4 was about two thirds of the night before's runs' time.
+3. **The simplest standard fix:** read the commit and the dirty mark **once per process** (cache `_get_git_sha`'s
+   value) or once per run (the wrapper reads it and passes it on). **What it changes in the manifest: nothing**, when
+   the tree does not change during the run; the proof here: the files of both modes are the same, run ids, times and
+   the Excel file (a zip that stamps its own time) aside, daily and hourly. A tree changed during a run would be
+   stamped with its state at the run's start: the stamp then names the code the run started with (arguably more right).
+   **Expected gain:** for daily windows about 4 s of each 5 to 6 s, so step 4 roughly 3 to 4 times faster on a daily
+   research run; for hourly about a third. Shared code (`trading-bot/`): the operator's go, a rerun on fixed inputs
+   compared file by file.
+4. **The real cause is the index's size:** 1.67 million of the 1.75 million tracked files are step 4's window folders
+   (`04_backtest/`, 96 %); git reads and checks the whole index on every `status`. Options (not tonight): (a) stop
+   tracking the window folders, keep each record's summaries (`run.md`, chart files), as the repository's own rule says
+   ("records stay small: only the summaries of a run are committed"): the index shrinks 25-fold, every git command
+   speeds up; (b) a sparse checkout or sparse index of `04_backtest/` (the files stay in history, not in the work tree);
+   (c) the fix of 3 alone (the engine stops paying; every other git command stays slow). (a) needs a decision on where
+   the window files live (git history keeps them).
