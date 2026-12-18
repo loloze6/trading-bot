@@ -17,3 +17,10 @@ One block per idea that needs components the catalogue does not have.
 
 ## 133-02.g1_small-trade-moves-keep-going_1d
 - Component: ShrinkWeightedMoveComponent: (close[t] / close[t-3] − 1) x max(0, 1 − size(3) / size(30)), where size(n) = sum of `volume` / sum of `trade_count` over the last n rows (bar t included), from the close, volume and the `trade_count` feed. It is signed like the three-day move, is 0 when trade size is at or above its norm, and grows with both the move and the shrink. | measures: comparison
+
+## 133-02.g2.g2.g1_trade-count-burst-move-continues_1d
+- Component: TradeCountWindowRatio: sum of `trade_count` over bars t-2..t divided by (3 x the mean of `trade_count` over the 30 bars before them, t-32..t-3), minus 1; read from the `trade_count` feed; 0 at the usual count, and it grows as the three-day count rises above its norm | measures: situation
+- Component: TradeCountJumpSignedMove: (close[t]/close[t-3] - 1) divided by the mean absolute three-day return over the last 30 bars, times max(0, TradeCountWindowRatio); read from closes and `trade_count`; signed like the three-day move, 0 when the count is not above its norm, and its size grows with both the move and the jump | measures: comparison
+
+## 133-02.g2.g2.g2_crowd-rise-keeps-rising_1d
+- Component: ThreeDayTradeCountRatio: sum of trade_count over bars t-2..t divided by 3 x mean(trade_count over the 30 bars before them), minus 1 (a `short_period` setting on `TradeCountRatioComponent`). It reads the `trade_count` feed only, is 0 at the norm, and grows continuously as the three-day count rises above it | measures: situation

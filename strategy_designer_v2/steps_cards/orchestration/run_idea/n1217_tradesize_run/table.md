@@ -14,23 +14,28 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-02.g2_crowd-burst-move-continues | 133-02_sustained-large-trades-extend-move | plan | confirmed (+2.08) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 133-02.g2.d1_crowd-up-burst-keeps-rising, 133-02.g2.d2_crowd-up-burst-in-uptrend; 7.g: 133-02.g2.g1_rising-crowd-burst-rise-continues, 133-02.g2.g2_small-trade-rise-continues | 1.39 | 15.0 |
 | 133-02.g2.d1_crowd-up-burst-keeps-rising | 133-02.g2_crowd-burst-move-continues | plan | confirmed (+2.89) | profitable enough | not judged: the run serves no need | - | - | 0.30 | 37.2 |
 | 133-02.g2.d2_crowd-up-burst-in-uptrend | 133-02.g2_crowd-burst-move-continues | plan | confirmed (+2.49) | profitable enough | not judged: the run serves no need | - | 7.g: 133-02.g2.d2.g1_quiet-small-trade-rise-fades, 133-02.g2.d2.g2_agitated-sharp-fall-next-day-rebound | 0.96 | 39.8 |
+| 133-02.g2.g1_rising-crowd-burst-rise-continues | 133-02.g2_crowd-burst-move-continues | plan | confirmed (+2.49) | profitable enough | not judged: the run serves no need | - | 7.g: no ideas: The backtest record passed to this step was empty (0 coins, 0 windows, no columns), so no pattern could be measured on any angle. No idea can rest on a finding. The exploration should be rerun once the record's bars, days and trades are loaded. | 0.88 | 36.3 |
+| 133-02.g2.g2_small-trade-rise-continues | 133-02.g2_crowd-burst-move-continues | plan | no effect (+0.31) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.c: 133-02.g2.g2.c1_trade-count-burst-moves-continue, 133-02.g2.g2.c2_trade-burst-continuation-rising, 133-02.g2.g2.c3_small-trade-moves-keep-going, 133-02.g2.g2.c4_small-trade-rise-in-uptrends; 7.g: 133-02.g2.g2.g1_trade-count-burst-move-continues, 133-02.g2.g2.g2_crowd-rise-keeps-rising | 2.56 | 12.6 |
+| 133-02.g2.g2.g1_trade-count-burst-move-continues | 133-02.g2.g2_small-trade-rise-continues | missing-components | - | - | - | - | - | 0.08 | 0.3 |
+| 133-02.g2.g2.g2_crowd-rise-keeps-rising | 133-02.g2.g2_small-trade-rise-continues | missing-components | - | - | - | - | - | 0.09 | 0.3 |
+| 133-02.g2.d2.g1_quiet-small-trade-rise-fades | 133-02.g2.d2_crowd-up-burst-in-uptrend | plan | mismatch | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.g: 133-02.g2.d2.g1.g1_crowd-burst-move-continues, 133-02.g2.d2.g1.g2_trade-count-surge-continuation | 0.78 | 11.9 |
 
 ## Consumption
-10 ideas, 6.69 USD, 121.9 minutes in all.
+15 ideas, 11.07 USD, 183.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.41 | 5.4 |
-| step4_backtest | 0.00 | 52.3 |
-| step5_verdict | 0.98 | 3.2 |
-| step6_check | 0.00 | 0.2 |
-| chart_files | 0.00 | 0.1 |
-| step7_7.g | 1.73 | 4.3 |
+| step3_plan | 4.24 | 8.1 |
+| step4_backtest | 0.00 | 80.8 |
+| step5_verdict | 1.63 | 5.4 |
+| step6_check | 0.00 | 0.4 |
+| chart_files | 0.00 | 0.2 |
+| step7_7.g | 3.05 | 7.5 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
-| step7_7.d | 0.56 | 1.1 |
+| step7_7.d | 0.56 | 1.2 |
 | step7_7.b | 0.00 | 0.1 |
-| step7_7.c | 1.00 | 2.5 |
-| similarity_check | 0.00 | 0.4 |
-| common_record | 0.00 | 44.6 |
-| portfolio_update | 0.00 | 7.6 |
+| step7_7.c | 1.59 | 3.8 |
+| similarity_check | 0.00 | 0.5 |
+| common_record | 0.00 | 64.1 |
+| portfolio_update | 0.00 | 11.2 |
