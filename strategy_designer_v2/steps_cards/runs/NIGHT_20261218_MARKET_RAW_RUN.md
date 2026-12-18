@@ -387,3 +387,13 @@ candles (P1), with no coin fetched beyond the portfolio's. Two failures, neither
 last bar (pre-existing, plain v8 too) and P3 with the two added strategies (plain v8 passes it). P3 is the account's
 return against the records' arithmetic before costs: its after-costs gap is small; the before-costs one grows with
 the cost the proof adds back per trade, and the 1h fixture trades almost every hour.
+
+### One branch or two (the designer's question, 05:50)
+Session C's `night20261218-data-on-market-raw` (head `0f7ca49dd09` at 05:52) carries every commit of this branch
+but the last (`f97d28d80c5`: D7's two older tests, which C fixed there with the same hunks) plus C's 69 commits.
+**Recommended: the operator approves item by item (the table above), and merges from C's one branch** once C's proofs
+at its head pass (the bot's suite counted at its head; the v8 reruns; my items' proofs hold there for my code paths,
+but `data_manager.py` and `feed_registry.py` carry both lines: the funding feed's rule changed on C's line, so a
+funding-reading run differs there by C's D2/D5, not by mine). Two items can be taken alone from this branch if the
+operator wants them before the rest: **G** (commit `51805165580`, the commit mark once per process) and **E'** (the
+batched join, inside `a32f3d6902c`, not separable without a cherry-pick of part of a commit: I would take it with A').
