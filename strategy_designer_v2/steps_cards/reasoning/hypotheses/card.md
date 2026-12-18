@@ -1,5 +1,7 @@
 # Step card: hypotheses (the reasoning layer's step 2; built 2026-12-13 on the decided design)
 
+**Replaced by today's chain (facts → why → need → direction → check; the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how"); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 (Sections of `../../HOW_WE_DESIGN_A_CARD.md`. The definition is `../../common/hypothesis.md`, the decided part (above
 "Read by the code until the rebuild"); this card applies it and adds no rule of its own. Variants compared: none yet,
 one model; said, not skipped.)

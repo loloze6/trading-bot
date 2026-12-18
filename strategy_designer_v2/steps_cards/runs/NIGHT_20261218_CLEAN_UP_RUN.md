@@ -1,7 +1,7 @@
 # Night of 2026-12-18, session F: the clean-up (documentation as-is, structure, names)
 
 ## State (updated at each stage)
-2026-12-18 00:15 UTC. Branch `night20261218-clean-up` from the working branch `ccr-6624e33e-aakrpv` at `1ba472b8d50`.
+2026-12-17 23:53 UTC. Branch `night20261218-clean-up` from the working branch `ccr-6624e33e-aakrpv` at `1ba472b8d50`.
 Done: the tests' baseline (652 passed, 5 known failures, 2 skipped); stage 1 (the picture) and stage 2 (the list) written
 and pushed; the list's counts reported to "@parent". Next: stage 3 in order: (a) documentation (a1-a4, a6-a8, a10, a11),
 (a9) CLAUDE.md as a proposal, (b0+b1+b2) the ties moved then the earlier designs' code removed, (b3), (c6); the tests
@@ -31,7 +31,7 @@ Limits: no move or rename under `trading-bot/`, `orchestration/{combine,select_n
 `components/`, `common/data_available.md`, `01_brief`, `02_ideation`, `03_test_plan` or the steps' prompts tonight
 (other sessions change them); no run record or result deleted; nothing in `archive/`; no change of behaviour.
 
-## Stage 1. The picture (measured 2026-12-17, 23:36 to 00:00 UTC)
+## Stage 1. The picture (measured 2026-12-17, 23:36 to 23:52 UTC)
 How it was measured: every tracked `.py` of `steps_cards/` outside the runs' folders (477 files) parsed for its imports,
 its `sys.path` folders and the helper paths it names (who calls whom); every folder's layout listed; every card of
 `reasoning/`, `orchestration/`, `components/`, `run_viewer/`, the steps, `common/`, `topics/`, `runs/INDEX.md`, the
@@ -169,8 +169,8 @@ their merges conflict. Every row changes words, names or places, never what a ru
 ### Found, not touched (faults in rules or code; for the operator or the session that owns them)
 | # | What | Evidence |
 |---|---|---|
-| f1 | **a run is judged only when started with `run_brief --need C`; the direction's command and the research loop's conductor never pass it** (sent to "@parent" at 23:55) | `direction.py:112-115`; `conductor.py:261-262`; `in_run.run_need` |
-| f2 | the judge's outside falls fall back silently to v8 when `need.json`'s portfolio path does not resolve (v14, v21, v24 store relative paths; v8coins an absolute `/home/user/...` path) | `check.py:82` |
+| f1 | a run is judged only when started with `run_brief --need C`; the direction's command and the research loop's conductor did not pass it (sent to "@parent" at 23:49). **The direction's command fixed by the designer, `46f20845dbc` (merged here).** The conductor: not a fault (the designer): its runs target a box by the older direction; the open wiring of the reasoning layer into the loop | `conductor.py:261-262`; `in_run.run_need` |
+| f2 | the judge's outside falls fell back silently to v8 when `need.json`'s portfolio path did not resolve. **Fixed by the designer, `46f20845dbc`** (the path resolved from the cards' folder or the root, else refused) | `check.py` `portfolio_file` |
 | f3 | the direction's per-part requirements (signals, holding periods) are checked by nothing: the judge reads `need.json` and `chain.json`, never `direction.json` | `check.py:109-165` |
 | f4 | `run_brief`'s docstring and `--data-use` help say 8 research coins; the code draws 12 | `run_brief.py:140,169`; `coins.py:26` |
 | f5 | `loop.jsonl` logs score, record, line and generation, not the group and the w that decided the pick | `loop.py:318` |
@@ -183,13 +183,15 @@ their merges conflict. Every row changes words, names or places, never what a ru
 | f13 | `07_common/helper/analyse.py:209` takes the coins a `same-idea-on:` block may name from the text of `data_available.md`, which names 19 coins: lines 7.a and 7.b cannot propose the 29 other coins with data | `analyse.py:209` |
 | f14 | `07d_not_profitable/helper/line.yaml`: "at most 2 of step 6's 6 measures" (5) | |
 | f15 | `common/engine_changes.md` has no line after 2026-11-20; topic 62 (2026-12-04) changed the warm-up the wrapper loads; not verified whether results changed | `data_use.md:55,101` |
+| f16 | is the bot trading live? `topics/NEXT_STEPS.md` says "v8, now live" and "first live order 2026-12-09", the night's need speaks of "the live trading", but `live_preparation/06_live.md` (status 2026-12-08) says "Nothing built", no real order sent; CLAUDE.md's proposal (a9) takes the first: the operator to confirm | the files named |
+| f17 | `topics/NEXT_STEPS.md`: T67's "measured, allocation steps: no gain" has no record on this branch; T65 (the 24 coins' history against the 962-day warm-up) not recorded | NEXT_STEPS |
 | f12 | every `campaign.json` names `/home/user/venv/bin/python`, absent in a fresh container | `research_loop/*_campaign/campaign.json` |
 
 ## Journal (UTC)
 - 23:40 started; read CLAUDE.md, HOW_WE_DESIGN_A_CARD.md, the night's plan, the brief. A pinned venv built in the
   session's scratch folder (`trading-bot/requirements.txt`, pandas 2.3.3).
-- 23:55 note to "@parent": runs are judged only with `--need`, which the direction's command and the conductor never pass (f1), and f2.
-- 00:15 stage 2 written: (a) 13 rows, (b) 5, (c) 6, (d) 6 conventions, (e) 6, found 15; reported to "@parent".
+- 23:49 note to "@parent": runs are judged only with `--need`, which the direction's command and the conductor never pass (f1), and f2.
+- 23:53 stage 2 written: (a) 13 rows, (b) 5, (c) 6, (d) 6 conventions, (e) 6, found 15; reported to "@parent".
 - 23:46 **the cards' tests before any change** (`pytest -q strategy_designer_v2/steps_cards -n 4`, 8 min 21 s):
   **652 passed, 5 failed, 2 skipped**. The 5 failures are the known v8 reference numbers
   (`common/test_portfolio_book.py` x2, `reasoning/judge/helper/test_judge.py` x1, `reasoning/replay/helper/test_part_sizing.py` x2;

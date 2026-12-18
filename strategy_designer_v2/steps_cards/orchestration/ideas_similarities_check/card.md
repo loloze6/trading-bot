@@ -49,7 +49,7 @@ books that make money on the same bars are one bet taken twice.
 **The new book's returns set against a held book's (a paying book, or one of the portfolio's), period by period, on the comparison timeframe and the window
 in common, read on the same period, the period before and the period after; the definitions are in `common/measures.md`
 ("A paying book, and what it shares with the books we have").**
-- **It records; it decides nothing.** No threshold, no gate: the numbers are reported; the operator reads them (who else reads them is open: topic 41).
+- **It records; it decides nothing.** No threshold, no gate: the numbers are reported; the operator reads them; `select_next` reads `nearest_held` (the parent's difference), lines 7.e and 7.g read the regime map.
 - **It compares a book with the held books** (`../../common/measures.md`, "The held books"): the paying books and,
   since 2026-11-24 (operator, P9), the portfolio's books. The question is whether we already hold this profit: night 6
   re-found the portfolio's own effects in 8 of its 10 families, most of them confirmed books that do not pay alone, which
@@ -98,13 +98,14 @@ orchestration/ideas_similarities_check/
     book_returns.py            a record's bar returns, per window (the definition in common/measures.md)
     test_ideas_similarities_check.py       its tests, on books whose answer is known by construction (no backtest, no model call)
   register/
-    INDEX.md                   one line per paying book: run, id, bar size, coins, engine (git sha), made on
+    INDEX.md                   one line per paying or confirmed book: id, kind, run, bar size, coins, engine (git sha), made on
     books.json                 the same, for code
     held.json                  the portfolio's books (keys), with where they come from: with the paying books, the held books
     returns/<run>__<id>.csv.gz one book's bar returns: window, period start (UTC), return; and holding's return
     comparisons/<run>__<id>.json and .md   its comparison with every other book and with holding
     COMPARISONS.md             one line per book: its nearest relative, share explained, who leads, what is left (t)
     REGIME_MAP.md             the regime map (common/regime.md): per regime, the paying books specialised in it
+    MATRIX.md, matrix.csv      the similarity matrix of the paying books (Output above)
 ```
 **Every book's returns are kept with the register, in git, from the day the book enters it** (operator, 2026-12-02,
 option A; `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). In business words: a book's returns are what the register
@@ -127,20 +128,23 @@ only when missing (a book entered before the rule, on a machine that has its bar
 - **The operator** (or the designer, on the operator's go), with `--all`, to compare every book again (after the
   register is first filled, or a book is rerun); it first makes the books that are no longer books of the register
   leave (above), and removes any comparison or returns file of a key that is no book (the register holds its books'
-  files only; 6 comparisons were left so by books that left before that rule, `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`).
+  files only; 6 comparisons were left so by books that left before that rule, `../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`);
+  then it fills each book's missing side from its record.
 
 ## How to call it
 ```
 VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py RECORD --run NAME_run      # one book
 VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_check.py --all                       # every book again
 ```
+- `--no-compare` (with RECORD): adds the book to the register without comparing it.
 - The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 
 ## When something fails
 - **The record is not a book of the register** (no confirmed verdict, or a result of another regime than the one in
   force): refused (exit 1, its message).
-- **A window's bars are missing** (kept local only, not on this machine): refused with the message "bars not found:
-  rerun step 4 on the plan"; nothing is written.
+- **A window's bars are missing** (kept local only, not on this machine): the returns are read from the record's
+  committed `chart_bars.csv.gz`; with neither, refused with the message "bars not found (nor a chart file): rerun step 4
+  on the plan"; nothing is written.
 - **A pair with under one year in common:** written as "not comparable", not left out.
 
 ## Checks in code
@@ -150,7 +154,7 @@ VENV_PYTHON orchestration/ideas_similarities_check/helper/ideas_similarities_che
 - Each comparison's three readings use the same periods' lagged pairs only (no period across a window gap).
 
 ## Visibility
-- The register's files above, committed. (A journal line in `run_idea` comes with its call, if decided: topic 41.)
+- The register's files above, committed. `run_idea` writes a journal line `similarity_check` for each call.
 
 ## The AI
 None: code only. Cost: 0 USD; seconds per book.

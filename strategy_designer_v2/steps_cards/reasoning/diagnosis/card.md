@@ -1,5 +1,7 @@
 # Step card: diagnosis (the reasoning layer, notion D; topic 72)
 
+**Replaced by today's chain (facts → why → need → direction → check; the operator, 2026-12-15, topic 72: "the layer's order: fact, why, need, how"); nothing in today's chain calls it; `../facts/` replaces it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 **Reframed 2026-12-10 (the operator's R1-R4; `../cycle/validation/r4_frame.md`).** The question of the hypotheses is
 the standard one, **"How can we build a stronger portfolio?"**, asked of the diagnosis set's facts, never "why has it
 weakened since a date". The prompt (`helper/system_prompt.md`) asks for hypotheses on **where new strategies could make

@@ -1,4 +1,4 @@
-# research_loop: runs, merges and the direction following one another by themselves (designed 2026-12-02; not launched)
+# research_loop: runs, merges and the direction following one another by themselves (designed 2026-12-02; launched: 4 campaigns)
 
 (Function card, `../../HOW_WE_DESIGN_A_CARD.md`. No model call of its own, so no prompt or model sections; like `loop`
 it has what a step card has not: its turn (the tick), its rules, failures, where its state lives. Its design and the
@@ -142,7 +142,7 @@ orchestration/research_loop/
   helper/conductor.py, test_conductor.py
   <name>_campaign/
     campaign.json                the launch parameters, the start's version and strategies (written once)
-    journal.jsonl                one line per action: start, tick, launch, launched, approve, merge, merged, failed, pause, stop, report, resume
+    journal.jsonl                one line per action: start, tick, launch, launched, approve, merge, merged, failed, pause, stop, reported, resume
     done/<run>.json              a loop run's done mark (written on the run's branch; arrives with its merge)
     restarts/<run>.jsonl         a loop run's restarts, one line each: its finished ideas, a stall or not (the run's branch)
 ```
@@ -228,7 +228,7 @@ holds its slot (rule 9) and `status` shows its last commit.
    register (operator's option A, 2026-12-02): 417 of 417 books, 114.7 MB; the 24 hourly books that had no record
    left were rerun once at their records' own commits (each record given back, 3,618 windows). In a fresh clone of
    `register-returns-in-git`, `--all` runs to the end (417 books, 30 min) and `night_merge` runs
-   (`../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). Met once that branch is merged.
+   (`../../runs/REGISTER_RETURNS_IN_GIT_RUN.md`). Met on the working branch: 470 returns files for 470 books (2026-12-18).
 3. The pinned venv: each session builds it from `trading-bot/requirements.txt` (the prompts' first line; a few minutes).
 4. The working branch is the conductor's: no loop runs on it by hand while the campaign runs, and nothing is merged into
    it but by the conductor: a finished run, or a branch the operator approved (rule 11). Merging it into master stays
@@ -300,11 +300,16 @@ The operator: the campaign's reading after a first round; the stop's report. The
   `portfolio_analysis`).
 - **A run whose session died** holds its slot (rule 9): an automatic rule (a time without a commit) is not built. A
   run whose session lives but whose loop makes no progress stops itself (rule 13, 2026-12-04).
+- Open (found 2026-12-18, not decided): the session prompt starts `run_brief` without `--need` (`conductor.py`,
+  step 4 of the prompt), so no loop run serves a need and the judge (`../../reasoning/check/helper/in_run.py`) judges
+  none of its ideas.
 
 ## Done when
 The cards' tests pass on the pinned venv; the dry campaign's journal equals the expected one; `--target-box auto` on
 v8 gives the box it gave before when no box has failed tries, and its box with today's counts is recorded.
-Status: built 2026-12-02, **not launched** (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`).
+Status: built 2026-12-02 (`../../runs/RESEARCH_LOOP_BUILD_RUN.md`); on 2026-12-18, 4 campaigns have run, each stopped
+(their `journal.jsonl`): `night20261203_campaign` (4 runs launched, 4 merged), `loop20261203_campaign` (none launched),
+`loop20261203b_campaign` (10 launched, 15 merges, 5 of them approved branches), `loop20261206_campaign` (4 launched, 4 merged).
 
 ## What this function does not do
 It does not start a session, merge a branch, create the scheduled task, change the cloud environment, run the final

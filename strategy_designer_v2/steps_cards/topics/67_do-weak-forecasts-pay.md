@@ -2,7 +2,7 @@
 
 Status: **dispatched 2026-12-07** to its own session (the operator: "Note it is not really about weak forecast paying or
 not, but forecast range analysis and comparison of transitional entry VS allocation steps"); parked before
-("mark it and extend it with the observation we can do on portfolio JSON and forecasts analyzer")  
+("mark it and extend it with the observation we can do on portfolio JSON and forecasts analyzer"); no result of that session on this branch (no run record, no `67_review/`)  
 Where: the strategies' forecasts and the portfolio's sizing (`../common/sizing.md`, topic 66)  
 Opened: 2026-12-07, by the operator, from the rounding measure of topic 66 (`../runs/f5_sizing/rounding.json`)
 

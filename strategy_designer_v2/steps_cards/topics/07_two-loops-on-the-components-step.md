@@ -1,6 +1,6 @@
 # Topic 07: Two loops calling the components step at the same time
 
-Status: open  
+Status: overtaken (since 2026-12-03): loops run in parallel, each on its own branch (`orchestration/research_loop/`, 8 slots in `loop20261203b_campaign/campaign.json`), and `night_merge` merges the components file class by class (`orchestration/night_merge/card.md`); left: two loops on one working tree (no lock built)  
 Where: research: components  
 Opened: 2026-11-19 (night 1h)
 

@@ -71,7 +71,8 @@ The steps' files, per period P (unseen_2016_2017, unseen_2026, and unseen_coins 
 ## Who calls it, and when
 - **`run_idea`, on its own**, after step 7, for an idea step 5 confirmed and step 6 found profitable enough (the rule is
   steps 5 and 6's result files, not a judgment). After step 7 so that no line can read its files. So `loop` and
-  `run_brief`, which call `run_idea`, get it for every such idea.
+  `run_brief`, which call `run_idea`, get it for every such idea, except in a run in the new data use
+  (`data_use.json` version 2, `run_brief --data-use 2`, every conductor run): there step 9's common record replaces it.
 - **The operator**, on any idea with an in-sample verdict (for example the ideas of runs made before this function).
 
 ## How to call it
@@ -140,9 +141,9 @@ Code: the holds rule. The operator: what to do with an idea that holds or does n
 ## Done when
 Through `run_idea` on the fixed input, the function's files are identical to the hand run's, the row and the index
 say what the steps' files say, and a second call makes no step call.
-Status: **met** (`validation/reading.md`): 72 engine files, both verdicts and both checks identical; 3 tests of its
-own logic.
-`--coins` (2026-11-25): 2 more tests (the unseen coins, and their entry beside the periods: kept by a call on the
+Status: **met** (`validation/reading.md`): 72 engine files, both verdicts and both checks identical; 6 tests of its
+own logic (2026-12-18), the `--coins` ones included.
+`--coins` (2026-11-25): its tests (the unseen coins, and their entry beside the periods: kept by a call on the
 dates, a second call makes no step call); step 4 with `--coins` has its own test; step 4 without it gives the same
 files as before (`runs/UNSEEN_COINS_RUN.md`). Its first run: `runs/UNSEEN_COINS_RUN.md`.
 

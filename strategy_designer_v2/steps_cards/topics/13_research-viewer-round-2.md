@@ -1,6 +1,6 @@
 # Topic 13: Research viewer, round 2
 
-Status: open  
+Status: open: the viewer exists (`run_viewer/`) but is out of date: `runs.html` shows 33 runs, `current_state.md` was measured 2026-11-17 on 11 runs; left: round 2 (improvements, hosting, access from the phone) and bringing it up to date  
 Where: visualizer session  
 Opened: 2026-11-18 (operator's next topics)
 

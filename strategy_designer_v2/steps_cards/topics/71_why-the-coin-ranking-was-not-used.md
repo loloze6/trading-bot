@@ -1,6 +1,6 @@
 # Topic 71: why the coin ranking was not used, and what to do with it
 
-Status: parked (the operator, 2026-12-08), to reopen after the live start  
+Status: parked (the operator, 2026-12-08), to reopen after the live start; the live start is not settled: `live_preparation/06_live.md` (2026-12-08) says no real order sent, `NEXT_STEPS.md` says first live order 2026-12-09  
 Where: the coin ranking (topic 69; `live_preparation/coin_choice.md`, its helper `live_preparation/coin_choice/helper/ranking.py`); the live list (next steps F4)  
 Opened: 2026-12-08, by the operator: "We have created a currency ranking. We don't use it because of profit while it
 should have selected the ones with optimized cost, so that should have added better profit, no? ... Either the ranking

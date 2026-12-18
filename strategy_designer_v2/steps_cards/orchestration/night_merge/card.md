@@ -19,7 +19,7 @@ The names of the night's branches, in the order to merge; the working branch che
 ## Output
 One merge commit per branch on the working branch (or the merge stopped, with what stopped it); the similarity
 register rebuilt over every book, in its own commit; then the portfolio update (`../combine/helper/update.py`,
-`common/data_use.md` step 10: a new version, in its own commit, only when the list of candidates changed); the brief numbers used twice; both test suites' results. Nothing
+`common/data_use.md` step 10: a new version and its analysis, in their own commit, only when the list of candidates, the rules in force or a candidate's common record changed); the brief numbers used twice; both test suites' results. Nothing
 is pushed.
 
 ## What a merged night is
@@ -130,7 +130,8 @@ class once.
 
 ## Storage and naming
 Nothing of its own: git's merge commits ("Merge night branch <name> (night_merge: <n> conflicts resolved by rule)") and
-the register's rebuild commit. What it prints is the morning's record (the reading quotes it).
+the register's rebuild commit, then the portfolio version's commit ("Portfolio version built after the night merges
+(combine/update.py), and its analysis") when one was built. What it prints is the morning's record (the reading quotes it).
 
 ## How to call it
 ```
@@ -167,7 +168,7 @@ Two defects of the script found by the replay and fixed before it passed: the re
 first stopped the merge) and the catalogue's count placeholder.
 
 ## Done when
-Its tests pass (`helper/test_night_merge.py`, 15 with rule 8's, 2026-12-04) and the night 6 replay gives the hand-repaired files apart from the
+Its tests pass (`helper/test_night_merge.py`, 21 on 2026-12-18) and the night 6 replay gives the hand-repaired files apart from the
 differences named above. Status: met 2026-11-25.
 
 ## What this function does not do

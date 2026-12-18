@@ -6,6 +6,8 @@ back (`TEMPLATE.md`). The title is each file's own first line. Kinds: **night** 
 question answered from records or by the backtest), **build record** (what a build changed and its proof),
 **handover** (the state passed to a new designer session). A new file adds its line here.
 
+Working files kept outside `runs/`: those of 22 records in `../topics/57_review/` (folders `a2`, `b15` to `b19`, `b21`, `regime`, `regime_retest`, `short_ideas`, `weak_years`; each record names its folder), and COMBINE_TEST_RUN's in `../topics/08_review/`.
+
 | Kind | File | Its title |
 |---|---|---|
 | measure | `A17_RUN.md` | A17 (2026-11-29): is a strategy a candidate by what it does on the common data? (written before the measure) |
@@ -86,12 +88,12 @@ question answered from records or by the backtest), **build record** (what a bui
 | measure | `PORTFOLIO_RULES_QUICK_RUN.md` | Quick calculation (2026-12-01): the portfolio on one generation of strategies (the 97 naming no market + the replay's 25), rule 3 dropped, rule 4 on the shared box's days at bars 0.5 to 0.8; the 25 alone; nothing published |
 | run | `OLD_STATE_MARK_RUN.md` | OLD_STATE_MARK (2026-12-02): the 479 plans made under the old state carry `regime-method: old-state` in their header; nothing moved; tests and v7 unchanged |
 | measure | `BOX_RULES_TIME_TEST_RUN.md` | Box rules across time (2026-12-02): option A (earns in every box) read on 2016-2021 still helps on 2022+ (+40.4 % against +28.9 % at a 20 % fall, 10 of 14 windows); option B (trade only in earning boxes) fails (3 of 14) |
-| build | `COMBINE_RULES_ADMISSION_WEIGHTS_RUN.md` | COMBINE_RULES_ADMISSION_WEIGHTS (2026-12-02): rule 2 on the common record's step 5 and per box, rule 5 with a risk factor read on the past; v8 measured in memory, not published (written before the proofs) |
-| build | `COMBINE_RULES_BUILD_RUN.md` | COMBINE_RULES_BUILD (2026-12-01): the portfolio's rule 3 dropped, rule 4 on the days of the shared boxes at a provisional 0.6, and its proofs (written before the proofs) |
-| build | `REGISTER_ONE_GENERATION_RUN.md` | REGISTER_ONE_GENERATION (2026-12-01): the register reads one generation of strategies, by rule (written before the rebuild) |
-| build | `REGIME_CONTRACT_RUN.md` | REGIME_CONTRACT (2026-11-30): the regime declared once, computed once in the record, read everywhere (written before the proofs) |
-| build | `A18_BUILD_RUN.md` | A18_BUILD (2026-11-30): step 6 judges a strategy on the days of its regime, and its proofs (written before the proofs) |
-| build | `B23_BUILD_RUN.md` | B23 built (2026-11-29): the regime in the workflow, and its proofs (written before the proofs) |
+| build record | `COMBINE_RULES_ADMISSION_WEIGHTS_RUN.md` | COMBINE_RULES_ADMISSION_WEIGHTS (2026-12-02): rule 2 on the common record's step 5 and per box, rule 5 with a risk factor read on the past; v8 measured in memory, not published (written before the proofs) |
+| build record | `COMBINE_RULES_BUILD_RUN.md` | COMBINE_RULES_BUILD (2026-12-01): the portfolio's rule 3 dropped, rule 4 on the days of the shared boxes at a provisional 0.6, and its proofs (written before the proofs) |
+| build record | `REGISTER_ONE_GENERATION_RUN.md` | REGISTER_ONE_GENERATION (2026-12-01): the register reads one generation of strategies, by rule (written before the rebuild) |
+| build record | `REGIME_CONTRACT_RUN.md` | REGIME_CONTRACT (2026-11-30): the regime declared once, computed once in the record, read everywhere (written before the proofs) |
+| build record | `A18_BUILD_RUN.md` | A18_BUILD (2026-11-30): step 6 judges a strategy on the days of its regime, and its proofs (written before the proofs) |
+| build record | `B23_BUILD_RUN.md` | B23 built (2026-11-29): the regime in the workflow, and its proofs (written before the proofs) |
 | run | `B23_PROOF_RUN.md` | b23_proof_run (2026-11-29): one idea that names a regime, through run_idea end to end (written before the run) |
 | build record | `DIRECTION_BY_MONEY_BUILD_RUN.md` | The direction by the money (2026-12-02): build and proof |
 | build record | `DIRECTION_EVERY_WINDOW_BUILD_RUN.md` | The direction read on every window (2026-12-03): build and proof |
@@ -118,5 +120,36 @@ question answered from records or by the backtest), **build record** (what a bui
 | build record | `TOPIC62_STABLE_BARS_BUILD_RUN.md` | Topic 62 build (2026-12-04, operator's go, shared code, on branch `topic62-stable-bars`, not merged): the backtest loads `stable_bars` bars before each window (max(required bars; each component's periods - 1 + the history values it needs before its value is final: a standardise op its window + 1)), in bars past a hole, not 2 x required_bars in days; step 4 asks the same. Proof on 3 plans x 25 coins: shared coin-windows byte-identical (457, 302, 332), +8, +89, +73 coin-windows, 0 stopped; found and fixed: the readiness guard bar, the load in days, the reach-back across a hole; found, not fixed: RSIPullbackComponent reads its whole buffer. Rerun (operator's go): v14's 17 books' common records 6,264 -> 6,641 coin-windows, 16 verdicts unchanged, 047-01.b1 confirmed/paying -> inconclusive/not on its 89 added windows; v14 (= v15) measured again Sharpe 2.173 -> 2.122 (holding 1.064), still ready; the rules would swap 2 books (Sharpe 2.125); v8's analysis rewritten (2.161 -> 2.126). Left: the other 294 common records |
 | build record | `LOOP_ALTERNATING_VARIETY_BUILD_RUN.md` | Loop alternating variety (2026-12-04): the kinds the portfolio lacks and a variety run defined; the research loop alternates variety and normal runs (`--variety alternate`, default off); the observation per variant in `status` (topic 61) |
 | build record | `LOOP_RUN_KEEPALIVE_STALL_BUILD_RUN.md` | A loop run's session keeps its machine awake, and a run that stalls stops (2026-12-04): loop and push as tracked tasks, never detached; 3 restarts in a row with no new finished idea stop the run (`done --stalled`), merged and reported by the conductor |
-| build record | `TOPIC62_STABLE_BARS_BUILD_RUN.md` | Topic 62 build (2026-12-04, operator's go, shared code, on branch `topic62-stable-bars`, not merged): the backtest loads `stable_bars` bars before each window (max(required bars; each component's periods - 1 + the history values it needs before its value is final: a standardise op its window + 1)), in bars past a hole, not 2 x required_bars in days; step 4 asks the same. Proof on 3 plans x 25 coins: shared coin-windows byte-identical (457, 302, 332), +8, +89, +73 coin-windows, 0 stopped; found and fixed: the readiness guard bar, the load in days, the reach-back across a hole; found, not fixed: RSIPullbackComponent reads its whole buffer. Plan: rerun the 311 common records (+8,773 coin-windows), v14's 17 books first, then register and portfolio |
 | build record | `FIX_RSIPULLBACK_HISTORY_RUN.md` | Fix RSIPullback history (2026-12-04, operator's go "fix or delete", shared code, branch `fix-rsipullback-history`, not merged): fixed (3 portfolio candidates and 5 register books use it): Wilder's RSI over the last 10 x period + 1 closes, required and stable at that window. Its forecasts with 2 load sizes: 0 differing bars on 6 books (base 3 % to 78 %). 6 books rerun base vs fix: the 3 daily candidates keep confirmed and profitable (t within 0.05); the 1h books trade 70-79 % less, 010-03.e1 1h becomes profitable (Sharpe -0.53 -> 1.21) |
+| build record | `B24_BUILD_RUN.md` | B24 (2026-11-30): the portfolio's analysis by period, box and category, built and read on v6 |
+| run | `DATA_HOURLY_9_COINS_RUN.md` | Data hourly 9 coins (2026-12-05, branch `data-hourly-9-coins`): the hourly and 4-hour files of the 9 portfolio coins that had only daily ones, and v8's 4 hour-level records completed |
+| measure | `STABLE_BARS_SAMPLE_RUN.md` | Stable bars: a sample of the common records rerun (2026-12-05) |
+| build record | `VERSION_ON_RECORD_CHANGE_RUN.md` | Step 10: a version when a candidate's record changes, proof (2026-12-05) |
+| run | `DATA_2026_16_COINS_RUN.md` | Data 2026, 16 coins (2026-12-06): the 2026 hours of the 16 present portfolio coins completed, and the 5 hour-level records of v8 and v16 rerun |
+| build record | `MASTER_MERGE_E26_RUN.md` | E26: the research working branch merged into master, and its proof (2026-12-06) |
+| measure | `F4_COIN_RANKING_RUN.md` | F4 coin ranking (2026-12-07): the inputs of topic 69 measured on every Kraken perpetual, and the ranking they give (third run, with the operator's risk exclusions) |
+| measure | `F4_LIVE_BACKTEST_RUN.md` | F4 live backtest (2026-12-07, branch `f4-live-backtest`): does v8, unchanged, still earn on the two chosen coin lists, at the real account, after rounding to Kraken units and fees? |
+| build record | `COIN_CHOICE_REPLAY_RUN.md` | Coin choice replay (2026-12-07, branch `f4-live-backtest`): the coin choice and its live backtest as one standard mechanism, its faults fixed, replayed |
+| build record | `BACKTEST_COST_OVERRIDE_BUILD_RUN.md` | Backtest cost override (2026-12-07, branch `backtest-cost-override`): a per-run cost model in the backtest wrapper |
+| measure | `F9_FORECAST_SCALE_RUN.md` | F9: the forecast scale of 074-01 and 092-01 (2026-12-07) |
+| night | `NIGHT_20261208_RUN.md` | Night of 2026-12-08: three themed research runs for the portfolio's two weak points |
+| build record | `STAGE5_MOCK_BUILD_RUN.md` | Stage 5 build (2026-12-08, branch `stage5-mock`): the mock of the live portfolio on the unseen months, rehearsed |
+| measure | `MARKET_REGIME_CHECK_RUN.md` | Market regime check (2026-12-09): does one state of the whole market hold the portfolio's drawdown? |
+| measure | `OWN_RESULTS_WINDOW_CURVE_RUN.md` | The own-results protection over windows fixed in advance: a horizon or a fit? (2026-12-09) |
+| run | `REASONING_FIRST_CAMPAIGN_RUN.md` | The reasoning layer's first campaign, on the live portfolio (night of 2026-12-09 to 10) |
+| run | `SECOND_REASONING_CAMPAIGN_RUN.md` | The reasoning layer's second campaign: the three fixes of the first (2026-12-10) |
+| measure | `BOX_PEERS_CALMAR_RUN.md` | Which candidate lowers the portfolio's Calmar, and how to see it at creation (2026-12-10) |
+| measure | `STRATEGY_TRAITS_RUN.md` | Strategy traits (2026-12-10): which measures are stable, and do they tell a strategy's effect on the portfolio? |
+| night | `NIGHT_20261210_REASONING_DIRECTION_RUN.md` | Night of 2026-12-10: does the reasoning layer give the research a direction that finds strategies? |
+| measure | `night20261210_phase_d.md` | Night 2026-12-10, phase D (written 2026-12-11): are the night's real and paying strategies admitted, and does the judge say they help? |
+| run | `REASONING_LAYER_V2_TEST_RUN.md` | Reasoning layer v2 (2026-12-14): each step tested against its objective, on several portfolio versions |
+| run | `LIVE_20261214_H016_RUN.md` | Research run on the reasoning layer v2's top direction (live_20261214, H016; 2026-12-14; a research run, not the live bot) |
+| run | `NEED_STEP_RERUN_RUN.md` | The need step (steps 1 to 3 of the reasoning layer), corrected and rerun on a few portfolio versions (2026-12-14) |
+| run | `WHY_RECORDS_RUN.md` | The held strategies' records with the engine's full output, for the why step (2026-12-14) |
+| run | `WHY_STEP_NIGHT_RUN.md` | The why step, measured, improved in rounds, coded, tested on several versions (night of 2026-12-14) |
+| run | `REASONING_E2E_NIGHT_RUN.md` | The reasoning layer end to end: why, need, how, box, theme, a research run, the check (night of 2026-12-16) |
+| measure | `ORDER_FREE_ADMISSION_RUN.md` | Order-free admission (2026-12-16): today's portfolio rules against the topic 74 proposal |
+| night | `NIGHT_20261217_RUN.md` | Night of 2026-12-16 to 17: ten sessions on four areas (written before the launch) |
+| night | `NIGHT_20261217_REPORT.md` | Night of 16-17 December 2026: report, session by session (written 2026-12-17) |
+| night | `NIGHT_20261218_RUN.md` | Night of 2026-12-17 to 18: the second work night (written before the launch) |
+| night | `NIGHT_20261218_CLEAN_UP_RUN.md` | Night of 2026-12-18, session F: the clean-up (documentation as-is, structure, names) |

@@ -1,5 +1,7 @@
 # Function card: cycle (the reasoning layer, topic 72; notion D, `../../common/reasoning_cycle.md`)
 
+**Replaced by the 2026-12-13 design, itself replaced by today's chain (facts → why → need → direction → check, `../README.md`); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 **Reframed 2026-12-10 (the operator's R1-R4; `validation/r4_frame.md`; `../../common/reasoning_cycle.md`).** The
 cycle runs comparisons only (`SCRIPTS`: diagnosis, plan_test, comparison, read_test, challenge). The kinds' order is
 comparison, then pipeline. A hypothesis `out of frame` is never chosen; a pipeline child is `waiting for its parent`

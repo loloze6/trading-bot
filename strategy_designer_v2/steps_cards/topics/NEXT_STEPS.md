@@ -22,18 +22,22 @@ their risk than any one alone.
 | **AFTER x** | starts when line x is done |
 | **PARKED** | kept, not now; the line says when to reopen |
 | **DONE** | finished; removed at the next clean-up (git keeps it) |
+| **MEASURED** | a first measure made; the next action says what is left to measure |
+| **MERGED** | built and merged into the working branch; the next action says when it is switched on |
+| **OPEN** | taken up, no proposal yet; the next action says who works on it |
 
 ## Now, in order (the designer, 2026-12-09; the operator decides)
+Written 2026-12-09; since then: the reasoning layer rebuilt (2026-12-13, then facts → why → need → direction → check, 2026-12-16), A36 to A39; see the night records `runs/NIGHT_20261217_RUN.md` and `NIGHT_20261218_RUN.md`.
+
 | Order | Line | Why |
 |---|---|---|
 | 0 | **Topic 72: the reasoning layer** (`../reasoning/`, [card](72_the-research-reasons-like-a-step-back.md)): built the night of 2026-12-09; since R4 (2026-12-10) it gives research directions, launched by hand; its open items in the card | the step back of 2026-12-09 made standard |
 | 1 | E29 / topic 68: the research's step back, a logical analysis first (the operator, 2026-12-09: "a deep logical thinking before, and assumptions of explanation", not a brute-force measure) | the portfolio has not changed since v18 (4 versions, 3 nights); v8, now live, is flat in 2025-26 |
-| 2 | E28: done (the pin removed, master `003880a898b`) | the alert should close at GitHub's next scan |
 | 3 | E30: the night's 5 built components into master | the operator's go |
 | 4 | T71: the coin ranking (remove, enhance or use it) | parked until the live start (2026-12-09) |
 | 5 | The coin-choice tool on the backtest's cost override (`run_protocol.py --cost-model-override`, master `ba14d934645`): switched the next time the tool runs, its proof a rerun of one list (2.5 to 5 h) | today's results stand: the tool's own charge matched the engine's within 1.3 % |
 
-The live bot: `live_preparation/06_live.md` (stage 6; first live order 2026-12-09), its own session.
+The live bot: `live_preparation/06_live.md` (stage 6; first live order 2026-12-09), its own session. Not settled: `06_live.md` itself (measured 2026-12-08) says "Nothing built" and no real order sent.
 
 ## A, B, C. The portfolio, the search, trust
 The research-direction questions (A5 to A7, A24, B2.2, B3, B8, B9, B21, B25, B27, C2 to C5, E14, E15, E24) are in
@@ -48,7 +52,7 @@ The research-direction questions (A5 to A7, A24, B2.2, B3, B8, B9, B21, B25, B27
 | A34 (parked 2026-12-11; the operator, 2026-12-10: "a big change of the portfolio ... not helping to give direction to research") | (a protection) keep part of a gain | The judge: keep the gain helps at ⅓, ½ and ⅔ (49.5 to 50.1 % a year at the accepted fall, against 46.72 %); a change of what held strategies do, outside the reasoning layer's frame (R4) | PARKED | none until the operator reopens it |
 | A35 (parked 2026-12-11; the operator, 2026-12-10: "we were trying to refactor the portfolio creation rule (selection) not to play with the weights") | (selection) a portfolio rule read on a strategy's stable traits | The exposure cap (c = 4/3, 2, 3) changes weights, not the choice of strategies; the selection question stays open: stable traits (how often in the market 0.97; share of the falls 0.84) are some of the principles a rule could use (`runs/STRATEGY_TRAITS_RUN.md`) | PARKED | none until the operator reopens it |
 | A36 (new, 2026-12-14; the reasoning layer v2 tests, `runs/REASONING_LAYER_V2_TEST_RUN.md`) | The research history says how often research succeeds in each box | 1,606 of 2,039 tried ideas have no book in the register, so their boxes (rule 1, where a record holds positions) cannot be known afterwards; the layer's chance per box falls back to the overall rate (A6). The records exist when an idea is tested (step 4) and are not kept (only summaries are committed) | GO? | record each tested book's rule-1 boxes in its summary at test time (a field written by `run_idea`, level 1: the operator's go); then the chance per box becomes measurable |
-| A37 (new, 2026-12-15; the operator: "held strategies never change ... would accumulate strategies"; [topic 73](73_a-variant-replaces-its-parent.md)) | A flaw found in a held strategy can be fixed by a variant | Combine's rule 4 takes strategies in brief order: a later variant related to a held strategy (correlation above 0.6) never enters, even when better; the why step on v8 points at held strategies' holding periods (keep 82 % of their long exposure before market falls) | PARKED | reopen after the reasoning layer's need and how steps; first measure whether a variant better on windows 1-18 is better on 19-32 |
+| A37 (new, 2026-12-15; the operator: "held strategies never change ... would accumulate strategies"; [topic 73](73_a-variant-replaces-its-parent.md)) | A flaw found in a held strategy can be fixed by a variant | Combine's rule 4 takes strategies in brief order: a later variant related to a held strategy (correlation above 0.6) never enters, even when better; the why step on v8 points at held strategies' holding periods (keep 82 % of their long exposure before market falls) | PARKED | reopen after the reasoning layer's need and direction steps; first measure whether a variant better on windows 1-18 is better on 19-32 |
 | A38 (new, 2026-12-16; reopened the same day with a step back on portfolio creation; [topic 74](74_admitting-a-strategy-that-reduces-the-cause.md)) | A strategy that reduces the portfolio's cause of loss can enter it | Combine's rule 2 refuses a strategy shown to lose in one of its boxes and rule 4 one related to a held strategy; a hedge earns in the falls and may lose the rest of the time; none of the judge's 18 can enter v24 (10 not paying alone, 3 related to a strategy found earlier, 5 not real on the portfolio coins) | DECIDE | the operator: run the test of topic 74, section 6 |
 | A39 (new, 2026-12-16; the operator's design of the why's costs chain; [topic 75](75_the-costs-path-of-the-why.md)) | The why measures a loss carried by the costs | Level 1 stops at once when the costs carry the loss; the chain agreed: costs / gross gain, turnover, turnover by source (forecast, volatility rescaling, holding end, gate); the need: the fees paid; the fix is a variant (topic 73) | PARKED | reopen when a why reaches the costs, or with topic 73 |
 
@@ -61,7 +65,6 @@ The research-direction questions (A5 to A7, A24, B2.2, B3, B8, B9, B21, B25, B27
 | E8 (9) | A clean repository | Delete the merged branches | The designer's delete is refused | **DECIDE** | the operator, on GitHub's branches page: `f9-forecast-scale-s1` to `s3`, `final-coins-data`; once merged and no longer needed: `f9-forecast-scale`, `f4-coin-ranking`, `f4-live-backtest`, `live-stop-cap-writer`, `f10-leverage` (refused from the sessions) |
 | E9 (6, 7, 3i, T37) | Simpler and faster runs | One Python environment for every step; a faster step 5; a smaller register (the rebuild took 38 min); jobs past the 2-hour limit | — | **PARKED** | reopen when one blocks a run |
 | E29 (new, 2026-12-07; [topic 68](68_the-research-direction.md)) | The research looks where the portfolio is weak, by rules and measures that fit the objective | Extended by the operator (2026-12-07): a step back on the last nights, the improvements made and their measured impact, which decisions are mechanical or agentic and on which measure, from the objective and v8's weak points (topic 68); first idea: target the coin-days where the portfolio is idle | loop20261206 stopped by its rule (E27); topic 66: few strategies hold at once (2 of 15) | **OPEN** | the designer: the step back and a proposal |
-| E28 (new, 2026-12-06) | No known flaw in the bot's libraries | The critical Dependabot alert is on `claude-agent-sdk` (the operator, 2026-12-09): pinned (0.2.180) only in `strategy-research/config/requirements-mac.txt`, the earlier campaign's Mac file; not in `trading-bot/requirements.txt`, not imported by the live bot or `deploy/` | the push messages since 2026-12-05; the alert page (the designer's access refused, 403) | **DONE** (2026-12-09, master `003880a898b`) | the pin removed (the operator: "Remove pin"); the alert should close at GitHub's next scan |
 | E30 (new, 2026-12-09) | Components built by a run reach master | RiseTimesBelowAverageRunYouth, EfficiencyWeightedReturn, DayOfMonth, DaysToMonthEnd, SameWeekdayVolumeRatio: built by night20261208's runs under the standing go, on the working branch, build records in `components/builds/` | `runs/NIGHT_20261208_RUN.md` | **GO?** | the operator's go, then the designer merges with the build records |
 
 ## F. Toward live
@@ -72,28 +75,39 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | F12 (new, 2026-12-09; the operator: "park an idea ... making the bot placing maker order") | A trade costs less | The live bot places maker orders (limit orders resting in the book) instead of taker orders: a lower fee, and no half spread or slippage paid; the risk is an order not filled, or filled late, so a position off its target | Today's cost of a trade = taker fee + half the spread + the slippage (`live_preparation/coin_choice.md`; topic 38, where the maker option was already parked) | **PARKED** | reopen after the first live weeks, with the live fills (`fills.csv`) as evidence of what is paid |
 
 ## Open topic cards, no step yet (PARKED)
-| # | Topic | Where |
+| # | Topic | Where; status (from the card) |
 |---|---|---|
 | T01 | [Step 3: the noise from writing a test freely](01_step3-noise-from-writing-a-test-freely.md) | step 3 |
+| T02 | [Duplicate ideas: a rule on the plan](02_duplicate-ideas-a-rule-on-the-plan.md) | select_next; open |
 | T03 | [Ideas tested on data step 7 did not see](03_ideas-tested-on-data-step-7-did-not-see.md) | orchestration (in part done) |
 | T04 | [Record the regime detector's values in the backtest](04_backtest-record-regime-values.md) | engine |
 | T05 | [Coins without data on the reachable venue](05_coins-without-data-on-the-venue.md) | data |
 | T06 | [Brief management](06_brief-management.md) | briefs |
-| T07 | [Two loops calling the components step at the same time](07_two-loops-on-the-components-step.md) | components |
-| T13 | [Research viewer, round 2](13_research-viewer-round-2.md) | visualizer session |
+| T07 | [Two loops calling the components step at the same time](07_two-loops-on-the-components-step.md) | components; overtaken since 2026-12-03 (loops on their own branches, `night_merge` merges class by class); left: two loops on one working tree |
+| T09 | [Futures candles for a pre-live check, and the short side](09_futures-candles-and-the-short-side.md) | research and live; open; in part: the funding cost measured (`live_preparation/01_funding_check.md`, 2026-12-02) |
+| T13 | [Research viewer, round 2](13_research-viewer-round-2.md) | visualizer session; open: `run_viewer/` exists but is out of date (33 runs in `runs.html`) |
+| T14 | [A viewer of the live bot](14_a-viewer-of-the-live-bot.md) | live; open, in part: `status` and the alert on the host (`deploy/trading_bot/`); no viewer |
 | T29 | [A model call ran away again](29_a-model-call-ran-away-again.md) | step 7, `common/lib.py` |
 | T30 | [Why hourly ideas rarely pay](30_why-hourly-ideas-rarely-pay.md) | the whole workflow ([30_review/STORYLINE.md](30_review/STORYLINE.md)) |
-| T31 | [Choosing and judging an idea on different data (folds)](31_choosing-and-judging-on-different-data.md) | step 7, step 5, folds (A4 reads it) |
 | T32 | [How select_next weighs a step 7 line](32_how-select-next-weighs-a-line.md) | select_next |
 | T35 | [A horizon in price, not only in time](35_price-horizon.md) | common, steps 2, 3; engine |
 | T36 | [Settings counted in bars, carried from daily to finer timeframes](36_fixed-bar-counts-across-timeframes.md) | step 3 guide; engine defaults |
+| T37 | [Long runs without the two-hour limit](37_long-runs-without-the-two-hour-limit.md) | how runs are launched (line E9); open (parked); in part done 2026-12-04 (`runs/LOOP_RUN_KEEPALIVE_STALL_BUILD_RUN.md`) |
 | T39 | [The idea's size against the cost, coin by coin](39_size-against-cost-per-coin.md) | steps 5, 7 |
+| T47 | [Why most real effects give a book that does not pay](47_why-real-books-do-not-pay.md) | steps 1 to 6, select_next; open (measured 2026-11-23; for the operator's decision on which step to develop) |
 | T48 | the trade analysis (topic 48) | trades inside a strategy |
+| T52 | [Decide-next as an agent step that reads why each idea exists](52_decide-next-as-an-agent-step.md) | select_next; parked (the operator, 2026-11-25) |
+| T53 | [Which coins, grouped how, weighted how](53_which-coins-grouped-and-weighted-how.md) | coins and weights; parked (the operator, 2026-11-25); the grouping answered in `../common/data_use.md` |
+| T54 | [The regime calculation, and a verdict on it against what the market really did](54_regime-calculation-against-the-market-s-reality.md) | the regime (`../common/market_profile.md`, the engine's detector); parked (the operator, 2026-11-25) |
 | T56 | [Choppy markets, why no strategy pays](56_choppy-markets-why-no-strategy-pays.md) | the search (line C3) |
-| T67 | [Forecast range analysis, and progressive entry against allocation steps](67_do-weak-forecasts-pay.md) | measured 2026-12-07 (allocation steps: no gain); the designer's proposals (a read-out per version; follow-ups to topic 68) await the operator |
+| T57 | [What the falling years hold, and whether a run's test can see it](57_what-the-falling-years-hold.md) | the search (B15 to B19, night 11); open, waiting for the operator |
+| T67 | [Forecast range analysis, and progressive entry against allocation steps](67_do-weak-forecasts-pay.md) | dispatched 2026-12-07 to its own session (the card); no record of its result on this branch (no run record, no `67_review/`) |
 | T68 | [The research direction](68_the-research-direction.md) | line E29 |
-| T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | being built (2026-12-09 night): `../reasoning/` |
-| T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; reopens now (live start 2026-12-09) |
+| T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; to reopen after the live start (the card), which is not settled (`live_preparation/06_live.md`, 2026-12-08: no real order sent) |
+| T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | `../reasoning/`; built 2026-12-09, rebuilt 2026-12-13 and 2026-12-16 (facts → why → need → direction → check); open items in the card |
+| T73 | [How a variant of a held strategy can replace it](73_a-variant-replaces-its-parent.md) | combine's rule 4, the reasoning layer; open (line A37) |
+| T74 | [Admitting a strategy that reduces the portfolio's cause of loss](74_admitting-a-strategy-that-reduces-the-cause.md) | combine's rules 1 to 6; reopened 2026-12-16, for the operator's decision (line A38) |
+| T75 | [The why's costs path (fees and slippage)](75_the-costs-path-of-the-why.md) | the reasoning layer's why; open (line A39) |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
 | # | Topic | Status |
@@ -112,16 +126,28 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | 27 | [Dropped or solved in the review of 2026-11-19](27_dropped-or-solved-in-the-review.md) | closed (2026-11-19) |
 | 28 | [Topics kept as cards](28_topics-as-cards.md) | closed (2026-11-19) |
 | 33 | [A second round of engine speed work](33_engine-speed-second-round.md) | built 2026-11-20 (A to D); in master since 2026-11-22 (PR 577) |
-| 34 | [Why a real idea does not pay, and an idea that pays for its trip](34_an-idea-must-move-more-than-a-trip.md) | built into the steps (size in step 5, size against cost in step 7); the diagnosis kept as a tool in `34_review/` |
+| 34 | [Why a real idea does not pay, and an idea that pays for its trip](34_an-idea-must-move-more-than-a-trip.md) | decided 2026-11-20 and built into the steps (size in step 5, size against cost in step 7); the diagnosis kept as a tool in `34_review/` |
 | 38 | [The backtest's cost of a trade against real Kraken futures](38_cost-of-a-trade-against-kraken-futures.md) | built 2026-11-20 (an estimate at a 10k USD order); refinement and maker parked |
 | 40 | [Repository clean-up, night 3](40_repository-clean-up-night-3.md) | closed 2026-11-21 (all done) |
-| 41 | [Is a paying book a new source of profit, or one we already have?](41_does-the-idea-add-beyond-its-filter.md) | built and proven (`ideas_similarities_check`); its reader and its call by run_idea to decide |
+| 41 | [Is a paying book a new source of profit, or one we already have?](41_does-the-idea-add-beyond-its-filter.md) | built 2026-11-22 (`ideas_similarities_check`); `run_idea` calls it for every confirmed idea; `select_next` and the operator read it |
 | 42 | [Two more measures for step 6: standard deviation and total profit](42_two-more-measures-for-step-6.md) | built 2026-11-22 (two informative measures) |
 | 43 | [The findings register](43_the-findings-register.md) | closed 2026-11-21: switched off and deleted |
 | 46 | [An idea's id grows past the file name limit](46_idea-ids-grow-past-the-file-name-limit.md) | built 2026-11-23 (option A) |
 | 49 | [Ideas name the market profile they act in](49_ideas-name-their-market-profile.md) | built 2026-11-24 (option A) |
 | 50 | [Follow-ups stay on their brief's theme](50_follow-ups-stay-on-the-theme.md) | built 2026-11-24 (option A) |
 | 51 | [A position smaller than the rebalance band is never closed](51_small-positions-are-never-closed.md) | built on the working branch 2026-11-25 (option A, proven); merge into master: the operator's go |
+| 10 | [Several coins in one bot](10_several-coins-in-one-bot.md) | built: one bot runs a portfolio on several coins (`live_preparation/02_bot_portfolio.md`, 2026-12-03; `live` mode 2026-12-04) |
+| 11 | [Hosting the bot](11_hosting-the-bot.md) | done: on netcup since 2026-12-06, connectivity run passed 2026-12-08 (`live_preparation/04_hosting.md`) |
+| 12 | [Live operations](12_live-operations.md) | specified and built 2026-12-04 to 08 (`live_preparation/03_operations.md`, `03_safety_stop.md`, `04_hosting.md`) |
+| 31 | [Choosing and judging an idea on different data (folds)](31_choosing-and-judging-on-different-data.md) | decided 2026-11-24 (built: 795d4409a6, caf071fb1b); read again once change 1 has profitable ideas and their unseen tests |
+| 44 | [Combining strategies in one bot](44_combining-strategies-in-one-bot.md) | built: `orchestration/combine/` (versions v1 to v24) and one bot running a portfolio (`live_preparation/02_bot_portfolio.md`); the rules' open questions: topics 73, 74 |
+| 55 | [Which data each research step uses, and what moves a strategy to the next step](55_data-use-and-stage-moves.md) | design agreed 2026-11-26 (the card: "not built"); built since as `common/data_use.md` (parts 1 to 5 joined 2026-11-27, `runs/BUILD_A4_JOIN.md`) |
+| 58 | [Judging a regime specialist on the days of its regime](58_judging-a-regime-specialist.md) | built and proven 2026-11-30 (`runs/A18_BUILD_RUN.md`); in step 6 |
+| 59 | [The portfolio's analysis by period, box and category](59_portfolio-analysis-by-period-box-and-category.md) | built 2026-11-30 (`orchestration/portfolio_analysis/`); proofs and first analysis in `runs/B24_BUILD_RUN.md` (the card's status line still says "awaiting the designer's proof") |
+| 60 | [The research loop](60_the-research-loop.md) | built 2026-12-02; launched in 3 campaigns (`orchestration/research_loop/*_campaign/journal.jsonl`) |
+| 61 | [Our ideas are almost all alike (price, trend)](61_our-ideas-are-almost-all-alike.md) | decided 2026-12-04 (try and observe, alternating) and built; launched 2026-12-06 (`loop20261206_campaign`); its impact: topic 68, item 2 |
+| 62 | [A strategy's warm-up includes its regime's](62_a-strategy-s-warm-up-includes-its-regime-s.md) | answered "already so"; stable bars built 2026-12-04 (`runs/TOPIC62_STABLE_BARS_BUILD_RUN.md`), on the working branch (`trading-bot/tests/test_stable_bars.py`; the card says "not merged") |
+| 65 | [Which coins can trade: the live history against the longest warm-up](65_coin-eligibility-live-history.md) | answered by F4's decision (2026-12-08, topic 69) |
 | 08 | [An idea proven and profitable: what next](08_proven-and-profitable-what-next.md) | closed 2026-11-26 (redundant: A1, A4, F1 to F3) |
 | 15 | [The GitHub security warning](15_github-security-warning.md) | closed 2026-11-26 (`claude-agent-sdk` raised to 0.2.180) |
 | 45 | [Why the research finds almost only long momentum](45_why-the-research-finds-only-long-momentum.md) | closed 2026-11-26 (its decisions built; the long lean carried by 1t, A2, B2) |
@@ -129,4 +155,4 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | 64 | [Merging the index files record by record](64_merging-index-files-record-by-record.md) | built 2026-12-06 (night_merge rule 9) |
 | 66 | [Sizing a coin's money](66_sizing-a-coin-s-money.md) | closed 2026-12-07 (`common/sizing.md`) |
 | 69 | [Choosing the coins](69_choosing-the-coins.md) | decided 2026-12-08 (the 24 tested coins, accepted fall 40 %) |
-| 70 | [Structuring leverage](70_structuring-leverage.md) | built and merged 2026-12-07 (`common/leverage.md`); on the host: line F10 |
+| 70 | [Structuring leverage](70_structuring-leverage.md) | built and proven on `f10-leverage` 2026-12-07 (`common/leverage.md`); on the working branch (`trading-bot/live/portfolio.py`) and on the host (`live_preparation/06_live.md`); merge into master: the operator's go (the card), not checkable here |

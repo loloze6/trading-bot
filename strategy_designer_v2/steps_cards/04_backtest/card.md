@@ -1,6 +1,6 @@
 # Step card 4: Backtest (2026-11-10)
 
-(Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "The AI", because this step makes no model call; "The engine and the helper" stands in its place.)
+(Sections adapted from `../HOW_WE_DESIGN_A_CARD.md`: no "The AI", because this step makes no model call; "The engine and the helper" stands in its place.)
 
 ## Business objective, one question
 What did the market data do when this idea's test ran?
@@ -34,17 +34,17 @@ One backtest record per plan, or "not run", with the reason.
    - `trades.json.gz`, `metrics.json`, `manifest.json` (what ran: the config's hash, the data's hash, the costs, the engine's version), `forecast_distribution.csv`.
    - The wrapper call's `protocol_summary.json.gz`, `trade_diagnostics.json.gz` and `engine_log.txt`: in the call's folder (`<SYMBOL>/fold_<X>/`: one call per coin and fold; `<SYMBOL>/windows/` with `--windows`), or in the window's folder when the call's windows ran once per window.
    - For: the record itself.
-4. **The chart files** (operator, 2026-11-17), beside `run.md`, for every backtest (written by `run_idea` after step 6, with `helper/chart_files.py`); their name says whether git keeps them: a backtest worth a chart (confirmed by step 5, or profitable enough by step 6) gets the committed names below; any other gets `chart_bars.local.csv.gz` and `chart_trades.local.csv.gz`, which git ignores (they stay on the disk where the run happened; on the operator's PC, size does not matter): `chart_bars.csv.gz` (coin, window, timestamp, close, forecast, position, value, and the two regime columns of field 5 when the bars hold them: one row per bar) and `chart_trades.csv.gz` (coin, window, entry and exit time, direction, entry and exit price, net return). About 220 KB for a daily 6-coin record.
-   - For: the run viewer draws a backtest from them (price, trades, the book against holding, the forecast and position), from git, on a phone.
-   - Used by: the run viewer only; no step reads them (why they cannot leak).
-   - Without it: the viewer has nothing to draw, since the windows' files stay local.
    - Used by: step 5 (verification), step 6 (profitability).
    - Without it: there is nothing to judge.
-4. **The index line** (in `INDEX.md`): `<plan id>: ran: BTCUSD 6/6; ETHUSD 6/6; BNBUSD not run (reason) [bar, fold]`, or `not run: the plan is untestable`.
+4. **The chart files** (operator, 2026-11-17), beside `run.md`, for every backtest (written by `run_idea` after step 6, with `helper/chart_files.py`); their name says whether git keeps them: a backtest worth a chart (confirmed by step 5, or profitable enough by step 6) gets the committed names below; any other gets `chart_bars.local.csv.gz` and `chart_trades.local.csv.gz`, which git ignores (they stay on the disk where the run happened; on the operator's PC, size does not matter): `chart_bars.csv.gz` (coin, window, timestamp, close, forecast, position, value, and the two regime columns of field 6 when the bars hold them: one row per bar) and `chart_trades.csv.gz` (coin, window, entry and exit time, direction, entry and exit price, net return). About 220 KB for a daily 6-coin record.
+   - For: the run viewer draws a backtest from them (price, trades, the book against holding, the forecast and position), from git, on a phone.
+   - Used by: the run viewer; and, after steps 5 and 6, the judge (`run_idea` passes the file to `reasoning/check`, `--chart`), the similarity check (a confirmed book's returns), the common record, `unseen_test`, `combine` (`final_test.py`, `update.py`), `reasoning/why` and `lib.coin_days`. Steps 5 and 6 do not read them (they are written after).
+   - Without it: the viewer has nothing to draw, since the windows' files stay local.
+5. **The index line** (in `INDEX.md`): `<plan id>: ran: BTCUSD 6/6; ETHUSD 6/6; BNBUSD not run (reason) [bar, fold]`, or `not run: the plan is untestable`.
    - For: the list of records and their completeness.
    - Used by: the operator, and step 5 to pick the records to read.
    - Without it: no view of which plans ran.
-5. **Each bar's regime** (2026-11-30; `../common/regime.md`, the regime's contract, rule 2): two columns appended to
+6. **Each bar's regime** (2026-11-30; `../common/regime.md`, the regime's contract, rule 2): two columns appended to
    every window's `bars.csv.gz`, after the engine's own (which stay as the engine wrote them): `regime_trend` (rising,
    falling, choppy, unknown) and `regime_agitation` (agitated, calm, unknown), the coin's states at the bar's close by
    the method the plan declares (its `regime-method:` header line; a plan without one: the standard method), computed
@@ -58,10 +58,10 @@ One backtest record per plan, or "not run", with the reason.
      days of the regime), the regime's measures below, step 7's explorations, the chart file.
    - Without it: each step computes the regime itself, and a change of rule leaves the copies silently wrong.
    - **Why this cannot leak:** a bar's states use closes up to that bar's close.
-6. **The regime's measures** (B23, 2026-11-29; `../common/regime.md`, "A regime's measures"): at the end of `run.md`,
+7. **The regime's measures** (B23, 2026-11-29; `../common/regime.md`, "A regime's measures"): at the end of `run.md`,
    and in `regime_measures.json` beside it, for every backtest: time in each regime, how long a regime lasts, false
    changes, the strategy's days in a position and mean return a day in each regime (`common/regime.py`,
-   `record_measures`, called by `helper/run_backtest.py`), read from the columns of field 5.
+   `record_measures`, called by `helper/run_backtest.py`), read from the columns of field 6.
    - For: seeing whether the strategy acts where its idea says, and earns there.
    - Used by: steps 5, 6 and 7 may read it, and the portfolio; no gate, no verdict.
    - Without it: where a strategy trades, by regime, is not visible from its record.
@@ -75,8 +75,8 @@ Modelled on the engine's own run folders, one folder per plan, named after the p
   helper/
     run_backtest.py            one plan -> the engine, once per coin and fold (once per window as fallback), the calls at the same time; stores the record; adds the index line
     chart_files.py             the chart files of a record (called by run_idea; --backfill for the records already made)
-    write_regime.py            each bar's regime written in a record already on disk (the same writer step 4 calls; field 5)
-  windows/                     windows files for --windows (other dates than the folds: unseen_2026, unseen_2016_2017)
+    write_regime.py            each bar's regime written in a record already on disk (the same writer step 4 calls; field 6)
+  windows/                     windows files for --windows (other dates than the folds: unseen_2026, unseen_2016_2017; research_2016, the 32 research windows of --data-use)
   backtests/                   created by the helper when it runs (default):
     INDEX.md                   one line per plan
     REVIEW.md                  the review of a real run
@@ -152,9 +152,9 @@ reason, as always. The record holds a copy of `data_use.json` (steps 5 and 7 rea
 file's dates and the plan's config (how many bars its strategy needs), never a price, and decides before any bar is read; each window runs as before, with its own warm-up.
 
 The helper never opens the price data to trade: only the engine reads bars. It reads the coins' price files for one
-thing, after the engine: each bar's regime (field 5). It needs a Python environment with `trading-bot/requirements.txt` (`--python`). `helper/summarise_backtests.py` prints one table of a backtests folder from the engine's `metrics.json` files, for the readings.
+thing, after the engine: each bar's regime (field 6). It needs a Python environment with `trading-bot/requirements.txt` (`--python`). `helper/summarise_backtests.py` prints one table of a backtests folder from the engine's `metrics.json` files, for the readings.
 
-**Venue.** Binance is not reachable from this environment (HTTP 451). Kraken is reachable, and the repository holds Kraken caches for 19 coins, daily and hourly; six cover all four folds (BTC, ETH, LTC, XMR, XRP, ZEC: step 3's default). Coins run as `<COIN>USD`, with the pipeline's Kraken keys: Kraken spot prices, Kraken futures costs, no funding. Costs do not change the verification, which is judged before costs; branch 3 judges the book after them.
+**Venue.** Binance is not reachable from this environment (HTTP 451). Kraken is reachable, and the repository holds Kraken caches for 48 coins daily and 41 hourly (`trading-bot/local_data/coverage.yaml`); six cover all four folds (BTC, ETH, LTC, XMR, XRP, ZEC: step 3's default). Coins run as `<COIN>USD`, with the pipeline's Kraken keys: Kraken spot prices, Kraken futures costs, no funding. Costs do not change the verification, which is judged before costs; branch 3 judges the book after them.
 
 **Time and size.** On one fold, a daily plan takes 20 to 40 seconds and 0.2 to 0.5 MB per coin; an hourly plan about 2 minutes and 2 MB per coin. On the default data (6 coins, folds A to D), a daily plan runs 144 windows: 6 plans took about 25 minutes, three at a time, and 37 MB.
 

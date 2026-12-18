@@ -1,6 +1,6 @@
 # Topic 60: the research loop (runs, portfolio, direction, runs again, by itself)
 
-Status: **built, not launched** (2026-12-02: `orchestration/research_loop/`, `runs/RESEARCH_LOOP_BUILD_RUN.md`; decisions below)  
+Status: **built and launched** (built 2026-12-02: `orchestration/research_loop/`, `runs/RESEARCH_LOOP_BUILD_RUN.md`; launched in 3 campaigns: `night20261203` (4 runs), `loop20261203b` (10), `loop20261206` (4, stopped by its rule 2026-12-07); `loop20261203` stopped before any launch: the campaigns' `journal.jsonl`; decisions below)  
 Where: `orchestration/` (a new function, the conductor, above `run_brief`, `loop`, `night_merge`, `combine/update.py`,
 `portfolio_analysis`)  
 Opened: 2026-12-02, by the operator: "we run multiple research workflows in different sessions; at some point a new

@@ -174,14 +174,14 @@ attempt; the checks in code are the same.
 - **The same plan gives the same status on a rerun.** A difference shows a criterion read two ways, which is a fault of the plan.
 
 ## Fixed inputs for the iterations
-The 15 daily plans of `03_test_plan/plans/` whose outcome is `plan` (13 with a backtest record; `003-01` and `003-02`, refused by the engine, have none), and the 14 refusals, which must give "no verdict". Until exercise 7, the plans written before the symmetric criteria.
+The 15 daily plans of `03_test_plan/plans/` (a folder no longer on disk) whose outcome is `plan` (13 with a backtest record; `003-01` and `003-02`, refused by the engine, have none), and the 14 refusals, which must give "no verdict". Until exercise 7, the plans written before the symmetric criteria.
 
 ## Variants compared
 - **Exercises 1 and 2:** the same helper, run twice. 14 of 15 statuses agree; the plans' open details explain the rest.
 - **Exercises 3 and 4:** conventions for open details, and a clearer result format (value and statistic separate, named counts). 13 of 15 identical numbers; one status still flips.
 - **Exercises 5 and 6:** two more conventions (weighted mean, counts only). 15 of 15 statuses agree.
 - **Exercise 7:** the situation check. It flags two real config faults (002-02 at 0 %, 003-05 at 19 %); every correct plan scores 100 %.
-- **Exercise 8 and `verdicts/`:** the rewritten plans, run twice. 13 of 13 statuses agree (all inconclusive); every situation check passes.
+- **Exercise 8 and `verdicts/` (no longer on disk):** the rewritten plans, run twice. 13 of 13 statuses agree (all inconclusive); every situation check passes.
 - **The planted test:** step 5 confirms (t 5.5) and rejects (t -4.1) a planted gain, in the right direction; a realistic gain on one fold stays inconclusive (`planted_test/reading.md`).
 - **Exercises 9 to 11:** "not observable" split from "inconclusive" by the plan's minimum counts. 13 of 13 statuses agree on the fixed inputs (all inconclusive: every minimum reached); two records cut to one window give "not observable" twice.
 - **The direction check (2026-11-24):** 71 verdicts whose bars are on the designer's machine rerun with their own

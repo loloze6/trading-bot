@@ -160,14 +160,16 @@ The tests pass; v4's record exists; the proof on past days is in `runs/BUILD_A9.
    tool extends the daily files only. The hourly files of 6 portfolio coins (BTC, ETH, LTC, XMR, XRP, ZEC) stop on
    2026-11-17, those of 10 others at the end of 2025. Until they are extended, the record holds v4's 10 daily
    strategies, and each day's line says so (`strategies`). Kraken's public API serves the last 30 days of hourly bars:
-   an hourly extension of the 6 coins is possible **until about 2026-12-17**, after which the gap needs Kraken's
-   archive. It is a change to the data tool (shared code: the operator's go). A day written without the strategy stays
+   an hourly extension of the 6 coins was possible until about 2026-12-17; it was not made (their files still stop on
+   2026-11-17, checked 2026-12-18), so the gap now needs Kraken's archive. It is a change to the data tool (shared code: the operator's go). A day written without the strategy stays
    so: the file is never rewritten.
 3. **How the monthly update is started:** by hand, by the batch command, or by a schedule (`runs/BUILD_A9.md` proposes).
 4. **The start is flat.** A strategy that would have been in a position on the start day (entered earlier) is not in
    it here; on the 60-day proof this explains the gap with the common records (-1.905 % against -1.901 %).
-5. **Holding** here is the mean of the coins the portfolio has a return on that day; if next steps A10 fixes one
-   holding bar, this definition follows it.
+5. **Holding** here is the mean of the coins the portfolio has a return on that day, each coin's close read from the
+   strategies' chart files (`forward_record.py`, `day_returns`). Open (found 2026-12-18, not decided): next steps A10
+   (2026-11-27) made `combine` read holding from the coins' daily data files (`../combine/card.md`, "Holding is one
+   number"); this function did not follow, so the two read holding differently.
 
 ## What this function does not do
 It does not choose or change a version, a strategy or a weight; it does not read the final coins, judge the version,

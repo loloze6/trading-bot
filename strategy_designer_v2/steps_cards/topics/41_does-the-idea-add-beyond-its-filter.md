@@ -1,6 +1,6 @@
 # Topic 41: is a paying book a new source of profit, or one we already have?
 
-Status: built (2026-11-22): `run_idea` calls it for every confirmed idea; `select_next` and the operator read it; combining books is topic 44  
+Status: built (2026-11-22): `run_idea` calls it for every confirmed idea (`run_idea.py`, step `similarity_check`); `select_next` reads its register (`select_next.py`) and the operator reads it; combining books is topic 44  
 Where: research: a function of its own in `orchestration/` (next to `unseen_test`), read by the operator (other readers open);
 shared definitions in `common/measures.md`  
 Opened: 2026-11-21, the designer session, from night 3 (`runs/NIGHT3_RUN.md`, the "Check" sections); designed the same

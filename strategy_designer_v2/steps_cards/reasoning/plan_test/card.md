@@ -1,5 +1,7 @@
 # Reasoning step card: plan_test (2026-12-10; topic 72, notion D)
 
+**Replaced by the 2026-12-13 design, itself replaced by today's chain (facts → why → need → direction → check, `../README.md`); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 **Reframed 2026-12-10 (the operator's R4; `../cycle/validation/r4_frame.md`).** The layer plans **a comparison**
 (evidence on existing records that a gap and an opportunity exist) **or a pipeline plan** (the research direction:
 `"direction": {"theme", "target_box", "information"}`, `../../common/direction.md`), or `untestable` (an information

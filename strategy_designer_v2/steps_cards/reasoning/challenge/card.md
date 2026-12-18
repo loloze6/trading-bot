@@ -1,5 +1,7 @@
 # Challenge: could this verdict be wrong, and which test would show it?
 
+**Replaced by the 2026-12-13 design, itself replaced by today's chain (facts → why → need → direction → check, `../README.md`); nothing in today's chain calls it; kept until the clean-up list (`../../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1).**
+
 **Reframed 2026-12-10 (the operator's R4; `../cycle/validation/r4_frame.md`).** Unchanged in spirit: the checklist
 and the principles. It also checks that **a research direction rests on measured evidence**: a gap measured against a
 baseline, carried by several independent cases, not one episode, its size read from the result. **The redo is a
