@@ -26,23 +26,31 @@ One row per idea run; every status is read from the step's own result file. Each
 | 138-02_choppy-heavy-volume-fall-rebound | - | plan | confirmed (+3.83) | profitable enough | not judged: the run serves no need | - | - | 0.29 | 37.7 |
 | 138-01.e1_choppy-heavy-volume-fall-size-rebound | 138-01_choppy-fall-volume-compound-rebound | plan | inconclusive (+1.74) | profitable enough | not judged: the run serves no need | - | 7.b: 138-01.e1.b1_heavy-volume-fall-rebound-more-coins, 138-01.e1.b2_choppy-fall-size-plus-volume; 7.e: 138-01.e1.e1_choppy-volume-graded-fall-rebound, 138-01.e1.e2_choppy-fall-times-volume-rebound | 2.65 | 13.0 |
 | 138-01.e1.e1_choppy-volume-graded-fall-rebound | 138-01.e1_choppy-heavy-volume-fall-size-rebound | plan | confirmed (+3.21) | profitable enough | not judged: the run serves no need | - | - | 0.29 | 32.0 |
+| 138-01.e1.e2_choppy-fall-times-volume-rebound | 138-01.e1_choppy-heavy-volume-fall-size-rebound | plan | confirmed (+2.47) | not profitable enough (failed: Calmar) | not judged: the run serves no need | - | 7.d: 138-01.e1.e2.d1_choppy-volume-fall-after-slide, 138-01.e1.e2.d2_choppy-volume-fall-two-day-rebound | 0.72 | 11.5 |
+| 136-01.d1.b1_choppy-agitated-rebound-more-coins | 136-01.d1_agitated-choppy-fall-rebound | plan | confirmed (+2.04) | profitable enough | not judged: the run serves no need | - | 7.g: no ideas: The only new pattern that stands out off the held map is the falling-agitated Friday rise (F4), and it is a calendar condition that cannot be written as a graded idea. The on-theme findings (F1–F3) confirm the tested idea as it is, and F5 repeats books the map already holds in falling calm short. | 0.92 | 31.3 |
+| 136-01.g1.b1_choppy-agitated-fall-rebound | 136-01.g1_choppy-agitated-scaled-fall-rebound | plan | inconclusive (+1.44) | profitable enough | not judged: the run serves no need | - | 7.b: 136-01.g1.b1.b1_choppy-agitated-convex-fall-rebound; 7.e: 136-01.g1.b1.e1_choppy-agitated-outsized-fall-next-day; 7.g: 136-01.g1.b1.g1_calm-chop-scaled-fall-rebound | 1.74 | 13.5 |
+| 136-01.g1.b1.e1_choppy-agitated-outsized-fall-next-day | 136-01.g1.b1_choppy-agitated-fall-rebound | plan | inconclusive (+1.95) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 136-01.g1.b1.e1.b1_choppy-agitated-fall-more-coins; 7.g: 136-01.g1.b1.e1.g1_choppy-agitated-fall-two-day-rebound | 1.00 | 12.4 |
+| 137-01_choppy-fall-convex-rebound | - | plan | no effect (+0.43) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: 137-01.c1_choppy-fall-proportional-rebound, 137-01.c2_choppy-agitated-fall-rebound; 7.g: 137-01.g1_choppy-fall-proportional-rebound | 1.15 | 13.0 |
+| 134-02_large-down-day-next-rise | - | plan | inconclusive (+1.05) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 134-02.b1_agitated-deep-fall-next-day-rise, 134-02.b2_deep-fall-rise-more-coins; 7.g: 134-02.g1_choppy-deep-fall-next-rise, 134-02.g2_deep-low-close-fall-rebound, 134-02.g3_two-sided-shock-next-day-rise | 1.08 | 13.1 |
+| 134-02.b1_agitated-deep-fall-next-day-rise | 134-02_large-down-day-next-rise | plan | inconclusive (+1.15) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 134-02.b1.b1_agitated-deep-fall-more-coins; 7.g: 0 ideas, 2 discoveries (2 explorations) | 0.94 | 12.0 |
+| 134-02.b2_deep-fall-rise-more-coins | 134-02_large-down-day-next-rise | plan | inconclusive (+1.18) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.b: 134-02.b2.b1_agitated-deep-fall-rebound; 7.g: 134-02.b2.g1_choppy-deep-fall-next-rise, 134-02.b2.g2_rising-up-shock-continues, 134-02.b2.g3_low-closing-shock-fall-rebounds | 1.06 | 13.1 |
 
 ## Consumption
-22 ideas, 25.50 USD, 386.8 minutes in all.
+30 ideas, 34.10 USD, 506.7 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 5.91 | 9.9 |
-| step4_backtest | 0.00 | 235.2 |
-| step5_verdict | 4.34 | 14.4 |
-| step6_check | 0.00 | 1.4 |
-| chart_files | 0.00 | 0.5 |
-| step7_7.g | 5.97 | 13.9 |
+| step3_plan | 6.66 | 13.0 |
+| step4_backtest | 0.00 | 312.3 |
+| step5_verdict | 5.90 | 19.5 |
+| step6_check | 0.00 | 1.8 |
+| chart_files | 0.00 | 0.6 |
+| step7_7.g | 9.21 | 21.2 |
 | step7_7.a | 0.00 | 0.3 |
-| step7_7.d | 1.47 | 3.4 |
-| step7_7.e | 1.87 | 3.9 |
-| step7_7.c | 2.24 | 5.7 |
-| step7_7.b | 3.69 | 9.1 |
-| similarity_check | 0.00 | 1.0 |
-| common_record | 0.00 | 74.3 |
-| portfolio_update | 0.00 | 13.8 |
+| step7_7.d | 1.90 | 4.6 |
+| step7_7.e | 2.48 | 5.0 |
+| step7_7.c | 2.65 | 6.7 |
+| step7_7.b | 5.30 | 12.9 |
+| similarity_check | 0.00 | 1.2 |
+| common_record | 0.00 | 90.6 |
+| portfolio_update | 0.00 | 17.0 |

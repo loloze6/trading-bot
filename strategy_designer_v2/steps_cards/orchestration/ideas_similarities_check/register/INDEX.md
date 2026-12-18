@@ -90,9 +90,11 @@ An idea's latest record counts once.
 | 133-03.g1.b1_choppy-fall-rebound-more-coins_1d | confirmed | n1217_model_run | 1d | 12 | 1bfe5e9de | 2026-12-17T07:39:31 |
 | 134-01_absolute-shock-next-day-premium_1d | confirmed | n1217_model_run | 1d | 12 | 426e401b5 | 2026-12-17T01:26:59 |
 | 135-01_rising-market-shock-next-rise_1d | paying | n1217_model_run | 1d | 12 | cdbdf4d9f | 2026-12-17T01:52:14 |
+| 136-01.d1.b1_choppy-agitated-rebound-more-coins_1d | paying | n1217_model_run | 1d | 12 | b8b138f41 | 2026-12-18T00:57:47 |
 | 136-01.g1.e2_convex-scaled-fall-rebound_1d | paying | n1217_model_run | 1d | 12 | 03c8d361d | 2026-12-17T03:39:32 |
 | 136-01_choppy-market-fall-rebound_1d | confirmed | n1217_model_run | 1d | 12 | af288a7c2 | 2026-12-17T02:27:26 |
 | 138-01.e1.e1_choppy-volume-graded-fall-rebound_1d | paying | n1217_model_run | 1d | 12 | cfb3d48e0 | 2026-12-17T23:57:25 |
+| 138-01.e1.e2_choppy-fall-times-volume-rebound_1d | confirmed | n1217_model_run | 1d | 12 | cfb3d48e0 | 2026-12-18T00:28:43 |
 | 138-02_choppy-heavy-volume-fall-rebound_1d | paying | n1217_model_run | 1d | 12 | 1bfe5e9de | 2026-12-17T08:48:42 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |

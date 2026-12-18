@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean unusual 2-bar move after the cases",
+    "value": 0.007828839451129369,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day summed",
+      "value": 1.4424229884888031
+    },
+    "threshold": "confirm: > 0 with t >= 2 and Spearman > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, unusual 2-bar move) > 0",
+    "value": 0.07976370363873389,
+    "passed": true
+  },
+  "counts": {
+    "cases": 473,
+    "distinct days": 316
+  },
+  "decided_by": "The t lies between -2 and 2 (or is undefined), which the plan calls inconclusive.",
+  "reading": "Cases are bars at positions 0, 2, 4, ... of each window with forecast > 0, regime_trend 'choppy' and regime_agitation 'agitated' and a close 2 bars later in the same window; the normal drift is the coin's mean 2-bar return on that grid over all its windows; t is the weighted mean over a day-clustered standard error (weighted deviations summed per day, small-sample factor D/(D-1)); the minimum is read as at least 50 cases and at least 30 distinct days, either one missing making the result not observable; the situation is a raw scaled_fall value > 0 (price fall when the raw value is not recorded), on the long side.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 943,
+    "in_regime": 943,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.442 (not below 1), 473 cases (30 needed)",
+    "t_in_idea_direction": 1.4424229884888031,
+    "cases": 473
+  }
+}
