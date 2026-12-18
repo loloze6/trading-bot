@@ -356,7 +356,7 @@ Sessions A, B, C and E sent their final messages; they match what is above. What
 | Leaders and laggards | 9 | 2 | 0 | 3.9 / 16.1 | 7 ideas; "the leaders' own move" now built |
 | US rates | 6 | 6 | 0 | 7.4 / 12.6 | 2 records to retest (made with the engine defect), 1 cut mid-test |
 | Price of leverage | 2 | 1 retested | not judged yet | 5.31 / 14.69 | the fix works (0 trades before, 6,231 after); both ideas still need their verdict |
-| Funding (corrected) | | | | | no message yet |
+| Funding (corrected) | 10 | 6 (3 read the funding) | 0 | 5.65 / 14.35 | **the theme's claim** (funding against its own past): 4 ideas wait for that one component |
 
 Two run sessions call the stop "the weekly limit". If so, the runs' own model calls may stay refused after today's
 reset. I do not know yet; the next run that makes a model call will tell.
