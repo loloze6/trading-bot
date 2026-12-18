@@ -58,7 +58,11 @@ FIRST_DAYS_LEFT_OUT = 90
 
 
 def others(symbol: str, coin_list: Sequence[str]) -> list:
-    """The other coins of the list, in the list's order: the list without `symbol` (the coin the run trades)."""
+    """The other coins of the list, in the list's order: the list without `symbol` (the coin the run trades). A coin
+    listed twice is refused: the list is a set of coins in an order (a second column of the same coin would count it
+    twice in every aggregate)."""
+    if len(set(coin_list)) != len(coin_list):
+        raise ValueError(f"the run's list names a coin twice: {list(coin_list)}")
     return [c for c in coin_list if c != symbol]
 
 
@@ -78,16 +82,24 @@ def file_name(symbol: str, exchange: str, file_bar_seconds: int) -> str:
     return f"{prefix}{symbol}_{CcxtFetcher._seconds_to_ccxt_timeframe(file_bar_seconds)}.csv"
 
 
-def first_day(symbol: str, exchange: str, data_dir=DATA_DIR) -> Optional[pd.Timestamp]:
-    """The coin's first day of trading: the first row of its daily file (None without one). Reads one past date."""
-    path = Path(data_dir) / file_name(symbol, exchange, 86400)
-    if not path.exists():
-        return None
+def _first_row_day(path: Path) -> Optional[pd.Timestamp]:
     with open(path, newline="") as f:
         reader = csv.reader(f)
-        next(reader)
+        next(reader, None)
         row = next(reader, None)
     return None if row is None else pd.Timestamp(row[0][:10])
+
+
+def first_day(symbol: str, exchange: str, data_dir=DATA_DIR) -> Optional[pd.Timestamp]:
+    """The coin's first day of trading: the first row of its daily file; without one (a venue with hourly files only),
+    the earliest first row of its 4h and 1h files; None without any file. Reads past dates only."""
+    daily = Path(data_dir) / file_name(symbol, exchange, 86400)
+    if daily.exists():
+        return _first_row_day(daily)
+    days = [_first_row_day(Path(data_dir) / file_name(symbol, exchange, b)) for b in (14400, 3600)
+            if (Path(data_dir) / file_name(symbol, exchange, b)).exists()]
+    days = [d for d in days if d is not None]
+    return min(days) if days else None
 
 
 def first_used_day(symbol: str, exchange: str, data_dir=DATA_DIR) -> Optional[pd.Timestamp]:

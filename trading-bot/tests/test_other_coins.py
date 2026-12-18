@@ -327,3 +327,33 @@ def test_the_batched_join_equals_one_join_per_column():
         assert err_one == err_many
         if err_one is None:
             pd.testing.assert_frame_equal(one, many)
+
+
+# ---------------------------------------------------------------------------
+# 7. hardening (2026-12-18)
+# ---------------------------------------------------------------------------
+
+def test_a_coin_listed_twice_is_refused():
+    with pytest.raises(ValueError, match="twice"):
+        O.others("ETHUSD", ["BTCUSD", "ETHUSD", "BTCUSD"])
+
+
+def test_a_venue_with_hourly_files_only_reads_its_coins_from_their_first_file_row():
+    """Binance's local files are 1h and 4h only: a coin's first day is its files' earliest first row (no daily file)."""
+    assert O.first_day("AVAXUSDT", "binance") == pd.Timestamp("2023-11-27")
+    f = O.other_coins_frame("SOLUSDT", ["SOLUSDT", "AVAXUSDT"], "2024-06-01", "2024-06-05", 14400, "binance")
+    assert f["other_close_1"].notna().all()
+
+
+def test_4h_bars_built_from_the_hourly_files_equal_the_4h_files_but_the_summed_volume_digits():
+    a = O.other_coins_frame("ETHUSD", ["BTCUSD", "ETHUSD"], "2024-03-01", "2024-03-05", 14400, "kraken")
+    b = O.other_coins_frame("ETHUSD", ["BTCUSD", "ETHUSD"], "2024-03-01", "2024-03-05", 14400, "kraken",
+                            file_bar_seconds=3600)
+    for f in ("open", "high", "low", "close"):
+        assert (a[f"other_{f}_1"] == b[f"other_{f}_1"]).all()
+    assert np.allclose(a["other_volume_1"], b["other_volume_1"], rtol=0, atol=1e-9)
+
+
+def test_a_coin_of_the_list_without_files_has_no_values():
+    f = O.other_coins_frame("ETHUSD", ["ETHUSD", "BTCUSD", "XYZUSD"], "2024-03-01", "2024-03-02", 86400, "kraken")
+    assert f["other_close_1"].notna().all() and f["other_close_2"].isna().all()
