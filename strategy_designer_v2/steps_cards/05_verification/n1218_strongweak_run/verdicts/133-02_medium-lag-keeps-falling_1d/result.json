@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual move per short case over 14 bars (short side)",
+    "value": 0.004769409119076317,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.6732345693965355
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of 14-bar return minus drift on forecast, grid bars with forecast < 0",
+    "value": -0.0020991269260790687,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 1013,
+    "cases": 1516,
+    "grid bars in the regression": 1044
+  },
+  "decided_by": "The t is between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.673 (below 1), 1013 cases (30 needed).",
+  "reading": "A short bet is a fall of the forecast of at least 2 points from its highest negative level since the last bet (from 0 after a flat), the first per 14-bar grid cell, cases whose 14 bars run past the window's end are dropped, the drift is each coin's mean 14-bar grid return over all its windows, the day-clustered t uses a D/(D-1) correction, and the plan's 30-day minimum maps to 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.673 (below 1), 1013 cases (30 needed)",
+    "t_in_idea_direction": 0.6732345693965355,
+    "cases": 1013
+  }
+}

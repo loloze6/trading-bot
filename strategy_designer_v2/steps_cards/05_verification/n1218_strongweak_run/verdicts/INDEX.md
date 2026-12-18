@@ -1,0 +1,8 @@
+133-01_medium-lead-keeps-rising_1d: no effect (fit: exact) [main: 0.0121013; t of the weighted mean, same-date cells summed 0.810888; grid cells with forecast > 0 861, distinct dates 225]
+133-02_medium-lag-keeps-falling_1d: no effect (fit: adapted) [main: 0.00476941; t of the mean, cases of one day summed 0.673235; distinct days with cases 1013, cases 1516, grid bars in the regression 1044]
+133-05_one-day-outrun-falls-back_1d: no effect (fit: exact) [main: 0.000895147; t of the mean, cases of one day summed 0.717251; distinct days carrying cases 3081, cases 7799]
+133-06.b1_underrun-bounce-wider-market_1d: no effect (fit: exact) [main: 0.00160921; t of the weighted mean, cases of each day summed 0.877953; positive-forecast grid cases 7855, distinct days 1689]
+133-06.b2_underrun-bounce-on-market-falls_1d: inconclusive (fit: adapted) [main: 0.00340022; t of the mean, cases of one day taken together 1.08464; cases 3482, distinct days 850]
+133-06_one-day-underrun-bounces-back_1d: inconclusive (fit: exact) [main: 0.000193975; day-clustered OLS t 1.75988; distinct days with forecast > 0 on the grid 1689, grid cases 14541, grid cases with forecast > 0 7855]
+133-07_monthly-leader-rebalanced-down_1d: no effect (fit: exact) [main: -0.00574486; t of the mean, cases of one day summed -0.813638; distinct days with short cases 478, cases across all coins 1773]
+133-08_monthly-laggard-bought-back_1d: no effect (fit: exact) [main: 0.00105709; day-grouped t 0.297658; grid cases with forecast > 0 2273, distinct days of those cases 475]

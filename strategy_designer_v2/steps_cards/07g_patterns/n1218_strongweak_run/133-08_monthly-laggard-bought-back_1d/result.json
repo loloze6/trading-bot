@@ -1,0 +1,37 @@
+{
+  "line": "7.g",
+  "backtest": "133-08_monthly-laggard-bought-back_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.47012449999999995,
+  "findings": {
+    "F1": "The tested 30-day lag shows no graded rebound: on the 7-day grid (174 to 175 cases per quintile), the 7-day excess return runs +2.95 % (t 0.80) in the deepest-lag quintile (gap \u221228 %), then \u22121.82 %, \u22121.73 %, +1.25 % and +0.30 % in the furthest-ahead quintile. Scaling the gap by volatility gives the same non-monotone shape (+4.39 % t 1.20, \u22122.72 % t \u22122.15, \u22121.98 %, +0.31 %, +0.95 %). This matches step 5's unusual move of +0.35 % (t 0.77).",
+    "F2": "A shorter lead fades in choppy markets only. The rank correlation of the 7-day gap to the other coins' average with the next 7-day return against them averages \u22120.153 over the 7 grid offsets (each between \u22120.222 and \u22120.107, about 246 cases each). The 14-day gap gives \u22120.150 (between \u22120.181 and \u22120.119). In rising markets the same correlations are \u22120.012 (7-day gap) and +0.050 (14-day gap); in falling markets they are \u22120.027 and +0.027.",
+    "F3": "The choppy-market fade is graded and two-sided (offset-0 grid, about 50 cases per quintile):",
+    "F4": "The choppy fade is not uniform and is only moderately sure.",
+    "F5": "Off the theme, a calendar pattern appears in every trend. The day-averaged next-day return after a Thursday close is +0.75 % (t 2.54, 310 days) and after a Friday close +0.80 % (t 3.33), against +0.06 % to +0.29 % on Saturday, Sunday and Monday. Tuesday, Thursday and Friday minus the other days is positive in 5 of 6 years (2019 t 3.37) and in falling markets (t 2.17). It is not graded, and the map already holds it in rising markets (045-01, late-week gain), so no idea is drawn from it.",
+    "F6": "The book trails holding:"
+  },
+  "ideas": [
+    {
+      "idea": "In a choppy market, a coin whose 7-day return has run further ahead of the average 7-day return of the other coins in its market gives that lead back against them over the next 7 days, and one that has fallen further behind them catches up. The wider the 7-day gap either way, the larger the move back.",
+      "consequence": "In a sideways market, a trader leans against a coin's one-week lead over its peers, selling the week's leader and buying the week's laggard in proportion to the gap, rather than buying month-long laggards.",
+      "name": "choppy weekly lead given back",
+      "from": "F2, F3, F4, F1",
+      "side": "both",
+      "regime": "choppy",
+      "refs": [
+        "F2",
+        "F3",
+        "F4",
+        "F1"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-08.g1_choppy-weekly-lead-given-back"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

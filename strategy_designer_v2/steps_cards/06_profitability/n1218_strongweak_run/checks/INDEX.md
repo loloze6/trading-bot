@@ -1,0 +1,8 @@
+133-01_medium-lead-keeps-rising_1d: not profitable enough [Sharpe 1.014; Sharpe minus holding's Sharpe 0.09304; Calmar 0.7141]
+133-02_medium-lag-keeps-falling_1d: not profitable enough [Sharpe -0.7633; Sharpe minus holding's Sharpe -1.684; Calmar -0.2881]
+133-05_one-day-outrun-falls-back_1d: not profitable enough [Sharpe -1.271; Sharpe minus holding's Sharpe -2.192; Calmar -0.3153]
+133-06.b1_underrun-bounce-wider-market_1d: not profitable enough [Sharpe 0.4652; Sharpe minus holding's Sharpe -0.4558; Calmar 0.1573]
+133-06.b2_underrun-bounce-on-market-falls_1d: not profitable enough [Sharpe 0.5661; Sharpe minus holding's Sharpe -0.3549; Calmar 0.2339]
+133-06_one-day-underrun-bounces-back_1d: not profitable enough [Sharpe 0.4652; Sharpe minus holding's Sharpe -0.4558; Calmar 0.1573]
+133-07_monthly-leader-rebalanced-down_1d: not profitable enough [Sharpe -1.191; Sharpe minus holding's Sharpe -2.112; Calmar -0.2529]
+133-08_monthly-laggard-bought-back_1d: not profitable enough [Sharpe 0.6041; Sharpe minus holding's Sharpe -0.3169; Calmar 0.2605]

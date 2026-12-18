@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-bar move of short cases, short direction",
+    "value": 0.0008951472689765416,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.7172510752958038
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on |forecast|",
+    "value": -0.00024889550667452943,
+    "passed": false
+  },
+  "counts": {
+    "distinct days carrying cases": 3081,
+    "cases": 7799
+  },
+  "decided_by": "The t lies between -2 and 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction +0.717 (below 1), 3081 cases (30 needed).",
+  "reading": "A case is a short bet per the holding-period rule (the forecast's short magnitude rising by >= 2 points from its lowest level on the short side since its last bet, reset to 0 when flat, starting from 0 each window), taken once per non-overlapping 2-bar grid cell of each window (its first bet in the cell), with the 2-bar return from that bar's close inside the window; drift is the coin's mean 2-bar return on the grid of all its windows; the t clusters cases by UTC day; the plan's 'fewer than 100 distinct days' minimum is applied as 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.717 (below 1), 3081 cases (30 needed)",
+    "t_in_idea_direction": 0.7172510752958038,
+    "cases": 3081
+  }
+}

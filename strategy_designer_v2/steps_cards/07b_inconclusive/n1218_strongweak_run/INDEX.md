@@ -1,0 +1,8 @@
+133-01_medium-lead-keeps-rising_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+133-02_medium-lag-keeps-falling_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+133-05_one-day-outrun-falls-back_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+133-06.b1_underrun-bounce-wider-market_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+133-06.b2_underrun-bounce-on-market-falls_1d: 2 ideas (2 explorations)
+133-06_one-day-underrun-bounces-back_1d: 2 ideas (2 explorations)
+133-07_monthly-leader-rebalanced-down_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
+133-08_monthly-laggard-bought-back_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean 14-bar excess return",
+    "value": 0.012101252933337404,
+    "statistic": {
+      "name": "t of the weighted mean, same-date cells summed",
+      "value": 0.8108880334267444
+    },
+    "threshold": "> 0 with t >= 2 (and slope > 0) to confirm; < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on forecast",
+    "value": 0.00099920482493318,
+    "passed": true
+  },
+  "counts": {
+    "grid cells with forecast > 0": 861,
+    "distinct dates": 225
+  },
+  "decided_by": "The t of the forecast-weighted mean excess return is between -2 and 2 (or undefined). No effect (common/verdicts.md): t in the idea's direction +0.811 (below 1), 225 cases (30 needed).",
+  "reading": "Normal drift is each coin's mean 14-bar return over all its non-overlapping grid cells in all windows. The t of the forecast-weighted mean uses a date-clustered standard error, sqrt(G/(G-1) * sum over dates of (sum of f*(excess-mean))^2) / sum(f). Following the workflow, the plan's minimum counts, if not reached, give 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.811 (below 1), 225 cases (30 needed)",
+    "t_in_idea_direction": 0.8108880334267444,
+    "cases": 225
+  }
+}
