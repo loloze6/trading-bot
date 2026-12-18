@@ -7,7 +7,7 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 - **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
   coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
 - **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
-- **Running:** task 6, the 10 common records (`common_record.py --register --keys-file
+- **Done since:** task 6, the 10 common records (below). **Was running:** task 6, the 10 common records (`common_record.py --register --keys-file
   runs/night_20261218/coins_rules/calmar_only_without_common_record.json --shard i/3`, logs scratchpad `cr_shard*.txt`;
   resumable: a record whose result exists is not run again). **Next:** commit each record as it lands; the final
   message at 09:00 UTC.
@@ -49,7 +49,7 @@ years not used to choose.**
 | 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
 | 4 | why v8's five reference tests fail | done: cause proven; a decision for the operator |
 | 5 | why line 7.d did not run on 135-02.b1 | done |
-| 6 | (the designer, 00:53) the 10 Calmar-only common records session A lacks | running (3 shards) |
+| 6 | (the designer, 00:53) the 10 Calmar-only common records session A lacks | done: 10 of 10 (`c212313c424`) |
 | 7 | (the designer, 00:53) task 4's option A as a proposal | prepared as new files; the change of the live file blocked, for the operator |
 
 ## Task 1: the new final draw
@@ -350,3 +350,34 @@ or replaced by its value read once; no code changed).
    speeds up; (b) a sparse checkout or sparse index of `04_backtest/` (the files stay in history, not in the work tree);
    (c) the fix of 3 alone (the engine stops paying; every other git command stays slow). (a) needs a decision on where
    the window files live (git history keeps them).
+
+## Task 6 (the designer, 00:53): the 10 Calmar-only common records session A lacked
+**Done: 10 of 10**, by the standard tool (`orchestration/common_record/helper/common_record.py --register --keys-file
+runs/night_20261218/coins_rules/calmar_only_without_common_record.json`, A's list, copied), on the common records' 25
+coins (`coins.common_record_coins()`), **all made with the git-mark fix `bc44d60c213`** (about 210 to 250 s a record,
+against about 2 hours before it under three jobs). Commits `be57efd8f86` (3), `6f6d8b2400f` (5), `c212313c424` (2).
+| Record | Step 5 on the common record | Step 6 |
+|---|---|---|
+| loop20261203b_r02 103-01.g1.b2_range-multiple-three-day-li | confirmed | not profitable enough |
+| loop20261203b_r02 103-01.g2_wide-cluster-short-lift | confirmed | not profitable enough |
+| loop20261203b_r02 103-02.g1_calm-chop-width-graded-rise | inconclusive | not profitable enough |
+| loop20261203b_r03 103-02.d1.e1.d1_wide-day-with-strong-mom | confirmed | profitable enough |
+| loop20261203b_r03 103-02.d1.e1_wide-day-three-day-rise | confirmed | not profitable enough |
+| loop20261203b_r03 103-02_range-over-return-swing-rise | inconclusive | not profitable enough |
+| loop20261203b_r03 104-02_three-day-range-over-swing-rise | inconclusive | profitable enough |
+| loop20261203b_r10 103-01.g2.d1.e1.e1.d1_unusually-wide-low | confirmed | not profitable enough |
+| loop20261203b_r10 103-01.g2.d1.e1.e1_calm-chop-wide-low-cl | confirmed | not profitable enough |
+| night20261210_c2b 122-02_concentrated-fall-share-rebound | confirmed | not profitable enough |
+(25 of 25 coins, 391 coin-windows each.) Three are inconclusive on the common record though confirmed in their research
+runs; two pay on it (103-02.d1.e1.d1, 104-02).
+**What is committed for each:** `run.md`, `config.json`, `chart_bars.csv.gz`, `chart_trades.csv.gz`, its step 5 folder
+(`measure.py`, `result.json`, `size.json`, `verdict.md`), its step 6 folder (`check.md`, `result.json`), its result
+`orchestration/common_record/<run>/<id>.json` and the four INDEX lines. **Not committed:** the record's per-window files
+(about 1,250 a record: `wK/manifest.json`, `metrics.json`, `forecast_distribution.csv`, `windows/` logs), which the
+common records made before did commit (the designer's instruction and "records stay small"; they stay in this
+container, listed in its `.git/info/exclude`). **Checked from a clean checkout of `c212313c424`** (a sparse worktree,
+not this container's files): `combine/update.has_common_record` is true for all 10, `lib.coin_days` (what `combine` and
+A's judge read, `orchestration/portfolio_rule_judge/helper/judge_rule.py`) gives 47,605 coin-days on 25 coins from the
+chart file of each, `update.record_sha256` reads each: **no per-window file is needed** (they are read only when a chart
+file is missing). One consequence: task 3 (iii)'s check of corrected data reads the per-window manifests, so it cannot
+check these 10 records from a clone (it can in this container).
