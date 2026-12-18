@@ -3,4 +3,5 @@
 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip_1d: confirmed (fit: adapted) [main: 0.0499486; t of the mean, cases clustered by day 3.37049; cases 152, days 64]
 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues_1d: confirmed (fit: adapted) [main: 0.0378125; t of the mean, cases summed per day 2.93977; cases 266, days 100, active bars 371, slope t 0.466043]
 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues_1d: confirmed (fit: adapted) [main: 0.0493946; t of the mean, cases of one day together 3.44494; cases 170, days 71]
+134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days_1d: confirmed (fit: adapted) [main: 0.0666258; t of weighted mean, cases of a day summed 2.84251; cases 147, distinct days 65]
 135-02.b1_two-day-rise-reversal-more-coins_1d: inconclusive (fit: exact) [main: -0.00200214; OLS slope t -1.40881; independent cases 186]
