@@ -199,3 +199,28 @@ candles): at 00:59:52 the 00:00 candle read volume 864.23 BTC; the 01:00 candle 
 00:00 candle became final (close 45,196.76, volume 864.86): the candles endpoint is refreshed about every 5 minutes. A
 bar deciding a few seconds after the hour cannot have that hour's Coinbase close: the feed must declare a 5-minute delay
 (in practice: read one bar later) or take the price from the trades endpoint at the hour.
+
+## (d) Series 3: Wikipedia views (01:15)
+`wiki_history.py`, `wiki_history.json` (Wikimedia rate-limits this host: about 2 hours of paced calls, one usage stop in
+between, resumed). **History:** the article and every title redirecting to it, summed by day, because a renamed
+article keeps its old views under its old title (Polkadot's current title: views from 2024-09; summed: from 2017-12).
+20 of 24 live coins have an article under the names tried (not ATOM, CRV, LDO, NEAR). **Quality** (fixed before
+reading): breaks 0 on 12 of 15 portfolio coins with an article; days without views after the first: 0 on 9 (AAVE 2,326,
+DOT 1,073, TRX 541); automated traffic, split out by Wikimedia only from 2020-05, is 8 to 22 % of the people's count
+(INJ 50 %): the count before 2020-05 holds an unknown part of it. **Live:** a day appears the next day (not there at
+00:29 UTC for 2026-12-17); the hour not measured (429 since). **Verdict:** usable on 8 coins (BTC, ETH, LTC, DOGE, XRP,
+BCH, FIL, ALGO), read one day late.
+
+## (d) Series 5: Kraken spot trades with their side, sampled before the 135-hour fetch (01:15)
+`spot_flow_sample.py`, `spot_flow_sample.json`: 120 random hours a coin (seed fixed before), 2023-01 to 2026-11, spot's
+taker buy share against the perpetual's (analytics `cvd` hourly buckets), the stand-in rule:
+| Coin | Correlation | Same sign | Spot trades an hour (median) | Verdict |
+|---|---|---|---|---|
+| BTC | 0.352 | 60.0 % | 1,224 | good (just) |
+| ETH | 0.201 | 55.8 % | 644 | poor |
+| XRP | 0.105 | 55.8 % | 546 | poor |
+| ADA | -0.003 | 50.0 % | 176 | poor |
+**Reading:** the third measure tonight with the same answer (Binance's flow 0.10, spot's trade size 0.00 to 0.26,
+spot's flow 0.00 to 0.35): who trades and which side they take belong to each market. The full fetch (about 135 hours)
+would give spot's own crowd in the choose years, not our market's; our market's flow exists from 2022-03 only (#6, #34).
+Not fetched.
