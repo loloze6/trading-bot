@@ -108,6 +108,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T73 | [How a variant of a held strategy can replace it](73_a-variant-replaces-its-parent.md) | combine's rule 4, the reasoning layer; open (line A37) |
 | T74 | [Admitting a strategy that reduces the portfolio's cause of loss](74_admitting-a-strategy-that-reduces-the-cause.md) | combine's rules 1 to 6; reopened 2026-12-16, for the operator's decision (line A38) |
 | T75 | [The why's costs path (fees and slippage)](75_the-costs-path-of-the-why.md) | the reasoning layer's why; open (line A39) |
+| T76 | [The backtest's per-window files fill the repository](76_backtest-records-fill-the-repository.md) | step 4, "records stay small"; open (2026-12-18, the clean-up): 96 % of the tracked files; measure who reads what first |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
 | # | Topic | Status |
