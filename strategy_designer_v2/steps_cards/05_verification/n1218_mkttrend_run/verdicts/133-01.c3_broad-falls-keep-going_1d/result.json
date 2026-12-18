@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual 5-day move (return minus coin's mean 5-day return, sign flipped)",
+    "value": -8.817021658802527e-05,
+    "statistic": {
+      "name": "t of the mean over day-summed deviations",
+      "value": -0.01658710997684903
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 distinct days; reject: t <= -2 over >= 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "deeper-half minus shallower-half mean short-side unusual move (split at median forecast)",
+    "value": 0.009179327975147396,
+    "passed": true
+  },
+  "counts": {
+    "distinct days": 362,
+    "cases": 2846
+  },
+  "decided_by": "The t lies between -2 and 2 (or the mean is not above 0), which the plan rules inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.017 (below 1), 2846 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,5,10,... per window) with forecast < 0 and a full 5-bar return in the window; the coin's mean 5-day return is over all its grid bars in all windows; the deeper half is forecast <= median and the shallower half forecast > median; breadth for the situation check is the recorded component value where present, else recomputed from the closes.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.017 (below 1), 2846 cases (30 needed)",
+    "t_in_idea_direction": -0.01658710997684903,
+    "cases": 2846
+  }
+}

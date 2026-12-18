@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9921801689083516,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move per short case, sign flipped (short direction)",
+    "value": 0.006156505462977229,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.9745210499225356
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting check passes); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, top half of |forecast| minus bottom half > 0",
+    "value": -0.00649805220929103,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 1092,
+    "cases": 2900
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2.",
+  "reading": "A case is the first short bet (forecast more negative by >= 2 points than its least-negative level since the last bet, reset at flat or a side change) in each 5-bar grid cell of its window, the drift is the coin's mean 5-bar grid return over all its windows, the halves are the floor(n/2) cases with the smallest and largest |forecast| (middle case dropped when n is odd), and fewer than 30 case days is reported as not observable per the minimum-count rule.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.975 (not below 1), 1092 cases (30 needed)",
+    "t_in_idea_direction": 1.9745210499225356,
+    "cases": 1092
+  }
+}

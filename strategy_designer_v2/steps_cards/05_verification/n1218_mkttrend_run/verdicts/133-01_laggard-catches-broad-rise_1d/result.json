@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9914325311830666,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 5-bar excess return over the coin's mean 5-bar return, on grid bars with forecast > 0",
+    "value": -0.004888517384429791,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -0.9115201329718905
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess of cases with forecast above the cases' median >= mean excess of the remaining cases",
+    "value": 0.0067603612387515475,
+    "passed": true
+  },
+  "counts": {
+    "distinct case days": 330,
+    "cases": 1568
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.912 (below 1), 330 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with forecast > 0 and a close 5 bars later in the same window; the coin's mean 5-bar return is taken on the same grid over all its windows; the t uses deviations summed per UTC day; 'above the median' is strictly above, the rest are the remaining cases; the plan's 'fewer than 30 distinct case days' minimum is reported as 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.912 (below 1), 330 cases (30 needed)",
+    "t_in_idea_direction": -0.9115201329718905,
+    "cases": 330
+  }
+}

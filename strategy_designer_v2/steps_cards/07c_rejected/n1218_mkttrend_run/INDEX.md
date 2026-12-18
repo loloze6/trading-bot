@@ -1,0 +1,5 @@
+133-01.c1_coins-follow-broad-common-moves_1d: 2 ideas (1 explorations)
+133-01.c2_laggard-rises-in-agitated-uptrend_1d: not run: entry condition not met (step 5: mismatch; step 6: not profitable enough)
+133-01.c3_broad-falls-keep-going_1d: 3 ideas (2 explorations)
+133-01_laggard-catches-broad-rise_1d: 3 ideas (2 explorations)
+133-02_laggard-catches-broad-fall_1d: not run: entry condition not met (step 5: inconclusive; step 6: not profitable enough)
