@@ -1,0 +1,1 @@
+135-02_laggards-rise-in-broad-rises_1d: no effect (fit: adapted) [main: 0.010635; t of the weighted mean, cases summed per day 0.952267; independent days with a positive forecast 136, in-regime grid cases with forecast > 0 935, in-regime grid bars with gap > 0 856, out-of-regime grid bars with gap > 0 3737]

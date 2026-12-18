@@ -14,7 +14,9 @@ Pins, on the real local files where they exist:
       D3 bars.csv rounds every column to 6 decimals: an hourly funding rate (about 1e-5) loses its digits;
       D4 the run's manifest hashes the prices only: two runs on different feed files cannot be told apart;
       D5 a rate row is in force until the next row: the last stand-in 8-hour row before a cut counts one hour.
-      D2 and D5 are fixed on this branch (2026-12-18, data_manager.accrue_on_grid): their tests pass, unmarked.
+      D2 and D5 are fixed on this branch (2026-12-18, data_manager.accrue_on_grid): their tests pass, unmarked;
+      D1, D3, D4 fixed by session B (merged 2026-12-18): their tests read B's mechanism (a feed's declared scope;
+      write_bars_csv's full_precision; feed_data_sha256 in the manifest's feeds block) and pass, unmarked.
 
 Why this can't leak: it reads stored files and runs no strategy.
 """
@@ -93,8 +95,6 @@ def test_every_feed_declares_its_four_rules():
             assert name in table, name
 
 
-@pytest.mark.xfail(strict=True, reason="D1 (common/extra_series.md): a per-coin feed with no rows for a coin takes "
-                                       "the first coin's rows; to be fixed in the feed mechanism")
 def test_a_coin_without_rows_never_gets_another_coins_rows():
     from data.fetchers.base_fetcher import BaseFetcher
 
@@ -115,7 +115,9 @@ def test_a_coin_without_rows_never_gets_another_coins_rows():
             return pd.DataFrame()
 
     dm = DataManager(["AAAUSD", "BBBUSD"], interval_seconds=86400, mode="backtest")
-    dm.register_feed("x", TwoCoins(), window_seconds=0, agg="last", fill="carry_forward")
+    # D1's fix (session B, merged 2026-12-18): a feed declares its scope (feed_registry.FEED_SCOPE); a per-coin feed
+    # with no rows for a coin is empty for it
+    dm.register_feed("x", TwoCoins(), window_seconds=0, agg="last", fill="carry_forward", scope="per coin")
     bars = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=5, freq="D"), "open": 1.0, "high": 1.0,
                          "low": 1.0, "close": 1.0, "volume": 1.0})
     got = dm._premerge_aux_feeds("BBBUSD", bars)["x"]
@@ -162,19 +164,17 @@ def test_a_rate_row_is_in_force_for_its_sources_own_period():
     assert (h[h.index != pd.Timestamp("2024-01-01 10:00")].iloc[:47] == 1e-5).all()
 
 
-@pytest.mark.xfail(strict=True, reason="D3 (common/extra_series.md): bars.csv is rounded to 6 decimals")
 def test_the_record_keeps_a_feeds_value(tmp_path):
     from reporting.run_artifact import write_bars_csv
     df = pd.DataFrame({"timestamp": ["2024-01-01"], "close": [1.0], "funding_rate": [1.25e-5]})
-    write_bars_csv(tmp_path, df)
+    write_bars_csv(tmp_path, df, full_precision=["funding_rate"])   # D3's fix (session B): the run's feeds whole
     back = pd.read_csv(tmp_path / "bars.csv")["funding_rate"].iloc[0]
     assert abs(back - 1.25e-5) < 1e-12, back
 
 
-@pytest.mark.xfail(strict=True, reason="D4 (common/extra_series.md): the manifest's data hash covers OHLCV only")
 def test_the_manifest_tells_two_feed_files_apart():
-    from reporting.run_artifact import data_sha256
+    from reporting.run_artifact import feed_data_sha256 as data_sha256   # D4's fix (session B): each feed's own hash
     a = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=3, freq="D"), "open": 1.0, "high": 1.0,
                       "low": 1.0, "close": 1.0, "volume": 1.0, "funding_rate": [1e-5, 2e-5, 3e-5]})
     b = a.assign(funding_rate=[9e-5, 9e-5, 9e-5])
-    assert data_sha256(a) != data_sha256(b)
+    assert data_sha256(a, ["funding_rate"]) != data_sha256(b, ["funding_rate"])

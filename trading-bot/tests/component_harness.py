@@ -56,9 +56,6 @@ def synthetic_bars(n=400, seed=7):
 SYNTHETIC_FEEDS = {
     "funding_rate": lambda rng, n: rng.normal(0.0001, 0.0003, n),
     "fear_greed": lambda rng, n: rng.integers(5, 95, n).astype(float),
-    "market_return": lambda rng, n: rng.normal(0.0, 0.03, n),
-    "market_coins": lambda rng, n: np.full(n, 20.0),
-    "coin_rank": lambda rng, n: rng.integers(0, 39, n) / 38.0,
     "taker_total_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n),
     "taker_buy_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n) * 0.5,
     "dvol": lambda rng, n: rng.uniform(30.0, 120.0, n),
@@ -72,6 +69,26 @@ SYNTHETIC_FEEDS = {
 }
 
 
+def _synthetic_other_coins(rng, n, coins=11):
+    """A feed family (data/feed_registry.py, FEED_FAMILIES): the run's other coins, each a random walk of candles like
+    synthetic_bars', in the columns the engine gives (data/other_coins.columns); a few empty bars, as holes."""
+    from data.other_coins import FIELDS, column
+    out = {}
+    for k in range(1, coins + 1):
+        close = 100.0 * np.exp(np.cumsum(rng.normal(0.0, 0.02, n)))
+        open_ = np.r_[close[0], close[:-1]]
+        bars = {"open": open_, "high": np.maximum(open_, close) * 1.005, "low": np.minimum(open_, close) * 0.995,
+                "close": close, "volume": rng.lognormal(10.0, 0.5, n)}
+        hole = rng.random(n) < 0.02
+        for f in FIELDS:
+            out[column(f, k)] = np.where(hole, np.nan, bars[f])
+    return out
+
+
+#: Synthetic columns of each feed family a component may declare.
+SYNTHETIC_FAMILIES = {"other_coins": _synthetic_other_coins}
+
+
 def with_feeds(cls, df, seed=11):
     """The bars plus a synthetic column for each feed the class declares and the bars lack (2026-12-17: a component
     that reads a feed is checked like any other)."""
@@ -79,10 +96,16 @@ def with_feeds(cls, df, seed=11):
     if not missing:
         return df
     rng = np.random.default_rng(seed)
-    unknown = [f for f in missing if f not in SYNTHETIC_FEEDS]
+    unknown = [f for f in missing if f not in SYNTHETIC_FEEDS and f not in SYNTHETIC_FAMILIES]
     if unknown:
         raise ValueError(f"no synthetic values for feed(s) {unknown}: add them to SYNTHETIC_FEEDS")
-    return df.assign(**{f: SYNTHETIC_FEEDS[f](rng, len(df)) for f in missing})
+    cols = {}
+    for f in missing:
+        if f in SYNTHETIC_FAMILIES:
+            cols.update(SYNTHETIC_FAMILIES[f](rng, len(df)))
+        else:
+            cols[f] = SYNTHETIC_FEEDS[f](rng, len(df))
+    return pd.concat([df, pd.DataFrame(cols, index=df.index)], axis=1)
 
 
 def bars_for(cls, params, df=None):
@@ -186,31 +209,38 @@ def check_engine(cls, params, df=None):
 
 
 def real_data(bar="1d", feeds=(), coins=None):
-    """Every cached Kraken coin's bars, by coin (or only `coins`, e.g. ['BTCUSD']). With `feeds`, the market's columns
-    among them are added as the engine adds them (data/market.py, from the coin's first bar where the market has a
-    coin: before it a market component has nothing to read); another feed is not computable here and raises."""
+    """Every cached Kraken coin's bars, by coin (or only `coins`, e.g. ['BTCUSD']). With `feeds`, the run's other
+    coins (the family 'other_coins') are added as the engine adds them (data/other_coins.py), the list being the coins
+    read here, from the bar after which another coin always has a close (before it such a component has nothing to
+    read at some bars); another feed is not computable here and raises."""
+    files = [f for f in sorted(DATA.glob(f"kraken_*_{bar}.csv"))
+             if coins is None or f.stem.split("_")[1] in coins]
+    listed = [f.stem.split("_")[1] for f in files]
     out = {}
-    for f in sorted(DATA.glob(f"kraken_*_{bar}.csv")):
+    for f in files:
         coin = f.stem.split("_")[1]
-        if coins is not None and coin not in coins:
-            continue
         d = pd.read_csv(f)
         d["timestamp"] = pd.to_datetime(d["timestamp"])
         d = d.reset_index(drop=True)
         if feeds:
-            from data.market import MARKET_COLUMNS, market_frame
             seconds = {"1h": 3600, "4h": 14400, "1d": 86400}[bar]
-            if any(x in MARKET_COLUMNS for x in feeds):
-                m = market_frame(coin, str(d["timestamp"].min().date()), str(d["timestamp"].max().date()), seconds,
-                                 "kraken")
+            lo, hi = str(d["timestamp"].min().date()), str(d["timestamp"].max().date())
+            if "other_coins" in feeds:
+                from data.other_coins import other_coins_frame
+                m = other_coins_frame(coin, listed, lo, hi, seconds, "kraken")
                 d = d.merge(m, on="timestamp", how="left")
-            for x in [x for x in feeds if x not in MARKET_COLUMNS]:   # a feed stored in a file (2026-12-17)
-                d = d.merge(feed_on_bars(x, coin, seconds, str(d["timestamp"].min().date()),
-                                         str(d["timestamp"].max().date())), on="timestamp", how="left")
+                has = d[[c for c in m.columns if c.startswith("other_close_")]].notna().any(axis=1)
+                # from the bar after which another coin always has a close (before it the run has no market at some
+                # bars: a component reading it has nothing to read there, an honest NaN, not a defect)
+                d = d[has[::-1].cummin()[::-1]].reset_index(drop=True) if has.iloc[-1] else d.iloc[:0]
+            files = [x for x in feeds if x != "other_coins"]
+            for x in files:   # a feed stored in a file (2026-12-17)
+                d = d.merge(feed_on_bars(x, coin, seconds, lo, hi), on="timestamp", how="left")
                 if FEED_FILL_OF(x) == "carry_forward":
                     d[x] = d[x].ffill()
-            has = d[[x for x in feeds]].notna().all(axis=1)
-            d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
+            if files:
+                has = d[files].notna().all(axis=1)
+                d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
         out[coin] = d
     return out
 

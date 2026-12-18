@@ -1027,7 +1027,7 @@ class FundingRateComponent(SubStrategyComponent):
 
     def __init__(self, name="FundingRate", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("FundingRateComponent", self.parameters.get("period", 1))
+        self.period = _list_period("FundingRateComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data: pd.DataFrame):
@@ -14791,13 +14791,21 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
 
 
 # ============================================================================
-# THE MARKET (data/market.py, 2026-12-17): components that read the market's columns, merged on the coin's bars by
-# DataManager as auxiliary feeds (data/feed_registry.py, MARKET_FEEDS: market_return, market_coins, coin_rank).
-# The market is the average move of the portfolio group's coins (config/market.yaml), each counting equally.
+# THE RUN'S COINS (2026-12-18; common/run_coins.md: "the market of a run is the coins of the run's own list").
+# A strategy on one coin reads its own bars and, through the feed family 'other_coins' (data/feed_registry.py,
+# data/other_coins.py), the raw candle of each other coin of its run's list at each bar, in the columns
+# other_<field>_<k>. These components aggregate them themselves; none names a coin, each holds for any list size.
+#
+# The shared measures (one definition each, used by every component below):
+#   a coin's move over a row  log(close at the row / its close at the row before), both present and above 0; else the
+#                             coin does not count at that row (a hole, not listed yet, its first 90 days, its file
+#                             ended). Every coin's move spans the same time: the traded coin's own bar.
+#   the coins counted         the traded coin and the other coins with a move at the row.
+#   the market's move         the average move of the coins counted, each counting equally.
 # ============================================================================
 
-def _market_period(cls_name, p):
-    """A period setting: an integer >= 1 (the market components' one setting)."""
+def _list_period(cls_name, p):
+    """A period setting: an integer >= 1 (the run's-coins components' one setting)."""
     if isinstance(p, bool):
         raise ValueError(f"{cls_name}: period must be an integer >= 1, got {p!r}")
     try:
@@ -14809,28 +14817,65 @@ def _market_period(cls_name, p):
     return p_int
 
 
+def other_coins(data: pd.DataFrame, field: str) -> np.ndarray:
+    """The other coins' `field` (open, high, low, close, volume) as a matrix: one row per row of `data`, one column per
+    other coin in the list's order (k = 1, 2, ...); n x 0 when the frame holds no other coin. The one reader of the
+    columns other_<field>_<k> (data/other_coins.py): a component reads the coins together, never one by name."""
+    prefix = f"other_{field}_"
+    cols = sorted((c for c in data.columns if c.startswith(prefix) and c[len(prefix):].isdigit()),
+                  key=lambda c: int(c[len(prefix):]))
+    if not cols:
+        return np.empty((len(data), 0), dtype=np.float64)
+    return data[cols].to_numpy(dtype=np.float64)
+
+
+def coin_moves(data: pd.DataFrame, rows: int):
+    """The moves over the last `rows` rows of `data` (its last rows + 1 closes): (own, others), own a vector of the
+    traded coin's moves, others a matrix rows x other coins; NaN where a coin does not count (see the section's
+    measures)."""
+    last = data.iloc[-(rows + 1):]
+    own_c = last["close"].to_numpy(dtype=np.float64)
+    oth_c = other_coins(last, "close")
+
+    def moves(c):
+        c = np.where(c > 0, c, np.nan)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return np.log(c[1:]) - np.log(c[:-1])
+
+    return moves(own_c), moves(oth_c)
+
+
+def market_moves(own: np.ndarray, others: np.ndarray) -> np.ndarray:
+    """The market's move at each row: the average move of the coins counted (the traded coin and the others); NaN
+    where none counts."""
+    allm = np.column_stack([own, others]) if others.size else own.reshape(-1, 1)
+    n = np.sum(~np.isnan(allm), axis=1)
+    s = np.nansum(allm, axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(n > 0, s / np.where(n > 0, n, 1), np.nan)
+
+
 class MarketMoveComponent(SubStrategyComponent):
     """
     The market's move over the last `period` bars, on every bar:
 
-        raw_value = sum of market_return over the last period rows (bar t included)
+        raw_value = sum over the last period rows of the market's move at the row
 
-    market_return is the market's log move over one bar (data/market.py: the average of the portfolio group's coins'
-    log moves, each counting equally), so raw_value is the market's log move over the period, as the coins moved
-    together: above 0 when the market rose, below 0 when it fell. Units: log return (0.10 is about +10.5 %).
-    Warm-up: period rows. NaN: a missing or NaN market_return among the last period rows gives NaN (no coin counted
-    at that bar); the column missing altogether gives NaN.
+    The market is the coins of the run's list (the traded coin and the other coins), each counting equally; its move at
+    a row is the average log move of the coins counted there (the section's measures). Above 0 when the coins rose on
+    average, below 0 when they fell. Units: log return (0.10 is about +10.5 %).
+    Warm-up: period + 1 rows. NaN: a row among the last period where no coin counts.
 
-    WHY THIS CANNOT LEAK: it reads only the market_return column of the last period rows, bar t included; the
-    market_return of bar t is built from the coins' bars of bar t and earlier, all closed by bar t's close (the feed's
-    window is one bar; DataManager's causality guard refuses a later one).
+    WHY THIS CANNOT LEAK: it reads the closes of the traded coin and of the other coins of the last period + 1 rows,
+    bar t included; the other coins' row t holds their bar t, closed by bar t's close (the feed's window is one bar;
+    DataManager's causality guard refuses a later one).
     """
 
-    consumes_feeds = ("market_return",)
+    consumes_feeds = ("other_coins",)
 
     def __init__(self, name="Market move", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("MarketMoveComponent", self.parameters.get("period", 20))
+        self.period = _list_period("MarketMoveComponent", self.parameters.get("period", 20))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -14839,67 +14884,10 @@ class MarketMoveComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        if "market_return" not in data.columns:
-            self._raw_value = float("nan")
-            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'market_return_missing'}
-            return
-        r = data['market_return'].astype(float).iloc[-self.period:].to_numpy()
-        self._raw_value = float(r.sum()) if not np.isnan(r).any() else float("nan")
+        value, info = self._measure(data)
+        self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = {'period': self.period}
-
-    def is_ready(self):
-        return self.data is not None and len(self.data) >= self.get_required_periods()
-
-    def get_required_periods(self):
-        return self.period
-
-
-class CoinAgainstMarketComponent(SubStrategyComponent):
-    """
-    The coin's move against the market's over the last `period` bars, on every bar:
-
-        raw_value = log(close[t] / close[t - period]) - sum of market_return over the last period rows
-
-    Above 0 when the coin rose more (or fell less) than the market, below 0 when it did worse: relative strength
-    against the market. Units: log return. Measured over the coin's own last period bars (after a hole in the coin's
-    bars its move spans the hole, the market's only the bars the coin has).
-    Warm-up: period + 1 rows. NaN: a NaN or non-positive close among the two closes, or a missing or NaN
-    market_return among the last period rows, gives NaN.
-
-    WHY THIS CANNOT LEAK: it reads the close of bar t and of period bars before, and the market_return of the last
-    period rows, bar t included; each is known at bar t's close (market_return: see MarketMoveComponent).
-    """
-
-    consumes_feeds = ("market_return",)
-
-    def __init__(self, name="Coin against market", weight=1.0, parameters=None):
-        super().__init__(name, weight, parameters or {})
-        self.period = _market_period("CoinAgainstMarketComponent", self.parameters.get("period", 20))
-        self._raw_value = 0.0
-
-    def update(self, data):
-        self.data = data
-        self._raw_value = 0.0
-        self.debug_info = {}
-        if not self.is_ready():
-            return
-        if "market_return" not in data.columns:
-            self._raw_value = float("nan")
-            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'market_return_missing'}
-            return
-        c = data['close'].astype(float).to_numpy()
-        now, then = c[-1], c[-(self.period + 1)]
-        r = data['market_return'].astype(float).iloc[-self.period:].to_numpy()
-        if not (now > 0 and then > 0) or np.isnan(r).any():
-            self._raw_value = float("nan")
-            self.confidence = 1.0
-            return
-        coin = float(np.log(now / then))
-        market = float(r.sum())
-        self._raw_value = coin - market
-        self.confidence = 1.0
-        self.debug_info = {'coin_move': coin, 'market_move': market, 'period': self.period}
+        self.debug_info = dict(info, period=self.period)
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
@@ -14907,30 +14895,32 @@ class CoinAgainstMarketComponent(SubStrategyComponent):
     def get_required_periods(self):
         return self.period + 1
 
+    def _measure(self, data):
+        own, others = coin_moves(data, self.period)
+        m = market_moves(own, others)
+        return (float(m.sum()) if not np.isnan(m).any() else float("nan")), {"coins": 1 + others.shape[1]}
 
-class CoinRankAmongCoinsComponent(SubStrategyComponent):
+
+class CoinAgainstMarketComponent(SubStrategyComponent):
     """
-    The coin's average place among the market's coins over the last `period` bars, on every bar:
+    The coin's move against the market's over the last `period` bars, on every bar:
 
-        raw_value = mean of coin_rank over the last period rows (bar t included) - 0.5
+        raw_value = log(close[t] / close[t - period]) - sum over the last period rows of the market's move
 
-    coin_rank is, at one bar, the share of the market's other coins whose move was below the coin's (a tie counts
-    half): 0 the weakest, 1 the strongest (data/market.py). raw_value runs from -0.5 (the weakest at every bar) to
-    +0.5 (the strongest at every bar); 0 when the coin was in the middle on average. A cross-section: the coin
-    compared with the other coins at the same time.
-    Warm-up: period rows. NaN: a missing or NaN coin_rank among the last period rows gives NaN (the coin had no move,
-    or no other coin counted, at that bar).
+    Above 0 when the coin rose more (or fell less) than the market of its run's coins, below 0 when it did worse:
+    relative strength. Units: log return.
+    Warm-up: period + 1 rows. NaN: a NaN or non-positive close among the coin's two closes, or a row among the last
+    period where no coin counts.
 
-    WHY THIS CANNOT LEAK: it reads only the coin_rank column of the last period rows, bar t included; the coin_rank of
-    bar t compares the moves of bar t (the coin's and the market's coins'), all known at bar t's close (the feed's
-    window is one bar; DataManager's causality guard refuses a later one).
+    WHY THIS CANNOT LEAK: it reads closes of the last period + 1 rows, bar t included, each known at bar t's close (the
+    other coins': see MarketMoveComponent).
     """
 
-    consumes_feeds = ("coin_rank",)
+    consumes_feeds = ("other_coins",)
 
-    def __init__(self, name="Coin rank among coins", weight=1.0, parameters=None):
+    def __init__(self, name="Coin against market", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("CoinRankAmongCoinsComponent", self.parameters.get("period", 20))
+        self.period = _list_period("CoinAgainstMarketComponent", self.parameters.get("period", 20))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -14939,25 +14929,185 @@ class CoinRankAmongCoinsComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        if "coin_rank" not in data.columns:
-            self._raw_value = float("nan")
-            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'coin_rank_missing'}
-            return
-        r = data['coin_rank'].astype(float).iloc[-self.period:].to_numpy()
-        self._raw_value = float(r.mean() - 0.5) if not np.isnan(r).any() else float("nan")
+        value, info = self._measure(data)
+        self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = {'period': self.period}
+        self.debug_info = dict(info, period=self.period)
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
     def get_required_periods(self):
-        return self.period
+        return self.period + 1
+
+    def _measure(self, data):
+        c = data["close"].to_numpy(dtype=np.float64)
+        now, then = c[-1], c[-(self.period + 1)]
+        own, others = coin_moves(data, self.period)
+        m = market_moves(own, others)
+        if not (now > 0 and then > 0) or np.isnan(m).any():
+            return float("nan"), {}
+        coin = float(np.log(now / then))
+        market = float(m.sum())
+        return coin - market, {"coin_move": coin, "market_move": market}
 
 
-# ============================================================================
-# COMPONENT: TAKER BUY SHARE (2026-12-17, the data map, series 2: buying against selling volume)
-# ============================================================================
+class CoinRankAmongCoinsComponent(SubStrategyComponent):
+    """
+    The coin's average place among the other coins of its run's list over the last `period` bars, on every bar:
+
+        rank at a row = the share of the other coins counted whose move is below the coin's (a tie counts half):
+                        0 the weakest, 1 the strongest
+        raw_value     = mean of the rank over the last period rows - 0.5
+
+    From -0.5 (the weakest at every row) to +0.5 (the strongest at every row); 0 in the middle on average. A
+    cross-section: the coin compared with the other coins over the same bars.
+    Warm-up: period + 1 rows. NaN: a row among the last period where the coin has no move or no other coin counts.
+
+    WHY THIS CANNOT LEAK: it compares the moves of the last period rows (bar t included), all known at bar t's close
+    (the other coins': see MarketMoveComponent).
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="Coin rank among coins", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _list_period("CoinRankAmongCoinsComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        value, info = self._measure(data)
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = dict(info, period=self.period)
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+    def _measure(self, data):
+        own, others = coin_moves(data, self.period)
+        counted = (~np.isnan(others)).sum(axis=1)
+        below = (others < own[:, None]).sum(axis=1) + 0.5 * (others == own[:, None]).sum(axis=1)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            rank = np.where((counted > 0) & ~np.isnan(own), below / np.where(counted > 0, counted, 1), np.nan)
+        return (float(rank.mean() - 0.5) if not np.isnan(rank).any() else float("nan")), {}
+
+
+class CoinsMovingTogetherComponent(SubStrategyComponent):
+    """
+    How many of the run's coins moved the same way, over the last `period` bars, on every bar:
+
+        at a row  = (coins counted that rose - coins counted that fell) / coins counted
+        raw_value = mean of it over the last period rows
+
+    The coins are the run's list (the traded coin and the other coins). From -1 (every coin fell at every row) to +1
+    (every coin rose at every row); near 0 when the coins split. A coin unchanged over a row counts in neither. How
+    broad the market's move is, whatever its size.
+    Warm-up: period + 1 rows. NaN: a row among the last period where no coin counts.
+
+    WHY THIS CANNOT LEAK: it reads the closes of the last period + 1 rows, bar t included (the other coins': see
+    MarketMoveComponent).
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="Coins moving together", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _list_period("CoinsMovingTogetherComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        value, info = self._measure(data)
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = dict(info, period=self.period)
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+    def _measure(self, data):
+        own, others = coin_moves(data, self.period)
+        allm = np.column_stack([own, others]) if others.size else own.reshape(-1, 1)
+        counted = (~np.isnan(allm)).sum(axis=1)
+        net = (allm > 0).sum(axis=1) - (allm < 0).sum(axis=1)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            share = np.where(counted > 0, net / np.where(counted > 0, counted, 1), np.nan)
+        return (float(share.mean()) if not np.isnan(share).any() else float("nan")), {}
+
+
+class CoinBehindLeadersComponent(SubStrategyComponent):
+    """
+    How far the coin is behind the coins of its run that moved most, over the last `period` bars, on every bar:
+
+        a coin's move over the period = log(close[t] / close[t - period]), both present and above 0
+        the leaders                   = the third of the other coins with the largest move over the period
+                                        (ceil(n / 3) of the n other coins with a move)
+        raw_value                     = the leaders' average move - the coin's move
+
+    Above 0 when the leading coins rose more than the coin (the coin has not followed yet), below 0 when the coin moved
+    more than even the leaders. Units: log return. Holds for any list size (a third of the other coins).
+    Warm-up: period + 1 rows. NaN: the coin's own move missing, or no other coin with a move over the period.
+
+    WHY THIS CANNOT LEAK: it reads the closes of bar t and of period bars before, the coin's and the other coins' (the
+    other coins': see MarketMoveComponent).
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="Coin behind leaders", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = _list_period("CoinBehindLeadersComponent", self.parameters.get("period", 20))
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        value, info = self._measure(data)
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = dict(info, period=self.period)
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+    def _measure(self, data):
+        last = data.iloc[[-(self.period + 1), -1]]
+        own_c = last["close"].to_numpy(dtype=np.float64)
+        oth_c = other_coins(last, "close")
+        own_c = np.where(own_c > 0, own_c, np.nan)
+        oth_c = np.where(oth_c > 0, oth_c, np.nan)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            own = float(np.log(own_c[1] / own_c[0]))
+            moved = np.log(oth_c[1] / oth_c[0]) if oth_c.size else np.empty(0)
+        moved = moved[~np.isnan(moved)]
+        if np.isnan(own) or not moved.size:
+            return float("nan"), {}
+        k = int(np.ceil(moved.size / 3))
+        leaders = float(np.sort(moved)[-k:].mean())
+        return leaders - own, {"leaders_move": leaders, "coin_move": own, "leaders": k}
+
 
 class TakerBuyShareComponent(SubStrategyComponent):
     """
@@ -14982,7 +15132,7 @@ class TakerBuyShareComponent(SubStrategyComponent):
 
     def __init__(self, name="Taker buy share", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("TakerBuyShareComponent", self.parameters.get("period", 1))
+        self.period = _list_period("TakerBuyShareComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15012,10 +15162,6 @@ class TakerBuyShareComponent(SubStrategyComponent):
         return self.period
 
 
-# ============================================================================
-# COMPONENTS: THE VENUE PERPETUAL'S DAY (2026-12-17, the data map, series 3: liquidations and open interest)
-# ============================================================================
-
 class LiquidationShareComponent(SubStrategyComponent):
     """
     The share of the venue perpetual's traded volume that was liquidated over the last `period` bars:
@@ -15037,7 +15183,7 @@ class LiquidationShareComponent(SubStrategyComponent):
 
     def __init__(self, name="Liquidation share", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("LiquidationShareComponent", self.parameters.get("period", 1))
+        self.period = _list_period("LiquidationShareComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15091,7 +15237,7 @@ class PerpBuyShareComponent(SubStrategyComponent):
 
     def __init__(self, name="Perpetual buy share", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("PerpBuyShareComponent", self.parameters.get("period", 1))
+        self.period = _list_period("PerpBuyShareComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15144,7 +15290,7 @@ class OpenInterestChangeComponent(SubStrategyComponent):
 
     def __init__(self, name="Open interest change", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("OpenInterestChangeComponent", self.parameters.get("period", 7))
+        self.period = _list_period("OpenInterestChangeComponent", self.parameters.get("period", 7))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15174,10 +15320,6 @@ class OpenInterestChangeComponent(SubStrategyComponent):
         return self.period + 1
 
 
-# ============================================================================
-# COMPONENTS: TRADITIONAL MARKETS (2026-12-17, the data map: the S&P 500 and the VIX, from FRED)
-# ============================================================================
-
 class EquityMarketMoveComponent(SubStrategyComponent):
     """
     The S&P 500's move over the last `period` bars, in log terms:
@@ -15198,7 +15340,7 @@ class EquityMarketMoveComponent(SubStrategyComponent):
 
     def __init__(self, name="Equity market move", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("EquityMarketMoveComponent", self.parameters.get("period", 20))
+        self.period = _list_period("EquityMarketMoveComponent", self.parameters.get("period", 20))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15247,7 +15389,7 @@ class VixLevelComponent(SubStrategyComponent):
 
     def __init__(self, name="VIX level", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("VixLevelComponent", self.parameters.get("period", 1))
+        self.period = _list_period("VixLevelComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15275,6 +15417,7 @@ class VixLevelComponent(SubStrategyComponent):
     def get_required_periods(self):
         return self.period
 
+
 class DvolLevelComponent(SubStrategyComponent):
     """
     Crypto's own implied volatility over the last `period` bars, on average:
@@ -15296,7 +15439,7 @@ class DvolLevelComponent(SubStrategyComponent):
 
     def __init__(self, name="DVOL level", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("DvolLevelComponent", self.parameters.get("period", 1))
+        self.period = _list_period("DvolLevelComponent", self.parameters.get("period", 1))
         self._raw_value = 0.0
 
     def update(self, data):
@@ -15325,10 +15468,6 @@ class DvolLevelComponent(SubStrategyComponent):
         return self.period
 
 
-# ============================================================================
-# COMPONENT: AVERAGE TRADE SIZE (2026-12-17, the data map: the trade count made readable, feed trade_count)
-# ============================================================================
-
 class AverageTradeSizeComponent(SubStrategyComponent):
     """
     The average size of a trade over the last `period` bars against its average over the last `base_period` bars,
@@ -15352,8 +15491,8 @@ class AverageTradeSizeComponent(SubStrategyComponent):
 
     def __init__(self, name="Average trade size", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _market_period("AverageTradeSizeComponent", self.parameters.get("period", 1))
-        self.base_period = _market_period("AverageTradeSizeComponent", self.parameters.get("base_period", 30))
+        self.period = _list_period("AverageTradeSizeComponent", self.parameters.get("period", 1))
+        self.base_period = _list_period("AverageTradeSizeComponent", self.parameters.get("base_period", 30))
         if self.period >= self.base_period:
             raise ValueError(f"AverageTradeSizeComponent: period ({self.period}) must be below base_period "
                              f"({self.base_period})")

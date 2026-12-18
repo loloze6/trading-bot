@@ -10,8 +10,8 @@ from core.trading_bot import TradingBot
 from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
-    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
-    build_funding_accrual, funding_venue,
+    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_SCOPE, FEED_WINDOW_SECONDS,
+    build_daily_funding_series, build_funding_accrual, funding_venue,
 )
 from data.data_manager import Candle
 
@@ -26,7 +26,7 @@ from reporting.run_artifact import (
     write_metrics_json, write_forecast_distribution,
     build_core, build_per_regime, build_forecast_bins, build_dynamic, build_regime_validity,
     build_bar_equity,
-    _get_git_sha,
+    _get_git_sha, run_git_sha,
 )
 """
 Backtesting Engine
@@ -102,8 +102,15 @@ class BacktestEngine:
                  gap_detection: bool = False,
                  gap_policy: dict | None = None,
                  cost_model_provenance: dict | None = None,
+                 coin_list: List[str] | None = None,
                  ):
         if symbols is None: symbols = ["BTCUSDT"]
+        # 2026-12-18: the run's list of coins (common/run_coins.md: "the market of a run is the coins of the run's own
+        # list"), given by the run's caller; read only by a feed family (data/feed_registry.py, FEED_FAMILIES: the
+        # other coins of the list). None: the run has no list; a strategy reading a family is then refused at load.
+        self.coin_list = None if coin_list is None else list(coin_list)
+        self.feed_family_coins = {}   # family -> {k: coin}, for the manifest (which coin each column k is)
+        self.feed_family_columns = {}  # family -> its registered columns
         # 2026-07-07: bars with timestamp < warmup_cutoff_timestamp still update the
         # strategy (see TradingBot._process_symbol_candle_completion) but never trade
         # or touch portfolio state -- used to silently warm up indicator history from
@@ -283,9 +290,20 @@ class BacktestEngine:
             }
             for feed_name, factory in feeds_to_register.items():
                 # A feed on the run's bar (window BAR, data/feed_registry.py) is told the run's bar, and its window is
-                # one bar of the run; every other feed is called and declared exactly as before.
+                # one bar of the run; every other feed is called and declared exactly as before. A feed family
+                # (FEED_FAMILIES: the other coins of the run's list) is also given the run's list, and each column its
+                # fetcher names is registered as a feed, with the family's declarations.
                 on_bar = FEED_WINDOW_SECONDS[feed_name] == BAR
                 bar_opt = {"bar_seconds": self.candle_interval_seconds} if on_bar else {}
+                family = feed_name in FEED_FAMILIES
+                if family:
+                    if self.coin_list is None:
+                        raise FeedRequirementError(
+                            f"feed '{feed_name}' (required by: {', '.join(required_feeds.get(feed_name, []))}) reads "
+                            "the run's list of coins, and this run was given none (run_backtest coin_list=...)")
+                    bar_opt["coin_list"] = self.coin_list
+                    # the other coins are read at the traded coin's own file bar (the same candles, summed the same way)
+                    bar_opt["file_bar_seconds"] = getattr(self.data_manager, "fetch_interval_seconds", None)
                 fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
                 # A backtest reads local data only, never an exchange (operator 2026-11-18, data/coverage.py): a feed
                 # fetched from outside (funding, fear & greed) is read from its stored file, inside its coverage, as
@@ -293,15 +311,20 @@ class BacktestEngine:
                 if getattr(fetcher, "outside_source", False):   # a BaseFetcher declares it; anything else is left as is
                     fetcher.remote = False
                     fetcher.localStorage = True   # read the file; with `remote` off nothing is ever written to it
-                self.data_manager.register_feed(
-                    name           = feed_name,
-                    fetcher        = fetcher,
-                    window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
-                    agg            = FEED_AGG[feed_name],
-                    fill           = FEED_FILL[feed_name],
-                    delay_seconds  = FEED_DELAY_SECONDS[feed_name],
-                    required       = feed_name in required_feeds,
-                )
+                if family:
+                    self.feed_family_coins[feed_name] = dict(fetcher.coins)
+                    self.feed_family_columns[feed_name] = list(fetcher.columns)
+                for column in (fetcher.columns if family else [feed_name]):
+                    self.data_manager.register_feed(
+                        name           = column,
+                        fetcher        = fetcher,
+                        window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
+                        agg            = FEED_AGG[feed_name],
+                        fill           = FEED_FILL[feed_name],
+                        delay_seconds  = FEED_DELAY_SECONDS[feed_name],
+                        required       = feed_name in required_feeds,
+                        scope          = FEED_SCOPE[feed_name],
+                    )
             self.logger.debug(f"Registered feeds before initialize: {list(self.data_manager._aux_feeds.keys())}")
 
         else: 
@@ -631,6 +654,25 @@ class BacktestEngine:
                 "dropped": sorted(self.drop_feeds),
                 "required": sorted(self.strategy.required_feeds) if self.strategy is not None else [],
             }
+        # 2026-12-18: a feed family registered (the other coins of the run's list): which coin each column k is.
+        for family, coins in self.feed_family_coins.items():
+            feeds = dict(feeds or {})
+            feeds[family] = {str(k): coin for k, coin in coins.items()}
+        # 2026-12-18 (D4): the feed data the run read, per registered feed (a family as one): its source and the hash
+        # of its values as attached to the run's price rows. No feed registered: no block, the manifest as before.
+        aux = getattr(self.data_manager, "_aux_feeds", None) or {}
+        enrichment = (getattr(self.data_manager, "_enrichment_data", None) or {}).get(self.symbols[0])
+        if aux and enrichment is not None:
+            from reporting.run_artifact import feed_data_sha256
+            family_of = {c: f for f, cols in self.feed_family_columns.items() for c in cols}
+            groups = {}
+            for name, feed in aux.items():
+                groups.setdefault(family_of.get(name, name), (feed, []))[1].append(name)
+            feeds = dict(feeds or {})
+            feeds["data"] = {
+                key: {"source": feed.fetcher.cache_key(self.symbols[0]) if feed.fetcher is not None else None,
+                      "rows_sha256": feed_data_sha256(enrichment, [c for c in cols if c in enrichment.columns])}
+                for key, (feed, cols) in groups.items()}
         write_manifest(
             run_dir=run_dir,
             config=_provenance_config,
@@ -639,7 +681,7 @@ class BacktestEngine:
             ),
             symbols=self.symbols,
             timeframe=f"{self.data_manager.interval_seconds}s",
-            git_sha=_get_git_sha(),
+            git_sha=run_git_sha(),
             lookback=self.strategy.strategy_engine.lookback,
             warmup=self.strategy.strategy_engine._warmup,
             feeds=feeds,
@@ -736,7 +778,9 @@ class BacktestEngine:
 
         # Write bars CSV and forecast distribution
         if flat_state_df is not None:
-            write_bars_csv(run_dir, flat_state_df)
+            # the registered feeds' columns at full precision (D3); none registered: the same file as before
+            write_bars_csv(run_dir, flat_state_df,
+                           full_precision=list(getattr(self.data_manager, "_aux_feeds", {}) or {}))
             write_forecast_distribution(run_dir, flat_state_df)
 
         # Write tracker CSV into run dir

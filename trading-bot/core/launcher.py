@@ -594,8 +594,14 @@ def run_backtest(config_path: str, symbol: str, start: str, end: str, results_ro
                  gap_policy=_USE_DEFAULT_GAP_POLICY,
                  indicator_fill: bool = False,
                  market_type: str | None = None,
-                 cost_model_override: dict | None = None):
+                 cost_model_override: dict | None = None,
+                 coin_list: list[str] | None = None):
     """Wire and run a single-symbol backtest; return the run_dir Path.
+
+    coin_list: the run's list of coins (symbols, e.g. ['BTCUSD', 'ETHUSD']; common/run_coins.md), given by the run's
+        caller (step 4, the common record, the final test, the live proof). Read only by a strategy whose components
+        read the other coins of the list (data/feed_registry.py, OTHER_COINS); such a strategy with no list is
+        refused at load. None (the default): nothing changes for any other strategy.
 
     runs_root: if set, individual run folders are created directly inside this
                directory (no /runs/ subdirectory), e.g. runs/run_xxx/results/.
@@ -976,6 +982,7 @@ def run_backtest(config_path: str, symbol: str, start: str, end: str, results_ro
         gap_detection=gap_detection,
         gap_policy=gap_policy,
         cost_model_provenance=_cost_model_provenance,
+        coin_list=coin_list,
     )
 
     if warmup_prefetch:

@@ -352,3 +352,8 @@ night20261217_data_map | US equities made usable (no plan: built with the macro 
 night20261217_data_map | crypto's own implied volatility made usable (no plan: built with the DVOL series) | DvolLevelComponent | built: DvolLevelComponent {"period": 5}
 night20261217_data_map | US equities' fear made usable (no plan: built with the macro series) | VixLevelComponent | built: VixLevelComponent {"period": 5}
 night20261217_data_map | the trade count made readable (the designer's lead from session 5; no plan) | AverageTradeSizeComponent | built: AverageTradeSizeComponent {"period": 3, "base_period": 30}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | MarketMoveComponent | built: MarketMoveComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinsMovingTogetherComponent | built: CoinsMovingTogetherComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinBehindLeadersComponent | built: CoinBehindLeadersComponent {"period": 20}

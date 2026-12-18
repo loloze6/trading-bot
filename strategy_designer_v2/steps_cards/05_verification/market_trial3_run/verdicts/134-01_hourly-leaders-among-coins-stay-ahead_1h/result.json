@@ -1,0 +1,20 @@
+{
+  "status": "not observable",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed excess 6-bar move of the coin against the market",
+    "value": null,
+    "statistic": null,
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 1,
+    "distinct days": 1
+  },
+  "decided_by": "Minimum count not reached: fewer than 100 cases and cases on fewer than 30 distinct days.",
+  "reading": "The rank24 situation is rebuilt as the within-window 24-bar mean of coin_rank minus 0.5 (bars of a window's first 23 rows, where it cannot be computed, are left out of the agreement); all coins present in the record are used together; the coin's mean is taken over every grid bar t of all its windows whose bar t+6 is in the same window; the day-clustered t sums the cases' deviations per UTC day of bar t, with standard error sqrt(D/(D-1) * sum of squared day sums) / n; the minimum counts (100 cases, 30 days) give 'not observable' when unmet."
+}

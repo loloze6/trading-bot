@@ -302,8 +302,9 @@ def test_the_kinds_kept_are_those_the_data_provides(tmp_path):
 
 
 def test_the_market_counts_as_provided_on_the_bots_own_files():
-    """Since 2026-12-17 a strategy reads the market's columns (trading-bot/data/market.py), built from the bot's files:
-    on them, "macro and other markets" is provided; on any other folder (above) it is not."""
+    """Since 2026-12-18 a strategy reads the other coins of its run's list, raw (trading-bot/data/other_coins.py, the
+    family other_coins), built from the bot's files: on them, "macro and other markets" is provided; on any other folder
+    (above) it is not."""
     avail, unclassed = tb.available_information()
     assert "macro and other markets" in avail and unclassed == []
 

@@ -14,7 +14,7 @@ import os
 
 import pandas as pd
 
-from data.fetchers import FundingRateFetcher, FearGreedFetcher, MarketFetcher, TakerVolumeFetcher, WhaleFootprintFetcher
+from data.fetchers import TakerVolumeFetcher
 from data.fetchers.taker_volume_fetcher import COLUMNS as _TAKER_COLUMNS
 from data.fetchers import KrakenFuturesAnalyticsFetcher
 from data.fetchers.kraken_futures_analytics_fetcher import COLUMNS as _PERP_COLUMNS
@@ -23,7 +23,7 @@ from data.fetchers import DvolFetcher
 from data.fetchers.dvol_fetcher import FEEDS as _DVOL_FEEDS
 from data.fetchers.macro_fetcher import SERIES as _MACRO_SERIES
 from data.fetchers import TradeCountFetcher
-from data.market import MARKET_COLUMNS
+from data.fetchers import FundingRateFetcher, FearGreedFetcher, OtherCoinsFetcher, WhaleFootprintFetcher
 from data.fetchers.whale_footprint_fetcher import DEFAULT_BAR_SECONDS as _WHALE_BAR_SECONDS
 
 # Price venue → funding venue. Spot `kraken` has no funding endpoint at all;
@@ -86,42 +86,42 @@ FEED_WINDOW_SECONDS = {
 }
 
 # ---------------------------------------------------------------------------
-# FEEDS ON THE RUN'S BAR (2026-12-17, the market layer). A feed computed from
-# bars at the bar the run trades declares its window as BAR instead of a number
-# of seconds: each of its rows, stamped at a bar's start, holds that bar's
-# values, so its window is exactly one bar of the run. BacktestEngine.load_data
-# resolves BAR to the run's bar (the window the causality guard checks) and
-# passes `bar_seconds` to the feed's factory (the feed builds its bars at it).
-# Every feed declared in seconds is registered exactly as before (no
-# `bar_seconds` passed). A future feed computed on the run's bars uses the same
-# declaration.
+# FEEDS ON THE RUN'S BAR (2026-12-17). A feed computed from bars at the bar
+# the run trades declares its window as BAR instead of a number of seconds:
+# each of its rows, stamped at a bar's start, holds that bar's values, so its
+# window is exactly one bar of the run. BacktestEngine.load_data resolves BAR
+# to the run's bar (the window the causality guard checks) and passes
+# `bar_seconds` to the feed's factory (the feed builds its bars at it). Every
+# feed declared in seconds is registered exactly as before (no `bar_seconds`
+# passed).
 # ---------------------------------------------------------------------------
 BAR = "bar"
 
 # ---------------------------------------------------------------------------
-# THE MARKET (data/market.py, config/market.yaml): three columns, one fetcher
-# and one computation behind them (as the whale columns: one entry per column,
-# data/fetchers/market_fetcher.py shares the computation). In FEED_REGISTRY: a
-# feed is registered only when a component declares it in consumes_feeds
-# (D-146), so a strategy that reads no market column is untouched.
-#   market_return -- the market's move over the bar (equal-weight mean of the
-#                    market coins' log moves); a per-bar value: fill 'none'
-#   market_coins  -- how many coins count at the bar; fill 'none'
-#   coin_rank     -- the traded coin's place among the market's other coins
-#                    over the bar (0 weakest, 1 strongest); fill 'none'
-# window BAR, delay 0: the row stamped T is built from bars stamped T and
-# earlier, all closed by the traded bar's close. Why this can't leak:
-# data/market.py.
+# FEED FAMILIES (2026-12-18). A family is one registry name whose fetcher
+# gives several columns, named by the fetcher for the run (its `columns`):
+# BacktestEngine.load_data calls its factory with the run's list of coins
+# (`coin_list`) and registers each column as a feed, with the family's four
+# declarations. A component declares the family's name in consumes_feeds.
+#
+# THE OTHER COINS OF THE RUN'S LIST (data/other_coins.py, common/run_coins.md):
+# per other coin of the list, its raw candle at the run's bar, in the columns
+# other_<field>_<k> (k = the coin's place among the other coins). Registered
+# only when a component declares it (D-146), so a strategy that reads no other
+# coin is untouched. Window BAR, delay 0: the row stamped T holds the other
+# coins' bars T, all closed by the traded bar's close; agg 'last' (one row per
+# bar), fill 'none' (a coin with no bar at a bar stays empty, never its last
+# bar). Why this can't leak: data/other_coins.py.
 # ---------------------------------------------------------------------------
-MARKET_FEEDS = MARKET_COLUMNS
+OTHER_COINS = "other_coins"
+FEED_FAMILIES = (OTHER_COINS,)
 
-FEED_REGISTRY.update({
-    name: (lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, bar_seconds=None:
-           MarketFetcher(start, end, symbols=symbols, exchange=exchange, bar_seconds=bar_seconds,
-                         localStorage=localStorage, data_dir=data_dir))
-    for name in MARKET_FEEDS
-})
-FEED_WINDOW_SECONDS.update({name: BAR for name in MARKET_FEEDS})
+FEED_REGISTRY[OTHER_COINS] = (
+    lambda symbols, start, end, data_dir, exchange="binance", localStorage=True, bar_seconds=None, coin_list=None,
+    file_bar_seconds=None:
+    OtherCoinsFetcher(start, end, symbols=symbols, exchange=exchange, bar_seconds=bar_seconds, coin_list=coin_list,
+                      file_bar_seconds=file_bar_seconds, localStorage=localStorage, data_dir=data_dir))
+FEED_WINDOW_SECONDS[OTHER_COINS] = BAR
 
 # ---------------------------------------------------------------------------
 # BUYING AGAINST SELLING VOLUME (2026-12-17, the data map, series 2): two
@@ -277,9 +277,10 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 #     'none'          -- left empty (NaN) BETWEEN readings. For a per-bar COUNT
 #                        of what happened in that bar (the whale features: an
 #                        empty bar means 'nothing measured', never the previous
-#                        bar's count). Pre-existing, unchanged: bars AFTER the
-#                        feed's final reading still repeat that reading (the
-#                        backward as-of join), whatever the fill.
+#                        bar's count). Bars AFTER the feed's final reading
+#                        are empty too (2026-12-18, D7: before, the backward
+#                        as-of join repeated the final reading in a backtest,
+#                        while live left them empty).
 #   With 'carry_forward' a gap in the middle of the feed (a missing print)
 #   is filled with the last value too -- no age limit (operator 2026-09-30).
 # ---------------------------------------------------------------------------
@@ -288,23 +289,23 @@ FEED_WINDOW_SECONDS.update({name: _WHALE_BAR_SECONDS for name in WHALE_FOOTPRINT
 # hour's rate, a daily bar gets the day's funding (before: the day's last hourly rate only).
 FEED_AGG = {'funding_rate': 'accrue', 'fear_greed': 'last'}
 FEED_AGG.update({name: 'last' for name in WHALE_FOOTPRINT_FEEDS})
-FEED_AGG.update({name: 'last' for name in MARKET_FEEDS})   # one row per bar: 'last' keeps it as it is
 FEED_AGG.update({name: 'sum' for name in TAKER_FEEDS})     # a bar of several days adds their volumes
 FEED_AGG.update({name: ('last' if name == 'open_interest' else 'sum') for name in PERP_FEEDS})
 FEED_AGG.update({name: 'last' for name in MACRO_FEEDS})
 FEED_AGG.update({name: 'last' for name in DVOL_FEEDS})
 FEED_AGG['trade_count'] = 'last'      # one row per bar of the run
+FEED_AGG[OTHER_COINS] = 'last'          # one row per bar: 'last' keeps it as it is
 
 # funding_rate: 'none' (2026-12-18, D2): a rate that accrues has its own span (accrue_on_grid); a bar with no rate in
 # force paid none, and must not carry the last bar's sum (before: 'carry_forward').
 FEED_FILL = {'funding_rate': 'none', 'fear_greed': 'carry_forward'}
 FEED_FILL.update({name: 'none' for name in WHALE_FOOTPRINT_FEEDS})
-FEED_FILL.update({name: 'none' for name in MARKET_FEEDS})   # a bar with no market value stays empty, never the last
 FEED_FILL.update({name: 'none' for name in TAKER_FEEDS})    # a day without trades on Binance stays empty
 FEED_FILL.update({name: ('carry_forward' if name == 'open_interest' else 'none') for name in PERP_FEEDS})
 FEED_FILL.update({name: 'carry_forward' for name in MACRO_FEEDS})   # a level: weekends keep Friday's close
 FEED_FILL.update({name: 'carry_forward' for name in DVOL_FEEDS})   # a level: kept until the next day's end
 FEED_FILL['trade_count'] = 'none'     # a per-bar count: a bar without a row has none, never the last bar's
+FEED_FILL[OTHER_COINS] = 'none'         # a coin with no bar at a bar stays empty, never its last bar
 
 # ---------------------------------------------------------------------------
 # FEED_DELAY_SECONDS (CUL-356) -- publication delay: a reading stamped T is
@@ -338,12 +339,34 @@ FEED_FILL['trade_count'] = 'none'     # a per-bar count: a bar without a row has
 # ---------------------------------------------------------------------------
 FEED_DELAY_SECONDS = {'funding_rate': 0, 'fear_greed': 86400}
 FEED_DELAY_SECONDS.update({name: 0 for name in WHALE_FOOTPRINT_FEEDS})
-FEED_DELAY_SECONDS.update({name: 0 for name in MARKET_FEEDS})   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 0 for name in TAKER_FEEDS})    # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS.update({name: 0 for name in PERP_FEEDS})     # known at the day's end: its window says so (1 day)
 FEED_DELAY_SECONDS['trade_count'] = 0   # known at the bar's close: its window says so (BAR)
 FEED_DELAY_SECONDS.update({name: 0 for name in MACRO_FEEDS})   # each row stamped when FRED publishes it (the fetcher)
 FEED_DELAY_SECONDS.update({name: 0 for name in DVOL_FEEDS})   # each row stamped at the day's end (the fetcher)
+FEED_DELAY_SECONDS[OTHER_COINS] = 0     # known at the bar's close: its window says so (BAR)
+
+
+# ---------------------------------------------------------------------------
+# FEED_SCOPE (2026-12-18, defect D1 of strategy_designer_v2/steps_cards/common/
+# extra_series.md) -- whose rows a feed holds, declared per feed like the four
+# declarations above (one entry per feed name in both registries; missing: a
+# KeyError at registration, deny by default).
+#   'per coin'    -- rows per traded symbol (funding, the whale columns, the
+#                    run's other coins): a symbol with no rows gets an empty
+#                    column (or a refusal when required), never another
+#                    symbol's rows.
+#   'market-wide' -- one series for every coin (Fear and Greed): read under
+#                    its own name whatever the symbol.
+# ---------------------------------------------------------------------------
+FEED_SCOPE = {'funding_rate': 'per coin', 'fear_greed': 'market-wide', OTHER_COINS: 'per coin'}
+FEED_SCOPE.update({name: 'per coin' for name in WHALE_FOOTPRINT_FEEDS})
+# The outside series of 2026-12-17 (the data map), declared in the merge of 2026-12-18 (session C on session B's line):
+FEED_SCOPE.update({name: 'per coin' for name in TAKER_FEEDS})      # each coin's Binance spot pair
+FEED_SCOPE.update({name: 'per coin' for name in PERP_FEEDS})       # each coin's Kraken Futures perpetual
+FEED_SCOPE.update({name: 'market-wide' for name in MACRO_FEEDS})   # one FRED series for every coin
+FEED_SCOPE.update({name: 'market-wide' for name in DVOL_FEEDS})    # bitcoin's DVOL, read by every coin
+FEED_SCOPE['trade_count'] = 'per coin'                             # each coin's own price file
 
 
 def build_daily_funding_series(symbols, data_dir, start, end):

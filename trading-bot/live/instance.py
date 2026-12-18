@@ -10,12 +10,14 @@ coin (at its own bar size, or hourly candles it builds its bar from) through the
 What the portfolio reads from it after each of its decided bars: the coins its record holds (its allocation x its
 value / the bar's close: constant until its next trade) and its record's value.
 
-A strategy that reads the market's columns (data/market.py) is also given, before each bar it decides, that bar's
-market row, computed by the run from the market coins' completed candles (live/portfolio_run.py, market_rows) and
-attached by its DataManager through the backtest's feed transform and causality guard.
+A strategy that reads the other coins of its run's list (data/other_coins.py; the list: the portfolio's coins) is
+also given, before each bar it decides, that bar's row of the other coins' candles, built by the run from the
+completed candles it already fetched for its coins (live/portfolio_run.py, other_coins_rows) and attached by its
+DataManager through the backtest's feed transform and causality guard, one registered column per other coin and field,
+as BacktestEngine.load_data registers them.
 
 Why this cannot leak: it is fed only candles whose whole period has passed; a bar is decided once all of it is in; a
-market row is pushed only once its bar has ended.
+row of the other coins is pushed only once its bar has ended.
 """
 from __future__ import annotations
 
@@ -29,7 +31,9 @@ from config.settings import ConfigManager
 from core.launcher import DEFAULT_INITIAL_BALANCE, build_risk_and_forecast_managers, default_gap_policy
 from core.trading_bot import TradingBot
 from data.data_manager import DataManager
-from data.feed_registry import BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_REGISTRY, FEED_WINDOW_SECONDS
+from data.feed_registry import (BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_REGISTRY,
+                                FEED_SCOPE, FEED_WINDOW_SECONDS)
+from data.other_coins import columns as other_columns, others
 from execution.execution_handler import MockExecutionHandler
 from execution.portfolio_info import MockPortfolioInfo, PortfolioStateTracker
 from performance.metrics import EnhancedPerformanceTracker
@@ -74,7 +78,8 @@ class NotReady(RuntimeError):
 
 
 class Instance:
-    def __init__(self, strategy, coin: str, fetch_interval: int, cutoff: pd.Timestamp, out_dir):
+    def __init__(self, strategy, coin: str, fetch_interval: int, cutoff: pd.Timestamp, out_dir, coin_list=None):
+        """`coin_list`: the run's list of coins (the portfolio's coins), read by a strategy reading the other coins."""
         self.strategy, self.coin, self.cutoff = strategy, coin, pd.Timestamp(cutoff)
         self.out_dir = Path(out_dir)
         self.out_dir.mkdir(parents=True, exist_ok=True)
@@ -88,15 +93,22 @@ class Instance:
         )
         self.data_manager.candle_builder.candle_completion_callback = self._on_bar
         self.units, self.value, self.close, self.decided = 0.0, RECORD_START, None, False
-        # The feeds its strategy reads (only the market's columns are accepted live: live/portfolio.py), registered
-        # as BacktestEngine.load_data registers them; their rows are pushed by the run (feed()).
+        # The feeds its strategy reads (only the other coins are accepted live: live/portfolio.py), registered as
+        # BacktestEngine.load_data registers them (in the registry's order; a family column by column); their rows
+        # are pushed by the run (feed()).
         needed = self.parts["strategy"].required_feeds
-        self.feeds = [n for n in FEED_REGISTRY if n in needed]   # in the registry's order, as the engine registers them
-        for name in self.feeds:
+        self.feeds = []
+        for name in (n for n in FEED_REGISTRY if n in needed):
+            if name in FEED_FAMILIES and coin_list is None:
+                raise ValueError(f"{strategy.name} on {coin}: reads '{name}' and the instance was given no list of "
+                                 "coins")
             window = FEED_WINDOW_SECONDS[name]
-            self.data_manager.register_feed(
-                name=name, fetcher=None, window_seconds=strategy.interval if window == BAR else window,
-                agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True)
+            for column in (other_columns(len(others(coin, coin_list))) if name in FEED_FAMILIES else [name]):
+                self.data_manager.register_feed(
+                    name=column, fetcher=None, window_seconds=strategy.interval if window == BAR else window,
+                    agg=FEED_AGG[name], fill=FEED_FILL[name], delay_seconds=FEED_DELAY_SECONDS[name], required=True,
+                    scope=FEED_SCOPE[name])
+                self.feeds.append(column)
 
     @property
     def required_bars(self) -> int:
@@ -119,8 +131,8 @@ class Instance:
 
     def feed(self, rows: pd.DataFrame, feed_rows: pd.DataFrame = None) -> int:
         """Completed candles, in time order; the bars they close are decided inside. `feed_rows`: the rows of the
-        feeds its strategy reads (timestamp = a bar's start, one column per feed) for the bars these candles close,
-        pushed first, so a bar's values are there when it is decided."""
+        feeds its strategy reads (timestamp = a bar's start, one column per registered feed: the other coins'
+        columns) for the bars these candles close, pushed first, so a bar's values are there when it is decided."""
         self.decided = False
         if feed_rows is not None and len(feed_rows):
             for name in self.feeds:

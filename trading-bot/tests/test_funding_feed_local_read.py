@@ -119,7 +119,7 @@ def _replay(tmp_dir: Path, data_dir: Path):
 
 
 def test_outside_source_is_declared_by_each_fetcher():
-    from data.fetchers import (FearGreedFetcher, KrakenFuturesAnalyticsFetcher, MarketFetcher, TakerVolumeFetcher,
+    from data.fetchers import (FearGreedFetcher, KrakenFuturesAnalyticsFetcher, OtherCoinsFetcher, TakerVolumeFetcher,
                                WhaleFootprintFetcher)
     assert FundingRateFetcher.outside_source is True
     assert TakerVolumeFetcher.outside_source is True
@@ -127,7 +127,7 @@ def test_outside_source_is_declared_by_each_fetcher():
     from data.fetchers import MacroFetcher
     assert MacroFetcher.outside_source is True
     assert FearGreedFetcher.outside_source is True
-    assert MarketFetcher.outside_source is False
+    assert OtherCoinsFetcher.outside_source is False   # the run's other coins, from local files (2026-12-18)
     assert WhaleFootprintFetcher.outside_source is False
 
 

@@ -16,15 +16,15 @@ def test_today_s_set_reads_one_coin_s_bars_and_never_another_coin_or_the_market(
     reads, cannot = t["DATA_PROVIDED"].split("cannot read", 1)
     assert "open, high, low and close" in reads and "traded volume" in reads and "time of each bar" in reads
     assert "market" not in reads.split("reads only this:", 1)[1]
-    assert "the crypto market as a whole" in cannot and "another single coin's own bars" in cannot
+    assert "the other coins of the run's own list" in cannot and "one named coin's own bars" in cannot
     assert "one coin at a time" in t["DATA_RULE"] and "(price, volume, calendar)" in t["DATA_RULE"]
 
 
 def test_information_provided_moves_from_cannot_read_to_reads():
     t = tb.data_text(BASE + ["macro and other markets"])
     reads, cannot = t["DATA_PROVIDED"].split("cannot read", 1)
-    assert "the crypto market as a whole" in reads and "the crypto market as a whole" not in cannot
-    assert "another single coin's own bars" in cannot                  # still never testable
+    assert "the other coins of the run's own list" in reads and "the other coins of the run's own list" not in cannot
+    assert "one named coin's own bars" in cannot                       # still never testable
     assert "macro and other markets" in t["DATA_RULE"].split(";", 1)[0]
 
 

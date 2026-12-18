@@ -2619,6 +2619,9 @@ def main():
     # Absent or false: nothing below changes.
     if protocol.get("model_funding"):
         _override_kw = {**_override_kw, "model_funding": True}
+    # The run's list of coins (protocol field `coin_list`, 2026-12-18; common/run_coins.md): handed to every
+    # run_backtest() call, read only by a strategy reading the other coins of the list. Absent: nothing below changes.
+    _list_kw = {"coin_list": list(protocol["coin_list"])} if protocol.get("coin_list") is not None else {}
     # Protocol-level timeframe (default "1h" preserves exact prior behavior —
     # run_backtest's own interval_seconds=None default falls back identically
     # to the pre-existing global-config-derived interval).
@@ -2691,7 +2694,7 @@ def main():
                                   symbol, cost_model, commission_bps, args.cost_product),
                               exchange=exchange, drop_feeds=drop_feeds, trades_log_file=trades_log_file,
                               **({"market_type": market_type} if market_type is not None else {}),
-                              **_override_kw)
+                              **_override_kw, **_list_kw)
             with open(rd / "metrics.json", encoding="utf-8") as f:
                 m = json.load(f)
             holdout_results[symbol] = {"run_id": rd.name, "core": m["core"]}
@@ -2765,7 +2768,7 @@ def main():
                                   symbol, cost_model, commission_bps, args.cost_product),
                               exchange=exchange, drop_feeds=drop_feeds, trades_log_file=trades_log_file,
                               **({"market_type": market_type} if market_type is not None else {}),
-                              **_override_kw)
+                              **_override_kw, **_list_kw)
             with open(rd / "metrics.json", encoding="utf-8") as f:
                 m = json.load(f)
             core = m["core"]

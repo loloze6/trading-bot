@@ -7,6 +7,7 @@ forecast_distribution.csv, and tradesxl.xlsx.
 """
 
 import json
+import os
 import subprocess
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -140,6 +141,14 @@ def data_sha256(df: pd.DataFrame) -> str:
     return sha256(hash_bytes).hexdigest()
 
 
+def feed_data_sha256(rows: pd.DataFrame, columns) -> str:
+    """The hash of a feed's values as a run attached them (timestamp and the feed's columns, on the run's price rows):
+    two runs that read different feed files get different hashes (2026-12-18, defect D4 of
+    strategy_designer_v2/steps_cards/common/extra_series.md: data_sha256 covers the prices only)."""
+    hash_bytes = pd.util.hash_pandas_object(rows[["timestamp", *columns]], index=False).values.tobytes()
+    return sha256(hash_bytes).hexdigest()
+
+
 def _get_git_sha() -> str:
     try:
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
@@ -153,6 +162,22 @@ def _get_git_sha() -> str:
         return f"{sha}-dirty" if dirty else sha
     except Exception:
         return "unknown"
+
+
+#: The commit mark of this process, by working directory (run_git_sha).
+_RUN_GIT_SHA: dict = {}
+
+
+def run_git_sha() -> str:
+    """The commit mark a run's manifests carry (`_get_git_sha`), read once per process and working directory
+    (2026-12-18, measured by session E: `git status` over this repository's 1.75 million tracked files took 4.2 to
+    5.8 s, 78 % of a daily window's time when read for every window's manifest). Python loads the engine's code once,
+    when the process starts: the mark read at the process's first manifest names the code that ran in every window of
+    the process. A tracked file changed after it (code or data) is not marked on the later windows of that process."""
+    key = os.getcwd()
+    if key not in _RUN_GIT_SHA:
+        _RUN_GIT_SHA[key] = _get_git_sha()
+    return _RUN_GIT_SHA[key]
 
 
 # ---------------------------------------------------------------------------
@@ -263,8 +288,17 @@ def write_metrics_json(
 # Bars CSV
 # ---------------------------------------------------------------------------
 
-def write_bars_csv(run_dir: Path, state_df: pd.DataFrame) -> None:
-    state_df.round(6).to_csv(run_dir / "bars.csv", index=False)
+def write_bars_csv(run_dir: Path, state_df: pd.DataFrame, full_precision=()) -> None:
+    """Every column rounded to 6 decimals, but the columns named in `full_precision`: the run's registered feeds
+    (2026-12-18, defect D3 of strategy_designer_v2/steps_cards/common/extra_series.md: an hourly funding rate of about
+    1e-5, or a small coin's price of the run's other coins, lost its digits in the record). A run without a feed: the
+    same file as before."""
+    keep = [c for c in full_precision if c in state_df.columns]
+    if not keep:
+        state_df.round(6).to_csv(run_dir / "bars.csv", index=False)
+        return
+    rounded = {c: 6 for c in state_df.columns if c not in keep}
+    state_df.round(rounded).to_csv(run_dir / "bars.csv", index=False)
 
 
 # ---------------------------------------------------------------------------

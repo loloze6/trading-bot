@@ -124,9 +124,11 @@ def coins(instruments):
     return out
 
 
-def protocol(python, symbol, bar, folds, windows=None):
+def protocol(python, symbol, bar, folds, windows=None, coin_list=None):
     """The protocol dict, built by the pipeline's own fold loader and venue resolver (run in the venv). Several folds:
-    their windows one after the other, in the order given. Windows given (--windows): those, in place of the folds'."""
+    their windows one after the other, in the order given. Windows given (--windows): those, in place of the folds'.
+    `coin_list`: the run's list of coins as symbols (common/run_coins.md: every coin the run trades), carried to the
+    engine for a strategy that reads the other coins of its list."""
     wins = (f"{windows!r}" if windows is not None
             else f"[w for f in {folds!r} for w in rf.fold_windows(rf.load_folds(), f)]")
     code = (
@@ -137,7 +139,10 @@ def protocol(python, symbol, bar, folds, windows=None):
     r = subprocess.run([python, "-c", code], cwd=BT, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"could not build the protocol: {r.stderr[-500:]}")
-    return json.loads(r.stdout)
+    p = json.loads(r.stdout)
+    if coin_list is not None:
+        p["coin_list"] = list(coin_list)
+    return p
 
 
 def call_protocol(python, config_path, proto, windows, tmp):
@@ -198,13 +203,14 @@ def cores():
     return len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
 
 
-def parts(python, symbol, bar, folds, windows=None):
+def parts(python, symbol, bar, folds, windows=None, coin_list=None):
     """The coin's windows, split into the wrapper calls that run them: one call per fold (2026-11-20, topic 33,
     `topics/33_review/duration/12_round2_plan.md`, change C), or one call on the windows of --windows.
-    Returns [(part name, its protocol, the number of the coin's windows before it)]."""
+    `coin_list`: the run's list of coins (protocol). Returns [(part name, its protocol, the number of the coin's
+    windows before it)]."""
     out, before = [], 0
     for name, fs in ([("windows", folds)] if windows is not None else [(f"fold_{f}", [f]) for f in folds]):
-        proto = protocol(python, symbol, bar, fs, windows)
+        proto = protocol(python, symbol, bar, fs, windows, coin_list)
         out.append((name, proto, before))
         before += len(proto["windows"])
     return out
@@ -349,7 +355,8 @@ def main():
             kept[symbol] = [k for k, y in enumerate(why, 1) if y is None]
             left[symbol] = [(k, y) for k, y in enumerate(why, 1) if y is not None]
     with ThreadPoolExecutor(max_workers=max(1, min(len(symbols), cores()))) as pool:
-        coin_parts = list(pool.map(lambda sym: parts(args.python, sym, bar, folds, windows), symbols))
+        # Every call carries the run's list: the coins of this record (common/run_coins.md)
+        coin_parts = list(pool.map(lambda sym: parts(args.python, sym, bar, folds, windows, symbols), symbols))
     calls = []
     for symbol, ps in zip(symbols, coin_parts):
         for name, proto, before in ps:
