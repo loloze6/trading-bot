@@ -95,9 +95,9 @@ class WikipediaViewsFetcher(BaseFetcher):
         article = ARTICLES.get(symbol[:-3])
         if article is None:
             return pd.DataFrame()
-        lo = (pd.Timestamp(start) - pd.Timedelta(days=2)).strftime("%Y%m%d")
-        last_day = min(pd.Timestamp(end) - pd.Timedelta(days=2),
-                       pd.Timestamp(datetime.datetime.now(datetime.timezone.utc).date()) - pd.Timedelta(days=2))
+        lo = (pd.Timestamp(start) - datetime.timedelta(days=2)).strftime("%Y%m%d")
+        last_day = min(pd.Timestamp(end) - datetime.timedelta(days=2),
+                       pd.Timestamp(datetime.datetime.now(datetime.timezone.utc).date()) - datetime.timedelta(days=2))
         hi = last_day.strftime("%Y%m%d")
         if hi < lo:
             return pd.DataFrame()
@@ -110,6 +110,6 @@ class WikipediaViewsFetcher(BaseFetcher):
         if not total:
             return pd.DataFrame()
         days = pd.date_range(min(total), last_day, freq="D")
-        x = pd.DataFrame({"timestamp": days + pd.Timedelta(days=2), "date": days.strftime("%Y-%m-%d"),
+        x = pd.DataFrame({"timestamp": days + datetime.timedelta(days=2), "date": days.strftime("%Y-%m-%d"),
                           "wiki_views": [total.get(d, 0) for d in days]})
         return x[(x["timestamp"] >= pd.Timestamp(start)) & (x["timestamp"] <= pd.Timestamp(end))].reset_index(drop=True)
