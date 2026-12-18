@@ -260,6 +260,9 @@ days of the longest, else Binance spot `<COIN>USDT`; every file named `kraken_<C
   The command (from `live_preparation/coin_choice/helper/`, a venv with `requirements.txt`): `VENV_PYTHON coin_choice.py
   prices --coins <COINS> --out <DIR> --daily-until 2026-11-26 --hourly-until 2026-11-26 --python VENV_PYTHON`
   (a coin with a daily file is skipped).
+- 2026-12-18, the hourly and four-hour files of the 7 coins that had a daily file only (COMP, ETC, OCEAN, SNX, STORJ,
+  XTZ, YFI): Kraken's archive to 2025-12-31, then its quarterly archives to 2026-11-26; 14 files, 56 MB
+  (`strategy_designer_v2/steps_cards/runs/night_20261218/coins_rules/hourly_7.py`); their daily files unchanged.
 
 ### 3.3 Funding rates — `FundingRateFetcher` (**Binance convention**)
 
