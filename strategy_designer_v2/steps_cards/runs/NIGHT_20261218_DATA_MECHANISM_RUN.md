@@ -1,10 +1,10 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-01:50 UTC. Stages (a) to (d) done; the review section below is the operator's document. Built on the designer's go
-(data side only): Bitfinex's lending rate (`1b6761eb45c`), the US yields (`40c8199034d`). Running: the Wikipedia views'
-data tool for the 8 clean coins (slow: Wikimedia rate-limits this host), the Wikipedia publication probe (to 08:00).
-Next: Wikipedia's files and test when the fetch ends; the final report to "@parent" at 09:00.
+02:10 UTC. Stages (a) to (d) done; the review section below is the operator's document. Built on the designer's go
+(data side only): Bitfinex's lending rate (`1b6761eb45c`), the US yields (`40c8199034d`), Wikipedia views for the 8
+clean coins (`64b73524327`). Running: the Wikipedia publication probe (to 08:00). Next: the bot's whole suite on the
+final state; the final report to "@parent" at 09:00.
 
 ## For the operator's review
 
@@ -42,7 +42,7 @@ Next: Wikipedia's files and test when the fetch ends; the final report to "@pare
 |---|---|---|---|
 | 1 | Funding rate | 1 (Binance's stand-in: Kraken's perpetuals opened 2022-03) | usable; not revised (0 of 166,229 hours) |
 | 2 | Trade count | 1 | usable **as Kraken spot's crowd**: its trade size does not carry to the perpetual's (poor 19 of 19) |
-| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; data side being written |
+| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; **data ready**, feed entry at the merge |
 | 4 | Coinbase against Kraken | 1 | usable on 14 of 18; the gap is below a round trip's cost |
 | 5 | Kraken spot trades with side | 1 | spot's flow does not stand for the perpetual's (poor 3 of 4): not fetched |
 | 6 | The perpetual's day | 0 | usable (daily), check years only |
@@ -71,6 +71,7 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | 9 | A month from now | re-check the stablecoins' history against tonight's saved vintage (revision) | (proposal) | | none |
 | 10 | Bitfinex's lending rate, the data side | fetcher, data tool, `local_data/bitfinex_fUSD_p30_1d.csv` (2016-07-31 to 2026-12-16), coverage; no feed name | `1b6761eb45c` | 2 tests; nothing registered, so no run changes | none until a feed name is given (at the merge with B) |
 | 11 | The US yields, the data side | `MacroFetcher.DATA_SERIES` (10-year, 2-year), `fetch_macro.py --feeds`, two files from 2016, coverage; no feed name | `40c8199034d` | 2 tests; the registry unchanged (15 feeds before and after); S&P and VIX files untouched | the same |
+| 12 | Wikipedia views, the data side | fetcher, data tool, 8 files `local_data/wikipedia_<SYMBOL>_views_1d.csv` (BTC, ETH, LTC, DOGE, XRP from 2015-07; BCH, FIL 2017; ALGO 2021), redirects summed, stamped a day after the day's end; no feed name | `91ba53ae10a`, `64b73524327` | 9 tests; nothing registered | the same |
 **Not usable, measured tonight:** Kraken spot's flow for our market (poor 3 of 4); blockchain.com live (10 days late).
 **For session B (via the designer):** D1, D3, D4, D7, D6's build, the live path's four additions (card section 5).
 
