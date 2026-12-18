@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top minus bottom forecast tercile, drift-adjusted 5-bar forward return",
+    "value": 0.01085369609941246,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.2384901229532932
+    },
+    "threshold": "Welch t >= 2 confirms (with top mean > 0); Welch t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "top tercile mean drift-adjusted 5-bar return > 0",
+    "value": 0.010214067778306817,
+    "passed": true
+  },
+  "counts": {
+    "top tercile grid cases": 468,
+    "bottom tercile grid cases": 468,
+    "regime grid cases with forecast > 0": 1406
+  },
+  "decided_by": "Welch t of top minus bottom lies between -2 and 2.",
+  "reading": "Terciles are pooled over all coins and windows by sorting the forecast (ties broken by coin, window and bar order) and taking the lowest and highest thirds of equal size; grid cases need t+5 inside the window; the coin's mean 5-bar return is over all its windows' non-overlapping grid bars.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 7198,
+    "in_regime": 7198,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.238 (not below 1), 468 cases (30 needed)",
+    "t_in_idea_direction": 1.2384901229532932,
+    "cases": 468
+  }
+}

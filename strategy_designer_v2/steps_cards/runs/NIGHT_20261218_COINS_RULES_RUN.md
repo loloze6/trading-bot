@@ -4,10 +4,38 @@ Branch `night20261218-coins-rules`, from the working branch `ccr-6624e33e-aakrpv
 `night_20261218/prompts/00_common.md` and `E_coins_rules.md`.
 
 ## State (read first when resumed)
-- **Done:** task 1, the draw (commit below, "Task 1"): final group ICP, CVX, QNT, MANA. The 18 venue coins' files
-  fetched (task 2, to commit with its proof).
-- **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch.txt`).
-- **Next:** task 2's commit and README; then task 3.
+- **Done:** task 1, the draw (`d1b2996c5e7`): final group ICP, CVX, QNT, MANA; "@parent" told. Task 2: the 18 venue
+  coins' files stored (`54eee516af4`). Task 3 (i): the run's subject first (this commit).
+- **Running:** the bot's full test suite on this branch (scratchpad `bot_tests_branch_serial.txt`).
+- **Running:** task 6, the 10 common records (`common_record.py --register --keys-file
+  runs/night_20261218/coins_rules/calmar_only_without_common_record.json --shard i/3`, logs scratchpad `cr_shard*.txt`;
+  resumable: a record whose result exists is not run again). **Next:** commit each record as it lands; the final
+  message at 09:00 UTC.
+- **The cards' suite on this branch** (01:22): 660 passed, 1 skipped, **6 failed**: the 5 v8 reference tests (task 4)
+  and `test_night_merge.py::test_rule8_replays_the_two_real_cases...` (it replays real commits; in no file this branch
+  changed; the night before's report also counts 6 standing failures; its check on the base was stopped to give the CPU
+  to task 6). The suite's run on the base did not happen (the job's time limit).
+- **Container restart at about 01:59 UTC** killed task 6's jobs; restarted 02:00 (the same three commands, `nohup`,
+  logs scratchpad `cr_shard1..3.txt`; the tool deletes a partial record and remakes it). In-progress records are listed
+  in this checkout's `.git/info/exclude` (local only) until committed. Expected: 3 records about 04:05, 6 about 06:10,
+  9 about 08:15 UTC.
+- **A second container restart at about 02:48 UTC.** The three parallel jobs had finished no coin in 48 minutes (12
+  engine processes, each window's `git status` on the 425 MB index). Restarted 02:49 as **one job, one record at a
+  time** (`--shard 1/1`, log scratchpad `cr_single.txt`): 2 coins in its first 4 minutes, about 30 to 50 minutes a record.
+- **03:05 UTC: B's fix taken, and the restarts' cause.** Session B's commit `51805165580` (the engine's commit mark
+  read once per process) cherry-picked as its own commit **`bc44d60c213`** (a session-branch commit; the operator
+  approves it with B's). Proof here: one coin (BTC) of an existing common record (`loop20261203b_r02_run`
+  103-02.g1.d1.b1) rerun before and after: 165 files, the same contents apart from run ids, times, temporary paths and
+  the commit mark itself (`c650fd10b0c` before, `bc44d60c213` after: the cherry-pick); 123 s before, 51 s after; its
+  tests pass (7). **Every one of task 6's 10 records is made with it** (none was finished before). **The restarts:**
+  not memory (13 GB free, no kill message in the kernel's log); each came when this session sat idle with only
+  `nohup` jobs, which the harness does not track, so the idle container was reclaimed; the job now runs as a tracked
+  background task (2-hour limit, restarted at each check).
+- **Task 6 is slow:** each backtest window runs `git status` (the engine's commit stamp, shared code), about 5 s on
+  this repository's 1.75 million tracked files (a 425 MB index read each time; marking the old records unchanged did
+  not help and was undone), longer with three shards; about 2 hours a record.
+  The usage limit stopped this session about 00:32; resumed 00:47. Done since: task 2's 7 hourly files (`d8ba6439d8f`), task 3 (ii) (`668bcaf5432`), (iii)
+  built (this commit).
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -17,10 +45,12 @@ years not used to choose.**
 | # | Task | Status |
 |---|---|---|
 | 1 | the new final draw, prepared for session A | done, for the operator's approval |
-| 2 | the 25 coins' price files stored | fetched (18), proof in progress |
-| 3 | three gaps in the workflow's rules | not started |
-| 4 | why v8's five reference tests fail | not started |
-| 5 | why line 7.d did not run on 135-02.b1 | not started |
+| 2 | the 25 coins' price files stored | done (18 refetched; the 7's hourly files added) |
+| 3 | three gaps in the workflow's rules | done (i), (ii), (iii), for approval |
+| 4 | why v8's five reference tests fail | done: cause proven; a decision for the operator |
+| 5 | why line 7.d did not run on 135-02.b1 | done |
+| 6 | (the designer, 00:53) the 10 Calmar-only common records session A lacks | running (3 shards) |
+| 7 | (the designer, 00:53) task 4's option A as a proposal | prepared as new files; the change of the live file blocked, for the operator |
 
 ## Task 1: the new final draw
 **The seed, written before the draw (2026-12-17 23:45 UTC): `20261218`** (the draw's date, as the draw of 2026-11-26
@@ -99,3 +129,224 @@ less there than on the portfolio coins: the test is fair between two versions, a
 **Open for the operator** (`coins.md`, Open): 1. TAO, ONDO, SUI, PEPE no longer pass the universe's rule: kept (the
 card's words). 2. ICP's category: platforms (its main use); in infrastructure the draw gives APT, CVX, QNT, MANA, in AI
 it gives 5 coins. 3. The common records' extension to the 10 coins.
+
+## Task 2: the 25 coins' price files
+- **Fetched again** (`live_preparation/coin_choice/helper/coin_choice.py prices`, the night before's command and dates:
+  `--daily-until 2026-11-26 --hourly-until 2026-11-26`): the 18 venue coins OP, SAND, DYDX, QTUM, JASMY, FLOW, GALA, STX,
+  MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS, IMX, APE, CVX, daily, hourly and four-hour (54 files). **No host refused**
+  (Kraken's archive, Kraken Futures' charts, data.binance.vision). Sources: Binance spot 14, Kraken Futures 2 (OP, APE),
+  Kraken spot 2 (FLOW, LPT), as `prices_18_venue_coins.jsonl` records coin by coin.
+- **The same files as the night before:** all 18 coins have the same source, rows, first and last bar as the night
+  before's record (`night20261217-coin-selection`, `coin_selection/fetch/prices.jsonl`).
+- **The 7 illiquid coins** (COMP, ETC, OCEAN, SNX, STORJ, XTZ, YFI) were never deleted: their daily files have been in
+  the repository since 2026-11-26. Their hourly and four-hour files were added (`d8ba6439d8f`, `coins_rules/hourly_7.py`:
+  Kraken's archive to 2025-12-31, then its quarterly archives to 2026-11-26; 14 files, 56 MB); every existing file
+  byte-identical, `coverage.yaml` only gains lines, the coverage tests pass. **Size added in all: 170 MB.**
+- **Stored the standard way** (`54eee516af4`): `trading-bot/local_data/kraken_<COIN>USD_<bar>.csv`, their ranges in
+  `coverage.yaml` (310 lines added, none changed), a paragraph in the README (both the 9 coins of 2026-12-07 and these
+  18, with the command). **Size added: 114 MB on disk** (54 files; `local_data/` was 312 MB; the largest new file
+  under 6 MB, GitHub's limit is 100 MB); committed like the 9 coins of 2026-12-07. If that is too large for the
+  operator, the alternative is to keep them out (a `.gitignore` line) and keep the command in the README: a refetch
+  takes about 25 minutes.
+- **Proof nothing that runs today changes:** the 137 data files that existed are byte-identical (sha256 before and
+  after); `coverage.yaml` only gains lines; the bot's data tests (37) pass; **the full bot suite: 1,841 passed, 16
+  skipped, 0 failed** (serial; a parallel run had 2 timeouts in `test_built_components`, which pass alone, on this
+  branch and on the base).
+
+## Task 3: three gaps in the workflow's rules
+### (i) A run spends its budget on its own subject first
+**Business definition first** (`common/theme.md`, "A run's subject"): the themes of the briefs the run was started
+with; a discovery's brief is off it, and every idea written from it. **The one rule:** every idea off the subject ranks
+after every idea on it (`select_next`); nothing is dropped. **Options** (gain, effort, risk):
+| Option | Gain | Effort | Risk |
+|---|---|---|---|
+| **A, recommended and built:** the subject first, the discoveries after | the run tests what it was started for; the funding run would have tested 133-06.c3 (its one find) at its 4th turn, not after 5 price-only ideas | one key in the order, 7.g's call to match, a test | a discovery waits; its record (0.157, 20 of 132) is below step 2's (0.239), 7.b's, 7.d's |
+| B: a budget share for discoveries | some discoveries tested in every run | a number to choose and enforce | a limit nobody asked for |
+| C: discoveries handed to a run of their own | each run on one subject; discoveries tested by a run made for them | a pool and a hand-over in `loop` | larger; a later step if A leaves too many waiting |
+| D: the run ends when its subject is used up | no spend off subject | a stop rule | a gate nobody asked for (A33's open option) |
+**Proof (what runs today):** every named run ranked with the base code and with the change
+(`coins_rules/rank_all_runs.py`): **49 of 96 runs give the same order**; in the 47 others, each with discovery ideas
+waiting, the subject's ideas keep their order among themselves and the discoveries theirs: only the interleaving
+changes; the first idea changes in 28. The funding run replayed on its commit `3ce5f916919`: before, 133-02, 133-07, then
+the 5 discovery ideas (0.0261), then 133-06.c2, 133-06.c3 (0.0152); after, 133-02, 133-07, 133-06.c2, 133-06.c3,
+133-06.c1.c1, 133-06.c1.c2, then the 5. Tests: `select_next` 14 passed (one new).
+**A run whose own subject is used up** (the designer's question, 00:47): it then takes the discoveries' ideas, in their
+own order (groups 2 then 3, by priority among themselves); it does not stop while one waits (one line in the card).
+**Not covered:** the box's ideas a boxed run takes from earlier runs are on its subject (its box); A33's question
+(what a run does once its subject is used up: end, or a new brief) stays open for the operator.
+
+### (ii) A component refused for a limit of the data is asked again when the data changes
+**Business definition first** (`common/data_available.md`, "What the data gives a component, and its version"): the
+rows a component is handed at a bar, as the bot's data code builds them; its version is that code's (`lib.data_version`:
+SHA-256 of `trading-bot/data/data_manager.py`, `feed_registry.py` and `fetchers/*.py`; today `687a7cf4f9e2`). It is narrower
+than "the information the data provides" (topic 61): on 2026-12-17 the column `funding_rate` was there before and after
+the fix; what changed is the value a daily bar carries. **The one rule** (`components/card.md`, "A limit of the data"):
+a "cannot build" that is a limit of the data is asked again, once, when what the data gives a component has changed
+since the answer. The model says data or method (`limit:` in its answer; a missing line reads as method); code writes
+the version on the index line; `wishes.open_wishes` reopens the wish when today's version differs; the new answer is a
+new line (the last wins).
+| Option | Gain | Effort | Risk |
+|---|---|---|---|
+| **A, recommended and built:** the code's version and the model's word | the 5 funding wishes of 2026-12-17 would have been asked again by themselves after `93fdec8ce4a` | a prompt line, a field, a version, a test | a data-code change that gives nothing new asks those wishes once for nothing (one call each) |
+| B: every "cannot build" asked again on a data change | no model word | smaller | calls for method limits a data change cannot help |
+| C: the information set (topic 61) as the version | already computed | small | it did not change on 2026-12-17: misses the very case |
+| D: by hand (today) | none | none | a session or the operator removes lines each time |
+**Proof (what runs today):** the open wishes of the 96 runs with a wish list, before and after: **identical** (39; no
+line of today's index carries a version, so none is reopened). Tests: `components` and `loop` 41 passed (2 new:
+a limit of the data reopened once at another version, a limit of the method and a failed build never; the version
+changes with any byte of the data code). The prompt gains one line (`limit:`); a model call's answer is otherwise read
+as before.
+
+### (iii) An idea tested again when the data it read was corrected
+**Business definition first** (`common/data_use.md`, section 3, "Corrected data"): a window's data is corrected when
+the rows its test read are no longer the rows the file holds over the same span. **Measured, not declared:** each
+window's manifest already keeps its span and the bot's own digest of the rows (`data_sha256`); 400 windows drawn at
+random from all records (daily, hourly, four-hour) are all reproduced from today's files, so a different digest is a
+real change of those rows. Rows added after the span are not a correction. **The one rule:** an idea whose record read
+corrected data is tested again, once, from step 4: the loop's check at its start (`common/corrections.py` writes
+`corrections.json` only when it finds one); `select_next` counts it as a candidate again; `run_idea` sets its old
+record, verdict, check and judge's answer aside (`superseded/`) and runs steps 4 to 6 on today's data.
+| Option | Gain | Effort | Risk |
+|---|---|---|---|
+| **A, recommended and built:** measured by the records' own digests, checked at the loop's start | any correction found, whoever made it; nothing to declare | a module, three call sites, tests | a check at each loop start (time: below); feeds not covered (their values are not digested) |
+| B: declared by the data tool (a "corrected" mark in `coverage.yaml`) | no rehash | shared code (`trading-bot/data/coverage.py`) | a correction made by another path is missed |
+| C: rerun every idea after any data change | simple | none | the engine time of a whole run, for nothing in most cases |
+| D: by hand (today) | none | none | the funding run's ideas were rerun by a person's decision |
+**Every record checked today** (`coins_rules/corrections_all_runs.py`): 118 runs, 2,097 tested ideas, 385,829
+windows, 558 seconds (about 5 seconds a run: the cost of the loop's check at its start): **0 windows corrected**. So
+no idea is to test again today, and the rule reruns nothing until data is corrected.
+**Proof (what runs today):** no `corrections.json` exists in any run, so every run's ranking is unchanged: the 96 runs
+ranked after this change give the same file as after (i) (byte for byte). Tests: `test_corrections.py` (a change inside
+the span is found, an extension or a change after the span is not, a bar removed is found; a listed idea is a
+candidate until its record is a new one), `run_idea`'s set-aside; `select_next`, `run_idea`, `loop`: all pass.
+**Not covered:** a feed's values; step 7 is not called again; step 9's common records and the final tests (the same
+check applies; not wired).
+
+## Task 4: why v8's five reference tests fail
+**The five tests:** `common/test_portfolio_book.py` (the reference daily return; the worst fall at the factors 21.38 %),
+`reasoning/judge/helper/test_judge.py::test_the_frame_sizes_today_as_the_live_file`,
+`reasoning/replay/helper/test_part_sizing.py` (two). All compare what the code computes from today's records with
+the numbers of the live file `trading-bot/portfolios/v8_24coins/portfolio.json` (made 2026-12-08, `498e2eb7722`) and
+its reference daily file `runs/stage5_mock/expected_range.daily.csv.gz` (2026-12-08, `671c67d42b9`).
+
+**Which record changed, when, why (proven, not read from the code):** one record, **001-01.a1.c1 high-rsi-trend-
+continuation 1d's common record** (`paying_rerun_run`), rerun on 2026-12-15 (`6d3e53f3110`, the operator's go,
+`WHY_RECORDS_RUN.md`) on today's code, which includes the fix of `RSIPullbackComponent` (2026-12-04, `4fcd4949d9d`,
+`FIX_RSIPULLBACK_HISTORY_RUN.md`): before it, the RSI's value depended on how much history was loaded before the
+window (Wilder's average over the whole row buffer); after it, on a stated window of 141 bars. The rerun drops each
+coin's first window (465 to 442 coin-windows) and moves the values a little. The live file and the reference were made
+on the record of 2026-12-05 (`3b36226f814`), before the fix reached it.
+**Proof:** in a scratch checkout of the base commit with that one record (its record, verdict, check and index lines)
+put back as it was before `6d3e53f3110`: the worst fall at the factors is **0.2138** (the live file's 21.38 %), the size
+0.40 / (2 x fall) = **0.9355** (the live file's), the correlation factor 1.5633 (the live file's), the daily return
+equals the reference file within 5e-10 on all 3,864 days, and **the three test files pass, 21 of 21**. With today's
+record: 0.2169, 0.9221, 1.5764, and the five fail. No other record is involved.
+
+**Which side is right:** **today's record**: the old one carried a defect (a value that changed with the history
+loaded), fixed and proven on 2026-12-04/05. **The live file's numbers follow the old record** (its size, fall at the
+factors and correlation factor are reproduced exactly only with it).
+
+**The consequence, v8 on the live file's coins and weights, at the live size:**
+| | Old record (the live file) | Today's record |
+|---|---|---|
+| Worst fall at the factors (sets the size) | 21.38 % | 21.69 % |
+| Size for the accepted 40 % fall | 0.9355 | 0.9221 (−1.4 %) |
+| Correlation factor | 1.5633 | 1.5764 |
+| All years: yearly return, worst fall, Sharpe | 46.7 %, 17.2 %, 2.20 | 44.5 %, 17.4 %, 2.15 |
+| From 2022: yearly return, worst fall, Sharpe | 26.2 %, 17.2 %, 1.47 | 26.4 %, 17.4 %, 1.48 |
+The difference is in the years before 2022 (the dropped first windows); from 2022 v8 is the same.
+
+**Fixed:** nothing (nothing is certain to fix without a choice: the tests are right to say the live file no longer
+follows the records). **For the operator, one decision:** (A, recommended) measure the live file's sizing again on
+today's records (size 0.9221, fall 21.69 %, correlation factor 1.5764) and regenerate the stage 5 reference daily file;
+the five tests then compare against it again; consequence: the live size 1.4 % smaller, any stage 5 comparison made
+against the old reference made again; shared and live files, so the operator's go. (B) keep the live file as it is
+(portfolio creation's decision of 2026-12-15) and change the five tests to say so (they would then test nothing
+against the records). Until decided the five tests stay failing, by design.
+
+## Task 5: why line 7.d did not run on 135-02.b1 (`v8coins_direction_run`, its branch)
+1. Line 7.d's entry condition (`07d_not_profitable/card.md`, B12, the operator 2026-11-27) is three-fold: step 5
+   confirmed, step 6 not profitable enough, **and the book is close: at most 2 of step 6's measures failed**.
+2. 135-02.b1's check failed **4 of 5**: Sharpe −0.82, Sharpe minus holding's −1.43, lowest Sharpe with one window left
+   out −0.97, Calmar −0.71 (only the trades per day passed).
+3. The run's journal says so (2026-12-17 07:17:40): "step7_7.d: not run: entry condition not met (step 5: confirmed;
+   step 6: not profitable enough; 4 of step 6's measures failed, at most 2)"; 7.a, 7.b, 7.c and 7.e did not run either.
+4. Why the rule: of 135 repairs measured (nights 7 to 9), parents failing 3 or more measures became profitable 0 times
+   in 51; a repair is tuning, which reaches the bar only from near it. The card says the effect stays recorded and
+   "line 7.g still runs on it", which is what happened (7.g at 07:18:51, called by its own rule, B10).
+5. So it is the rule working as written, not a fault; whether a confirmed effect that loses this much (t −2.50, a book
+   at Sharpe −0.82) deserves another line is a question about the rule, not about this run.
+
+## Task 7 (the designer, 00:53): task 4's option A, prepared as a proposal
+**What happened:** writing the measured-again file over `trading-bot/portfolios/v8_24coins/portfolio.json` and the
+stage-5 references was **blocked by the session's permission guard** (a change to a live portfolio file). It was not
+done another way. Instead the proposal is **new files only**, in `runs/night_20261218/coins_rules/option_a/`, made by
+the repository's own tools, and the tests were run pointed at them (no repository file changed).
+**The tools:** `trading-bot/live/tools/portfolio_from_research.py v8 --coins "AAVE, ADA, ALGO, ATOM, AVAX, BCH, BTC,
+CRV, DOGE, DOT, ETH, FIL, GRT, INJ, LDO, LTC, NEAR, TRX, XRP, XLM, SOL, UNI, LINK, SHIB" --out <new folder>` (the
+command of the file's own commit `498e2eb7722`), then `runs/stage5_mock/expected_range.py <portfolio.json> --account
+538 --days 98` and `--days 28`. The same file comes out of the base commit's code (field by field, the code's commit
+aside): the change is the record's alone.
+**Before and after (every number of the live file that changes):**
+| Field | Today (old record) | Option A (today's records) |
+|---|---|---|
+| `size` | 0.9357 | 0.9222 |
+| `sizing_source.worst_fall_at_the_factors` | 0.2138 | 0.2169 |
+| `coin_scaling.correlation_factor` | 1.5633 | 1.5764 |
+| `coin_scaling.default_scalar` (XLM, SOL, UNI, LINK, SHIB) | 1.2816 | 1.2997 |
+| `coin_scaling.coin_scalar` (19 coins) | e.g. AAVE 1.3644, DOGE 0.7729, XRP 0.9512, TRX 1.2039 | 1.3796, 0.7829, 0.9693, 1.2236 (all 19: `option_a/portfolio.json`) |
+| `sizing_source.commit` | `f429e3566da` | the commit that writes it |
+| coins, strategies, weights, `stop_fall`, `max_leverage` | unchanged | unchanged |
+The judge's figures at the accepted 40 % fall (`test_judge`): yearly all years 46.72 % to 44.49 %, from 2022 26.24 %
+to 26.47 %.
+**The files option A changes:** `trading-bot/portfolios/v8_24coins/portfolio.json`; `runs/stage5_mock/expected_range.json`,
+`expected_range_28d.json`, `expected_range.daily.csv.gz` (the proposal's three files, their `portfolio` field to be
+the live path when written in place); two tests' numbers: `common/test_portfolio_book.py` (0.2138: better read from the
+file's `sizing_source`) and `reasoning/judge/helper/test_judge.py` (0.4672 and 0.2624 to 0.4449 and 0.2647).
+**Proof:** the three test files run against the proposed files (portfolio_book's live file and reference pointed at
+them, nothing in the repository changed): **19 of 21 pass; the 2 others fail only on those numbers written in the tests**
+(0.2169 against 0.2138; 0.4449 against 0.4672).
+**What the host runs, as far as the repository tells** (`live_preparation/06_live.md`, 2026-12-08): the host (netcup)
+runs **`paper` on `v8_20coins_sized`**, not `v8_24coins`; **"no real order ever sent"**; the service never passes
+`--orders on`. `v8_24coins` is the file of stage 5's mock (its expected range). So option A changes no file the host
+runs. `v8_20coins_sized` has its own older sizing (size 1.4664, fall at the factors 13.64 %, 2026-12-07, another code
+and coin list): not reproduced here. **The operator must confirm what the host runs today.**
+**If the operator approves A:** (1) take this branch's proposal into the working branch: the four files written in
+place and the two tests' numbers (a commit the operator's session makes; the guard asks the operator); (2) nothing on
+the host, as long as it runs `v8_20coins_sized`; if it runs `v8_24coins`, a clean stop, the new `portfolio.json`
+copied, a 1-day `paper` with its replay proof, then the run again (`03_operations.md`, cases 6 and 7). **If not
+(option B):** the live file stays; `test_portfolio_book`'s two tests, `test_judge`'s frame test and `test_part_sizing`'s
+two tests are rewritten to compare with the record the live file was made on (the old record, no longer in the
+repository's files: they would test nothing against today's records), or marked as known differences.
+
+## Finding for the operator (the designer's question, 02:02): the engine's `git status` per window (a proposed topic)
+Measured 2026-12-18 02:05 UTC, this container, the three record jobs of task 6 running (load 50 to 78 on 4 cores, as
+in a night of runs); harness `coins_rules/git_cost_harness.py` (runs `run_protocol.py` in one process, the git call timed
+or replaced by its value read once; no code changed).
+1. **Where:** `trading-bot/reporting/run_artifact.py`, `_get_git_sha()`: `git rev-parse HEAD` (the commit) and `git
+   status --porcelain --untracked-files=no` (the "-dirty" mark when a tracked file differs), for each window's
+   `manifest.json` (`git_sha`), called by `core/backtester.py` once per `run_backtest` call: **one `git status` per
+   window**, in every engine process (a record runs its coins in parallel, one process each).
+2. **Its time:** `rev-parse` 0.009 s; `status` **4.2 to 5.8 s** (4.25 s alone; it reads the 425 MB index of 1.75
+   million tracked files). One coin, the same windows, with git and with it read once:
+   | Plan | Windows | With git | Git read once | Git's share |
+   |---|---|---|---|---|
+   | daily (001-01.a1.c1, BTC, w27 to w30) | 4 | 23.7 s | 4.9 s | **78 %** (4.6 s a window against 1.2 s of backtest) |
+   | hourly (018-05.b1, BTC, w27, w28) | 2 | 23.6 s | 15.3 s | **36 %** (4.2 s a window against 7.6 s) |
+   A research run backtests mostly daily plans (12 coins, up to 32 windows each): most of step 4's time is this call,
+   and step 4 was about two thirds of the night before's runs' time.
+3. **The simplest standard fix:** read the commit and the dirty mark **once per process** (cache `_get_git_sha`'s
+   value) or once per run (the wrapper reads it and passes it on). **What it changes in the manifest: nothing**, when
+   the tree does not change during the run; the proof here: the files of both modes are the same, run ids, times and
+   the Excel file (a zip that stamps its own time) aside, daily and hourly. A tree changed during a run would be
+   stamped with its state at the run's start: the stamp then names the code the run started with (arguably more right).
+   **Expected gain:** for daily windows about 4 s of each 5 to 6 s, so step 4 roughly 3 to 4 times faster on a daily
+   research run; for hourly about a third. Shared code (`trading-bot/`): the operator's go, a rerun on fixed inputs
+   compared file by file.
+4. **The real cause is the index's size:** 1.67 million of the 1.75 million tracked files are step 4's window folders
+   (`04_backtest/`, 96 %); git reads and checks the whole index on every `status`. Options (not tonight): (a) stop
+   tracking the window folders, keep each record's summaries (`run.md`, chart files), as the repository's own rule says
+   ("records stay small: only the summaries of a run are committed"): the index shrinks 25-fold, every git command
+   speeds up; (b) a sparse checkout or sparse index of `04_backtest/` (the files stay in history, not in the work tree);
+   (c) the fix of 3 alone (the engine stops paying; every other git command stays slow). (a) needs a decision on where
+   the window files live (git history keeps them).

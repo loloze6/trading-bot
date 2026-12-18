@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-day excess return on forecast (cases with forecast > 0, 3-bar grid)",
+    "value": 0.001590900938810824,
+    "statistic": {
+      "name": "OLS slope t, day-clustered",
+      "value": 2.3633756533444985
+    },
+    "threshold": "slope t >= 2 confirms (with check mean > 0); slope t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean 3-day excess return of down-close cases with forecast above the case median",
+    "value": 0.004108845527548661,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 2353,
+    "down-close check cases": 564,
+    "days with cases": 726
+  },
+  "decided_by": "The slope t is 2 or more and the down-close check's mean excess return is above 0.",
+  "reading": "The situation is any bar whose raw range-to-20-day-return-std ratio (last_history_value, recomputed from prices where missing) is positive, held long, the regime being left to the regime columns; the slope t is the OLS slope t with a day-clustered sandwich error (per-day sums of score terms, G/(G-1) correction); the coin's mean 3-day return is the mean of its non-overlapping 3-bar grid returns over all its windows; a down-close needs the previous bar in the same window; minimum counts not reached give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 7198,
+    "in_regime": 7198,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

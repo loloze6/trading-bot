@@ -1,3 +1,6 @@
 102-03_absorbed-probe-below-range_1d: not profitable enough [Sharpe 0.2166; Sharpe minus holding's Sharpe 0.03795; Calmar 0.1392]
+103-01.g1.b2_range-multiple-three-day-lift_1d: not profitable enough [Sharpe 0.7557; Sharpe minus holding's Sharpe 0.466; Calmar 0.6253]
+103-01.g2_wide-cluster-short-lift_1d: not profitable enough [Sharpe 0.6358; Sharpe minus holding's Sharpe 0.3461; Calmar 0.4576]
 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d: not profitable enough [Sharpe 0.6972; Sharpe minus holding's Sharpe 0.5185; Calmar 0.4702]
 103-02.g1.d1.b1_wide-day-lift-more-coins_1d: profitable enough [Sharpe 0.8554; Sharpe minus holding's Sharpe 0.5658; Calmar 0.7825]
+103-02.g1_calm-chop-width-graded-rise_1d: not profitable enough [Sharpe 0.3539; Sharpe minus holding's Sharpe 0.06419; Calmar 0.04232]

@@ -122,6 +122,22 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
   every coin: about 3 windows a coin (a year) are left out that the engine would have run (`runs/BUILD_A12.md`).
 - **The engine's own reasons stay** ("not run", with the reason) for anything else it refuses.
 
+**Corrected data (session E, 2026-12-18; the night of 2026-12-17's gap 2).** A window's data is **corrected** when the
+rows its test read are no longer the rows the file holds over the same span: each window of a step 4 record keeps the
+span it loaded (its first and last bar, the warm-up included) and the bot's own digest of those rows
+(`manifest.json`, `data_sha256`: timestamp, open, high, low, close, volume); today's file over that span gives another
+digest. Rows added after the span (the data extended) are not a correction. Measured on 400 windows drawn at random
+from every run's records (daily, hourly, four-hour): all 400 digests are reproduced from today's files.
+- **The rule:** an idea tested in a run whose record read corrected data is **tested again, once, from step 4**: the
+  loop checks its run's tested ideas at its start (`common/corrections.py`, `corrections.json`); `select_next` counts a
+  listed idea as a candidate again; `run_idea` sets its step 4 record, step 5 verdict, step 6 check and judge's answer
+  aside (`<step>/<run>/superseded/<id>__<record>/`) and runs steps 4 to 6 on today's data; the next check no longer
+  lists it (its record is a new one).
+- **Not covered:** a feed's values (the digest is of the bars only; a feed's change is a change of what the data gives a
+  component, `data_available.md`, and is not yet in the records); step 7's analyses of the old record (its lines are
+  not called again: their ideas are written); step 9's common records and the final test's records (the same check
+  applies to them; not wired).
+
 **Why this cannot leak:** no rule changes how a bar is read (the count reads each coin's dates only, and the plan's config for its warm-up, before any bar); a day's decision uses data up to that day's close only.
 
 ## 4. The steps, in order

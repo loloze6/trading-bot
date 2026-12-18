@@ -1,1 +1,5 @@
+103-02.d1.e1.d1_wide-day-with-strong-momentum_1d: confirmed (fit: adapted) [main: 0.0015909; OLS slope t, day-clustered 2.36338; grid cases 2353, down-close check cases 564, days with cases 726]
+103-02.d1.e1_wide-day-three-day-rise_1d: confirmed (fit: exact) [main: 2.76229; OLS slope t 2.76229; grid cases in the regime 2353, down-day grid cases 1164]
 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d: confirmed (fit: exact) [main: 0.00223359; OLS slope t 2.0743; grid cases in regime 552, grid cases with forecast > 0 317]
+103-02_range-over-return-swing-rise_1d: inconclusive (fit: exact) [main: 0.0108537; Welch t 1.23849; top tercile grid cases 468, bottom tercile grid cases 468, regime grid cases with forecast > 0 1406]
+104-02_three-day-range-over-swing-rise_1d: inconclusive (fit: exact) [main: 0.0140708; Welch t 1.60592; grid cases in regime 1406, grid cases in top third 468, grid cases in bottom third 468]

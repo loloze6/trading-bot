@@ -45,3 +45,14 @@ volume, calendar.** Not provided: trades and the order book, derivatives, on-cha
 markets (no strategy reads another asset's bars; above) (a funding feed and a Fear and Greed fetcher exist in the bot, but no file of them is
 read for the workflow's coins).
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.
+
+## What the data gives a component, and its version (session E, 2026-12-18; for the components step)
+**What the data gives a component is the rows it is handed at a bar:** the bar's columns and the feeds' columns merged
+into them, each built as the bot's data code builds it (which feed, which column, how a feed's prints become one value
+per bar). It is narrower than the information above: the same column can give more or less (on 2026-12-17 a daily bar's
+`funding_rate` was the day's last hourly print; since `93fdec8ce4a` it is the funding paid over the bar).
+**Its version** is the version of that code, so it is read from the code, never written by hand: the first 12 hex
+digits of the SHA-256 of `trading-bot/data/data_manager.py`, `trading-bot/data/feed_registry.py` and every file of
+`trading-bot/data/fetchers/` (`common/lib.py`, `data_version`). Any change to that code changes the version, also a
+change that gives a component nothing new: a "cannot build" that is a limit of the data is then asked once more for
+nothing (one model call; `components/card.md`, "A limit of the data").
