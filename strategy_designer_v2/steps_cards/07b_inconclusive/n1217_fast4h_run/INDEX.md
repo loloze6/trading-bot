@@ -21,5 +21,6 @@
 137-02_deep-heavy-breakout-delayed-follow_4h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 140-01.b1.d1_heavy-up-bar-rising-market_4h: 1 ideas (2 explorations)
 140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
+140-01.b1.d3_rising-market-heavy-up-momentum_4h: not run: entry condition not met (step 5: confirmed; step 6: profitable enough)
 140-01.b1_heavy-volume-up-bar-more-coins_4h: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 140-01_heavy-volume-up-bar-continuation_4h: 3 ideas (2 explorations)

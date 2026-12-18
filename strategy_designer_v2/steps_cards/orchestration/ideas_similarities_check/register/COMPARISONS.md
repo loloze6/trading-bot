@@ -28,6 +28,7 @@
 | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h | n1217_fast4h_run | 4h | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h (4h) | 0.32 | same period | +0.0024 % (1.59) | 0.14 |
 | 136-02_heavy-volume-breakout-continuation_4h | n1217_fast4h_run | 4h | 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h (4h) | 0.95 | same period | -0.0008 % (-1.60) | 0.15 |
 | 140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h | n1217_fast4h_run | 4h | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b1_large-breakouts-in-rising-coins_4h (4h) | 0.56 | same period | +0.0003 % (0.12) | 0.23 |
+| 140-01.b1.d3_rising-market-heavy-up-momentum_4h | n1217_fast4h_run | 4h | 140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h (4h) | 0.37 | same period | +0.0025 % (2.02) | 0.08 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | night11_riserun_run | 4h | 092-01.e1.e2.e1_up-bar-count-continuation_4h (4h) | 0.85 | same period | +0.0000 % (0.03) | 0.26 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 092-01.e1.e1.e1_long-run-pause-continues_4h (4h) | 0.85 | same period | +0.0023 % (1.95) | 0.41 |
 | 114-01.b1.e1_smooth-rise-five-day-continuation_1d | night20261208_r02_run | 1d | 019-03_upward-breakout-quiet-continuation.b1_upward-breakout-on-more-coins.b2_thirty-day-trend-continues_4h (4h) | 0.82 | same period | -0.0166 % (-1.47) | 0.34 |

@@ -29,23 +29,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 140-01.b1_heavy-volume-up-bar-more-coins | 140-01_heavy-volume-up-bar-continuation | plan | confirmed (+2.24) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.d: 140-01.b1.d1_heavy-up-bar-rising-market, 140-01.b1.d2_heavy-up-bar-after-5-day-rise, 140-01.b1.d3_rising-market-heavy-up-momentum; 7.g: 140-01.b1.g1_light-volume-rise-fades, 140-01.b1.g2_up-bar-volume-grades-direction | 1.31 | 18.4 |
 | 140-01.b1.d1_heavy-up-bar-rising-market | 140-01.b1_heavy-volume-up-bar-more-coins | plan | inconclusive (+2.10) | profitable enough | not judged: the run serves no need | - | 7.b: 140-01.b1.d1.b1_heavy-up-bar-more-coins; 7.e: 140-01.b1.d1.e1_wide-heavy-up-bar-carries, 140-01.b1.d1.e2_expanding-swing-heavy-up-bar | 1.60 | 18.1 |
 | 140-01.b1.d2_heavy-up-bar-after-5-day-rise | 140-01.b1_heavy-volume-up-bar-more-coins | plan | confirmed (+2.73) | profitable enough | not judged: the run serves no need | - | - | 0.31 | 38.6 |
+| 140-01.b1.d3_rising-market-heavy-up-momentum | 140-01.b1_heavy-volume-up-bar-more-coins | plan | confirmed (+2.72) | profitable enough | not judged: the run serves no need | - | 7.g: 140-01.b1.d3.g1_light-volume-rise-gives-back | 0.90 | 43.2 |
 
 ## Consumption
-25 ideas, 31.67 USD, 543.2 minutes in all.
+26 ideas, 32.57 USD, 586.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 5.10 | 11.6 |
-| step4_backtest | 0.00 | 376.4 |
-| step5_verdict | 5.04 | 16.7 |
-| step6_check | 0.00 | 2.8 |
-| chart_files | 0.00 | 1.4 |
-| step7_7.g | 10.25 | 24.8 |
+| step3_plan | 5.21 | 12.1 |
+| step4_backtest | 0.00 | 390.4 |
+| step5_verdict | 5.24 | 17.4 |
+| step6_check | 0.00 | 2.9 |
+| chart_files | 0.00 | 1.5 |
+| step7_7.g | 10.84 | 25.8 |
 | step7_7.a | 0.00 | 0.3 |
 | step7_7.b | 5.31 | 13.0 |
-| step7_7.e | 0.66 | 1.5 |
+| step7_7.e | 0.66 | 1.6 |
 | step7_7.d | 3.05 | 8.4 |
 | step7_7.c | 2.27 | 6.0 |
-| common_record | 0.00 | 67.0 |
-| similarity_check | 0.00 | 1.7 |
-| portfolio_update | 0.00 | 11.4 |
+| common_record | 0.00 | 90.1 |
+| similarity_check | 0.00 | 1.9 |
+| portfolio_update | 0.00 | 14.9 |

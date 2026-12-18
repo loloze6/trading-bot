@@ -1,12 +1,12 @@
 # Queue (loop)
 
-Every idea written in the run; candidates first, in select_next's order. Spent: 37.75 USD.
+Every idea written in the run; candidates first, in select_next's order. Spent: 38.65 USD.
 
 | Rank | Idea | Line | Generation | Record | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | 140-01.b1.d3_rising-market-heavy-up-momentum | 7.d | 4 | 0.2873 | 0.0575 | candidate |
-| 2 | 140-01.b1.g1_light-volume-rise-fades | 7.g | 4 | 0.1262 | 0.0252 | candidate |
-| 3 | 140-01.b1.g2_up-bar-volume-grades-direction | 7.g | 4 | 0.1262 | 0.0252 | candidate |
+| 1 | 140-01.b1.g1_light-volume-rise-fades | 7.g | 4 | 0.1262 | 0.0252 | candidate |
+| 2 | 140-01.b1.g2_up-bar-volume-grades-direction | 7.g | 4 | 0.1262 | 0.0252 | candidate |
+| 3 | 140-01.b1.d3.g1_light-volume-rise-gives-back | 7.g | 5 | 0.1262 | 0.021 | candidate |
 | 4 | 140-01.b1.d1.e1_wide-heavy-up-bar-carries | 7.e | 5 | 0.7712 | 0.1285 | candidate |
 | 5 | 140-01.b1.d1.e2_expanding-swing-heavy-up-bar | 7.e | 5 | 0.7712 | 0.1285 | candidate |
 | 6 | 140-01.b2_big-heavy-volume-up-bar-continues | 7.b | 3 | 0.2233 | 0.0558 | candidate |
@@ -93,6 +93,7 @@ Every idea written in the run; candidates first, in select_next's order. Spent: 
 | - | 133-01.c1.g2_heavy-volume-high-break-continues | 7.g | 2 | 0.1262 | 0.0421 | tested: step 5 inconclusive (+1.86); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 140-01.b1.d1_heavy-up-bar-rising-market | 7.d | 4 | 0.2873 | 0.0575 | tested: step 5 inconclusive (+2.10); step 6 profitable enough |
 | - | 140-01.b1.d2_heavy-up-bar-after-5-day-rise | 7.d | 4 | 0.2873 | 0.0575 | tested: step 5 confirmed (+2.73); step 6 profitable enough  GOAL REACHED |
+| - | 140-01.b1.d3_rising-market-heavy-up-momentum | 7.d | 4 | 0.2873 | 0.0575 | tested: step 5 confirmed (+2.72); step 6 profitable enough  GOAL REACHED |
 | - | 133-01.c1.g1.b1_heavy-volume-deep-breakout-continues | 7.b | 3 | 0.2233 | 0.0558 | tested: step 5 inconclusive (+3.59); step 6 not profitable enough (failed: Calmar) |
 | - | 133-01.c1.g2.b1_volume-breakout-more-coins | 7.b | 3 | 0.2233 | 0.0558 | tested: step 5 inconclusive (+1.99); step 6 not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) |
 | - | 133-01.c1.g1.b1.b1_heavy-breakout-continuation-wider | 7.b | 4 | 0.2233 | 0.0447 | tested: step 5 inconclusive (+3.59); step 6 not profitable enough (failed: Calmar) |

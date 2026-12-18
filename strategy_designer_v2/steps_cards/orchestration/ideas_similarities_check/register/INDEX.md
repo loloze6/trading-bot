@@ -94,6 +94,7 @@ An idea's latest record counts once.
 | 137-01.b2_extreme-deep-heavy-breakout_4h | confirmed | n1217_fast4h_run | 4h | 12 | 4bf77e521 | 2026-12-17T23:59:25 |
 | 137-02_deep-heavy-breakout-delayed-follow_4h | confirmed | n1217_fast4h_run | 4h | 12 | 8bdca6ff3 | 2026-12-18T00:56:48 |
 | 140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h | paying | n1217_fast4h_run | 4h | 12 | c565540be | 2026-12-18T02:35:45 |
+| 140-01.b1.d3_rising-market-heavy-up-momentum_4h | paying | n1217_fast4h_run | 4h | 12 | c565540be | 2026-12-18T03:15:26 |
 | 140-01.b1_heavy-volume-up-bar-more-coins_4h | confirmed | n1217_fast4h_run | 4h | 12 | c565540be | 2026-12-18T02:02:36 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |
