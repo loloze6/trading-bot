@@ -309,3 +309,28 @@ equal risk alone show the same turn (+2.2 to -1.0). It is spread (15 losers; the
 strategy. In the control years the same mechanism is the gain (+82.0 against +60.1 on the shared strategies). **It is
 the price of equal risk on a stretch where the quiet strategies and the short lose together;** 2 windows cannot tell
 whether that is a change or a draw.
+
+## The third version, with every Calmar-only common record (06:20 UTC)
+Merged: session E's 10 records (`c212313c424`; 7 confirmed, 3 inconclusive on the common record: 103-02.g1, 103-02,
+104-02) and the direction run's 7 (`v8coins_direction_run` at `fba1150ecfb`; merged whole at `c4a44d987cf`: 6 of them
+confirmed with step 6 failed on the Calmar alone on their own run, 135-02.b1 inconclusive on the common record; 2 more
+of its register books have no common record). **No special case:** every book goes through the rule's own admission.
+**`a1218_distinct_bets_full`** (`update.py --rules distinct_bets --name a1218_distinct_bets_full`): 275 candidates
+(148 paying + 127 Calmar-only with a common record), **36 strategies**, ready (Sharpe 2.432 against holding 1.064).
+Against `a1218_distinct_bets` (34): 29 kept, 7 in, 5 out.
+| Book | What the rule did | Weight |
+|---|---|---|
+| E's 103-02.g1, 103-02, 104-02 | not admitted: step 5 inconclusive on the common record | |
+| E's 103-01.g1.b2, 103-01.g2, 103-02.d1.e1 | the same bet as 006-04.g1 (held) | |
+| E's 103-02.d1.e1.d1 | the same bet as 022-02.b1 (held) | |
+| E's 103-01.g2.d1.e1.e1 | the same bet as 018-05.b1 (held) | |
+| **E's 103-01.g2.d1.e1.e1.d1** | **in** (and 103-02.g1.d1.b1.g2, the same bet, out) | 3.2 % |
+| **E's 122-02 (Calmar-only)** | **in**, in place of 122-02.d1 (paying), the same bet | 6.1 % |
+| the direction run's 135-02.b1 | not admitted: step 5 inconclusive on the common record | |
+| **the direction run's 134-01.g1.g1.g1.b1.b1.d1** ("the sharpest unrecovered fall continues") | **in** | 4.9 % |
+| the direction run's other 5 (134-01.g1.b1.g1, .g1.b1.g1.d1, .g1.g1.g1.b1.b1, .b1.b1.d1.d1, .b1.b2) | the same bet as 134-01...b1.b1.d1 | |
+| others moved by the new graph | in: 034-01.d1, 011-01.b2 (another version), 026-04.b2 (another version), 016-03.g1; out: 031-01.g1.g1.g1.g3, 011-01.b2, 026-04.b2 | |
+**The honest judge with E's 10** (the pool 207 = 197 + 10; `with_10_calmar_only.json`): today's rules **+38.1 %**
+(1.54; two of the 10, 103-01.g1.b2 and 122-02, pass all five checks of step 6 at some dates and today's honest
+admission takes them then), the new rule **+59.9 %** (2.01; 20 of 24 windows above today's, luck 0.08 %); 2026: +2.0
+against -6.7 %. With the 10, the new rule moves +0.3 point; today's rules -3.3.
