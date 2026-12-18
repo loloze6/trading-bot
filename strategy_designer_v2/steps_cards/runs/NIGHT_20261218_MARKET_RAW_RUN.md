@@ -338,3 +338,32 @@ here on the fixed functions. **For the merge with session C's line:** both chang
 `_asof_lookup*`, `_attach_aux_columns`, `register_feed`, `_premerge_aux_feeds`'s fallback and D7 lines, `__init__`)
 and `feed_registry.py` (this line: `FEED_FAMILIES`, `OTHER_COINS`, `FEED_SCOPE`; C: `FEED_FILL['funding_rate']`,
 `accrue`).
+
+## Hardening (01:30-01:45 UTC)
+| Case | What happens | Where |
+|---|---|---|
+| a venue with hourly files only (Binance's local files) | **found and fixed:** the other coin was never shown (its first day was read from a daily file only); now the earliest first row of its files | `first_day`, `test_a_venue_with_hourly_files_only...` |
+| a coin listed twice | refused (it would count twice in every aggregate) | `others`, `test_a_coin_listed_twice_is_refused` |
+| a coin of the list without files | its columns empty | `test_a_coin_of_the_list_without_files_has_no_values` |
+| 4h bars | built from the traded coin's file bar; from hourly files the same OHLC, the summed volume equal to 1e-9 | `test_4h_bars_built_from_the_hourly_files...` |
+| the traded coin outside its list | every coin of the list is another coin | `test_the_traded_coin_need_not_be_in_the_list...` |
+| a list of one coin | no other coin: the market is the coin itself, the rank and the leaders NaN | the same test, the components' tests |
+| a strategy reading the other coins, no list given | refused at load (`FeedRequirementError`) | `test_a_strategy_reading_the_other_coins_with_no_list_is_refused` |
+| the other coins' files end before the traded coin's | the frame has a row at every bar of the grid: those bars empty, never the last row repeated | `other_coins_frame` |
+| early years with one or two other coins with empty days (BTC, LTC 2013-15) | the rank and the leaders NaN on those rows: an honest no-market | the real-data check |
+
+## For the operator's approval: separate items (what the night before's A to E become)
+| Item | What | Night before | Proof | Risk | Merging needs |
+|---|---|---|---|---|---|
+| **A'. The backtest side** (shared code) | the run's list carried (step 4's `protocol`, the common record, `run_protocol.py`, `run_backtest`, `BacktestEngine`); the other coins of the list, raw, as one feed family (`data/other_coins.py`, `OtherCoinsFetcher`, `FEED_FAMILIES`, `OTHER_COINS`); read at the traded coin's file bar; the manifest names each k; the `BAR` declaration kept | replaces A (market.yaml, market.py, MarketFetcher, three feeds: removed) | stage 4 (a), (c), (d); 19 + 4 tests | low: runs only for a strategy declaring `other_coins`; record width grows with the list (120 columns for 24 other coins) | the operator's go |
+| **B'. The live side** | the other coins from the portfolio's own candles (no other request); the instance registers the family column by column; the replay rebuilds it from the recorded candles; the live attach computes a pushed grid once per push | replaces B (its 13 extra requests an hour removed) | stage 4 (e): 8 tests; stage 7 below | medium: the live path trades money; inert for a portfolio that reads no other coin (414 of 414 files identical) | the operator's go, then the live steps of stage 7 (no watched paper run: the operator) |
+| **C'. The research rules** | C kept (the steps' picture derived from `data_available.md`); the row "macro and other markets" now says what a strategy reads (the other coins of the run's list, together, never by name); `common/run_coins.md` (the definition); `backtest_record.md` (the other coins' columns); `target_box.feed_columns` reads a family | C, reworded | `test_data_text.py`, `test_target_box.py`; the trial: steps 3 to 7 accepted it | low | with A' |
+| **D'. The components** | 5: the three rebuilt on the raw columns (`MarketMove`, `CoinAgainstMarket`, `CoinRankAmongCoins`) + `CoinsMovingTogether`, `CoinBehindLeaders`; catalogue rows with measured spreads, classing rows, build records | replaces D | the standard checks, real data, the reproduction of the old values | low; they need A' | with A' |
+| **E. The speed changes** of the night before | unchanged | E | | | as the night before |
+| **E'. The batched per-bar join** (shared code) | the float feeds of one pre-merged frame joined in one lookup (one join per column before) | new | 50 random cases equal to one join per column (values and refusals); 12 of 12 funding files identical | low | the operator's go; needed by A' (50 s → 7.6 s for a daily year with 24 other coins) |
+| **F1. D1** feed scope | `FEED_SCOPE`, `register_feed(scope=)` | new (session C's review) | 3 tests | none today | the operator's go |
+| **F2. D3** feeds at full precision in `bars.csv` | | new | 1 test; 2 funding runs: only `funding_rate` differs, equal once rounded | changes the record of feed-reading runs (that column) | the operator's go |
+| **F3. D4** `manifest.feeds.data` | per feed: source, hash of the rows attached | new | 1 test + D146's | adds a block to feed-reading runs' manifests | the operator's go |
+| **F4. D7** a per-bar feed after its last row empty | | new | 1 test | none today | the operator's go |
+**Not to merge:** the trial's run folders (`market_raw_trial_run`, 2.7 MB) are trial records (their reading is here).
+**Merge order with session C's branch:** both change `data_manager.py` and `feed_registry.py` (the functions named above).
