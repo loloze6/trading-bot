@@ -1,16 +1,23 @@
 # Night of 2026-12-18, session A: the portfolio rule
 
 ## State (updated at each stage; read first when resumed)
-**2026-12-17 23:53 UTC.** Branch `night20261218-portfolio-rule` = `night20261217-portfolio-creation` + the working
-branch `ccr-6624e33e-aakrpv` (merged at `5bd8a80d07a`). Venv `/home/user/venv` (the pinned versions); caches in the
-scratchpad (`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`; session 1's `PC_CACHE`,
-`PC_RCACHE`). **Done:** stage 1 (`common/distinct_bets.md`); session 1's iteration 37 reproduced exactly here (same
-daily series). **Written, not yet proven:** the judge (`orchestration/portfolio_rule_judge/`: card, helper, 4 tests
-passing); the rules by version in `combine.py` / `update.py` (`RULE_SETS`, `PARTS`, `--rules NAME --name NAME`; the
-combine tests pass, 38); the combine card's section "The rules, by version"; stage 4's expected outcomes. **Running:**
-the judge's proof (6 rules, `runs/night_20261218/portfolio_rule/proof_judge.json`). **Next:** read the proof; the 10
-Calmar-only books' common records (`calmar_only_without_common_record.json`, `common_record.py --register --keys-file`);
-v24 rebuilt by `--rules today`; the version by `--rules distinct_bets`; the honest figure of every version.
+**2026-12-18 00:17 UTC.** Branch `night20261218-portfolio-rule` (session 1's branch + the working branch +
+session E's `night20261218-coins-rules`, merged at `b4194f26507`, no conflict). Venv `/home/user/venv`; judge cache
+`PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`. **Done:** stage 1 (the card); stage 2
+(the judge, proven: session 1's numbers exactly); stage 3 (rules by version; `a1218_today` = v24's books and weights;
+`a1218_distinct_bets` built: 34 strategies); the final test of several versions (code, tests, resume). **A container
+restart at about 00:13 UTC** stopped stage 4 and the final test (started 00:13:04, its record written, one strategy
+partly run, no result); the final test resumed at 00:15:37 (`--resume`, below), stage 4 restarted at 00:15 (2
+workers). **Running:** stage 4 (`judge_rule.py`, 7 rules x 21 draws, `night_20261218/portfolio_rule/stage4_comparison.json`,
+log `/tmp/claude-0/s/609300344799/scratchpad/stage4.txt`); stage 5 (`final_test.py a1218_today a1218_distinct_bets
+--expected ... --resume`, group ICP-CVX-QNT-MANA, record `orchestration/combine/final_tests/final_ICP-CVX-QNT-MANA.json`,
+log `night_20261218/portfolio_rule/final_test_log.txt`; about 3 hours of engine). If stopped again: delete the
+partial `04_backtest/*/final_ICP-CVX-QNT-MANA/backtests/<id>` of the strategy running at the stop (step 4 skips a
+record with one window run), then the same command with `--resume`. **Stopped, to resume after the final test:** the
+10 Calmar-only common records (delete the partial `04_backtest/loop20261203b_r02_run/common/backtests/103-01.g1.b2...`
+first; then `common_record.py --register --keys-file night_20261218/portfolio_rule/calmar_only_without_common_record.json
+--shard 1/1 --python /home/user/venv/bin/python`). **Next:** read stage 4; the honest figure of every version
+(`update.py --honest v8 ... v24 a1218_today a1218_distinct_bets`); then the records.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -39,7 +46,7 @@ verdict saw, the new rule is below today's (8 months).
 | 2 | the honest judge, a standard tool; two figures per version | judge built and proven 23:57; the figures per version: running |
 | 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | rules by version built; v24 rebuilt exactly 00:05; 10 common records: running |
 | 4 | today's rules against the new rule, same coins and windows, by the honest judge | to do |
-| 5 | the final test of both versions on the new final draw (session E's) | waits for E |
+| 5 | the final test of both versions on the new final draw (session E's) | running since 00:21 (expected outcomes written before) |
 | 6 | the night before's finds, if the designer passes them | waits |
 
 ## Stage 1 (23:35 to 23:42 UTC): the definitions, before any code
@@ -133,3 +140,32 @@ step 6 on the Calmar alone; 111 had a common record (made for A2, 2026-11-29); *
 `loop20261203b_r02/r03/r10` and one `night20261210_c2b`, each with a research chart):
 `night_20261218/portfolio_rule/calmar_only_without_common_record.json`. Made by the standard tool
 (`common_record.py --register --keys-file`, engine time, no model call): running (log `common_records_log.txt`).
+
+**The new rule's version** (00:15 UTC): `update.py --rules distinct_bets --name a1218_distinct_bets` (5 min): 259
+candidates (148 paying + 111 Calmar-only with a common record), **34 strategies** (13 shared with `a1218_today`), ready
+(Sharpe 2.408 against holding 1.064; in sample, all windows: +84.4 % a year at a 20 % fall, against today's +54.8 %).
+Its scale (x 9.7 against x 2.4) is not comparable: equal-risk weights add up to 1, rule 5's to about 2.1. Largest
+weights: 026-04's Calmar-only version 14.6 %, 077-01.b1 11.8 %, 074-01.b1.d2 (short) 9.8 %, 122-02.d1 6.8 %.
+**The 10 Calmar-only records:** the first ran 9 minutes for 6 of 25 coins (about 25 to 30 minutes a book, 4 to 5 hours
+for 10); stopped at 00:08 to give the engine to the final test (the operator's one independent check); the tool
+resumes them. Neither version holds them; the record says so wherever it matters.
+
+## Stage 5 (00:10 UTC): the final test on the new draw
+Session E's draw (the designer, 00:05): ICP, CVX, QNT, MANA (seed 20261218); merged at `b4194f26507`. The designer's
+three points: (1) "one test event per group: the versions compared are fixed, with their expected outcomes, before the
+first run": done in the code (`final_test.py VERSION [VERSION ...] --expected FILE`, `final_test_versions`; its test) and
+the combine card; (2) the draw is weak evidence: said before reading it (below and in the expected outcomes); (3) stage
+4 stays the main evidence.
+**Written before the first run** (`night_20261218/portfolio_rule/final_test_expected.md`, also in the group's record):
+the two versions, why the draw is weak (4 coins, 2022-2026 only, about 42 coin-windows per strategy against 106 for the
+old group, v8's books already read on these coins outside the workflow; fair between the two, weak for both; about 12
+windows: 10 won needed for a 2 % luck), and the expected outcomes F1 (the new rule above, most windows), F2 (equal
+within 0.3 of Sharpe: expected), F3 (clearly below), F4 (both below holding or 0). My expectation: F2 leaning to F1 on
+Sharpe; F4 possible for both on 2026. **Started 00:13:04 UTC** (39 strategies on 4 coins).
+**Stopped by a container restart at about 00:13:30**, its record written, its first strategy (030-03...d1) partly run,
+no result. The rule "one test per group; a run that fails does not give the group back" would have lost the draw
+to a machine stop. **Resume, added** (`final_test.py ... --resume`, `final_test.resumable`, its test): allowed only
+while the record is still "started", names the same versions in the same order and the same expected outcomes, and
+holds no result; the versions' strategies and weights must equal the record's. The partial record of the strategy
+that was running was deleted (step 4 skips a record that has one window run). Resumed 00:15:37 (`resumed_utc` in the
+record). Told the designer.

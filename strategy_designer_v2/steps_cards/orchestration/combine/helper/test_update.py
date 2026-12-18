@@ -577,3 +577,24 @@ def test_the_final_test_of_several_versions_named_before_uses_the_group_once(wor
     assert idx.count(f"| {ft.group()}: ") == 2
     with pytest.raises(SystemExit, match="already made"):
         ft.final_test(a, "python3", run_book=fake_run_book(world, []))
+
+
+def test_a_several_version_test_stopped_before_any_result_resumes_only_unchanged(world):
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])
+    add_book(world, 3)
+    b, _ = up.update(world["data"])
+
+    def stop(*x, **k):
+        raise KeyboardInterrupt
+    with pytest.raises(KeyboardInterrupt):
+        ft.final_test_versions([a, b], "python3", run_book=stop, expected="E")
+    with pytest.raises(SystemExit, match="already made"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E")
+    with pytest.raises(SystemExit, match="--resume needs"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="other", resume=True)
+    rec = ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)
+    saved = json.loads(ft.mark().read_text())
+    assert saved["status"] == "done" and len(saved["resumed_utc"]) == 1 and "result" in saved["by_version"][a]
+    with pytest.raises(SystemExit, match="--resume needs"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)

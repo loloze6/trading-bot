@@ -264,16 +264,30 @@ def final_test(version, python, run_book=run_book, coin_list=None, data=None):
     return rec
 
 
-def final_test_versions(versions, python, run_book=run_book, coin_list=None, data=None):
+def resumable(versions, expected, coin_list=None):
+    """Whether a several-version test of this group may be continued (2026-12-18, after a machine restart stopped one
+    at its first strategy): its record still "started", the same versions in the same order, the same expected
+    outcomes, and no result written in it. The same fixed run, continued; nothing read from it can have chosen it."""
+    if not mark(coin_list).exists():
+        return False
+    r = json.loads(mark(coin_list).read_text())
+    return (r.get("status") == "started" and r.get("versions") == list(versions) and r.get("expected_outcomes") == expected
+            and not any("result" in v for v in r.get("by_version", {}).values()))
+
+
+def final_test_versions(versions, python, run_book=run_book, coin_list=None, data=None, expected=None, resume=False):
     """Step 12 for several versions named before the run, once for the group (2026-12-18; the operator, 2026-12-17,
     on comparing today's rules and the new rule: "Still ok to test it also on new draw as well"): one record for the
     group, written before any run, listing every version (`versions`) and each one's strategies, weights and plans;
     each strategy run once on the final coins (a strategy two versions hold has one record); then, per version, the
     same measures, report and analysis as a single version's (`final_tests/<group>/<version>/`), its measures.json and
     its INDEX line. The group is used by the call, as by a single version's: no version can be added after."""
+    if resume and not resumable(versions, expected, coin_list):
+        sys.exit("final test refused: --resume needs this group's record still started, with the same versions, the "
+                 "same expected outcomes and no result")
     for v in versions:
         why = refusal(v, coin_list)
-        if why:
+        if why and not (resume and why.startswith("a final test was already made")):
             sys.exit(f"final test refused: {why}")
     if len(set(versions)) != len(versions):
         sys.exit("final test refused: a version named twice")
@@ -296,8 +310,15 @@ def final_test_versions(versions, python, run_book=run_book, coin_list=None, dat
                                          "step 6's checks on each portfolio; each portfolio's analysis (parts 1 to 4)",
                                  "days": "the windows of research_2016.json past each coin's first 90 days (as step 9)",
                                  "workflow_bar": BAR + "; information, the operator decides"},
+           "expected_outcomes": expected,
            "decision": {"go_or_no_go": None, "version": None, "by": None, "date": None, "why": None}}
     MARKS.mkdir(parents=True, exist_ok=True)
+    if resume:                                                            # the record as written first, continued
+        first = json.loads(mark(coin_list).read_text())
+        if {v: first["by_version"][v]["books"] for v in versions} != {v: per[v]["books"] for v in versions}:
+            sys.exit("final test refused: --resume, but a version's strategies or weights changed since the record")
+        rec = {**first, "resumed_utc": first.get("resumed_utc", []) + [cb.utc_now()]}
+        per = rec["by_version"]
     cb.write_atomic(mark(coin_list), json.dumps(rec, indent=1))           # before any run: the group is used from here
     keys = sorted({k for v in versions for k in per[v]["books"]})
     ran = {k: run_book(rows[k], found_all[k][0], python, coin_list) for k in keys}
@@ -341,9 +362,15 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("version", nargs="+", help="one version, or several named before the run (one test of the group)")
     a.add_argument("--python", required=True, help="a venv with trading-bot/requirements.txt (step 4)")
+    a.add_argument("--expected", type=Path, help="with several versions: the expected outcomes (a text file), written "
+                   "in the group's record before the first run")
+    a.add_argument("--resume", action="store_true", help="continue this group's several-version test stopped before any "
+                   "result (same versions, same expected outcomes)")
     args = a.parse_args()
     if len(args.version) > 1:
-        rec = final_test_versions(args.version, args.python)
+        if not args.expected:
+            sys.exit("final test refused: several versions need their expected outcomes (--expected FILE), written before the first run")
+        rec = final_test_versions(args.version, args.python, expected=args.expected.read_text(), resume=args.resume)
         for v in args.version:
             b = rec["by_version"][v]
             print(f"final test of {v} on {rec['group']}: {DECIDES} (the workflow's bar "
