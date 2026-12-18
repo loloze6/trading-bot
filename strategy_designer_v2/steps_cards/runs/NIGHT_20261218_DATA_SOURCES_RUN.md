@@ -5,19 +5,19 @@ higher yearly return at the accepted worst fall, on years not used to choose."
 **This session's own need:** know what data exists for free, on the web, that a trading strategy on crypto perpetual
 futures could read, each source really checked, so that the next data work goes to the right source first.
 
-## State (updated at each stage; 2026-12-18 01:32 UTC)
-- **Done (all committed):** stage 1 (cryptohftdata.com, read and sampled); stage 2, every kind (2a to 2i);
-  stage 3, seven measures against Kraken's own or the venue's first trade (Gate funding; Binance perpetual flow;
-  Bitfinex positions; Deribit funding; Binance announcements; basis and open interest across venues; Binance's
-  price before Kraken's listing) and the archive's freshness; the general rule ("@parent"'s question); stage 4, the
-  table and the first source per kind. Reported to "@parent": stage 1 (23:44), the table (00:16), the Bitfinex
-  correction (00:21), the rule (01:20).
-- **Running:** nothing. A scheduled check-in at 07:05 UTC (`trig_0197hdCRjmdfusSeQvjCb9CG`).
-- **Done also (02:50-03:05):** events known in advance redone on "@parent"'s rule (free and stamped at publication; DefiLlama moved to not free, $300/month): Kraken's status page (2016 on, announced and planned times), its derivatives delisting page, support centre and blog.
-- **Next:** at 07:05, Coin Metrics snapshot 2 (`coinmetrics_revisions.py snap <cache> t0705`, then `compare <cache>
-  t0105 t0705`; snapshot 1 is in the session's scratch cache: if it is lost, say so and skip); then the final
-  message to "@parent" at 09:00 UTC.
-- **Commit:** see the latest commit on `night20261218-data-sources`.
+## State (final, 2026-12-18 05:55 UTC)
+- **Done (all committed and pushed):** stage 1 (cryptohftdata.com, read and sampled); stage 2, every kind (2a to
+  2i, events known in advance redone on "@parent"'s rule at 02:47); stage 3, nine measures (Gate funding; Binance
+  perpetual flow; Bitfinex positions; Deribit funding; Binance announcements against first trades; basis and open
+  interest across venues; Binance archive freshness; Coin Metrics revisions; Binance price before Kraken's listing);
+  the general rule ("@parent"'s question); stage 4, the table, the first source per kind, what is not free.
+- **Messages to "@parent":** stage 1 (23:44), the table (00:16), the Bitfinex correction (00:21), the rule (01:20),
+  events (02:52), the final message (05:55, moved from 09:00 by the orchestrator: the usage limit).
+- **Running:** nothing. The 07:05 check-in (`trig_0197hdCRjmdfusSeQvjCb9CG`) deleted: its work was done at 05:50.
+- **Outcome against the expected ones:** (c), a mix per kind: long free history serves the arbitraged series (price,
+  funding, basis) and the venue-free ones (on-chain raw blocks, macro, events stamped at publication); for the
+  venue-local ones (flow, positioning, open interest, liquidations, the book) only Kraken's own history from 2022-03
+  measures our market.
 
 ## Purpose and expected outcomes (written before the search)
 The operator's plan, item 10: "c) list and prioritize each new data individually d) tackle one by one in terms of
@@ -362,7 +362,7 @@ only; live, the bot reads the venue's own series (Kraken), or Binance's API from
 **8. Are Coin Metrics' free values rewritten after publication?** (`coinmetrics_revisions.py`,
 `coinmetrics_revisions.json`; the same 45 days of BTC, ETH, LTC and USDT values fetched at 00:49 and 05:48 UTC:
 active addresses, transactions, MVRV, supply, exchange inflow, reported spot volume)
-- **In 5 hours, nothing was rewritten**: 0 of 1,069 values changed except one (reported spot volume of 2026-12-17,
+- **In 5 hours, nothing was rewritten**: 1 of 973 values changed (reported spot volume of 2026-12-17,
   by 1 part in 100 million); 17 values were filled in for the newest day.
 - The exchange inflow carries a status: **every value of the 45 days is `flash`** (preliminary), with a
   `status-time` about 26 hours after the day starts (ETH, day 2026-12-16: 2026-12-17 01:54 UTC). None reached
@@ -438,7 +438,7 @@ Checked: **S** sampled (values read), **L** listed or probed (dates, counts), **
 | Tardis.dev | trades, order book, derivatives | 40+ exchanges, Kraken Futures from 2019-03 | | 2019 | **first day of each month only** for free | tick | | other days paid | | yes | S |
 | Coinbase Exchange API | trades, other markets | spot trades (maker side), candles | 23 | 2014-12 (BTC) | **yes** | tick | yes | free | | yes | S |
 | Upbit API | other markets | Korean won prices (the "Korean premium") | 22 | 2017-09 (BTC, ETH, XRP), others later | partly | 1 m to 1 d | yes | free | | yes | S |
-| Coin Metrics community | on-chain, volume, stablecoins | activity, MVRV (16 coins); spot volume over exchanges (24); USDT supply (2014-10), USDC (2018-08) | 16 to 24 | 2010 to 2021 | **yes** | daily | a day's value ~26 h after it starts | free, no key | non-commercial (the map) | **no** long-term (corrections overwrite history; values are `flash`), yes short-term (0 of 1,069 changed in 5 h) | S (two snapshots) |
+| Coin Metrics community | on-chain, volume, stablecoins | activity, MVRV (16 coins); spot volume over exchanges (24); USDT supply (2014-10), USDC (2018-08) | 16 to 24 | 2010 to 2021 | **yes** | daily | a day's value ~26 h after it starts | free, no key | non-commercial (the map) | **no** long-term (corrections overwrite history; values are `flash`), yes short-term (1 of 973 changed in 5 h, by 1e-8) | S (two snapshots) |
 | **Blockchair dumps** | on-chain | raw blocks and transactions | BTC, BCH, DOGE, ETH, LTC | 2009 (BTC), 2015 (ETH) | **yes** | per block, daily files | daily | free, 10 kB/s | | **yes** (raw chain) | S |
 | DefiLlama | on-chain, stablecoins | TVL (revised); stablecoin supply by chain | market-wide | 2017-11 (USDT) | yes | daily | yes | free; unlocks paid (402) | | mostly (stablecoins) | S |
 | alternative.me Fear and Greed | sentiment | index | market-wide | 2018-02 | yes | daily | yes | free | | unknown | the map (in use) |
