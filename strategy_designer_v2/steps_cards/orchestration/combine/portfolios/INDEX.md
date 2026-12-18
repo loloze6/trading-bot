@@ -43,4 +43,4 @@ the figures measured again are in its `measured_again.json`.
 | v24 | 52cf91cd69 | 148 | 18 | 2.006 (1.064) | +58.5% (x 2.426) | +41.4% (1.563) | ready | not made |
 | a1218_today | 4bfcedfb4b | 148 | 18 | 1.939 (1.064) | +54.8% (x 2.425) | +41.4% (1.563) | ready | final_ICP-CVX-QNT-MANA: Sharpe 0.642 (holding 0.688); the workflow's bar not met; the operator decides |
 | a1218_distinct_bets | b4194f2650 | 259 | 34 | 2.408 (1.064) | +84.4% (x 9.735) | +59.6% (2.018) | ready | final_ICP-CVX-QNT-MANA: Sharpe 0.703 (holding 0.688); the workflow's bar met; the operator decides |
-| a1218_distinct_bets_full | c4a44d987c | 275 | 36 | 2.432 (1.064) | +94.4% (x 10.583) | not judged | ready | not made |
+| a1218_distinct_bets_full | c4a44d987c | 275 | 36 | 2.432 (1.064) | +94.4% (x 10.583) | +70.5% (2.06) | ready | not made |

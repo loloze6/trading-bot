@@ -12,7 +12,7 @@ designer, 05:47). The cards' tests: 441 passed, 1 failed (`common/test_portfolio
 the live v8's reference, session E's finding: 001-01's record rerun on 2026-12-15; not touched here); run with `-x`, so
 the tests after it were not run.
 
-## The result in brief (07:00 UTC; the tables are in the stages below)
+## The result in brief (06:47 UTC; the tables are in the stages below)
 **Warnings first:** session 1 tried about 90 rule variants on these years (the luck figures count one comparison
 each); step 5's verdicts, the ideas and the rules' design still read all years; 2026 (2 windows, 8 months) goes
 against the new rule; the final draw is weak evidence.
@@ -65,7 +65,7 @@ verdict saw, the new rule is below today's (8 months).
 | 3 | the new rule as a version of the rules (`update.RULES`); v24 rebuilt exactly; the Calmar-only books' common records | rules by version built; v24 rebuilt exactly 00:05; 10 common records: running |
 | 4 | today's rules against the new rule, same coins and windows, by the honest judge | done 01:44 (without the 10) |
 | 5 | the final test of both versions on the new final draw (session E's) | done 03:11: F2 leaning F1 |
-| 6 | the night before's finds (E's 10, the direction run's 7) | done 06:50 (the 7's gain not out of sample) |
+| 6 | the night before's finds (E's 10, the direction run's 7) | done 06:45 (the 7's gain not out of sample) |
 
 ## Stage 1 (23:35 to 23:42 UTC): the definitions, before any code
 **Written:** `common/distinct_bets.md` (and its line in `common/README.md`): a bet, the same bet, a set of distinct bets,
@@ -382,7 +382,7 @@ days (up to 1.8 and 1.9 times capital): the same size of borrowing for both (its
 scope tonight). Capped at 100 % of capital on every day, both earn about half as much and the new rule stays ahead
 (+28.1 % against +22.6 %, with a shallower fall).
 
-## Stage 6 (06:50 UTC): what each rule does with the 17 records
+## Stage 6 (06:45 UTC): what each rule does with the 17 records
 **Warning before the table:** the direction run's need was v8's side-loss in its five deepest falls (2016-2021,
 `orchestration/loop/v8coins_direction_run/need.json`), and its 7 were kept as "real AND reduces the cause in both
 windows": in 2016-2021 **and outside it**, so their choice read every year judged here, 2026 included. Step 6 is read
