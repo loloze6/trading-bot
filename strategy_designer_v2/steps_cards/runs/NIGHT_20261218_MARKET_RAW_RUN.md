@@ -430,3 +430,22 @@ estimate). The daily strategy reading the other coins passes, but it did not tra
 | K4 | strongweak run, idea 133-06.b2.b2: every window "warmup_prefetch: strategy not ready after 475 warm-up bars" | **not the family:** its regime detector is in `score` mode, whose readiness needs `lookback` values of each component's history beyond the component's own warm-up; a 475-bar component (`VolatilityMedianAgeComponent`, the agitation) gets 1 value at the cut-off. Reproduced with the agitation component alone, no other coin read: the same assertion | `regime_engine.is_ready` (score mode) against `AdvancedStrategy.stable_bars` (does not add the score lookback) | no (an older limit; for the operator) |
 
 | K5 | the re-ask (`n1218_reask_run`, 1.63 USD): "share of coins up over the period" **built** (`CoinsMovingTogetherComponent`, settings `form`, `horizon`; its default output unchanged, re-checked with the other coins); "three-day return rank among coins" built 3 times and refused 3 times: "the new setting changes nothing on real data" | **this branch's harness gap:** `check_defaults` and `check_new_setting` read real data without the class's feeds (no other coin: both outputs equal); `check_real_data` had the rule, these two did not | `tests/component_harness.py` | **fixed** (the same `real_data(feeds=...)` rule); the wish not asked again (the usage limit) |
+
+### P3: is the before-costs gap the check's own arithmetic from netted orders? (2026-12-20, the operator's quick check; no new run, no code changed)
+From the three mocks' files (`live_runs/stage7_*_mock/session_01`: each record's trades and P3's cost per trade, scaled
+to the account by `scales.csv`; the account's orders and costs from `coins.csv`, as P3 computes them; scratch
+`p3_netting.py`, `p3_split.py`). In % of the account's mean total, over the 30 days:
+| Run (P3) | Coin-hours traded | Netted (strategies trading one coin in opposite directions): account − records | Not netted: account − records | Not netted, where both traded: account order / records' trades (median; 95th pct) | Coin-hours with the account's order > 5 % larger: their share of the excess |
+|---|---|---|---|---|---|
+| v8 + the 1h strategy reading the other coins (**fails**, gap +0.82 %) | 3,351 | 136: **−0.146 %** (the account pays less: netting works as it should) | 3,215: **+0.844 %** | 1.000; **2.38** | **517 coin-hours: +0.846 %**, at every hour of the day (00:00: 48, others 20-30 each) |
+| v8 + the own-price 1h strategy of the same turnover (passes) | 2,993 | 141: −0.187 % | 2,852: −0.005 % | 1.000; 1.11 | 203: +0.009 % |
+| plain v8 (passes) | 358 | 76: −0.056 % | 282: −0.001 % | | |
+Split of the failing run's costs: the account's fees 349.7 against the records' 316.4 USD (+10.5 %), its slippage
+436.3 against 396.9 USD (+9.9 %): the account traded about 10 % more notional than the records on the same coin-hours.
+**Reading:** netting is **not** the cause (it works the other way). The gap is the account trading **more** than the
+records on 517 coin-hours where the records' trades all went one way: the account's order there is up to 2.4 times
+the sum of the records' trades, and those coin-hours carry the whole excess. Only with the hourly strategy reading the
+other coins (its records are identical to the engine's: P1). **Left, and where to look next:** on those coin-hours,
+the account's target (`coins.csv`, `target`) against the sum over strategies of scale × the instance's units after its
+decision: whether the account follows a position the record does not hold (for example units read at a bar the
+record did not trade), coin by coin and hour.
