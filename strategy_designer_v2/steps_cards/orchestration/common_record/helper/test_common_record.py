@@ -119,7 +119,7 @@ def test_step4_runs_each_coin_on_its_windows_with_the_files_numbering(tmp_path, 
     plan.write_text("---\ndata-bar: 1d\n---\n")
     (tmp_path / "001-01_x_1d_config.json").write_text("{}")
     asked = {}
-    monkeypatch.setattr(C.rb, "protocol", lambda py, sym, bar, folds, ws: {"windows": ws, "venue": {"label": "kraken"}})
+    monkeypatch.setattr(C.rb, "protocol", lambda py, sym, bar, folds, ws, coin_list=None: {"windows": ws, "venue": {"label": "kraken"}})
     monkeypatch.setattr(C.coins, "plan_warmup", lambda py, cfg, bar: 400 * 86400)
     first = {"OLD": dt.date(2010, 1, 1), "NEW": dt.date(2023, 6, 1), "NONE": dt.date(2030, 1, 1)}
     monkeypatch.setattr(C.coins, "dates", lambda c, data=None: [first[c] + dt.timedelta(days=i) for i in range(7000)])

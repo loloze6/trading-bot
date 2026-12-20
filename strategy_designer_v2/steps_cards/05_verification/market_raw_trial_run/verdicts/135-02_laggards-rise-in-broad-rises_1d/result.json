@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9984440986885975,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean 5-bar excess return (vs coin's normal 5-bar drift), in-regime grid bars with forecast > 0",
+    "value": 0.010634950130989378,
+    "statistic": {
+      "name": "t of the weighted mean, cases summed per day",
+      "value": 0.9522669642464495
+    },
+    "threshold": "confirm: > 0 with t >= 2 over >= 30 independent days; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "gap-weighted mean excess 5-bar return, in-regime gap>0 minus out-of-regime gap>0 (Welch t)",
+    "value": 0.020819748272850495,
+    "passed": true,
+    "welch_t": 1.8908977135804628
+  },
+  "counts": {
+    "independent days with a positive forecast": 136,
+    "in-regime grid cases with forecast > 0": 935,
+    "in-regime grid bars with gap > 0": 856,
+    "out-of-regime grid bars with gap > 0": 3737
+  },
+  "decided_by": "The result meets neither the confirm nor the reject rule (any other result is inconclusive). No effect (common/verdicts.md): t in the idea's direction +0.952 (below 1), 935 cases (30 needed).",
+  "reading": "Breadth is rebuilt over the coin plus its other-coin columns (up/down by daily close change, mean of 10 days), falling back to the recorded regime where 10 days of history are missing for the situation check; 'top third' of the other coins is the ceil(n/3) largest 10-day log moves; the main t clusters weighted deviations by day; the supporting groups use the rebuilt breadth and gap, and the Welch t uses each group's weighted-mean standard error; fewer than 30 independent days is reported as not observable.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.952 (below 1), 935 cases (30 needed)",
+    "t_in_idea_direction": 0.9522669642464495,
+    "cases": 935
+  }
+}

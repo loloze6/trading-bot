@@ -5,8 +5,7 @@ can confirm or reject. Every idea:
 - says what we would see, not how to check it: no condition on the check, such as what to control for or account for,
   or which coins it must hold for;
 - is concrete enough that someone looking at the bars could tell whether it is there;
-- is about one coin at a time: what we would see in one coin's own bars. Each coin is tested on its own bars only,
-  never alongside another coin, the market or an average of coins;
+- {{DATA_RULE}}
 - uses only what is known at a bar's close;
 - is graded: the stronger its situation, the larger the move that follows. A market condition (a regime) may limit
   where it holds, but inside it the effect is still graded; never a fixed threshold, or a condition alone, that turns

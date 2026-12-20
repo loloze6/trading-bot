@@ -358,9 +358,12 @@ def test_fear_greed_strategy_ignores_a_registered_unread_funding_feed(
 def test_registered_feeds_are_only_the_read_ones(reads_fear_greed_with_both):
     run = reads_fear_greed_with_both
     assert sorted(run.engine.data_manager._aux_feeds) == ["fear_greed"]
-    assert run.manifest["feeds"] == {
+    feeds = dict(run.manifest["feeds"])
+    data = feeds.pop("data")          # 2026-12-18 (D4): the feed data read, per registered feed: the read one only
+    assert feeds == {
         "registered": ["fear_greed"], "dropped": [], "required": ["fear_greed"],
     }
+    assert list(data) == ["fear_greed"] and len(data["fear_greed"]["rows_sha256"]) == 64
 
 
 def test_unread_feed_is_never_constructed_or_fetched(reads_fear_greed_with_both):
@@ -423,7 +426,7 @@ class _RecordingDataManager:
         return pd.DataFrame({"timestamp": [pd.Timestamp("2022-01-01")], "close": [1.0]})
 
     def register_feed(self, name, fetcher, window_seconds, agg, required=False, fill="none",
-                      delay_seconds=0.0):
+                      delay_seconds=0.0, scope=None):
         self._aux_feeds[name] = fetcher
         self.required_flags[name] = required
 

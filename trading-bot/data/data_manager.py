@@ -65,6 +65,9 @@ _POLICY_PATH = (Path(__file__).resolve().parents[2]
                 / "trading-bot" / "config" / "campaign_data_policy.yaml")
 
 
+_HOLDOUT_READ: dict = {}   # _holdout_bounds' last parse: (path, mtime, size) -> its two bounds
+
+
 def _holdout_bounds() -> tuple:
     """(first sealed instant, first instant AFTER the seal), from the policy.
 
@@ -85,9 +88,16 @@ def _holdout_bounds() -> tuple:
     """
     try:
         import yaml  # local: this module is imported in contexts without yaml
-        with open(_POLICY_PATH, encoding="utf-8") as fh:
-            lo, hi = yaml.safe_load(fh)["holdout_range"][:2]
-        return pd.Timestamp(lo), pd.Timestamp(hi).normalize() + datetime.timedelta(days=1)
+        # Parsed again only when the policy file changed (its path, modification time and size; 2026-12-17: a run
+        # reading the market's 25 coins parsed it about 50 times, 0.07 s each). A file that cannot be read still raises.
+        st = os.stat(_POLICY_PATH)
+        key = (str(_POLICY_PATH), st.st_mtime_ns, st.st_size)
+        if key not in _HOLDOUT_READ:
+            with open(_POLICY_PATH, encoding="utf-8") as fh:
+                lo, hi = yaml.safe_load(fh)["holdout_range"][:2]
+            _HOLDOUT_READ.clear()
+            _HOLDOUT_READ[key] = (pd.Timestamp(lo), pd.Timestamp(hi).normalize() + datetime.timedelta(days=1))
+        return _HOLDOUT_READ[key]
     except Exception as exc:                                  # noqa: BLE001
         raise SealedDataError(
             f"Cannot read holdout_range from {_POLICY_PATH}: {exc}. Refusing to "
@@ -263,11 +273,59 @@ class AuxFeedConfig:
     fetcher:        BaseFetcher
     column:         str
     window_seconds: float
-    agg:            str = "last"          # 'last' | 'mean' | 'sum'
+    agg:            str = "last"          # 'last' | 'mean' | 'sum' | 'accrue' (accrue_on_grid)
     fill:           str = "none"          # 'none' | 'carry_forward' (CUL-355)
     delay_seconds:  float = 0.0           # publication delay (CUL-356)
     live_value:     Optional[float] = None  # live: not set yet (no live aux feeds)
     required:       bool = False          # see AuxFeedRequiredError
+
+
+def accrue_on_grid(feed_data: pd.DataFrame, name: str, unit_seconds: float, bar_seconds: int) -> pd.DataFrame:
+    """A feed of rates that ACCRUE (the funding rate) on the bar grid: the bar [T, T + bar) gets the sum of the rates
+    in force during it, each weighted by the share of its own period it held there (2026-12-17, the data map; the
+    funding run found a daily bar carrying only the day's last hourly rate).
+
+    A row's rate is per `unit_seconds` (the feed fetcher's interval: one hour on Kraken Futures). **How long a row is
+    in force** (2026-12-18, the review of extra series, defects D2 and D5, common/extra_series.md): from its stamp for
+    its source's own period, until the next row if that comes earlier. The source's period is read from the rows
+    themselves: the spacing that brought the row (its stamp minus the previous row's), i.e.
+    the source's cadence at that time (Kraken's own rows 1 hour, the declared Binance stand-in's 8 hours, or 4 where a
+    contract settled every 4 hours); the file's first row, with none before it, the spacing to the second (one unit when
+    it is alone). Before 2026-12-18 a row was in force until the next row, whatever the wait, and the
+    last row for one unit: the value of a bar at a file's edge depended on whether the next row existed yet (D5), and
+    a missing hour took the previous rate.
+    So an hourly bar gets its own hour's rate (one row, weight 1), a daily bar the day's 24 rates summed (the day's
+    funding), a stand-in's 8-hour rows count 8 hours each. **A bucket with no rate in force is empty** (NaN): a missing
+    hour of Kraken's file, and every bucket after the last row's period (one NaN row after it, so that the as-of join
+    of later bars finds it: never the last bar's sum carried, D2). One row per bucket from the first to the one after
+    the last in force, stamped at the bucket's start, on the epoch grid.
+
+    WHY THIS CAN'T LEAK: a rate is published at its stamp; a row's span is read from its own stamp and the previous
+    row's (both known at the row's stamp) and is cut at the next row's stamp; the bar [T, T + bar) sums only rates in
+    force before its close (a row stamped at the close itself starts the next bar); the causality guard then attaches
+    the bucket stamped T to the bar closing at T + bar."""
+    import numpy as np
+    x = feed_data[["timestamp", name]].dropna(subset=[name]).sort_values("timestamp")
+    if x.empty:
+        return pd.DataFrame({"timestamp": pd.Series(dtype="datetime64[ns]"), name: pd.Series(dtype=float)})
+    s = pd.to_datetime(x["timestamp"]).astype("int64").to_numpy()
+    rates = x[name].astype(float).to_numpy()
+    unit = int(round(unit_seconds * 1e9))
+    bar = int(bar_seconds) * 10**9
+    gaps = np.diff(s)
+    own = np.r_[gaps[:1] if len(gaps) else [unit], gaps]   # each row's source period: the spacing that brought it
+    e = np.minimum(np.r_[s[1:], np.iinfo(np.int64).max], s + own)   # in force for it, until the next row if earlier
+    b0, b1 = s // bar, (e - 1) // bar                       # the first and last bucket each row touches
+    n = (b1 - b0 + 1).astype(np.int64)
+    idx = np.repeat(np.arange(len(s)), n)
+    bucket = np.repeat(b0, n) + (np.arange(int(n.sum())) - np.repeat(np.cumsum(n) - n, n))
+    lo = np.maximum(s[idx], bucket * bar)
+    hi = np.minimum(e[idx], (bucket + 1) * bar)
+    amount = rates[idx] * ((hi - lo) / unit)
+    out = pd.Series(amount).groupby(bucket).sum()
+    grid = np.arange(int(b0[0]), int(b1.max()) + 2)       # every bucket to the one after the last in force: empty ones NaN
+    out = out.reindex(grid)
+    return pd.DataFrame({"timestamp": pd.to_datetime(grid * bar), name: out.to_numpy()})
 
 
 class AuxFeedCausalityError(RuntimeError):
@@ -378,6 +436,65 @@ def _merge_asof_with_causality_guard(
                 f"{int(violations.sum())} bar(s) affected."
             )
     return merged.drop(columns="__src_ts")
+
+
+def _asof_lookup_with_causality_guard(
+    bars: pd.DataFrame,
+    src_ts: np.ndarray,
+    src_values: np.ndarray,
+    name: str,
+    window_seconds: float,
+    interval_seconds: int,
+    feed_label: str,
+) -> "pd.DataFrame":
+    """
+    The same join and the same refusal as `_merge_asof_with_causality_guard`, on a feed's rows already sorted by time
+    and read once (`src_ts`: datetime64[ns], `src_values`: float64), for the bar-by-bar attach in a backtest
+    (_attach_aux_columns; 2026-12-17: the merge re-sorted the whole feed on every bar, 57 % of an hourly backtest with
+    two feeds). Each bar gets the value of the last row at or before its start (NaN before the first row); a matched
+    row whose declared window ends after the bar's end raises AuxFeedCausalityError. Returns the bars sorted by time,
+    on a new index, with the column added last: what merge_asof returns.
+    """
+    return _asof_lookup_many_with_causality_guard(
+        bars, src_ts, [(name, src_values, window_seconds, feed_label)], interval_seconds)
+
+
+def _asof_lookup_many_with_causality_guard(bars: pd.DataFrame, src_ts: np.ndarray, columns: list,
+                                           interval_seconds: int) -> "pd.DataFrame":
+    """`_asof_lookup_with_causality_guard` for several columns of feeds read from the same rows (`src_ts`), each
+    (name, values, window_seconds, feed_label): the bars' rows are found once, each column's declared window is checked
+    in the columns' order (the first one refused raises, as one call per column would), and the columns are added
+    last, in that order (2026-12-18: a feed family's columns, e.g. 120 for 24 other coins, were joined one by one).
+    Every value and every refusal is the one a call per column gives."""
+    out = bars.sort_values("timestamp").reset_index(drop=True)
+    bar_ts = out["timestamp"].to_numpy(dtype="datetime64[ns]")
+    idx = np.searchsorted(src_ts, bar_ts, side="right") - 1
+    matched = idx >= 0
+    checked = set()
+    block = np.full((len(out), len(columns)), np.nan)
+    for j, (name, src_values, window_seconds, feed_label) in enumerate(columns):
+        block[matched, j] = src_values[idx[matched]]
+        if matched.any() and window_seconds not in checked:
+            start = src_ts[idx[matched]]
+            window_end = start + np.timedelta64(datetime.timedelta(seconds=window_seconds))
+            bar_end = bar_ts[matched] + np.timedelta64(datetime.timedelta(seconds=interval_seconds))
+            violations = window_end > bar_end
+            if violations.any():
+                i = int(np.argmax(violations))
+                bad_src, bad_bar = pd.Timestamp(start[i]), pd.Timestamp(bar_ts[matched][i])
+                raise AuxFeedCausalityError(
+                    f"aux feed '{feed_label}' column '{name}': declared source window "
+                    f"[{bad_src} .. +{window_seconds}s] ends after bar "
+                    f"{bad_bar} closes (bar_end="
+                    f"{bad_bar + datetime.timedelta(seconds=interval_seconds)}) — "
+                    f"refusing to attach a value the strategy could not yet have. "
+                    f"{int(violations.sum())} bar(s) affected."
+                )
+            checked.add(window_seconds)
+    if len(columns) == 1:
+        out[columns[0][0]] = block[:, 0]
+        return out
+    return pd.concat([out, pd.DataFrame(block, index=out.index, columns=[c[0] for c in columns])], axis=1)
 
 
 # ===========================================================================
@@ -695,7 +812,9 @@ class DataManager:
     Live mode
     ─────────
     The live instances (live/instance.py) are fed completed candles and pass them
-    to ingest_completed_rows(). Aux feeds are not supported live yet.
+    to ingest_completed_rows(). A feed whose readings the live run computes (the
+    market's columns) is pushed with push_feed_rows() and attached as in the
+    backtest; other aux feeds are not supported live yet.
     """
 
     def __init__(
@@ -762,6 +881,8 @@ class DataManager:
         #   [timestamp, col1, col2, …] indexed to the same rows as historical_data.
         # In live mode: managed per-feed via AuxFeedConfig.live_value.
         self._enrichment_data: Dict[str, pd.DataFrame] = {}
+        # Each pre-merged feed column's rows, sorted and read once: (key, feed) -> (its frame, times, values)
+        self._enrichment_arrays: Dict[str, tuple] = {}
 
         # ── Shared aggregation engine ──────────────────────────────────────
         # CandleBuilder fires _enrich_and_notify() (not the strategy directly).
@@ -782,6 +903,10 @@ class DataManager:
         # ── Live-only state ────────────────────────────────────────────────
         # Start of the last fetched candle fed by ingest_completed_rows (live).
         self._last_fed: Dict[str, pd.Timestamp] = {}
+        # A feed's readings pushed by the live run (push_feed_rows): feed name -> [timestamp, name] rows.
+        self._live_feed_rows: Dict[str, pd.DataFrame] = {}
+        self._aux_feed_scope: Dict[str, Optional[str]] = {}   # a feed's declared scope (register_feed, D1)
+        self._live_grids: Dict[str, tuple] = {}   # a pushed feed's rows on the grid, per push (_attach_aux_columns)
 
         # ── Backtest-only state ────────────────────────────────────────────
         self.historical_data: Dict[str, pd.DataFrame] = {}   # symbol → DataFrame
@@ -803,6 +928,7 @@ class DataManager:
         required: bool = False,
         fill: str = "none",
         delay_seconds: float = 0.0,
+        scope: Optional[str] = None,
     ) -> None:
         """
         Register an auxiliary data feed.
@@ -845,12 +971,19 @@ class DataManager:
                             becomes usable only from T + delay_seconds. 0 for
                             a value known at its own timestamp; 86400 for
                             fear & greed (day D's value visible from D+1).
+            scope:          Whose rows the feed holds (2026-12-18, D1;
+                            data/feed_registry.py FEED_SCOPE): 'per coin' -- a
+                            symbol with no rows gets NaN (or the refusal of a
+                            required feed), never another symbol's rows;
+                            'market-wide' -- one series read whatever the
+                            symbol. None (a caller that does not declare it,
+                            the tests' direct registrations): as before 2026-12-18.
 
         Must be called before initialize() (backtest). Live runs do not
         support aux feeds yet (live/portfolio.py refuses a strategy needing one).
         """
-        if agg not in ("last", "mean", "sum"):
-            raise ValueError(f"agg must be 'last', 'mean', or 'sum' — got '{agg}'")
+        if agg not in ("last", "mean", "sum", "accrue"):
+            raise ValueError(f"agg must be 'last', 'mean', 'sum' or 'accrue' — got '{agg}'")
         if fill not in ("none", "carry_forward"):
             raise ValueError(f"fill must be 'none' or 'carry_forward' — got '{fill}'")
         if not isinstance(delay_seconds, (int, float)) or isinstance(delay_seconds, bool) \
@@ -863,10 +996,13 @@ class DataManager:
                 "This is a required causality declaration, not an optional tuning knob: "
                 "see AuxFeedCausalityError / data/ADDING_A_FEED.md."
             )
+        if scope not in (None, "per coin", "market-wide"):
+            raise ValueError(f"scope must be 'per coin' or 'market-wide' — got {scope!r}")
         self._aux_feeds[name] = AuxFeedConfig(
             fetcher=fetcher, column=name, window_seconds=float(window_seconds), agg=agg,
             required=required, fill=fill, delay_seconds=float(delay_seconds),
         )
+        self._aux_feed_scope[name] = scope
         logger.info(
             f"DataManager: registered aux feed '{name}' "
             f"(agg={agg}, fill={fill}, delay_seconds={delay_seconds}, "
@@ -920,21 +1056,52 @@ class DataManager:
             return df
 
         result = df.copy()
+        # Consecutive float feeds read from the same pre-merged rows are joined together (one lookup of the bars'
+        # rows, the columns added in the feeds' order: _asof_lookup_many_with_causality_guard); the same values and
+        # refusals as one join per feed (2026-12-18, a feed family's many columns).
+        batch, batch_key = [], None
+
+        def flush(result):
+            if batch:
+                result = _asof_lookup_many_with_causality_guard(
+                    result, self._enrichment_arrays[batch_key][1], list(batch), self.interval_seconds)
+                batch.clear()
+            return result
 
         for name, feed in self._aux_feeds.items():
             if self.mode == "backtest":
                 # Pre-merged data is keyed by symbol; may not exist for feeds
                 # that are global (e.g. fear_greed uses its own key)
                 key = symbol if symbol in self._enrichment_data else name
-                enriched = self._enrichment_data.get(key, pd.DataFrame())
+                enriched = self._enrichment_data.get(key)
+                if enriched is None:
+                    enriched = pd.DataFrame()
+                cached = self._enrichment_arrays.get(key) if not enriched.empty else None
+                if not enriched.empty and (cached is None or cached[0] is not enriched):
+                    floats = [c for c in enriched.columns if c != "timestamp" and enriched[c].dtype == np.float64]
+                    src = enriched[["timestamp", *floats]].sort_values("timestamp")
+                    cached = self._enrichment_arrays[key] = (
+                        enriched, src["timestamp"].to_numpy(dtype="datetime64[ns]"),
+                        {c: src[c].to_numpy(dtype=np.float64) for c in floats})
 
-                if not enriched.empty and name in enriched.columns:
+                if cached is not None and name in cached[2]:   # a float column of the pre-merged rows
                     # Forward-fill: each candle gets the latest known value
-                    # at or before its timestamp using merge_asof. `enriched`
-                    # here is _enrichment_data, already causality-checked once
-                    # by _premerge_aux_feeds; re-checked with the same
-                    # declared window for defense-in-depth at this second,
-                    # independent merge_asof call site.
+                    # at or before its timestamp. `enriched` here is
+                    # _enrichment_data, already causality-checked once by
+                    # _premerge_aux_feeds; re-checked with the same declared
+                    # window for defense-in-depth at this second join. The
+                    # feed's rows are sorted and read once per run (the same
+                    # join as merge_asof: _asof_lookup_with_causality_guard),
+                    # every float column of the rows at once (one sort: the
+                    # same order as a sort by timestamp of any one column).
+                    if batch_key != key:
+                        result = flush(result)
+                        batch_key = key
+                    batch.append((name, cached[2][name], feed.window_seconds, name))
+                    continue
+                result = flush(result)
+                if not enriched.empty and name in enriched.columns:
+                    # A column that is not float64: merge_asof itself (its dtype rules).
                     result = _merge_asof_with_causality_guard(
                         result, enriched, name, feed.window_seconds,
                         self.interval_seconds, feed_label=name,
@@ -942,11 +1109,31 @@ class DataManager:
                 else:
                     result[name] = np.nan
 
+            elif name in self._live_feed_rows:
+                # Live mode, a feed whose readings the run pushes (push_feed_rows; the run's other coins): the
+                # backtest's own transform and causality guard on the rows pushed so far. A bar after the last
+                # pushed row of a per-bar feed (fill 'none') gets NaN: never an older bar's value as this bar's.
+                # The rows on the grid are computed once per push (2026-12-18: a family's many columns) and joined
+                # by the backtest's array lookup (the same join as merge_asof, _asof_lookup_with_causality_guard).
+                result = flush(result)
+                pushed = self._live_feed_rows[name]
+                grid = self._live_grids.get(name)
+                if grid is None or grid[0] is not pushed:
+                    on_grid, window = self._feed_on_grid(name, feed, pushed)
+                    on_grid = on_grid.sort_values("timestamp")
+                    grid = self._live_grids[name] = (
+                        pushed, on_grid["timestamp"].to_numpy(dtype="datetime64[ns]"),
+                        on_grid[name].to_numpy(dtype=np.float64), window, on_grid["timestamp"].max())
+                result = _asof_lookup_with_causality_guard(
+                    result, grid[1], grid[2], name, grid[3], self.interval_seconds, feed_label=name,
+                )
+                if feed.fill == "none":
+                    result.loc[result["timestamp"] > grid[4], name] = np.nan
             else:
                 # Live mode: broadcast the latest polled value
                 result[name] = feed.live_value  # None becomes NaN automatically
 
-        return result
+        return flush(result)
 
     def get_data_history(self, symbol: str, count: int = 1) -> pd.DataFrame:
         """
@@ -991,7 +1178,9 @@ class DataManager:
             # per-symbol feeds (e.g. funding_rate) store under the trading symbol.
             feed_data = feed.fetcher.get_data(symbol)
 
-            if feed_data.empty:
+            # D1: only a feed not declared per coin falls back to the fetcher's other series (a market-wide one has
+            # one series under its own key); a per-coin feed with no rows for this symbol stays empty.
+            if feed_data.empty and self._aux_feed_scope.get(name) != "per coin":
                 all_data  = feed.fetcher.get_data()
                 feed_data = (
                     next(iter(all_data.values()), pd.DataFrame())
@@ -1075,38 +1264,16 @@ class DataManager:
             # publication delay (fear & greed: 1 day, A8.4). Shifted before
             # the buckets are cut, so the bucket, the fill and the causality
             # guard all see the time the value became known.
-            if feed.delay_seconds:
-                feed_data = feed_data.assign(
-                    timestamp=feed_data["timestamp"] + datetime.timedelta(seconds=feed.delay_seconds))
-            feed_data = (
-                feed_data
-                .set_index("timestamp")
-                .resample(f"{self.interval_seconds}s", origin="epoch")
-                .agg({name: feed.agg})
-                .reset_index()
-            )
-            # CUL-355: an empty bucket is a NaN row after the resample. A
-            # level feed ('carry_forward') gets the last known value instead,
-            # for as long as no new reading arrives (no age limit, operator
-            # 2026-09-30) -- the pre-751d403e behaviour, when merge_asof ran
-            # on the raw readings. Rows before the first reading stay NaN
-            # (ffill never fills backwards). Causality is unchanged: a filled
-            # row keeps its own bucket start, and its value comes from an
-            # earlier reading. An event feed ('none') keeps the NaN.
-            if feed.fill == "carry_forward":
-                feed_data[name] = feed_data[name].ffill()
-            # Resampling buckets raw readings into one row per bar-width
-            # bucket, so the resampled row's own window is at least the
-            # bucket width regardless of what each raw reading declared —
-            # a 'sum'/'mean'/'last' over [T, T+interval_seconds) is exactly
-            # the forward window whale features already declare on their own
-            # grid, so this only ever widens (never narrows) the check.
-            effective_window_seconds = max(feed.window_seconds, self.interval_seconds)
+            feed_data, effective_window_seconds = self._feed_on_grid(name, feed, feed_data)
 
             enriched = _merge_asof_with_causality_guard(
                 enriched, feed_data, name, effective_window_seconds,
                 self.interval_seconds, feed_label=name,
             )
+            # D7 (2026-12-18, strategy_designer_v2/steps_cards/common/extra_series.md): a per-bar feed (fill 'none')
+            # after its last row is empty, never its last row repeated: the live attach's rule, one rule for both.
+            if feed.fill == "none" and len(feed_data):
+                enriched.loc[enriched["timestamp"] > feed_data["timestamp"].max(), name] = np.nan
             logger.info(
                 f"DataManager: pre-merged '{name}' into {symbol} "
                 f"({feed_data[name].notna().sum()} non-null values)"
@@ -1118,6 +1285,44 @@ class DataManager:
         self._enrichment_data[symbol] = enriched[["timestamp"] + aux_cols].copy()
 
         return enriched
+
+    def _feed_on_grid(self, name: str, feed: AuxFeedConfig, feed_data: pd.DataFrame):
+        """A feed's readings on the bar grid, as the causality guard then joins them: shifted by the feed's
+        publication delay, one row per bar (its agg), filled per its fill; with the window the guard checks. One
+        transform for the backtest's pre-merge (_premerge_aux_feeds) and a live run's pushed rows (push_feed_rows).
+        Extracted unchanged from _premerge_aux_feeds (2026-12-17, the market layer)."""
+        if feed.delay_seconds:
+            feed_data = feed_data.assign(
+                timestamp=feed_data["timestamp"] + datetime.timedelta(seconds=feed.delay_seconds))
+        if feed.agg == "accrue":
+            feed_data = accrue_on_grid(feed_data, name, float(getattr(feed.fetcher, "interval_seconds", 3600)),
+                                       self.interval_seconds)
+        else:
+            feed_data = (
+                feed_data
+                .set_index("timestamp")
+                .resample(f"{self.interval_seconds}s", origin="epoch")
+                .agg({name: feed.agg})
+                .reset_index()
+            )
+        # CUL-355: an empty bucket is a NaN row after the resample. A
+        # level feed ('carry_forward') gets the last known value instead,
+        # for as long as no new reading arrives (no age limit, operator
+        # 2026-09-30) -- the pre-751d403e behaviour, when merge_asof ran
+        # on the raw readings. Rows before the first reading stay NaN
+        # (ffill never fills backwards). Causality is unchanged: a filled
+        # row keeps its own bucket start, and its value comes from an
+        # earlier reading. An event feed ('none') keeps the NaN.
+        if feed.fill == "carry_forward":
+            feed_data[name] = feed_data[name].ffill()
+        # Resampling buckets raw readings into one row per bar-width
+        # bucket, so the resampled row's own window is at least the
+        # bucket width regardless of what each raw reading declared —
+        # a 'sum'/'mean'/'last' over [T, T+interval_seconds) is exactly
+        # the forward window whale features already declare on their own
+        # grid, so this only ever widens (never narrows) the check.
+        effective_window_seconds = max(feed.window_seconds, self.interval_seconds)
+        return feed_data, effective_window_seconds
 
     # -----------------------------------------------------------------------
     # Shared public interface  (unchanged from previous version)
@@ -1196,6 +1401,7 @@ class DataManager:
         """
         self.candle_builder.reset()
         self._enrichment_data.clear()
+        self._enrichment_arrays.clear()
 
         for symbol, df in self.historical_data.items():
             self._cursor[symbol] = 0
@@ -1359,6 +1565,30 @@ class DataManager:
             if current is not None and ts.to_pydatetime() + step >= current.end_time:
                 self.candle_builder.flush_final_candle(symbol)
         return fed
+
+    def push_feed_rows(self, name: str, rows: pd.DataFrame) -> int:
+        """
+        Live: a registered feed's readings, as the live run computes them (the run's other coins, from their completed
+        candles: live/portfolio_run.py), columns `timestamp` and `name`. Rows at or before the last
+        one pushed are skipped (a reading is pushed once). Returns the number of rows kept. They are attached at each
+        bar close by _attach_aux_columns through the backtest's transform and causality guard.
+
+        Why this can't leak: the run pushes a row only once its bar has ended (all the candles it is built from have
+        passed); the causality guard refuses a row whose declared window would end after the bar it is attached to.
+        """
+        if self.mode != "live":
+            raise RuntimeError("push_feed_rows is live-only (the backtest pre-merges its feeds)")
+        if name not in self._aux_feeds:
+            raise KeyError(f"push_feed_rows: feed '{name}' is not registered")
+        rows = rows[["timestamp", name]].sort_values("timestamp")
+        prev = self._live_feed_rows.get(name)
+        if prev is not None and len(prev):
+            rows = rows[rows["timestamp"] > prev["timestamp"].iloc[-1]]
+            if len(rows):
+                self._live_feed_rows[name] = pd.concat([prev, rows], ignore_index=True)
+        elif len(rows):
+            self._live_feed_rows[name] = rows.reset_index(drop=True)
+        return len(rows)
 
     def _aux_feed_poll_loop(self, name: str, feed: AuxFeedConfig):
         """

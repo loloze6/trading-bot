@@ -102,8 +102,10 @@ def test_agg_last_feed_forward_fills_when_no_reading_falls_in_the_candle():
         symbols=[SYMBOL], interval_seconds=4 * 3600, mode="backtest",
         fetch_interval_seconds=3600,
     )
+    # 2026-12-18 (D7, common/extra_series.md, session B's fix): a feed declared 'none' is empty after its last reading;
+    # carrying a value forward is a level's declaration ('carry_forward'), which this test means
     dm.register_feed(name="aux_val", fetcher=_StubFetcher(aux, "aux_val"),
-                      window_seconds=0, agg="last")
+                      window_seconds=0, agg="last", fill="carry_forward")
     dm.historical_data[SYMBOL] = price
     dm.initialize()
 

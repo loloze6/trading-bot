@@ -94,6 +94,8 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T68 | [The research direction](68_the-research-direction.md) | line E29 |
 | T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | being built (2026-12-09 night): `../reasoning/` |
 | T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; reopens now (live start 2026-12-09) |
+| T76 | [Reading the market: what is left](76_reading-the-market-what-is-left.md) | step 5 (a relative-value idea scored on the coin's own return), the bot (another coin's own bars), step 1 (its refusal); opened 2026-12-17, night session 3 |
+| T77 | [A transform without its history gives a value, not a refusal](77_a-transform-without-its-history.md) | the bot's transforms (a silent 0 short of history; found by the lending-rate run, 2026-12-18 night, session C); recommended: no value, the bot holds, counted |
 
 ## Closed topics (decided, built, solved or dropped; the card keeps the reasons)
 | # | Topic | Status |

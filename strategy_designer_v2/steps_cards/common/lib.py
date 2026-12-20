@@ -203,9 +203,31 @@ def without_examples(text):
     return "\n".join(out) + "\n"
 
 
+def rendered_text(name):
+    """A shared text derived by code, not a file: the data a strategy reads (common/data_available.md, rendered by
+    target_box.data_text from the information provided): DATA_PROVIDED, DATA_RULE. None for any other name."""
+    if name not in ("DATA_PROVIDED", "DATA_RULE"):
+        return None
+    if not _RENDERED:
+        import target_box
+        _RENDERED.update(target_box.data_text())
+    return _RENDERED[name]
+
+
+_RENDERED = {}      # data_text's rendering, once per process (it reads the bar files)
+
+
 def with_common(text):
-    """A prompt with each {{NAME}} replaced by the shared file common/name.md (for example {{IDEA_DEFINITION}})."""
-    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: common_text(m.group(1).lower()), text)
+    """A prompt with each {{NAME}} replaced by the shared file common/name.md (for example {{IDEA_DEFINITION}}), or by
+    a text derived by code (rendered_text: {{DATA_PROVIDED}}, {{DATA_RULE}}); a shared file's own {{NAME}} is replaced
+    too (idea_definition.md holds {{DATA_RULE}})."""
+    for _ in range(3):
+        new = re.sub(r"\{\{([A-Z_]+)\}\}",
+                     lambda m: rendered_text(m.group(1)) or common_text(m.group(1).lower()), text)
+        if new == text:
+            break
+        text = new
+    return text
 
 
 # Step 5's answers (common/verdicts.md, B11). Old records keep their words; a reader reads them through step5_answer.

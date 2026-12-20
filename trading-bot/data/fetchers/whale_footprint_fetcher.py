@@ -234,6 +234,9 @@ class WhaleFootprintFetcher(BaseFetcher):
     #: gaps exist and the default tolerance is the right one.
     expected_gap_tolerance: float = 1.5
 
+    #: Its `_fetch_remote` reads the recorder's shards on this machine (base_fetcher.py, `outside_source`).
+    outside_source: bool = False
+
     def __init__(
         self,
         start_date,

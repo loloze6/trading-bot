@@ -10,8 +10,8 @@ which hardcoded localStorage=True with no way to override it.
 
 This suite proves the fix threads a `localStorage` opt-out end to end:
 
-  * test_every_registry_factory_threads_localStorage — all 8 factory entries in
-    both registries (2 in FEED_REGISTRY, 6 in RESERVED_FEED_REGISTRY) forward the
+  * test_every_registry_factory_threads_localStorage — all 9 factory entries in
+    both registries (3 in FEED_REGISTRY, 6 in RESERVED_FEED_REGISTRY) forward the
     flag to their fetcher. Per-factory: reverting the threading in one lambda
     turns exactly this test red for that feed. Uses recorder stubs, so no reserved
     designation gate and no network are touched.
@@ -70,9 +70,19 @@ def test_every_registry_factory_threads_localStorage(monkeypatch):
     monkeypatch.setattr(feed_registry, "FundingRateFetcher", _Recorder)
     monkeypatch.setattr(feed_registry, "FearGreedFetcher", _Recorder)
     monkeypatch.setattr(feed_registry, "WhaleFootprintFetcher", _Recorder)
+    monkeypatch.setattr(feed_registry, "OtherCoinsFetcher", _Recorder)   # the run's other coins (2026-12-18)
+    monkeypatch.setattr(feed_registry, "TakerVolumeFetcher", _Recorder)   # buying against selling volume (2026-12-17)
+    monkeypatch.setattr(feed_registry, "KrakenFuturesAnalyticsFetcher", _Recorder)   # the venue perpetual's day
+    monkeypatch.setattr(feed_registry, "MacroFetcher", _Recorder)   # the S&P 500 and the VIX (2026-12-17)
+    monkeypatch.setattr(feed_registry, "TradeCountFetcher", _Recorder)   # the trade count (2026-12-17)
+    monkeypatch.setattr(feed_registry, "DvolFetcher", _Recorder)   # bitcoin's DVOL (2026-12-17)
+    monkeypatch.setattr(feed_registry, "BitfinexLendingFetcher", _Recorder)   # the dollar lending rate (2026-12-18)
+    monkeypatch.setattr(feed_registry, "WikipediaViewsFetcher", _Recorder)   # Wikipedia views (2026-12-18)
 
     factories = list(FEED_REGISTRY.items()) + list(RESERVED_FEED_REGISTRY.items())
-    assert len(factories) == 8, "expected 2 FEED_REGISTRY + 6 RESERVED_FEED_REGISTRY entries"
+    assert len(factories) == 23, ("expected 17 FEED_REGISTRY (2 + the other coins' family + the taker volume's 2 + the "
+                                  "perpetual's 4 + the S&P 500, the VIX and the two yields + DVOL + the trade count + "
+                                  "the lending rate + Wikipedia views) + 6 RESERVED entries")
 
     for name, factory in factories:
         built_false = factory(["BTCUSD"], T0, T0 + pd.Timedelta(8, unit="h"), "d", localStorage=False)
@@ -97,7 +107,7 @@ class _RecordingDataManager:
     def fetch_historical_data(self, symbol, start_date, end_date, exchange="binance"):
         return pd.DataFrame({"timestamp": [pd.Timestamp("2022-01-01")], "close": [1.0]})
 
-    def register_feed(self, name, fetcher, window_seconds, agg, required=False, fill="none", delay_seconds=0.0):
+    def register_feed(self, name, fetcher, window_seconds, agg, required=False, fill="none", delay_seconds=0.0, scope=None):
         self._aux_feeds[name] = fetcher
 
     def initialize(self):

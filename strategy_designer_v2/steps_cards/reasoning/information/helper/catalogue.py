@@ -25,10 +25,6 @@ DATA = BOT / "local_data"
 QUOTES = ("USDT", "USD")                         # the quotes a symbol ends with, the longer first
 FEEDS = {"funding": "funding_rate", "fear_greed": "fear_greed"}   # a name part -> the engine's feed (feed_registry.py)
 CHOOSE = ("2016-01-01", "2021-12-31")            # data_use.md, section 2: the choose (explore) part
-OTHER_ASSETS_LINES = [                            # (file, text): the lines that say a strategy reads one coin only
-    (BOT / "core" / "launcher.py", "Wire and run a single-symbol backtest"),
-    (STEPS / "common" / "idea_definition.md", "is about one coin at a time"),
-]
 OTHER = "macro and other markets"
 
 
@@ -67,31 +63,21 @@ def live_sources():
 
 
 def workflow_venue():
-    """The workflow's (exchange, the feeds it drops): run_backtest.py's VENUE, resolved by the engine's own resolver."""
-    tree = ast.parse((STEPS / "04_backtest" / "helper" / "run_backtest.py").read_text())
-    venue = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
-                 and any(getattr(t, "id", None) == "VENUE" for t in n.targets))
-    # The engine's resolver, loaded from its file: another helper's `backtest` module (live_preparation/coin_choice)
-    # can hold the name in the same process (common/portfolio_book.py), so the package is not imported by name.
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("engine_venue_resolver", BOT / "backtest" / "venue_resolver.py")
-    venue_resolver = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(venue_resolver)
-    r = venue_resolver.resolve(*venue) or {}
-    return r.get("exchange", venue[0]), r.get("drop_feeds", [])
+    """The workflow's (exchange, the feeds it drops): common/target_box.py's `workflow_venue` (one definition)."""
+    import target_box
+    return target_box.workflow_venue()
 
 
-def other_assets():
-    """Whether a strategy can read other assets at the same time: no while both lines say one coin; else unknown."""
-    lines = []
-    for path, text in OTHER_ASSETS_LINES:
-        n = next((i for i, l in enumerate(path.read_text().splitlines(), 1) if text in l), None) if path.exists() else None
-        lines.append({"file": str(path.relative_to(REPO)), "line": n, "text": text})
-    found = all(x["line"] for x in lines)
-    return {"kind": OTHER, "coin": "all", "available": "no" if found else "unknown",
-            "read_by_the_workflow": "no" if found else "unknown", "lines": lines,
-            "why": "the engine runs one symbol per backtest and an idea is about one coin" if found
-                   else "a line that said one coin only is gone: read the engine again"}
+def other_assets(data=DATA):
+    """Whether a strategy can read other assets at the same time: derived as the steps derive it (2026-12-17):
+    "macro and other markets" among the information provided, what a strategy is handed
+    (common/target_box.py, available_information; common/data_available.md)."""
+    import target_box
+    yes = OTHER in target_box.available_information(data)[0]
+    return {"kind": OTHER, "coin": "all", "available": "yes" if yes else "no",
+            "read_by_the_workflow": "yes" if yes else "no", "lines": [],
+            "why": ("the other coins of the run's list are handed to a strategy, raw (trading-bot/data/other_coins.py)"
+                    if yes else "no strategy is handed another asset's bars")}
 
 
 def name_parts(path):
@@ -132,6 +118,9 @@ def build(data=DATA):
     data = Path(data)
     classes, comps, live = column_classes(), components(), live_sources()
     exchange, dropped = workflow_venue()
+    import target_box
+    engine_reads = {str(f.resolve()) for fs in target_box.feed_files(data).values() for f in fs} \
+        if data.resolve() == target_box.DATA.resolve() else set()   # the feed files the engine reads on the venue
     files, not_data, by = [], [], {}
     for p in sorted(data.rglob("*")):
         if p.is_dir():
@@ -142,7 +131,7 @@ def build(data=DATA):
             continue
         coin, venue, feed, bar = name_parts(p)
         kinds, unclassed = read_file(p, classes)
-        read = (venue in (None, exchange)) and feed not in dropped
+        read = ((venue in (None, exchange)) or str(p.resolve()) in engine_reads) and feed not in dropped
         why = ("yes" if read else f"no: the feed {feed} is dropped on {exchange} (backtest/venue_resolver.py, drop_feeds)"
                if feed in dropped else f"no: venue {venue}, the workflow reads {exchange} (run_backtest.py, VENUE)")
         files.append({"file": rel, "coin": coin, "venue": venue, "feed": feed, "bar": bar,
@@ -175,7 +164,7 @@ def build(data=DATA):
             "counts": {"files": len(files), "coins": len([c for c in coins if c != "all"]),
                        "files_per_kind": {k: sum(k in f["kinds"] for f in files) for k in IC.INFORMATION},
                        "not_data": len(not_data)},
-            "rows": rows, "other_assets": other_assets(), "components": comps, "live": live,
+            "rows": rows, "other_assets": other_assets(data), "components": comps, "live": live,
             "files": files, "not_data": not_data}
 
 

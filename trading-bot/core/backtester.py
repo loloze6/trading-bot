@@ -10,9 +10,16 @@ from core.trading_bot import TradingBot
 from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
-    FEED_AGG, FEED_DELAY_SECONDS, FEED_FILL, FEED_WINDOW_SECONDS, build_daily_funding_series,
+    BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_SCOPE, FEED_WINDOW_SECONDS,
+    build_daily_funding_series, build_funding_accrual, funding_venue,
 )
 from data.data_manager import Candle
+
+
+def _funding_by_accrual(exchange) -> bool:
+    """True when the run's funding file is not Binance's 8-hour file: funding is then accrued per bar from the venue's
+    own file (feed_registry.FundingAccrual), any bar size."""
+    return funding_venue(exchange) != "binance"
 from execution.portfolio_info import flatten_dict_columns
 from reporting.run_artifact import (
     new_run_dir, write_manifest, write_bars_csv, write_trades_json,
@@ -95,8 +102,15 @@ class BacktestEngine:
                  gap_detection: bool = False,
                  gap_policy: dict | None = None,
                  cost_model_provenance: dict | None = None,
+                 coin_list: List[str] | None = None,
                  ):
         if symbols is None: symbols = ["BTCUSDT"]
+        # 2026-12-18: the run's list of coins (common/run_coins.md: "the market of a run is the coins of the run's own
+        # list"), given by the run's caller; read only by a feed family (data/feed_registry.py, FEED_FAMILIES: the
+        # other coins of the list). None: the run has no list; a strategy reading a family is then refused at load.
+        self.coin_list = None if coin_list is None else list(coin_list)
+        self.feed_family_coins = {}   # family -> {k: coin}, for the manifest (which coin each column k is)
+        self.feed_family_columns = {}  # family -> its registered columns
         # 2026-07-07: bars with timestamp < warmup_cutoff_timestamp still update the
         # strategy (see TradingBot._process_symbol_candle_completion) but never trade
         # or touch portfolio state -- used to silently warm up indicator history from
@@ -150,7 +164,10 @@ class BacktestEngine:
         # decision time (look-ahead) -- hence the guard below. Default False: no funding
         # series is built and the hook is never entered, so output is byte-identical to
         # before this parameter existed (see tests/test_model_funding_bit_identical.py).
-        if model_funding and candle_interval_seconds != 86400:
+        # 2026-12-17: on a venue whose funding file is not Binance's 8-hour file (Kraken: the hourly file of
+        # FundingRateFetcher), funding is accrued per bar from the rates in force (feed_registry.FundingAccrual), so
+        # any bar size is sound; the daily-bar rule below stays for the Binance file's daily-summed series.
+        if model_funding and candle_interval_seconds != 86400 and not _funding_by_accrual(exchange):
             raise ValueError(
                 "model_funding requires daily bars (candle_interval_seconds=86400); got "
                 f"{candle_interval_seconds}. The daily-summed funding series would "
@@ -265,20 +282,49 @@ class BacktestEngine:
             # block gate, so fetching and merging it only adds an unread column to
             # bars.csv and manifest feeds.registered. With no strategy (the exemption
             # above) there is no read-set to filter by: register everything, as before.
+            # A feed on the run's bar (window BAR: the market's columns) is computed for a strategy that reads it;
+            # with no strategy it is not registered (before 2026-12-17 the menu held none: unchanged).
             feeds_to_register = {
                 name: factory for name, factory in (extra_feeds or {}).items()
-                if self.strategy is None or name in required_feeds
+                if (self.strategy is None and FEED_WINDOW_SECONDS.get(name) != BAR) or name in required_feeds
             }
             for feed_name, factory in feeds_to_register.items():
-                self.data_manager.register_feed(
-                    name           = feed_name,
-                    fetcher        = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out),
-                    window_seconds = FEED_WINDOW_SECONDS[feed_name],
-                    agg            = FEED_AGG[feed_name],
-                    fill           = FEED_FILL[feed_name],
-                    delay_seconds  = FEED_DELAY_SECONDS[feed_name],
-                    required       = feed_name in required_feeds,
-                )
+                # A feed on the run's bar (window BAR, data/feed_registry.py) is told the run's bar, and its window is
+                # one bar of the run; every other feed is called and declared exactly as before. A feed family
+                # (FEED_FAMILIES: the other coins of the run's list) is also given the run's list, and each column its
+                # fetcher names is registered as a feed, with the family's declarations.
+                on_bar = FEED_WINDOW_SECONDS[feed_name] == BAR
+                bar_opt = {"bar_seconds": self.candle_interval_seconds} if on_bar else {}
+                family = feed_name in FEED_FAMILIES
+                if family:
+                    if self.coin_list is None:
+                        raise FeedRequirementError(
+                            f"feed '{feed_name}' (required by: {', '.join(required_feeds.get(feed_name, []))}) reads "
+                            "the run's list of coins, and this run was given none (run_backtest coin_list=...)")
+                    bar_opt["coin_list"] = self.coin_list
+                    # the other coins are read at the traded coin's own file bar (the same candles, summed the same way)
+                    bar_opt["file_bar_seconds"] = getattr(self.data_manager, "fetch_interval_seconds", None)
+                fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
+                # A backtest reads local data only, never an exchange (operator 2026-11-18, data/coverage.py): a feed
+                # fetched from outside (funding, fear & greed) is read from its stored file, inside its coverage, as
+                # the price is (2026-12-17, the data map); a feed computed from local files is read as before.
+                if getattr(fetcher, "outside_source", False):   # a BaseFetcher declares it; anything else is left as is
+                    fetcher.remote = False
+                    fetcher.localStorage = True   # read the file; with `remote` off nothing is ever written to it
+                if family:
+                    self.feed_family_coins[feed_name] = dict(fetcher.coins)
+                    self.feed_family_columns[feed_name] = list(fetcher.columns)
+                for column in (fetcher.columns if family else [feed_name]):
+                    self.data_manager.register_feed(
+                        name           = column,
+                        fetcher        = fetcher,
+                        window_seconds = self.candle_interval_seconds if on_bar else FEED_WINDOW_SECONDS[feed_name],
+                        agg            = FEED_AGG[feed_name],
+                        fill           = FEED_FILL[feed_name],
+                        delay_seconds  = FEED_DELAY_SECONDS[feed_name],
+                        required       = feed_name in required_feeds,
+                        scope          = FEED_SCOPE[feed_name],
+                    )
             self.logger.debug(f"Registered feeds before initialize: {list(self.data_manager._aux_feeds.keys())}")
 
         else: 
@@ -306,7 +352,22 @@ class BacktestEngine:
         
         self.logger.debug("Initiate Trading bot...")
         funding_daily = None
-        if self.model_funding:
+        if self.model_funding and _funding_by_accrual(self.exchange):
+            # 2026-12-17: the venue's own funding file, accrued per bar (feed_registry.build_funding_accrual: local file,
+            # inside its coverage). Its window is the traded bars only: warm-up bars never touch the portfolio
+            # (TradingBot returns before the funding hook), so the file need not cover them.
+            core_dir = os.path.dirname(os.path.abspath(__file__))
+            frames = self.data_manager.historical_data.values()
+            first_bar = min(df["timestamp"].min() for df in frames)
+            if self.warmup_cutoff_timestamp is not None:
+                first_bar = max(first_bar, pd.Timestamp(self.warmup_cutoff_timestamp))
+            funding_daily = build_funding_accrual(
+                self.symbols, os.path.join(os.path.dirname(core_dir), "local_data"),
+                start=first_bar,
+                end=max(df["timestamp"].max() for df in frames), exchange=self.exchange,
+            )
+            self._funding_accrual = funding_daily
+        elif self.model_funding:
             core_dir = os.path.dirname(os.path.abspath(__file__))
             project_dir = os.path.dirname(core_dir)
             frames = self.data_manager.historical_data.values()
@@ -593,6 +654,25 @@ class BacktestEngine:
                 "dropped": sorted(self.drop_feeds),
                 "required": sorted(self.strategy.required_feeds) if self.strategy is not None else [],
             }
+        # 2026-12-18: a feed family registered (the other coins of the run's list): which coin each column k is.
+        for family, coins in self.feed_family_coins.items():
+            feeds = dict(feeds or {})
+            feeds[family] = {str(k): coin for k, coin in coins.items()}
+        # 2026-12-18 (D4): the feed data the run read, per registered feed (a family as one): its source and the hash
+        # of its values as attached to the run's price rows. No feed registered: no block, the manifest as before.
+        aux = getattr(self.data_manager, "_aux_feeds", None) or {}
+        enrichment = (getattr(self.data_manager, "_enrichment_data", None) or {}).get(self.symbols[0])
+        if aux and enrichment is not None:
+            from reporting.run_artifact import feed_data_sha256
+            family_of = {c: f for f, cols in self.feed_family_columns.items() for c in cols}
+            groups = {}
+            for name, feed in aux.items():
+                groups.setdefault(family_of.get(name, name), (feed, []))[1].append(name)
+            feeds = dict(feeds or {})
+            feeds["data"] = {
+                key: {"source": feed.fetcher.cache_key(self.symbols[0]) if feed.fetcher is not None else None,
+                      "rows_sha256": feed_data_sha256(enrichment, [c for c in cols if c in enrichment.columns])}
+                for key, (feed, cols) in groups.items()}
         write_manifest(
             run_dir=run_dir,
             config=_provenance_config,
@@ -605,6 +685,11 @@ class BacktestEngine:
             lookback=self.strategy.strategy_engine.lookback,
             warmup=self.strategy.strategy_engine._warmup,
             feeds=feeds,
+            # 2026-12-17: a run charged the venue's funding names, per coin, the sources of the rates it charged (the
+            # funding file's coverage over the run: the venue's own, or a declared stand-in, marked POOR where
+            # measured so). Off (the default) or the Binance daily path: None, the manifest unchanged.
+            funding_cost=({"sources": {sym: acc.sources for sym, acc in self._funding_accrual.items()}}
+                          if getattr(self, "_funding_accrual", None) else None),
         )
 
         # Write trades JSON
@@ -693,7 +778,9 @@ class BacktestEngine:
 
         # Write bars CSV and forecast distribution
         if flat_state_df is not None:
-            write_bars_csv(run_dir, flat_state_df)
+            # the registered feeds' columns at full precision (D3); none registered: the same file as before
+            write_bars_csv(run_dir, flat_state_df,
+                           full_precision=list(getattr(self.data_manager, "_aux_feeds", {}) or {}))
             write_forecast_distribution(run_dir, flat_state_df)
 
         # Write tracker CSV into run dir

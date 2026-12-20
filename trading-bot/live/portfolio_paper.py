@@ -34,7 +34,8 @@ from pathlib import Path
 import pandas as pd
 
 from live import kraken, portfolio as pf, safety
-from live.portfolio_run import LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, warmup_start
+from live.portfolio_run import (LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, other_coins_rows,
+                               reads_other_coins, warmup_start)
 
 HOUR = datetime.timedelta(hours=1)
 FIRST_TRY = datetime.timedelta(seconds=3)     # Kraken publishes an hour's candle within 2 s (live/validation)
@@ -93,7 +94,11 @@ class PaperRun:
         required = {s.name: AdvancedStrategy(config_path=str(s.config)).required_bars for s in self.p.strategies}
         first_day = min(warmup_start(self.cutoffs[s.name], required[s.name], s.interval) for s in self.p.strategies)
         (self.dir / "candles").mkdir(parents=True)
+        reads = {s.name: reads_other_coins(s) for s in self.p.strategies}
         hourly = {c: self._fetch(c, pd.Timestamp(first_day), now) for c in self.p.coins}
+        # every coin's candles fetched so far (from the earliest warm-up day): the source of the other coins' rows of a
+        # strategy that reads them (no other fetch: the run's list is its own coins)
+        self.candles = {c: _with_end(hourly[c].copy(), 3600) for c in self.p.coins}
         self.instances, refusals = [], []
         for s in self.p.strategies:
             day = pd.Timestamp(warmup_start(self.cutoffs[s.name], required[s.name], s.interval))
@@ -102,7 +107,11 @@ class PaperRun:
                 if rows.empty:
                     refusals.append(f"{s.name} on {c}: no candles from the exchange from {day.date()}")
                     continue
-                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, _with_end(rows.copy(), 3600))
+                feeds = None
+                own = _with_end(rows.copy(), 3600)
+                if reads[s.name]:     # up to the end of the coin's own last candle, as in each cycle
+                    feeds = self._other_coins(c, s.interval, day, min(now, own["_end"].iloc[-1]))
+                slot = Slot(s, c, 3600, self.dir / "records" / s.name / c, own, feeds, list(self.p.coins))
                 self.instances.append(Fed(slot, self.cutoffs[s.name]))
         if refusals:
             raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
@@ -120,6 +129,12 @@ class PaperRun:
         self._set_scales(now, account["total"])           # at once, not waiting for 00:00 (02_stop_restart.md)
         self._summary(account)
         logger.warning(f"PAPER launched: {len(self.instances)} instances, first cycle at {now.ceil('h')}")
+
+    def _other_coins(self, coin, interval, start, h):
+        """The other coins' rows for `coin` at `interval` from start's bar, for the bars that have ended by `h` only
+        (portfolio_run.other_coins_rows, on the run's own candles fetched so far: self.candles)."""
+        new = other_coins_rows(coin, list(self.p.coins), interval, self.candles.get, start, h)
+        return new[new["timestamp"] + datetime.timedelta(seconds=interval) <= h].reset_index(drop=True)
 
     def _fetch(self, coin, since, now):
         rows = kraken.fetch_completed_candles(self.ex, coin, 3600, since, now)
@@ -147,9 +162,13 @@ class PaperRun:
                 rows = pd.concat([rows, more]) if not more.empty else rows
             if not rows.empty:
                 new = _with_end(rows.copy(), 3600)
+                old = self.candles[c]
+                self.candles[c] = new if old.empty else pd.concat([old, new[new["_end"] > old["_end"].iloc[-1]]],
+                                                                  ignore_index=True)
                 for u in self.instances:
                     if u.coin == c:
                         u.rows = pd.concat([u.rows, new[new["_end"] > u.rows["_end"].iloc[-1]]], ignore_index=True)
+        self._extend_other_coins(h)
         self._feed(h)
         account = self.read_account()
         if h.hour == 0:
@@ -159,6 +178,24 @@ class PaperRun:
             self.tripped = h                      # the run loop stops after this cycle (03_safety_stop.md)
         self.cycles += 1
         self._summary(account, h)
+
+    def _extend_other_coins(self, h):
+        """Each instance reading the other coins: its rows extended with the bars that have ended by `h` and by the
+        end of the instance's own last candle (a bar whose own last hour is still missing gets its row when that
+        candle comes, as the instance decides it then), built from the run's candles fetched so far. Another coin
+        whose candle is late: the hour's decision is not delayed; that coin's bar is built from its candles in by
+        then (1h bars: no candle, so no values, as an hour without a trade; 4h and 1d bars: the hours in, closed at
+        its last one), as an hour without a trade is read: live cannot tell the two apart; the paper proof's replay,
+        on every recorded candle, shows such a late candle."""
+        for u in (u for u in self.instances if u.feeds is not None):
+            iv = u.strategy.interval
+            start = u.feeds["timestamp"].iloc[-1] + datetime.timedelta(seconds=iv) if len(u.feeds) else u.rows[
+                "timestamp"].iloc[0]
+            new = self._other_coins(u.coin, iv, start, min(h, u.rows["_end"].iloc[-1]))
+            if len(u.feeds):
+                new = new[new["timestamp"] > u.feeds["timestamp"].iloc[-1]]
+            if len(new):
+                u.feeds = pd.concat([u.feeds, new], ignore_index=True)
 
     def _set_scales(self, h, total):
         for u in self.instances:

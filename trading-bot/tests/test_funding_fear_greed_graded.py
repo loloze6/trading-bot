@@ -98,8 +98,10 @@ class _StubFetcher:
         return "stub"
 
 
-FUNDING = pd.DataFrame({"timestamp": pd.date_range(START + datetime.timedelta(days=1), periods=9, freq="8h"),
-                        "funding_rate": [0.0001 * (i + 1) for i in range(9)]})
+FUNDING = pd.DataFrame({"timestamp": pd.date_range(START + datetime.timedelta(days=1), periods=15, freq="8h"),
+                        "funding_rate": [0.0001 * (i + 1) for i in range(15)]})
+# 2026-12-18 (D2/D5, data_manager.accrue_on_grid): a row is in force for its source's period (here 8 h), then empty
+FUNDING_END = FUNDING["timestamp"].iloc[-1] + datetime.timedelta(hours=8)
 FG = pd.DataFrame({"timestamp": pd.date_range(START + datetime.timedelta(days=1), periods=3, freq="D"),
                    "fear_greed": [20.0, 40.0, 60.0]})
 
@@ -124,7 +126,7 @@ def test_funding_component_on_every_hourly_bar_of_the_real_merge():
         bar = out.iloc[i]
         seen = FUNDING[FUNDING["timestamp"] < bar["timestamp"] + datetime.timedelta(hours=1)]
         got = _raw(comp, out.iloc[: i + 1])
-        if seen.empty:
+        if seen.empty or bar["timestamp"] >= FUNDING_END:
             assert math.isnan(got), bar["timestamp"]
         else:
             assert got == pytest.approx(-seen["funding_rate"].iloc[-1] * 10000), bar["timestamp"]

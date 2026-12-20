@@ -93,10 +93,31 @@ def read_candles(coin, interval, fetch_interval, start_day, end_day):
 
 # ---- one start ---------------------------------------------------------------------------------------------------
 class Slot:
-    """What an instance needs: its strategy, its coin, the size of the candles it is fed, its folder, its candles."""
+    """What an instance needs: its strategy, its coin, the size of the candles it is fed, its folder, its candles,
+    and, for a strategy that reads the other coins of its run's list, those coins' rows (other_coins_rows; None
+    otherwise) and the list (the portfolio's coins)."""
 
-    def __init__(self, strategy, coin, fetch, out_dir, rows):
+    def __init__(self, strategy, coin, fetch, out_dir, rows, feeds=None, coin_list=None):
         self.strategy, self.coin, self.fetch, self.out_dir, self.rows = strategy, coin, fetch, Path(out_dir), rows
+        self.feeds, self.coin_list = feeds, coin_list
+
+
+# ---- the other coins of the run's list (data/other_coins.py) -------------------------------------------------------
+def reads_other_coins(strategy) -> bool:
+    """Whether a strategy reads the other coins of its run's list (a feed family in its components' consumes_feeds)."""
+    from data.feed_registry import FEED_FAMILIES
+    from strategies.main_strategy import AdvancedStrategy
+    return bool(set(AdvancedStrategy(config_path=str(strategy.config)).required_feeds) & set(FEED_FAMILIES))
+
+
+def other_coins_rows(coin, coin_list, interval, rows_of, start, end):
+    """The other coins' columns for `coin` at the bar `interval`, from start's bar to end: the backtest's own frame
+    (data/other_coins.other_coins_frame) built from the completed candles the run already holds for its coins
+    (`rows_of(symbol)`: a coin's candles, or None when it has none): no other fetch. Rows are given to an instance only
+    once their bar has ended (Fed.advance).
+    Why this can't leak: each row holds the coins' bars of its time only, built from their candles (data/other_coins.py)."""
+    from data.other_coins import other_coins_frame
+    return other_coins_frame(coin, coin_list, start, end, interval, "kraken", rows_of=rows_of)
 
 
 class Fed:
@@ -104,7 +125,8 @@ class Fed:
 
     def __init__(self, slot, cutoff):
         self.strategy, self.coin, self.rows, self.k = slot.strategy, slot.coin, slot.rows, 0
-        self.inst = Instance(slot.strategy, slot.coin, slot.fetch, cutoff, slot.out_dir)
+        self.feeds, self.f = slot.feeds, 0
+        self.inst = Instance(slot.strategy, slot.coin, slot.fetch, cutoff, slot.out_dir, slot.coin_list)
 
     units = property(lambda self: self.inst.units)
     value = property(lambda self: self.inst.value)
@@ -115,7 +137,12 @@ class Fed:
         if n <= self.k:
             return None
         part = self.rows.iloc[self.k:n]
-        self.inst.feed(part.drop(columns="_end"))
+        feed_rows = None
+        if self.feeds is not None:            # the other coins' rows of the bars that have ended by h, not pushed yet
+            ends = self.feeds["timestamp"] + datetime.timedelta(seconds=self.strategy.interval)
+            m = int(ends.searchsorted(h, side="right"))
+            feed_rows, self.f = self.feeds.iloc[self.f:m], max(self.f, m)
+        self.inst.feed(part.drop(columns="_end"), feed_rows)
         self.k = n
         return part.iloc[-1]
 
@@ -196,16 +223,30 @@ class Start:
         required = {s.name: AdvancedStrategy(config_path=str(s.config)).required_bars for s in self.p.strategies}
         refusals, cache = [], {}
         for s in self.p.strategies:
+            reads = reads_other_coins(s)
             for c in self.p.coins:
                 fetch = s.interval if bars == "own" else 3600
                 key = (c, s.interval, fetch, warmup_start(self.cutoff, required[s.name], s.interval))
                 try:
-                    if key not in cache:
+                    if cache.get(key) is None:     # not read yet, or read as another coin's and missing: asked again
                         cache[key] = candles(c, s.interval, fetch, key[3])
                 except Exception as e:   # a missing file or coverage: listed, the run refused below
                     refusals.append(f"{s.name} on {c}: {e}")
                     continue
-                self.slots.append(Slot(s, c, fetch, self.dir / "records" / s.name / c, cache[key]))
+                feeds = None
+                if reads:                # the other coins' rows over the slot's candles, from those coins' own candles
+                    def rows_of(m, iv=s.interval, fetch=fetch, day=key[3]):
+                        k = (m, iv, fetch, day)
+                        if k not in cache:
+                            try:
+                                cache[k] = candles(m, iv, fetch, day)
+                            except Exception:   # a coin of the list with no candles then: it has no values
+                                cache[k] = None
+                        return cache[k]
+                    feeds = other_coins_rows(c, list(self.p.coins), s.interval, rows_of, key[3],
+                                             cache[key]["_end"].iloc[-1])
+                self.slots.append(Slot(s, c, fetch, self.dir / "records" / s.name / c, cache[key], feeds,
+                                       list(self.p.coins)))
         if refusals:
             raise RunRefused("data missing:\n  " + "\n  ".join(refusals))
         self.required = {f"{sl.strategy.name}/{sl.coin}": required[sl.strategy.name] for sl in self.slots}

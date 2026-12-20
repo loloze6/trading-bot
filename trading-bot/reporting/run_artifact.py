@@ -141,6 +141,14 @@ def data_sha256(df: pd.DataFrame) -> str:
     return sha256(hash_bytes).hexdigest()
 
 
+def feed_data_sha256(rows: pd.DataFrame, columns) -> str:
+    """The hash of a feed's values as a run attached them (timestamp and the feed's columns, on the run's price rows):
+    two runs that read different feed files get different hashes (2026-12-18, defect D4 of
+    strategy_designer_v2/steps_cards/common/extra_series.md: data_sha256 covers the prices only)."""
+    hash_bytes = pd.util.hash_pandas_object(rows[["timestamp", *columns]], index=False).values.tobytes()
+    return sha256(hash_bytes).hexdigest()
+
+
 def _get_git_sha() -> str:
     try:
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
@@ -186,6 +194,7 @@ def write_manifest(
     lookback: int,
     warmup: int,
     feeds: dict | None = None,
+    funding_cost: dict | None = None,
 ) -> None:
     canonical = json.dumps(config, sort_keys=True, separators=(",", ":"))
     manifest = {
@@ -209,6 +218,8 @@ def write_manifest(
     }
     if feeds is not None:
         manifest["feeds"] = feeds
+    if funding_cost is not None:   # 2026-12-17: a funding-costed run (model_funding on the venue's file) only
+        manifest["funding_cost"] = funding_cost
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
 
 
@@ -277,8 +288,17 @@ def write_metrics_json(
 # Bars CSV
 # ---------------------------------------------------------------------------
 
-def write_bars_csv(run_dir: Path, state_df: pd.DataFrame) -> None:
-    state_df.round(6).to_csv(run_dir / "bars.csv", index=False)
+def write_bars_csv(run_dir: Path, state_df: pd.DataFrame, full_precision=()) -> None:
+    """Every column rounded to 6 decimals, but the columns named in `full_precision`: the run's registered feeds
+    (2026-12-18, defect D3 of strategy_designer_v2/steps_cards/common/extra_series.md: an hourly funding rate of about
+    1e-5, or a small coin's price of the run's other coins, lost its digits in the record). A run without a feed: the
+    same file as before."""
+    keep = [c for c in full_precision if c in state_df.columns]
+    if not keep:
+        state_df.round(6).to_csv(run_dir / "bars.csv", index=False)
+        return
+    rounded = {c: 6 for c in state_df.columns if c not in keep}
+    state_df.round(rounded).to_csv(run_dir / "bars.csv", index=False)
 
 
 # ---------------------------------------------------------------------------

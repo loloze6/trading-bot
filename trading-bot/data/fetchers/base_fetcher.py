@@ -27,6 +27,7 @@ Optionally subclasses can override:
     value to tolerate weekends.
 """
 
+import collections
 import os
 import datetime
 import logging
@@ -91,6 +92,12 @@ class FetchGapError(RuntimeError):
     """
 
 
+#: _load_local's last frames, by (path, modification time, size): a file read again in the same process is copied,
+#: not parsed again. 40: the market's 25 coins, the traded coin and some room.
+_LOCAL_READS: "collections.OrderedDict" = collections.OrderedDict()
+_LOCAL_READS_SIZE = 40
+
+
 class BaseFetcher(ABC):
     """
     Shared plumbing for all data fetchers.
@@ -110,6 +117,17 @@ class BaseFetcher(ABC):
     # is read as it is, its holes included (inside a covered range they are the exchange's own). True (the default):
     # missing periods are fetched, and a saved fetch records its days in the coverage, as every data tool does.
     remote: bool = True
+
+    # Where `_fetch_remote` reads from (2026-12-17, the data map, stage D). True (the default): a service outside this
+    # machine (an exchange, a website); a backtest then reads this fetcher's stored file only, inside its coverage
+    # (BacktestEngine.load_data sets `remote` False, the same rule as prices). False: the fetcher computes its values
+    # from files already on this machine (the recorder's shards, other coins' bar files), so there is nothing to fetch
+    # and nothing stored to cover.
+    outside_source: bool = True
+
+    # The data tool that writes this fetcher's file, named when a backtest asks for days its coverage lacks (None: the
+    # price tools, data/coverage.py's DATA_TOOL).
+    data_tool = None
 
     def __init__(
         self,
@@ -236,7 +254,8 @@ class BaseFetcher(ABC):
             if self.remote:
                 missing = self._identify_missing_periods(existing, self.start_date, window_end)
             else:
-                coverage.check(self.data_dir, os.path.basename(self._csv_path(symbol)), self.start_date, window_end)
+                coverage.check(self.data_dir, os.path.basename(self._csv_path(symbol)), self.start_date, window_end,
+                               self.data_tool)
                 missing = []
 
             if missing:
@@ -352,6 +371,14 @@ class BaseFetcher(ABC):
         path = self._csv_path(symbol)
         if not os.path.exists(path):
             return pd.DataFrame()
+        # The same file read again in this process (a run's windows, the market's 25 coins in every window) is not
+        # parsed again: the last frames read, by (path, modification time, size), each returned as a copy
+        # (2026-12-17; a file that changed is read again).
+        st = os.stat(path)
+        key = (os.path.abspath(path), st.st_mtime_ns, st.st_size)
+        if key in _LOCAL_READS:
+            _LOCAL_READS.move_to_end(key)
+            return _LOCAL_READS[key].copy()
         try:
             df = pd.read_csv(path)
             if "timestamp" not in df.columns:
@@ -388,6 +415,9 @@ class BaseFetcher(ABC):
                 f"naive-UTC. Fix the writer that produced this file rather "
                 f"than parsing with utc=True here."
             )
+        _LOCAL_READS[key] = df.copy()
+        while len(_LOCAL_READS) > _LOCAL_READS_SIZE:
+            _LOCAL_READS.popitem(last=False)
         return df
 
     def _gap_intervals(self, timestamps) -> List[Tuple[pd.Timestamp, pd.Timestamp]]:

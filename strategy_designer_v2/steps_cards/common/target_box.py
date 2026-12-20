@@ -151,23 +151,148 @@ def md_table(path, heading):
 
 def available_information(data=DATA):
     """The information the workflow's data provides to a strategy (common/data_available.md, "The information the data
-    provides"): the classed columns of the bar files a strategy reads.
+    provides"): what a strategy is HANDED (2026-12-17): the columns of a bar the engine gives a strategy
+    (handed_bar_columns) that hold a value in the Kraken bar files, and the feeds the bot builds for the workflow's
+    coins that hold a value (feed_columns, a family by its name), each classed by the card's table. A column the files hold but the engine
+    does not hand a strategy (number_of_trades, close_time...) is not provided.
     (the question 1 values, in the standard's order; the columns with values the table does not class)."""
     import pandas as pd
     import idea_category as IC
     classed = {r[0]: r[1] for r in md_table(HERE / "data_available.md", "## The information the data provides")}
-    files = sorted(Path(data).glob("kraken_*.csv"))
-    have, unclassed, assets = set(), set(), set()
-    for f in files:
+    handed = handed_bar_columns()
+    have, unclassed = set(), set()
+    for f in sorted(Path(data).glob("kraken_*.csv")):
         d = pd.read_csv(f)
-        assets.add(f.name.split("_")[1])
         for c in d.columns:
             if d[c].notna().any() and not (d[c] == 0).all():
-                (have.add(classed[c]) if c in classed else unclassed.add(c))
-    # "macro and other markets" is not added for holding several assets' files: the backtest gives a strategy one coin's
-    # bars only, so no strategy can read another asset (2026-12-06, loop20261206_r01_run: step 1 found such a brief not
-    # researchable). Information counts as provided only when a strategy can read it.
+                if c not in classed:
+                    unclassed.add(c)                     # shown, never guessed
+                elif c in handed:
+                    have.add(classed[c])
+    for c, v in feed_columns(data).items():
+        if v:
+            (have.add(classed[c]) if c in classed else unclassed.add(c))
     return [x for x in IC.INFORMATION if x in have], sorted(unclassed)
+
+
+def _bot():
+    bot = str(STEPS.parents[1] / "trading-bot")
+    if bot not in sys.path:
+        sys.path.insert(0, bot)
+
+
+def handed_bar_columns():
+    """The columns of a bar the engine hands a strategy, asked from the engine itself (CandleBuilder, the one candle
+    engine of backtest and live: a strategy's bars are its completed candles), never written here."""
+    _bot()
+    import datetime
+    import pandas as pd
+    from data.data_manager import CandleBuilder
+    b = CandleBuilder(interval_seconds=3600)
+    for h in (0, 1):
+        b.add_row(pd.Series({"timestamp": datetime.datetime(2020, 1, 1, h), "open": 1.0, "high": 1.0, "low": 1.0,
+                             "close": 1.0, "volume": 1.0}), "X")
+    return list(b.get_candle_history("X", 1).columns)
+
+
+def feed_columns(data=DATA):
+    """Whether each feed the bot can register (trading-bot/data/feed_registry.py, FEED_REGISTRY) holds a value for the
+    workflow's coins (feed name -> bool): built as a backtest builds it, from the local files only (no exchange call),
+    for the first portfolio coin (coins.py) over the last 90 days of its daily file; a feed family (the other coins of
+    the run's list) with the portfolio group as the list, holding a value when one of its columns does; a feed that
+    cannot be built there holds none. Empty when `data` is not the folder the bot reads.
+    Why this cannot leak: it reads whether the columns hold values, never a value used by a decision."""
+    if Path(data).resolve() != DATA.resolve():
+        return {}
+    _bot()
+    import logging
+    import pandas as pd
+    import coins
+    from data.feed_registry import BAR, FEED_FAMILIES, FEED_REGISTRY, FEED_WINDOW_SECONDS
+    logging.getLogger("trading_bot").setLevel(logging.ERROR)
+    coin_list = [f"{c}USD" for c in coins.portfolio_group()]
+    symbol = coin_list[0]
+    last = pd.read_csv(Path(data) / f"kraken_{symbol}_1d.csv", usecols=["timestamp"])["timestamp"].iloc[-1]
+    end = pd.Timestamp(last).normalize()
+    start = end - pd.Timedelta(days=90)
+    out = {}
+    for name, factory in FEED_REGISTRY.items():
+        try:
+            kw = {"bar_seconds": 86400} if FEED_WINDOW_SECONDS[name] == BAR else {}
+            if name in FEED_FAMILIES:
+                kw["coin_list"] = coin_list
+            fetcher = factory([symbol], str(start.date()), str(end.date()), str(DATA), exchange="kraken", **kw)
+            fetcher.remote = False                       # the local files only, as a backtest reads them
+            frame = fetcher.get_data(symbol)
+            if frame.empty:                              # a market-wide feed (fear_greed, sp500...) is stored under
+                every = fetcher.get_data()               # its own name: read as the engine does (DataManager)
+                frame = next(iter(every.values()), pd.DataFrame()) if isinstance(every, dict) else every
+            cols = fetcher.columns if name in FEED_FAMILIES else [name]
+            out[name] = bool(any(c in frame.columns and frame[c].notna().any() for c in cols))
+        except Exception:                                # not buildable from the files: it holds no value here
+            out[name] = False
+    return out
+
+
+def workflow_venue():
+    """The workflow's (exchange, the feeds it drops): 04_backtest's VENUE, resolved by the engine's own resolver
+    (moved here from reasoning/information/helper/catalogue.py on 2026-12-17, so that the catalogue and `feed_files`
+    read one definition)."""
+    import ast
+    import importlib.util
+    tree = ast.parse((STEPS / "04_backtest" / "helper" / "run_backtest.py").read_text())
+    venue = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+                 and any(getattr(t, "id", None) == "VENUE" for t in n.targets))
+    # The engine's resolver, loaded from its file: another helper's `backtest` module (live_preparation/coin_choice)
+    # can hold the name in the same process (common/portfolio_book.py), so the package is not imported by name.
+    spec = importlib.util.spec_from_file_location("engine_venue_resolver",
+                                                  STEPS.parents[1] / "trading-bot" / "backtest" / "venue_resolver.py")
+    venue_resolver = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(venue_resolver)
+    r = venue_resolver.resolve(*venue) or {}
+    return r.get("exchange", venue[0]), r.get("drop_feeds", [])
+
+
+def feed_files(data=DATA):
+    """The files the engine reads for each feed it fetches from outside and stores (trading-bot/data/feed_registry.py:
+    a fetcher with `outside_source`), on the workflow's venue, one per coin with Kraken daily bars, existing or not
+    ({feed: [path, ...]}): the names the engine's own fetcher gives for that venue (the funding of Kraken is read from
+    krakenfutures_<SYMBOL>_funding_1h.csv). A feed the venue drops, or one computed from the bars (BAR), is left out."""
+    _bot()
+    import logging
+    from data.feed_registry import FEED_REGISTRY, FEED_WINDOW_SECONDS
+    logging.getLogger("trading_bot").setLevel(logging.ERROR)
+    exchange, dropped = workflow_venue()
+    symbols = sorted(p.name[len(exchange) + 1:-len("_1d.csv")] for p in Path(data).glob(f"{exchange}_*_1d.csv"))
+    out = {}
+    for name, factory in FEED_REGISTRY.items():
+        if name in dropped or isinstance(FEED_WINDOW_SECONDS.get(name), str) or not symbols:  # BAR: computed
+            continue
+        fetcher = factory(symbols[:1], "2020-01-01", "2020-01-02", data_dir=str(data), exchange=exchange)
+        if getattr(fetcher, "outside_source", True):
+            out[name] = sorted({Path(fetcher._csv_path(sym)) for sym in symbols})
+    return out
+
+
+def data_text(provided=None):
+    """The steps' picture of the data (common/data_available.md, "What a strategy can read, per information"), rendered
+    from the rows of the information provided (`provided`: question 1 values; None: available_information()):
+    {"DATA_PROVIDED": the data block of steps 1 and 2, "DATA_RULE": idea_definition.md's rule}. One rendering for
+    every step: what becomes provided reaches them with no other edit."""
+    rows = md_table(HERE / "data_available.md", "## What a strategy can read, per information")
+    provided = available_information()[0] if provided is None else list(provided)
+    reads = [(info, can) for info, can, _ in rows if info in provided]
+    cannot = [can for info, can, _ in rows if info not in provided] + [no for _, _, no in rows if no]
+    read_text = "; ".join(f"{info}: {can}" for info, can in reads)
+    cannot_text = "; ".join(cannot)
+    block = (f"The theory will be researched by testing it on historical bars of crypto coins traded on spot exchanges. "
+             f"At each bar's close, a strategy on a coin reads only this: {read_text}. Each coin is tested on what it "
+             f"reads, one coin at a time, so the theory must be about what one coin's reading shows; it may name "
+             f"several coins, as long as it holds for each of them separately. A strategy cannot read, so a theory "
+             f"cannot rest on: {cannot_text}.")
+    rule = (f"is about one coin at a time: what we would see in what a strategy reads of that coin "
+            f"({', '.join(info for info, _ in reads)}); never in what it cannot read: {cannot_text};")
+    return {"DATA_PROVIDED": block, "DATA_RULE": rule}
 
 
 def kept_kinds(lacked, available):

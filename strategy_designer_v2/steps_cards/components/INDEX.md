@@ -342,3 +342,22 @@ night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLe
 live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d | CloseOffMidRangePercentComponent | built: CloseFromMidRangeInMeanRangesComponent {"base": "percent"}
 v8coins_direction_run | 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide_1d | LaggedFallToSlideRatio | built: LaggedFallToSlideRatioComponent {"lag": 2, "vol_period": 20}
 v8coins_direction_run | 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins_1d | SlideAfterSharpFallDiscountedByPriorFallComponent | built: SlideAfterSharpFallDiscountedByPriorFallComponent {"k": 2.0, "lag": 2, "prior_period": 60, "vol_period": 20}
+night20261217_market_layer | the market layer (no plan: built with the layer) | MarketMoveComponent | built: MarketMoveComponent {"period": 20}
+night20261217_market_layer | the market layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
+night20261217_market_layer | the market layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
+night20261217_data_map | the funding series made usable (no plan: built with stage D) | FundingRateComponent (a window) | built: FundingRateComponent {"period": 7}
+night20261217_data_map | buying against selling volume made usable (no plan: built with series 2) | TakerBuyShareComponent | built: TakerBuyShareComponent {"period": 7}
+night20261217_data_map | the venue's own buying against selling made readable (no plan: the flow theme pointed at the venue, 03:50) | PerpBuyShareComponent | built: PerpBuyShareComponent {"period": 7}
+night20261217_data_map | the venue perpetual's liquidations made usable (no plan: built with series 3) | LiquidationShareComponent | built: LiquidationShareComponent {"period": 3}
+night20261217_data_map | the venue perpetual's open interest made usable (no plan: built with series 3) | OpenInterestChangeComponent | built: OpenInterestChangeComponent {"period": 7}
+night20261217_data_map | US equities made usable (no plan: built with the macro series) | EquityMarketMoveComponent | built: EquityMarketMoveComponent {"period": 20}
+night20261217_data_map | crypto's own implied volatility made usable (no plan: built with the DVOL series) | DvolLevelComponent | built: DvolLevelComponent {"period": 5}
+night20261217_data_map | US equities' fear made usable (no plan: built with the macro series) | VixLevelComponent | built: VixLevelComponent {"period": 5}
+night20261217_data_map | the trade count made readable (the designer's lead from session 5; no plan) | AverageTradeSizeComponent | built: AverageTradeSizeComponent {"period": 3, "base_period": 30}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | MarketMoveComponent | built: MarketMoveComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinsMovingTogetherComponent | built: CoinsMovingTogetherComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinBehindLeadersComponent | built: CoinBehindLeadersComponent {"period": 20}
+night20261218_data_on_market_raw | the price of leverage made readable (no plan: built with its feed, the merge of 2026-12-18) | LendingRateLevelComponent | built: LendingRateLevelComponent {"period": 5}
+night20261218_data_on_market_raw | US yields made readable (no plan: built with their feeds, the merge of 2026-12-18) | YieldChangeComponent | built: YieldChangeComponent {"period": 20, "maturity": "2y"}
