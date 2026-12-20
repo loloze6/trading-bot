@@ -31,7 +31,7 @@ information we have for each 'data'". Free sources only. Branch `d1220-data-card
 | **The funding paid between longs and shorts** | 24 of 24 | our venue only from 2025-12-10 (its market from 2022-03); before, another venue stands in (Binance from 2020, median coin 2020-07/08; Deribit for BTC, ETH from 2019-04) | at the hour, H:00:00 | 0 of 166,229 hours | Binance good on 10 of 19 coins, poor on 9; Deribit good on BTC, ETH; Kraken's own equals cryptohftdata's record (1 hour) |
 | **The price of leverage** (borrowing dollars for crypto trading) | market-wide | from 2016-07-31 (12 days missing, 31 at zero) | the day's last loan, after the day ends (probe below) | 0 of 3,779 days | none found |
 | **The price of money** (US 2-year, 10-year rates, the curve) | market-wide | whole (decades; stored from 2015-12-31) | the Treasury the same evening (minute not measured); FRED a business day later | 0 of 2,740 days; 0 of 1,501 against 2022's vintage | the Treasury's own curve: identical on 2,739 of 2,739 days |
-| **Public attention to a coin** | 20 with an article, 8 whole | 2015-07 on BTC, ETH, LTC, DOGE, XRP; 2017 on BCH, FIL; 2021 on ALGO | about 2 to 4 h after the day ends; read a full day after | (re-fetch below) | none exists; machines counted as people before 2020-05 |
+| **Public attention to a coin** | 20 with an article, 8 whole | 2015-07 on BTC, ETH, LTC, DOGE, XRP; 2017 on BCH, FIL; 2021 on ALGO | about 2 to 4 h after the day ends; read a full day after | 0 of 29,896 days | none exists; machines counted as people before 2020-05 |
 
 ## The measures made today (rules in `runs/d1220_data_cards/card_measures.py`, written before running)
 - **Funding:** coverage and gaps (24 coins: 3 hours missing a coin in a year, 0 stand-in gaps); extremes (98 hours
@@ -42,8 +42,9 @@ information we have for each 'data'". Free sources only. Branch `d1220-data-card
 - **Price of money:** coverage (2,740 days each; the 120 weekdays without a value are days the Treasury publishes
   none either); the Treasury's own curve against FRED (2,739 of 2,739 equal); revisions (0 of 2,740 against a new
   call); freshness (Sunday 23:21 UTC: the Treasury served Friday's rates, FRED Thursday's).
-- **Public attention:** zero days on the stored files (0 on 7 coins, 45 on ALGO); revisions: the re-fetch (below).
-- Outputs: `runs/d1220_data_cards/card_measures.json`; the live probe `live_probe.py`, `live_probe.jsonl`.
+- **Public attention:** zero days on the stored files (0 on 7 coins, 45 on ALGO); revisions: the 8 coins fetched again
+  (2026-12-20 23:16 to 23:45 UTC) against the stored history: **0 of 29,896 days changed** (`wiki_revisions.py`).
+- Outputs: `runs/d1220_data_cards/card_measures.json`, `wiki_revisions.json`; the live probe `live_probe.py`, `live_probe.jsonl`.
 
 ## The list (step 2)
 `common/data_map.md`, "The list, by business information": **35 informations** from session C's 42 rows of
