@@ -1,0 +1,211 @@
+{
+  "core": {
+    "net_return_pct": -1.077,
+    "sharpe": -0.256,
+    "max_drawdown_pct": -11.185,
+    "trade_count": 36,
+    "win_rate": 55.56,
+    "avg_trade_net_pnl": -0.319592,
+    "fees_paid": 5.810834,
+    "gross_pnl": -5.694467,
+    "net_pnl": -11.505301,
+    "cost_drag_pct": 102.0435,
+    "forecast_return_corr": 0.278922,
+    "forecast_return_corr_pvalue": 0.142858,
+    "forecast_return_corr_pvalue_block_adjusted": 0.780305,
+    "forecast_return_corr_n_eff": 4,
+    "forecast_return_corr_all_bars": 0.041833,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.648141,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 6.75,
+    "sigma_bar_bps": 211.0401,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 152.9325,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 8.2666,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=4 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 128.1729,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 128.1729,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 12.8173,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=4 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "chop": {
+      "bar_count": 491,
+      "avg_forecast": 0.0
+    },
+    "trending": {
+      "bar_count": 29,
+      "avg_forecast": 11.485166,
+      "trade_count": 36,
+      "total_net_pnl": -11.5053
+    },
+    "unknown": {
+      "bar_count": 218,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 1,
+      "profitable_trades": 1,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 7.332,
+      "avg_pnl_per_trade_usd": 7.332
+    },
+    "5_to_10": {
+      "total_forecasts": 11,
+      "profitable_trades": 3,
+      "success_rate_pct": 27.27,
+      "total_net_pnl_usd": 4.6765,
+      "avg_pnl_per_trade_usd": 0.4251
+    },
+    "10_to_15": {
+      "total_forecasts": 10,
+      "profitable_trades": 5,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": -71.9418,
+      "avg_pnl_per_trade_usd": -7.1942
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 14,
+      "profitable_trades": 11,
+      "success_rate_pct": 78.57,
+      "total_net_pnl_usd": 48.428,
+      "avg_pnl_per_trade_usd": 3.4591
+    }
+  },
+  "dynamic": {
+    "debug_info.components.vol_log.last_history_value": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 0.872458,
+        "std": 0.38599
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.vol_log.post_pipeline_value": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 11.485166,
+        "std": 4.796222
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.vol_log.weight_normalized": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.vol_log.weighted_contribution": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 11.485166,
+        "std": 4.796222
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "chop": {
+      "forward_return_mean": -0.00086195,
+      "forward_return_std": 0.02166445,
+      "n_bars": 490,
+      "informative": true
+    },
+    "trending": {
+      "forward_return_mean": 0.00115976,
+      "forward_return_std": 0.0278957,
+      "n_bars": 29,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00033325,
+      "forward_return_std": 0.01873996,
+      "n_bars": 218,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -13.568,
+    "sharpe": -0.7362,
+    "sortino": -1.0712,
+    "exposure_pct": 15.4472,
+    "turnover": 10.88436,
+    "n_bars_total": 738,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 19,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 2,
+    "events": [
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2024-01-20 20:00:00",
+        "previous_timestamp": "2024-01-20 12:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "GRTUSD",
+        "timestamp": "2024-04-14 08:00:00",
+        "previous_timestamp": "2024-04-14 00:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

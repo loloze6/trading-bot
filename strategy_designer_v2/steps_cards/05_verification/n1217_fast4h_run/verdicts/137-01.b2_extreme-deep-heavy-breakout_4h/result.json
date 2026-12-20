@@ -1,0 +1,40 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of cases (return minus coin's normal 3-bar drift)",
+    "value": 0.0016830237214295475,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 2.233502384512103
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "cases' mean excess 3-bar return minus ordinary breakouts' (raw > 0, forecast < 2, grid bars)",
+    "value": 0.003453179065361577,
+    "passed": true
+  },
+  "counts": {
+    "cases": 10882,
+    "distinct days": 2684,
+    "ordinary breakouts": 1433
+  },
+  "decided_by": "Mean excess return is positive with t >= 2 and the cases beat ordinary breakouts.",
+  "reading": "A case is the first bar in each 3-bar grid cell (from each window's first row) where the forecast rose >= 2 from its long-side low since the last bet (reset to 0 when flat), the normal drift is the coin's mean grid 3-bar return over all windows, the day-pooled t uses summed deviations per UTC day of the signal bar with a G/(G-1) correction, and the plan's minimum counts lead to 'not observable'.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0003672 on the check half (2022 onward) against +0.001683 on every window",
+    "main": 0.000367231455351808,
+    "statistic": 0.45070720545522636,
+    "counts": {
+      "cases": 6684,
+      "distinct days": 1347,
+      "ordinary breakouts": 845
+    }
+  }
+}

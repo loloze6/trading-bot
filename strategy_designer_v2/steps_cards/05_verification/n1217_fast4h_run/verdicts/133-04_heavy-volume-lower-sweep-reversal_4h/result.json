@@ -1,0 +1,34 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9998400255959047,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess return on forecast (vol_ratio post_pipeline_value)",
+    "value": -1.3624955183261287e-05,
+    "statistic": {
+      "name": "slope t, cases clustered by day",
+      "value": -0.15927862710467772
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 (and top-third mean excess > 0); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 3-bar return of top third of forecast > 0",
+    "value": -0.001059440722593198,
+    "passed": false
+  },
+  "counts": {
+    "cases across all coins and windows": 16196,
+    "days the cases fall on": 3027,
+    "top-third cases": 5399
+  },
+  "decided_by": "The slope's |t| is below 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.159 (below 1), 3027 cases (30 needed).",
+  "reading": "Sweep bars are rebuilt per window as low[t] < min(low[t-6..t-1]) and close[t] >= that low, active bars without 6 prior rows in their window are left out of the agreement; one case per 3-bar grid cell from each window's first row (the first nonzero-forecast bar in the cell), coin mean = mean of the non-overlapping grid 3-bar returns over all its windows, t from a day-clustered (UTC date) sandwich variance with the G/(G-1)*(N-1)/(N-K) correction, and the top third = the ceil(n/3) cases with the largest forecast.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.159 (below 1), 3027 cases (30 needed)",
+    "t_in_idea_direction": -0.15927862710467772,
+    "cases": 3027
+  }
+}

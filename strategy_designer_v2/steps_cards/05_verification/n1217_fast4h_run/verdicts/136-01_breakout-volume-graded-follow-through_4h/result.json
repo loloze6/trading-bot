@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.999842627078634,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of OLS slope of excess 3-bar return on forecast (pooled)",
+    "value": 6.988188278735076,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 6.988188278735076
+    },
+    "threshold": "slope t >= 2 with supporting check to confirm; slope t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "heaviest third minus lightest third mean excess return, Welch t",
+    "value": 6.139134007351359,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 13017,
+    "cases per third": 4339
+  },
+  "decided_by": "The slope's t is 2 or more and the heaviest third beats the lightest third with Welch t >= 2.",
+  "reading": "Situation check: breakout = close above the max high of the 6 prior bars of the same window, expected side = sign of the raw log volume ratio (last_history_value, recomputed from volume when missing); active bars without 6 prior bars in their window are left out of the check; cases are bars with detector regime 'trending' and forecast != 0, thinned greedily to the first case in any 3 bars per coin-window, cases without a full 3-bar return in their window or without post_pipeline_value dropped; thirds are the floor(n/3) lowest and highest forecasts; the plan's minimum of 100 independent cases, if unmet, gives 'not observable'.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +4.233 on the check half (2022 onward) against +6.988 on every window",
+    "main": 4.233331434480602,
+    "statistic": 4.233331434480602,
+    "counts": {
+      "independent cases": 7945,
+      "cases per third": 2648
+    }
+  }
+}

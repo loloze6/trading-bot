@@ -1,0 +1,51 @@
+{
+  "line": "7.g",
+  "backtest": "133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout_4h",
+  "step5": "confirmed",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4749542,
+  "findings": {
+    "F1": "The brief's own situation shows no reversal. Bars that pierce the prior 24-hour extreme and close back inside on heavy volume have a long-signed excess 3-bar return near zero. Above the high it is \u22120.04 % (t \u22120.23, 1230 cases, 688 days). Below the low it is \u22120.005 % (t \u22120.02, 1140 cases, 591 days). On light volume the two read \u22120.16 % (t \u22121.02) and \u22120.10 % (t \u22120.66).",
+    "F2": "Among 4h up bars on the non-overlapping grid, the excess return over the next 12 hours rises steadily with the bar's volume against its prior 30-bar mean. By quintile, lightest first, it reads \u22120.35 % (t \u22122.87, 1137 days), \u22120.23 % (t \u22122.03), \u22120.04 %, \u22120.02 % and +0.63 % (t 3.00, 1028 days). Light-volume up bars are followed by a fall.",
+    "F3": "Down bars by volume quintile show no such grading. The quintiles read +0.02 %, +0.01 %, +0.01 %, \u22120.09 % and \u22120.09 %, with every |t| under 0.7. The light-volume fade belongs to up bars only.",
+    "F4": "Heavy closes below the prior 24-hour low continue lower in their heaviest volume quartile. The excess return is \u22120.75 % (t \u22122.48, 381 cases, 192 days), against +0.16 %, +0.06 % and \u22120.01 % in the lighter quartiles. It repeats on the other two grid offsets (\u22120.77 % t \u22121.57, \u22120.84 % t \u22121.74). The slope of the excess return on log volume ratio is negative on all three offsets (\u22126.4, \u22121.2 and \u22127.3 \u00d710\u207b\u00b3).",
+    "F5": "That heaviest-volume downside break is concentrated in calm agitation. There it reads \u22121.29 % (t \u22123.50, 146 cases, 87 days), against \u22120.59 % (t \u22120.92) when agitated. It is negative in 5 of 6 years and strongest on BTC (\u22121.20 %, t \u22123.93), BCH (\u22121.82 %, t \u22122.73) and LTC (\u22121.00 %, t \u22122.04).",
+    "F6": "The tested upside breakout's edge sits in the bars opening at 12:00 UTC: +1.20 % (t 3.02, 932 cases). Breakouts opening at 00:00 UTC read \u22120.15 % (t \u22120.59, 729 cases). By regime the edge is clearest in rising agitated (+0.59 %, t 2.07) and is negative in both choppy regimes (\u22120.23 % and \u22120.25 %). This confirms the tested idea's session split; it suggests nothing new."
+  },
+  "ideas": [
+    {
+      "idea": "In a calm market, a 4-hour bar that closes below the lowest low of the coin's previous 24 hours on heavy volume is followed by a further fall over the next 12 hours. The fall is larger the heavier that bar's volume is against its bars of the previous five days.",
+      "consequence": "A trader sells heavy-volume breaks of the day's low in calm markets, sized by how heavy the volume is, rather than buying them back as stop sweeps.",
+      "name": "calm heavy low break continues",
+      "from": "F4, F5, F1",
+      "side": "short",
+      "regime": "calm",
+      "theme": "on",
+      "refs": [
+        "F4",
+        "F5",
+        "F1"
+      ]
+    },
+    {
+      "idea": "After a 4-hour bar that closes higher than it opened the bar before, the price falls over the next 12 hours. The fall is larger the lighter that bar's volume is against the coin's bars of the previous five days.",
+      "consequence": "A trader sells, or declines to buy, 4-hour up bars made on thin volume, sized by how thin the volume is.",
+      "name": "thin volume up bar fades",
+      "from": "F2, F3",
+      "side": "short",
+      "theme": "discovery",
+      "refs": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-01.c1.g2.b1.b2.g2.g1_calm-heavy-low-break-continues"
+  ],
+  "discovery_ids": [
+    "133-01.c1.g2.b1.b2.g2.g2_thin-volume-up-bar-fades"
+  ],
+  "no_ideas": null
+}
