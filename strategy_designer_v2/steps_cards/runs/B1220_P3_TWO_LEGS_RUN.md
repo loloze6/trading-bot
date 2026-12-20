@@ -4,8 +4,7 @@ Branch `b1220-p3-two-legs`, from the working branch `ccr-6624e33e-aakrpv` at `da
 (through the designer, 2026-12-20): "Yes plus the dev related to design agreed via our discussion". Times in UTC.
 
 ## State
-- **Done:** the fix (`f3456cd5e4a`); proofs (a), (b), (d), (e); the readers' check.
-- **Running:** proof (c), the stage 5 rehearsal (see below).
+- **Done:** the fix (`f3456cd5e4a`); proofs (a) to (e); the readers' check. Nothing running.
 
 ## What the check is for, in plain words
 P3 (the live proof's third check, `live/proof/portfolio_proof.py`, `live_preparation/02_mock_mode.md`) asks: **does the
@@ -35,7 +34,7 @@ is the sum of the instances' positions, its order target − position within a s
 | a | the failing mock (`stage7_market_mock`: v8_12coins + 135-02 + the 1h strategy reading the other coins, 30 days on Kraken's own candles), P3 before costs: residual daily max / cumulative (pass: 0.0005 / 0.5 point) | 0.000823 / +0.82 % **FAIL** | **0.000243 / +0.025 % PASS** (the full replay proof: P1 204 of 204, P2 0.500, PASS) |
 | b | the passing runs, P3 before costs | own-price 1h: 0.000182 / +0.0146 %; plain v8: 0.000061 / +0.0059 % | own-price 1h: 0.000182 / +0.0158 %; plain v8: 0.000061 / +0.0060 % (both PASS) |
 | b | P3 after costs (shown, not a pass): the three runs | +0.1095 %, +0.1250 %, +0.0483 % | unchanged |
-| c | the stage 5 rehearsal (v8_24coins, 538 USD, the 98 days before 2026-12-08) | see below | see below |
+| c | the stage 5 rehearsal (v8_24coins, 538 USD, the 98 days before 2026-12-08; P3 before costs, stage 5's tolerance 0.0001 a day / 0.5 point) | 0.000043 / +0.0174 % PASS | **0.000043 / +0.0095 % PASS**; 16 flips, 6,507 of 2,125,754 USD traded (record units) now counted; after costs unchanged (+0.5595 %, shown) |
 | d | the bot's suite at the head (`cd trading-bot && VENV -m pytest -q -n 3`) | 1,971 passed (the designer, at `da444b6fb8a`) | **1,971 passed**, 8 skipped, 0 failed |
 | e | the live proof tests (`tests/test_live*.py`, `test_proof_rounding.py`) | | **84 passed** |
 
@@ -53,3 +52,9 @@ measured case besides P3, since no other reader uses those columns.
 ## Risk
 Low: the check reads differently, the bot does not trade differently. P3's numbers move by at most 0.0012 point on
 runs without flips (b). A record without a trade gives 0 as before.
+
+**Proof (c), how:** `live_preparation/06_live/rehearsal_fixed_candles.py` (on master) reads its fixed candles from a folder
+given as an argument; that folder is not in git (no candles folder on master). The same rehearsal was run once here
+(the same portfolio, money, 98 days and launch time) on Kraken's public candles (scratch `rehearsal.py`, 933 s), and P3
+read on that one session with the check before the fix (the file at `da444b6fb8a`) and after it: the fix changes the
+check, not the run, so one session gives the before and after.
