@@ -449,3 +449,25 @@ other coins (its records are identical to the engine's: P1). **Left, and where t
 the account's target (`coins.csv`, `target`) against the sum over strategies of scale × the instance's units after its
 decision: whether the account follows a position the record does not hold (for example units read at a bar the
 record did not trade), coin by coin and hour.
+
+### P3: why the account traded more than the records (2026-12-20, the operator's go; files only, no code changed)
+Scratch `p3_target.py`, `p3_flip.py`, on the same mocks' files.
+| Check | Failing run (1h strategy reading the other coins) | Passing run (own-price 1h, same turnover) |
+|---|---|---|
+| (b) the account's target against the sum over strategies of the day's scale × each instance's units after its decision | equal on all but 12 of 3,303 coin-hours with an order (start and rescale hours) | equal on all but 11 of 2,907 |
+| (c) the order against target − position (fill, step rounding) | at most 4.7 USD off (one step) | at most 4.7 USD |
+| units moving by more than the record's recorded trade on a traded hour (sum, USD) | 83,447 (388 instance-hours of the hourly strategy) | 8,332 (25) |
+| of the hourly strategy's trades where the allocation moved > 1 USD more than the recorded quantity: flips (long ↔ short) | **356 of 403** | 0 of 11 |
+| the part not in the recorded quantity | **251,770 of 2,281,494 USD traded (11 %)** | 12 of 1,231,227 USD |
+Example (a flip): allocation +2.01 → −0.29: the units moved 4.42, the record's `debug_execute_portfolio_rebalance.quantity`
+holds 0.56 (`trade_type` SHORT, the opening leg only).
+**Reading: none of (a), (b), (c).** The account is right: its target is the sum of scale × the instances' units, its
+order is target − position within a step, and its costs are what it traded. The gap is **the check's own arithmetic**:
+on a flip the engine closes and opens, and the record's trade columns keep one leg; P3 adds back the records' cost from
+those columns, so it misses the closing leg's cost (about 11 % of the hourly strategy's notional here), while the
+records' value does include it (after costs the account and the records agree: +0.11 %). **It does not depend on
+reading the other coins:** any strategy that flips between long and short gets it, daily or hourly; the fixture
+reading the other coins flips often (sizing up to ±2 and a regime switch), the own-price variant of the same turnover
+did not flip, v8's strategies rarely do. **For the operator:** the market layer's live path is not at fault; P3's
+cost add-back should take a flip's two legs (the record's allocation change × value / close, not the logged
+quantity), a fix to `live/proof/portfolio_proof.py` for its approval; stage 7's mock step then to be read again.
