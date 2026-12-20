@@ -54,23 +54,112 @@ def shared_days_correlation(a, b, regimes):
     return len(j), (abs(j.corr().iloc[0, 1]) if len(j) > 2 else np.nan)
 
 
-def related_on(rows, records="", data=None):
-    """Rule 4: whether two books are the same bet, on the days of the boxes they share, on a record (each book read
-    once): at least MIN_DAYS such days in common and a correlation in size at or above RELATED."""
-    seen = {}
+def correlation_on(rows, records="", data=None):
+    """Rule 4's measure on a record (each book read once, each pair once): corr(a, b, regimes) = (the days both have
+    on the days of `regimes`, the correlation in size on them; (0, nan) when a book has no record)."""
+    seen, pairs = {}, {}
 
     def of(k):
         if k not in seen:
             seen[k] = coin_day_regimes(rows[k], records, data)
         return seen[k]
 
+    def corr(a, b, regimes):
+        key = (min(a, b), max(a, b), frozenset(regimes))
+        if key not in pairs:
+            fa, fb = of(a), of(b)
+            pairs[key] = (0, np.nan) if fa is None or fb is None else shared_days_correlation(fa, fb, regimes)
+        return pairs[key]
+    return corr
+
+
+def related_on(rows, records="", data=None, corr=None):
+    """Rule 4: whether two books are the same bet (common/distinct_bets.md), on the days of the boxes they share, on a
+    record: at least MIN_DAYS such days in common and a correlation in size at or above RELATED. `corr`: a
+    correlation_on already made (the same pairs read once)."""
+    corr = correlation_on(rows, records, data) if corr is None else corr
+
     def related(a, b, regimes):
-        fa, fb = of(a), of(b)
-        if fa is None or fb is None:
-            return False
-        n, c = shared_days_correlation(fa, fb, regimes)
-        return n >= MIN_DAYS and c >= RELATED
+        n, c = corr(a, b, regimes)
+        return bool(n >= MIN_DAYS and c >= RELATED)
+    related.corr = corr
     return related
+
+
+def same_bet_graph(keys, boxes, corr):
+    """Between the books `keys` (in that order): C, the correlation in size of each pair compared (a box shared, at
+    least MIN_DAYS days of the shared boxes); R, the pairs that are the same bet (C at or above RELATED); compared."""
+    n = len(keys); C = np.zeros((n, n)); compared = np.zeros((n, n), bool)
+    for i in range(n):
+        for j in range(i + 1, n):
+            shared = set(boxes[keys[i]]) & set(boxes[keys[j]])
+            if shared:
+                m, c = corr(keys[i], keys[j], {p for p, _ in shared})
+                if m >= MIN_DAYS and c == c:
+                    C[i, j] = C[j, i] = c; compared[i, j] = compared[j, i] = True
+    return C, compared & (C >= RELATED - 1e-12), compared
+
+
+def largest_set(keys, C, R, compared, tie="least_together", seed=None, time_limit=900):
+    """Rule 4 of the distinct-bets rule (common/distinct_bets.md, "the largest set"): the largest set of `keys` no two
+    of which are the same bet (R), solved exactly (an integer program, scipy's milp: the maximum independent set); among
+    the sets of that size, the tie-break: "least_together", the lowest sum of C over the held pairs compared (pairs
+    not compared add 0), then the first by key order; "related_strength", the lowest sum of each held book's C with the
+    books it is the same bet as (the night of 2026-12-17's); `seed`: a random second weight (the rule's own tie-breaks,
+    drawn by the judge). Returns (the held keys in `keys` order, solved to optimality)."""
+    from scipy.optimize import milp, LinearConstraint, Bounds
+    from scipy.sparse import lil_matrix
+    n = len(keys)
+    if n == 0:
+        return [], True
+    edges = [(i, j) for i in range(n) for j in range(i + 1, n) if R[i, j]]
+
+    def independent(nv, extra):
+        A = lil_matrix((len(edges) + extra, nv))
+        for r, (i, j) in enumerate(edges):
+            A[r, i] = 1; A[r, j] = 1
+        return A
+    cons = [LinearConstraint(independent(n, 0).tocsr(), -np.inf, 1)] if edges else []
+    if seed is not None or tie == "related_strength":
+        s = np.random.default_rng(seed).random(n) if seed is not None else np.where(R, C, 0).sum(axis=1)
+        eps = 1e-3 / (1 + s.max()) / n
+        res = milp(-(1.0 - eps * s), constraints=cons, integrality=np.ones(n), bounds=Bounds(0, 1), options={"time_limit": time_limit})
+        x = np.round(res.x).astype(int)
+        return [keys[i] for i in range(n) if x[i]], bool(res.status == 0)
+    res = milp(-np.ones(n), constraints=cons, integrality=np.ones(n), bounds=Bounds(0, 1), options={"time_limit": time_limit})
+    size = int(round(-res.fun))
+    pairs = [(i, j) for i in range(n) for j in range(i + 1, n) if compared[i, j] and not R[i, j]]
+    nv, ne = n + len(pairs), len(edges)
+    A = independent(nv, len(pairs) + 1)
+    for r, (i, j) in enumerate(pairs):                      # y_ij >= x_i + x_j - 1: y_ij is 1 when both are held
+        A[ne + r, i] = 1; A[ne + r, j] = 1; A[ne + r, n + r] = -1
+    A[ne + len(pairs), :n] = 1                              # exactly the largest size
+    lo = np.r_[-np.inf * np.ones(ne + len(pairs)), size]; hi = np.r_[np.ones(ne + len(pairs)), size]
+    by_key = np.argsort(np.argsort(np.array(keys, dtype=object)))   # each key's rank by name, not by the order found
+    c = np.r_[1e-9 * by_key, [C[i, j] for i, j in pairs]]          # the sum; then the first by key
+    res2 = milp(c, constraints=[LinearConstraint(A.tocsr(), lo, hi)], integrality=np.r_[np.ones(n), np.zeros(len(pairs))],
+                bounds=Bounds(0, 1), options={"time_limit": time_limit})
+    x = np.round(res2.x[:n]).astype(int)
+    return [keys[i] for i in range(n) if x[i]], bool(res.status == 0 and res2.status == 0)
+
+
+def erc(S):
+    """Equal risk contribution (common/distinct_bets.md, "a share of the portfolio's risk"): the weights, adding up to
+    1, at which every book carries the same share of the variance of the weighted sum, on the covariance S (Spinu's
+    convex form; Maillard, Roncalli and Teiletche 2010)."""
+    from scipy.optimize import minimize
+    n = len(S); b = np.ones(n) / n
+    f = lambda y: 0.5 * y @ S @ y - b @ np.log(y)
+    g = lambda y: S @ y - b / y
+    r = minimize(f, np.ones(n) / np.sqrt(np.diag(S).mean()) / n, jac=g, bounds=[(1e-10, None)] * n, method="L-BFGS-B",
+                 options={"maxiter": 5000, "ftol": 1e-15, "gtol": 1e-12})
+    return r.x / r.x.sum()
+
+
+def erc_weights(keys, alone):
+    """The equal-risk weights of the books `keys`: `alone(keys)`, a frame of each book's daily return on its own (rule
+    6 on it alone: the mean over its coins of the day; 0 on a day it has none), on the days read."""
+    return dict(zip(keys, erc(alone(list(keys)).fillna(0.0).cov().to_numpy()))) if keys else {}
 
 
 def common_step5(r):
@@ -98,12 +187,30 @@ def rule5(boxes):
     return {k: 1 / max(crowd[b] for b in boxes[k]) for k in boxes}, crowd
 
 
-def choose(books, cells, related=None, step5=None):
+PARTS_TODAY = {"admit": "paying", "choose": "brief", "weights": "rule5"}   # today's rules 2, 4, 5
+
+
+def calmar_only(r):
+    """A register book step 5 confirmed whose step 6 check, on its own run, failed on the Calmar alone (its result
+    file, `06_profitability/<run>/checks/<id>/result.json`); False without one."""
+    f = STEPS / "06_profitability" / r["run"] / "checks" / r["id"] / "result.json"
+    if r.get("kind") != "confirmed" or not f.exists():
+        return False
+    return sorted(m["measure"] for m in json.loads(f.read_text()).get("measures", []) if not m.get("passed")) == ["calmar_min"]
+
+
+def choose(books, cells, related=None, step5=None, parts=None, alone=None):
     """Rules 2, 4 and 5: admitted (paying, step 5 confirmed on its common record, not shown to lose in any box it is
     placed in: t > LOSING_T), unrelated where they share a box (on the days of the boxes they share), weights 1 / n. `related(a, b, regimes)`
     tells whether two books are the same bet on the days of `regimes` (default: on their research records; update.py
     passes their common records'). `step5(row)`: step 5's answer on the common record (default: common_step5). Rule 3
-    (one per family) was dropped (the operator, 2026-12-01; the card's decisions)."""
+    (one per family) was dropped (the operator, 2026-12-01; the card's decisions).
+    `parts` (default PARTS_TODAY, today's rules), each part switchable (the card, "The rules, by version"):
+    `admit` "paying" or "paying_or_calmar_only" (also a confirmed book whose step 6 failed on the Calmar alone);
+    `choose` "brief" (brief order) or "largest" (the largest set of distinct bets, common/distinct_bets.md; needs
+    `related.corr`); `weights` "rule5" or "erc" (equal risk contribution; needs `alone`, each book's daily return on its
+    own)."""
+    parts = {**PARTS_TODAY, **(parts or {})}
     rows = {r["key"]: r for r in books}
     related = related_on(rows) if related is None else related
     step5 = common_step5 if step5 is None else step5
@@ -114,7 +221,7 @@ def choose(books, cells, related=None, step5=None):
         include_groups=False).to_dict()
     log, adm = [], []
     for k in rows:
-        if rows[k]["kind"] != "paying":
+        if rows[k]["kind"] != "paying" and not (parts["admit"] == "paying_or_calmar_only" and calmar_only(rows[k])):
             continue
         if k not in boxes:
             log.append(f"not admitted (no box): {k}")
@@ -125,14 +232,29 @@ def choose(books, cells, related=None, step5=None):
         else:
             adm.append(k)
     chosen = []
-    for k in sorted(adm, key=lambda k: (rows[k].get("made_utc", ""), k)):      # brief order; a tie by key
-        clash = next((o for o in chosen if (shared := set(boxes[o]) & set(boxes[k]))
-                      and related(o, k, {p for p, _ in shared})), None)
-        if clash:
-            log.append(f"related to {clash} in a shared box: {k}")
-        else:
-            chosen.append(k)
+    adm = sorted(adm, key=lambda k: (rows[k].get("made_utc", ""), k))         # brief order; a tie by key
+    if parts["choose"] == "largest":
+        C, R, compared = same_bet_graph(adm, boxes, related.corr)
+        held, optimal = largest_set(adm, C, R, compared)
+        if not optimal:
+            log.append("the largest set: not solved to optimality within the time limit")
+        for k in adm:
+            if k in held:
+                chosen.append(k)
+            else:
+                log.append(f"the same bet as {next(adm[j] for j in np.flatnonzero(R[adm.index(k)]) if adm[j] in held)}, "
+                           f"left out of the largest set: {k}")
+    else:
+        for k in adm:
+            clash = next((o for o in chosen if (shared := set(boxes[o]) & set(boxes[k]))
+                          and related(o, k, {p for p, _ in shared})), None)
+            if clash:
+                log.append(f"related to {clash} in a shared box: {k}")
+            else:
+                chosen.append(k)
     weights, crowd = rule5({k: boxes[k] for k in chosen})
+    if parts["weights"] == "erc":
+        weights = erc_weights(chosen, alone)
     return weights, {k: boxes[k] for k in chosen}, crowd, log
 
 

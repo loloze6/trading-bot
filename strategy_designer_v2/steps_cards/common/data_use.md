@@ -30,14 +30,15 @@ coins were picked for their long history; the new years were looked at when port
 
 **1.1 The universe:** every coin that trades against USD on Kraken with at least 3 years of daily data and a median
 daily traded value of at least 100,000 USD over the last 12 months, listed with its category in `common/coins.md`
-(the rules, the categories and the final draw of 2026-11-26; fixed until the next final draw). On 2026-11-26: 32
-coins; final group XLM, SOL, DASH, UNI, LINK, FET, SHIB; portfolio group the other 25. The 39 coins with files (19 earlier, 20 fetched on 2026-11-26, `runs/DATA_COINS_RUN.md`) and their
+(the rules, the categories and the final draws; fixed until the next final draw). On 2026-11-26: 32
+coins; final group XLM, SOL, DASH, UNI, LINK, FET, SHIB; portfolio group the other 25. **On 2026-12-18 (the second
+draw, after v8's final test): 39 coins; final group ICP, CVX, QNT, MANA; portfolio group the other 35.** The 39 coins with files (19 earlier, 20 fetched on 2026-11-26, `runs/DATA_COINS_RUN.md`) and their
 categories are listed there.
 
 **1.2 Three groups, with three roles:**
 | Group | Role | How it is chosen | When it changes |
 |---|---|---|---|
-| **Final** | the one confirmation before live | one coin per category, drawn at random among the category's coins with at least 4 years of data; the seed is written in `common/coins.md` | only after it has been used (rule 6): a new draw, the used coins join the portfolio group |
+| **Final** | the one confirmation before live | one coin per category, drawn at random among the category's coins that are in no group yet (no research step and no final test has read them) and have at least 4 years of data; the seed is written in `common/coins.md` before the draw | only after it has been used (rule 6): a new draw, the used coins join the portfolio group |
 | **Portfolio** | every candidate's common record; building and adjusting the portfolio | every coin not in the final group | when the final group changes |
 | **Research, for one run** | finding and checking strategies | 12 coins drawn at random among the **drawable** coins of the portfolio group (1.3): one in each category that has a drawable coin, the rest among all the remaining drawable coins; the seed is the run's name | at the start of every run, written in the run's `data_use.json`; a run already started keeps its coins |
 
@@ -120,6 +121,22 @@ is used when all of these hold; otherwise it is **left out**, with its reason, b
   rule asks twice for every coin, as the engine does for a coin whose file is recorded from a date. One rule for
   every coin: about 3 windows a coin (a year) are left out that the engine would have run (`runs/BUILD_A12.md`).
 - **The engine's own reasons stay** ("not run", with the reason) for anything else it refuses.
+
+**Corrected data (session E, 2026-12-18; the night of 2026-12-17's gap 2).** A window's data is **corrected** when the
+rows its test read are no longer the rows the file holds over the same span: each window of a step 4 record keeps the
+span it loaded (its first and last bar, the warm-up included) and the bot's own digest of those rows
+(`manifest.json`, `data_sha256`: timestamp, open, high, low, close, volume); today's file over that span gives another
+digest. Rows added after the span (the data extended) are not a correction. Measured on 400 windows drawn at random
+from every run's records (daily, hourly, four-hour): all 400 digests are reproduced from today's files.
+- **The rule:** an idea tested in a run whose record read corrected data is **tested again, once, from step 4**: the
+  loop checks its run's tested ideas at its start (`common/corrections.py`, `corrections.json`); `select_next` counts a
+  listed idea as a candidate again; `run_idea` sets its step 4 record, step 5 verdict, step 6 check and judge's answer
+  aside (`<step>/<run>/superseded/<id>__<record>/`) and runs steps 4 to 6 on today's data; the next check no longer
+  lists it (its record is a new one).
+- **Not covered:** a feed's values (the digest is of the bars only; a feed's change is a change of what the data gives a
+  component, `data_available.md`, and is not yet in the records); step 7's analyses of the old record (its lines are
+  not called again: their ideas are written); step 9's common records and the final test's records (the same check
+  applies to them; not wired).
 
 **Why this cannot leak:** no rule changes how a bar is read (the count reads each coin's dates only, and the plan's config for its warm-up, before any bar); a day's decision uses data up to that day's close only.
 

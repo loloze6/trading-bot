@@ -1,7 +1,7 @@
 """combine, step 12 of common/data_use.md (card: ../card.md, "The final test"): a ready version's strategies,
 unchanged, on the final coins, once; a report; the operator decides go or no-go.
 
-  python3 orchestration/combine/helper/final_test.py VERSION --python VENV_PYTHON
+  python3 orchestration/combine/helper/final_test.py VERSION [VERSION ...] --python VENV_PYTHON
 
 Refuses, before anything is written, unless the version is ready (its measures.json, step 11), no final test was made
 for the current final group (`common/coins.py`, FINAL), every strategy is in the register, and every strategy's plan
@@ -264,11 +264,122 @@ def final_test(version, python, run_book=run_book, coin_list=None, data=None):
     return rec
 
 
+def resumable(versions, expected, coin_list=None):
+    """Whether a several-version test of this group may be continued (2026-12-18, after a machine restart stopped one
+    at its first strategy): its record still "started", the same versions in the same order, the same expected
+    outcomes, and no result written in it. The same fixed run, continued; nothing read from it can have chosen it."""
+    if not mark(coin_list).exists():
+        return False
+    r = json.loads(mark(coin_list).read_text())
+    return (r.get("status") == "started" and r.get("versions") == list(versions) and r.get("expected_outcomes") == expected
+            and not any("result" in v for v in r.get("by_version", {}).values()))
+
+
+def final_test_versions(versions, python, run_book=run_book, coin_list=None, data=None, expected=None, resume=False):
+    """Step 12 for several versions named before the run, once for the group (2026-12-18; the operator, 2026-12-17,
+    on comparing today's rules and the new rule: "Still ok to test it also on new draw as well"): one record for the
+    group, written before any run, listing every version (`versions`) and each one's strategies, weights and plans;
+    each strategy run once on the final coins (a strategy two versions hold has one record); then, per version, the
+    same measures, report and analysis as a single version's (`final_tests/<group>/<version>/`), its measures.json and
+    its INDEX line. The group is used by the call, as by a single version's: no version can be added after."""
+    if resume and not resumable(versions, expected, coin_list):
+        sys.exit("final test refused: --resume needs this group's record still started, with the same versions, the "
+                 "same expected outcomes and no result")
+    for v in versions:
+        why = refusal(v, coin_list)
+        if why and not (resume and why.startswith("a final test was already made")):
+            sys.exit(f"final test refused: {why}")
+    if len(set(versions)) != len(versions):
+        sys.exit("final test refused: a version named twice")
+    g = group(coin_list)
+    rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
+    per, found_all = {}, {}
+    for v in versions:
+        folder = cb.FUNC / "portfolios" / v
+        port = json.loads((folder / "portfolio.json").read_text())
+        found, _ = plans(v); found_all.update(found)
+        per[v] = {"version_commit": port.get("commit"), "rule_set": port.get("rule_set", "today"),
+                  "books": {b["key"]: b["weight"] for b in port["books"]},
+                  "step 11 on the portfolio coins": json.loads((folder / "measures.json").read_text()).get("portfolio_coins")}
+    rec = {"group": g, "coins": list(coin_list or coins.FINAL), "versions": list(versions), "commit": sha,
+           "started_utc": cb.utc_now(), "status": "started", "by_version": per,
+           "plans": {k: {"plan": str(Path(p).relative_to(cb.STEPS)), "measure": str(Path(me).relative_to(cb.STEPS)),
+                         **({"found_in": hits} if hits else {})} for k, (p, me, hits) in found_all.items()},
+           "measures_expected": {"what": f"each version's daily Sharpe after costs on the final coins, against {up.HOLDING}; "
+                                         "step 6's checks on each portfolio; each portfolio's analysis (parts 1 to 4)",
+                                 "days": "the windows of research_2016.json past each coin's first 90 days (as step 9)",
+                                 "workflow_bar": BAR + "; information, the operator decides"},
+           "expected_outcomes": expected,
+           "decision": {"go_or_no_go": None, "version": None, "by": None, "date": None, "why": None}}
+    MARKS.mkdir(parents=True, exist_ok=True)
+    if resume:                                                            # the record as written first, continued
+        first = json.loads(mark(coin_list).read_text())
+        if {v: first["by_version"][v]["books"] for v in versions} != {v: per[v]["books"] for v in versions}:
+            sys.exit("final test refused: --resume, but a version's strategies or weights changed since the record")
+        rec = {**first, "resumed_utc": first.get("resumed_utc", []) + [cb.utc_now()]}
+        per = rec["by_version"]
+    cb.write_atomic(mark(coin_list), json.dumps(rec, indent=1))           # before any run: the group is used from here
+    keys = sorted({k for v in versions for k in per[v]["books"]})
+    def finished(k):                     # resumed: a strategy whose chart file was written ran to its end (the chart
+        chart = up.record_dir(rows[k], g) / "chart_bars.csv.gz"     # files are made after every coin)
+        return sorted(pd.read_csv(chart).coin.unique()) if resume and chart.exists() else None
+    ran = {k: (f if (f := finished(k)) is not None else run_book(rows[k], found_all[k][0], python, coin_list)) for k in keys}
+    idx = up.PORTFOLIOS / "INDEX.md"
+    for v in versions:
+        folder = cb.FUNC / "portfolios" / v
+        measures = json.loads((folder / "measures.json").read_text())
+        weights = per[v]["books"]
+        bars = any(ran[k] for k in weights)
+        m = up.measure(weights, rows, g, data) if bars else {"this version": None, up.HOLDING: None}
+        met = bar_met(m)
+        m.pop("ready", None); m.pop("above_0", None)
+        out = MARKS / g / v
+        an = ap.analyse(v, steps=cb.STEPS, out_dir=out / "analysis", records=g) if bars else None
+        one = {"group": g, "coins": rec["coins"], "version": v, "books": weights, "decision": rec["decision"],
+               "coins_with_bars": {k: ran[k] for k in weights}, "result": m,
+               "workflow_bar": {"rule": BAR, "met": met, "decides": "nothing: information"},
+               "report": {"final_coins": portfolio_checks(weights, rows, g, data) if bars else None,
+                          "portfolio_coins": portfolio_checks(weights, rows, up.COMMON, data),
+                          "analysis": str((out / "analysis").relative_to(cb.STEPS)) if an else None,
+                          "text": str((out / "report.md").relative_to(cb.STEPS))}}
+        out.mkdir(parents=True, exist_ok=True)
+        cb.write_atomic(out / "report.md", report_text(one, an))
+        per[v].update({k: one[k] for k in ("coins_with_bars", "result", "workflow_bar", "report")})
+        measures["final_test"] = {"record": str(mark(coin_list).relative_to(cb.STEPS)), "says": DECIDES,
+                                  "tested_with": [x for x in versions if x != v], "workflow_bar_met": met, **m}
+        cb.write_atomic(folder / "measures.json", json.dumps(measures, indent=1))
+        vv = m["this version"]
+        said = (f"Sharpe {vv['sharpe']} (holding {m[up.HOLDING]['sharpe']}); the workflow's bar "
+                f"{'met' if met else 'not met'}; the operator decides" if vv else "no bars on the final coins; the operator decides")
+        lines = [l.rsplit("|", 2)[0] + f"| {g}: {said} |" if l.startswith(f"| {v} |") else l for l in idx.read_text().splitlines()]
+        cb.write_atomic(idx, "\n".join(lines) + "\n")
+    rec.update({"status": "done", "finished_utc": cb.utc_now(), "says": DECIDES,
+                "after": "step 13: the final group is redrawn (common/coins.md, a new seed) by the operator or on the "
+                         "operator's go; the research does not restart by itself"})
+    cb.write_atomic(mark(coin_list), json.dumps(rec, indent=1, default=float))
+    return rec
+
+
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("version")
+    a.add_argument("version", nargs="+", help="one version, or several named before the run (one test of the group)")
     a.add_argument("--python", required=True, help="a venv with trading-bot/requirements.txt (step 4)")
+    a.add_argument("--expected", type=Path, help="with several versions: the expected outcomes (a text file), written "
+                   "in the group's record before the first run")
+    a.add_argument("--resume", action="store_true", help="continue this group's several-version test stopped before any "
+                   "result (same versions, same expected outcomes)")
     args = a.parse_args()
+    if len(args.version) > 1:
+        if not args.expected:
+            sys.exit("final test refused: several versions need their expected outcomes (--expected FILE), written before the first run")
+        rec = final_test_versions(args.version, args.python, expected=args.expected.read_text(), resume=args.resume)
+        for v in args.version:
+            b = rec["by_version"][v]
+            print(f"final test of {v} on {rec['group']}: {DECIDES} (the workflow's bar "
+                  f"{'met' if b['workflow_bar']['met'] else 'not met'}; report {b['report']['text']})")
+        return
+    args.version = args.version[0]
     rec = final_test(args.version, args.python)
     print(f"final test of {args.version} on {rec['group']}: {DECIDES} (the workflow's bar "
           f"{'met' if rec['workflow_bar']['met'] else 'not met'}; report {rec['report']['text']})")

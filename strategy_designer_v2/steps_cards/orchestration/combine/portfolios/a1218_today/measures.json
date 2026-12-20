@@ -1,0 +1,141 @@
+{
+ "portfolio_coins": {
+  "this version": {
+   "days": 3864,
+   "sharpe": 1.939,
+   "yearly": 0.206,
+   "worst_fall": 0.086,
+   "calmar": 2.395,
+   "at_worst_fall_20pct": {
+    "scale": 2.425,
+    "yearly": 0.5484
+   },
+   "overlap_share": 0.0011,
+   "coins": [
+    "AAVEUSD",
+    "ADAUSD",
+    "ALGOUSD",
+    "ATOMUSD",
+    "AVAXUSD",
+    "BCHUSD",
+    "BTCUSD",
+    "CRVUSD",
+    "DOGEUSD",
+    "DOTUSD",
+    "ETHUSD",
+    "FILUSD",
+    "GRTUSD",
+    "INJUSD",
+    "LDOUSD",
+    "LTCUSD",
+    "NEARUSD",
+    "ONDOUSD",
+    "PEPEUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "XMRUSD",
+    "XRPUSD",
+    "ZECUSD"
+   ],
+   "years": "2016-2026"
+  },
+  "holding the same coins, equal weight, the same days": {
+   "days": 3864,
+   "sharpe": 1.064,
+   "yearly": 0.7091,
+   "worst_fall": 0.9173,
+   "calmar": 0.773,
+   "read_from": "the coins' daily data files, on the version's coin-days",
+   "coin_days": 56145,
+   "coin_days_without_a_close_to_close": 8
+  }
+ },
+ "ready_rule": "ready when this version's Sharpe after costs is above holding the same coins, equal weight, the same days (common/data_use.md, step 11)",
+ "ready": true,
+ "figures": {
+  "in_sample": {
+   "yearly_at_a_20pct_worst_fall": 0.5484,
+   "sharpe": 1.939,
+   "read_from": "measures.json (as built)",
+   "what": "the version's books and weights, on every window of its records: its admission read step 6 on the years judged"
+  },
+  "honest": {
+   "rule": "today",
+   "2018-2026": {
+    "yearly_at_one_scale": 0.4142,
+    "worst_fall_at_one_scale": 0.2,
+    "sharpe": 1.563,
+    "at_20pct_own_scale": 0.4142,
+    "days": 2898
+   },
+   "2018-21": {
+    "yearly_at_one_scale": 0.7616,
+    "worst_fall_at_one_scale": 0.1599,
+    "sharpe": 2.36,
+    "at_20pct_own_scale": 1.0315,
+    "days": 1208
+   },
+   "2022-25": {
+    "yearly_at_one_scale": 0.2432,
+    "worst_fall_at_one_scale": 0.1845,
+    "sharpe": 1.03,
+    "at_20pct_own_scale": 0.2635,
+    "days": 1449
+   },
+   "2026": {
+    "yearly_at_one_scale": 0.0202,
+    "worst_fall_at_one_scale": 0.1064,
+    "sharpe": 0.204,
+    "at_20pct_own_scale": 0.0154,
+    "days": 241
+   },
+   "universe": 197,
+   "made_before": "2026-12-18T00:01:28Z",
+   "what": "the judge (orchestration/portfolio_rule_judge): the version's rules rebuilt at each window's end on what was known then (step 6 read only on the past), run on the next window, 2018-2026 at one scale"
+  },
+  "uncorrected": [
+   "step 5's verdict on the common record (all 32 windows)",
+   "step 5's verdict on the research record (which books exist)",
+   "the ideas (step 7 explored 2018-2021)",
+   "the rules' own design (chosen after reading these years)"
+  ]
+ },
+ "final_test": {
+  "record": "orchestration/combine/final_tests/final_ICP-CVX-QNT-MANA.json",
+  "says": "result; the operator decides go or no-go",
+  "tested_with": [
+   "a1218_distinct_bets"
+  ],
+  "workflow_bar_met": false,
+  "this version": {
+   "days": 2052,
+   "sharpe": 0.642,
+   "yearly": 0.1208,
+   "worst_fall": 0.2854,
+   "calmar": 0.423,
+   "at_worst_fall_20pct": {
+    "scale": 0.669,
+    "yearly": 0.0832
+   },
+   "overlap_share": 0.0005,
+   "coins": [
+    "CVXUSD",
+    "ICPUSD",
+    "MANAUSD",
+    "QNTUSD"
+   ],
+   "years": "2021-2026"
+  },
+  "holding the same coins, equal weight, the same days": {
+   "days": 2052,
+   "sharpe": 0.688,
+   "yearly": 0.2129,
+   "worst_fall": 0.9624,
+   "calmar": 0.221,
+   "read_from": "the coins' daily data files, on the version's coin-days",
+   "coin_days": 6521,
+   "coin_days_without_a_close_to_close": 0
+  }
+ }
+}

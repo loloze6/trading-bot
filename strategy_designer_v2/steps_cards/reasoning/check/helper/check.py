@@ -37,7 +37,7 @@ OUTSIDE_FROM = pd.Timestamp("2022-01-01")
 def coins_read():
     """The coins the layer may read: the common records' coins, never the final ones."""
     import coins as coin_rules
-    return sorted(set(coin_rules.portfolio_group()) - set(coin_rules.FINAL))
+    return sorted(set(coin_rules.common_record_coins()) - set(coin_rules.FINAL))
 
 
 def market(coins):

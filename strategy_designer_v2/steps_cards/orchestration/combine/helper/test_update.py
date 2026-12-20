@@ -549,3 +549,52 @@ def test_a_version_writes_its_sizing_factors(world):
     assert s["version"] == name and s["measured_on"] == "active days"
     assert set(s) >= {"coin_factor", "default_coin_factor", "correlation_factor", "max_drawdown_factor", "accepted_fall"}
     assert s["max_drawdown_factor"] > 0 and all(v > 0 for v in s["coin_factor"].values())
+
+
+def test_the_final_test_of_several_versions_named_before_uses_the_group_once(world):
+    """2026-12-18: several versions named before the run, one test of the group: one record written first, each
+    strategy run once, each version reported apart; the group then used for any other version."""
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])
+    add_book(world, 3)
+    b, _ = up.update(world["data"])
+    for v in (a, b):
+        assert json.loads((world["func"] / "portfolios" / v / "measures.json").read_text())["ready"] is True
+    seen, ran = [], []
+    run = fake_run_book(world, seen)
+    rec = ft.final_test_versions([a, b], "python3", run_book=lambda r, *x, **k: ran.append(r["key"]) or run(r, *x, **k))
+    assert set(seen) == {"started"} and len(ran) == len(set(ran))           # written first; each strategy once
+    saved = json.loads(ft.mark().read_text())
+    assert saved["status"] == "done" and saved["versions"] == [a, b]
+    keys = {k for v in (a, b) for k in saved["by_version"][v]["books"]}
+    assert set(ran) == keys
+    for v in (a, b):
+        assert saved["by_version"][v]["result"]["this version"]["coins"] == COINS
+        assert (world["func"] / "final_tests" / ft.group() / v / "report.md").exists()
+        m = json.loads((world["func"] / "portfolios" / v / "measures.json").read_text())["final_test"]
+        assert m["tested_with"] == [x for x in (a, b) if x != v]
+    idx = (world["func"] / "portfolios" / "INDEX.md").read_text()
+    assert idx.count(f"| {ft.group()}: ") == 2
+    with pytest.raises(SystemExit, match="already made"):
+        ft.final_test(a, "python3", run_book=fake_run_book(world, []))
+
+
+def test_a_several_version_test_stopped_before_any_result_resumes_only_unchanged(world):
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])
+    add_book(world, 3)
+    b, _ = up.update(world["data"])
+
+    def stop(*x, **k):
+        raise KeyboardInterrupt
+    with pytest.raises(KeyboardInterrupt):
+        ft.final_test_versions([a, b], "python3", run_book=stop, expected="E")
+    with pytest.raises(SystemExit, match="already made"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E")
+    with pytest.raises(SystemExit, match="--resume needs"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="other", resume=True)
+    rec = ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)
+    saved = json.loads(ft.mark().read_text())
+    assert saved["status"] == "done" and len(saved["resumed_utc"]) == 1 and "result" in saved["by_version"][a]
+    with pytest.raises(SystemExit, match="--resume needs"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)

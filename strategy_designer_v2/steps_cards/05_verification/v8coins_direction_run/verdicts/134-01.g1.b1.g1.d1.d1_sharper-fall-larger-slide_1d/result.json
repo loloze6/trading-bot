@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual 20-bar move of signal cases (vs coin's normal 20-bar drift)",
+    "value": 0.059988826664808675,
+    "statistic": {
+      "name": "t of the mean, cases of one day grouped",
+      "value": 1.9999843104168742
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "sharper-minus-milder short-side unusual move (median split of |fall_size|)",
+    "value": -0.01813423821313813,
+    "passed": false
+  },
+  "counts": {
+    "cases": 81,
+    "distinct days": 45
+  },
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule.",
+  "reading": "Situation computed from the recorded fall_size raw value (recomputed from closes when missing) and the 2-bar close return, bars where it cannot be computed left out of the agreement; a case is the first short bet (forecast rise of >= 2 points on the short side) in falling calm per coin per 20-bar grid cell of its window, cases without a 20-bar forward close in the window dropped; the day-clustered t sums deviations per UTC day with a D/(D-1) correction; the sharper half is |fall_size| strictly above the median, the rest milder.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.000 (not below 1), 81 cases (30 needed)",
+    "t_in_idea_direction": 1.9999843104168742,
+    "cases": 81
+  }
+}

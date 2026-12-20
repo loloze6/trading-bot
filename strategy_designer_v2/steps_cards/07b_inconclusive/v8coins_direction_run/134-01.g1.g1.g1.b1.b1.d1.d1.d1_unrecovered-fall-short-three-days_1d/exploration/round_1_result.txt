@@ -1,0 +1,79 @@
+## falling calm unrecovered, by horizon
+        n      mean     t_day  days
+u1   18.0  0.033387  2.691994  13.0
+u3   18.0  0.064103  2.874574  13.0
+u5   16.0  0.096315  3.605383  12.0
+u10  15.0  0.115724  3.074067  11.0
+
+## falling calm recovered, by horizon
+        n      mean     t_day  days
+u1   19.0 -0.001926 -0.207071  13.0
+u3   18.0 -0.009114 -0.907078  13.0
+u5   18.0  0.008580  1.234297  13.0
+u10  18.0  0.003349  0.244944  13.0
+
+## unrec by slide tercile u3
+           n      mean     t_day  days     slide
+slide_q                                         
+deep     6.0  0.007886  0.251224   4.0 -1.554908
+mid      6.0  0.098514  2.798754   5.0 -0.950568
+shallow  6.0  0.085908  4.275667   5.0 -0.393620
+
+## unrec by slide tercile u10
+           n      mean     t_day  days
+slide_q                               
+deep     6.0  0.107724  3.782843   4.0
+mid      6.0  0.120080  2.212516   5.0
+shallow  6.0  0.097884  2.042464   5.0
+
+## unrec by fall tercile u3
+            n      mean     t_day  days     fallz
+fall_q                                           
+sharpest  6.0  0.119332  3.671082   4.0 -3.151964
+mid       6.0  0.045749  7.916649   6.0 -2.415561
+least     6.0  0.027228  0.632228   5.0 -2.146550
+
+## unrec by coin u3
+           n      mean     t_day  days
+coin                                  
+DOGEUSD  1.0  0.048160       NaN   1.0
+LTCUSD   7.0  0.088962  3.953231   7.0
+XMRUSD   8.0  0.052166  1.510991   8.0
+XRPUSD   2.0  0.032815       NaN   2.0
+
+## unrec by year u3
+         n      mean     t_day  days
+year                                
+2018  11.0  0.068829  2.052654   8.0
+2019   6.0  0.058096  2.379964   4.0
+2021   1.0  0.048160       NaN   1.0
+
+## unrec all regimes by regime u3
+                    n      mean     t_day  days
+reg                                            
+choppy agitated   2.0 -0.064671       NaN   2.0
+choppy calm       4.0 -0.008614 -0.282514   3.0
+choppy unknown    4.0  0.165496  2.213512   3.0
+falling calm     18.0  0.064103  2.874574  13.0
+falling unknown   2.0 -0.015507       NaN   2.0
+rising agitated   3.0  0.019337  0.500922   3.0
+rising calm       6.0  0.011109  0.429026   6.0
+rising unknown    1.0 -0.079976       NaN   1.0
+
+## corr slide vs u3 (spearman, n)
+0.422, n=18
+
+## corr fallz vs u3 (spearman)
+-0.465
+
+## corr fallz+slide vs u3
+-0.129
+
+## sd3 per coin
+ADAUSD     0.109793
+ALGOUSD    0.115946
+DOGEUSD    0.126191
+LTCUSD     0.103139
+TRXUSD     0.077241
+XMRUSD     0.080774
+XRPUSD     0.110380

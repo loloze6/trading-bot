@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess short 20-bar return per case",
+    "value": 0.04644815111607078,
+    "statistic": {
+      "name": "t of the mean, cases of a day summed",
+      "value": 2.0344940979850668
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (cases of a day summed); reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 20-bar return on fall depth (raw usual moves) (slope=0.070409)",
+    "value": 1.8754226778237213,
+    "passed": false
+  },
+  "counts": {
+    "cases": 122,
+    "distinct days": 68
+  },
+  "decided_by": "Inconclusive: the main measure meets the confirm rule but the slope's |t| < 2.",
+  "reading": "A case is the first short bet (forecast at least 2 points deeper than its lowest short level since the last bet) in each 20-bar grid cell counted from each window's first row, kept only if close[t+20] is in the same window, with no extra regime filter; the main t sums deviations per UTC day; the slope is ordinary OLS of the un-negated excess return on the recorded raw value (recomputed from prices if missing), a positive slope meaning a deeper fall gives a lower return; the plan's 30 cases on 30 days minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 171,
+    "in_regime": 171,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.034 (not below 1), 122 cases (30 needed)",
+    "t_in_idea_direction": 2.0344940979850668,
+    "cases": 122
+  }
+}

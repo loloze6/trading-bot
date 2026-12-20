@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-bar excess return on forecast (regime grid cases)",
+    "value": 0.0025904734971091427,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 5.952731572589481
+    },
+    "threshold": "slope > 0 with t >= 2 confirms (with supporting check); slope < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "regime-day book Sharpe minus holding Sharpe, before costs",
+    "value": 0.2949243743186343,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a forecast above 0": 485,
+    "regime grid cases": 1016
+  },
+  "decided_by": "The slope is positive with t >= 2 and the supporting check passes.",
+  "reading": "The regression pools all regime grid cases of all coins (forecast 0 included), the excess is over the coin's mean 5-bar return on the non-overlapping grid of all its windows, regime bars are regime_trend == 'falling' and regime_agitation == 'agitated', the supporting check's book is the position held x the coin's next-close return (before costs) on regime coin-days, and the plan's 100-case minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "falling agitated",
+    "active_bars": 2542,
+    "in_regime": 2542,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -18,6 +18,7 @@ sys.path.insert(0, str(STEPS / "common"))
 from lib import step5_answer, header_fields, write_atomic, utc_now, SERVICE_REFUSED  # noqa: E402  (shared helpers, common/lib.py)
 import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 import target_box  # noqa: E402  (the run's direction, common/direction.md)
+import corrections  # noqa: E402  (corrected data: an idea tested again, common/data_use.md section 3)
 sys.path.insert(0, str(STEPS / "reasoning" / "check" / "helper"))
 import in_run  # noqa: E402  (the judge inside a run: reasoning/check/card.md)
 sys.path.insert(0, str(STEPS / "components" / "helper"))
@@ -41,6 +42,20 @@ def folders(run):
             "plans": STEPS / "03_test_plan" / run / "plans", "backtests": STEPS / "04_backtest" / run / "backtests",
             "verdicts": STEPS / "05_verification" / run / "verdicts", "checks": STEPS / "06_profitability" / run / "checks",
             "table": HERE.parent / run}
+
+
+def set_aside(run, rid, sha, f):
+    """An idea tested on data since corrected (common/data_use.md, section 3, "Corrected data"): its step 4 record, step
+    5 verdict, step 6 check and judge's answer are moved to each step's `<run>/superseded/<rid>__<record sha>/`, so steps
+    4 to 6 run again on today's data; the files set aside stay beside the run's (its record). Returns what was moved."""
+    moved = []
+    for src in (f["backtests"] / rid, f["verdicts"] / rid, f["checks"] / rid, in_run.judge_file(run, rid)):
+        if src.exists():
+            dst = src.parent.parent / "superseded" / f"{rid}__{sha}" / src.name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(src), str(dst))
+            moved.append(str(dst.relative_to(STEPS)))
+    return moved
 
 
 def data_use_version(run):
@@ -282,6 +297,13 @@ def main():
         print(f"{rid}: step 3: {outcome}; the run of this idea stops here")
         return
 
+    # Corrected data (common/data_use.md, section 3): an idea whose record read rows the files no longer hold
+    # (common/corrections.py, listed by the loop's check) is tested again from step 4; its old files are set aside
+    again = corrections.to_test_again(args.run).get(idea_id)
+    if again == rid:
+        moved = set_aside(args.run, rid, corrections.record_sha(f["backtests"] / rid), f)
+        j.not_called("retest", "its record read corrected data (corrections.json): set aside " + ", ".join(moved))
+        row["retest"] = "corrected data"
     # Step 4: the backtest (it skips a record it already holds). The one place that decides a run's backtest data: a
     # run in the new data use (its data_use.json, common/data_use.md) runs every plan on its research coins and windows
     record = f["backtests"] / rid

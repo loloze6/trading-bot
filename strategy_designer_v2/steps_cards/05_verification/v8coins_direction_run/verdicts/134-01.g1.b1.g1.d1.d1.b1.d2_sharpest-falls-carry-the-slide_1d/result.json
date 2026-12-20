@@ -1,0 +1,43 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "decline per unit of sharpness, sharper half minus milder half",
+    "value": -0.015570553642742551,
+    "statistic": {
+      "name": "Welch t",
+      "value": -0.875757681708409
+    },
+    "threshold": "confirm at t >= 2 (with supporting check), reject at t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean drift-removed 20-bar decline over all cases, t with same-day cases summed",
+    "value": 0.059988826664808675,
+    "passed": false,
+    "t": 1.999984310416874
+  },
+  "counts": {
+    "cases": 81,
+    "cases at or above median sharpness": 41,
+    "cases below median sharpness": 40,
+    "days of cases": 45
+  },
+  "decided_by": "The result lies between the confirm and reject rules. No effect (common/verdicts.md): t in the idea's direction -0.876 (below 1), 40 cases (30 needed).",
+  "reading": "A case is the first short bet (forecast rise of at least 2 points on the short side) in each coin-window 20-bar grid cell, with its 20-bar return from the bet bar's close inside the window; sharpness uses the recorded raw `sharp` (recomputed from prices where missing); the halves split at the median sharpness (at or above = sharper); the supporting t clusters cases by calendar day; active bars whose situation cannot be computed inside the window are left out of the check.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.876 (below 1), 40 cases (30 needed)",
+    "t_in_idea_direction": -0.875757681708409,
+    "cases": 40
+  }
+}

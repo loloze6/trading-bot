@@ -146,3 +146,32 @@ def test_outside_a_repo_the_value_degrades_to_unknown(tmp_path, monkeypatch):
 
     monkeypatch.chdir(plain)
     assert _get_git_sha() == "unknown"
+
+
+# ---------------------------------------------------------------------------
+# run_git_sha (2026-12-18): the engine's manifests read the mark once per process and working directory
+# ---------------------------------------------------------------------------
+
+def test_the_run_mark_is_read_once_per_process_and_is_the_first_reading(repo, monkeypatch):
+    """A clean tree: the run's mark is the bare sha; a tracked file edited afterwards in the same process does not
+    change the run's mark (the code that ran was loaded when the process started), while _get_git_sha() still sees
+    it at call time."""
+    import reporting.run_artifact as ra
+    path, head = repo
+    monkeypatch.setattr(ra, "_RUN_GIT_SHA", {})
+    calls = []
+    real = ra._get_git_sha
+    monkeypatch.setattr(ra, "_get_git_sha", lambda: calls.append(1) or real())
+    assert ra.run_git_sha() == head and ra.run_git_sha() == head
+    assert len(calls) == 1                                   # git read once
+    (path / "tracked.txt").write_text("edited\n")
+    assert ra.run_git_sha() == head                          # the process's mark
+    assert real() == f"{head}-dirty"                         # the call-time reading still sees the edit
+
+
+def test_the_run_mark_of_a_tree_already_dirty_is_dirty(repo, monkeypatch):
+    import reporting.run_artifact as ra
+    path, head = repo
+    monkeypatch.setattr(ra, "_RUN_GIT_SHA", {})
+    (path / "tracked.txt").write_text("edited\n")
+    assert ra.run_git_sha() == f"{head}-dirty"

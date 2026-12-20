@@ -1,1 +1,5 @@
+103-02.d1.e1.d1_wide-day-with-strong-momentum_1d: profitable enough [Sharpe 1.199; Sharpe minus holding's Sharpe 0.4206; Calmar 1.235]
+103-02.d1.e1_wide-day-three-day-rise_1d: not profitable enough [Sharpe 0.8655; Sharpe minus holding's Sharpe 0.08719; Calmar 0.6838]
 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d: profitable enough [Sharpe 1.299; Sharpe minus holding's Sharpe 0.4658; Calmar 1.232]
+103-02_range-over-return-swing-rise_1d: not profitable enough [Sharpe 0.827; Sharpe minus holding's Sharpe 0.04876; Calmar 0.6162]
+104-02_three-day-range-over-swing-rise_1d: profitable enough [Sharpe 0.9156; Sharpe minus holding's Sharpe 0.1373; Calmar 0.7654]

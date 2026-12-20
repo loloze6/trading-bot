@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side drift-adjusted 10-bar return per case",
+    "value": 0.042075409300776,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 2.316848568494972
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases; reject: mean < 0 with t <= -2 over >= 30 cases"
+  },
+  "supporting_check": {
+    "name": "deeper-half minus shallower-half mean (split at median |forecast|)",
+    "value": 0.010853664063421642,
+    "passed": true
+  },
+  "counts": {
+    "cases": 94,
+    "days": 50
+  },
+  "decided_by": "The main mean is above 0 with t >= 2 over at least 30 cases and the deeper half beats the shallower half.",
+  "reading": "The situation is rebuilt from closes inside each window as the 1-bar return of bar t-2 over the 20-bar standard deviation (ddof 1) of daily returns ending at t-2, at or below -2, with the short side expected, and active bars too early in a window to compute it are left out of the agreement; cases are bars with forecast < 0, one per non-overlapping 10-bar grid cell of each window (the first such bar in the cell), the drift is the mean of each coin's non-overlapping 10-bar returns over all its windows, the t clusters cases by UTC day, and the halves split at the median of |forecast| as above the median versus at or below it (above-or-equal versus below if a half is empty).",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (77 cases, 38 days)",
+    "main": 0.023790279121378443,
+    "statistic": 1.1868100417921743,
+    "counts": {
+      "cases": 77,
+      "days": 38
+    }
+  }
+}

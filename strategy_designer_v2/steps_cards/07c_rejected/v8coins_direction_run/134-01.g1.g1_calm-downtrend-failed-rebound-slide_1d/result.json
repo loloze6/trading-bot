@@ -1,0 +1,40 @@
+{
+  "line": "7.c",
+  "backtest": "134-01.g1.g1_calm-downtrend-failed-rebound-slide_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.461796,
+  "findings": {
+    "F1": "In the explore half, the tested situation does carry the graded effect when the slide is read raw: the 2-day return from the fall day's close in 20-day usual daily moves gives a slope of +4.82 % of 10-day excess return per usual move (t 3.30, 27 cases on 20 days; +5.25 %, t 3.42 with the slide clipped at \u00b13; at 20 days +5.98 %, t 2.29, 24 cases), the idea's direction.",
+    "F2": "The plan graded on a different value: the slide standardised against its own past 60 values, which is the recorded `last_history_value`. That z-score of a rarely active component no longer measures distance below the fall day's close, and on it step 5's slope read t +0.39 on 140 cases. The recorded value could not be read here (its column parsed to no number), so the link stays an inference.",
+    "F3": "The grading is monotone across slide groups after a sharp fall in falling calm. The 10-day excess return is +0.29 % after a bounce (t 0.16, 13 cases), \u22128.43 % for a slide of 0 to \u22121 usual moves (t \u22121.95, 9 cases) and \u221217.29 % for a slide below \u22121 (t \u22122.61, 5 cases). At 5 days the deepest group is already \u22129.97 % (t \u22123.36).",
+    "F4": "Without the sharp fall there is no grading. Over every falling calm bar, the slope of the 10-day excess return on the slide is +0.71 % (t 0.54, 102 cases) and \u22120.21 % at 20 days (t \u22120.10). Two-day slides with no sharp fall still sit lower (\u22123.23 % over 10 days, t \u22121.71, 49 cases), as does falling calm as a whole (\u22126.48 % over 20 days, t \u22122.53, 89 cases). That level is the regime's drift in these windows, not a graded effect.",
+    "F5": "Entering on the fall day itself shows nothing: after a fall of \u22122 to \u22123 usual moves the next 10 days return \u22120.49 % excess (t \u22120.13, 17 cases). The information arrives with the next two days' slide, not with the fall.",
+    "F6": "The effect is thin and concentrated in LTC (\u22128.58 % over 10 days, t \u22122.05, 9 cases) and XMR (\u22124.29 %, t \u22121.08, 12 cases). It sits mostly in 2018\u20132019 and windows w3, w8, w9 and w12, where falling calm lost 8 % to 20 % over 20 days; w14 went the other way (+18.7 %, t 2.74). The book's own short bets earned \u221212.05 % excess per case over 10 days (t \u22122.33, 14 cases).",
+    "F7": "Outside falling calm, a sharp fall followed by two days shows no 10-day effect: rising agitated +9.21 % (t 1.47), choppy calm \u22122.49 % (t \u22120.59), rising calm \u22120.60 % (t \u22120.18). This is consistent with the brief's calm, downtrend reading."
+  },
+  "ideas": [
+    {
+      "idea": "In a falling, calm market, after a one-day fall that is sharp against the coin's usual daily move over the past twenty days, the further the coin's close two days later sits below the fall day's close, counted in those same usual daily moves (from a strong rebound down to a further slide), the larger its fall over the next ten days.",
+      "consequence": "After a sharp fall in a calm downtrend, a trader shorts in proportion to how many usual daily moves the coin has slid below the fall day's close two days later, and stays flat after a bounce.",
+      "name": "raw slide after sharp fall",
+      "from": "F1, F2, F3, F4, F5, F7",
+      "side": "short",
+      "regime": "falling calm",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F7"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "134-01.g1.g1.c1_raw-slide-after-sharp-fall"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

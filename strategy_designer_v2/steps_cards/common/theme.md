@@ -45,6 +45,13 @@ topic 47, 1d-12).
 book really earns from). It is not dropped: it becomes a theme of its own, a new brief, so it is tested as a first idea
 of its own theory and is not counted as the old brief's result.
 
+**A run's subject** (the operator's need, next steps A33, "a direction's run spends its money on its direction";
+session E, 2026-12-18): the themes of the briefs the run was started with (`run_brief`'s brief, its box and its need,
+or the starting idea's brief), and every idea on them. **A discovery's brief is off the run's subject**, and so is
+every idea written from it: the run found it, it did not come to test it. A run spends its budget on its subject first
+(`orchestration/select_next/card.md`, "The run's subject first"). In a boxed run, the box's ideas taken from earlier
+runs are in its box: on its subject.
+
 **Why it matters:** on night 6 the four themes were not confirmed (0 of 16 first ideas), and every confirmed book came
 from follow-ups off the theme, 8 of 10 families re-finding what the portfolio already holds (topic 47, 1d-13); the
 themes' answer, "not real here", was never written.

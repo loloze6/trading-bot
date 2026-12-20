@@ -13,14 +13,14 @@ The files, in orchestration/forward_record/<version>/:
 The engine's files of the last update: 04_backtest/<run>/forward_<version>/backtests/<plan id>/ (step 9's runner).
 
 What it depends on, by name: common_record.backtest (the runner) and common_record.commit; step 4's chart_files.py
-and its chart_bars.csv.gz (coin, window, timestamp, close, position, value); common/coins.py portfolio_group() and
+and its chart_bars.csv.gz (coin, window, timestamp, close, position, value); common/coins.py common_record_coins() and
 usable(); trading-bot/backtest/holdout_policy.py (check_windows_before, holdout_start_of, load_policy), called in the
 venv; trading-bot/tools/extend_kraken_daily.py --coins. It reads the portfolio's and holding's returns with its own
 functions (day_returns, portfolio_and_holding), not combine's.
 
 Why this cannot leak: the version is frozen before its first forward day (frozen.json's fingerprints are checked at
 every update); each bar's decision is the engine's, on data up to that bar's close; only days strictly after the start
-day are kept (keep_forward) and append() refuses any other. The coins come from portfolio_group(), which leaves the
+day are kept (keep_forward) and append() refuses any other. The coins come from common_record_coins(), which leaves the
 last test's coins out; this file never names them.
 """
 import argparse, csv, datetime as dt, hashlib, json, math, os, subprocess, sys
@@ -234,7 +234,7 @@ def update(version, python, update_data=False, folder=None, engine_root=None, st
     record outside the repository (a pretended start day, to prove the mechanism on past days) and for the tests; the
     command line has none of them."""
     folder = Path(folder) if folder is not None else FUNC / version
-    coin_list = coin_list or coins.portfolio_group()
+    coin_list = coin_list or coins.common_record_coins()
     made_by = cr.commit()
     frozen_file = folder / "frozen.json"
     if frozen_file.exists():

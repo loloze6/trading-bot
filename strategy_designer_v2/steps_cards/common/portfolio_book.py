@@ -107,7 +107,7 @@ class Book:
         on the common records' coins (from `start` when given), scaled by K, and the weights w of the books held
         (weight above 0). Returns (R, P, w), one column a book held."""
         import coins as coin_rules
-        common = [c + "USD" for c in coin_rules.portfolio_group()]
+        common = [c + "USD" for c in coin_rules.common_record_coins()]
         on = self.R.index.get_level_values("coin").isin(common)
         if start is not None:
             on &= self.R.index.get_level_values("day") >= start
