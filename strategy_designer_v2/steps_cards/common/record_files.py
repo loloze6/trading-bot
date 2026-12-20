@@ -32,10 +32,8 @@ def per_period(record):
     record = Path(record)
     out = []
     for f in record.glob("*/*/*"):
-        coin, folder, name = f.relative_to(record).parts
-        if f.is_file() and ((folder[:1] == "w" and folder[1:].isdigit() and name in WINDOW_FILES)
-                            or (not (folder[:1] == "w" and folder[1:].isdigit()) and name in CALL_FILES)):
-            out.append(PurePosixPath(coin, folder, name))
+        if f.is_file() and f.name in WINDOW_FILES + CALL_FILES:     # in any of a coin's folders (a call's log can sit
+            out.append(PurePosixPath(f.relative_to(record).as_posix()))   # in a window's folder: step 4's fallback)
     return sorted(out)
 
 
@@ -186,3 +184,11 @@ def coins(record):
     record = Path(record)
     loose = {p.name for p in record.iterdir() if p.is_dir()} if record.is_dir() else set()
     return sorted(loose | {PurePosixPath(n).parts[0] for n in _members(record) if len(PurePosixPath(n).parts) > 1})
+
+
+def folders(record, coin):
+    """A coin's folders in the record (its windows `wK` and its calls' folders), loose and packed, sorted."""
+    d = Path(record) / coin
+    loose = {p.name for p in d.iterdir() if p.is_dir()} if d.is_dir() else set()
+    return sorted(loose | {PurePosixPath(n).parts[1] for n in _members(record)
+                           if len(PurePosixPath(n).parts) > 2 and PurePosixPath(n).parts[0] == coin})

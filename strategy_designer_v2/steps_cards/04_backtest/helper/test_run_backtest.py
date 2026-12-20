@@ -10,6 +10,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_backtest as rb  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+import record_files as rf  # noqa: E402  (a record's per-period files, packed by step 4: common/record_files.py)
 
 WINDOWS = [{"label": f"W{i}", "test": {"start": "s", "end": "e"}} for i in (1, 2, 3)]
 
@@ -125,14 +127,14 @@ def test_one_call_per_coin_and_fallback_for_a_coin_whose_call_fails(monkeypatch,
     # BTC: one call; window files per window, the call's files in the call's folder
     for k in (1, 2, 3):
         assert (rec / "BTCUSD" / f"w{k}" / "bars.csv.gz").exists()
-        assert (rec / "BTCUSD" / f"w{k}" / "metrics.json").exists()
-        assert not (rec / "BTCUSD" / f"w{k}" / "engine_log.txt").exists()
-    assert (rec / "BTCUSD" / "fold_A" / "engine_log.txt").read_text() == "log of BTCUSD ['W1', 'W2', 'W3']"
-    assert (rec / "BTCUSD" / "fold_A" / "protocol_summary.json.gz").exists()
+        assert rf.exists(rec, f"BTCUSD/w{k}/metrics.json")
+        assert not rf.exists(rec, f"BTCUSD/w{k}/engine_log.txt")
+    assert rf.read_text(rec, "BTCUSD/fold_A/engine_log.txt") == "log of BTCUSD ['W1', 'W2', 'W3']"
+    assert rf.exists(rec, "BTCUSD/fold_A/protocol_summary.json.gz")
     # ETH: one call per window, as before 2026-11-16; nothing left from the failed coin call
     assert sorted(p.name for p in (rec / "ETHUSD").iterdir()) == ["w1", "w3"]
-    assert (rec / "ETHUSD" / "w1" / "engine_log.txt").read_text() == "log of ETHUSD ['W1']"
-    assert (rec / "ETHUSD" / "w3" / "protocol_summary.json.gz").exists()
+    assert rf.read_text(rec, "ETHUSD/w1/engine_log.txt") == "log of ETHUSD ['W1']"
+    assert rf.exists(rec, "ETHUSD/w3/protocol_summary.json.gz")
 
     run_md = (rec / "run.md").read_text()
     assert "- BTCUSD: 3 of 3 windows run." in run_md
@@ -172,8 +174,8 @@ def test_one_call_per_coin_and_fold_windows_numbered_in_the_folds_order(monkeypa
     for coin in ("BTCUSD", "ETHUSD"):
         assert [w for c, w in calls if c == coin] == [["W1", "W2", "W3"], ["W1", "W2", "W3"]]   # fold A, fold B
     rec = out_root / "001-01_some-idea_1d"
-    assert sorted(p.name for p in (rec / "BTCUSD").iterdir()) == ["fold_A", "fold_B", "w1", "w2", "w3", "w4", "w5", "w6"]
-    assert (rec / "BTCUSD" / "fold_B" / "protocol_summary.json.gz").exists()
+    assert rf.folders(rec, "BTCUSD") == ["fold_A", "fold_B", "w1", "w2", "w3", "w4", "w5", "w6"]
+    assert rf.exists(rec, "BTCUSD/fold_B/protocol_summary.json.gz")
     assert (rec / "BTCUSD" / "w4" / "bars.csv.gz").exists()
     run_md = (rec / "run.md").read_text()
     assert "- BTCUSD: 6 of 6 windows run." in run_md and "| w6 |" in run_md
@@ -269,7 +271,7 @@ def test_data_use_runs_the_runs_coins_on_its_windows_and_leaves_windows_out(monk
     rb.main()
     assert sorted(seen) == [("ADAUSD", ["W2", "W4"]), ("SOLUSD", ["W1", "W2", "W3", "W4"])]   # not the plan's BTC, ETH
     rec = out_root / "001-01_some-idea_1d"
-    assert sorted(p.name for p in (rec / "ADAUSD").iterdir()) == ["w2", "w4", "windows"]
+    assert rf.folders(rec, "ADAUSD") == ["w2", "w4", "windows"]
     assert json.loads((rec / "data_use.json").read_text()) == du
     run_md = (rec / "run.md").read_text()
     assert "- Data: SOL, ADA as SOLUSD, ADAUSD; 1d bars; windows wins, data use 2\n" in run_md

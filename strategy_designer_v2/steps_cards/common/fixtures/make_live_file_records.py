@@ -5,7 +5,7 @@ book reads (live_preparation/coin_choice/helper/backtest.py, `book_days`: coin, 
 value), the rows of the live file's coins, every value copied as its exact text from the file in git (no number is
 re-written), gzip without a time stamp (the same bytes each time it is made).
 
-  python3 common/fixtures/make_live_file_records.py        (from steps_cards/; writes the fixture beside this file)
+  VENV_PYTHON common/fixtures/make_live_file_records.py     (from steps_cards/; writes the fixture beside this file)
 
 Why this cannot leak: a past record copied as it was; it decides nothing.
 """
@@ -43,4 +43,8 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(HERE.parent))  # the pinned environment (common/pinned_environment.md)
+    import pinned
+    pinned.ensure()
     main()
