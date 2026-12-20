@@ -36,6 +36,7 @@ sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "04_backtest" / "helper"))
 from lib import write_atomic, utc_now, header_fields  # noqa: E402
 import coins  # noqa: E402  (the coin groups and the 90-day rule)
+import record_files as rf  # noqa: E402  (a record's per-period files, loose or packed: common/record_files.py)
 import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 import run_backtest as rb  # noqa: E402  (step 4's own calls of the engine, used unchanged)
 
@@ -146,12 +147,13 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
                  f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, "
                  f"unchanged; warm-up loaded before each window\n\n" + "\n".join(report) + "\n")
     ran = any(done.get(c, ([], []))[0] for c in coin_list)
+    rf.pack(dest)          # the record's per-period files packed in one file, lossless (common/record_files.py, 2026-12-20)
     return f"{plan_id}: {'ran' if ran else 'not run'}: {'; '.join(summary)} [{bar}, windows {WINDOWS.stem}]"
 
 
 def ran(record):
     """Step 4's output exists: run.md and at least one window run."""
-    return (record / "run.md").exists() and any(record.glob("*/w*/metrics.json"))
+    return (record / "run.md").exists() and bool(rf.glob(record, "*/w*/metrics.json"))
 
 
 def call(cmd):
@@ -177,8 +179,7 @@ def commit():
 
 def coverage(record):
     """{symbol: windows run} of a record."""
-    return {d.name: len(list(d.glob("w*/metrics.json"))) for d in sorted(record.iterdir())
-            if d.is_dir() and any(d.glob("w*/metrics.json"))} if record.is_dir() else {}
+    return rf.windows_by_coin(record) if record.is_dir() else {}
 
 
 def index_line(rel_id, r):

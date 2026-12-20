@@ -323,12 +323,13 @@ def trades_of(B, seed, need_random):
     for k in sorted(k for k, v in B.weights.items() if v > 0):
         coins = sorted(set(have.index[have[k].to_numpy()].get_level_values("coin").str[:-3]))
         for c in coins:
-            rec = next((r for r, cs in bt.record_sources(B.rows[k]) if c in cs and (r / f"{c}USD").exists()), None)
-            f = rec / f"{c}USD" / "windows" / "trade_diagnostics.json.gz" if rec is not None else None
-            if f is None or not f.exists():
+            import record_files as rf      # the per-period files, loose or packed (common/record_files.py)
+            rec = next((r for r, cs in bt.record_sources(B.rows[k]) if c in cs and f"{c}USD" in rf.coins(r)), None)
+            f = f"{c}USD/windows/trade_diagnostics.json.gz"
+            if rec is None or not rf.exists(rec, f):
                 missing += 1
                 continue
-            t = pd.DataFrame(json.loads(gzip.open(f).read())["trades"])
+            t = pd.DataFrame(json.loads(gzip.decompress(rf.read_bytes(rec, f)))["trades"])
             if t.empty:
                 continue
             t["entry_time"] = pd.to_datetime(t.entry_time).dt.tz_localize(None)

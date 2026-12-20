@@ -70,11 +70,12 @@ def window_corrected(manifest, files):
 
 def record_corrections(record, files):
     """[(coin, window, why)] for the windows of a step 4 record whose data was corrected."""
+    import record_files as rf          # the per-period files, loose or packed (common/record_files.py)
     out = []
-    for m in sorted(Path(record).glob("*/w*/manifest.json")):
-        why = window_corrected(json.loads(m.read_text()), files)
+    for m in rf.glob(record, "*/w*/manifest.json"):
+        why = window_corrected(rf.read_json(record, m), files)
         if why:
-            out.append((m.parent.parent.name, m.parent.name, why))
+            out.append((m.parts[0], m.parts[1], why))
     return out
 
 

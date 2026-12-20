@@ -8,13 +8,14 @@ file, or a count, sum, mean or product of such fields (card: run_viewer/card.md)
 import argparse
 import json
 import re
-from pathlib import Path
+from pathlib import Path, PurePath
 
 HERE = Path(__file__).resolve().parent
 CARDS = HERE.parent.parent                      # steps_cards/
 import sys
 sys.path.insert(0, str(CARDS / "common"))
 from lib import idea_code, step5_answer  # noqa: E402  (the id convention, common/idea_created_from.md)
+import record_files as rf  # noqa: E402  (a record's per-period files, loose or packed: common/record_files.py)
 IDEA_ID = re.compile(r"^\d{3}-\d{2}_[\w.-]+$")   # 011-01_weekend-rise-reverses-monday.b1_...
 BAR_SUFFIX = re.compile(r"_(\d+[smhdw])$")       # a backtest id is the idea id plus its bar: ..._1d
 FULL_DATE = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d")  # a journal "at" with its day (journals before 2026-11-17: time only)
@@ -29,6 +30,14 @@ def read_text(p):
     try:
         return Path(p).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
+        return None
+
+
+def period_json(record, rel):
+    """A per-period JSON file of a record, loose or packed (common/record_files.py); None if absent or unreadable."""
+    try:
+        return rf.read_json(record, rel)
+    except (OSError, ValueError):
         return None
 
 
@@ -163,11 +172,11 @@ def book_by_window(bt_dir):
     window's last bar, manifest.json); per coin, its windows' own figures. Only years are returned, no data date; `ran`
     is when the engine ran (manifest created_utc, the earliest)."""
     per_window, coins, ran = {}, {}, []
-    for coin in sorted(p for p in bt_dir.iterdir() if p.is_dir()):
+    for coin in rf.coins(bt_dir):
         rows = {}
-        for w in coin.glob("w*"):
-            m = read_json(w / "metrics.json")
-            man = read_json(w / "manifest.json")
+        for w in (PurePath(x.parts[1]) for x in rf.glob(bt_dir, f"{coin}/w*/metrics.json")):
+            m = period_json(bt_dir, f"{coin}/{w.name}/metrics.json")
+            man = period_json(bt_dir, f"{coin}/{w.name}/manifest.json")
             try:
                 core = m["core"]
                 r = float(core["net_return_pct"])
@@ -183,7 +192,7 @@ def book_by_window(bt_dir):
             if man.get("created_utc"):
                 ran.append(str(man["created_utc"]))
         if rows:
-            coins[coin.name] = rows
+            coins[coin] = rows
     if not per_window:
         return None
     order = sorted(per_window, key=lambda w: per_window[w]["end"])
