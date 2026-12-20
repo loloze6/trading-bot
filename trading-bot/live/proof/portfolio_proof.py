@@ -264,7 +264,11 @@ def p3(run_dir, portfolio):
     BEFORE costs on both sides (the operator, 2026-12-03): the account nets the strategies' orders per coin and so
     pays less than the records do (Tests 1 and 2: about 1.1 % over 16 months); taking each side's own costs out leaves
     only rounding to the step. A record's cost per trade: quantity x filled price x the fee + quantity x |filled price
-    - the bar's close| (the slippage); the account's: its fee + quantity x |filled price - the hour's close|.
+    - the bar's close| (the slippage); the account's: its fee + quantity x |filled price - the hour's close|. A record's
+    quantity is the whole change of its position, as the account reads an instance's position (live/instance.py,
+    `_read`: allocation x value / close): |allocation after x value after - allocation before x value before| / close
+    (2026-12-20: the logged trade quantity holds one leg of a flip between long and short, so the closing leg's cost
+    was missing from the records' side; the same as the logged quantity on every other trade, to 5 basis points).
     The comparison after costs is reported too.
     The rounding to whole units (`rounding`, measured from the recorded candles) is subtracted from the account's day:
     what is left, the residual, is what the tolerances check (the operator, 2026-12-08); the raw difference is kept
@@ -281,13 +285,15 @@ def p3(run_dir, portfolio):
         net, gross = [], []
         for rec in (s / "records").glob("*/*/record.csv"):
             name, coin = rec.parent.parent.name, rec.parent.name
-            cols = ["timestamp", "close", "postRebalance_total_value", "succcess_execute_portfolio_rebalance",
-                    "debug_execute_portfolio_rebalance.price", "debug_execute_portfolio_rebalance.quantity"]
+            cols = ["timestamp", "close", "total_portfolio_value", "postRebalance_total_value", "previous_allocation",
+                    "postRebalance_current_allocation", "succcess_execute_portfolio_rebalance",
+                    "debug_execute_portfolio_rebalance.price"]
             d = pd.read_csv(rec, usecols=lambda c: c in cols).reindex(columns=cols)   # a record that never traded
                                                                                        # has no trade columns
             d["day"] = pd.to_datetime(d["timestamp"]).dt.normalize()
             traded = d["succcess_execute_portfolio_rebalance"] == True  # noqa: E712
-            q = d["debug_execute_portfolio_rebalance.quantity"].abs().where(traded, 0.0).fillna(0.0)
+            q = ((d["postRebalance_current_allocation"] * d["postRebalance_total_value"]
+                  - d["previous_allocation"] * d["total_portfolio_value"]).abs() / d["close"]).where(traded, 0.0).fillna(0.0)
             px = d["debug_execute_portfolio_rebalance.price"].fillna(d["close"])
             d["cost"] = q * px * fee + q * (px - d["close"]).abs()
             v = d.groupby("day")["postRebalance_total_value"].last()
