@@ -1,14 +1,27 @@
 # The next portfolio version by the new rule, and its final test (2026-12-20)
 
 ## State (read first when resumed)
-**2026-12-20 23:20 UTC.** Branch `a1220-next-version` from `origin/ccr-6624e33e-aakrpv` (`da444b6fb8a`). Venv
-`/home/user/venv`; judge cache `PORTFOLIO_RULE_JUDGE_CACHE=/tmp/claude-0/s/609300344799/scratchpad/judge_cache`.
-**Done:** the rules in force set to "distinct_bets" (`b380d8461af`); the inventory of strategies; the final draw
-checked (no sound draw: below). **Running:** step 10 (`update.py`, v25 by the rules in force, then its honest figure
-and analysis). **Next:** v25's two figures in the INDEX; the record; one message to the designer.
+**2026-12-20 23:30 UTC: done, for the designer's review.** Branch `a1220-next-version` from
+`origin/ccr-6624e33e-aakrpv` (`da444b6fb8a`). Done: the rules in force set to "distinct_bets"; v25 built by step 10
+with its two figures and its analysis; the final draw checked: no sound draw (not run; proposals below). Nothing
+running. Nothing writes the live file.
 
 ## The result in brief
-(filled when v25 is built)
+**Warnings first:** session 1 tried about 90 rule variants on these years; step 5's verdicts, the ideas and the rules'
+design still read all years; v25's honest figure includes the direction run's strategy, chosen by a run that read every
+year (2026 included): that part is not out of sample; 2026 is 2 windows.
+- **v25 is built by step 10 under the new rule** (`update.py`, no argument; the rules in force are now "distinct_bets"):
+  275 candidates, **36 strategies**, ready for the final test (Sharpe 2.432 against holding 1.064 on the portfolio
+  coins). It is exactly the version built by name on 2026-12-18 (`a1218_distinct_bets_full`: the same 36 strategies at
+  the same weights): no strategy entered the register since.
+- **Its two figures (INDEX):** in sample +94.4 % a year at a 20 % worst fall (scale x 10.6: equal-risk weights add up
+  to 1; the money in the market is about today's, as measured on 2026-12-18); **honest +70.5 % (Sharpe 2.06)**, against
+  today's rules +39.0 % on the same 214 books. Without the direction run's 7 (+59.9 % with E's 10; +59.6 % on the 197):
+  the clean figure is about +60 % against about +40 %.
+- **The final test: not run. The rule's draw gives one coin (STX)**: after the group of 2026-12-18 joins the portfolio
+  group, every coin of the universe is in a group, and of the coins that enter now only STX has 4 years of data. One
+  coin cannot tell two versions apart. **Proposed instead: fresh dates (A)** and, for the next coin draw, liquidity
+  read on the venue the bot trades (B). v8 stays live.
 
 ## The asks (the designer, 2026-12-20 23:11 UTC, for the operator: Q1 and Q2 "yes"; Q3 "so just being able to run several times the final test on different portfolio. No code here just an agreement. Resume is ok.")
 1. The next version by the new rule from every strategy on the working branch, through the normal step (step 10),
@@ -58,8 +71,28 @@ candles: the rule reads Kraken spot.)
 **Proposals, for the operator** (one to choose):
 | # | Proposal | What it gives | Its limit |
 |---|---|---|---|
-| A | **Fresh dates, not fresh coins**: both versions, frozen, on the 25 portfolio coins from 2026-09-01 (after the last research window, w32 ends 2026-08-31) to the last finished day, then each month (`orchestration/forward_record`, built for that) | 25 coins, every category, dates no portfolio rule read; grows by itself | about 3.5 months today; those months were read by the per-strategy unseen-date tests (which no rule reads); the sealed holdout (2027-01 to 2027-06) is not touched |
+| A | **Fresh dates, not fresh coins**: v25 and today's rules (v24), frozen, on the 25 portfolio coins from 2026-09-01 (after the last research window: w32 ends 2026-08-31) to the last finished day, then each month: `orchestration/forward_record`'s runner, given 2026-08-31 as its start day (today it starts at a version's build day: a one-line option to add) | 25 coins, every category, dates no portfolio rule read; grows by itself | about 3.5 months today; those months were read by the per-strategy unseen-date tests (which no rule reads); the sealed holdout (2027-01 to 2027-06) is not touched |
 | B | **Liquidity read on the venue the bot trades** (Kraken Futures' perpetual, median daily value of 3 months at least 100,000 USD), the rule's own reason ("an order should stay under a tenth of a typical day's trading") read where the orders go | 7 coins eligible (APE, ETC, GALA platforms; RAY finance; SAND; RUNE and STX to be classed): a draw of about 3 to 4 coins | as small as the group of 2026-12-18; a change of the universe's rule |
 | C | STX alone | one coin | too weak to read |
 **My recommendation: A now** (the only check with every category and enough coins; the operator then reads it month
 by month), **and B decided for the next coin draw.**
+
+## 3. v25, by step 10 (23:13 to 23:28 UTC)
+`update.py` (no argument): "the list of candidates; the rules; the records of 1 candidates" changed since v24 (the
+record: 001-01's trend-continuation book, remade 2026-12-15). **v25: 275 candidates, 36 strategies, ready** (Sharpe
+2.432, holding 1.064); in sample +94.4 % at a 20 % worst fall (x 10.583); honest +70.5 % (Sharpe 2.06; 2018-21 /
+2022-25 / 2026 at their own scale: +143.2 / +47.3 / +13.4 %), the judge on the 214 books with a common record and a
+research chart. **The same 36 strategies at the same weights as `a1218_distinct_bets_full`** (largest difference 0).
+Its analysis: `orchestration/portfolio_analysis/v25/` (exit 0). INDEX line:
+`| v25 | a69fd41f45 | 275 | 36 | 2.432 (1.064) | +94.4% (x 10.583) | +70.5% (2.06) | ready | not made |`.
+**Its 36 strategies, the largest weights:** see `orchestration/combine/portfolios/v25/portfolio.json` (the night's
+record, "The third version", lists what entered and why).
+**What the honest figure holds** (the night's stage 6): without the 17 records added on 2026-12-18, +59.6 % against
++41.4 %; with E's 10, +59.9 % against +38.1 %; with the direction run's 7 too, +70.5 % against +39.0 %. The last step
+rests on strategies chosen on every year: read +60 % as the clean figure.
+
+## For the operator
+1. **The final test of v25 cannot be made on a sound draw today** (one coin). Choose: A (fresh dates from 2026-09-01,
+   both versions, monthly; my recommendation) or B (liquidity on the futures venue for the next coin draw) or both.
+   STX's category (platforms or infrastructure) is needed for any draw that includes it.
+2. v8 stays live (unchanged); a change of what the host runs is yours, after v25's own final test.
