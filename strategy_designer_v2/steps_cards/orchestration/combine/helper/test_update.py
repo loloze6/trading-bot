@@ -40,6 +40,9 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(cb, "STEPS", tmp_path); monkeypatch.setattr(cb, "FUNC", func); monkeypatch.setattr(cb, "REG", reg)
     monkeypatch.setattr(up, "PORTFOLIOS", func / "portfolios"); monkeypatch.setattr(ft, "MARKS", func / "final_tests")
     monkeypatch.setattr(up.bx, "DATA", data)
+    # the tests below were written for the rules of v18 to v24 (brief order, rule 5): pinned to them; the set in force
+    # since 2026-12-20 ("distinct_bets") has its own test
+    monkeypatch.setattr(up, "IN_FORCE", "brief_order"); monkeypatch.setattr(up, "RULES", up.RULES_BRIEF_ORDER)
     return {"root": tmp_path, "days": days, "data": data, "close": close, "reg": reg, "func": func}
 
 
@@ -598,3 +601,19 @@ def test_a_several_version_test_stopped_before_any_result_resumes_only_unchanged
     assert saved["status"] == "done" and len(saved["resumed_utc"]) == 1 and "result" in saved["by_version"][a]
     with pytest.raises(SystemExit, match="--resume needs"):
         ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)
+
+
+def test_the_rules_in_force_become_distinct_bets_and_step_10_builds_by_them(world, monkeypatch):
+    """2026-12-20 (the operator): the set in force is "distinct_bets". From a version of brief order, the change of the
+    rules builds the next version, by the largest set and equal risk contribution, and says so."""
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])                                          # by brief order (the fixture)
+    monkeypatch.setattr(up, "IN_FORCE", "distinct_bets"); monkeypatch.setattr(up, "RULES", up.RULE_SETS["distinct_bets"])
+    b, m = up.update(world["data"])
+    assert b != a
+    p = json.loads((world["func"] / "portfolios" / b / "portfolio.json").read_text())
+    assert p["rules"] == up.RULE_SETS["distinct_bets"] and p["rule_set"] == "distinct_bets"
+    assert "the rules" in p["built_because"]
+    assert abs(sum(x["weight"] for x in p["books"]) - 1) < 1e-3                # equal risk: the weights add up to 1
+    assert up.judge_rule_of(p) == ("distinct_bets", None)
+    assert up.update(world["data"])[0] is None                                # nothing changed: nothing written

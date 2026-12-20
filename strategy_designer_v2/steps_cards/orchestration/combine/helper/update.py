@@ -45,27 +45,28 @@ UNCORRECTED = ["step 5's verdict on the common record (all 32 windows)", "step 5
                "the ideas (step 7 explored 2018-2021)", "the rules' own design (chosen after reading these years)"]
 HOLDING = "holding the same coins, equal weight, the same days"
 VERSION_LINE = re.compile(r"^\| (v\d+\w*) \|")
-# The rules in force (the card, "The rules"): one place, written in each version's portfolio.json (`rules`); step 10
-# builds a version when they differ from the last version's. A parameter's change changes them.
-RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
-         "2 admit": f"paying on its own run; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
-         "3 one per family": "dropped",
-         "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
-         "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
-# The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
-RULES_BEFORE = {**RULES, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
 # The rules by version (the card, "The rules, by version"; 2026-12-18, the operator 2026-12-17: "Ok for change"): each
-# set names its text (written in each version's portfolio.json) and its parts (combine.choose). "today" is the set in
-# force: `update()` builds by it. Another set builds a version only when asked by name (--rules), under a name that
-# cannot be taken for a version of the set in force (it does not start with "v" and a number).
+# set names its text (written in each version's portfolio.json, `rules`) and its parts (combine.choose). IN_FORCE is
+# the set step 10 builds by; a version is built when the rules in force differ from the last version's (a parameter's
+# change changes them). Another set builds a version only when asked by name (--rules), under a name that cannot be
+# taken for a version of the set in force (it does not start with "v" and a number).
+RULES_BRIEF_ORDER = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
+                     "2 admit": f"paying on its own run; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
+                     "3 one per family": "dropped",
+                     "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
+                     "5 weights": "1 / the number of strategies in its most crowded box, fixed"}      # v18 to v24
+# The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
+RULES_BEFORE = {**RULES_BRIEF_ORDER, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
 RULE_SETS = {
-    "today": RULES,
-    "distinct_bets": {"1 place": RULES["1 place"],
+    "brief_order": RULES_BRIEF_ORDER,
+    "distinct_bets": {"1 place": RULES_BRIEF_ORDER["1 place"],
                       "2 admit": f"paying on its own run, or step 5 confirmed with step 6 failed on its Calmar alone; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
                       "3 one per family": "dropped",
                       "4 unrelated": f"the largest set of distinct bets (common/distinct_bets.md): no two the same bet (correlation at or above {cb.RELATED} on at least {cb.MIN_DAYS} days of the boxes they share); among the largest, the one whose strategies move together least",
                       "5 weights": "equal risk contribution: each held strategy the same share of the portfolio's variance, on the records known"}}
-PARTS = {"today": cb.PARTS_TODAY, "distinct_bets": {"admit": "paying_or_calmar_only", "choose": "largest", "weights": "erc"}}
+PARTS = {"brief_order": cb.PARTS_TODAY, "distinct_bets": {"admit": "paying_or_calmar_only", "choose": "largest", "weights": "erc"}}
+IN_FORCE = "distinct_bets"     # the operator, 2026-12-20 ("yes" to adopting it; runs/A1220_NEXT_VERSION_RUN.md)
+RULES = RULE_SETS[IN_FORCE]    # the rules in force, as written in each version (read at the call: a test may change them)
 OWN_NAME = re.compile(r"^v\d")                    # the names of the set in force's versions
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
 AT_FALL = "at_worst_fall_20pct"
@@ -230,7 +231,7 @@ def index_line(name, sha, n_cand, n_books, m, final="not made"):
 
 def judge_rule_of(p):
     """The portfolio rule judge's name for a version's rules (its portfolio.json), or None with the reason."""
-    if p.get("rule_set") == "distinct_bets":
+    if p.get("rule_set") == "distinct_bets" or p.get("rules") == RULE_SETS["distinct_bets"]:
         return "distinct_bets", None
     r = p.get("rules")
     if not r or "brief order" not in r.get("4 unrelated", "") or "1 / the number" not in r.get("5 weights", ""):
@@ -331,17 +332,18 @@ def select(keys, rows, data=bx.DATA, c=None, parts=None):
                           alone=alone_on(rows)))
 
 
-def build(name, keys, rows, data=bx.DATA, sha256=None, why=None, rule_set="today"):
+def build(name, keys, rows, data=bx.DATA, sha256=None, why=None, rule_set=None):
     """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line.
     `sha256`: each candidate's record_sha256; `why`: what changed since the last version; `rule_set`: a name of
     RULE_SETS (default the set in force)."""
-    rules = RULES if rule_set == "today" else RULE_SETS[rule_set]            # the set in force: RULES, read at the call
+    rule_set = rule_set or IN_FORCE
+    rules = RULES if rule_set == IN_FORCE else RULE_SETS[rule_set]          # the set in force: RULES, read at the call
     c, weights, boxes, crowd, log = select(keys, rows, data, parts=PARTS[rule_set])
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys), "rules": rules, **({} if rule_set == "today" else {"rule_set": rule_set}),
+        "records": "common", "candidates": list(keys), "rules": rules, **({} if rule_set == "brief_order" else {"rule_set": rule_set}),
         "records_sha256": sha256 if sha256 is not None else {k: record_sha256(rows[k]) for k in keys}, "built_because": why or [],
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
@@ -363,7 +365,7 @@ def update(data=bx.DATA):
     measures) or (None, why)."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
-    keys = candidates(books)
+    keys = candidates(books, PARTS[IN_FORCE])
     if not keys:
         return None, "no candidate has a common record: no version"
     last, before, rules = last_list()
