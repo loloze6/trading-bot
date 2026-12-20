@@ -7,11 +7,17 @@ import logging
 
 from strategies.registry import (
     apply_transform_pipeline, _load_class, component_effective_lookback, standardise_block_forecast,
+    transform_min_periods, HISTORY_OPS,
     transform_data_periods, history_op_min_periods, history_op_values_read,
 )
 from strategies.strategy_base import MarketRegime, SubStrategyComponent
 
 logger = logging.getLogger("trading_bot")
+
+
+def _tf_need(tfs) -> int:
+    """Topic 77: the history values a transform list needs before it gives a value (its history ops' minimums)."""
+    return max((transform_min_periods(s["op"], s.get("params", {})) for s in tfs if s["op"] in HISTORY_OPS), default=1)
 
 # ---------------------------------------------------------------------------
 # E-060 S3a: the opt-in per-regime block combiner.
@@ -247,6 +253,7 @@ class _Block:
         self.value = 0.0      # this bar's standardised, capped contribution
         self.active = False   # emitted a standardised value this bar
         self.regime = None
+        self.no_value = False  # topic 77: the source's detector lacked a value this bar
 
     def clear(self) -> None:
         self.hist.clear()
@@ -479,7 +486,10 @@ class ConfigDrivenStrategyEngine:
         # detector is ready (AdvancedStrategy.is_ready), once per bar.
         if self._n_data < block.required_bars or not block.gate.is_ready():
             return
-        regime, _ = block.gate.classify()
+        regime, gate_debug = block.gate.classify()
+        if gate_debug.get("no_value"):
+            block.no_value = True    # topic 77: its source's regime is unknown this bar, no value
+            return
         block.regime = regime.value
         part = block.parts.get(regime.value)
         if part is None:
@@ -487,6 +497,9 @@ class ConfigDrivenStrategyEngine:
         need = max(2, block.warmup)
         if any(len(self._history[rname][cid]) < need for cid, _t, _w in part):
             return  # the source would still be NOT_READY in this regime
+        # topic 77: a part whose transforms lack their history is not ready either (no value, never 0)
+        if any(len(self._history[rname][cid]) < _tf_need(tfs) for cid, tfs, _w in part):
+            return
         v = 0.0
         for cid, tfs, w in part:
             h = self._history[rname][cid]
@@ -507,7 +520,9 @@ class ConfigDrivenStrategyEngine:
 
     def _block_ready(self, rname: str, block: _Block) -> bool:
         return (self._n_data >= block.required_bars and block.gate.is_ready()
-                and all(len(self._history[rname][c]) >= max(2, block.warmup) for c in block.cids))
+                and all(len(self._history[rname][c]) >= max(2, block.warmup) for c in block.cids)
+                and all(len(self._history[rname][cid]) >= _tf_need(tfs)            # topic 77
+                        for part in block.parts.values() for cid, tfs, _w in part))
 
     def _block_weights(self, reg: Dict[str, Any]) -> Dict[str, float]:
         """Each block's weight on this bar: its own `weight`, or -- with a
@@ -536,7 +551,9 @@ class ConfigDrivenStrategyEngine:
         debug: Dict[str, Any] = {}
         for b in reg["blocks"]:
             if not self._block_ready(rkey, b):
-                return 0.0, {"not_ready_block": b.id}
+                return float("nan"), {"not_ready_block": b.id}     # topic 77: no value, never 0
+            if b.no_value:
+                return float("nan"), {"no_value_block": b.id}
         for b in reg["blocks"]:
             w_norm = weights[b.id] / total_w
             ensemble += w_norm * b.value
@@ -658,7 +675,7 @@ class ConfigDrivenStrategyEngine:
             cid = c["id"]
             h   = self._history.get(rkey, {}).get(cid)
             if not h or len(h) < self._need[rkey][cid]:
-                return 0.0, {"not_ready_component": cid}
+                return float("nan"), {"not_ready_component": cid}   # topic 77: no value, never 0
             value  = apply_transform_pipeline(pd.Series(list(h)), c["transforms"], self._data)
             w_norm = c["weight"] / total_w
             ensemble += w_norm * value
