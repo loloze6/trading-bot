@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean next-day return minus coin's mean daily return on rising-regime shock days",
+    "value": 0.00551869721832202,
+    "statistic": {
+      "name": "t of the mean of per-day summed deviations",
+      "value": 2.167290001561754
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope t >= 2); reject: mean < 0 with t <= -2, or slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope t of excess next-day return on forecast",
+    "value": 0.4391816181232427,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with a shock case": 1374,
+    "shock cases": 2669
+  },
+  "reading": "Situation = |r|/s20 >= 1 (from shock_up + shock_down raw values, recomputed from closes inside the window where not recorded) with a long side, regime excluded from that check; shock cases = forecast > 0 and regime_trend == 'rising' with a next close in the same window; the coin's mean daily return is over all its bars in all windows; the reported mean is per case while its t is the one-sample t of the per-day summed deviations; the slope t is from an OLS of per-case excess return on forecast; the 100-day minimum is applied as 'not observable'.",
+  "status": "inconclusive",
+  "decided_by": "Main mean confirms (t >= 2) but the slope's t is below 2: inconclusive by the plan.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 2688,
+    "in_regime": 2688,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.167 (not below 1), 1374 cases (30 needed)",
+    "t_in_idea_direction": 2.167290001561754,
+    "cases": 1374
+  }
+}

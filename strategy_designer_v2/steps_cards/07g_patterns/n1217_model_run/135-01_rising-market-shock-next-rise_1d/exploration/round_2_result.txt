@@ -1,0 +1,95 @@
+## slopes of excess return on down/up shock size
+      trend      agit   x  h     n  days  slope_bps  t_ols  t_day
+0    rising       all  dn  1  3872  1414     101.28   4.16   1.88
+1    rising       all  dn  2  1928   717     134.49   2.42   1.16
+2    rising       all  dn  3  1247   463      54.55   0.80   0.66
+3    rising       all  up  1  3872  1414      30.70   2.91   3.35
+4    rising       all  up  2  1928   717      24.01   0.53   0.42
+5    rising       all  up  3  1247   463      29.83   1.40   0.76
+6    rising  agitated  dn  1  1920  1040      49.83   1.91   1.13
+7    rising  agitated  dn  2   953   531     -56.38  -1.06  -0.92
+8    rising  agitated  dn  3   620   344      41.88   0.48   0.36
+9    rising  agitated  up  1  1920  1040      49.62   2.40   1.08
+10   rising  agitated  up  2   953   531     161.88   3.73   1.69
+11   rising  agitated  up  3   620   344     480.35   5.68   1.31
+12   rising      calm  dn  1   904   549       4.57   0.18   0.16
+13   rising      calm  dn  2   453   275      87.84   1.85   1.45
+14   rising      calm  dn  3   291   178      51.70   0.79   0.79
+15   rising      calm  up  1   904   549      39.92   2.17   1.62
+16   rising      calm  up  2   453   275     -36.80  -0.92  -0.82
+17   rising      calm  up  3   291   178      -5.50  -0.12  -0.15
+18  falling       all  dn  1  2721   909      24.65   2.04   1.08
+19  falling       all  dn  2  1349   465       7.77   0.34   0.23
+20  falling       all  dn  3   879   303     -30.04  -0.70  -0.46
+21  falling       all  up  1  2721   909      -7.77  -0.68  -0.42
+22  falling       all  up  2  1349   465      20.10   0.92   0.77
+23  falling       all  up  3   879   303      -9.31  -0.25  -0.18
+24  falling  agitated  dn  1   603   242      91.29   2.45   1.34
+25  falling  agitated  dn  2   301   123     192.42   2.70   1.55
+26  falling  agitated  dn  3   198    81     219.74   2.03   1.17
+27  falling  agitated  up  1   603   242       2.71   0.12   0.11
+28  falling  agitated  up  2   301   123      37.91   1.01   1.23
+29  falling  agitated  up  3   198    81      36.49   0.51   0.42
+30  falling      calm  dn  1  1385   612      19.92   1.25   0.70
+31  falling      calm  dn  2   685   303       9.80   0.35   0.31
+32  falling      calm  dn  3   446   198     -29.47  -0.47  -0.34
+33  falling      calm  up  1  1385   612     -11.34  -0.72  -0.44
+34  falling      calm  up  2   685   303      13.88   0.45   0.39
+35  falling      calm  up  3   446   198      -3.15  -0.06  -0.06
+36   choppy       all  dn  1  2100  1087     117.12   6.57   3.06
+37   choppy       all  dn  2  1047   564     142.47   3.09   2.65
+38   choppy       all  dn  3   678   366     117.72   1.93   1.53
+39   choppy       all  up  1  2100  1087     -16.31  -1.18  -1.00
+... (54 rows, first 40 shown)
+
+## choppy z<-1 next day by year
+      count   mean
+yr                
+2016     20  142.7
+2017     11  -46.0
+2018     40  231.6
+2019     24  106.8
+2020     61  260.3
+2021    105   72.9
+
+## choppy z<-1 next day by coin
+         count   mean
+coin                 
+AAVEUSD      3 -250.8
+ADAUSD      16  117.4
+ATOMUSD     17  -13.1
+BTCUSD      30  219.3
+DOGEUSD     11 -136.9
+GRTUSD       6   -8.8
+LTCUSD      58  124.4
+TRXUSD      11  -26.2
+XRPUSD      53  162.1
+ZECUSD      56  290.4
+
+## choppy z<-1 by close in range
+               count   mean
+rq                         
+(-0.01, 0.33]    205  106.3
+(0.33, 0.66]      51  282.6
+(0.66, 1.01]       4  308.3
+
+## rising |z|>1.5 by year and sign
+           count   mean
+yr   sg                
+2016 -1.0     19 -125.5
+      1.0     31   87.1
+2017 -1.0     29  105.5
+      1.0     50  231.9
+2018 -1.0     13 -151.7
+      1.0      6 -217.0
+2019 -1.0     22   37.9
+      1.0     25  -56.2
+2020 -1.0     51   86.8
+      1.0     85  159.0
+2021 -1.0     67  844.8
+      1.0    114  181.6
+
+## book extreme days: count, mean coin ret
+              worst2%  best2%
+n               201.0   201.0
+coin_ret_bps  -1167.9  1743.0

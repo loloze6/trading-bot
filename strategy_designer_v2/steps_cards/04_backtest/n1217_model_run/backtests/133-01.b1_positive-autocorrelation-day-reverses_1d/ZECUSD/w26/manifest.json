@@ -1,0 +1,137 @@
+{
+  "run_id": "20261217T004427Z_8361fe04",
+  "created_utc": "2026-12-17T00:44:33.507096+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "ac",
+          "class": "strategies.strategy_components.SignalPredictivePowerComponent",
+          "params": {
+            "signal": "momentum",
+            "return_period": 1,
+            "corr_lookback": 60,
+            "horizon": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "regime": "trending",
+          "any_of": [
+            [
+              {
+                "id": "ac",
+                "op": "gt",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "trending": {
+          "components": [
+            {
+              "id": "fade",
+              "class": "strategies.strategy_components.PastPredictivePowerWeightedCompositeComponent",
+              "params": {
+                "weighting": "single",
+                "signal": "momentum",
+                "return_period": 1,
+                "corr_lookback": 60,
+                "horizon": 1,
+                "z_window": 365
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 365,
+                    "min_periods": 91
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "mean_reversion": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 1
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "8361fe04bd18517722b061a1a14e09bc4fb80af9c6dd40c4518ffbcdb7e3d650",
+  "data": {
+    "symbols": [
+      "ZECUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2022-02-02 00:00:00",
+    "end": "2024-08-31 00:00:00",
+    "bar_count": 942,
+    "data_sha256": "a831855bb52e8e373482068b5a731cdba0e7ff8d0c63514c3238c7589a478968"
+  },
+  "git_sha": "04e72f4e7841cb92dc1d0e07be58c6509a261b17-dirty",
+  "engine": {
+    "lookback": 454,
+    "warmup": 454
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": []
+  }
+}

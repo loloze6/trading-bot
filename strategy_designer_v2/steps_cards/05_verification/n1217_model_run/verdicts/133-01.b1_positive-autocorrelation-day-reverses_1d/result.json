@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9716571428571429,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (forecast/10) x excess next-day return",
+    "value": 0.0006382079064426491,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.6195762838838605
+    },
+    "threshold": "mean > 0 with t >= 2 to confirm; mean < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean sign(forecast) x excess return, |forecast| above median minus below",
+    "value": 0.0007342289345442796,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with a nonzero forecast": 2541,
+    "cases": 8740
+  },
+  "decided_by": "The main measure's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.620 (below 1), 8740 cases (30 needed).",
+  "reading": "Situation checked on active bars with a same-window prior close: autocorrelation recomputed from the window's closes where 60 pairs exist, else its sign taken from the recorded raw value times today's return sign, and the side as minus today's return; the t clusters cases by summing their deviations per UTC day across coins; the supporting split uses cases strictly above vs strictly below the median |forecast|; the 300-day minimum counts distinct days among the measured cases.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.620 (below 1), 8740 cases (30 needed)",
+    "t_in_idea_direction": 0.6195762838838605,
+    "cases": 8740
+  }
+}

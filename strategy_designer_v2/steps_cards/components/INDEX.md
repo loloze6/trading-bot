@@ -364,3 +364,4 @@ night20261218_data_on_market_raw | US yields made readable (no plan: built with 
 n1217_tradesize_run | 133-02_sustained-large-trades-extend-move_1d | SignedLargeTradeRunStrength | built: MoveSignedTradeSizeRunExcessComponent {"max_bars": 60, "min_run": 3, "period": 30, "return_period": 3}
 n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | TradeCountRatioComponent | built: TradeCountRatioComponent {"period": 30}
 n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | CrowdBurstReversalComponent | built: SmallTradeBurstScaledReversalComponent {"count_period": 30, "size_period": 30, "vol_period": 30}
+n1217_model_run | 133-03_negative-autocorrelation-reversal_1d | AutocorrelationWeightedReversal | built: AutocorrelationWeightedScaledReversalComponent {"period": 60}

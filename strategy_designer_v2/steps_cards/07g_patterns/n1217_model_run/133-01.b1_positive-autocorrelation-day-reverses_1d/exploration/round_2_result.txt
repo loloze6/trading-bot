@@ -1,0 +1,87 @@
+## 1d reversal by vol/long-vol quartile
+        n  days     mean%     t_day
+vrq                                
+0.0  12.0   7.0 -1.722102 -1.183733
+1.0  16.0  12.0  0.542197  1.493935
+2.0  11.0   6.0 -0.069926 -0.077502
+3.0  14.0   7.0  3.878222  3.765568
+
+## 1d reversal, top vrel, by |z| quartile
+      n  days     mean%      t_day
+zq                                
+0   3.0   2.0       NaN        NaN
+1   3.0   3.0  3.759357  11.173973
+2   6.0   5.0  2.867648   1.869348
+3   2.0   2.0       NaN        NaN
+
+## 1d reversal, top vrel, by sign
+        n  days     mean%     t_day
+r                                  
+-1.0  5.0   4.0  6.577295  3.406773
+ 1.0  9.0   5.0  2.378736  1.811337
+
+## 1d reversal by agitation x sign
+                    n   days     mean%     t_day
+ag       r                                      
+agitated -1.0  1154.0  641.0  0.469691  1.690433
+          0.0     1.0    1.0       NaN       NaN
+          1.0  1289.0  686.0 -0.152672 -0.668491
+calm     -1.0   983.0  511.0 -0.125009 -0.636843
+          0.0     4.0    4.0  0.000000       NaN
+          1.0  1028.0  557.0  0.275094  1.429120
+unknown  -1.0   395.0  294.0  0.578073  1.667596
+          0.0     1.0    1.0       NaN       NaN
+          1.0   386.0  295.0  0.599966  1.898347
+
+## 1d reversal by trend x agitation
+                       n   days     mean%     t_day
+tr      ag                                         
+choppy  agitated   532.0  421.0  0.441744  1.166671
+        calm       501.0  302.0  0.340453  1.343347
+        unknown    194.0  168.0  0.562893  1.106988
+falling agitated   434.0  198.0  0.498192  1.880567
+        calm       887.0  455.0  0.095186  0.525599
+        unknown    194.0  140.0  0.650107  2.413637
+rising  agitated  1478.0  869.0 -0.071714 -0.365368
+        calm       627.0  435.0 -0.151650 -0.798191
+        unknown    394.0  342.0  0.570060  1.713530
+
+## 3d reversal (grid) by vrel quartile
+       n  days  mean%  t_day
+vrq                         
+0.0  0.0   0.0    NaN    NaN
+1.0  0.0   0.0    NaN    NaN
+2.0  0.0   0.0    NaN    NaN
+3.0  0.0   0.0    NaN    NaN
+
+## 1d reversal top vrel by window half
+           n  days     mean%     t_day
+half                                  
+w1-w12   5.0   3.0  5.879179  3.193994
+w13-w18  9.0   4.0  2.766579  5.172756
+
+## 1d reversal all by window half
+              n    days     mean%     t_day
+half                                       
+w1-w12   2418.0  1109.0  0.021543  0.167999
+w13-w18  2823.0   605.0  0.323406  2.007613
+
+## corr(|z|*vrel, reversal gain)
+0.26073597367978224
+
+## n for corr
+53
+
+## coin return by book-return decile
+      n      book      coin
+bq                         
+0   629 -0.011900  0.002432
+1   628 -0.000040  0.006338
+2   628  0.000000  0.003723
+3   628  0.000000  0.003758
+4   628  0.000000  0.004480
+5   628  0.000000 -0.000945
+6   628  0.000000  0.000664
+7   628  0.000000  0.001151
+8   628  0.000058  0.004525
+9   628  0.015276  0.008954

@@ -1,0 +1,2199 @@
+[
+  {
+    "idea": "133-01_fitted-autocorrelation-next-day-forecast",
+    "backtest": "133-01_fitted-autocorrelation-next-day-forecast_1d",
+    "parent": null,
+    "cost": 0.6978,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend + reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "a statistical model",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (-1.31)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "133-01.b1_positive-autocorrelation-day-reverses"
+    },
+    "finished_at": "2026-12-17T00:24:56Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1134,
+        "seconds": 34.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 726.0
+      },
+      "step5_verdict": {
+        "usd": 0.1794,
+        "seconds": 32.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 7.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.405,
+        "seconds": 65.7
+      }
+    }
+  },
+  {
+    "idea": "133-02_positive-autocorrelation-continuation",
+    "backtest": "133-02_positive-autocorrelation-continuation_1d",
+    "parent": null,
+    "cost": 0.7415,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend + reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "a statistical model",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.71)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-02.c1_positive-autocorrelation-day-reverses, 133-02.c2_positive-autocorrelation-down-day-rebound"
+    },
+    "finished_at": "2026-12-17T00:39:31Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1247,
+        "seconds": 37.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 726.8
+      },
+      "step5_verdict": {
+        "usd": 0.2065,
+        "seconds": 44.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.4
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.4103,
+        "seconds": 59.7
+      }
+    }
+  },
+  {
+    "idea": "133-01.b1_positive-autocorrelation-day-reverses",
+    "backtest": "133-01.b1_positive-autocorrelation-day-reverses_1d",
+    "parent": "133-01_fitted-autocorrelation-next-day-forecast",
+    "cost": 1.1091,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend + reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "a statistical model",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.62)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-01.b1.c1_fitted-dependence-predicts-reversal, 133-01.b1.c2_rising-market-negative-correlation-follow-through",
+      "7.g": "no ideas: About 70 cells were read across the coefficient, the size of the move, volatility, regime, weekday, year, coin, window half and the book's extreme days. None stands out beyond chance for that many looks: the strongest has |t| 2.78, not clustered by day, and it is unstable by window. The one consistent pattern, the rebound after sharp falls in agitated markets, is already held on the regime map (falling agitated long). The brief's own claim, that the fitted coefficient's sign persists, shows no grading at all (F1), so its effect is not in the data."
+    },
+    "finished_at": "2026-12-17T00:54:59Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1264,
+        "seconds": 39.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 758.3
+      },
+      "step5_verdict": {
+        "usd": 0.1992,
+        "seconds": 41.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.3855,
+        "seconds": 55.7
+      },
+      "step7_7.g": {
+        "usd": 0.398,
+        "seconds": 60.4
+      }
+    }
+  },
+  {
+    "idea": "133-02.c1_positive-autocorrelation-day-reverses",
+    "backtest": "133-02.c1_positive-autocorrelation-day-reverses_1d",
+    "parent": "133-02_positive-autocorrelation-continuation",
+    "cost": 1.1621,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "a statistical model",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.09)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-02.c1.c1_fitted-autocorrelation-flips-next-day, 133-02.c1.c2_falling-market-positive-autocorrelation-fade, 133-02.c1.c3_positive-autocorrelation-three-day-reversal",
+      "7.g": "0 ideas, 2 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-17T01:18:53Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0922,
+        "seconds": 22.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 589.6
+      },
+      "step5_verdict": {
+        "usd": 0.2031,
+        "seconds": 42.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 4.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4129,
+        "seconds": 59.8
+      },
+      "step7_7.c": {
+        "usd": 0.4539,
+        "seconds": 79.8
+      }
+    }
+  },
+  {
+    "idea": "134-01_absolute-shock-next-day-premium",
+    "backtest": "134-01_absolute-shock-next-day-premium_1d",
+    "parent": null,
+    "cost": 1.2995,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.71)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.d": "134-01.d1_rising-market-shock-next-day-premium, 134-01.d2_choppy-market-shock-next-day-premium",
+      "7.g": "0 ideas, 1 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-17T01:32:05Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.089,
+        "seconds": 21.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 591.6
+      },
+      "step5_verdict": {
+        "usd": 0.2064,
+        "seconds": 43.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 6.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.9
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 9.2
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4579,
+        "seconds": 68.7
+      },
+      "step7_7.d": {
+        "usd": 0.5462,
+        "seconds": 70.9
+      }
+    }
+  },
+  {
+    "idea": "134-01.d1_rising-market-shock-next-day-premium",
+    "backtest": "134-01.d1_rising-market-shock-next-day-premium_1d",
+    "parent": "134-01_absolute-shock-next-day-premium",
+    "cost": 1.3243,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+2.17)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "134-01.d1.b1_shock-premium-more-coins",
+      "7.g": "134-01.d1.g1_rising-market-up-shock-continuation, 134-01.d1.g2_choppy-market-down-shock-rebound"
+    },
+    "finished_at": "2026-12-17T01:44:55Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1451,
+        "seconds": 49.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 594.6
+      },
+      "step5_verdict": {
+        "usd": 0.1941,
+        "seconds": 37.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.1
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4381,
+        "seconds": 67.0
+      },
+      "step7_7.b": {
+        "usd": 0.547,
+        "seconds": 73.8
+      }
+    }
+  },
+  {
+    "idea": "135-01_rising-market-shock-next-rise",
+    "backtest": "135-01_rising-market-shock-next-rise_1d",
+    "parent": null,
+    "cost": 0.8969,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.55)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "common_record": "25 of 25 coins, 441 coin-windows; step 5 confirmed (main 0.00047775138832018634); step 6 not profitable enough (Sharpe +1.13, minus holding +0.10, Calmar +0.66); 1084 s",
+    "step7": {
+      "7.g": "135-01.g2_rising-market-up-shock-follow"
+    },
+    "finished_at": "2026-12-17T02:19:06Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0931,
+        "seconds": 22.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 576.5
+      },
+      "step5_verdict": {
+        "usd": 0.2028,
+        "seconds": 42.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 4.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.4
+      },
+      "common_record": {
+        "usd": 0.0,
+        "seconds": 1084.8
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 6.1
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.601,
+        "seconds": 66.3
+      },
+      "portfolio_update": {
+        "usd": 0.0,
+        "seconds": 243.7
+      }
+    }
+  },
+  {
+    "idea": "136-01_choppy-market-fall-rebound",
+    "backtest": "136-01_choppy-market-fall-rebound_1d",
+    "parent": null,
+    "cost": 1.0823,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.36)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe)",
+    "step7": {
+      "7.d": "136-01.d1_agitated-choppy-fall-rebound",
+      "7.g": "136-01.g1_choppy-agitated-scaled-fall-rebound"
+    },
+    "finished_at": "2026-12-17T02:31:54Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0826,
+        "seconds": 18.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 619.8
+      },
+      "step5_verdict": {
+        "usd": 0.1929,
+        "seconds": 37.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 6.2
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.3818,
+        "seconds": 54.3
+      },
+      "step7_7.g": {
+        "usd": 0.425,
+        "seconds": 57.3
+      }
+    }
+  },
+  {
+    "idea": "136-01.d1_agitated-choppy-fall-rebound",
+    "backtest": "136-01.d1_agitated-choppy-fall-rebound_1d",
+    "parent": "136-01_choppy-market-fall-rebound",
+    "cost": 0.9619,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.91)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe)",
+    "step7": {
+      "7.b": "136-01.d1.b1_choppy-agitated-rebound-more-coins",
+      "7.g": "no ideas: About 60 cells were read across falls, rises, multi-day stretches, volatility, close location, weekday and the book's days, and none reaches t 2; the strongest patterns (F5, F6) repeat cells the map already holds, so no pattern stands out enough to propose."
+    },
+    "finished_at": "2026-12-17T02:43:12Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.092,
+        "seconds": 22.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 552.0
+      },
+      "step5_verdict": {
+        "usd": 0.2245,
+        "seconds": 50.1
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.2451,
+        "seconds": 37.0
+      },
+      "step7_7.g": {
+        "usd": 0.4003,
+        "seconds": 47.9
+      }
+    }
+  },
+  {
+    "idea": "133-03_negative-autocorrelation-reversal",
+    "backtest": "133-03_negative-autocorrelation-reversal_1d",
+    "parent": null,
+    "cost": 2.6123,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "a statistical model",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.73)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-03.c1_positive-autocorrelation-falling-reversal, 133-03.c2_positive-autocorrelation-next-day-reversal",
+      "7.g": "133-03.g1_choppy-market-fall-rebounds"
+    },
+    "finished_at": "2026-12-17T03:05:35Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.3845,
+        "seconds": 39.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 616.7
+      },
+      "step5_verdict": {
+        "usd": 0.1967,
+        "seconds": 40.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 5.9
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4509,
+        "seconds": 70.4
+      },
+      "step7_7.c": {
+        "usd": 0.5802,
+        "seconds": 77.4
+      }
+    }
+  },
+  {
+    "idea": "136-01.g1_choppy-agitated-scaled-fall-rebound",
+    "backtest": "136-01.g1_choppy-agitated-scaled-fall-rebound_1d",
+    "parent": "136-01_choppy-market-fall-rebound",
+    "cost": 1.5924,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.67)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "step7": {
+      "7.b": "136-01.g1.b1_choppy-agitated-fall-rebound",
+      "7.e": "136-01.g1.e1_choppy-agitated-next-day-rebound, 136-01.g1.e2_convex-scaled-fall-rebound",
+      "7.g": "136-01.g1.g1_choppy-scaled-fall-rebound, 136-01.g1.g2_choppy-agitated-next-day-rebound"
+    },
+    "finished_at": "2026-12-17T03:20:21Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0913,
+        "seconds": 22.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 643.9
+      },
+      "step5_verdict": {
+        "usd": 0.2096,
+        "seconds": 45.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.b": {
+        "usd": 0.2444,
+        "seconds": 38.5
+      },
+      "step7_7.g": {
+        "usd": 0.4372,
+        "seconds": 64.7
+      },
+      "step7_7.e": {
+        "usd": 0.6099,
+        "seconds": 72.2
+      }
+    }
+  },
+  {
+    "idea": "136-01.g1.e1_choppy-agitated-next-day-rebound",
+    "backtest": "136-01.g1.e1_choppy-agitated-next-day-rebound_1d",
+    "parent": "136-01.g1_choppy-agitated-scaled-fall-rebound",
+    "cost": 0.5146,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.61)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "136-01.g1.e1.b1_choppy-agitated-rebound-more-coins"
+    },
+    "finished_at": "2026-12-17T03:31:36Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0915,
+        "seconds": 22.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 579.4
+      },
+      "step5_verdict": {
+        "usd": 0.1873,
+        "seconds": 33.9
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.2358,
+        "seconds": 33.1
+      }
+    }
+  },
+  {
+    "idea": "136-01.g1.e2_convex-scaled-fall-rebound",
+    "backtest": "136-01.g1.e2_convex-scaled-fall-rebound_1d",
+    "parent": "136-01.g1_choppy-agitated-scaled-fall-rebound",
+    "cost": 0.3293,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.11)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "common_record": "25 of 25 coins, 391 coin-windows; step 5 confirmed (main 0.016237141747849803); step 6 profitable enough (Sharpe +1.07, minus holding +0.09, Calmar +1.02); 1004 s",
+    "step7": {},
+    "finished_at": "2026-12-17T04:03:19Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1291,
+        "seconds": 41.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 578.4
+      },
+      "step5_verdict": {
+        "usd": 0.2002,
+        "seconds": 39.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "common_record": {
+        "usd": 0.0,
+        "seconds": 1004.0
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 6.4
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "portfolio_update": {
+        "usd": 0.0,
+        "seconds": 227.5
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1_choppy-market-fall-rebounds",
+    "backtest": "133-03.g1_choppy-market-fall-rebounds_1d",
+    "parent": "133-03_negative-autocorrelation-reversal",
+    "cost": 2.6569,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.69)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-03.g1.b1_choppy-fall-rebound-more-coins",
+      "7.g": "0 ideas, 3 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-17T07:30:17Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.2995,
+        "seconds": 20.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 670.3
+      },
+      "step5_verdict": {
+        "usd": 0.1748,
+        "seconds": 29.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.5429,
+        "seconds": 71.9
+      },
+      "step7_7.g": {
+        "usd": 0.6397,
+        "seconds": 77.3
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1.b1_choppy-fall-rebound-more-coins",
+    "backtest": "133-03.g1.b1_choppy-fall-rebound-more-coins_1d",
+    "parent": "133-03.g1_choppy-market-fall-rebounds",
+    "cost": 1.2303,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.15)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.d": "133-03.g1.b1.d1_agitated-choppy-fall-rebound, 133-03.g1.b1.d2_deep-choppy-fall-rebound, 133-03.g1.b1.d3_deep-agitated-choppy-rebound",
+      "7.g": "0 ideas, 1 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-17T07:44:24Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0825,
+        "seconds": 17.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 676.3
+      },
+      "step5_verdict": {
+        "usd": 0.1841,
+        "seconds": 36.4
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 8.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4223,
+        "seconds": 55.1
+      },
+      "step7_7.d": {
+        "usd": 0.5414,
+        "seconds": 63.9
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1.b1.d1_agitated-choppy-fall-rebound",
+    "backtest": "133-03.g1.b1.d1_agitated-choppy-fall-rebound_1d",
+    "parent": "133-03.g1.b1_choppy-fall-rebound-more-coins",
+    "cost": 0.6542,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.26)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-03.g1.b1.d1.b1_agitated-choppy-fall-rebound, 133-03.g1.b1.d1.b2_deepest-choppy-falls-rebound"
+    },
+    "finished_at": "2026-12-17T07:57:39Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0843,
+        "seconds": 18.7
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 652.2
+      },
+      "step5_verdict": {
+        "usd": 0.1978,
+        "seconds": 38.9
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.3721,
+        "seconds": 53.1
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1.b1.d2_deep-choppy-fall-rebound",
+    "backtest": "133-03.g1.b1.d2_deep-choppy-fall-rebound_1d",
+    "parent": "133-03.g1.b1_choppy-fall-rebound-more-coins",
+    "cost": 0.5072,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.67)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-03.g1.b1.d2.b1_deep-choppy-fall-more-coins"
+    },
+    "finished_at": "2026-12-17T08:11:13Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0926,
+        "seconds": 22.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 719.2
+      },
+      "step5_verdict": {
+        "usd": 0.1835,
+        "seconds": 33.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.4
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.2311,
+        "seconds": 32.6
+      }
+    }
+  },
+  {
+    "idea": "133-03.g1.b1.d3_deep-agitated-choppy-rebound",
+    "backtest": "133-03.g1.b1.d3_deep-agitated-choppy-rebound_1d",
+    "parent": "133-03.g1.b1_choppy-fall-rebound-more-coins",
+    "cost": 1.1329,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.21)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "133-03.g1.b1.d3.b1_deep-choppy-agitated-rebound-more-coins, 133-03.g1.b1.d3.b2_deep-agitated-fall-rebound",
+      "7.g": "0 ideas, 2 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-17T08:24:48Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0884,
+        "seconds": 20.6
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 677.2
+      },
+      "step5_verdict": {
+        "usd": 0.1971,
+        "seconds": 37.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.405,
+        "seconds": 59.6
+      },
+      "step7_7.g": {
+        "usd": 0.4424,
+        "seconds": 72.2
+      }
+    }
+  },
+  {
+    "idea": "138-01_choppy-fall-volume-compound-rebound",
+    "backtest": "138-01_choppy-fall-volume-compound-rebound_1d",
+    "parent": null,
+    "cost": 1.7577,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+3.22)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "step7": {
+      "7.c": "138-01.c1_choppy-compound-rebound-next-day, 138-01.c2_choppy-agitated-heavy-fall-rebound, 138-01.c3_choppy-fall-plus-volume-rebound",
+      "7.e": "138-01.e1_choppy-heavy-volume-fall-size-rebound",
+      "7.g": "138-01.g1_agitated-chop-volume-fall-rebound"
+    },
+    "finished_at": "2026-12-17T08:39:49Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0945,
+        "seconds": 24.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 718.6
+      },
+      "step5_verdict": {
+        "usd": 0.2043,
+        "seconds": 43.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 4.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.c": {
+        "usd": 0.4095,
+        "seconds": 58.9
+      },
+      "step7_7.g": {
+        "usd": 0.447,
+        "seconds": 68.6
+      },
+      "step7_7.e": {
+        "usd": 0.6024,
+        "seconds": 69.8
+      }
+    }
+  },
+  {
+    "idea": "138-02_choppy-heavy-volume-fall-rebound",
+    "backtest": "138-02_choppy-heavy-volume-fall-rebound_1d",
+    "parent": null,
+    "cost": 0.2944,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+3.83)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "common_record": "25 of 25 coins, 441 coin-windows; step 5 confirmed (main 0.0012595924628597893); step 6 not profitable enough (Sharpe +0.77, minus holding +0.07, Calmar +0.53); 1296 s",
+    "step7": {},
+    "finished_at": "2026-12-17T23:37:58Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.096,
+        "seconds": 24.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 693.9
+      },
+      "step5_verdict": {
+        "usd": 0.1984,
+        "seconds": 42.0
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 8.500000000000002
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 3.0999999999999996
+      },
+      "common_record": {
+        "usd": 0.0,
+        "seconds": 1296.1
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 19.2
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "portfolio_update": {
+        "usd": 0.0,
+        "seconds": 170.2
+      }
+    }
+  },
+  {
+    "idea": "138-01.e1_choppy-heavy-volume-fall-size-rebound",
+    "backtest": "138-01.e1_choppy-heavy-volume-fall-size-rebound_1d",
+    "parent": "138-01_choppy-fall-volume-compound-rebound",
+    "cost": 2.647,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.74)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "step7": {
+      "7.b": "138-01.e1.b1_heavy-volume-fall-rebound-more-coins, 138-01.e1.b2_choppy-fall-size-plus-volume",
+      "7.e": "138-01.e1.e1_choppy-volume-graded-fall-rebound, 138-01.e1.e2_choppy-fall-times-volume-rebound"
+    },
+    "finished_at": "2026-12-17T23:49:46Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.3146,
+        "seconds": 24.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 561.7
+      },
+      "step5_verdict": {
+        "usd": 0.2121,
+        "seconds": 41.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.4613,
+        "seconds": 69.6
+      },
+      "step7_7.e": {
+        "usd": 0.659,
+        "seconds": 76.6
+      }
+    }
+  },
+  {
+    "idea": "138-01.e1.e1_choppy-volume-graded-fall-rebound",
+    "backtest": "138-01.e1.e1_choppy-volume-graded-fall-rebound_1d",
+    "parent": "138-01.e1_choppy-heavy-volume-fall-size-rebound",
+    "cost": 0.2923,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+3.21)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "common_record": "25 of 25 coins, 441 coin-windows; step 5 confirmed (main 0.001433053103985714); step 6 not profitable enough (Sharpe +0.77, minus holding +0.07, Calmar +0.53); 1070 s",
+    "step7": {},
+    "finished_at": "2026-12-18T00:21:45Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1025,
+        "seconds": 26.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 591.9
+      },
+      "step5_verdict": {
+        "usd": 0.1898,
+        "seconds": 33.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "common_record": {
+        "usd": 0.0,
+        "seconds": 1070.8
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 4.9
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "portfolio_update": {
+        "usd": 0.0,
+        "seconds": 184.8
+      }
+    }
+  },
+  {
+    "idea": "138-01.e1.e2_choppy-fall-times-volume-rebound",
+    "backtest": "138-01.e1.e2_choppy-fall-times-volume-rebound_1d",
+    "parent": "138-01.e1_choppy-heavy-volume-fall-size-rebound",
+    "cost": 0.7232,
+    "step3": "plan",
+    "category": {
+      "information": "price + volume",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.47)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.d": "138-01.e1.e2.d1_choppy-volume-fall-after-slide, 138-01.e1.e2.d2_choppy-volume-fall-two-day-rebound"
+    },
+    "finished_at": "2026-12-18T00:50:30Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0876,
+        "seconds": 19.9
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 540.3
+      },
+      "step5_verdict": {
+        "usd": 0.2028,
+        "seconds": 45.800000000000004
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.5
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 8.7
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.4
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.4328,
+        "seconds": 68.1
+      }
+    }
+  },
+  {
+    "idea": "136-01.d1.b1_choppy-agitated-rebound-more-coins",
+    "backtest": "136-01.d1.b1_choppy-agitated-rebound-more-coins_1d",
+    "parent": "136-01.d1_agitated-choppy-fall-rebound",
+    "cost": 0.9216,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "confirmed (+2.04)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "common_record": "25 of 25 coins, 391 coin-windows; step 5 confirmed (main 0.0008187748230565505); step 6 profitable enough (Sharpe +1.06, minus holding +0.08, Calmar +0.89); 980 s",
+    "step7": {
+      "7.g": "no ideas: The only new pattern that stands out off the held map is the falling-agitated Friday rise (F4), and it is a calendar condition that cannot be written as a graded idea. The on-theme findings (F1\u2013F3) confirm the tested idea as it is, and F5 repeats books the map already holds in falling calm short."
+    },
+    "finished_at": "2026-12-18T01:21:50Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0844,
+        "seconds": 18.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 562.5
+      },
+      "step5_verdict": {
+        "usd": 0.1972,
+        "seconds": 39.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "common_record": {
+        "usd": 0.0,
+        "seconds": 980.0
+      },
+      "similarity_check": {
+        "usd": 0.0,
+        "seconds": 4.4
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.g": {
+        "usd": 0.64,
+        "seconds": 73.5
+      },
+      "portfolio_update": {
+        "usd": 0.0,
+        "seconds": 195.7
+      }
+    }
+  },
+  {
+    "idea": "136-01.g1.b1_choppy-agitated-fall-rebound",
+    "backtest": "136-01.g1.b1_choppy-agitated-fall-rebound_1d",
+    "parent": "136-01.g1_choppy-agitated-scaled-fall-rebound",
+    "cost": 1.7373,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 48,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.44)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "step7": {
+      "7.b": "136-01.g1.b1.b1_choppy-agitated-convex-fall-rebound",
+      "7.e": "136-01.g1.b1.e1_choppy-agitated-outsized-fall-next-day",
+      "7.g": "136-01.g1.b1.g1_calm-chop-scaled-fall-rebound"
+    },
+    "finished_at": "2026-12-18T01:33:27Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0909,
+        "seconds": 22.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 570.5
+      },
+      "step5_verdict": {
+        "usd": 0.192,
+        "seconds": 34.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.0
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.3846,
+        "seconds": 50.9
+      },
+      "step7_7.e": {
+        "usd": 0.612,
+        "seconds": 63.7
+      },
+      "step7_7.g": {
+        "usd": 0.4578,
+        "seconds": 65.4
+      }
+    }
+  },
+  {
+    "idea": "136-01.g1.b1.e1_choppy-agitated-outsized-fall-next-day",
+    "backtest": "136-01.g1.b1.e1_choppy-agitated-outsized-fall-next-day_1d",
+    "parent": "136-01.g1.b1_choppy-agitated-fall-rebound",
+    "cost": 1.0027,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.95)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "136-01.g1.b1.e1.b1_choppy-agitated-fall-more-coins",
+      "7.g": "136-01.g1.b1.e1.g1_choppy-agitated-fall-two-day-rebound"
+    },
+    "finished_at": "2026-12-18T01:45:08Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1103,
+        "seconds": 30.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 566.4
+      },
+      "step5_verdict": {
+        "usd": 0.2024,
+        "seconds": 38.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 1.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.2591,
+        "seconds": 41.3
+      },
+      "step7_7.g": {
+        "usd": 0.4309,
+        "seconds": 60.8
+      }
+    }
+  },
+  {
+    "idea": "137-01_choppy-fall-convex-rebound",
+    "backtest": "137-01_choppy-fall-convex-rebound_1d",
+    "parent": null,
+    "cost": 1.1515,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.43)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "137-01.c1_choppy-fall-proportional-rebound, 137-01.c2_choppy-agitated-fall-rebound",
+      "7.g": "137-01.g1_choppy-fall-proportional-rebound"
+    },
+    "finished_at": "2026-12-18T01:57:15Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1054,
+        "seconds": 28.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 592.5
+      },
+      "step5_verdict": {
+        "usd": 0.2147,
+        "seconds": 44.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.g": {
+        "usd": 0.425,
+        "seconds": 53.8
+      },
+      "step7_7.c": {
+        "usd": 0.4064,
+        "seconds": 55.5
+      }
+    }
+  },
+  {
+    "idea": "134-02_large-down-day-next-rise",
+    "backtest": "134-02_large-down-day-next-rise_1d",
+    "parent": null,
+    "cost": 1.0754,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "reversal",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.05)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "134-02.b1_agitated-deep-fall-next-day-rise, 134-02.b2_deep-fall-rise-more-coins",
+      "7.g": "134-02.g1_choppy-deep-fall-next-rise, 134-02.g2_deep-low-close-fall-rebound, 134-02.g3_two-sided-shock-next-day-rise"
+    },
+    "finished_at": "2026-12-18T02:09:32Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0944,
+        "seconds": 24.5
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 611.7
+      },
+      "step5_verdict": {
+        "usd": 0.185,
+        "seconds": 33.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.3
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.3597,
+        "seconds": 47.4
+      },
+      "step7_7.g": {
+        "usd": 0.4363,
+        "seconds": 60.3
+      }
+    }
+  },
+  {
+    "idea": "134-02.b1_agitated-deep-fall-next-day-rise",
+    "backtest": "134-02.b1_agitated-deep-fall-next-day-rise_1d",
+    "parent": "134-02_large-down-day-next-rise",
+    "cost": 0.9368,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.15)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "134-02.b1.b1_agitated-deep-fall-more-coins",
+      "7.g": "0 ideas, 2 discoveries (2 explorations)"
+    },
+    "finished_at": "2026-12-18T02:20:57Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0906,
+        "seconds": 21.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 561.9
+      },
+      "step5_verdict": {
+        "usd": 0.1859,
+        "seconds": 34.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.2
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.2346,
+        "seconds": 35.8
+      },
+      "step7_7.g": {
+        "usd": 0.4257,
+        "seconds": 62.0
+      }
+    }
+  },
+  {
+    "idea": "134-02.b2_deep-fall-rise-more-coins",
+    "backtest": "134-02.b2_deep-fall-rise-more-coins_1d",
+    "parent": "134-02_large-down-day-next-rise",
+    "cost": 1.0565,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 24,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+1.18)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.b": "134-02.b2.b1_agitated-deep-fall-rebound",
+      "7.g": "134-02.b2.g1_choppy-deep-fall-next-rise, 134-02.b2.g2_rising-up-shock-continues, 134-02.b2.g3_low-closing-shock-fall-rebounds"
+    },
+    "finished_at": "2026-12-18T02:33:28Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0848,
+        "seconds": 19.2
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 615.8
+      },
+      "step5_verdict": {
+        "usd": 0.1792,
+        "seconds": 31.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 4.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.3754,
+        "seconds": 50.9
+      },
+      "step7_7.g": {
+        "usd": 0.4171,
+        "seconds": 59.6
+      }
+    }
+  }
+]
