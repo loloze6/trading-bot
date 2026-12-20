@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
 sys.path.insert(0, str(STEPS / "common"))
 from lib import write_atomic  # noqa: E402
+import record_files as rf  # noqa: E402  (a record's per-period files, loose or packed: common/record_files.py)
 
 WINDOWS = STEPS / "04_backtest" / "windows"
 DATA = STEPS.parents[1] / "trading-bot" / "local_data"
@@ -80,9 +81,8 @@ def main_values(result):
 
 def coverage(record):
     """The coins that ran at least one window in a record, and how many (coin, window) pairs ran."""
-    ran = sorted(d.name for d in record.iterdir() if d.is_dir() and any(d.glob("w*/metrics.json"))) \
-        if record.is_dir() else []
-    return ran, sum(len(list((record / c).glob("w*/metrics.json"))) for c in ran)
+    by_coin = rf.windows_by_coin(record) if record.is_dir() else {}
+    return sorted(by_coin), sum(by_coin.values())
 
 
 def reading(in_sample, verdict, check):
@@ -104,7 +104,7 @@ def reading(in_sample, verdict, check):
 def backtest_ran(record):
     """Step 4's output exists: its run.md, and at least one window run (a coin's w*/metrics.json). A record where no
     window ran (the dates not fetched, for example) is not an output: step 4 is called again on the next call."""
-    return (record / "run.md").exists() and any(record.glob("*/w*/metrics.json"))
+    return (record / "run.md").exists() and bool(rf.glob(record, "*/w*/metrics.json"))
 
 
 def call(cmd, period):

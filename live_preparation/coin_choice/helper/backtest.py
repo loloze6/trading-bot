@@ -103,7 +103,10 @@ def record_sources(row):
 
 
 def has_record(row, coin):
-    return any(coin in cs and (rec / f"{coin}USD").exists() for rec, cs in record_sources(row))
+    """The book has a record on the coin: a source covering the coin holds its folder, loose or packed
+    (common/record_files.py: in a clone a packed record's coins exist only in its pack)."""
+    import record_files as rf
+    return any(coin in cs and f"{coin}USD" in rf.coins(rec) for rec, cs in record_sources(row))
 
 
 def run_records(version, coin_list, python):

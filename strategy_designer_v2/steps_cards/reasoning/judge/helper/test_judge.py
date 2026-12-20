@@ -98,9 +98,12 @@ def test_remove_gives_the_weights_by_rule_5():
 
 
 def test_the_frame_sizes_today_as_the_live_file():
-    """change.md, the frame (2026-12-10): today's weights, sized as a version, give the live file's figures."""
+    """change.md, the frame (2026-12-10): today's weights, sized as a version, give the live file's figures, on the
+    records the live file was made on (common/live_file_records.py; the operator's option B, 2026-12-20)."""
+    import live_file_records
     import portfolio_book as pb
-    B = pb.Book(jg.ACCOUNT, pb.LIVE)
+    with live_file_records.pinned():
+        B = pb.Book(jg.ACCOUNT, pb.LIVE)
     r = jg.evaluate(B, dict(B.weights), None, pb)
     assert abs(r["size"] - B.file["size"]) < 1e-3
     assert abs(r["correlation_factor"] - B.file["coin_scaling"]["correlation_factor"]) < 1e-4

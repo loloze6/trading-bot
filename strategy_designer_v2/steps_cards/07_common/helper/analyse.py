@@ -167,14 +167,15 @@ IDEA_DEFINITION = (COMMON / "idea_definition.md").read_text()
 def recorded_cost(record):
     """The cost of a trade (common/measures.md): twice the fee plus the coin's slippage, from each coin's first window
     manifest (config.cost_model), as a share of the value traded; the mean over the record's coins. None if not recorded."""
+    import record_files as rf          # the per-period files, loose or packed (common/record_files.py)
     costs = []
-    for coin in sorted(p for p in Path(record).iterdir() if p.is_dir()):
-        m = next(iter(sorted(coin.glob("w*/manifest.json"))), None)
-        cm = (json.loads(m.read_text()).get("config") or {}).get("cost_model") if m else None
+    for coin in rf.coins(record):
+        m = next(iter(rf.glob(record, f"{coin}/w*/manifest.json")), None)
+        cm = (rf.read_json(record, m).get("config") or {}).get("cost_model") if m else None
         if not cm or "fee_bps" not in cm:
             continue
         slip = cm.get("slippage_bps") or {}
-        s = slip.get(coin.name, slip.get("default", 0.0)) if isinstance(slip, dict) else float(slip)
+        s = slip.get(coin, slip.get("default", 0.0)) if isinstance(slip, dict) else float(slip)
         costs.append(2 * (float(cm["fee_bps"]) + float(s)) / 1e4)
     return sum(costs) / len(costs) if costs else None
 

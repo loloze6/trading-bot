@@ -1,13 +1,16 @@
-"""The live portfolio's arithmetic reproduces the reference daily file and the file's worst fall at the factors."""
+"""The live portfolio's arithmetic reproduces the reference daily file and the file's worst fall at the factors, on the
+records the live file was made on (`live_file_records.py`; the operator's option B, 2026-12-20)."""
 import pandas as pd
 import pytest
 
+import live_file_records
 import portfolio_book as pb
 
 
 @pytest.fixture(scope="module")
 def book():
-    return pb.Book(538.0)
+    with live_file_records.pinned():
+        return pb.Book(538.0)
 
 
 def test_reproduces_the_reference_daily_return(book):

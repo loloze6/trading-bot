@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
 from book_returns import bar_of, book_returns, timeframes_from, HOURS  # noqa: E402
 from lib import idea_code, write_atomic, utc_now  # noqa: E402
+import record_files as rf  # noqa: E402  (a record's per-period files, loose or packed: common/record_files.py)
 from regime import regime_name, REGIMES, built_for, per_day, record_plan  # noqa: E402
 
 REGISTER = FUNC / "register"
@@ -247,7 +248,7 @@ def add(record, run, root=REGISTER, steps=STEPS):
     if kind is None:
         sys.exit(f"{rid}: not a book of the register in {run} (step 5 confirmed is needed, and a result of the regime in force)")
     bar = bar_of(record)
-    m = json.loads(next(record.glob("*/w*/manifest.json")).read_text())
+    m = rf.read_json(record, rf.first(record, "*/w*/manifest.json"))
     row = {"key": key(run, rid), "run": run, "id": rid, "bar": bar, "kind": kind,
            "coins": sorted(p.name for p in record.iterdir() if p.is_dir()), "side": book_side(record),
            "git_sha": m.get("git_sha", ""), "made_utc": m.get("created_utc", "")[:19], "added_utc": utc_now()}
