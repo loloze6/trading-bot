@@ -361,3 +361,6 @@ night20261218_market_raw | the raw layer (no plan: built with the layer) | Coins
 night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinBehindLeadersComponent | built: CoinBehindLeadersComponent {"period": 20}
 night20261218_data_on_market_raw | the price of leverage made readable (no plan: built with its feed, the merge of 2026-12-18) | LendingRateLevelComponent | built: LendingRateLevelComponent {"period": 5}
 night20261218_data_on_market_raw | US yields made readable (no plan: built with their feeds, the merge of 2026-12-18) | YieldChangeComponent | built: YieldChangeComponent {"period": 20, "maturity": "2y"}
+n1217_tradesize_run | 133-02_sustained-large-trades-extend-move_1d | SignedLargeTradeRunStrength | built: MoveSignedTradeSizeRunExcessComponent {"max_bars": 60, "min_run": 3, "period": 30, "return_period": 3}
+n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | TradeCountRatioComponent | built: TradeCountRatioComponent {"period": 30}
+n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | CrowdBurstReversalComponent | built: SmallTradeBurstScaledReversalComponent {"count_period": 30, "size_period": 30, "vol_period": 30}

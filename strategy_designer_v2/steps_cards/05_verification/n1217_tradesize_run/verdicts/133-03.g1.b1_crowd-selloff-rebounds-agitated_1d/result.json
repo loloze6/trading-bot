@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-bar move over long bets on agitated bars (before costs)",
+    "value": 0.014200747277389552,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 2.3339605750506864
+    },
+    "threshold": "confirm: mean > 0 with day-pooled t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on forecast size",
+    "value": -0.0010594352900263877,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 239,
+    "cases": 363,
+    "active bars": 538
+  },
+  "decided_by": "A t of 2 or more whose slope on the forecast size is not positive is inconclusive.",
+  "reading": "A case is the first long bet (forecast rise >= 2 points from its lowest long level since the last bet, from 0 after flat) in each 2-bar grid cell (positions 0,2,4,... of each window) on a bar whose regime_agitation is 'agitated', its return taken from that bar's close over 2 bars within the window; the drift is the coin's mean 2-bar return on the same grid over all its windows; the 'forecast size' of the slope is the forecast at the signal bar; the day-pooled t uses the clustered standard error with a G/(G-1) correction (the ordinary t when each day has one case).",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 538,
+    "in_regime": 538,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.334 (not below 1), 239 cases (30 needed)",
+    "t_in_idea_direction": 2.3339605750506864,
+    "cases": 239
+  }
+}
