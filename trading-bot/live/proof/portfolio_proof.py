@@ -27,6 +27,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 BOT = Path(__file__).resolve().parents[2]
@@ -260,13 +261,39 @@ def timing(run_dir):
 
 
 def p2(run_dir, portfolio_steps):
-    worst = {}
+    """After each hour's orders, every coin's gap to its target is at most half a step, or no order could close it:
+    the order closing it would be worth less than Kraken's minimum order value at the hour's price (every mode whose
+    account applies the minimum, i.e. all but `backtest`: live_preparation/02_execution.md). A gap whose hour has no
+    recorded price is not excused (its value is unknown): it counts. Returns each coin's largest gap in steps among
+    the gaps an order could close, and the gaps left by the minimum (count, largest USD)."""
+    from live import kraken, portfolio as pf
+    worst, held = {}, {"gaps": 0, "largest_usd": 0.0}
     for s, info in sessions(run_dir):
         c = pd.read_csv(s / "coins.csv")
+        minimum = 0.0 if info.get("mode") == "backtest" else kraken.MIN_ORDER_VALUE
         for coin, g in c.groupby("coin"):
             step = info["steps"][coin]
-            worst[coin] = max(worst.get(coin, 0.0), float((g["gap_left"].abs() / step).max()))
+            gaps = g["gap_left"].abs() / step
+            if minimum:
+                price = _hour_closes(s, coin).reindex(pd.to_datetime(g["hour"], format="ISO8601")).to_numpy()
+                by_minimum = (gaps > 0.5 + 1e-9) & np.array([pf.order(gap, 0.0, step, p, minimum) == 0
+                                                    for gap, p in zip(g["gap_left"], price)], dtype=bool)
+                held["gaps"] += int(by_minimum.sum())
+                if by_minimum.any():
+                    held["largest_usd"] = max(held["largest_usd"],
+                                              float((g["gap_left"].abs() * price)[by_minimum.to_numpy()].max()))
+                gaps = gaps[~by_minimum.to_numpy()]
+            worst[coin] = max(worst.get(coin, 0.0), float(gaps.max()) if len(gaps) else 0.0)
+    worst["_held_by_minimum"] = held
     return worst
+
+
+def _hour_closes(session_dir, coin):
+    """The close of the hour that ended at each hour (the mark the cycle of that hour used), from the recorded
+    candles: indexed by the hour's end."""
+    d = pd.read_csv(Path(session_dir) / "candles" / f"{coin}.csv", usecols=["timestamp", "close"])
+    d["end"] = pd.to_datetime(d["timestamp"], format="ISO8601") + datetime.timedelta(hours=1)
+    return d.drop_duplicates("end", keep="last").set_index("end")["close"]
 
 
 def rounding(session_dir):
@@ -406,8 +433,11 @@ def main(run_dir, kind, max_daily=None, max_cum=None):
         print("PASS" if ok else "FAIL")
         return ok
     worst = p2(run_dir, None)
+    held = worst.pop("_held_by_minimum")
     p2_ok = all(x <= 0.5 + 1e-9 for x in worst.values())
-    print(f"P2 positions: the largest gap left is {max(worst.values()):.3f} of a step (pass: at most 0.5)")
+    print(f"P2 positions: the largest gap left is {max(worst.values()):.3f} of a step (pass: at most 0.5); "
+          f"gaps no order could close (under the minimum order value): {held['gaps']}, at most {held['largest_usd']:.4f} USD")
+    worst["_held_by_minimum"] = held
     r3 = p3(run_dir, portfolio)
     show_p3(r3)
     b = r3["before_costs"]["residual"]       # the residual after the measured rounding (the operator, 2026-12-08)

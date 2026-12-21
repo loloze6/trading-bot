@@ -78,11 +78,12 @@ make_file() {  # make_file NAME MODE GROUP  (content on stdin); creates only whe
     chmod "$2" "$path"
 }
 make_file run.env 0644 root <<'EOT'
-# The run the service trades (live_preparation/04_hosting.md, D4). A new run: change RUN_NAME (and PORTFOLIO), then
+# The run the service trades (live_preparation/04_hosting.md, D4). A fresh host starts in paper on the final portfolio
+# (the live host's own file says live: 06_live.md). A new run: change RUN_NAME (and PORTFOLIO), then
 #   sudo systemctl restart trading-bot
 # No quotes, no spaces around the = sign.
-RUN_NAME=connectivity_v8_20coins
-PORTFOLIO=portfolios/v8_20coins/portfolio.json
+RUN_NAME=paper_v8_24coins
+PORTFOLIO=portfolios/v8_24coins/portfolio.json
 MODE=paper
 # Live only (live_preparation/06_live.md, L3): with MODE=live, add the line ORDERS=--orders on. Absent: no order is
 # ever sent (MODE=live is then refused at start).
