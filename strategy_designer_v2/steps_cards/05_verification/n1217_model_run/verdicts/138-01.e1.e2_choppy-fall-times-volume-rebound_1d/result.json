@@ -1,0 +1,51 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast x next-day excess return, choppy bars with forecast>0",
+    "value": 0.039870689238797344,
+    "statistic": {
+      "name": "t by day (cases of a day summed)",
+      "value": 2.466145802547313
+    },
+    "threshold": "t >= 2 with a positive mean to confirm (and tercile difference > 0); t <= -2 with a negative mean to reject"
+  },
+  "supporting_check": {
+    "name": "top minus bottom tercile mean next-day excess return (Welch t 3.51)",
+    "value": 0.007946803582881402,
+    "passed": true
+  },
+  "counts": {
+    "forecast>0 cases": 3377,
+    "distinct days": 1681,
+    "top tercile cases": 1125,
+    "middle tercile cases": 1126,
+    "bottom tercile cases": 1126
+  },
+  "decided_by": "The main measure is positive with t >= 2 and the top-minus-bottom tercile difference is above 0.",
+  "reading": "The down day is read from the sign of the component's raw value (the close-to-close return where it is missing) with the expected side long, regime ignored in the check; cases are choppy-regime bars (regime_trend == 'choppy') with forecast > 0 and a next close in the same window, the excess return subtracts the coin's mean next-day return over all its windows, the day-clustered t sums each day's deviations, terciles are three equal-count groups ranked by forecast (ties by coin and time), and the supporting check passes when the top-minus-bottom difference is above 0 (its Welch t reported); unreached minimum counts give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3408,
+    "in_regime": 3408,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.02488 on the check half (2022 onward) against +0.03987 on every window",
+    "main": 0.02487729245807915,
+    "statistic": 1.3542808984668755,
+    "counts": {
+      "forecast>0 cases": 2238,
+      "distinct days": 1004,
+      "top tercile cases": 746,
+      "middle tercile cases": 746,
+      "bottom tercile cases": 746
+    }
+  }
+}

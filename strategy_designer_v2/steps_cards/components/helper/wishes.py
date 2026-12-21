@@ -9,9 +9,12 @@ from pathlib import Path
 
 STEPS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(STEPS / "common"))
-from lib import CATALOGUE, catalogue_version, header_fields  # noqa: E402  (shared helpers, common/lib.py)
+from lib import CATALOGUE, catalogue_version, data_version, header_fields  # noqa: E402  (shared helpers, common/lib.py)
 
 WISH = re.compile(r"^- Component:\s*(.+)$", re.M)
+# a "cannot build" that is a limit of the data: the version of what the data provided when it was answered (card,
+# "A limit of the data")
+DATA_LIMIT = re.compile(r"\[a limit of the data; data version ([0-9a-f]{12})\]$")
 ANSWERS = ("built", "exists", "cannot build")
 
 
@@ -51,11 +54,28 @@ def answer_kind(answer):
     return next((k for k in ANSWERS if answer.startswith(k + ":")), None)
 
 
-def open_wishes(runs, root=STEPS):
-    """[(run, plan id, wish name, wish text)] for the wishes of these runs with no line in the index."""
+def data_limit_version(answer):
+    """The data version a "cannot build" that is a limit of the data was answered at, or None (any other answer)."""
+    m = DATA_LIMIT.search(answer or "")
+    return m.group(1) if answer_kind(answer or "") == "cannot build" and m else None
+
+
+def is_open(answer, version):
+    """A wish is open with no line in the index, or when its last answer is a limit of the data answered at another
+    version of what the data provides than `version` (today's): asked again once per change (card, "A limit of the
+    data")."""
+    if answer is None:
+        return True
+    v = data_limit_version(answer)
+    return v is not None and v != version
+
+
+def open_wishes(runs, root=STEPS, version=None):
+    """[(run, plan id, wish name, wish text)] for the open wishes of these runs (`is_open`)."""
     done = answers(root)
+    version = version or data_version()
     return [(run, pid, name, text) for run in runs for pid, ws in wishes_of(run, root).items() for name, text in ws
-            if (run, pid, name) not in done]
+            if is_open(done.get((run, pid, name)), version)]
 
 
 def answered(runs, root=STEPS):

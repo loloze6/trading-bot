@@ -191,12 +191,12 @@ def test_the_last_tests_coins_are_never_read(tmp_path, monkeypatch):
     F.update("vT", "py", update_data=True, folder=tmp_path / "rec", portfolios=ports, steps=steps,
              run_book=fake_runner(calls, tmp_path, {k: {} for k in VALUES}), guard=lambda p, w: None)
     final = set(F.coins.FINAL)
-    assert asked and calls and all(c == F.coins.portfolio_group() for c in asked + [c for _, _, c in calls])
-    assert not final & set(F.coins.portfolio_group())
+    assert asked and calls and all(c == F.coins.common_record_coins() for c in asked + [c for _, _, c in calls])
+    assert not final & set(F.coins.common_record_coins())
     text = Path(F.__file__).read_text()
     assert "FINAL" not in text and not any(f"{c}USD" in text for c in final)
     cmd = []
     monkeypatch.undo()
     monkeypatch.setattr(F.subprocess, "run", lambda c, **k: cmd.append(c) or type("R", (), {"stdout": "", "stderr": ""})())
-    F.extend_data("py", F.coins.portfolio_group())
-    assert cmd[0][cmd[0].index("--coins") + 1:] == F.coins.portfolio_group()   # the tool gets the coins by name
+    F.extend_data("py", F.coins.common_record_coins())
+    assert cmd[0][cmd[0].index("--coins") + 1:] == F.coins.common_record_coins()   # the tool gets the coins by name

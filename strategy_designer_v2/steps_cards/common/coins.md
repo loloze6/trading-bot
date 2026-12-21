@@ -1,7 +1,8 @@
 # Coins: the universe, the categories, the final draw
 
 (Shared definition, read by `data_use.md`. Written 2026-11-26, the operator's go on `data_use.md`'s design; the research
-draw among drawable coins, 2026-11-27, next steps A12. Code: `common/coins.py`.)
+draw among drawable coins, 2026-11-27, next steps A12; the second final draw, 2026-12-18 (session E of the night, on its
+branch, for the operator's approval). Code: `common/coins.py`.)
 
 ## Business objective, one question
 **Which coins may the research, the portfolio and the final test use, so that every kind of crypto is represented and
@@ -46,39 +47,91 @@ advertising in a browser, MANA a game world); none of the seven fits, and every 
 the research draw takes one coin per category, so every run draws BAT or MANA; the final group has no Applications
 coin until the next final draw.
 
-## The categories (one category per coin; the coin's main use, as public category lists such as CoinGecko's describe it; read once on 2026-11-26, fixed until the next draw)
+## The universe at the draw of 2026-12-18: the rule of 2026-11-28, applied
+The universe's rule is applied once per final draw (above). At the draw of 2026-12-18 it is the rule of 2026-11-28,
+measured on the table of 2026-11-28 (`universe_measure_2026-11-28.csv`: rules 1, 2 and 4) and counted with today's
+warm-up (rule 3: the regime detector's 475 days since topic 62, not the 790 of 2026-11-28); rules 2 and 4 checked again
+on the day of the draw for the coins that enter (Kraken's daily candles to 2026-12-16; Kraken Futures' instruments).
+**Seven coins enter** (none of them in a group before, none read by a research step):
+| Coin | Category | On Kraken since | Traded a day, median 12 months (2026-11-28; at the draw) | Check-half windows testable (of 14, 475 days) | Perpetual |
+|---|---|---|---|---|---|
+| APT | platforms | 2022-10-19 | 225,000; 224,000 | 7 | PF_APTUSD |
+| ICP | platforms (see below) | 2022-03-18 | 763,000; 773,000 | 9 | PF_ICPUSD |
+| CVX | finance | 2022-03-29 | 105,000; 111,000 | 9 | PF_CVXUSD |
+| JASMY | infrastructure | 2022-04-01 | 117,000; 116,000 | 9 | PF_JASMYUSD |
+| QNT | infrastructure | 2022-03-29 | 309,000; 328,000 | 9 | PF_QNTUSD |
+| BAT | applications | 2019-08-22 | 102,000; 102,000 | 14 | PF_BATUSD |
+| MANA | applications | 2020-12-15 | 111,000; 116,000 | 13 | PF_MANAUSD |
+ARB passes rules 1, 2 and 4 and has 6 testable windows: it stays out. **No coin leaves** (the rule: "a coin already in
+stays"): TAO, ONDO, SUI and PEPE do not pass rule 3 today and stay (Open, 1). **The universe: 39 coins.**
+
+**ICP's category.** Public lists put it in four (smart-contract platform, layer 1, infrastructure, AI: the table's
+`cg_our7_matches`); its main use is a layer-1 blockchain that runs smart contracts: **platforms**. The draw depends on
+it (Open, 2).
+
+## The categories (one category per coin; the coin's main use, as public category lists such as CoinGecko's describe it; read on 2026-11-26, the 7 coins that entered on 2026-12-18 read then; fixed until the next draw)
 | Category | Coins in the universe |
 |---|---|
 | Payments / store of value | BTC, LTC, XRP, XLM, BCH |
-| Smart-contract platforms | ETH, ADA, ATOM, ALGO, TRX, DOT, SOL, AVAX, NEAR, SUI |
+| Smart-contract platforms | ETH, ADA, ATOM, ALGO, TRX, DOT, SOL, AVAX, NEAR, SUI, APT, ICP |
 | Privacy | ZEC, XMR, DASH |
-| Decentralised finance | CRV, UNI, AAVE, INJ, LDO, ONDO |
-| Data / infrastructure | LINK, FIL, GRT |
+| Decentralised finance | CRV, UNI, AAVE, INJ, LDO, ONDO, CVX |
+| Data / infrastructure | LINK, FIL, GRT, JASMY, QNT |
 | AI | FET, TAO |
 | Meme | DOGE, SHIB, PEPE |
+| Applications | BAT, MANA |
 
 ## The final draw
-**Rule:** one coin per category, drawn at random among the category's coins with at least 4 years of data at the draw
-(why 4, not the 5 first written: with 5, the AI category had no coin left once OCEAN fell to rule 3); Python's
-`random.Random(seed)`, the categories in the order of the table, each category's eligible coins sorted by name, one
-`choice` each.
+**What a final coin is:** a coin no step has used, so that the final test answers on data nobody used (`data_use.md`,
+business objective). **Rule:** one coin per category, drawn at random **among the universe's coins that are in no group
+yet** (neither in the portfolio group nor in a final group already used: no research step and no final test has read
+them) **and have at least 4 years of data at the draw** (why 4, not the 5 first written: with 5, the AI category had no
+coin left once OCEAN fell to rule 3); a category with no such coin has no final coin at this draw. Python's
+`random.Random(seed)`, the seed written before the draw, the categories in the order of the table, each category's
+eligible coins sorted by name, one `choice` each (`coins.py`, `final_draw`; each draw's seed and eligible coins in
+`DRAWS`, so a draw can be made again). At the first draw (2026-11-26) every coin of the universe was in no group.
 
-**The draw of 2026-11-26** (seed 20261126):
-| Category | Eligible | Drawn |
+**After a final test (`data_use.md`, step 13):** the final group is drawn again; the used final coins join the
+portfolio group.
+
+**The draw of 2026-12-18** (seed 20261218, written before the draw, commit `5a0fdecdedf`), after v8's final test on
+the group of 2026-11-26 (2026-12-02, the operator's go on 2026-12-03):
+| Category | Eligible (in no group, 4 years at the draw) | Drawn |
 |---|---|---|
-| Payments | BCH, BTC, LTC, XLM, XRP | **XLM** |
-| Platforms | ADA, ALGO, ATOM, AVAX, DOT, ETH, NEAR, SOL, TRX | **SOL** |
-| Privacy | DASH, XMR, ZEC | **DASH** |
-| Finance | AAVE, CRV, INJ, LDO, UNI | **UNI** |
-| Infrastructure | FIL, GRT, LINK | **LINK** |
-| AI | FET | **FET** |
-| Meme | DOGE, SHIB | **SHIB** |
+| Payments | none | none |
+| Platforms | APT, ICP | **ICP** |
+| Privacy | none | none |
+| Finance | CVX | **CVX** |
+| Infrastructure | JASMY, QNT | **QNT** |
+| AI | none | none |
+| Meme | none | none |
+| Applications | BAT, MANA | **MANA** |
 
-**The final group: XLM, SOL, DASH, UNI, LINK, FET, SHIB.** Used by no step until the final test (`data_use.md`, step
-12). Redrawn only after that test, with a new seed.
+**The final group: ICP, CVX, QNT, MANA** (4 coins: 4 of the 8 categories have no coin in no group). Used by no
+research step until the final test (`data_use.md`, step 12). Redrawn only after that test, with a new seed.
+**Read outside the workflow before the draw (said so the final test's reading can weigh it):** v8's books were run on
+ICP and QNT in the live backtest of 2026-12-07 (`runs/F4_LIVE_BACKTEST_RUN.md`: ICP Sharpe 0.38 after costs, QNT
+−0.46) and on CVX and MANA on 2026-12-17 (`runs/NIGHT_20261217_COIN_SELECTION_RUN.md` on its branch: the 18 venue
+coins earned less than the tested ones, MANA at the 0.47 percentile). No version was built or weighed on them; a
+version made of v8's books is expected to earn less on them than on the portfolio coins.
 
-**The portfolio group: the other 25 coins:** BTC, LTC, XRP, BCH, ETH, ADA, ATOM, ALGO, TRX, DOT, AVAX, NEAR, SUI, ZEC,
-XMR, CRV, AAVE, INJ, LDO, ONDO, FIL, GRT, TAO, DOGE, PEPE.
+**The portfolio group: the other 35 coins:** BTC, LTC, XRP, XLM, BCH, ETH, ADA, ATOM, ALGO, TRX, DOT, SOL, AVAX, NEAR,
+SUI, APT, ZEC, XMR, DASH, CRV, UNI, AAVE, INJ, LDO, ONDO, LINK, FIL, GRT, JASMY, FET, TAO, DOGE, SHIB, PEPE, BAT (the
+25 of 2026-11-26, the 7 used final coins XLM, SOL, DASH, UNI, LINK, FET, SHIB, and APT, JASMY, BAT).
+
+**The draw of 2026-11-26** (seed 20261126; used by v8's final test): eligible payments BCH, BTC, LTC, XLM, XRP;
+platforms ADA, ALGO, ATOM, AVAX, DOT, ETH, NEAR, SOL, TRX; privacy DASH, XMR, ZEC; finance AAVE, CRV, INJ, LDO, UNI;
+infrastructure FIL, GRT, LINK; AI FET; meme DOGE, SHIB. Drawn XLM, SOL, DASH, UNI, LINK, FET, SHIB.
+
+## Open (for the operator)
+1. **Coins that no longer pass the universe's rule** (TAO, ONDO, SUI, PEPE: 0 to 6 testable windows): the rule says "a
+   coin already in stays"; kept. Taking them out would change every candidate's common record and every version's
+   numbers.
+2. **ICP's category:** platforms (its main use). In infrastructure, the draw gives APT, CVX, QNT, MANA; in AI, APT,
+   CVX, QNT, ICP, BAT (5 coins).
+3. **The common records of the 10 coins that joined the portfolio group** (XLM, SOL, DASH, UNI, LINK, FET, SHIB, APT,
+   JASMY, BAT): until every candidate is rerun on them (engine time), step 9 would give a new candidate 35 coins and
+   the earlier ones 25. The rerun, or step 9 kept on the 25 until it, is the operator's choice.
 
 ## The research draw, at each run
 12 coins (8 until 2026-11-28: `runs/B15_RUN.md`) among the **drawable** coins of the portfolio group (`data_use.md`, 1.3: a coin that can be tested on at least
@@ -100,6 +153,9 @@ drawn from are written in the run's `data_use.json`. A run already started (its 
 
 So a run draws 6 coins by category and 6 among the 13 left (12 of the 19 drawable); DOGE is in every run (the only drawable meme coin) and no
 run has an AI coin. The list is counted again at each run's start (a coin becomes drawable as its history grows).
+
+**Drawable at the draw of 2026-12-18** (the 35 portfolio coins, today's warm-up of 475 days, `test_coins.py`): **31**;
+not drawable: ONDO, PEPE, SUI, TAO. AI now has a drawable coin (FET, a used final coin); Applications has BAT.
 
 ## Data notes (the data session, `runs/DATA_COINS_RUN.md`)
 XLM misses 177 days in a row (August 2017 to February 2018); DASH and ETC 1 day each; BCH's first day has a bad price

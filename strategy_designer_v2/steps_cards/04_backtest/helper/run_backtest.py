@@ -405,6 +405,9 @@ def main():
     # "ran" when a coin ran at least one window (a coin with a window not run, a "(1 not run: ...)" in its summary, still ran)
     ran = any(rows for _, rows, _ in results)
     index_line(index_path, plan_id, f"{plan_id}: {'ran' if ran else 'not run'}: {'; '.join(summary)} [{bar}, {period}]")
+    # the record's per-period files packed in one file, lossless (common/record_files.py; the operator, 2026-12-20)
+    import record_files
+    record_files.pack(dest)
     print(f"{plan_id}: {'; '.join(summary)}")
 
 

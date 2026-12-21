@@ -11,7 +11,7 @@ Four feeds share it (data/feed_registry.py). History: from each perpetual's firs
 first coins, 2023 for others); the API keeps its whole history (not a rolling window).
 
 Rows: one per day, stamped at the day's start (00:00 UTC), aggregating [day, day + 1 day): the feeds' window is one day
-(the causality guard attaches a row only to a bar closing at or after the day's end: daily bars only). Only closed days
+(a row is read from the first bar closing at or after the day's end: on shorter bars, D6, from then on). Only closed days
 are written: the API's current bucket is still filling. Cache: local_data/krakenfutures_<SYMBOL>_analytics_1d.csv,
 written by tools/fetch_kraken_futures_analytics.py, read by a backtest inside its coverage only.
 

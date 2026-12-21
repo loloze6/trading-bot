@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar excess return of long bets over the coin's holding drift",
+    "value": 0.06398854287132236,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": 2.489035381279923
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of 10-bar excess return on case forecast > 0",
+    "value": 0.004333978751860713,
+    "passed": true
+  },
+  "counts": {
+    "cases": 291,
+    "distinct days": 232
+  },
+  "decided_by": "Confirm rule met: mean excess return above 0 with t >= 2 and a positive slope on the forecast.",
+  "reading": "Active bars are those with forecast != 0 whose 3-day close-to-close return is computable inside the window (the first 3 bars of each window are left out), a bar with a missing raw component counts as not agreeing; a case is the first bet (forecast rise >= 2 points from its lowest long level since the last bet, reset to 0 when flat or short) in each 10-bar grid cell from each window's first row, its excess return uses the coin's mean 10-bar return on that grid over all its windows, the t sums deviations per UTC day with a D/(D-1) correction, and the plan's 'fewer than 30 cases or days' is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 898,
+    "in_regime": 898,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.02575 on the check half (2022 onward) against +0.06399 on every window",
+    "main": 0.025745117216338705,
+    "statistic": 1.6440954853618295,
+    "counts": {
+      "cases": 212,
+      "distinct days": 161
+    }
+  }
+}

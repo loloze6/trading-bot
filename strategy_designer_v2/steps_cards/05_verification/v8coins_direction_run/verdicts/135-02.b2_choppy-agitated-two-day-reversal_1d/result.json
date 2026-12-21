@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of 10-bar forward return minus coin's mean 10-bar return on the forecast (day-clustered)",
+    "value": 0.0031221620741154407,
+    "statistic": {
+      "name": "day-clustered OLS t of slope",
+      "value": 2.41828209779894
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and both sides reverse; reject: slope t <= -2 or a side's directional mean t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean outcome < 0 after rises (negative forecast) and > 0 after falls (positive forecast)",
+    "value": 0.01811108399417649,
+    "passed": true
+  },
+  "counts": {
+    "grid cases": 157,
+    "cases with negative forecast (after rises)": 93,
+    "cases with positive forecast (after falls)": 64,
+    "days": 108
+  },
+  "decided_by": "Confirmed: the main slope is positive with t >= 2 and both sides reverse.",
+  "reading": "Grid = positions 0,10,20,... of each window keeping bars in choppy/agitated with non-zero forecast and a 10-bar forward close inside the window; holding = mean of the coin's non-overlapping 10-bar grid returns over all its windows; slope from OLS with intercept, its t and each side's t from deviations summed per UTC day (cluster-robust with G/(G-1)); supporting value is the smaller of the two sides' directional means.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1683,
+    "in_regime": 1683,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (45 cases, 69 days)",
+    "main": 0.001860340265209627,
+    "statistic": 1.3854440385147049,
+    "counts": {
+      "grid cases": 110,
+      "cases with negative forecast (after rises)": 65,
+      "cases with positive forecast (after falls)": 45,
+      "days": 69
+    }
+  }
+}

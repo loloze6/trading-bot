@@ -250,6 +250,22 @@ Daily files: the same 19 coins as `kraken_<COIN>USD_1d.csv`, and since 2026-11-2
 Kraken's newer full archive (to 2026-09-30, read by byte ranges) then the public OHLC API
 (`strategy_designer_v2/steps_cards/runs/DATA_COINS_RUN.md`).
 
+**Coins outside the first 39** (daily, hourly and four-hour files, by `live_preparation/coin_choice/helper/prices.py`'s
+source rule: Kraken spot when its history is the longest, else Kraken Futures' `PF_<COIN>USD` candles when within 90
+days of the longest, else Binance spot `<COIN>USDT`; every file named `kraken_<COIN>USD_<bar>.csv`, its source in
+`coverage.yaml`):
+- 2026-12-07, the coin-choice replay: ALICE, APT, ARB, AXS, BAT, CFX, ICP, PAXG, QNT
+  (`strategy_designer_v2/steps_cards/runs/COIN_CHOICE_REPLAY_RUN.md`);
+- 2026-12-18, the 18 venue coins read on 2026-12-17 (fetched again, the files identical in rows, first and last bar
+  and source to that night's): OP, SAND, DYDX, QTUM, JASMY, FLOW, GALA, STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS,
+  IMX, APE, CVX; 54 files, 114 MB (`strategy_designer_v2/steps_cards/runs/NIGHT_20261218_COINS_RULES_RUN.md`, task 2).
+  The command (from `live_preparation/coin_choice/helper/`, a venv with `requirements.txt`): `VENV_PYTHON coin_choice.py
+  prices --coins <COINS> --out <DIR> --daily-until 2026-11-26 --hourly-until 2026-11-26 --python VENV_PYTHON`
+  (a coin with a daily file is skipped).
+- 2026-12-18, the hourly and four-hour files of the 7 coins that had a daily file only (COMP, ETC, OCEAN, SNX, STORJ,
+  XTZ, YFI): Kraken's archive to 2025-12-31, then its quarterly archives to 2026-11-26; 14 files, 56 MB
+  (`strategy_designer_v2/steps_cards/runs/night_20261218/coins_rules/hourly_7.py`); their daily files unchanged.
+
 ### 3.3 Funding rates — `FundingRateFetcher` (**Binance convention**)
 
 `AVAXUSDT_funding_8h.csv`, `BTCUSDT_funding_8h.csv`, `ETHUSDT_funding_8h.csv`,

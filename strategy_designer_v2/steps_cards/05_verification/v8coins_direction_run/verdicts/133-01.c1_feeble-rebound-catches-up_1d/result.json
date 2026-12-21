@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on forecast",
+    "value": -0.005053566594790536,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.5047235880358758
+    },
+    "threshold": "slope t >= 2 with supporting check to confirm; t <= -2 to reject; at least 30 independent cases"
+  },
+  "supporting_check": {
+    "name": "mean 10-bar excess return of cases with forecast > 0 above 0",
+    "value": -0.0034040084500306933,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 44,
+    "cases with forecast > 0": 32
+  },
+  "decided_by": "The slope's t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -1.505 (below 1), 32 cases (30 needed).",
+  "reading": "situation check uses only active bars where the 20-day vol and the 4-close range can be computed inside the window, and counts a fall if any common vol convention (fall day in or out of the 20 returns, ddof 0 or 1) gives z <= -2; expected side is long when the close sits below half of the t-3..t close range, short above; a case is dropped when it falls fewer than 10 days after the coin's previous counted case (overlapping 10-bar returns), cases without a close 10 bars later in their window are left out, the slope is OLS of excess return on forecast with its standard-error t, and a supporting check with no positive-forecast case fails.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.505 (below 1), 32 cases (30 needed)",
+    "t_in_idea_direction": -1.5047235880358758,
+    "cases": 32
+  }
+}

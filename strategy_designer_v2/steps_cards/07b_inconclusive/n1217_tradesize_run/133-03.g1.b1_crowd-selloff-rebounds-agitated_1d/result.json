@@ -1,0 +1,38 @@
+{
+  "line": "7.b",
+  "backtest": "133-03.g1.b1_crowd-selloff-rebounds-agitated_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 1.2162925,
+  "findings": {
+    "F1": "The rebound the idea predicts is there and on its side: step 5 reads a mean unusual 2-day move of +1.42 % (day-pooled t 2.33, 239 days, 363 cases). On the explore half, 61 cases give +5.6 % (t 3.0) over 2 days and +3.8 % (t 2.6) over 1 day. The rebound fades by 5 days (t 1.76, median -0.4 %).",
+    "F2": "The test is inconclusive only because the grading fails. Step 5's slope of the unusual move on forecast size is -0.00106. On the explore half the slope t on the forecast is -0.35 (Spearman +0.03), and it is negative for every factor: the fall -0.83, the count jump -0.35, the size drop -0.10, their product -0.28. The highest third of the product earns +1.1 % (t 0.4) against +6.5 % (t 2.9) for the lowest third.",
+    "F3": "The forecast is pinned at its cap of 20 in 49 % of cases (its upper quartile edge is 20.0), so half the cases carry no grade at all.",
+    "F4": "The rebound is uneven over time and depends on a few large moves. It is +8.5 % (t 2.7, 34 cases) in 2021, against +1.8 % (t 1.2, 21 cases) in 2020 and +2.1 % (t 1.2, 6 cases) in 2019. Windows w16 and w17 carry most of it. The top 5 % of cases make 43 % of the summed move.",
+    "F5": "The rebound does not depend on the trend inside the agitated regime: falling +3.8 % (t 2.9, 16 cases), rising +6.8 % (t 2.1, 32 cases), choppy +4.9 % (t 1.6, 13 cases). Only three coins carry it (ZEC t 2.2, XRP t 1.9, BCH t 1.5), because the other brief coins had no data in these windows."
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "name": "crowd selloff rebound, more coins",
+      "from": "F1, F2, F3, F5",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "idea": "A coin's one-day fall made on a day when its number of trades jumps above its own 30-day norm while its average trade size falls below its norm is followed by a rise over the next 2 days, only while the coin is in an agitated market. The bigger the fall in usual moves, the count jump and the size drop together, the larger the rise.",
+      "consequence": "A crowd-driven sell-off of small trades is worth buying for two days when the coin has been swinging more than its usual year, and not in a calm market, where it gives nothing.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO; bar: 1d; period: folds A, B, C, D",
+      "regime": "agitated",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "133-03.g1.b1.b1_crowd-selloff-rebound-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -1,0 +1,225 @@
+{
+  "core": {
+    "net_return_pct": 6.857,
+    "sharpe": 1.413,
+    "max_drawdown_pct": -7.129,
+    "trade_count": 31,
+    "win_rate": 64.52,
+    "avg_trade_net_pnl": 2.207134,
+    "fees_paid": 14.573373,
+    "gross_pnl": 82.99453,
+    "net_pnl": 68.421157,
+    "cost_drag_pct": 17.5594,
+    "forecast_return_corr": -0.124406,
+    "forecast_return_corr_pvalue": 0.601271,
+    "forecast_return_corr_pvalue_block_adjusted": 0.900994,
+    "forecast_return_corr_n_eff": 2,
+    "forecast_return_corr_all_bars": -0.041451,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.655276,
+    "forecast_return_corr_all_bars_n_eff": 119,
+    "gap_skipped_pairs": 2,
+    "gap_skipped_pct": 0.2766,
+    "avg_trade_duration_bars": 2.29,
+    "sigma_bar_bps": 135.9118,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 25.5868,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 1.3831,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=2 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 100.042,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 100.042,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 10.0042,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=2 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "trending": {
+      "bar_count": 20,
+      "avg_forecast": 9.878955,
+      "trade_count": 31,
+      "total_net_pnl": 68.421154
+    },
+    "unknown": {
+      "bar_count": 704,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 2,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -17.738,
+      "avg_pnl_per_trade_usd": -8.869
+    },
+    "5_to_10": {
+      "total_forecasts": 13,
+      "profitable_trades": 9,
+      "success_rate_pct": 69.23,
+      "total_net_pnl_usd": 58.3006,
+      "avg_pnl_per_trade_usd": 4.4847
+    },
+    "10_to_15": {
+      "total_forecasts": 12,
+      "profitable_trades": 9,
+      "success_rate_pct": 75.0,
+      "total_net_pnl_usd": -2.6105,
+      "avg_pnl_per_trade_usd": -0.2175
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 4,
+      "profitable_trades": 2,
+      "success_rate_pct": 50.0,
+      "total_net_pnl_usd": 30.469,
+      "avg_pnl_per_trade_usd": 7.6172
+    }
+  },
+  "dynamic": {
+    "debug_info.components.volume_excess.last_history_value": {
+      "trending": {
+        "mean": 1.167154,
+        "std": 0.796719
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.volume_excess.post_pipeline_value": {
+      "trending": {
+        "mean": 13.429094,
+        "std": 6.200137
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.volume_excess.weight_normalized": {
+      "trending": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.volume_excess.weighted_contribution": {
+      "trending": {
+        "mean": 6.714547,
+        "std": 3.100069
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.depth.last_history_value": {
+      "trending": {
+        "mean": 1.146685,
+        "std": 1.05791
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.depth.post_pipeline_value": {
+      "trending": {
+        "mean": 6.328815,
+        "std": 5.536397
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.depth.weight_normalized": {
+      "trending": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.depth.weighted_contribution": {
+      "trending": {
+        "mean": 3.164407,
+        "std": 2.768199
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "trending": {
+      "forward_return_mean": -0.00166211,
+      "forward_return_std": 0.02929893,
+      "n_bars": 20,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": 0.00054245,
+      "forward_return_std": 0.01291637,
+      "n_bars": 703,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -10.5497,
+    "sharpe": 1.3757,
+    "sortino": 2.2391,
+    "exposure_pct": 7.5967,
+    "turnover": 27.125206,
+    "n_bars_total": 724,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 120,
+    "n_downside_days": 8,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 2,
+    "events": [
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2024-01-20 20:00:00",
+        "previous_timestamp": "2024-01-20 12:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ETHUSD",
+        "timestamp": "2024-04-14 08:00:00",
+        "previous_timestamp": "2024-04-14 00:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

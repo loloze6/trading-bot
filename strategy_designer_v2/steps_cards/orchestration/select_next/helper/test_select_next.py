@@ -242,3 +242,36 @@ def test_line_7g_is_called_only_when_its_idea_would_rank_first(tmp_path):
     # after 003-01_x.b1_p, a generation deeper: 0.5 / 3 = 0.1667: not called
     call, why = s.discovery_call(run, "003-01_x.b1_p", tmp_path)
     assert not call and "score 0.1667" in why and "priority 0.1785" in why
+
+
+def test_the_run_s_subject_first(tmp_path):
+    """common/theme.md, "A run's subject" (next steps A33; session E, 2026-12-18): a discovery's brief's ideas, and their
+    follow-ups, rank after every idea of the run's own briefs, even with a higher priority (the funding run of
+    2026-12-17: 5 discovery ideas at 0.0261 ahead of the run's own follow-ups at 0.0152)."""
+    run = "h_run"; ideas = tmp_path / "02_ideation" / run / "ideas"
+    idea(ideas, "003-01_x", "one")
+    mark_tested(tmp_path, run, "003-01_x", "inconclusive", "not profitable enough")
+    on = tmp_path / "07c_effect" / run / "003-01_x_1d" / "ideas"
+    idea(on, "003-01_x.c1_on-theme", "two")                         # the run's own follow-up: 7.c, generation 1
+    for k in range(1, 9):                                           # 7.g discovery succeeds in 8 other runs: a record above 7.c's
+        mark_tested(tmp_path, f"g{k}_run", f"009-0{k}_z", "confirmed", "profitable enough")
+        b = tmp_path / "01_brief" / f"g{k}_run" / "briefs"; b.mkdir(parents=True)
+        (b / "009_found.md").write_text("---\nbar: 1d\ndiscovery: 001-01.g1_p\n---\nA theory.\n")
+        p = tmp_path / "03_test_plan" / f"g{k}_run" / "plans" / f"009-0{k}_z_1d.md"
+        p.write_text(f"---\nidea: 009-0{k}_z\nbrief: 009_found\noutcome: plan\n---\n")
+    briefs = tmp_path / "01_brief" / run / "briefs"; briefs.mkdir(parents=True)
+    (briefs / "004_found.md").write_text("---\nbar: 1d\ndiscovery: 003-01.g1_a-pattern\n---\nA theory.\n")
+    (ideas / "004-01_from-discovery.md").write_text("---\nbrief: 004_found\ninstruments: BTC\nbar: 1d\nperiod: folds A, B, C, D\n---\n"
+                                                   "Idea: three\nConsequence: c.\n")
+    rows = {r["idea"]: r for r in s.rank(run, tmp_path)}
+    assert rows["004-01_from-discovery"]["priority"] > rows["003-01_x.c1_on-theme"]["priority"]
+    order = [r["idea"] for r in s.rank(run, tmp_path) if r["status"] == "candidate"]
+    assert order == ["003-01_x.c1_on-theme", "004-01_from-discovery"]
+    # line 7.g after 003-01_x: while the subject's idea waits, only its on-theme follow-up (record "7.g") could be next
+    call, why = s.discovery_call(run, "003-01_x", tmp_path)
+    assert "(7.g)" in why and "7.g discovery" not in why
+    # once the subject's ideas are tested, the discovery's idea is next, and 7.g may be called for a discovery again
+    mark_tested(tmp_path, run, "003-01_x.c1_on-theme", "inconclusive", "not profitable enough")
+    assert [r["idea"] for r in s.rank(run, tmp_path) if r["status"] == "candidate"] == ["004-01_from-discovery"]
+    call, why = s.discovery_call(run, "003-01_x.c1_on-theme", tmp_path)
+    assert "7.g discovery" in why

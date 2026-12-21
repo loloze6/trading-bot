@@ -14790,6 +14790,171 @@ class VolumeBelowAverageStreakComponent(SubStrategyComponent):
         return self.max_bars + self.period - 1 + self.exclude_current
 
 
+class LaggedFallToSlideRatioComponent(SubStrategyComponent):
+    """
+    A lagged sharp fall discounted by the slide since it, on every bar:
+
+        e = t - lag
+        r[j] = close[j] / close[j-1] - 1
+        s = std (ddof 1) of r[j], j = e-vol_period+1 .. e   (bar e's return included)
+        F = max(0, -r[e]) / s
+        D = max(0, close[e] - close[t]) / close[e] / s
+        raw_value = F / (1 + D)          (0.0 when s = 0)
+
+    Range and sign: 0 and up, unbounded above, never negative, no sign of its own. It is 0 when bar e did not
+    close down, and F when close[t] is at or above close[e]. It grows with bar e's fall in usual moves and shrinks
+    as close[t] slides further below close[e] in usual moves.
+    Warm-up: vol_period + lag + 1 rows (bars t-lag-vol_period .. t).
+    NaN: a NaN close among those rows, or a close not above 0 there, gives NaN. s = 0 (a flat return window,
+    never on real bars) gives 0.0.
+    Building raises for a lag that is not an integer >= 0 or a vol_period that is not an integer >= 2.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last vol_period + lag + 1 rows of data, that is
+    bars t-lag-vol_period .. t, where bar t is the last row; a close is known at its bar's close.
+    """
+
+    def __init__(self, name="LaggedFallToSlideRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        lag = self.parameters.get("lag", 2)
+        vp = self.parameters.get("vol_period", 20)
+        if isinstance(lag, bool) or not isinstance(lag, (int, np.integer, float)) or int(lag) != lag or int(lag) < 0:
+            raise ValueError(f"LaggedFallToSlideRatioComponent: lag must be an integer >= 0, got {lag!r}")
+        if isinstance(vp, bool) or not isinstance(vp, (int, np.integer, float)) or int(vp) != vp or int(vp) < 2:
+            raise ValueError(f"LaggedFallToSlideRatioComponent: vol_period must be an integer >= 2, got {vp!r}")
+        self.lag = int(lag)
+        self.vol_period = int(vp)
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        need = self.get_required_periods()
+        c = data['close'].astype(float).to_numpy()[-need:]
+        if np.isnan(c).any() or not (c > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        t = need - 1
+        e = t - self.lag
+        w = c[e - self.vol_period:e + 1]
+        r = w[1:] / w[:-1] - 1.0
+        s = float(np.std(r, ddof=1))
+        if not s > 0:
+            self._raw_value = 0.0
+            self.confidence = 1.0
+            self.debug_info = {'s': s}
+            return
+        fall = max(0.0, -float(r[-1])) / s
+        slide = max(0.0, float(c[e] - c[t])) / float(c[e]) / s
+        self._raw_value = float(fall / (1.0 + slide))
+        self.confidence = 1.0
+        self.debug_info = {'s': s, 'fall_usual_moves': fall, 'slide_usual_moves': slide, 'lag': self.lag}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.vol_period + self.lag + 1
+
+
+class SlideAfterSharpFallDiscountedByPriorFallComponent(SubStrategyComponent):
+    """
+    The slide of the close below the close of a sharp-fall day `lag` bars ago, in usual one-bar moves,
+    discounted by the fall that came before that day:
+
+        e = t - lag
+        r[j] = close[j] / close[j-1] - 1
+        s = std (ddof 1) of r[e-vol_period+1 .. e]            (bar e's own return included)
+        gate: s > 0 and r[e] / s <= -k
+        slide  = max(0, (close[e] - close[t]) / close[e] / s)
+        prior  = max(0, -(close[e-1] / close[e-1-prior_period] - 1)) x 100   (percent)
+        raw_value = slide / (1 + prior) inside the gate, 0 outside it
+
+    Range: 0 and up, unbounded above, never negative. It is 0 unless bar e fell k usual moves or more, and 0 when
+    close[t] is at or above close[e]. It grows as the close slides further below close[e], and the weight
+    1 / (1 + prior) is above 0 and up to 1, shrinking as the prior fall deepens. Use `negate` for a short forecast.
+    Warm-up: lag + max(vol_period, prior_period + 1) + 1 rows (64 at the defaults), bar t included.
+    NaN: a NaN close among the closes read (bars e-vol_period .. e, bar e-1-prior_period, bar t) gives NaN,
+    whatever the gate. A close not above 0 among them also gives NaN (never on real bars). s = 0 gives 0.
+    Building the component raises for a lag that is not an integer >= 1, a vol_period that is not an integer >= 2,
+    a k that is not a finite number above 0, or a prior_period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of rows up to and including bar t (the last row of
+    data): bars e-vol_period .. e, bar e-1-prior_period and bar t, all at or before t.
+    """
+
+    def __init__(self, name="SlideAfterSharpFall", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.lag = _int("lag", 2, 1)
+        self.vol_period = _int("vol_period", 20, 2)
+        self.prior_period = _int("prior_period", 60, 1)
+        k = self.parameters.get("k", 2.0)
+        try:
+            kf = float(k)
+        except (TypeError, ValueError):
+            raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: k must be a finite number above 0, got {k!r}")
+        if isinstance(k, bool) or not np.isfinite(kf) or not kf > 0:
+            raise ValueError(f"SlideAfterSharpFallDiscountedByPriorFallComponent: k must be a finite number above 0, got {k!r}")
+        self.k = kf
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        c = data['close'].astype(float).to_numpy()
+        t = len(c) - 1
+        e = t - self.lag
+        win = c[e - self.vol_period:e + 1]
+        base = c[e - 1 - self.prior_period]
+        prev = c[e - 1]
+        ce = c[e]
+        ct = c[t]
+        vals = np.concatenate([win, np.array([base, ct])])
+        if np.isnan(vals).any() or not (vals > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = win[1:] / win[:-1] - 1.0
+        s = float(np.std(r, ddof=1))
+        z = float(r[-1] / s) if s > 0 else float("nan")
+        if not s > 0 or not z <= -self.k:
+            value = 0.0
+            slide = 0.0
+            prior = 0.0
+        else:
+            slide = max(0.0, (ce - ct) / ce / s)
+            prior = max(0.0, -(prev / base - 1.0)) * 100.0
+            value = slide / (1.0 + prior)
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {'s': s, 'fall_z': z, 'slide': slide, 'prior_fall_pct': prior}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.lag + max(self.vol_period, self.prior_period + 1) + 1
+
+
 # ============================================================================
 # THE RUN'S COINS (2026-12-18; common/run_coins.md: "the market of a run is the coins of the run's own list").
 # A strategy on one coin reads its own bars and, through the feed family 'other_coins' (data/feed_registry.py,
@@ -15647,3 +15812,432 @@ class YieldChangeComponent(SubStrategyComponent):
 
     def get_required_periods(self):
         return self.period + 1
+
+
+class MoveSignedTradeSizeRunExcessComponent(SubStrategyComponent):
+    """
+    A run of bars trading in larger-than-usual trades, signed by the recent move:
+
+        size(i) = volume[i] / trade_count[i]                     (the bar's average trade size)
+        r(i)    = size(i) / mean(size[i-period+1 .. i])           (bar i included in its own mean)
+        n       = number of consecutive bars i ending at t (bar t included) with r(i) > 1, capped at max_bars
+        raw     = 0                                               when n < min_run
+        raw     = sign(close[t] / close[t-return_period] - 1) x sum_{i=t-n+1..t} (r(i) - 1)   otherwise
+
+    Range and sign: unbounded in practice, signed like the return_period-bar return. It is 0 when the run is
+    shorter than min_run bars or when that return is 0. Its size is below max_bars x (period - 1), and it grows
+    with each further bar in the run and with each bar's excess trade size.
+    Warm-up: max(max_bars + period - 1, return_period + 1) rows, bar t included (89 at the defaults).
+    NaN: a NaN volume or trade_count among the last max_bars + period - 1 rows, a missing trade_count column,
+    a trade_count not above 0, a mean size not above 0, or a NaN or non-positive close at t-return_period
+    (or a NaN close[t]) gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads volume and trade_count over the last max_bars + period - 1 rows, and
+    close at bar t and bar t-return_period, all at or before bar t (the last row of data).
+    """
+
+    consumes_feeds = ("trade_count",)
+
+    def __init__(self, name="Move-signed trade size run excess", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def as_int(key, default, low):
+            v = self.parameters.get(key, default)
+            if isinstance(v, bool):
+                raise ValueError(f"MoveSignedTradeSizeRunExcessComponent: {key} must be an integer >= {low}, got {v!r}")
+            try:
+                iv = int(v)
+            except (TypeError, ValueError):
+                raise ValueError(f"MoveSignedTradeSizeRunExcessComponent: {key} must be an integer >= {low}, got {v!r}")
+            if iv != v or iv < low:
+                raise ValueError(f"MoveSignedTradeSizeRunExcessComponent: {key} must be an integer >= {low}, got {v!r}")
+            return iv
+
+        self.period = as_int("period", 30, 2)
+        self.min_run = as_int("min_run", 3, 1)
+        self.max_bars = as_int("max_bars", 60, self.min_run)
+        self.return_period = as_int("return_period", 3, 1)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "trade_count" not in data.columns:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        n_rows = self.max_bars + self.period - 1
+        vol = data["volume"].astype(float).to_numpy()[-n_rows:]
+        tc = data["trade_count"].astype(float).to_numpy()[-n_rows:]
+        close = data["close"].astype(float).to_numpy()
+        c_now = float(close[-1])
+        c_ago = float(close[-1 - self.return_period])
+        if (np.isnan(vol).any() or np.isnan(tc).any() or not (tc > 0).all()
+                or np.isnan(c_now) or np.isnan(c_ago) or not c_ago > 0):
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        size = vol / tc
+        n = 0
+        total = 0.0
+        for k in range(self.max_bars):
+            idx = n_rows - 1 - k
+            m = float(size[idx - self.period + 1: idx + 1].mean())
+            if not m > 0:
+                self._raw_value = float("nan")
+                self.confidence = 1.0
+                return
+            r = float(size[idx]) / m
+            if r > 1.0:
+                n += 1
+                total += r - 1.0
+            else:
+                break
+        if n < self.min_run:
+            value = 0.0
+        else:
+            ret = c_now / c_ago - 1.0
+            sgn = 1.0 if ret > 0 else (-1.0 if ret < 0 else 0.0)
+            value = sgn * total
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {"run_length": n, "excess_sum": total}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.max_bars + self.period - 1, self.return_period + 1)
+
+
+class TradeCountRatioComponent(SubStrategyComponent):
+    """
+    Number of trades on bar t against its own prior norm, on every bar:
+
+        raw_value = trade_count[t] / mean(trade_count[t-period .. t-1]) - 1     (bar t excluded from the base)
+
+    At the default (period 30): trade_count[t] / mean(trade_count[t-30 .. t-1]) - 1.
+    Range and sign: -1 and up, unbounded above (the base excludes bar t), signed around 0, no direction.
+    It is 0 when bar t trades its usual number of times. It grows continuously as the count rises above
+    its prior mean, and it is negative on a thinner bar.
+    Warm-up: period + 1 rows, bar t included.
+
+    NaN: a NaN trade_count on bar t or in the base (a bar without trades, a coin without counts), or a
+    missing `trade_count` column, gives NaN. A base mean not above 0 gives NaN (never on real bars).
+    Building the component raises for a period that is not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads only the `trade_count` column of the last period + 1 rows of data
+    (bars t-period .. t). A bar's trade count is known at that bar's close.
+    """
+
+    consumes_feeds = ("trade_count",)
+
+    def __init__(self, name="TradeCountRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 30)
+        if isinstance(p, bool):
+            raise ValueError(f"TradeCountRatioComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"TradeCountRatioComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"TradeCountRatioComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        if "trade_count" not in data.columns:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            self.debug_info = {"error": "missing trade_count column"}
+            return
+        tc = pd.to_numeric(data["trade_count"], errors="coerce").astype(float)
+        current = float(tc.iloc[-1])
+        base = tc.iloc[-(self.period + 1):-1]
+        if np.isnan(current) or base.isna().any():
+            self._raw_value = float("nan")
+        else:
+            den = float(base.mean())
+            if not den > 0:
+                self._raw_value = float("nan")
+            else:
+                self._raw_value = float(current / den - 1.0)
+        self.confidence = 1.0
+        self.debug_info = {"trade_count": current, "base_mean": float(base.mean(skipna=False))}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+
+
+class SmallTradeBurstScaledReversalComponent(SubStrategyComponent):
+    """
+    The day's move against itself, in usual one-bar moves, weighted by a burst of many small trades:
+
+        r[j] = close[j] / close[j-1] - 1
+        s    = std (ddof 1) of r[j], j = t-vol_period+1 .. t      (bar t's return included)
+        M    = -r[t] / s                                          (0 when s = 0)
+        C    = trade_count[t] / mean(trade_count[t-count_period] .. trade_count[t-1])   (bar t excluded)
+        Z    = (volume[t] / trade_count[t])
+               / (sum(volume[t-size_period+1 .. t]) / sum(trade_count[t-size_period+1 .. t])) - 1
+        raw_value = M x max(0, C - 1) x max(0, -Z)
+
+    Range and sign: unbounded, signed against the day's move: positive after a fall, negative after a rise.
+    It is 0 on a flat day, when today's trade count is at or below its prior mean (C <= 1), or when today's
+    average trade size is at or above its usual size (Z >= 0). max(0, C - 1) is 0 and up; max(0, -Z) is 0 to
+    below 1. Graded: it grows with the move, the count jump and the size drop.
+    Warm-up: max(vol_period + 1, count_period + 1, size_period) rows, bar t included (31 at the defaults).
+    NaN: a NaN close, volume or trade_count among the rows read, or a missing trade_count column, gives NaN
+    whatever the gates. A bar without trades has no count, and APT has none. A close not above 0, a count base
+    mean not above 0, a trade_count[t] not above 0 or a size base not above 0 gives NaN (never on real bars).
+    s = 0 gives 0.
+
+    WHY THIS CANNOT LEAK: it reads close over the last vol_period + 1 rows. It reads trade_count over the last
+    max(count_period + 1, size_period) rows, and volume over the last size_period rows. All of those rows end
+    at bar t, the last row of data, and every value is known at that bar's close.
+    """
+
+    consumes_feeds = ("trade_count",)
+
+    def __init__(self, name="SmallTradeBurstScaledReversal", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+
+        def _int(key, default, low):
+            val = self.parameters.get(key, default)
+            if isinstance(val, bool):
+                raise ValueError(f"SmallTradeBurstScaledReversalComponent: {key} must be an integer >= {low}, got {val!r}")
+            try:
+                iv = int(val)
+            except (TypeError, ValueError):
+                raise ValueError(f"SmallTradeBurstScaledReversalComponent: {key} must be an integer >= {low}, got {val!r}")
+            if iv != val or iv < low:
+                raise ValueError(f"SmallTradeBurstScaledReversalComponent: {key} must be an integer >= {low}, got {val!r}")
+            return iv
+
+        self.vol_period = _int("vol_period", 30, 2)
+        self.count_period = _int("count_period", 30, 1)
+        self.size_period = _int("size_period", 30, 2)
+        self._raw_value = 0.0
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        self.confidence = 1.0
+        if "trade_count" not in data.columns:
+            self._raw_value = float("nan")
+            return
+        nan = float("nan")
+        close = data["close"].astype(float).to_numpy()
+        vol = data["volume"].astype(float).to_numpy()
+        tc = data["trade_count"].astype(float).to_numpy()
+
+        cl = close[-(self.vol_period + 1):]
+        if np.isnan(cl).any() or not (cl > 0).all():
+            self._raw_value = nan
+            return
+        rets = cl[1:] / cl[:-1] - 1.0
+        s = float(np.std(rets, ddof=1))
+        r_t = float(rets[-1])
+
+        cur_tc = tc[-1]
+        cbase = tc[-(self.count_period + 1):-1]
+        sv = vol[-self.size_period:]
+        stc = tc[-self.size_period:]
+        if (np.isnan(cur_tc) or np.isnan(cbase).any() or np.isnan(sv).any()
+                or np.isnan(stc).any()):
+            self._raw_value = nan
+            return
+        cmean = float(cbase.mean())
+        sum_v = float(sv.sum())
+        sum_tc = float(stc.sum())
+        if not cmean > 0 or not cur_tc > 0 or not sum_v > 0 or not sum_tc > 0:
+            self._raw_value = nan
+            return
+        count_ratio = float(cur_tc) / cmean
+        size_excess = (float(vol[-1]) / float(cur_tc)) / (sum_v / sum_tc) - 1.0
+
+        move = -r_t / s if s > 0 else 0.0
+        count_factor = max(0.0, count_ratio - 1.0)
+        size_factor = max(0.0, -size_excess)
+        self._raw_value = float(move * count_factor * size_factor)
+        self.debug_info = {"scaled_move": move, "count_ratio": count_ratio,
+                           "size_excess": size_excess, "std": s}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.vol_period + 1, self.count_period + 1, self.size_period)
+
+
+class AutocorrelationWeightedScaledReversalComponent(SubStrategyComponent):
+    """
+    The last bar's move in usual one-bar moves, bet against, weighted by how negatively the returns are
+    autocorrelated at lag one:
+
+        r[j] = close[j] / close[j-1] - 1,           j = t-period+1 .. t   (bar t's return included)
+        m    = mean(r)
+        s    = std (ddof 1) of r
+        rho  = sum_{j=t-period+2..t} (r[j-1] - m)(r[j] - m) / sum_{j=t-period+1..t} (r[j] - m)^2
+        raw_value = -(r[t] / s) x max(0, -rho)
+
+    When s = 0 (a flat return window, never on real bars) both rho and r[t] / s are 0, so the value is 0.
+    Range: unbounded and signed against bar t's move: positive after a down bar, negative after an up bar. It is 0
+    when rho >= 0 or when bar t is flat. The weight max(0, -rho) is 0 to 1, because abs(rho) <= 1 for this estimator.
+    Graded and continuous in the closes.
+    Warm-up: period + 1 rows (61 at the default), bar t included.
+    NaN: a NaN close in the last period + 1 rows gives NaN, and so does a close not above 0 there (never on real
+    bars). Building the component raises for a period that is not an integer >= 3.
+
+    WHY THIS CANNOT LEAK: it reads only the `close` column of the last period + 1 rows of data, ending at bar t (the
+    last row); a bar's close is known at that bar's close.
+    """
+
+    def __init__(self, name="AutocorrWeightedReversal", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 60)
+        if isinstance(p, bool):
+            raise ValueError(f"AutocorrelationWeightedScaledReversalComponent: period must be an integer >= 3, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"AutocorrelationWeightedScaledReversalComponent: period must be an integer >= 3, got {p!r}")
+        if p_int != p or p_int < 3:
+            raise ValueError(f"AutocorrelationWeightedScaledReversalComponent: period must be an integer >= 3, got {p!r}")
+        self.period = p_int
+        self._raw_value = 0.0
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.period
+        c = data["close"].astype(float).to_numpy()[-(n + 1):]
+        if np.isnan(c).any() or not (c > 0).all():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        r = c[1:] / c[:-1] - 1.0
+        m = float(r.mean())
+        d = r - m
+        den = float((d * d).sum())
+        if den > 0:
+            rho = float((d[:-1] * d[1:]).sum()) / den
+            s = float(np.sqrt(den / (n - 1)))
+            x = float(r[-1]) / s if s > 0 else 0.0
+        else:
+            rho = 0.0
+            s = 0.0
+            x = 0.0
+        self._raw_value = float(-x * max(0.0, -rho))
+        self.confidence = 1.0
+        self.debug_info = {"rho": rho, "scaled_move": x, "std": s}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.period + 1
+
+
+class BreakoutInMeanRangesVolumeRatioComponent(SubStrategyComponent):
+    """
+    Depth of a close above the prior high, in prior mean bar ranges, times the bar's volume ratio:
+
+        H = max(high[t-period] .. high[t-1])                      (bar t excluded)
+        B = mean(high[i] - low[i]), i = t-base_period .. t-1      (bar t excluded)
+        V = mean(volume[t-volume_period] .. volume[t-1])          (bar t excluded)
+        raw_value = max(0, close[t] - H) / B * volume[t] / V      (break factor 0.0 when B = 0)
+
+    Defaults (period 6, base_period 30, volume_period 30): max(0, close[t] - max(high[t-6..t-1]))
+    / mean(high[i] - low[i], i = t-30..t-1) * volume[t] / mean(volume[t-30..t-1]).
+
+    Range and sign: 0 and up, unbounded above, never negative. The value is 0 when close[t] is at or
+    below H (a tie is not a break). It grows linearly with the clear's depth in mean bar ranges and
+    with the volume ratio. Graded, one-sided.
+    Warm-up: max(period, base_period, volume_period) + 1 rows, bar t included.
+    NaN: a NaN in any value read gives NaN. A prior mean volume not above 0 gives NaN (never on real
+    bars). B = 0 gives 0.0 (never on real bars).
+    Building the component raises for period, base_period or volume_period not an integer >= 1.
+
+    WHY THIS CANNOT LEAK: it reads close[t] and volume[t] of the last row, and the high, low and
+    volume of rows t-max(period, base_period, volume_period) .. t-1 only. Every one of those is known
+    at bar t's close.
+    """
+
+    def __init__(self, name="BreakoutInMeanRangesVolumeRatio", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = self._read_int("period", 6)
+        self.base_period = self._read_int("base_period", 30)
+        self.volume_period = self._read_int("volume_period", 30)
+        self._raw_value = 0.0
+
+    def _read_int(self, key, default):
+        v = self.parameters.get(key, default)
+        if isinstance(v, bool):
+            raise ValueError(f"BreakoutInMeanRangesVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        try:
+            iv = int(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"BreakoutInMeanRangesVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        if iv != v or iv < 1:
+            raise ValueError(f"BreakoutInMeanRangesVolumeRatioComponent: {key} must be an integer >= 1, got {v!r}")
+        return iv
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        high = data['high'].astype(float).to_numpy()
+        low = data['low'].astype(float).to_numpy()
+        close = data['close'].astype(float).to_numpy()
+        vol = data['volume'].astype(float).to_numpy()
+        t = len(data) - 1
+        p, b, vp = self.period, self.base_period, self.volume_period
+        prior_high = high[t - p:t]
+        base_h = high[t - b:t]
+        base_l = low[t - b:t]
+        vol_base = vol[t - vp:t]
+        ct = close[t]
+        vt = vol[t]
+        vals = np.concatenate([prior_high, base_h, base_l, vol_base, np.array([ct, vt])])
+        if np.isnan(vals).any():
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        H = float(prior_high.max())
+        B = float((base_h - base_l).mean())
+        V = float(vol_base.mean())
+        if not V > 0:
+            self._raw_value = float("nan")
+            self.confidence = 1.0
+            return
+        ratio = vt / V
+        depth = max(0.0, ct - H) / B if B > 0 else 0.0
+        self._raw_value = float(depth * ratio)
+        self.confidence = 1.0
+        self.debug_info = {'prior_high': H, 'mean_range': B, 'volume_ratio': ratio, 'depth': depth}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return max(self.period, self.base_period, self.volume_period) + 1

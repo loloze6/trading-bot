@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of short-signed drift-adjusted 20-bar return on fall size in usual moves",
+    "value": 0.07040949392322733,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.407812809595756
+    },
+    "threshold": "confirm: slope > 0 with day-clustered t >= 2 and mean unusual move > 0; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean short-signed unusual move > 0",
+    "value": 0.04644815111607078,
+    "passed": true
+  },
+  "counts": {
+    "cases": 122,
+    "cases on distinct days": 68
+  },
+  "decided_by": "Inconclusive: the slope's t is between -2 and 2.",
+  "reading": "Situation bars recomputed as fall (recorded sharp_fall raw value, else recomputed from closes with ddof-1 std) <= -2 and close below the close two bars earlier, bars whose situation cannot be evaluated inside the window are left out of the agreement; cases are the first short bet (forecast deepening by >= 2 points from its lowest level since the last bet) per coin per 20-bar grid cell counted from each window's first row, the coin's drift is the mean of its non-overlapping 20-bar returns on that same grid over all its windows, the slope is OLS with CR1 standard errors clustered by calendar day, and the plan's 'fewer than 30 cases on distinct days' is applied as the minimum count giving 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 171,
+    "in_regime": 171,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.408 (not below 1), 68 cases (30 needed)",
+    "t_in_idea_direction": 1.407812809595756,
+    "cases": 68
+  }
+}

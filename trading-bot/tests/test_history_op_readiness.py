@@ -9,7 +9,7 @@ values. Now (registry.history_op_min_periods, strategy_engine.py):
   * _op_min[regime][cid] = the largest transform_min_periods among the component's
     history ops (transforms + history_transforms), 1 when it has none;
   * _need[regime][cid]   = max(2, _op_min): is_ready needs len(h) >= max(_warmup, _need)
-    and forecast() returns (0.0, {"not_ready_component": cid}) below it;
+    and forecast() returns (NaN: no value, topic 77, 2026-12-20; 0.0 before, {"not_ready_component": cid}) below it;
   * get_required_periods adds _op_min - 1 per component (block regimes: untouched);
   * validate_config's V5 reuses registry.HISTORY_OPS (one definition).
 
@@ -122,7 +122,7 @@ def test_ratio_to_mean_component_waits_for_30_history_values():
         f, dbg = eng.forecast(MarketRegime.UNKNOWN)
         if len(h) < 30:
             assert not eng.is_ready(MarketRegime.UNKNOWN), f"ready at {len(h)} history values"
-            assert f == 0.0
+            assert f != f                  # topic 77: no value (NaN), never 0
             assert dbg == {"not_ready_component": "r"}
         else:
             assert eng.is_ready(MarketRegime.UNKNOWN), f"not ready at {len(h)} history values"
@@ -161,7 +161,7 @@ def test_slowest_component_gates_a_mixed_regime():
         if n < 30:
             assert not eng.is_ready(MarketRegime.UNKNOWN)
             # components are checked in config order: the first one still short is named
-            assert (f, dbg) == (0.0, {"not_ready_component": "fast" if n_fast < 2 else "slow"})
+            assert f != f and dbg == {"not_ready_component": "fast" if n_fast < 2 else "slow"}   # topic 77: no value
         else:
             assert eng.is_ready(MarketRegime.UNKNOWN)
             assert f != 0.0
@@ -256,7 +256,7 @@ def test_identity_readiness_flips_at_its_history_need_not_at_warmup(k):
         assert eng.is_ready(MarketRegime.UNKNOWN) == (n >= 2), f"n={n}, k={k}"
         f, dbg = eng.forecast(MarketRegime.UNKNOWN)
         if n < 2:
-            assert (f, dbg) == (0.0, {"not_ready_component": "i"})   # the forecast guard's floor
+            assert f != f and dbg == {"not_ready_component": "i"}   # the forecast guard: no value (topic 77), never 0
         else:
             assert f != 0.0 and "not_ready_component" not in dbg
 
@@ -269,7 +269,8 @@ def test_identity_forecast_non_zero_from_two_values_with_warmup_2():
         eng.update(df.iloc[:i])
     assert len(eng._history["unknown"]["i"]) == 1
     assert not eng.is_ready(MarketRegime.UNKNOWN)
-    assert eng.forecast(MarketRegime.UNKNOWN) == (0.0, {"not_ready_component": "i"})
+    f0, d0 = eng.forecast(MarketRegime.UNKNOWN)
+    assert f0 != f0 and d0 == {"not_ready_component": "i"}   # topic 77: no value, never 0
     eng.update(df.iloc[:COMP_PERIODS + 1])
     assert len(eng._history["unknown"]["i"]) == 2
     assert eng.is_ready(MarketRegime.UNKNOWN)

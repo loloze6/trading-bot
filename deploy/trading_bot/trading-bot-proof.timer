@@ -1,0 +1,11 @@
+# Every day at 00:20 UTC (01:20 Paris in winter, 02:20 in summer): 20 minutes after the 00:00 cycle, when the daily
+# records are written and no cycle writes (live_preparation/06_live.md, "The daily replay proof").
+[Unit]
+Description=Trading bot: the daily replay proof, every day
+
+[Timer]
+OnCalendar=*-*-* 00:20:00 UTC
+Unit=trading-bot-proof.service
+
+[Install]
+WantedBy=timers.target

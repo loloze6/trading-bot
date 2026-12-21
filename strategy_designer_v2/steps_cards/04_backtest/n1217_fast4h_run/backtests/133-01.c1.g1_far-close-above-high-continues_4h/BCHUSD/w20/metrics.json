@@ -1,0 +1,166 @@
+{
+  "core": {
+    "net_return_pct": -20.874,
+    "sharpe": -1.835,
+    "max_drawdown_pct": -24.039,
+    "trade_count": 76,
+    "win_rate": 36.84,
+    "avg_trade_net_pnl": -2.767711,
+    "fees_paid": 23.488679,
+    "gross_pnl": -186.857372,
+    "net_pnl": -210.346051,
+    "cost_drag_pct": 12.5704,
+    "forecast_return_corr": -0.048454,
+    "forecast_return_corr_pvalue": 0.699241,
+    "forecast_return_corr_pvalue_block_adjusted": 0.890993,
+    "forecast_return_corr_n_eff": 11,
+    "forecast_return_corr_all_bars": -0.026948,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.768786,
+    "forecast_return_corr_all_bars_n_eff": 122,
+    "gap_skipped_pairs": 0,
+    "gap_skipped_pct": 0.0,
+    "avg_trade_duration_bars": 3.11,
+    "sigma_bar_bps": 223.5938,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 19.106,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 1.0328,
+      "safety_factor_required": 2.0,
+      "pass": false
+    },
+    "post_backtest_route": "kill_no_ic",
+    "post_backtest_route_rationale": "Active-bar IC=-0.0485, p=0.8910 >= 0.1. Signal has no detectable directional content.",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 7.6153,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 7.6153,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 0.7615,
+      "safety_factor_required": 2.0,
+      "pass": false,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "kill_no_ic",
+    "post_backtest_route_real_rationale": "Active-bar IC=-0.0485, p=0.8910 >= 0.1. Signal has no detectable directional content.",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "trending": {
+      "bar_count": 68,
+      "avg_forecast": 18.168889,
+      "trade_count": 76,
+      "total_net_pnl": -210.346054
+    },
+    "unknown": {
+      "bar_count": 670,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 1,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -1.5685,
+      "avg_pnl_per_trade_usd": -1.5685
+    },
+    "5_to_10": {
+      "total_forecasts": 1,
+      "profitable_trades": 0,
+      "success_rate_pct": 0.0,
+      "total_net_pnl_usd": -0.435,
+      "avg_pnl_per_trade_usd": -0.435
+    },
+    "10_to_15": {
+      "total_forecasts": 5,
+      "profitable_trades": 1,
+      "success_rate_pct": 20.0,
+      "total_net_pnl_usd": -8.5002,
+      "avg_pnl_per_trade_usd": -1.7
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 69,
+      "profitable_trades": 27,
+      "success_rate_pct": 39.13,
+      "total_net_pnl_usd": -199.8424,
+      "avg_pnl_per_trade_usd": -2.8963
+    }
+  },
+  "dynamic": {
+    "debug_info.components.break_depth.last_history_value": {
+      "trending": {
+        "mean": 0.465982,
+        "std": 0.525259
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.break_depth.post_pipeline_value": {
+      "trending": {
+        "mean": 18.168889,
+        "std": 4.627932
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.break_depth.weight_normalized": {
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.break_depth.weighted_contribution": {
+      "trending": {
+        "mean": 18.168889,
+        "std": 4.627932
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "trending": {
+      "forward_return_mean": -0.00266266,
+      "forward_return_std": 0.0200348,
+      "n_bars": 68,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.00078046,
+      "forward_return_std": 0.02258866,
+      "n_bars": 669,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -24.1974,
+    "sharpe": -1.6108,
+    "sortino": -2.5992,
+    "exposure_pct": 19.2412,
+    "turnover": 55.154174,
+    "n_bars_total": 738,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 31,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 0,
+    "events": []
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

@@ -22,6 +22,7 @@ row of the other coins is pushed only once its bar has ended.
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -148,4 +149,6 @@ class Instance:
         self.write()
 
     def write(self):
-        self.parts["portfolio_state_tracker"].to_csv("record.csv")
+        """record.csv, written whole then renamed: a reader (the replay proof during a run) never sees half a file."""
+        if self.parts["portfolio_state_tracker"].to_csv("record.csv.part"):
+            os.replace(self.out_dir / "record.csv.part", self.out_dir / "record.csv")

@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-2-bar excess return on forecast, choppy agitated grid bars, pooled",
+    "value": 0.000876886168102474,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.042997933370789
+    },
+    "threshold": "slope t >= 2 with the check passing confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean next-2-bar excess return on regime grid bars with forecast > 0, above 0",
+    "value": 0.00464328657671348,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases with forecast above 0 in the regime": 473,
+    "choppy agitated grid bars": 929
+  },
+  "decided_by": "The slope's t is 2.04 (2 or more) and the mean excess return after scaled falls is above 0: the confirm rule.",
+  "reading": "The slope is an OLS fit with intercept of the excess 2-bar return on the forecast over every choppy agitated grid bar (forecast 0 included), the coin's mean 2-bar return taken over all its windows' grid bars in every regime, and the plan's 'fewer than 100 cases' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 943,
+    "in_regime": 943,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0005279 on the check half (2022 onward) against +0.0008769 on every window",
+    "main": 0.0005279200970608366,
+    "statistic": 1.3032086280718047,
+    "counts": {
+      "independent grid cases with forecast above 0 in the regime": 321,
+      "choppy agitated grid bars": 604
+    }
+  }
+}

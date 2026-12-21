@@ -54,6 +54,12 @@ in `AuxFeedCausalityError`'s docstring and `data/ADDING_A_FEED.md`; causality
 for THAT case still rests on the fetcher's own correctness (true today for
 the whale fetcher, verified separately by `tests/test_whale_footprint_fetcher.py`).
 
+D6 (2026-12-20, the operator): a series whose declared window is longer than the bar is no longer refused but read
+from its publication (stamp + window + delay), from the first bar closing at or after it (DataManager._feed_on_grid).
+The honest fwd_ret feed is then read at the close of bar T+1, where it is that bar's own realised return: the second
+fixture below now proves it gives no edge and never reaches bar T. The guard keeps checking every row on the grid
+against its own bar.
+
 Keep this test whenever a new feed is added to FEED_REGISTRY /
 RESERVED_FEED_REGISTRY: swap in that feed's real fetcher output shape and
 re-run both fixtures.
@@ -254,22 +260,37 @@ def test_own_realized_return_feature_shows_no_exploitable_edge():
     )
 
 
-def test_next_bar_return_feature_is_rejected_by_causality_guard():
-    """THE GUARD CATCHES THE LEAKING CANARY (dispatch W9 step 3; see module
-    docstring for the W8 finding this fixes). canary[T] = bar T's NEXT
-    return, literally "a perfect copy of that bar's NEXT return" per the W8
-    dispatch instruction — not computable by any fetcher bounded to window
-    T's own data; its TRUE window ends at bar T+1's own close, i.e.
-    window_seconds=2*interval_seconds. Declaring that honestly must now make
-    `_premerge_aux_feeds` REFUSE to attach it, before the simulation loop
-    (and any profit) ever runs — this is the defense-in-depth W8 found
-    missing. Today's real whale fetcher never needs to declare a window this
-    large (separately audited and unit-tested), so this is exercising the
-    guard's rejection path, not a live feed."""
+def test_next_bar_return_feature_is_read_only_at_its_publication_and_gives_no_edge():
+    """THE HONESTLY DECLARED LEAKING CANARY (dispatch W9 step 3; D6, the operator, 2026-12-20). canary[T] = bar T's
+    NEXT return — not computable by any fetcher bounded to window T's own data; its TRUE window ends at bar T+1's own
+    close, i.e. window_seconds=2*interval_seconds. W9 refused it at the merge. Since D6 a series whose window is longer
+    than the bar is read from its publication (stamp + window): the first bar closing at or after T + 2 bars, bar T+1,
+    where canary[T] is bar T+1's own, already realised return. So the honest declaration still never gives a bar a value
+    it could not have: bar T never sees canary[T], and the run shows no edge (the same noise band as the own-return
+    fixture), nowhere near the ~15x the mistimed attach gave in W8."""
     price_df = _price_series()
     nxt = _next_returns(price_df)
+    dm = DataManager(symbols=[SYMBOL], interval_seconds=3600, mode="backtest")
+    feed_df = pd.DataFrame({"timestamp": price_df["timestamp"], "canary": nxt.values}).dropna(subset=["canary"])
+    dm.register_feed("canary", _CanaryFetcher(feed_df), window_seconds=2 * INTERVAL_SECONDS, agg="last")
+    merged = dm._premerge_aux_feeds(SYMBOL, price_df[["timestamp", "close"]].copy()).set_index("timestamp")["canary"]
+    own = _own_returns(price_df).set_axis(price_df["timestamp"])
+    seen = merged.dropna()
+    assert len(seen) > 100
+    assert (seen - own[seen.index]).abs().max() < 1e-12     # every bar reads its OWN return, never its next one
+    total_return = _run_canary(price_df, nxt, window_seconds=2 * INTERVAL_SECONDS)
+    assert abs(total_return) < 2.0, f"next-return canary read at its publication gave {total_return!r}"
+
+
+def test_the_guard_still_refuses_a_row_whose_window_ends_after_its_bar():
+    """The guard itself (dispatch W9), on the grid's rows: a row stamped at a bar's start whose declared window ends
+    after that bar's close is refused, as before."""
+    from data.data_manager import _merge_asof_with_causality_guard
+    price_df = _price_series()
+    feed_df = pd.DataFrame({"timestamp": price_df["timestamp"], "canary": 1.0})
     with pytest.raises(AuxFeedCausalityError, match="ends after bar"):
-        _run_canary(price_df, nxt, window_seconds=2 * INTERVAL_SECONDS)
+        _merge_asof_with_causality_guard(price_df[["timestamp", "close"]], feed_df, "canary",
+                                         2 * INTERVAL_SECONDS, INTERVAL_SECONDS, feed_label="canary")
 
 
 if __name__ == "__main__":

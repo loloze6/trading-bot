@@ -1097,13 +1097,13 @@ class DataManager:
                     if batch_key != key:
                         result = flush(result)
                         batch_key = key
-                    batch.append((name, cached[2][name], feed.window_seconds, name))
+                    batch.append((name, cached[2][name], self._attached_window(feed), name))
                     continue
                 result = flush(result)
                 if not enriched.empty and name in enriched.columns:
                     # A column that is not float64: merge_asof itself (its dtype rules).
                     result = _merge_asof_with_causality_guard(
-                        result, enriched, name, feed.window_seconds,
+                        result, enriched, name, self._attached_window(feed),
                         self.interval_seconds, feed_label=name,
                     )
                 else:
@@ -1294,6 +1294,8 @@ class DataManager:
         if feed.delay_seconds:
             feed_data = feed_data.assign(
                 timestamp=feed_data["timestamp"] + datetime.timedelta(seconds=feed.delay_seconds))
+        if feed.agg != "accrue" and feed.window_seconds > self.interval_seconds:
+            return self._coarser_on_grid(name, feed, feed_data)
         if feed.agg == "accrue":
             feed_data = accrue_on_grid(feed_data, name, float(getattr(feed.fetcher, "interval_seconds", 3600)),
                                        self.interval_seconds)
@@ -1323,6 +1325,51 @@ class DataManager:
         # grid, so this only ever widens (never narrows) the check.
         effective_window_seconds = max(feed.window_seconds, self.interval_seconds)
         return feed_data, effective_window_seconds
+
+    def _attached_window(self, feed: AuxFeedConfig) -> float:
+        """The window the per-bar attach re-checks a pre-merged row with: the feed's declared window, except for a
+        series coarser than the bar (D6), whose rows on the grid each hold a value known at their own bar's close."""
+        if feed.agg != "accrue" and feed.window_seconds > self.interval_seconds:
+            return self.interval_seconds
+        return feed.window_seconds
+
+    def _coarser_on_grid(self, name: str, feed: AuxFeedConfig, feed_data: pd.DataFrame):
+        """D6 (the operator, 2026-12-20; common/extra_series.md 4b): a series whose row covers a longer period than
+        the bar (a day's volume on hourly bars, a week's on daily bars: any period against any shorter bar). Each row
+        is published at its stamp + its period (`window_seconds`) + its declared delay (already added by the caller):
+        it is read from the first bar that closes at or after that time, as a bar reads its own candle at its close,
+        and kept until the next row: at most one period for a count (fill 'none': a period without a row is empty),
+        as long as no new row comes for a level (fill 'carry_forward'). A series finer than the bar, or of the bar's
+        own period, never comes here (the buckets above, unchanged). The same in backtest and live: both call
+        _feed_on_grid.
+
+        Why this can't leak: a row's value covers [stamp, stamp + period) and is known at stamp + period + delay; the
+        first bar given it closes at or after that time, never before; the causality guard then checks each row on the
+        grid against its own bar (its window is one bar: the row's value is known at that bar's close)."""
+        bar_ns = int(self.interval_seconds) * 1_000_000_000
+        ts = pd.to_datetime(feed_data["timestamp"])
+        tz = ts.dt.tz
+        pub = (ts + datetime.timedelta(seconds=feed.window_seconds)).astype("int64").to_numpy()
+        start = -(-pub // bar_ns) * bar_ns - bar_ns          # the bar that closes at or after the publication
+        start = pd.to_datetime(start, utc=tz is not None)
+        if tz is not None:
+            start = start.tz_convert(tz)
+        on_grid = (
+            pd.DataFrame({"timestamp": start, name: feed_data[name].to_numpy()})
+            .set_index("timestamp")
+            .resample(f"{self.interval_seconds}s", origin="epoch")
+            .agg({name: "last"})                               # two rows in one bar: the latest published
+        )
+        if feed.fill == "carry_forward":
+            on_grid[name] = on_grid[name].ffill()
+        elif len(on_grid):
+            keep = -(-int(feed.window_seconds) // int(self.interval_seconds))   # bars of one period
+            grid = pd.date_range(on_grid.index[0], periods=len(on_grid) + keep - 1,
+                                 freq=f"{self.interval_seconds}s")
+            on_grid = on_grid.reindex(grid)
+            on_grid[name] = on_grid[name].ffill(limit=keep - 1)
+        on_grid = on_grid.rename_axis("timestamp").reset_index()
+        return on_grid, self.interval_seconds
 
     # -----------------------------------------------------------------------
     # Shared public interface  (unchanged from previous version)

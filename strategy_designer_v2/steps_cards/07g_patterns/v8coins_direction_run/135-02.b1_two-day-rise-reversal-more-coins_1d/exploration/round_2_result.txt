@@ -1,0 +1,111 @@
+## weekday, one value per day
+    n_days      mean         t
+wd                            
+0    311.0  0.002760  0.826486
+1    310.0  0.003445  1.088416
+2    310.0  0.003512  0.924651
+3    312.0 -0.001551 -0.380892
+4    309.0  0.005805  1.920654
+5    310.0  0.009339  3.283155
+6    310.0  0.001049  0.454382
+
+## weekday, scaled return per day
+    n_days      mean         t
+wd                            
+0    258.0  0.064045  0.878151
+1    259.0  0.034504  0.510901
+2    259.0  0.012801  0.187397
+3    258.0  0.023373  0.227441
+4    260.0  0.211912  2.758077
+5    259.0  0.144274  2.533232
+6    259.0  0.055389  1.002527
+
+## saturday by year
+      n_days      mean         t
+year                            
+2016    52.0  0.002825  0.780266
+2017    52.0  0.021087  1.856403
+2018    51.0  0.004452  0.560653
+2019    52.0  0.006930  1.827833
+2020    52.0  0.010466  1.825554
+2021    51.0  0.010194  1.620109
+
+## saturday minus other days Welch
+t       2.169715
+diff    0.006841
+
+## saturday by coin
+         n_days      mean         t
+coin                               
+ADAUSD     86.0  0.018451  2.787385
+ALGOUSD    17.0  0.002796  0.350438
+DOGEUSD    34.0  0.000828  0.076893
+LTCUSD    310.0  0.009264  3.136877
+TRXUSD     17.0  0.009318  1.284730
+XMRUSD    189.0  0.003800  1.372285
+XRPUSD    155.0  0.009856  1.664335
+
+## saturday by regime at prior close
+                  n_days      mean         t
+reg_prev                                    
+choppy_agitated     69.0  0.007587  0.796381
+choppy_calm        115.0  0.004473  1.206241
+choppy_unknown      37.0  0.007049  0.677459
+falling_agitated    52.0  0.012132  4.109454
+falling_calm       167.0  0.002964  1.246856
+falling_unknown     29.0  0.004998  0.759301
+rising_agitated    170.0  0.012817  2.226282
+rising_calm         90.0  0.007524  1.329463
+rising_unknown      79.0  0.019152  3.017322
+
+## sat scaled ret ~ fri scaled ret
+n        675.000000
+slope      0.030839
+t          0.722784
+
+## other days scaled ret ~ prev scaled ret
+n        4064.000000
+slope      -0.066515
+t          -3.606493
+
+## h5 slope ex~z2, falling_calm by half
+            n     slope         t
+half                             
+w1-9     88.0  0.013481  1.932578
+w10-18  116.0  0.007831  1.410315
+
+## h5 slope ex~z2, falling_calm by coin
+            n     slope         t
+coin                             
+ADAUSD    4.0       NaN       NaN
+DOGEUSD  13.0 -0.031301 -1.995261
+LTCUSD   79.0  0.016907  2.362618
+XMRUSD   61.0  0.018586  2.439470
+XRPUSD   47.0  0.002937  0.297918
+
+## h5 slope ex~z2, falling_calm by sign
+          n     slope         t
+s                              
+down  122.0  0.012576  1.561392
+up     82.0  0.000740  0.076471
+
+## choppy agitated falls only, slope ex~z2
+       n     slope         t
+h                           
+5   31.0  0.006122  0.122689
+10  13.0 -0.133375 -0.957683
+
+## choppy agitated rises only, slope ex~z2
+       n     slope         t
+h                           
+5   49.0 -0.045825 -2.184320
+10  26.0 -0.026211 -1.488899
+
+## choppy agitated falls by coin h10
+         count      mean
+coin                    
+ADAUSD       2  0.068201
+DOGEUSD      1  0.234688
+LTCUSD       4  0.192973
+XMRUSD       4  0.037060
+XRPUSD       2  0.272014

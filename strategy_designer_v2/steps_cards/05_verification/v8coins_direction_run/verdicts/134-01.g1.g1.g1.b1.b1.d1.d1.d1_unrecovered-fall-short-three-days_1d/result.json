@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual short-side 3-bar move per case",
+    "value": 0.032124073093681094,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": 3.0944517986633095
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passing; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "above-median |forecast| cases minus below-median cases, mean unusual short move",
+    "value": -0.034968262212892946,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 53,
+    "cases": 91
+  },
+  "decided_by": "t >= 2 but the supporting check fails, which the plan calls inconclusive.",
+  "reading": "Situation recomputed from prices (1-bar return two bars ago over the 20-bar std of daily returns <= -2, close below the close two bars earlier, forecast negative), falling back to the detector's 'trending' regime and the recorded slide value where the window's prices are too short; cases are the first short bet in each 3-bar grid cell of a window; the median split excludes cases exactly at the median; t is clustered by UTC day with a G/(G-1) correction; fewer than 30 case days gives 'not observable'.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +3.094 (not below 1), 53 cases (30 needed)",
+    "t_in_idea_direction": 3.0944517986633095,
+    "cases": 53
+  }
+}

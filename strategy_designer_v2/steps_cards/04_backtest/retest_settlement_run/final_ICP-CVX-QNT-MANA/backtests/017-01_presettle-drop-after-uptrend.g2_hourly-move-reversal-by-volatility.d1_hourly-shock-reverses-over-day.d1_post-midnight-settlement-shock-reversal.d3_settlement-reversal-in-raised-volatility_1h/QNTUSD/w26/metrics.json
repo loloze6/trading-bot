@@ -1,0 +1,843 @@
+{
+  "core": {
+    "net_return_pct": 42.437,
+    "sharpe": 3.61,
+    "max_drawdown_pct": -8.265,
+    "trade_count": 178,
+    "win_rate": 44.94,
+    "avg_trade_net_pnl": 2.371258,
+    "fees_paid": 38.915724,
+    "gross_pnl": 460.999591,
+    "net_pnl": 422.083867,
+    "cost_drag_pct": 8.4416,
+    "forecast_return_corr": 0.284107,
+    "forecast_return_corr_pvalue": 0.00302,
+    "forecast_return_corr_pvalue_block_adjusted": 0.776328,
+    "forecast_return_corr_n_eff": 1,
+    "forecast_return_corr_all_bars": 0.087962,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.401413,
+    "forecast_return_corr_all_bars_n_eff": 94,
+    "gap_skipped_pairs": 68,
+    "gap_skipped_pct": 2.3644,
+    "avg_trade_duration_bars": 22.88,
+    "sigma_bar_bps": 79.3542,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 107.84,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 5.8292,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=1 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 50.9038,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 50.9038,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 5.0904,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=1 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "mean_reversion": {
+      "bar_count": 114,
+      "avg_forecast": -1.086754,
+      "trade_count": 178,
+      "total_net_pnl": 422.083867
+    },
+    "unknown": {
+      "bar_count": 2763,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "very_negative_lt_minus_15": {
+      "total_forecasts": 25,
+      "profitable_trades": 12,
+      "success_rate_pct": 48.0,
+      "total_net_pnl_usd": 160.5653,
+      "avg_pnl_per_trade_usd": 6.4226
+    },
+    "minus_15_to_minus_10": {
+      "total_forecasts": 21,
+      "profitable_trades": 7,
+      "success_rate_pct": 33.33,
+      "total_net_pnl_usd": 29.2759,
+      "avg_pnl_per_trade_usd": 1.3941
+    },
+    "minus_10_to_minus_5": {
+      "total_forecasts": 25,
+      "profitable_trades": 10,
+      "success_rate_pct": 40.0,
+      "total_net_pnl_usd": 7.3099,
+      "avg_pnl_per_trade_usd": 0.2924
+    },
+    "minus_5_to_0": {
+      "total_forecasts": 23,
+      "profitable_trades": 5,
+      "success_rate_pct": 21.74,
+      "total_net_pnl_usd": -2.7801,
+      "avg_pnl_per_trade_usd": -0.1209
+    },
+    "0_to_5": {
+      "total_forecasts": 15,
+      "profitable_trades": 5,
+      "success_rate_pct": 33.33,
+      "total_net_pnl_usd": -12.388,
+      "avg_pnl_per_trade_usd": -0.8259
+    },
+    "5_to_10": {
+      "total_forecasts": 32,
+      "profitable_trades": 20,
+      "success_rate_pct": 62.5,
+      "total_net_pnl_usd": 42.0857,
+      "avg_pnl_per_trade_usd": 1.3152
+    },
+    "10_to_15": {
+      "total_forecasts": 12,
+      "profitable_trades": 4,
+      "success_rate_pct": 33.33,
+      "total_net_pnl_usd": -60.2646,
+      "avg_pnl_per_trade_usd": -5.0221
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 25,
+      "profitable_trades": 17,
+      "success_rate_pct": 68.0,
+      "total_net_pnl_usd": 258.2798,
+      "avg_pnl_per_trade_usd": 10.3312
+    }
+  },
+  "dynamic": {
+    "debug_info.components.settle_fade.last_history_value": {
+      "mean_reversion": {
+        "mean": 0.043653,
+        "std": 1.178101
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.settle_fade.post_pipeline_value": {
+      "mean_reversion": {
+        "mean": -1.086754,
+        "std": 10.964535
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.settle_fade.weight_normalized": {
+      "mean_reversion": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.settle_fade.weighted_contribution": {
+      "mean_reversion": {
+        "mean": -1.086754,
+        "std": 10.964535
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "mean_reversion": {
+      "forward_return_mean": -0.00132037,
+      "forward_return_std": 0.01185569,
+      "n_bars": 114,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -7.674e-05,
+      "forward_return_std": 0.00768437,
+      "n_bars": 2762,
+      "informative": false
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -12.3277,
+    "sharpe": 3.0707,
+    "sortino": 6.5773,
+    "exposure_pct": 76.121,
+    "turnover": 67.050165,
+    "n_bars_total": 2877,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 122,
+    "n_downside_days": 61,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 72,
+    "events": [
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-04-07 11:00:00",
+        "previous_timestamp": "2024-04-07 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-04-14 09:00:00",
+        "previous_timestamp": "2024-04-14 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 25200.0,
+        "bars_missing": 6,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-04-26 10:00:00",
+        "previous_timestamp": "2024-04-26 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-04-27 08:00:00",
+        "previous_timestamp": "2024-04-27 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-05-11 10:00:00",
+        "previous_timestamp": "2024-05-11 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-05-12 07:00:00",
+        "previous_timestamp": "2024-05-12 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-05-17 10:00:00",
+        "previous_timestamp": "2024-05-17 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-05-24 04:00:00",
+        "previous_timestamp": "2024-05-24 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-03 08:00:00",
+        "previous_timestamp": "2024-06-03 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-04 00:00:00",
+        "previous_timestamp": "2024-06-03 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-15 03:00:00",
+        "previous_timestamp": "2024-06-15 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-16 01:00:00",
+        "previous_timestamp": "2024-06-15 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-16 12:00:00",
+        "previous_timestamp": "2024-06-16 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-16 15:00:00",
+        "previous_timestamp": "2024-06-16 13:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-22 02:00:00",
+        "previous_timestamp": "2024-06-22 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-26 11:00:00",
+        "previous_timestamp": "2024-06-26 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-27 03:00:00",
+        "previous_timestamp": "2024-06-27 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-30 00:00:00",
+        "previous_timestamp": "2024-06-29 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-06-30 05:00:00",
+        "previous_timestamp": "2024-06-30 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-01 05:00:00",
+        "previous_timestamp": "2024-07-01 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-03 12:00:00",
+        "previous_timestamp": "2024-07-03 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-09 03:00:00",
+        "previous_timestamp": "2024-07-09 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-09 08:00:00",
+        "previous_timestamp": "2024-07-09 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-09 10:00:00",
+        "previous_timestamp": "2024-07-09 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-14 11:00:00",
+        "previous_timestamp": "2024-07-14 09:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-20 00:00:00",
+        "previous_timestamp": "2024-07-19 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-21 00:00:00",
+        "previous_timestamp": "2024-07-20 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-21 03:00:00",
+        "previous_timestamp": "2024-07-21 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-21 10:00:00",
+        "previous_timestamp": "2024-07-21 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-23 00:00:00",
+        "previous_timestamp": "2024-07-22 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-24 08:00:00",
+        "previous_timestamp": "2024-07-24 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-25 01:00:00",
+        "previous_timestamp": "2024-07-24 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-27 03:00:00",
+        "previous_timestamp": "2024-07-27 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-27 06:00:00",
+        "previous_timestamp": "2024-07-27 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-27 13:00:00",
+        "previous_timestamp": "2024-07-27 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-28 04:00:00",
+        "previous_timestamp": "2024-07-28 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-28 07:00:00",
+        "previous_timestamp": "2024-07-28 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-28 13:00:00",
+        "previous_timestamp": "2024-07-28 11:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-29 23:00:00",
+        "previous_timestamp": "2024-07-29 21:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-30 02:00:00",
+        "previous_timestamp": "2024-07-30 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-07-31 09:00:00",
+        "previous_timestamp": "2024-07-31 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-01 09:00:00",
+        "previous_timestamp": "2024-08-01 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-02 05:00:00",
+        "previous_timestamp": "2024-08-02 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-04 12:00:00",
+        "previous_timestamp": "2024-08-04 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-09 03:00:00",
+        "previous_timestamp": "2024-08-09 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-09 08:00:00",
+        "previous_timestamp": "2024-08-09 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-10 05:00:00",
+        "previous_timestamp": "2024-08-10 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-10 07:00:00",
+        "previous_timestamp": "2024-08-10 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-12 06:00:00",
+        "previous_timestamp": "2024-08-12 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-14 03:00:00",
+        "previous_timestamp": "2024-08-14 01:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-15 06:00:00",
+        "previous_timestamp": "2024-08-15 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-16 07:00:00",
+        "previous_timestamp": "2024-08-16 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-17 10:00:00",
+        "previous_timestamp": "2024-08-17 08:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-18 02:00:00",
+        "previous_timestamp": "2024-08-18 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-18 06:00:00",
+        "previous_timestamp": "2024-08-18 04:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-18 09:00:00",
+        "previous_timestamp": "2024-08-18 07:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-19 05:00:00",
+        "previous_timestamp": "2024-08-19 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-20 00:00:00",
+        "previous_timestamp": "2024-08-19 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-21 04:00:00",
+        "previous_timestamp": "2024-08-21 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-21 08:00:00",
+        "previous_timestamp": "2024-08-21 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-22 00:00:00",
+        "previous_timestamp": "2024-08-21 22:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-22 05:00:00",
+        "previous_timestamp": "2024-08-22 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-26 04:00:00",
+        "previous_timestamp": "2024-08-26 02:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-28 22:00:00",
+        "previous_timestamp": "2024-08-28 20:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-29 01:00:00",
+        "previous_timestamp": "2024-08-28 23:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-29 05:00:00",
+        "previous_timestamp": "2024-08-29 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-30 08:00:00",
+        "previous_timestamp": "2024-08-30 06:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-31 03:00:00",
+        "previous_timestamp": "2024-08-31 00:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 10800.0,
+        "bars_missing": 2,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-31 05:00:00",
+        "previous_timestamp": "2024-08-31 03:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-31 07:00:00",
+        "previous_timestamp": "2024-08-31 05:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-31 12:00:00",
+        "previous_timestamp": "2024-08-31 10:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "QNTUSD",
+        "timestamp": "2024-08-31 19:00:00",
+        "previous_timestamp": "2024-08-31 17:00:00",
+        "expected_step_seconds": 3600,
+        "actual_delta_seconds": 7200.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

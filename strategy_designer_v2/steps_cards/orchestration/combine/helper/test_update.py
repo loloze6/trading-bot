@@ -40,6 +40,9 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(cb, "STEPS", tmp_path); monkeypatch.setattr(cb, "FUNC", func); monkeypatch.setattr(cb, "REG", reg)
     monkeypatch.setattr(up, "PORTFOLIOS", func / "portfolios"); monkeypatch.setattr(ft, "MARKS", func / "final_tests")
     monkeypatch.setattr(up.bx, "DATA", data)
+    # the tests below were written for the rules of v18 to v24 (brief order, rule 5): pinned to them; the set in force
+    # since 2026-12-20 ("distinct_bets") has its own test
+    monkeypatch.setattr(up, "IN_FORCE", "brief_order"); monkeypatch.setattr(up, "RULES", up.RULES_BRIEF_ORDER)
     return {"root": tmp_path, "days": days, "data": data, "close": close, "reg": reg, "func": func}
 
 
@@ -549,3 +552,68 @@ def test_a_version_writes_its_sizing_factors(world):
     assert s["version"] == name and s["measured_on"] == "active days"
     assert set(s) >= {"coin_factor", "default_coin_factor", "correlation_factor", "max_drawdown_factor", "accepted_fall"}
     assert s["max_drawdown_factor"] > 0 and all(v > 0 for v in s["coin_factor"].values())
+
+
+def test_the_final_test_of_several_versions_named_before_uses_the_group_once(world):
+    """2026-12-18: several versions named before the run, one test of the group: one record written first, each
+    strategy run once, each version reported apart; the group then used for any other version."""
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])
+    add_book(world, 3)
+    b, _ = up.update(world["data"])
+    for v in (a, b):
+        assert json.loads((world["func"] / "portfolios" / v / "measures.json").read_text())["ready"] is True
+    seen, ran = [], []
+    run = fake_run_book(world, seen)
+    rec = ft.final_test_versions([a, b], "python3", run_book=lambda r, *x, **k: ran.append(r["key"]) or run(r, *x, **k))
+    assert set(seen) == {"started"} and len(ran) == len(set(ran))           # written first; each strategy once
+    saved = json.loads(ft.mark().read_text())
+    assert saved["status"] == "done" and saved["versions"] == [a, b]
+    keys = {k for v in (a, b) for k in saved["by_version"][v]["books"]}
+    assert set(ran) == keys
+    for v in (a, b):
+        assert saved["by_version"][v]["result"]["this version"]["coins"] == COINS
+        assert (world["func"] / "final_tests" / ft.group() / v / "report.md").exists()
+        m = json.loads((world["func"] / "portfolios" / v / "measures.json").read_text())["final_test"]
+        assert m["tested_with"] == [x for x in (a, b) if x != v]
+    idx = (world["func"] / "portfolios" / "INDEX.md").read_text()
+    assert idx.count(f"| {ft.group()}: ") == 2
+    with pytest.raises(SystemExit, match="already made"):
+        ft.final_test(a, "python3", run_book=fake_run_book(world, []))
+
+
+def test_a_several_version_test_stopped_before_any_result_resumes_only_unchanged(world):
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])
+    add_book(world, 3)
+    b, _ = up.update(world["data"])
+
+    def stop(*x, **k):
+        raise KeyboardInterrupt
+    with pytest.raises(KeyboardInterrupt):
+        ft.final_test_versions([a, b], "python3", run_book=stop, expected="E")
+    with pytest.raises(SystemExit, match="already made"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E")
+    with pytest.raises(SystemExit, match="--resume needs"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="other", resume=True)
+    rec = ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)
+    saved = json.loads(ft.mark().read_text())
+    assert saved["status"] == "done" and len(saved["resumed_utc"]) == 1 and "result" in saved["by_version"][a]
+    with pytest.raises(SystemExit, match="--resume needs"):
+        ft.final_test_versions([a, b], "python3", run_book=fake_run_book(world, []), expected="E", resume=True)
+
+
+def test_the_rules_in_force_become_distinct_bets_and_step_10_builds_by_them(world, monkeypatch):
+    """2026-12-20 (the operator): the set in force is "distinct_bets". From a version of brief order, the change of the
+    rules builds the next version, by the largest set and equal risk contribution, and says so."""
+    add_book(world, 1); add_book(world, 2)
+    a, _ = up.update(world["data"])                                          # by brief order (the fixture)
+    monkeypatch.setattr(up, "IN_FORCE", "distinct_bets"); monkeypatch.setattr(up, "RULES", up.RULE_SETS["distinct_bets"])
+    b, m = up.update(world["data"])
+    assert b != a
+    p = json.loads((world["func"] / "portfolios" / b / "portfolio.json").read_text())
+    assert p["rules"] == up.RULE_SETS["distinct_bets"] and p["rule_set"] == "distinct_bets"
+    assert "the rules" in p["built_because"]
+    assert abs(sum(x["weight"] for x in p["books"]) - 1) < 1e-3                # equal risk: the weights add up to 1
+    assert up.judge_rule_of(p) == ("distinct_bets", None)
+    assert up.update(world["data"])[0] is None                                # nothing changed: nothing written

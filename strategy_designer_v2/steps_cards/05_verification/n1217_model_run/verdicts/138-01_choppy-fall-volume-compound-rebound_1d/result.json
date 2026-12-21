@@ -1,0 +1,39 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess next-2-bar return on forecast (forecast>0, choppy, 2-bar grid)",
+    "value": 0.0010935543928115657,
+    "statistic": {
+      "name": "OLS slope t, same-day cases summed (day-clustered)",
+      "value": 3.2173177864896094
+    },
+    "threshold": "confirm: slope t >= 2 (with product t >= 2); reject: slope t <= -2; t with same-day cases summed; >= 100 cases"
+  },
+  "supporting_check": {
+    "name": "product coefficient t in regression on fall, volume ratio and product",
+    "value": -2.505181584214134,
+    "passed": false
+  },
+  "counts": {
+    "cases": 1686,
+    "days": 843,
+    "supporting regression cases": 1452
+  },
+  "decided_by": "Reject rule: main-measure slope t <= -2 or product-coefficient t <= -2, with at least 100 cases. No effect (common/verdicts.md): the plan's reject rule is met.",
+  "reading": "Cases are grid bars (positions 0, 2, 4, ... per window) with forecast > 0 and regime_trend 'choppy', excess = 2-bar return minus the coin's mean grid 2-bar return over all its windows, both t's use day-clustered (CR1) errors, the fall is -return / std of the 20 daily returns ending on the bar and the volume ratio is volume / its 20-bar mean ending on the bar (recomputed inside each window, rows without 20 bars left out), and the 100-case minimum is applied to the main sample's cases.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3408,
+    "in_regime": 3408,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "the plan's reject rule is met"
+  }
+}

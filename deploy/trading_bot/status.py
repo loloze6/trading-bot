@@ -99,6 +99,26 @@ def records(run_dir):
         line("Last orders", f"{len(now)} coins, {not_zero} orders not zero, {sent} sent")
 
 
+def alerts(run_dir):
+    """alerts.json (the bot, every hour and at the stop): the reasons behind the alerts broken and high exposure."""
+    path = run_dir / "alerts.json"
+    if not path.is_file():
+        line("Alerts", "(no alerts.json yet)")
+        return
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    for key, name in (("broken", "Broken"), ("high_exposure", "High exposure")):
+        line(name, "; ".join(doc.get(key) or []) or f"none (at {doc.get('hour')})")
+    proof = run_dir / "alerts_proof.json"
+    if not proof.is_file():
+        line("Replay proof", "never run yet (every day at 00:20 UTC: trading-bot-proof.timer)")
+        return
+    p = json.loads(proof.read_text(encoding="utf-8"))
+    n = p.get("differs_count", 0)
+    verdict = p["error"] if p.get("error") else f"{n} records DIFFER (broken)" if n else "identical"
+    line("Replay proof", f"{p.get('checked_utc', '?')[:16]} UTC: {p.get('identical')} of {p.get('records')} records "
+                         f"identical; {verdict}; sessions {', '.join(p.get('sessions') or []) or 'none changed'}")
+
+
 def errors(log_file):
     if not log_file.is_file():
         line("Errors today", f"0 (no log file yet: {log_file})")
@@ -142,6 +162,7 @@ def main():
     line("Run", f"{run['RUN_NAME'] or '?'} (mode {run['MODE'] or '?'}, portfolio {run['PORTFOLIO'] or '?'})")
     run_dir = BOT_DIR / "live_runs" / run["RUN_NAME"]
     records(run_dir)
+    alerts(run_dir)
     errors(Path(ENV.get("LOG_FILE", BOT_DIR / "logs" / f"portfolio_{run['MODE'] or 'paper'}.log")))
     host()
     summary = run_dir / "summary.md"

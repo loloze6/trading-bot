@@ -200,3 +200,18 @@ def test_the_new_data_use_runs_its_steps_in_order(tmp_path, monkeypatch):
     assert step4[step4.index("--data-use") + 1].endswith("orchestration/loop/demo_run/data_use.json")
     assert "unseen_test.py" not in new
     assert new.index("chart_files.py") < new.index("common_record.py") < new.index("update.py")
+
+
+def test_an_idea_on_corrected_data_has_its_old_files_set_aside(tmp_path, monkeypatch):
+    """common/data_use.md, section 3, "Corrected data": steps 4 to 6 run again; the old record, verdict, check and
+    judge's answer are kept beside the run's, under superseded/<id>__<record>."""
+    monkeypatch.setattr(r, "STEPS", tmp_path)
+    f = {"backtests": tmp_path / "04_backtest" / "z_run" / "backtests", "verdicts": tmp_path / "05_verification" / "z_run" / "verdicts",
+         "checks": tmp_path / "06_profitability" / "z_run" / "checks"}
+    for k in f:
+        (f[k] / "001-01_a_1d").mkdir(parents=True)
+        (f[k] / "001-01_a_1d" / "x.txt").write_text(k)
+    monkeypatch.setattr(r.in_run, "judge_file", lambda run, rid: tmp_path / "judge" / run / f"{rid}.json")
+    moved = r.set_aside("z_run", "001-01_a_1d", "abc123def456", f)
+    assert len(moved) == 3 and not any((f[k] / "001-01_a_1d").exists() for k in f)
+    assert (tmp_path / "04_backtest" / "z_run" / "superseded" / "001-01_a_1d__abc123def456" / "001-01_a_1d" / "x.txt").read_text() == "backtests"

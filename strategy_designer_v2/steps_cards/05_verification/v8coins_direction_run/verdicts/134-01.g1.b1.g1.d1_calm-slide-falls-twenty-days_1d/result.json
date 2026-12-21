@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "abs(forecast)-weighted mean short-side 20-bar unusual move over new short bets",
+    "value": 0.06457487404542579,
+    "statistic": {
+      "name": "t of the weighted mean, clustered by day",
+      "value": 2.110513597305787
+    },
+    "threshold": "confirm: > 0 with t >= 2 and supporting slope > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of short-side unusual move on abs(forecast)",
+    "value": 0.000319942072463401,
+    "passed": true
+  },
+  "counts": {
+    "cases": 73,
+    "distinct days": 43
+  },
+  "decided_by": "Confirm: the weighted mean short-side unusual move is above 0 with t >= 2 and the supporting slope is positive.",
+  "reading": "The sharp fall is recomputed from closes as bar t-2's simple return over the 20-bar std of daily returns (window ending at or just before that bar, either counted), bars whose value cannot be computed inside the window are left out of the check, and the slide is close[t] < close[t-2]; a case is a new short bet (a rise of abs(forecast) of at least 2 points from its lowest level since the last bet, from 0 after a flat) taken once per 20-bar grid cell of each window (the first one), the drift is the coin's mean 20-bar return on the grid of all its windows, the t sums weighted deviations per day, the slope is an unweighted OLS, and the plan's minimum counts (30 cases, 20 days) give 'not observable' as the workflow requires.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (59 cases, 33 days)",
+    "main": 0.039500213863320775,
+    "statistic": 1.0998930553319668,
+    "counts": {
+      "cases": 59,
+      "distinct days": 33
+    }
+  }
+}

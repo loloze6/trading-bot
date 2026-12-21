@@ -1,0 +1,41 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "top-third minus bottom-third mean 5-bar forward return (forecast terciles, regime grid bars)",
+    "value": 0.014070823103970807,
+    "statistic": {
+      "name": "Welch t",
+      "value": 1.6059152634089306
+    },
+    "threshold": "Welch t >= 2 confirms (with supporting check passing); Welch t <= -2 rejects; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "top-third mean 5-bar return minus coin's normal 5-bar drift > 0",
+    "value": 0.010329687128089276,
+    "passed": true
+  },
+  "counts": {
+    "grid cases in regime": 1406,
+    "grid cases in top third": 468,
+    "grid cases in bottom third": 468
+  },
+  "decided_by": "Welch t 1.61 between -2 and 2: inconclusive rule.",
+  "reading": "Regime bars are those with regime_trend 'rising' and regime_agitation 'agitated'; thirds are the n//3 grid cases with the highest and lowest forecast, pooled over all coins and windows, ties broken by a stable sort in coin, window and time order; the normal drift is each coin's mean non-overlapping 5-bar return over all its windows, subtracted per case.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 7199,
+    "in_regime": 7199,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.606 (not below 1), 468 cases (30 needed)",
+    "t_in_idea_direction": 1.6059152634089306,
+    "cases": 468
+  }
+}

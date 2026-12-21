@@ -1,0 +1,52 @@
+{
+  "line": "7.g",
+  "backtest": "133-02.c1_positive-autocorrelation-day-reverses_1d",
+  "step5": "no effect",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4129099,
+  "findings": {
+    "F1": "The day after a large move in either direction, the coin rises more than its usual drift, and the rise grows with the move's size in 60-day standard deviations: +49 bps for |z| 1.5\u20132 (t 1.40, 483 cases), +75 bps for |z| 2\u20133 (t 1.53, 315 cases) and +280 bps above 3 (t 1.81, 123 cases), against about 0 for |z| under 1.5. The rank correlation of |z| with the next day's excess is 0.045 (p 5e-5, n 8173).",
+    "F2": "After a day beyond 1.5 standard deviations, the next-day excess is +134 bps after a down day (t 2.30, 389 cases over 145 days) and +54 bps after an up day (t 1.15, 532 cases over 319 days).",
+    "F3": "The large-day rise is positive in all 6 years seen (+12 to +146 bps) and on 9 of 10 coins (GRT \u221228 bps on 19 cases is the only negative), so it is not one period or one coin.",
+    "F4": "The brief's own bet adds nothing in any trend: the sign of the 60-day autocorrelation times the last move's sign gives +17 bps (t 0.94) in choppy, \u22128 bps (t \u22120.73) in falling and \u221211 bps (t \u22120.96) in rising markets.",
+    "F5": "The one-day continuation after the last move is negative in every autocorrelation bucket, including the most positive (AC > 0.1: \u221226 bps, t \u22120.83; AC 0\u20130.1: \u221240 bps, t \u22122.13).",
+    "F6": "The large-day rise depends on the trend:",
+    "F7": "In rising markets the last 3-day move continues the next day: +35 bps (t 2.42, 3606 cases over 1209 days). This is a rising-market continuation, a cell the regime map already holds with 27 long strategies, so it is left out as not new.",
+    "F8": "Two other patterns did not hold up:"
+  },
+  "ideas": [
+    {
+      "idea": "After a day whose move is large in the coin's 60-day standard deviations, up or down, the coin rises over the next day, and the rise is larger the larger that day's move in standard deviations.",
+      "consequence": "A one-day shock of either sign is a reason to be long the coin for the next day, with more conviction the larger the shock.",
+      "name": "large day shock next-day rise",
+      "from": "F1, F2, F3",
+      "side": "long",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "idea": "In a rising market, after a day whose move is large in the coin's 60-day standard deviations, up or down, the coin rises over the next day, and the rise is larger the larger that day's move in standard deviations.",
+      "consequence": "In a coin above its long mean, a shock day of either sign is a reason to buy for the next day, scaled by the shock's size.",
+      "name": "rising market shock rise",
+      "from": "F1, F6",
+      "side": "long",
+      "regime": "rising",
+      "theme": "discovery",
+      "refs": [
+        "F1",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [],
+  "discovery_ids": [
+    "133-02.c1.g1_large-day-shock-next-day-rise",
+    "133-02.c1.g2_rising-market-shock-rise"
+  ],
+  "no_ideas": null
+}

@@ -1,0 +1,51 @@
+{
+  "line": "7.g",
+  "backtest": "133-01.c1.g2.b1_volume-breakout-more-coins_4h",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.4404135,
+  "findings": {
+    "F1": "Breakouts that close far beyond the prior 24-hour high keep rising, and the effect is in the depth rather than in breakouts as such. Depth is measured as the log distance of the close above the prior 6-bar high, in units of the coin's 30-bar standard deviation of 4h returns. The top quartile of depth gave a mean excess 12-hour return of +1.29 % (t 3.70, 299 cases, 201 days) in w1\u2013w12 and +1.92 % (t 1.93, 346 cases, 196 days) in w13\u2013w18. The three lower quartiles were between \u22120.36 % and +0.19 %, all with |t| < 1.7.",
+    "F2": "That deep-breakout move is about 4 to 6 times the 0.31 % cost of one trade. The tested signal's average total move was only 0.21 % per case, 0.7 times the cost. The money sits in the deep, heavy tail, and the forecast spreads its position across thin, shallow breakouts that lose (low volume, shallow: \u22120.26 %, t \u22121.77, 886 cases).",
+    "F3": "Depth and volume together carry the long breakout effect.",
+    "F4": "The deep-breakout continuation holds in every agitation state, so it needs no regime. The top-quartile-depth long averaged:",
+    "F5": "Downside breakdowns through the prior 24-hour low continue down only in calm markets. The top-depth-quartile breakdowns, read short, averaged:",
+    "F6": "The brief's own situation, a sweep that pierces the 24-hour extreme and closes back inside, shows no reversal.",
+    "F7": "The other angles showed nothing that stands out against the number of cuts looked at."
+  },
+  "ideas": [
+    {
+      "idea": "When a 4-hour bar closes above the highest high of the coin's previous 24 hours, the price keeps rising over the next 12 hours. The rise is larger the farther the close sits above that high, measured against the coin's usual 4-hour move over the previous five days, and the heavier the bar's volume is against those five days.",
+      "consequence": "A 24-hour breakout is a long only when it clears the high by a wide margin on heavy volume, and that move is several times a trade's cost; shallow or thin breakouts are not worth trading.",
+      "name": "deep heavy breakout continues",
+      "from": "F1, F2, F3, F4",
+      "side": "long",
+      "theme": "on",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "idea": "In a calm market, when a 4-hour bar closes below the lowest low of the coin's previous 24 hours, the price keeps falling over the next 12 hours. The fall is larger the farther the close sits below that low, measured against the coin's usual 4-hour move over the previous five days.",
+      "consequence": "In a calm market, a deep close below the day's low is a short-lived short, sized by how far it broke.",
+      "name": "calm deep breakdown continues",
+      "from": "F5",
+      "side": "short",
+      "regime": "calm",
+      "theme": "on",
+      "refs": [
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-01.c1.g2.b1.g1_deep-heavy-breakout-continues",
+    "133-01.c1.g2.b1.g2_calm-deep-breakdown-continues"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

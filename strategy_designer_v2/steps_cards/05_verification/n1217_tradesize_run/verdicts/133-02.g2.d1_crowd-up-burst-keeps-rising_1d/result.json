@@ -1,0 +1,38 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar return after each case minus the coin's normal 10-bar drift",
+    "value": 0.02864936708275869,
+    "statistic": {
+      "name": "t of the mean, same-day cases as one",
+      "value": 2.886266162830354
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and Spearman > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman(forecast, 10-bar excess return) > 0",
+    "value": 0.030789840005211372,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1086,
+    "distinct days": 704
+  },
+  "reading": "rise3 is recomputed as close[t]/close[t-3]-1 inside each window and active bars whose first 3 bars lack it are left out of the agreement; a case is the first bet (long forecast rising >= 2 points from its low since the last bet) in each 10-bar grid cell of a window, its 10-bar return minus the coin's mean 10-bar grid return over all windows, with t from day-clustered errors (deviations summed per UTC day) and a missing minimum count read as not observable.",
+  "status": "confirmed",
+  "decided_by": "The mean excess return is positive with t >= 2 and the Spearman correlation is above 0.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.01554 on the check half (2022 onward) against +0.02865 on every window",
+    "main": 0.015539016023007201,
+    "statistic": 1.8890554545749223,
+    "counts": {
+      "cases": 816,
+      "distinct days": 490
+    }
+  }
+}

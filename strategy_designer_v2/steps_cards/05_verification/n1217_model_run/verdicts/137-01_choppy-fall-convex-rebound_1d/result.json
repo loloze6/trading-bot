@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the x\u00b2 coefficient (excess next-day return on x and x\u00b2, clustered by day)",
+    "value": 0.4335420097573207,
+    "statistic": {
+      "name": "day-clustered t of x\u00b2 coefficient",
+      "value": 0.4335420097573207
+    },
+    "threshold": "x\u00b2 coefficient positive with t >= 2 (confirm), negative with t <= -2 (reject)"
+  },
+  "supporting_check": {
+    "name": "mean position x excess next-day return on choppy bars > 0 with t >= 2",
+    "value": 0.0006052287778143474,
+    "passed": true
+  },
+  "counts": {
+    "down-day cases": 3377,
+    "cases with x >= 2": 203
+  },
+  "reading": "Cases are all recorded bars with a negative scaled_fall raw value and a next-day return in the same window, with no regime filter since the main measure names none, while the supporting check uses the bars whose regime_trend is choppy; the deep-fall t is the ordinary t of the mean; a reject rule met takes precedence over the confirm rule; the plan's 'fewer is inconclusive' minimum is reported as not observable.",
+  "status": "no effect",
+  "decided_by": "The x\u00b2 coefficient's t = 0.43 lies between -2 and 2 and no reject rule is met. No effect (common/verdicts.md): t in the idea's direction +0.434 (below 1), 203 cases (30 needed).",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3407,
+    "in_regime": 3407,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.434 (below 1), 203 cases (30 needed)",
+    "t_in_idea_direction": 0.4335420097573207,
+    "cases": 203
+  }
+}

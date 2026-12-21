@@ -1,0 +1,30 @@
+## cases: next bar closes back below broken high -> remaining 2 bars
+                 n   days     mean%         t       sd%      p05%
+back_below                                                       
+False       1576.0  757.0  0.764522  3.068430  8.170579 -4.945421
+True         398.0  312.0  0.476323  2.424439  3.666941 -4.353409
+
+## cases by back_below, full 3-bar
+                 n   days     mean%         t       sd%      p05%
+back_below                                                       
+False       1576.0  757.0  1.658110  5.322486  9.981070 -5.258914
+True         398.0  312.0 -2.049642 -9.884503  3.875366 -8.196164
+
+## base grid falling vs other (no signal)
+             n    days     mean%         t       sd%      p05%
+trend                                                         
+False  17643.0  2050.0  0.004335  0.054367  5.445143 -6.945741
+True    7161.0  1009.0 -0.010682 -0.138005  3.421093 -5.049275
+
+## cases falling vs other
+            n   days     mean%         t        sd%      p05%
+trend                                                        
+False  1413.0  740.0  0.916499  2.662175  10.541818 -6.591435
+True    561.0  279.0  0.895562  3.547502   4.292704 -4.401444
+
+## book on regime days
+              days    sharpe    yearly     maxDD    calmar
+falling      998.0  1.750252  0.256850 -0.138995  1.847909
+not choppy  2167.0  2.129916  0.312256 -0.114214  2.733944
+rising      1636.0  2.103165  0.343102 -0.115492  2.970783
+all         2174.0  2.226405  0.285882 -0.089027  3.211184

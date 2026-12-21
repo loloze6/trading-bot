@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 2-bar return on forecast (post_pipeline_value)",
+    "value": 0.0012796918163554107,
+    "statistic": {
+      "name": "slope t, case deviations summed per day",
+      "value": 1.7400655957194167
+    },
+    "threshold": "confirm if t >= 2 (with mean excess > 0); reject if t <= -2; at least 30 independent case-days"
+  },
+  "supporting_check": {
+    "name": "mean excess 2-bar return of cases > 0",
+    "value": 0.013114139176605415,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 375,
+    "cases": 557
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Cases are long bets (forecast rising at least 2 points from its lowest level since the last bet), the first bet in each 2-bar cell of each window's grid, regressed by OLS on post_pipeline_value with standard errors clustered by UTC day (CR1, G/(G-1)), the coin's mean 2-bar return taken on the non-overlapping grid of all its windows; the plan's 'fewer than 30 case-days' is reported as 'not observable' per the workflow's minimum-count rule, and situation bars that cannot be computed (first 20 bars of a window) are left out of the agreement.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 672,
+    "in_regime": 672,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.740 (not below 1), 375 cases (30 needed)",
+    "t_in_idea_direction": 1.7400655957194167,
+    "cases": 375
+  }
+}

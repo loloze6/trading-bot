@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-signed 3-bar excess return (vs coin mean 3-bar return), day-clustered",
+    "value": 0.00157755817425656,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day taken together",
+      "value": 1.1476114465042786
+    },
+    "threshold": "t >= 2 confirms (with supporting check), t <= -2 rejects, otherwise inconclusive; at least 30 days with cases"
+  },
+  "supporting_check": {
+    "name": "mean signed excess, top half minus bottom half of |forecast|",
+    "value": 0.006440443435896428,
+    "passed": true
+  },
+  "counts": {
+    "days with cases": 978,
+    "cases": 2916
+  },
+  "decided_by": "The t lies between -2 and 2.",
+  "reading": "Situation = close below the lowest low of the 6 prior bars (recorded depth value where present, else recomputed from lows), side short; the day-clustered t is the weighted mean over its cluster-robust standard error (per-UTC-day sums of weighted deviations, G/(G-1) correction); halves split by sorting |forecast| descending, top floor(n/2) vs bottom floor(n/2), the middle case dropped when n is odd; fewer than 30 days with cases is returned as not observable per the workflow.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 7918,
+    "in_regime": 7918,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.148 (not below 1), 978 cases (30 needed)",
+    "t_in_idea_direction": 1.1476114465042786,
+    "cases": 978
+  }
+}

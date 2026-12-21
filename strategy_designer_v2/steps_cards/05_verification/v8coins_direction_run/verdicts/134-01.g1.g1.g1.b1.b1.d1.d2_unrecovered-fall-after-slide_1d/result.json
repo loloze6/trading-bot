@@ -1,0 +1,21 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.8440366972477065,
+    "passed": false
+  },
+  "main_measure": null,
+  "supporting_check": null,
+  "counts": {
+    "active bars": 109
+  },
+  "decided_by": "Fewer than 90 % of the bars with a non-zero forecast are short bars of the plan's situation (a fall of 2+ usual daily moves two bars ago, not recovered by today's close)",
+  "reading": "Situation computed from closes inside each window: a bar holds it when the daily return two bars earlier is at or below -2 times the 20-day standard deviation of daily returns (counting the fall day in that window or not) and its close is below that fall day's close; cases are the first bar with forecast < 0 per coin and window, then the next allowed 10 or more bars later, dropping cases without a 10-bar forward close in the window; the coin's mean 10-day return is from the non-overlapping grid of all its windows; the slope and mean t are clustered by UTC day; the plan's '30 independent cases' minimum is read as 30 such cases and treated as not observable.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 109,
+    "in_regime": 109,
+    "share": 1.0,
+    "passed": true
+  }
+}

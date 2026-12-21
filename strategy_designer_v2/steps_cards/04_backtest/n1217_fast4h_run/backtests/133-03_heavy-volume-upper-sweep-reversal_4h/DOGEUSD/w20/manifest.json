@@ -1,0 +1,147 @@
+{
+  "run_id": "20261217T005912Z_ff7f199a",
+  "created_utc": "2026-12-17T00:59:18.512892+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "push",
+          "class": "strategies.strategy_components.HighAbovePriorHighComponent",
+          "params": {
+            "period": 6
+          }
+        },
+        {
+          "id": "reclaim",
+          "class": "strategies.strategy_components.DistanceFromHighComponent",
+          "params": {
+            "period": 6,
+            "source": "high",
+            "exclude_current": 1,
+            "extreme": "high",
+            "form": "percent"
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "mean_reversion",
+          "any_of": [
+            [
+              {
+                "id": "push",
+                "op": "gt",
+                "value": 0.0
+              },
+              {
+                "id": "reclaim",
+                "op": "lt",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "mean_reversion": {
+          "components": [
+            {
+              "id": "sweep_volume",
+              "class": "strategies.strategy_components.VolumeRatioComponent",
+              "params": {
+                "period": 30,
+                "exclude_current": 1
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 360,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 2190,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 3
+    },
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 6,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "ff7f199a14294008451bfa5dd7de3bce3b4259ec2b6d4e55ada955ae553d35b2",
+  "data": {
+    "symbols": [
+      "DOGEUSD"
+    ],
+    "timeframe": "14400s",
+    "start": "2022-03-01 00:00:00",
+    "end": "2022-08-31 20:00:00",
+    "bar_count": 1104,
+    "data_sha256": "7e18674eeb3e1eec2c04b57290dd6b2a230c202464469e085fe6d54b6f5cc592"
+  },
+  "git_sha": "80d2e066294fe656b27c0d239e6c5e1c764bb58c-dirty",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [],
+    "dropped": [
+      "funding_rate"
+    ],
+    "required": []
+  }
+}

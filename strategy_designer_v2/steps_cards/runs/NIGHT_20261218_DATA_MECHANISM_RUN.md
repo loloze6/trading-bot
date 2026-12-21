@@ -1,11 +1,15 @@
 # Night of 2026-12-18, session C: the data mechanism (branch `night20261218-data-mechanism`)
 
 ## State (updated at each stage)
-03:37 UTC. **On branch `night20261218-data-on-market-raw`** (the merge with session B's line, `97f576621bc`): merged and
-proven (same files against both parents; bot suite 1,959 passed, 0 failed); the data sides given feed names with two
-components; three themes and run commands ready (section "The merge", at the end). The branch
-`night20261218-data-mechanism` (`64709989813`) stays as it was, approvable apart. Running: the Wikipedia publication
-probe (to 08:00). Next: the final report to "@parent" at 09:00.
+07:30 UTC, the night's end for new work (the usage limit stopped every session from 03:37 to 05:40). **The operator
+approves one branch: `night20261218-data-on-market-raw`** (head: this commit), the merge of this session's line with
+session B's, proven (below); it replaces `night20261218-data-mechanism` and B's `night20261218-market-raw` (`80ec93e0825`;
+B's later tip `92a059aa2c7`, 6 commits more, merges onto it with 2 conflicts, both in D7's two older tests, which both lines fixed for the same reason: not resolved tonight). Done: (a) the review card; (b) the live design; (c) the list (42 rows);
+(d) one by one through the list (#1 to #18, #35 to #42; #34 as session D sampled it); D2/D5 fixed; D6 designed; the
+data sides of the lending rate, the yields and Wikipedia built and given feeds with two components; four runs'
+commands sent (three launched at 03:32). The lending-rate run stopped after 2 ideas on two faults, both found
+(item 16 fixed and proven; item 17, the regime engine's veto history, fixed on the designer's go and proven:
+`f047643c781`). Nothing of this session is running.
 
 ## For the operator's review
 
@@ -15,18 +19,18 @@ probe (to 08:00). Next: the final report to "@parent" at 09:00.
 | a) is the bot's mechanism right to take a new series (frequency, aggregation, strategy update, backtest output)? | a review card: 12 elements, each tested on real files; **7 defects found**; 2 fixed here with proof, 4 passed to session B, 1 designed | `common/extra_series.md`; tests `trading-bot/tests/test_extra_series_review.py` |
 | b) how would live take it? | one path for every series, funding first; each usable series' live call measured (when its value is there) | `common/extra_series.md` section 5 |
 | c) list and order each series | 41 rows ordered by one rule written before ranking, session D's sources included | `common/data_map.md`, "The list" |
-| d) one by one: history, quality, live | done on #1 to #18, #36, #38, #39 (checks fixed before reading); the data side built for #38 and #11 | `common/data_map.md`, "Each series taken one by one"; scripts and outputs `runs/night_20261218/data_mechanism/` |
+| d) one by one: history, quality, live | done on #1 to #18 and #35 to #42 (checks fixed before reading; #34 as session D sampled it); the data side built and given feeds for #3, #11, #38 | `common/data_map.md`, "Each series taken one by one"; scripts and outputs `runs/night_20261218/data_mechanism/` |
 
 ### The review's defects, and who fixes them
 | # | Defect (measured) | Who | State |
 |---|---|---|---|
-| D1 | a per-coin series with no rows for a coin silently takes another coin's rows | session B (its line holds the code) | passed; a strict xfail test waits for it |
+| D1 | a per-coin series with no rows for a coin silently takes another coin's rows | session B (its line holds the code) | **fixed by B**; the review's test passes on the merged branch |
 | D2 | funding past its file's last row carried the last bar's sum | here | **fixed**, proof below (item 3) |
 | D5 | a funding row was in force "until the next row": the stand-in's last 8-hour row counted 1 hour, so **the last day of every daily window on the stand-in was undercounted** | here | **fixed**, same proof |
-| D3 | `bars.csv` rounds to 6 decimals: hourly funding 136 of 2,880 values become 0 (not auditable) | session B | passed, xfail test |
-| D4 | the manifest identifies the price data only, not the series files read | session B | passed, xfail test |
+| D3 | `bars.csv` rounds to 6 decimals: hourly funding 136 of 2,880 values become 0 (not auditable) | session B | **fixed by B**; test passes on the merged branch |
+| D4 | the manifest identifies the price data only, not the series files read | session B | **fixed by B**; test passes on the merged branch |
 | D6 | a daily series (the perpetual's flow, liquidations, open interest) is refused on hourly bars | design here (option 1: read at its known time; daily bars unchanged) | designed, card 4b |
-| D7 | a count series past its file's end: repeated in a backtest, empty live | session B | passed |
+| D7 | a count series past its file's end: repeated in a backtest, empty live | session B | **fixed by B**; 4 older tests updated on the merged branch |
 
 ### Live, in five lines
 1. A series' live rows come from its own fetcher, the function that wrote the backtest's file: same stamps and units.
@@ -43,16 +47,16 @@ probe (to 08:00). Next: the final report to "@parent" at 09:00.
 |---|---|---|---|
 | 1 | Funding rate | 1 (Binance's stand-in: Kraken's perpetuals opened 2022-03) | usable; not revised (0 of 166,229 hours) |
 | 2 | Trade count | 1 | usable **as Kraken spot's crowd**: its trade size does not carry to the perpetual's (poor 19 of 19) |
-| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; **data ready**, feed entry at the merge |
+| 3 | Wikipedia views | 1 to 3 | clean on 8 coins; **readable** (merged branch: feed) |
 | 4 | Coinbase against Kraken | 1 | usable on 14 of 18; the gap is below a round trip's cost |
 | 5 | Kraken spot trades with side | 1 | spot's flow does not stand for the perpetual's (poor 3 of 4): not fetched |
 | 6 | The perpetual's day | 0 | usable (daily), check years only |
-| 11 | US yields | 6 | **data ready**, feed entry at the merge |
+| 11 | US yields | 6 | **readable** (merged branch: feed, component) |
 | 12 | FOMC dates | 6 | usable (2 unscheduled meetings) |
 | 14 | S&P 500, VIX | 5 | usable, not revised |
 | 16 | Fear and Greed | 3 | usable, not revised (0 of 3,237) |
 | 36 | Korean premium | 4 (4 coins) | one market-wide premium |
-| 38 | Bitfinex lending rate | 5 | **data ready**, feed entry at the merge |
+| 38 | Bitfinex lending rate | 5 | **readable** (merged branch: feed, component) |
 | 39 | CFTC on CME bitcoin | 3 | usable weekly, stamped at publication |
 **For v8** (it loses when the market falls hard, mostly on coins moving on their own): the lending rate (crowded
 leverage before cascades) and the yields (tightening, when everything falls together) are market-wide filters for
@@ -62,10 +66,10 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | # | Item | What it is | Commits | Proof | Risk |
 |---|---|---|---|---|---|
 | 1 | The review card | `common/extra_series.md`: how the bot takes a series that is not its coin's bars (12 elements, each tested), the defects D1 to D7, the live design (section 5), D6's design (4b) | `2059b552f82`, `54a64e3f2ba`, `acda9876572` | each claim tested on real files (`mechanism_checks.json`) | none: a card |
-| 2 | The review's tests | `trading-bot/tests/test_extra_series_review.py`: the point-in-time cut test for every feed read from outside (11 of 11 pass), the four declarations, D1, D3, D4 as strict xfails (they pass when session B fixes them) | `2059b552f82`, `acda9876572` | 11 passed, 3 xfailed | none: tests only |
+| 2 | The review's tests | `trading-bot/tests/test_extra_series_review.py`: the point-in-time cut test for every feed read from outside (11 of 11 pass), the four declarations, D1, D3, D4 as strict xfails here, rewritten to B's mechanisms on the merged branch, where they pass; known-at tests for the lending rate and Wikipedia | `2059b552f82`, `acda9876572`, merged branch | here 11 passed, 3 xfailed; merged branch all pass | none: tests only |
 | 3 | **Funding: a row is in force for its source's own period, then empty** (D2, D5) | `data_manager.accrue_on_grid`; `FEED_FILL['funding_rate']` 'none'; 3 tests updated with the reason | `acda9876572` | strategies not reading funding: same files (4 x 2 windows); 1,006,522 of 1,006,581 hourly values equal (59: Kraken's missing hours, now empty); stand-in years identical; bot suite 1,915 passed, 0 failed | a funding strategy changes where Kraken skipped an hour (it holds there) and on the last day of each daily window on the stand-in (before: undercounted by up to 7 of 24 hours) |
 | 4 | D6's design (option 1) | a daily series readable on hourly bars, from its known-at time; daily bars unchanged | (design only) | | to build on session B's line |
-| 5 | The list and each series one by one | `common/data_map.md`: one rule, 41 rows; history, quality, live for #1 to #18, #38, #39 | `08720eedc86` to this commit | scripts and their outputs in `runs/night_20261218/data_mechanism/` | none: a card |
+| 5 | The list and each series one by one | `common/data_map.md`: one rule, 42 rows; history, quality, live for #1 to #18 and #35 to #42 | `08720eedc86` to this commit | scripts and their outputs in `runs/night_20261218/data_mechanism/` | none: a card |
 | 6 | Keep Kraken's funding file current on the host | the capture tool daily (the night before's improvement 4): **now a condition of live funding**: v8's longest warm-up (962 days) is longer than Kraken's rolling year | (proposal) | Kraken's API now starts 2025-12-17 09:00; the file keeps 7 more days | none until built |
 | 7 | The trade count is Kraken spot's crowd | a strategy on the average trade size reads spot's count; live needs one Kraken spot call a coin a cycle (the live candles are the futures', without count) | (finding) | spot's trade size against the perpetual's: 0.00 to 0.26 (poor 19 of 19); spot's archive against spot's live API: within 1 % on 370 of 370 days | a decision: keep the spot count (tradable, another market's crowd) or wait for the perpetual's own (2022-03 on) |
 | 8 | The operator's bulk Kraken funding export | would replace 2,940 to 4,074 stand-in rows a coin (each coin's Kraken listing to 2025-12-10); never 2020-2021 | (proposal) | | none |
@@ -73,6 +77,17 @@ the hard falls; Wikipedia's attention is per coin, for a coin moving on its own.
 | 10 | Bitfinex's lending rate, the data side | fetcher, data tool, `local_data/bitfinex_fUSD_p30_1d.csv` (2016-07-31 to 2026-12-16), coverage; no feed name | `1b6761eb45c` | 2 tests; nothing registered, so no run changes | none until a feed name is given (at the merge with B) |
 | 11 | The US yields, the data side | `MacroFetcher.DATA_SERIES` (10-year, 2-year), `fetch_macro.py --feeds`, two files from 2016, coverage; no feed name | `40c8199034d` | 2 tests; the registry unchanged (15 feeds before and after); S&P and VIX files untouched | the same |
 | 12 | Wikipedia views, the data side | fetcher, data tool, 8 files `local_data/wikipedia_<SYMBOL>_views_1d.csv` (BTC, ETH, LTC, DOGE, XRP from 2015-07; BCH, FIL 2017; ALGO 2021), redirects summed, stamped a day after the day's end; no feed name | `91ba53ae10a`, `64b73524327` | 9 tests; nothing registered | the same |
+| 13 | The merge with session B's line | both lines, 14 conflicts resolved file by file, 4 of B's tests read D7's rule, `OtherCoinsFetcher.outside_source = False` | `e58c9be75c8`, `4513736e593` | bot 1,959 passed, 0 failed; same files against both parents | the resolution of each file ("The merge") |
+| 14 | Feeds for the lending rate, the yields and Wikipedia; `LendingRateLevelComponent`, `YieldChangeComponent` | five declarations each; the steps' sentence names them | `b46ee474b3c`, `0ff741706bc` | the cut test on 15 outside feeds; known-at tests on real rows; standard checks; strategies reading them run | steps 1 and 2 render more information |
+| 15 | Four run themes and commands | funding corrected, lending rate, yields, Wikipedia (5 coins) | `97f576621bc`, `87f80cc09ab` | | three launched by the designer at 03:32 |
+| 16 | YieldChangeComponent's maturities inside the class | the lending-rate run's 3 build attempts all failed on this class's standard check: the components step takes a class's source up to the next class, so rewriting LendingRateLevelComponent deleted the module-level constant below it | `978e01af341` | on the run's branch with the third attempt applied: component checks 1 failed before, 177 passed after; here 202 passed; output unchanged | none |
+| 17 | The regime engine counts each veto's transforms in its history length (the designer's go, 06:52) | a veto with `standardise` over 90 bars got a history of 4 values and read 0 on every bar (lending run: 133-01 in chop 122 of 122 bars, 0 trades; 133-02's 'rate below its mean' never applied) | `f047643c781` (alone in its commit: `regime_engine.py` and `tests/test_regime_veto_history.py`) | test: 2 fail on the code before, 2 pass after; history length before and after over **every config on disk: 1,795 with a detector, 1,791 unchanged** (the 90 portfolio strategies included), 2 not buildable in either, 2 changed (`proof_veto_lookback.json`); same files on rerun for v8's 4 strategies of the night before (46 files, 0 differ); the 4 that change rerun before and after (`proof_veto_runs.json`); bot suite at the head **1,969 passed, 0 failed** | the 2 old configs and the 2 lending plans change; any later plan with a history transform in a veto now reads its value |
+**How to approve (the merge order).** The lines of the night, and what each holds:
+| Branch | Holds | Proof | For the operator |
+|---|---|---|---|
+| `night20261218-data-mechanism` (`64709989813`) | this session alone: items 1 to 12 above, on top of the night before's data map (`night20261217-data-map`, its own approval list) | its own: bot suite 1,928 passed, 0 failed | readable item by item; **not to be merged alone**: it conflicts with B's line in 14 files |
+| `night20261218-market-raw` (B, `80ec93e0825`) | the run's other coins (raw), D1, D3, D4, D7, the commit mark once per process | B's record; **4 of its own tests fail** (D7 against 4 older tests; fixed on the merged branch) | readable item by item, not to be merged alone |
+| **`night20261218-data-on-market-raw`** (this record's head) | both lines, the 14 conflicts resolved file by file ("The merge"), the 4 tests fixed, `OtherCoinsFetcher.outside_source`, then items 13 to 15 below | bot suite **1,959 passed, 0 failed**; cards: the 6 pre-existing failures only; same files against both parents (4 no-feed strategies; B's other-coins strategy; a funding strategy identical but for D3's precision and D4's hashes) | **the one to merge**, in place of the two above; a later tip of B's (its live steps) merges onto it with a small merge |
 **Not usable, measured tonight:** Kraken spot's flow for our market (poor 3 of 4); blockchain.com live (10 days late).
 **For session B (via the designer):** D1, D3, D4, D7, D6's build, the live path's four additions (card section 5).
 
@@ -416,3 +431,85 @@ python3 orchestration/run_brief/helper/run_brief.py --run n1218_lending_rate_run
 python3 orchestration/run_brief/helper/run_brief.py --run n1218_yields_run --python VENV_PYTHON \
     --theme "$(cat runs/night_20261218/themes/yields.theme.txt)" --budget 20 --data-use 2
 ```
+
+## The lending-rate run's two faults (06:45 to 06:56, the designer's request)
+The run stopped after 2 ideas ("no candidate left"). **1. 133-01: 0 trades in every window; 133-02: in position 73 %.**
+Not the feed, the component or the units: the regime engine keeps a detector component's history for its own warm-up
+and the score regimes' transforms, not the vetoes' (`strategies/regime_engine.py`, phase 2). Both plans put
+`standardise` over 90 bars on the rate inside a veto; the engine kept 4 values (measured on both configs), standardise
+needs 22 (or 30) past values and returns 0. So 133-01's veto "below 10" fired on 122 of 122 bars and 133-02's "at or
+above 10" never fired. The plans were right (standardise gives 10 at the rate's mean). Fix proposed (item 17), not
+committed: shared engine code. **2. The wished 'rate against its 90-day mean' was not built in 3 attempts.** Every
+attempt failed on `YieldChangeComponent`'s standard check (NameError `_YIELD_MATURITIES`), not on the builder's class:
+the components step takes a class's source from its line to the next class, and my constant sat between the two
+classes. Fixed (item 16). The same trap holds for older helpers placed under a class (whale constants, 
+`trailing_return_stds`, B's `_list_period`, `other_coins`, `coin_moves`): a rebuild of the class above them would
+delete them; recommended general fix: the builder's class source stops at the first top-level statement that is not
+the class's.
+
+## The engine fix's proof (07:08 to 07:13, written 10:50; the usage limit stopped this session 07:13 to 10:40)
+Commit `f047643c781`, alone: the detector's history length counts each veto's transforms (`component_effective_lookback`,
+as for the score regimes). Test `tests/test_regime_veto_history.py` on real rows (Bitfinex's lending rate): 2 fail on
+the code before, 2 pass after. The commit changes one thing, the history's length, so where the length is the same the
+engine runs the same:
+- **Every config on disk** (`proof_veto_lookback.py`, `.json`; the engine before taken from git): 2,185 read, 1,795
+  with a detector, **1,791 the same length**, 2 not buildable before or after, **2 changed**: night6_indecision
+  031-02.g1.b1 (2 to 50) and night6_yearlow 031-02.b1.b2.b2 (365 to 366). The 90 portfolio strategies (`portfolios/*/
+  strategies/`, 84 with a detector): 0 changed. The lending run's 2 plans (on its branch): 4 to 91.
+- **Same files on rerun** (`proof_veto_runs.py`, `.json`; step 4's exact call in a tree before the commit and in this
+  one, windows 2021-01 and 2023-01): v8's 4 strategies of the night before's proof, **46 of 46 files the same**.
+- **The 4 that change**, BTC 1d, the same two windows (trades; net return %; Sharpe):
+| Config | Before | After |
+|---|---|---|
+| lending 133-01 (short a fall when the rate is high) | 0 and 0 trades | 16 (+2.4 %, 1.48) and 18 (-9.7 %, -2.90) |
+| lending 133-02 (long, rate below its mean) | 27 trades (+10.5 %, 2.72); the other window gave no result | 27 (+6.2 %, 3.36) and 18 (+25.7 %, 2.64) |
+| night6_indecision 031-02.g1.b1 | 0 and 0 trades | 2 (+6.3 %, 3.44) and 5 (-1.0 %, -0.65) |
+| night6_yearlow 031-02.b1.b2.b2 | 20 and 26 trades | the same files, 13 of 13 (history 365 to 366: the extra value changes nothing here) |
+- **Bot suite at the head:** 1,969 passed, 8 skipped, 0 failed.
+- **The 2 old configs and the portfolios:** neither is held by a portfolio (`trading-bot/portfolios`, v8 to the live
+  files in this checkout: 0 references); both were rejected at step 6 ("not profitable enough", `07c_rejected`), so
+  their verdicts were made on a silent 0 (031-02.g1.b1 traded 0 times where it should have traded) but no paying book
+  is built on them. Whether they sit in session A's pool of 197 books: not found in this checkout (rejected ideas are
+  not paying books); A's list not read.
+- **The silent 0 in general:** yes, it is the engine's behaviour, not one case: `standardise` short of its history
+  returns 0.0, `zscore` and `ratio_to_mean` return 0.0 on a flat or one-value history, `percentile` and `ema` read a
+  shorter history than meant; only `vol_target` refuses. Written as a fault for the operator: topic 77
+  (`topics/77_a-transform-without-its-history.md`), recommended rule "a transform without its history gives no value
+  (the bot holds, counted), never 0"; not built.
+
+## After the merge (03:40 to 03:45, then 05:48 on; the usage limit stopped every session from 03:37 to 05:40)
+- **#42, scheduled events on the venue (Kraken's status page)** (`kraken_events.py`, `kraken_events.json`): 46 pages,
+  4,093 incidents; on the 24 live coins 132 scheduled events from 2018-11-14 (most are deposit, withdrawal or funding
+  maintenance), 14 network events (BTC 5, ETH 2, FIL 2, BCH 2, ATOM 2, INJ 1). Announced before the planned start on
+  132 of 132 (median 10.5 hours ahead); **rescheduled after the announcement on 69 of 132**: a backtest must read each
+  event at its announcement minute with the planned time as it stood then, never today's planned time. Verdict: a
+  candidate, not built: 14 network events in 8 years are too few for a per-coin idea.
+- **Wikipedia's publication, measured** (the probe, every 15 minutes): 2026-12-17's views absent at 01:32 UTC on 12-18,
+  present at 03:47 (between, Wikimedia refused this host): a day is known 2 to 4 hours after its end; the feed's stamp
+  (the end of the next day) keeps a day of margin.
+- **A Wikipedia run** (the designer's item 3; theme `runs/night_20261218/themes/wikipedia.theme.txt`): the feed exists for
+  8 coins only, so a run tests only its drawn coins that have one. Three run names were tried for their draw (the draw
+  depends on the name; the criterion was data only, never a result): `n1218_wiki_views_run` 3 of 12 (BCH, DOGE, LTC),
+  `n1218_attention_run` 5 (ALGO, DOGE, FIL, LTC, XRP), **`n1218_wikipedia_run` 5 (BCH, DOGE, ETH, LTC, XRP)**, the
+  larger coins, each with views from 2015-2017. **What it can show:** whether a coin's attention leads its own next
+  move on 5 large coins, chosen on 2016-2021 and judged from 2022; **what it cannot:** smaller coins (no clean article
+  history), the 7 other drawn coins (their windows are not run: "the dates were not fetched"), so a find trades live on
+  8 coins at most. Researchable, narrowly:
+  `python3 orchestration/run_brief/helper/run_brief.py --run n1218_wikipedia_run --python VENV_PYTHON --theme "$(cat runs/night_20261218/themes/wikipedia.theme.txt)" --budget 20 --data-use 2`
+- **#17, gold (PAXG on Kraken):** daily from 2019-10-29, 0 missing days; hourly thin (4,233 hours without a trade).
+  Against Coinbase's PAXG (from 2025-05 only): median gap 0.036 %, 0 days beyond 2 %; against gold itself not measured
+  (no free gold history reachable: FRED's series discontinued, Yahoo refuses this host). Not built: the run's other
+  coins read only the run's list, where PAXG is not; a market-wide feed of its close would be the way (2 choose years).
+- **#35, Binance's listing and delisting announcements** (06:20): 2,777 titles read, **125 events on our coins from
+  2017-09-28**, each with Binance's own publication minute (26 spot listings, 47 futures contracts, 2 delistings, 50
+  others); a median of 4 events a coin in the choose years (LDO 0, DOT 9). An event study of its own, not a feed; not
+  built (`binance_events.py`, `.json`).
+- **#40, GDELT** (06:20): the 15-minute files are reachable from 2015-02-18; a quarter hour is listed within minutes
+  (one sample); about 1,000 articles a file, 0 to 10 naming bitcoin (5 files). The full history is about 400,000 files
+  to scan; GDELT's ready timeline (its DOC API) **failed at this host's proxy twice** (the tunnel closed): listed for
+  the operator. Not built.
+- **#41, raw blocks (Blockchair's daily dumps)** (06:20): BTC, BCH from 2009, LTC 2011, DOGE 2013, ETH 2015, all to
+  yesterday; a block's counts, totals, fees and coin days destroyed; about 100 kB/s without a key (BTC's history under
+  an hour, ETH's many hours). 5 of 24 coins: a market-wide reading or an idea of its own. Not built.
+- **Not checked further, with the reason:** #34 the venue's market history (session D sampled it: every execution
+  from 2022-03-23, check years only).

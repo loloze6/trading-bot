@@ -58,10 +58,16 @@ budget is reached. Its cost counts in the run's spend. Each call is one line in 
 A discovery is a pattern off a brief's theme that line 7.e or 7.g found (`../../common/theme.md`), written in its
 analysis's `discoveries/` folder. Before each turn, the loop turns every discovery of the run not yet handled into a
 brief: `run_brief`'s step 1 with the discovery as its source (the brief gets its own number and its own theory), then
-its step 2 (the brief's first ideas, in the run). `select_next` ranks those ideas like any brief's: group 1. Once per
+its step 2 (the brief's first ideas, in the run). `select_next` ranks those ideas as follow-ups of the idea the
+discovery was found in (next steps 1n), and after every idea on the run's subject (next steps A33, 2026-12-18). Once per
 discovery: one line in `loop.jsonl` (`"discovery"`: its file, the brief, the number of ideas, or why none). Not once
 the budget is reached; a refused model call stops the loop, and the discovery is handled when it resumes. Steps 1 and
 2 count in the run's spend.
+
+**Corrected data (2026-12-18):** at its start (and on resume), the loop checks its run's tested ideas
+(`../../common/corrections.py`): an idea whose step 4 record read rows the data files no longer hold is listed in
+`corrections.json` and one line in `loop.jsonl` (`"corrections"`); `select_next` offers it again and `run_idea` tests
+it again from step 4 (`../../common/data_use.md`, section 3, "Corrected data"). Code only.
 
 **In a run with a target box** (`../../common/target_box.md`, written by `run_brief --target-box`; next steps B2.1,
 the operator 2026-11-27): the box is part of the brief's theme, so the steps that write ideas keep to it (their prompt

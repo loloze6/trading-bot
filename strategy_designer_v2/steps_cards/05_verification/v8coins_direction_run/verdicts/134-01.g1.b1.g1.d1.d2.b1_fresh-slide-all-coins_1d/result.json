@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 20-bar return of short bets minus coin's mean 20-bar return",
+    "value": 0.05832685571658789,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 2.000907941619645
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting difference > 0; reject: mean < 0 with t <= -2; fewer than 30 cases: not observable"
+  },
+  "supporting_check": {
+    "name": "mean excess of larger-|forecast| half minus smaller half",
+    "value": null,
+    "passed": false
+  },
+  "counts": {
+    "cases": 75,
+    "days": 43
+  },
+  "decided_by": "The t is 2 or more but the supporting difference is not above 0, which the plan calls inconclusive.",
+  "reading": "A case is the first short bet (forecast deepening by >= 2 points from its shallowest short level since the last bet, reset at flat) in each 20-bar grid cell counted from each window's first row, its return taken from the bet bar's close to 20 bars later inside the window; the coin's mean 20-bar return uses the non-overlapping grid of all its windows; t uses a day-clustered standard error (deviations summed per timestamp, with D/(D-1) correction); the larger half is |forecast| above the median, the smaller half at or below it; the situation check treats a nonzero positive raw component value with the close below the close two bars back as the situation.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 102,
+    "in_regime": 102,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.001 (not below 1), 75 cases (30 needed)",
+    "t_in_idea_direction": 2.000907941619645,
+    "cases": 75
+  }
+}

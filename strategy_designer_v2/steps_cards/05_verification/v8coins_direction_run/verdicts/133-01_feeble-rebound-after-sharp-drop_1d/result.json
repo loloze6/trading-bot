@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean short-signed excess 5-bar return",
+    "value": 0.006731513716800307,
+    "statistic": {
+      "name": "t of the weighted mean, same-day cases clustered",
+      "value": 0.44849624941602506
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and the check passes); reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of short-signed excess return on recovered share (t <= -1.5)",
+    "value": -0.037648350456850666,
+    "passed": false,
+    "slope_t": -0.8063448768191958
+  },
+  "counts": {
+    "cases (case days)": 34,
+    "cases": 51
+  },
+  "decided_by": "The main t lies between -2 and 2 (or cannot be computed). No effect (common/verdicts.md): t in the idea's direction +0.448 (below 1), 34 cases (30 needed).",
+  "reading": "A case is a short bet (forecast falling at least 2 points below its least-short level since the last bet, from 0 after a flat or side change), taken once per 5-bar grid cell of each window, weighted by |forecast|; drift is the coin's mean non-overlapping 5-bar return over all its windows; the main t sums weighted deviations per UTC day; the supporting slope's t is the ordinary OLS t; the 30-case minimum counts distinct case days.",
+  "regime_check": {
+    "regime": "rising agitated",
+    "active_bars": 56,
+    "in_regime": 56,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.448 (below 1), 34 cases (30 needed)",
+    "t_in_idea_direction": 0.44849624941602506,
+    "cases": 34
+  }
+}
