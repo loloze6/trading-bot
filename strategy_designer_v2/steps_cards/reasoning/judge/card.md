@@ -1,9 +1,9 @@
 # judge: does one change (add, modify, remove) help the live portfolio, whatever its exact setting?
 
 **Status: built and proven 2026-12-10 (topic 72, the night build, branch `reasoning-judge`): P0 to P8 held, the
-references of 2026-12-09 reproduced exactly (`validation/reading.md`); for the operator's review.** On 2026-12-18, 11 of
-its 12 tests pass (`test_the_frame_sizes_today_as_the_live_file` fails: today's weights sized again give a size of 0.9221 against
-the live file's 0.9357; cause not investigated). The change judge (the
+references of 2026-12-09 reproduced exactly (`validation/reading.md`); for the operator's review.** On 2026-12-21, its 12 tests
+pass (`test_the_frame_sizes_today_as_the_live_file` failed on 2026-12-18; since 2026-12-20 it reads the records the live file
+was made on, `common/live_file_records.py`: one of them, 001-01.a1.c1's common record, was rerun on 2026-12-15). The change judge (the
 operator's tool), not the reasoning chain's judge (`../check/`). Function card (`../../HOW_WE_DESIGN_A_CARD.md`; no model call, so the AI section says why
 it has none). Notion C, `../../common/change.md`: this card applies that definition; it adds no rule of its own.
 
@@ -40,7 +40,7 @@ at the factors not higher).
 - **The frame** (`change.md`, since 2026-12-10): each portfolio sized as a version with its weights would be: its coin
   factors, correlation factor and worst fall at the factors measured again (`Book.version_factors`, `sizing.factors` on
   the common records), its size 0.40 ÷ (2 × that fall); every measure read on that sized portfolio. A test checks that today's
-  weights give the live file's figures (it fails on 2026-12-18: Status).
+  weights give the live file's figures, on the records the file was made on (`live_file_records.pinned()`; it passes on 2026-12-21: Status).
 - **What each kind changes in `Book`:** `modify`: a scale per (coin-day, strategy) from the modifier, on the targeted
   strategies (1 elsewhere); a change of scale on a held position is a trade charged at the measured cost (`Book.daily`).
   `remove`: the weights, given again by the portfolio's rule 5 to the strategies that stay. `add`: the candidate's
@@ -144,7 +144,8 @@ Status: see `validation/reading.md`.
    (5 settings). Not built: no run asked for it yet.
 3. ~~**The judge part** from 2022 for every change~~: done 2026-12-10, an optional `"judge_from": "YYYY-MM-DD"` in the
    change file (used by the replay tool, whose rule may choose on 2022 and after).
-4. **`add` on the 5 final coins:** a candidate has records on the 19 common coins only (the held strategies have
+4. **`add` on v8's 5 coins without a common record** (XLM, SOL, UNI, LINK, SHIB: the final coins of v8's final test,
+   in the portfolio group since 2026-12-18): a candidate has records on the 19 common coins only (the held strategies have
    records on all 24); on the 5 others it does not trade. Said in the result (`candidate_coins`).
 5. **An equal return at the accepted fall** counts as not higher (strict), compared at 4 decimals (0.01 point a year).
 6. ~~**The frame keeps the coin factors**~~ **decided 2026-12-10 (the operator: "fix the judge's frame"): the frame measures them again, as a version does.** My recommendation below (keep it) was wrong: it misled twice on 2026-12-10 (`runs/STRATEGY_TRAITS_RUN.md`). Kept for the record: `change.md` keeps the coin and

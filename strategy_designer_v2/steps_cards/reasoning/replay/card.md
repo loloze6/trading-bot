@@ -3,8 +3,8 @@
 (A code-only function of the reasoning layer, `../README.md`; definition `../../common/replay.md`. Its card keeps the
 step card's spine and replaces what only a model step needs (prompt, model variants) with its rules. **Status (2026-12-18): the
 frame (`helper/replay.py`, 7 tests) and the four parts (`helper/parts/`, 36 tests) built, each part with its proof and
-findings (`validation/<part>.md`); 41 of the 43 tests pass (2 of `test_part_sizing.py` fail: the coin factors and the
-worst fall at the factors differ from what they expect; cause not investigated).**)
+findings (`validation/<part>.md`); on 2026-12-21 the 43 tests pass (2 of `test_part_sizing.py` failed on 2026-12-18;
+since 2026-12-20 its fixtures read the records the live file was made on, `common/live_file_records.py`).**)
 
 ## 1. Business objective, one question
 **Would the portfolio be better if one rule of the workflow decided differently, measured on the decisions it already

@@ -20,7 +20,7 @@ cost nothing but waiting. v4 by year on the common records: +18 to +54 % a year 
 | Forward day | a complete UTC day **after** the start day. The start day itself is not one: the version was built during it |
 | Last complete day | the latest day in the portfolio coins' daily files (the data tool writes finished days only). A coin whose file ends earlier is refused by the engine for that update, and named |
 | Warm-up | the earlier days a strategy reads to compute its measures; they are before the first forward day and are not counted |
-| Portfolio coins | `common/coins.py`, `portfolio_group()`: 25 coins; the final coins are not among them |
+| Portfolio coins | `common/coins.py`, `common_record_coins()`: the 25 coins of the common records; the final coins are not among them (the portfolio group, `portfolio_group()`, is 35 since 2026-12-18) |
 | A day's portfolio return | coin by coin, the sum of the strategies' returns that day at the version's weights; then the mean over the coins (`combine/card.md`, rule 6) |
 | A day's holding return | on the same coins that day, each coin's close-to-close return; their mean (equal weight) |
 | Forward record | one version's file of forward days, each with the portfolio's return and holding's |
@@ -80,7 +80,7 @@ whatever the day shows. It lists no idea, no attempt and no choice, and nothing 
   returns are computed only between two closes of the forward window, so the first one ends on the day after the start
   day; then the code keeps only days strictly after the start day and refuses to append any other (two tests).
 - The data tool writes finished days only, and never changes a row it already has.
-- **The final coins are never read:** the coins come from `portfolio_group()`, the data tool is called with those coins
+- **The final coins are never read:** the coins come from `common_record_coins()`, the data tool is called with those coins
   by name, and the helper's code never names the final group (a test says so, as `common_record`'s).
 
 ## The holdout dates
@@ -120,10 +120,12 @@ orchestration/forward_record/
   <version>/days.csv              appended only
   <version>/record.md             rewritten at each update
 The engine's files of the last update, in each strategy's run, beside its common record:
-  04_backtest/<run>/forward_<version>/backtests/<plan id>/   run.md, config.json, <SYMBOL>/w1/, chart_bars.csv.gz
+  04_backtest/<run>/forward_<version>/backtests/<plan id>/   run.md, config.json, <SYMBOL>/w1/, chart_bars.csv.gz,
+                                                            periods.zip (since 2026-12-20)
 ```
 The engine's files are replaced at each update (the window is run again from the start day); the chart files are
-committed with the update, the windows' large files stay local, as in every record. `run.md` is the runner's: its Data
+committed with the update, the windows' large files stay local, as in every record; since 2026-12-20 the runner
+(`common_record.backtest`) packs the per-period files in `periods.zip` (`common/record_files.py`). `run.md` is the runner's: its Data
 line names the research windows file (the runner's fixed text); the window run is the forward one.
 
 ## How to call it

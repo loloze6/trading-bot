@@ -5,7 +5,7 @@ A file of its own, not a section of `unseen_dates.md`: it is another notion (oth
 dates), and one notion is defined in one place. The "holds" rule is not repeated here: it is `unseen_dates.md`'s.
 
 **The unseen coins of a plan are the coins with data in its folds that the plan did not test.**
-- **The coins with data:** the Kraken coins of the data (48 coins with daily files today), read from the
+- **The coins with data:** the Kraken coins of the data (66 coins with daily files on 2026-12-21, the final coins among them), read from the
   data tool's record `trading-bot/local_data/coverage.yaml` (its `kraken_<COIN>USD_*` files: names only, no price).
 - **Did not test:** not in the plan's `data-instruments` (a coin the plan names but the data does not have, e.g. BNB,
   is not a coin of the data and changes nothing).

@@ -18,7 +18,7 @@ the facts, the why and the judge (`../check/`) import its functions (`falls_of`,
 - **The records it reads** (nothing else; it runs no backtest and changes nothing):
   - the portfolio file (default the live one, `trading-bot/portfolios/v8_24coins/portfolio.json`) and its research
     version's records, through `common/portfolio_book.py` (`Book`);
-  - the strategies' trades: the engine's `trade_diagnostics.json.gz` of each strategy's records, the same records and
+  - the strategies' trades: the engine's `trade_diagnostics.json.gz` of each strategy's records (loose or in the record's `periods.zip`, `common/record_files.py`), the same records and
     coins `Book` reads (first source holding the coin: common records, then the final test's);
   - the coins' price files `trading-bot/local_data/kraken_<COIN>USD_<bar>.csv` (closes, highs, lows);
   - the test windows `04_backtest/windows/research_2016.json`; each strategy's category (`analyse_portfolio.category_of`).

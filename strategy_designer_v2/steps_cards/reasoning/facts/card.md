@@ -9,7 +9,7 @@ goes fact → why → need → how, each a step of its own (the how is now the d
 
 ## 2. Input
 - A portfolio file (default the live `trading-bot/portfolios/v8_24coins/portfolio.json`).
-- **The portfolio as it is really traded and sized** (the sizing's frame: its books on the portfolio group's coins, at
+- **The portfolio as it is really traded and sized** (the sizing's frame: its books on the common records' 25 coins, `common_record_coins()`, at
   the coin factors and the correlation factor), read with this step's own `observations` (the sizing's own
   code); the coins' daily closes; each strategy's kind of idea (`compare.sources_of`); the whole market's state
   (`compare.market_regime_prev`).

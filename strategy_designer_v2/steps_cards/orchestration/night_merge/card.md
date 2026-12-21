@@ -171,5 +171,11 @@ first stopped the merge) and the catalogue's count placeholder.
 Its tests pass (`helper/test_night_merge.py`, 21 on 2026-12-18) and the night 6 replay gives the hand-repaired files apart from the
 differences named above. Status: met 2026-11-25.
 
+## Open
+- **Open (found 2026-12-21, not decided): rule 8 reads the old final group.** The code keeps its own copy of the final
+  coins (`night_merge.py`, `FINAL = ("XLM", "SOL", "DASH", "UNI", "LINK", "FET", "SHIB")`, the draw of 2026-11-26), not
+  `common/coins.py`'s (`FINAL`: ICP, CVX, QNT, MANA since 2026-12-18): rule 8's values are read on today's 4 final
+  coins and skip those 7 portfolio coins. The same copy is in `live_preparation/sizing_factors_proof/drive_components.py`.
+
 ## What this function does not do
 It does not renumber briefs used twice (next steps 3e: it reports them), push, or merge into master.

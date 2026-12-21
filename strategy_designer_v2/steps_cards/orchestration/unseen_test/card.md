@@ -121,7 +121,7 @@ Nothing stops: the other periods go on, and the result says what each step gave.
 
 ## The AI
 None: code only. Step 5 is called with `--measure`, so it makes no model call. Cost: 0 USD; about a minute per idea
-(two periods, 6 coins); with `--coins`, the plan's folds on up to 13 other coins (see `runs/UNSEEN_COINS_RUN.md`).
+(two periods, 6 coins); with `--coins`, the plan's folds on every other Kraken coin of `coverage.yaml` (up to 60 on 2026-12-21, the final coins among them; see `runs/UNSEEN_COINS_RUN.md`).
 
 ## Quality criteria
 - **The same files as the steps called by hand** on the same plan and period.

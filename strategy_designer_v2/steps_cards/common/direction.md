@@ -168,7 +168,9 @@ note and the fields read the run's file, header lines and a plan's category.
   information lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets;
   sources lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. **Kept (2026-12-04):
   macro and other markets; relative value between assets. Since 2026-12-06 none of these two: no strategy reads another
-  asset's bars (`data_available.md`).**
+  asset's bars (`data_available.md`).** Since 2026-12-18 a strategy reads the other coins of its run's list, and
+  "macro and other markets" is among the information provided (`target_box.available_information`, measured
+  2026-12-21), so both can be kept again.
 - **A variety run** is a run given the kept kinds as part of its brief's theme (`--target-box "<box>; lacking information:
   a, b; lacking source: c, d"`, written in `target_box.json` as `lacking`, `lacking_from`). Its theme note is the box's
   part, then one block: "this research looks for ideas of these kinds, which none of the portfolio's strategies has",
@@ -180,8 +182,9 @@ note and the fields read the run's file, header lines and a plan's category.
   with nothing to ask).
 - **Not refused, not filtered:** an idea of a kind the portfolio holds is tested like any other. Its category is
   recorded as for every idea (`idea_category_record.md`), so the reading can count the ideas of a lacked kind.
-- **Known before the first run:** no component of the bot reads another coin today (`idea_category_components.csv`):
-  a kept "other coins" idea needs the components step to build one. That is visible in the variety runs' files.
+- **Known before the first run:** no component of the bot read another coin (`idea_category_components.csv`): a kept
+  "other coins" idea needed the components step to build one. That is visible in the variety runs' files. On 2026-12-21
+  five components read the other coins (`consumes_feeds = ("other_coins",)`, `strategy_components.py`).
 
 ## A research direction: what the reasoning layer gives the research
 **A research direction is what a new strategy must do to reduce the need's metric (the portfolio's measured

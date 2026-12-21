@@ -23,7 +23,7 @@ coins were picked for their long history; the new years were looked at when port
 | Portfolio version | the combination card (`orchestration/combine/card.md`) applied to every candidate |
 | Run | one search loop on one subject (`run_brief`, `loop`) |
 | Batch | several runs launched in parallel, each on its own branch |
-| Category | a coin's kind of use: payments, platforms, privacy, finance, infrastructure, AI, meme |
+| Category | a coin's kind of use: payments, platforms, privacy, finance, infrastructure, AI, meme, applications (since 2026-12-18) |
 | Window | a 4-month block of dates: January to April, May to August, September to December |
 
 ## 1. The coins
@@ -39,7 +39,7 @@ categories are listed there.
 | Group | Role | How it is chosen | When it changes |
 |---|---|---|---|
 | **Final** | the one confirmation before live | one coin per category, drawn at random among the category's coins that are in no group yet (no research step and no final test has read them) and have at least 4 years of data; the seed is written in `common/coins.md` before the draw | only after it has been used (rule 6): a new draw, the used coins join the portfolio group |
-| **Portfolio** | every candidate's common record; building and adjusting the portfolio | every coin not in the final group | when the final group changes |
+| **Portfolio** | every candidate's common record; building and adjusting the portfolio (on 2026-12-21 the common records cover 25 of its 35 coins, `coins.py` `common_record_coins()`: the 10 that joined on 2026-12-18 wait for every record's extension, `coins.md` Open 3) | every coin not in the final group | when the final group changes |
 | **Research, for one run** | finding and checking strategies | 12 coins drawn at random among the **drawable** coins of the portfolio group (1.3): one in each category that has a drawable coin, the rest among all the remaining drawable coins; the seed is the run's name | at the start of every run, written in the run's `data_use.json`; a run already started keeps its coins |
 
 Why 12 coins per run and not all: 25 coins in every backtest would make each idea about 3 times longer to test
@@ -47,7 +47,7 @@ Why 12 coins per run and not all: 25 coins in every backtest would make each ide
 `runs/B15_RUN.md`): of 29 effects confirmed on the 25 coins, a draw of 8 coins confirms 75 % (the weaker ones, t 2 to
 4: 62 %), a draw of 12 confirms 90 % (82 %), a draw of 16 98 % (96 %) for twice the engine time of 8; a new
 draw at every run makes a strategy work on changing coins (the operator, 2026-11-26: "random in a recurrent way"),
-and step 9 then measures every candidate on all the portfolio coins.
+and step 9 then measures every candidate on the coins of the common records (25 of the 35 portfolio coins on 2026-12-21).
 
 **1.3 A drawable coin (next steps A12; the operator, 2026-11-27):** a portfolio coin is drawable for research when it
 **can be tested on at least half of the check half's windows** (section 2: the windows from 2022 on in
@@ -61,7 +61,8 @@ as a number; `testable_counts`, `drawable`, `research_draw`).
 - **Measured 2026-11-27 on the 25 portfolio coins: 19 are drawable, in 6 categories.** Not drawable: TAO and ONDO (no
   usable window), SUI and PEPE (3 of 14), NEAR and LDO (6 of 14). **AI has no drawable coin** (TAO is its only
   portfolio coin): no research run tests an AI coin until one has the history; step 9 still measures every candidate
-  on TAO's usable windows, when it has some.
+  on TAO's usable windows, when it has some. **Measured 2026-12-21 on the 35 portfolio coins: 31 are drawable** (not:
+  SUI, ONDO, TAO, PEPE); FET, a portfolio coin since 2026-12-18, is a drawable AI coin.
 - **The run's file keeps the count** (`data_use.json`, `draw`: the warm-up's days, the check half's windows, the
   number needed, each portfolio coin's count), so a draw can be audited.
 
@@ -70,7 +71,9 @@ detector's warm-up, 331 of the 25 coins' 800 coin-windows are usable (465 by the
 **Only 9 coins have a usable window before 2022** (payments: BTC, LTC, XRP, BCH; platforms: ETH, ADA, ATOM; privacy:
 ZEC, XMR). So **the explore half, the only data the analysts read, never shows a finance, infrastructure, AI or meme
 coin**: every idea the analysts propose comes from three categories, and is checked on the others only by step 5's
-direction on the check half. The halves are not changed here.
+direction on the check half. The halves are not changed here. **Measured 2026-12-21 on the 35 portfolio coins: 16
+have a usable window before 2022** (the 9 above, and XLM, ALGO, TRX, DASH, LINK, DOGE, BAT): the explore half now shows
+an infrastructure (LINK), a meme (DOGE) and an applications coin (BAT), still no finance or AI coin.
 
 ## 2. The years
 | Use | Years |
@@ -134,7 +137,8 @@ from every run's records (daily, hourly, four-hour): all 400 digests are reprodu
   aside (`<step>/<run>/superseded/<id>__<record>/`) and runs steps 4 to 6 on today's data; the next check no longer
   lists it (its record is a new one).
 - **Not covered:** a feed's values (the digest is of the bars only; a feed's change is a change of what the data gives a
-  component, `data_available.md`, and is not yet in the records); step 7's analyses of the old record (its lines are
+  component, `data_available.md`; since 2026-12-18 each window's `manifest.json` records the hash of each feed's rows,
+  `feeds.data`, but the check compares the bars only); step 7's analyses of the old record (its lines are
   not called again: their ideas are written); step 9's common records and the final test's records (the same check
   applies to them; not wired).
 
@@ -151,10 +155,10 @@ from every run's records (daily, hourly, four-hour): all 400 digests are reprodu
 | 6 | Does it pay? | the same | profitable or not | step 5 |
 | 7 | Similarity check | the same | the nearest held strategy (information) | step 6 |
 | 8 | Analysts | the run's 12 coins, **explore half only** | new ideas, back to 2 | step 6 |
-| 9 | The candidate's common record | **all portfolio coins**, the 32 windows | — | the strategy becomes a candidate |
+| 9 | The candidate's common record | **the coins of the common records** (25 of the 35 portfolio coins on 2026-12-21, `common_record_coins()`), the 32 windows | — | the strategy becomes a candidate |
 | 10 | Portfolio version | the candidates' common records | which candidates, their weights | **the list of candidates, the rules or a candidate's common record changed** (the rules since 2026-12-02, the records since 2026-12-05) |
 | 10b | The portfolio's analysis (topic 59, 2026-11-30; `orchestration/portfolio_analysis/`) | the version on its common records | nothing: the weak windows, the contributions by window, box and kind of idea, and the next run's direction (read by `run_brief --target-box auto`) | each new version |
-| 11 | Ready for the final test? | the version on the portfolio coins | it earns more than holding those coins (equal weight, the same days) | each new version |
+| 11 | Ready for the final test? | the version on the common records' coins (25 on 2026-12-21) | it earns more than holding those coins (equal weight, the same days) | each new version |
 | 12 | Final test, once | **the final coins**, the 32 windows | nothing by itself: a report (step 6's checks on the portfolio, the portfolio's analysis without its direction, both beside holding and beside the version on the portfolio coins; the workflow's bar, Sharpe above 0 and above holding, shown as information); **the operator decides go or no-go** and writes it in the record (2026-12-02; `orchestration/combine/card.md`, "The final test") | the operator, once step 11 says ready |
 | 13 | After the final test | none | **the final group is redrawn** (`common/coins.md`'s rule, a new seed), by the operator or a session on the operator's go, written in `coins.md` and `coins.py`; the operator's go: live preparation (`live_preparation/`); no-go: back to research. **The research does not restart by itself**: the final test starts no run and never the research loop; the operator restarts it | step 12 |
 

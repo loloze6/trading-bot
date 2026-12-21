@@ -127,12 +127,12 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
 **Checks in code.** They refuse only an answer they cannot read, and send it back (three attempts): no findings; an idea without its sentence, consequence or findings; an idea resting on a finding that does not exist; a field over 300 words; neither ideas nor "no-ideas"; a `same-idea-on:` block (the tested idea unchanged, on other data) whose data is not in `../common/data_available.md`; a `regime:` line that names no regime (`../common/regime.md`); an idea without a `side:` line saying long, short or both. For that block, code copies the tested idea's Idea and Consequence into the idea file. A function that fails returns its error as the round's result, without any file path. Code also refuses a period named by its months and year (a month name next to a year, a quarter with its year, a year and month written as numbers): periods are named by window or by year. The verdict and check text given to the model carry no path lines.
 
 Open (found 2026-12-18, not decided): code builds the coins a `same-idea-on:` block may name from the text of
-`../common/data_available.md` (`helper/analyse.py`, `COINS`), which names 19 coins; the 29 other coins with daily data
-cannot be proposed.
+`../common/data_available.md` (`helper/analyse.py`, `COINS`), which on 2026-12-21 names 22 of the 66 coins with daily
+data (and 8 words that are not coins: API, DVOL, FRED, OHLCV, PAIR, SHA, US, VIX); the 44 other coins cannot be proposed.
 
 **Model.** Opus. **Cost.** About 0.3 USD and 1 to 2 minutes per analysis.
 
-**Prompts.** `helper/common_rules.md` + the workflow's measuring definitions (`../common/measures.md`) + the line's `line_prompt.md` + `helper/output_one_call.md`, with the definition of an idea (`../common/idea_definition.md`) and of the regimes (`../common/regime.md`); lines 7.b, 7.c, 7.e and 7.g also get the definition of a theme (`../common/theme.md`); shared files are pasted where a prompt names them (`{{NAME}}`).
+**Prompts.** `helper/common_rules.md` + the workflow's measuring definitions (`../common/measures.md`) + the line's `line_prompt.md` + `helper/output_one_call.md`, with the definition of an idea (`../common/idea_definition.md`) and of the regimes (`../common/regime.md`); lines 7.b, 7.c, 7.e and 7.g also get the definition of a theme (`../common/theme.md`); shared files are pasted where a prompt names them (`{{NAME}}`), and texts rendered by code from the information provided (`{{DATA_PROVIDED}}`, `{{DATA_RULE}}`, the latter inside `idea_definition.md`; `../common/lib.py`, `with_common`).
 
 **In a run with a direction** (`../common/target_box.md`, `../common/direction.md`; next steps B2.1, the operator
 2026-11-27), every line (7.a to 7.g) gets the run's direction as part of the brief's theme: one note pasted after the

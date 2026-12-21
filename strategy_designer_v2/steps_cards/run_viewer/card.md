@@ -63,7 +63,8 @@ in order with one result per step, and the run's cost and time.**
    - Used by: the operator.
    - Without it: no result to read.
 6. **Book by window**: each window's net return (`metrics.json`) averaged over the coins, chained in the windows' time
-   order, from 1. Labelled with years only.
+   order, from 1. Labelled with years only. `metrics.json` and `manifest.json` are read loose or from the record's
+   `periods.zip` (`common/record_files.py`).
    - For: seeing how the book's value moved over time.
    - Used by: the operator.
    - Without it: the measures of step 6 with no picture.
