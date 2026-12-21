@@ -8,7 +8,9 @@ ids and times and the commit mark). For each run: trades, net return, Sharpe, an
 SET: "v8" (the 15 distinct v8 strategies, BTCUSD, their own bar), "sample" (10 plans drawn from step 3's configs that
 read no feed, seed "c1220 topic 77"), "short" (the configs whose history was short: the lending run's 2 plans, read
 from its branch, and night6's 031-02.g1.b1 and 031-02.b1.b2.b2, BTCUSD 1d), "feeds" (strategies reading a feed:
-funding 1d and 1h, the other coins, the lending rate, the yields, Wikipedia). Windows: 2021-01 to 04 and 2023-01 to 04.
+funding 1d and 1h, the other coins, the lending rate, the yields), "coarser" (D6's new case: the perpetual's daily
+buying share read on hourly bars, the 2023 window only: the perpetual's days start 2022-03). Windows: 2021-01 to 04 and
+2023-01 to 04.
 Writes OUT/proof_<sets>.json.
 
 Why this cannot leak: it reruns finished configs on dates already used; no decision reads its output.
@@ -76,8 +78,9 @@ def cases(name, out):
                 ("other coins 1d", REPO / "trading-bot/tests/fixtures/other_coins/reads_the_other_coins_1d.json",
                  "BTCUSD", "1d", pm.LIST),
                 ("lending 1d", DM / "reads_lending_1d.json", "BTCUSD", "1d", None),
-                ("yields 1d", DM / "reads_yields_1d.json", "BTCUSD", "1d", None),
-                ("new feeds 1d", DM / "reads_new_feeds.json", "BTCUSD", "1d", None)]
+                ("yields 1d", DM / "reads_yields_1d.json", "BTCUSD", "1d", None)]
+    if name == "coarser":   # D6's new case: a daily count read on hourly bars (the code before refuses it)
+        return [("perp day 1h", HERE / "reads_perp_day_1h.json", "BTCUSD", "1h", None)]
     raise SystemExit(f"unknown set {name}")
 
 
@@ -102,8 +105,9 @@ def main():
         for name, cfg, sym, bar, lst in cases(s, out):
             n += 1
             tag = f"{n:02d}"                       # one folder per case (names can share a long prefix)
-            ra = pm.run(before, cfg, sym, bar, out / "before" / tag, p.WINDOWS, lst)
-            rb = pm.run(REPO, cfg, sym, bar, out / "after" / tag, p.WINDOWS, lst)
+            wins = p.WINDOWS[1:] if s == "coarser" else p.WINDOWS
+            ra = pm.run(before, cfg, sym, bar, out / "before" / tag, wins, lst)
+            rb = pm.run(REPO, cfg, sym, bar, out / "after" / tag, wins, lst)
             rep = p.compare(out / "before" / tag / "out", out / "after" / tag / "out")
             row = {"set": s, "case": name, "config": str(cfg), "symbol": sym, "bar": bar, "exit_before": ra,
                    "exit_after": rb, "same": rep["same"], "differ": rep["differ"], "differ_allowed": rep["differ_allowed"],

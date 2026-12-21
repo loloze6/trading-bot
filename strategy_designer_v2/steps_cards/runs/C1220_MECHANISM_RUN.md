@@ -63,3 +63,43 @@ the idea was rejected at step 6 and is in no portfolio.
 reason): `test_standardise_op.py` (3), `test_history_op_readiness.py` (4), `test_e060_block_standardisation.py`
 (NaN-aware comparisons, the warm-up test renamed), `test_vol_target_transform.py`, `test_signed_power_op.py`. The rule's
 own tests: `tests/test_no_value_rule.py` (6).
+
+## D6: a series coarser than the bar (built 2026-12-21 00:00 to 01:10 UTC)
+**The declarations (already one per series, now with one meaning).** `FEED_WINDOW_SECONDS`: the period one row covers
+(a day for a daily count; 0 for a level read at an instant). `FEED_DELAY_SECONDS`: its publication delay. A row is
+published at **stamp + window + delay**. Written in `feed_registry.py` and `data/ADDING_A_FEED.md`.
+
+**The rule** (`DataManager._feed_on_grid`, new branch `_coarser_on_grid`; the one transform of a backtest's pre-merge
+and of a live run's pushed rows):
+- window longer than the bar (a day on 1h or 4h bars, a week on daily bars: any period against any shorter bar): each
+  row goes to the first bar that closes at or after its publication, as a bar reads its own candle at its close, and
+  is kept until the next row: a count (`fill` 'none') at most one period (a period without a row: empty), a level
+  (`fill` 'carry_forward') until a new row;
+- window shorter than the bar or equal to it: today's buckets and aggregation, unchanged;
+- the per-bar attach re-checks each grid row against its own bar (`_attached_window`: one bar for a coarser series).
+
+**Why this can't leak:** a row's value covers [stamp, stamp + window) and is known at stamp + window + delay; the first
+bar given it closes at or after that time, never before; the causality guard checks every row on the grid against its
+own bar. The canary (a feature equal to the next bar's return, declared honestly with a two-bar window) is now read at
+the close of that next bar, where it is that bar's own past return: it gives no edge (within the noise band), and every
+bar reads its own return, never its next (`test_aux_feed_causality_canary.py`).
+
+**Proof:**
+| What | Result | Where |
+|---|---|---|
+| Publication: each day's row of the perpetual's buying volume, its open interest and Binance's taker volume, on 1h and 4h bars, 2024-01 to 02 | first read by the bar closing at the day's end, by every bar of the next day, by no bar before: 6 of 6 cases, 45+ days each | `tests/test_coarser_series.py` |
+| Cut test on 1h and 4h bars, every feed read from outside (15 feeds, the daily counts included) | cutting a file at D changes no bar closing at or before D: 30 of 30 | same |
+| A count with a missing day | that day's bars empty, never the day before; the last row kept one period, no more | same |
+| Live reads a coarser series as the backtest does (rows pushed as published) | the same value on every hourly bar of 5 days | same |
+| A real run reading a daily count on hourly bars (the perpetual's buying share, BTC 1h, 2023-01 to 04) | the code before refuses it (`AuxFeedCausalityError`); now it runs, 123 trades; **2,880 of 2,880** hourly bars read the day ended by their close, the value changes only on the bar closing at 00:00 (120 of 120) | `c1220_mechanism/proof_coarser.json`, `reads_perp_day_1h.json` |
+| Same files, every existing feed's runs (funding 1d and 1h, the other coins, the lending rate, the yields) and v8's 15 strategies | 20 of 20 the same (0 files differ) | `c1220_mechanism/proof_feeds_v8.json` |
+| Bot suite | 2,017 passed, 8 skipped, 0 failed | |
+Tests that pinned the refusal now pin the publication rule: the canary (above), `test_funding_feed_local_read.py` (a
+day's taker volume on hourly bars), `test_whale_lt_imbalance_component.py` (a two-bar window read from its end).
+
+**Not built (the next step, for the operator):** the components of daily series (`PerpBuyShareComponent`,
+`LiquidationShareComponent`, `OpenInterestChangeComponent`, `TakerBuyShareComponent`) count their `period` in bars. On
+hourly bars a daily value repeats on 24 bars, so `period` 7 would mean 7 hours of one day. They stay documented "daily
+bars only" (their docstrings and `common/data_available.md`, which step 1 and 2 read), so no idea is written on them at
+1h or 4h until they count in the series' own rows (the `<feed>_stamp` design, `extra_series.md` 4b). A monthly series
+has no fixed number of seconds: none exists today; it would need its own declaration.
