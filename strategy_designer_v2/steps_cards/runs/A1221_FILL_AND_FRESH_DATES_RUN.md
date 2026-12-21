@@ -37,6 +37,20 @@ changed but the data files and `coverage.yaml`):
 bar holds only its own hour's trades and is stamped with the hour's start; a 4-hour bar holds only its four hours; the
 engine hands each bar's decision the rows up to that bar.
 
+**What happened: F1.** 09:48 to 16:09 UTC (6 h 20 min, the task stopped three times by its 2-hour limit and resumed
+from the saved progress, nothing lost).
+- daily: the 25 coins, 24 days each (2026-11-27 to 2026-12-20); on every coin the 696 days present were equal
+  (`039f65ce350`).
+- hourly and 4-hour: the 25 coins, 792 hours each (2026-11-18 00:00 to 2026-12-20 23:00; LDO 779: 13 hours with no
+  trade, no row, as the file already had: 29 such hours from 2026-08-01 to 11-17); every check 0 differences (24 hours each; 72 hours on ETH, XRP and LTC). One commit per
+  coin, `42182e64659` (GRT) to `1c9f0f4824f` (PEPE). PEPE was left out of the first launch by a mistake in the coin
+  list, seen at the check and filled last.
+- new last row: **hourly 2026-12-20 23:00, 4-hour 2026-12-20 20:00 (the bar of 20:00 to 24:00), daily 2026-12-20**, on
+  the 25 coins.
+- proof: the 75 files each start with their bytes at `2f8c9a6fe52`; `git diff --numstat 2f8c9a6fe52 -- trading-bot`:
+  76 files (the 75 and `coverage.yaml`), 25,637 lines added, 0 deleted; no other file in `trading-bot/` changed.
+- not done: the other coins with Kraken files (not in the portfolio); the rerun comes first.
+
 ## 2. The rerun (after the fill)
 v27 and v24, every strategy, by `a1220_next_version/fresh_dates_test.py --name fresh_dates_2026-09-01_filled`, on
 the window the forward record gives (the last complete day every file the version reads covers). The expected outcomes
