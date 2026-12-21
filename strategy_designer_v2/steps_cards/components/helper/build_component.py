@@ -45,9 +45,20 @@ PENDING = ROOT / "build_in_progress.json"   # the files as they were, while a bu
 # ---- the files a build changes ----------------------------------------------------------------------------------
 
 def class_source(text, name):
-    """The source of one class in a module's text, from its `class` line to the next top-level class (or the end)."""
-    m = re.search(rf"^class {re.escape(name)}\(.*?(?=^class |\Z)", text, re.S | re.M)
-    return m.group(0).rstrip() + "\n" if m else None
+    """The source of one class in a module's text: its `class` line and the lines after it that are blank or indented;
+    it stops at the first top-level line that is not the class's (a module-level constant, a function, a comment
+    heading the next section, the next class), never past it. E34 (the operator, 2026-12-21): before, it ran to the
+    next class, so rewriting a class deleted the module-level code between it and the next one (2026-12-18: a
+    constant under LendingRateLevelComponent; the whale constants, trailing_return_stds, _list_period, other_coins
+    and coin_moves were exposed the same way)."""
+    lines = text.split("\n")
+    start = next((i for i, l in enumerate(lines) if l.startswith(f"class {name}(")), None)
+    if start is None:
+        return None
+    end = start + 1
+    while end < len(lines) and (not lines[end].strip() or lines[end][0].isspace()):
+        end += 1
+    return "\n".join(lines[start:end]).rstrip() + "\n"
 
 
 def classes_in(text):

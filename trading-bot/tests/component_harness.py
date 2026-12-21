@@ -319,8 +319,17 @@ def check_defaults(old_cls, new_cls, params, data=None):
 
 def old_params(old_source, name):
     """The settings an older version of a class reads (self.parameters.get("..."))."""
-    m = re.search(rf"^class {re.escape(name)}\(.*?(?=^class |\Z)", old_source, re.S | re.M)
-    return set(re.findall(r"parameters\.get\(\s*[\"'](\w+)[\"']", m.group(0))) if m else set()
+    # the class's own lines: its `class` line and the blank or indented lines after it, up to the first top-level line
+    # that is not the class's (E34, 2026-12-21: the same rule as the components step's class_source; before, up to the
+    # next class, so a helper's `parameters.get` below a class counted as the class's)
+    lines = old_source.split("\n")
+    start = next((i for i, l in enumerate(lines) if l.startswith(f"class {name}(")), None)
+    if start is None:
+        return set()
+    end = start + 1
+    while end < len(lines) and (not lines[end].strip() or lines[end][0].isspace()):
+        end += 1
+    return set(re.findall(r"parameters\.get\(\s*[\"'](\w+)[\"']", "\n".join(lines[start:end])))
 
 
 def check_new_setting(old_cls, new_cls, params, known, data=None):
