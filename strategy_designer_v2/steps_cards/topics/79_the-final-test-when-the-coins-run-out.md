@@ -1,6 +1,6 @@
 # Topic 79: the final test when the coins run out
 
-Status: open (for the operator: two proposals, A and B)  
+Status: closed 2026-12-21 (A: fresh dates)  
 Where: `common/coins.md` ("The final draw"), `orchestration/combine/card.md` (step 12), `orchestration/forward_record`  
 Opened: 2026-12-20, session A (`runs/A1220_NEXT_VERSION_RUN.md`), building v25 and its final test
 
@@ -41,10 +41,10 @@ operator's choice (once read, the dates or coins are no longer fresh).
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-12-21 | A: when no coin is left, the final test reads the days since the last research window; it can stop a version, never choose between two | the operator ("go for fresh dates test"; "Yes") | `orchestration/combine/card.md`, "Which version trades" | B not needed now |
 
 ## Status and next
-The operator chooses A, B or both; then the version and today's rules (v24) are tested on it in one test event, their
-expected outcomes written before the first run.
+Closed. The test ran on 2026-12-21 (`runs/A1221_FILL_AND_FRESH_DATES_RUN.md`).
 
 ## Links
 `runs/A1220_NEXT_VERSION_RUN.md`; `common/coins.md`; `orchestration/forward_record/card.md`;

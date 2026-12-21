@@ -41,8 +41,10 @@ Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 - **Research while live preparation runs:** the research loop (topic 60) is not restarted automatically after the final
   test; the operator restarts it. A later portfolio version would need its own final test (on the newly drawn coins)
   before it could replace the traded one; the rule for replacing a traded version was to be written before stage 6.
-- **Open (found 2026-12-21):** that rule is not written, and stage 6 runs since 2026-12-09 (`06_live.md`'s L8 covers a
-  smaller size or a strategy or coin off, and a new strategy or coin only after its final test).
+- **The rule for replacing a traded version** (the operator, 2026-12-21): `strategy_designer_v2/steps_cards/orchestration/combine/card.md`,
+  "Which version trades". The version is chosen there; the stages below then ask only whether the bot trades it as the
+  backtest does, and a failure is repaired, not a reason to reopen the choice.
+- **The next version to prepare: v27** (the operator, 2026-12-21). v8 trades until the operator's go for the switch.
 - **The mocked months must be unseen:** research used the 4-month windows up to the last complete one
   (`04_backtest/windows/research_2016.json`, ending 2026-08-31); the days after it were not used to choose anything.
   Stage 5 plays all of them (the operator, 2026-12-08), on Kraken's own candles fetched by the mock (the research's
@@ -51,5 +53,6 @@ Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 ## Decisions
 | Date | Decision | By | Why |
 |---|---|---|---|
+| 2026-12-21 | **v27 is to replace v8 live**, after its live preparation (the live file, the backtest check, the host's load, the rehearsal), then the operator's go for the switch | the operator ("Yes") | `strategy_designer_v2/steps_cards/runs/V8_AGAINST_V27_RUN.md` |
 | 2026-12-03 | Stage 0 done: **go** for v8 (the final test on final_XLM-SOL-DASH-UNI-LINK-FET-SHIB: all five step 6 checks met; Sharpe 1.48 against holding's 0.37; Sharpe minus holding's 1.10, as on the portfolio coins; worst fall 13.9 % against 6.6 % on the portfolio coins) | the operator | "Both go!"; the report `strategy_designer_v2/steps_cards/orchestration/combine/final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB/report.md` |
 | 2026-12-02 | This plan and its order; futures prices not reopened; position size decided with the bot's parameters; paper trading as 2 to 3 days of connectivity plus a mocked fast-forward month; research not restarted automatically after the final test | the operator | "we close now point 1 (funding); then the bot's features; then its parameters; then hosting and a few days of paper trading for connectivity; in parallel the mock; then live, closely watched, with small money" |

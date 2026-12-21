@@ -48,12 +48,6 @@ side by side). v8's rule on the same pool as the new one: started this evening, 
 The host's load with v27 (888 strategy-coin pairs against 360: the warm-up and the hourly decision); funding; the
 live mode with v27's file. These are the live preparation's.
 
-## 5. Proposed: which test decides what (for the operator's decision; not in force)
-| # | Decision | Test | Power |
-|---|---|---|---|
-| 1 | Which way of building? | the walk-forward judge, all years | **decides** |
-| 2 | Which version trades? | the candidate against the live version, as they would trade live, on all years plus the unused days | **decides**, only if 1 agrees |
-| 3 | Does the candidate still behave normally on unused data? | the final test: unused coins, or the days since the last research window | **can only stop it**: it must beat holding the coins and stay above the worst 10 % of its own past stretches of that length |
-| 4 | Is the bot ready to trade it? | backtest check, rehearsal, host's load | **can only stop it** |
-
-Read by it today: 1 v27; 2 v27; 3 not stopped (+0.64 % against -17.9 % for holding; its 25th percentile); 4 not done.
+## 5. Decided (the operator, 2026-12-21: "Yes")
+The three tests and what each decides: `../orchestration/combine/card.md`, "Which version trades". Read by them: 1 v27,
+2 v27, 3 not stopped. **v27 replaces v8 live** once its live preparation is done; v8 trades until the operator's go for the switch.
