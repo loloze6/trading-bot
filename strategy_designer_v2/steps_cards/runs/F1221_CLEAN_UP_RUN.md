@@ -79,6 +79,6 @@ the need's 5 moved, kept). The edits after it are 10 words in 10 cards. **Comman
 - 03:37 the cards' tests at the base (`pytest -n 2`, 27 min 56 s): **685 passed, 0 failed** (685 collected; the 2
   night-merge replays pass here). The designer expected 707 passed, 2 failed: a different count, not explained here.
 - 03:40 three read-only reviewers on the cards the night's branches changed (their tables in `f1221_clean_up/`).
-- 05:30 the review's 8 errors fixed; tests after: 563 passed, 0 failed; pushed.
+- 05:09 the review's 8 errors fixed; tests after: 563 passed, 0 failed; pushed.
 - 04:10 c1 re-proven on today's state: facts on v8 with the code before and after: `days.csv`, `facts.json`,
   `facts.md` byte-identical. The 7 commits carried over (3 files' conflicts resolved); pushed.
