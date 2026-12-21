@@ -1,27 +1,35 @@
 # The next portfolio version by the new rule, and its final test (2026-12-20)
 
 ## State (read first when resumed)
-**2026-12-20 23:30 UTC: done, for the designer's review.** Branch `a1220-next-version` from
+**2026-12-21 02:10 UTC.** The designer's review (2026-12-20 23:26) done: the three runs merged, v27 built with them,
+the clean figure, proposals A (ready, not run) and B (topic 79). Still running: today's rules on the full pool
+(context for section 5). Earlier state: **2026-12-20 23:30 UTC: done, for the designer's review.** Branch `a1220-next-version` from
 `origin/ccr-6624e33e-aakrpv` (`da444b6fb8a`). Done: the rules in force set to "distinct_bets"; v25 built by step 10
 with its two figures and its analysis; the final draw checked: no sound draw (not run; proposals below). Nothing
 running. Nothing writes the live file.
 
-## The result in brief
+## The result in brief (updated 2026-12-21 02:10 UTC, after the designer's review)
 **Warnings first:** session 1 tried about 90 rule variants on these years; step 5's verdicts, the ideas and the rules'
-design still read all years; v25's honest figure includes the direction run's strategy, chosen by a run that read every
-year (2026 included): that part is not out of sample; 2026 is 2 windows.
-- **v25 is built by step 10 under the new rule** (`update.py`, no argument; the rules in force are now "distinct_bets"):
-  275 candidates, **36 strategies**, ready for the final test (Sharpe 2.432 against holding 1.064 on the portfolio
-  coins). It is exactly the version built by name on 2026-12-18 (`a1218_distinct_bets_full`: the same 36 strategies at
-  the same weights): no strategy entered the register since.
-- **Its two figures (INDEX):** in sample +94.4 % a year at a 20 % worst fall (scale x 10.6: equal-risk weights add up
-  to 1; the money in the market is about today's, as measured on 2026-12-18); **honest +70.5 % (Sharpe 2.06)**, against
-  today's rules +39.0 % on the same 214 books. Without the direction run's 7 (+59.9 % with E's 10; +59.6 % on the 197):
-  the clean figure is about +60 % against about +40 %.
-- **The final test: not run. The rule's draw gives one coin (STX)**: after the group of 2026-12-18 joins the portfolio
-  group, every coin of the universe is in a group, and of the coins that enter now only STX has 4 years of data. One
-  coin cannot tell two versions apart. **Proposed instead: fresh dates (A)** and, for the next coin draw, liquidity
-  read on the venue the bot trades (B). v8 stays live.
+design still read all years; the direction run's strategies were chosen by a run that read every year (2026
+included); 2026 is 2 windows.
+- **The night's three finished runs are merged** on this branch by `night_merge` (`n1217_tradesize_run`,
+  `n1217_model_run`, `n1217_fast4h_run`; 17, 24 and 24 conflicts, all resolved by its rules; the register rebuilt over
+  501 books). They bring 13 strategies paying alone with a common record and 3 Calmar-only ones, whose common records
+  were made here by the standard tool (6 confirmed books with neither are outside both rules).
+- **The version by the new rule with them is v27** (step 10; v26 is the same version built before the last 2 records,
+  its strategies identical): **290 candidates, 37 strategies**, ready (Sharpe 2.51 against holding 1.06).
+- **Its two figures:** in sample **+91.1 %** a year at a 20 % worst fall; honest **+67.6 % (Sharpe 2.12)**. Today's rules
+  on the same pool: see section 5. **The clean figure, without the direction run's books (chosen on every year): +54.5 %
+  (Sharpe 2.06) against today's rules +38.4 % (1.56)** on the same 222 books, 17 of 24 windows above (luck 3.2 %);
+  2026 -6.1 % against +2.1 %.
+- **Of the night's runs, 2 strategies enter:** the model run's 136-01.g1.e2 ("a convex-scaled fall rebounds", 11.0 %;
+  it takes the place of 077-01.b1 and 076-02.b1, the same bet) and the fast 4-hour run's 133-01...g2 (a Calmar-only
+  "day-session heavy breakout", 2.9 %). **The 3 trade-size strategies do not enter** (the same bet as 006-04.g1, held):
+  so no new series is needed live (they read Kraken's trade count, which the live bot does not fetch today).
+- **The final test: not run** (the designer: the operator chooses how). The rule's draw gives one coin (STX). Ready:
+  A, fresh dates from 2026-09-01 (`runs/a1220_next_version/fresh_dates_test.py`, its expected outcomes written, about
+  1 to 1.5 hours of engine); B, liquidity read on the futures venue for the next draw (topic 79, 7 coins eligible).
+  v8 stays live.
 
 ## The asks (the designer, 2026-12-20 23:11 UTC, for the operator: Q1 and Q2 "yes"; Q3 "so just being able to run several times the final test on different portfolio. No code here just an agreement. Resume is ok.")
 1. The next version by the new rule from every strategy on the working branch, through the normal step (step 10),
@@ -96,3 +104,45 @@ rests on strategies chosen on every year: read +60 % as the clean figure.
    both versions, monthly; my recommendation) or B (liquidity on the futures venue for the next coin draw) or both.
    STX's category (platforms or infrastructure) is needed for any draw that includes it.
 2. v8 stays live (unchanged); a change of what the host runs is yours, after v25's own final test.
+
+## 4. The designer's review (2026-12-20 23:26 UTC): the night's runs merged, v27
+**The merge** (`orchestration/night_merge/helper/night_merge.py n1217_tradesize_run n1217_model_run n1217_fast4h_run
+--python VENV --no-tests`): one merge commit per branch (`e8b025c2f40`, `c25c970ce12`, `caee63f1b86`; 17, 24, 24
+conflicts resolved by rule, none stopped), the register rebuilt (`32099d625a3`, 501 books), then step 10 built **v26**
+(`06bb6c38f76`). The tests were not run by the merge (`--no-tests`; the cards' suite runs 22 minutes).
+**The new books** (22): 13 paying alone, each with a common record (tradesize 3, model 6, fast 4-hour 4); 3 Calmar-only
+without one (model 134-01 and 138-01.e1.e2, fast 4-hour 133-01.c1.g2.b1.b2.g2): **their records made here**
+(`common_record.py --register --keys-file runs/a1220_next_version/calmar_only_without_common_record.json`, 509, 2,023
+and 1,536 s; the first stopped at the tool's 30-minute limit and was resumed, the partial record deleted first); 6
+confirmed but failing more of step 6: outside both rules. Then step 10 built **v27** (290 candidates): **the same 37
+strategies at the same weights as v26.**
+**What the rule did with them** (v27's `left_out`):
+| Run | Strategy | In v27? |
+|---|---|---|
+| model | 136-01.g1.e2 (convex-scaled fall rebound) | **in, 11.0 %**; 077-01.b1 and 076-02.b1 leave (the same bet) |
+| fast 4-hour | 133-01.c1.g2.b1.b2.g2 (day-session heavy breakout; Calmar-only on its run) | **in, 2.9 %** |
+| tradesize | 133-02.g2.d1, 133-02.g2.d2, 133-02.g2.g1 | the same bet as 006-04.g1 (held) |
+| model | 134-01, 135-01 | the same bet as 006-04.g1 |
+| model | 136-01.d1.b1 | the same bet as 136-01.g1.e2 |
+| model | 138-01.e1.e1, 138-02 | the same bet as 018-05.b1 (held) |
+| model | 138-01.e1.e2 | the same bet as 103-01.g2.d1.e1.e1.d1 (held) |
+| fast 4-hour | 133-01.c1.g2.b1.b2, 136-02, 140-01.b1.d2, 140-01.b1.d3 | the same bet as 019-03...large-breakouts_4h (held) |
+**Series the live bot does not fetch:** the trade-size strategies read the trade count per bar (Kraken spot; the live
+code reads none: session C says one more call per coin). **None enters v27**, so none is needed. The 4-hour strategy
+that enters runs on 4-hour bars, which v8 already trades (one of its strategies is 4-hour). Nothing changed live.
+**The figures:**
+| | in sample | honest (the judge, every book with a common record and a research chart) | honest without the direction run's books |
+|---|---|---|---|
+| v27 (new rule) | +91.1 % (Sharpe 2.51) | **+67.6 % (2.12)**, 229 books | **+54.5 % (2.06)**, 222 books |
+| today's rules, the same pool | | (section 5) | **+38.4 % (1.56)**; the new rule above in 17 of 24 windows (luck 3.2 %) |
+| by sub-period, without the direction run: 2018-21 / 2022-25 / 2026 at one scale | | | new +101.2 / +34.7 / **-6.1 %**; today's +73.3 / +20.7 / **+2.1 %** |
+**Reading.** The night's runs add one bet of weight (136-01.g1.e2) and one small one; the clean figure moves from about
++60 % (2026-12-18, 197 books) to +54.5 % on the larger pool, still 16 points above today's rules on the same pool.
+2026 still goes against the new rule.
+
+## 5. Proposals A and B, prepared (not run)
+- **A, fresh dates:** `runs/a1220_next_version/fresh_dates_test.py VERSION v24 --python VENV` (v27 and today's rules),
+  its expected outcomes `fresh_dates_expected.md` written before any run, about 1 to 1.5 hours of engine; it refuses to
+  run without the expected outcomes file.
+- **B, liquidity on the futures venue:** `topics/79_the-final-test-when-the-coins-run-out.md` (with A), its 7 eligible
+  coins; `topics/NEXT_STEPS.md` A40.
