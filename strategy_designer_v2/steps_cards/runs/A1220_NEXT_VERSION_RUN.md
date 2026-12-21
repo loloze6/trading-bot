@@ -1,6 +1,14 @@
 # The next portfolio version by the new rule, and its final test (2026-12-20)
 
 ## State (read first when resumed)
+**2026-12-21 02:52 UTC: the fresh-dates test runs** (the operator's go, 2026-12-21: "go for fresh dates test"). Branch
+`a1221-fresh-dates` from `origin/ccr-6624e33e-aakrpv` (`52bd5e1caa9`). Its expected outcomes and script were committed
+at `e431d550708` (2026-12-21 00:56 UTC), unchanged since (checked), before the first run (started 02:50 UTC):
+`python3 runs/a1220_next_version/fresh_dates_test.py v27 v24 --python /home/user/venv/bin/python` (log
+`runs/a1220_next_version/fresh_dates_log.txt`; records `orchestration/combine/final_tests/fresh_dates_2026-09-01/`).
+If stopped: the same command continues (each version's `frozen.json` is kept; the forward record's update adds only the
+days not yet written).
+
 **2026-12-21 02:10 UTC.** The designer's review (2026-12-20 23:26) done: the three runs merged, v27 built with them,
 the clean figure, proposals A (ready, not run) and B (topic 79). Nothing running. Earlier state: **2026-12-20 23:30 UTC: done, for the designer's review.** Branch `a1220-next-version` from
 `origin/ccr-6624e33e-aakrpv` (`da444b6fb8a`). Done: the rules in force set to "distinct_bets"; v25 built by step 10
