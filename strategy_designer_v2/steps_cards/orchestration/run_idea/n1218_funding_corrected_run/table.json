@@ -1,33 +1,5 @@
 [
   {
-    "idea": "133-01_high-funding-precedes-decline",
-    "backtest": "133-01_high-funding-precedes-decline_1d",
-    "parent": null,
-    "cost": 0.1169,
-    "step3": "missing-components",
-    "finished_at": "2026-12-18T05:51:24Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.1169,
-        "seconds": 37.7
-      }
-    }
-  },
-  {
-    "idea": "133-02_low-funding-precedes-rise",
-    "backtest": "133-02_low-funding-precedes-rise_1d",
-    "parent": null,
-    "cost": 0.0947,
-    "step3": "missing-components",
-    "finished_at": "2026-12-18T05:51:51Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0947,
-        "seconds": 25.5
-      }
-    }
-  },
-  {
     "idea": "133-03_sustained-long-carry-precedes-decline",
     "backtest": "133-03_sustained-long-carry-precedes-decline_1d",
     "parent": null,
@@ -235,20 +207,6 @@
       "step7_7.g": {
         "usd": 0.4437,
         "seconds": 80.0
-      }
-    }
-  },
-  {
-    "idea": "133-05.g1_funding-below-own-norm-rises",
-    "backtest": "133-05.g1_funding-below-own-norm-rises_1d",
-    "parent": "133-05_negative-funding-precedes-rise",
-    "cost": 0.0904,
-    "step3": "missing-components",
-    "finished_at": "2026-12-18T06:33:10Z",
-    "consumption": {
-      "step3_plan": {
-        "usd": 0.0904,
-        "seconds": 23.6
       }
     }
   },
@@ -621,6 +579,502 @@
       "step7_7.e": {
         "usd": 0.6164,
         "seconds": 80.6
+      }
+    }
+  },
+  {
+    "idea": "133-01_high-funding-precedes-decline",
+    "backtest": "133-01_high-funding-precedes-decline_1d",
+    "parent": null,
+    "cost": 2.071,
+    "step3": "plan",
+    "category": {
+      "information": "derivatives",
+      "source_of_return": "carry",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.34)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.c": "133-01.c1_crowded-funding-positioning-persists, 133-01.c2_funding-backed-rally-keeps-going"
+    },
+    "finished_at": "2026-12-21T05:54:13Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 1.5366,
+        "seconds": 63.300000000000004
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 720.8
+      },
+      "step5_verdict": {
+        "usd": 0.1725,
+        "seconds": 29.7
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.c": {
+        "usd": 0.3619,
+        "seconds": 62.0
+      }
+    }
+  },
+  {
+    "idea": "133-02_low-funding-precedes-rise",
+    "backtest": "133-02_low-funding-precedes-rise_1d",
+    "parent": null,
+    "cost": 1.2367,
+    "step3": "plan",
+    "category": {
+      "information": "derivatives",
+      "source_of_return": "carry",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.02)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "133-02.c1_high-funding-persists-upward, 133-02.c2_hot-funding-extends-rallies",
+      "7.g": "no ideas: Across the forecast, raw, smoothed and changed funding, the past-return, volatility, regime and weekday groupings, and the book against holding, no pattern reached a day-clustered t of 2; the strongest candidates (high funding followed by gains, at t 1.19 on 23 days, and Friday starts, at t 1.76 on 14 days) are too thin to count as findings after so many looks."
+    },
+    "finished_at": "2026-12-21T06:06:32Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.18080000000000002,
+        "seconds": 44.4
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 621.9
+      },
+      "step5_verdict": {
+        "usd": 0.1743,
+        "seconds": 30.3
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.3
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.5211,
+        "seconds": 57.3
+      },
+      "step7_7.c": {
+        "usd": 0.3605,
+        "seconds": 59.9
+      }
+    }
+  },
+  {
+    "idea": "133-05.g1_funding-below-own-norm-rises",
+    "backtest": "133-05.g1_funding-below-own-norm-rises_1d",
+    "parent": "133-05_negative-funding-precedes-rise",
+    "cost": 1.338,
+    "step3": "plan",
+    "category": {
+      "information": "derivatives",
+      "source_of_return": "carry",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-0.09)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar)",
+    "step7": {
+      "7.c": "133-05.g1.c1_high-funding-persists-upward, 133-05.g1.c2_falling-market-funding-surge",
+      "7.g": "no ideas: Across funding z, funding level and sign, trend and agitation regimes, past returns, the volatility ratio, weekday, year and the book's extreme days, no pattern clears t 2 in a graded way given how many angles were looked at. The best candidate, the persistence of high funding after a rise (F3, t 1.91 on 20 days of cases), cannot be told apart from chance on this explore half."
+    },
+    "finished_at": "2026-12-21T06:20:12Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.1853,
+        "seconds": 46.3
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 676.9
+      },
+      "step5_verdict": {
+        "usd": 0.1756,
+        "seconds": 29.6
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.4
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.2
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.g": {
+        "usd": 0.409,
+        "seconds": 58.7
+      },
+      "step7_7.c": {
+        "usd": 0.5681,
+        "seconds": 83.5
+      }
+    }
+  },
+  {
+    "idea": "133-05.g3.d3.b1.b1_outsized-rise-uptrend-agitated",
+    "backtest": "133-05.g3.d3.b1.b1_outsized-rise-uptrend-agitated_1d",
+    "parent": "133-05.g3.d3.b1_outsized-rise-uptrend-more-coins",
+    "cost": 1.4901,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (-1.89)",
+    "judge": "not judged: the run serves no need",
+    "step6": "profitable enough",
+    "step7": {
+      "7.c": "133-05.g3.d3.b1.b1.c1_agitated-outsized-fall-rebounds, 133-05.g3.d3.b1.b1.c2_calm-outsized-rise-follows-through",
+      "7.e": "133-05.g3.d3.b1.b1.e1_agitated-quiet-climb-continues, 133-05.g3.d3.b1.b1.e2_calm-weak-month-keeps-sliding",
+      "7.g": "no ideas: Across about 60 groups (regimes, the forecast, 1-day, 5-day and 20-day returns, volatility level and ratio, weekday, year, coin), nothing stands out beyond what that many looks produce. The only t above 3 (low absolute volatility in agitated markets, F3) disappears when measured against each coin's own volatility, and the reversed grading of the forecast (F1) rests on 50 cases."
+    },
+    "finished_at": "2026-12-21T06:24:39Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0948,
+        "seconds": 22.0
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 134.4
+      },
+      "step5_verdict": {
+        "usd": 0.174,
+        "seconds": 28.9
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.8
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.1
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4015,
+        "seconds": 62.9
+      },
+      "step7_7.c": {
+        "usd": 0.3945,
+        "seconds": 68.3
+      },
+      "step7_7.e": {
+        "usd": 0.4253,
+        "seconds": 74.9
+      }
+    }
+  },
+  {
+    "idea": "133-05.g3.d3.b1.b1.e1_agitated-quiet-climb-continues",
+    "backtest": "133-05.g3.d3.b1.b1.e1_agitated-quiet-climb-continues_1d",
+    "parent": "133-05.g3.d3.b1.b1_outsized-rise-uptrend-agitated",
+    "cost": 0.7766,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "none named by the config",
+      "compared_with": "the asset's own past",
+      "horizon": "days",
+      "method": "several rules combined",
+      "signal_form": "",
+      "hold_hours": 120,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.19)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe minus holding's Sharpe)",
+    "step7": {
+      "7.c": "133-05.g3.d3.b1.b1.e1.c1_agitated-quiet-climb-ten-days"
+    },
+    "finished_at": "2026-12-21T06:35:35Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.135,
+        "seconds": 43.8
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 485.4
+      },
+      "step5_verdict": {
+        "usd": 0.2151,
+        "seconds": 44.5
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 2.7
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.3
+      },
+      "step7_7.g": {
+        "usd": 0.0,
+        "seconds": 0.0
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.c": {
+        "usd": 0.4265,
+        "seconds": 75.4
+      }
+    }
+  },
+  {
+    "idea": "133-05.g3.d3.b1.b1.e2_calm-weak-month-keeps-sliding",
+    "backtest": "133-05.g3.d3.b1.b1.e2_calm-weak-month-keeps-sliding_1d",
+    "parent": "133-05.g3.d3.b1.b1_outsized-rise-uptrend-agitated",
+    "cost": 1.2579,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 240,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "inconclusive (+0.39)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar)",
+    "step7": {
+      "7.b": "133-05.g3.d3.b1.b1.e2.b1_calm-scaled-month-persists-both",
+      "7.g": "no ideas: Across the forecast, the regimes, the volatility level, the short-horizon moves and the weekdays, the only patterns that stand out are a calm-regime drift that is not graded (F2, F3) and a Friday\u2013Saturday calendar effect that the map already holds (F4). Neither yields a new graded idea that is distinct from what is held and that the explore windows support beyond chance."
+    },
+    "finished_at": "2026-12-21T06:39:57Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0929,
+        "seconds": 23.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 118.3
+      },
+      "step5_verdict": {
+        "usd": 0.1929,
+        "seconds": 36.8
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 4.3
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.5
+      },
+      "step7_7.c": {
+        "usd": 0.0,
+        "seconds": 0.7
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.9
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 1.0
+      },
+      "step7_7.b": {
+        "usd": 0.5623,
+        "seconds": 68.7
+      },
+      "step7_7.g": {
+        "usd": 0.4098,
+        "seconds": 75.0
+      }
+    }
+  },
+  {
+    "idea": "133-05.g3.d3.b1.b1.e2.b1_calm-scaled-month-persists-both",
+    "backtest": "133-05.g3.d3.b1.b1.e2.b1_calm-scaled-month-persists-both_1d",
+    "parent": "133-05.g3.d3.b1.b1.e2_calm-weak-month-keeps-sliding",
+    "cost": 1.0793,
+    "step3": "plan",
+    "category": {
+      "information": "price",
+      "source_of_return": "trend",
+      "compared_with": "the asset's own past",
+      "horizon": "weeks",
+      "method": "one rule",
+      "signal_form": "",
+      "hold_hours": 480,
+      "classing": "idea_category_components.csv"
+    },
+    "step5": "no effect (+0.13)",
+    "judge": "not judged: the run serves no need",
+    "step6": "not profitable enough (failed: Calmar)",
+    "step7": {
+      "7.c": "133-05.g3.d3.b1.b1.e2.b1.c1_calm-sagging-month-keeps-falling",
+      "7.g": "no ideas: Across regimes, quintiles, 1-to-20-day horizons, scaled one-day shocks, weekdays and the book's sides and years, the only pattern near significance is the choppy next-day rebound after a scaled fall (F3, F4, t 2.68 among more than 40 angles), and the regime map already holds it in choppy long; none of the angles touch the brief's funding theme, since these bars carry no funding."
+    },
+    "finished_at": "2026-12-21T06:44:47Z",
+    "consumption": {
+      "step3_plan": {
+        "usd": 0.0804,
+        "seconds": 16.1
+      },
+      "step4_backtest": {
+        "usd": 0.0,
+        "seconds": 163.9
+      },
+      "step5_verdict": {
+        "usd": 0.1738,
+        "seconds": 29.2
+      },
+      "step6_check": {
+        "usd": 0.0,
+        "seconds": 3.6
+      },
+      "chart_files": {
+        "usd": 0.0,
+        "seconds": 1.3
+      },
+      "step7_7.b": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.d": {
+        "usd": 0.0,
+        "seconds": 0.6
+      },
+      "step7_7.e": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.a": {
+        "usd": 0.0,
+        "seconds": 0.8
+      },
+      "step7_7.g": {
+        "usd": 0.4282,
+        "seconds": 72.1
+      },
+      "step7_7.c": {
+        "usd": 0.3969,
+        "seconds": 73.6
       }
     }
   }

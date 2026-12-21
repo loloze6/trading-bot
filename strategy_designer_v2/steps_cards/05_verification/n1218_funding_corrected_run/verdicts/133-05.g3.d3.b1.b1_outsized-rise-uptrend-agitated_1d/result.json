@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled OLS slope of excess 5-bar return on forecast (forecast > 0, non-overlapping 5-bar grid)",
+    "value": -0.0019397896350837396,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -1.8850752089585223
+    },
+    "threshold": "slope t >= 2 with mean excess > 0 confirms; slope t <= -2 rejects; at least 30 cases"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return > 0",
+    "value": 0.010311078831656223,
+    "passed": true
+  },
+  "counts": {
+    "cases": 423,
+    "coins": 12
+  },
+  "decided_by": "The slope's t is between -2 and 2: inconclusive. No effect (common/verdicts.md): t in the idea's direction -1.885 (below 1), 423 cases (30 needed).",
+  "reading": "The 20-day return is computed from closes inside the window, and on a window's first 20 bars the detector's recorded 'trending' decision stands in for it; cases are the grid bars (positions 0, 5, 10, ... of each window) with forecast > 0 and a full 5-bar return in the window; the coin's mean 5-bar return is taken on the same grid over all its windows; the plan's 'fewer than 30 cases' is reported as not observable, per the workflow's minimum-count rule.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 2215,
+    "in_regime": 2215,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.885 (below 1), 423 cases (30 needed)",
+    "t_in_idea_direction": -1.8850752089585223,
+    "cases": 423
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of excess 5-bar return (in usual 5-bar moves) on the forecast at the bet bar",
+    "value": 0.002758186736384376,
+    "statistic": {
+      "name": "slope t, cases of one day clustered (CR1)",
+      "value": 0.19171784670495182
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": null,
+  "counts": {
+    "cases": 949,
+    "distinct days": 567
+  },
+  "decided_by": "Inconclusive rule met: day-clustered t = 0.19 lies between -2 and 2 (slope 0.0028). No effect (common/verdicts.md): t in the idea's direction +0.192 (below 1), 949 cases (30 needed).",
+  "reading": "Situation = 20-bar close-to-close return > 0 and 1-bar return > 0, recomputed from closes inside each window, expected side long; active bars in a window's first 20 rows (where r20 cannot be computed without crossing into unrecorded warm-up) are left out of the agreement share; a bet is a rise of the positive forecast of at least 2 points from its lowest positive level since the last bet (from 0 after a flat); the case is the first bet of each 5-row grid cell counted from the window's first row, kept only if close[t+5] exists in the same window; cases are all bets (no extra regime filter, the forecast is already gated); the coin's mean and usual 5-bar move are the mean and std (ddof 1) of its non-overlapping 5-bar returns on the same grids over all its windows; the slope is OLS with intercept and its t uses day-clustered (CR1) standard errors; minimum counts not reached give 'not observable'.",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 2215,
+    "in_regime": 2215,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.192 (below 1), 949 cases (30 needed)",
+    "t_in_idea_direction": 0.19171784670495182,
+    "cases": 949
+  }
+}

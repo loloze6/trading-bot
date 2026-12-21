@@ -1,0 +1,35 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 5-day excess return on funding_low forecast (non-overlapping grid)",
+    "value": -4.442819133241959e-05,
+    "statistic": {
+      "name": "slope t, day-clustered",
+      "value": -0.08833935388787785
+    },
+    "threshold": "slope > 0 with day-clustered t >= 2 confirms (with check); slope < 0 with t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-day return, upper half minus lower half of forecasts > 0",
+    "value": 0.0019624784161308426,
+    "passed": true
+  },
+  "counts": {
+    "distinct grid days with forecast > 0": 377,
+    "grid cases": 4556,
+    "grid cases with forecast > 0": 2128,
+    "distinct grid days": 427
+  },
+  "decided_by": "The slope t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.088 (below 1), 2128 cases (30 needed).",
+  "reading": "Grid = rows 0,5,10,... of each window with a full 5-bar return inside it; excess = return minus the coin's mean grid 5-day return over all its windows; OLS with intercept, slope t from residual x centred-forecast products summed per UTC day (cluster-robust, G/(G-1) correction); halves = forecast>0 cases pooled across coins, sorted by forecast, lower n//2 vs upper n//2 (middle case dropped if odd).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.088 (below 1), 2128 cases (30 needed)",
+    "t_in_idea_direction": -0.08833935388787785,
+    "cases": 2128
+  }
+}

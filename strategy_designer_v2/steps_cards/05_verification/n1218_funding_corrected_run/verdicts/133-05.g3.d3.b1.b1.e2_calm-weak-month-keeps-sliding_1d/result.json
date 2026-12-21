@@ -1,0 +1,42 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of excess 10-bar return on forecast, calm grid cases",
+    "value": 0.00035319406035440554,
+    "statistic": {
+      "name": "slope t, clustered by day",
+      "value": 0.3896115268862032
+    },
+    "threshold": "slope t >= 2 with the check passing confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean excess return, most negative third minus nearest-zero third",
+    "value": -0.002000096207818599,
+    "passed": true
+  },
+  "counts": {
+    "grid cases with a nonzero forecast": 639,
+    "windows with such cases": 27,
+    "calm grid cases": 1163,
+    "days with cases": 253
+  },
+  "decided_by": "The slope's t lies between -2 and 2.",
+  "reading": "The situation check uses the scaled 20-day return below zero with a short forecast (the calm regime is left to the regime columns); a coin's mean 10-bar return is the mean of its 10-bar returns on the non-overlapping grid of all its windows; all calm grid cases (zero forecasts included) enter the regression and the thirds, which are taken by sorting the cases' forecasts with n//3 cases at each end; the slope t uses standard errors clustered by day (CR1); windows are counted by their names across coins.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 6577,
+    "in_regime": 6577,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +0.390 (below 1), 27 cases (30 needed)",
+    "t_in_idea_direction": 0.3896115268862032,
+    "cases": 27
+  }
+}

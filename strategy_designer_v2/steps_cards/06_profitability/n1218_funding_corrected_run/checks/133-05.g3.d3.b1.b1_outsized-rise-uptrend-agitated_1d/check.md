@@ -1,0 +1,26 @@
+---
+backtest: 133-05.g3.d3.b1.b1_outsized-rise-uptrend-agitated_1d
+data: LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC as LTCUSD, ALGOUSD, XMRUSD, LDOUSD, FILUSD, DOGEUSD, NEARUSD, AVAXUSD, ADAUSD, TRXUSD, ATOMUSD, ZECUSD; 1d bars; windows research_2016, data use 2
+regime: agitated
+status: profitable enough
+---
+| Measure | Value | Rule | Passed |
+|---|---|---|---|
+| Sharpe | 1.003 | above 0 | yes |
+| Sharpe minus holding's Sharpe | 0.05224 | above 0 | yes |
+| Lowest Sharpe, one window left out | 0.865 | above 0 | yes |
+| Calmar | 1.182 | above 0.75 | yes |
+| Trades per day | 0.1731 | at least 0.01 | yes |
+
+| Informative measure | Value |
+|---|---|
+| Daily standard deviation | 3.059 % |
+| Yearly return | +56.2 % (over 6.18 years) |
+| Days in a position | 59 % of the days of the regime |
+| Mean daily return, on days in a position | 27.14 bps |
+| Days of the regime | 33 % of the coins' days |
+| Periods of the regime | 157 |
+
+- Decided by: every measure passed
+Record: `steps_cards/04_backtest/n1218_funding_corrected_run/backtests/133-05.g3.d3.b1.b1_outsized-rise-uptrend-agitated_1d`
+Rule: `steps_cards/06_profitability/helper/rule.yaml`

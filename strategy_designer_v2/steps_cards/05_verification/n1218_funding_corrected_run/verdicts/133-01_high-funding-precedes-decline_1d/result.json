@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of excess 5-bar return on forecast, non-overlapping grid",
+    "value": -0.0008880263347721144,
+    "statistic": {
+      "name": "day-clustered t of the slope",
+      "value": -1.3398909611950924
+    },
+    "threshold": "day-clustered t >= 2 to confirm (with the check passing); t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return on grid bars with forecast <= -10, below 0",
+    "value": 0.009138170181762871,
+    "passed": false
+  },
+  "counts": {
+    "grid bars with a forecast below 0": 2291,
+    "distinct days of those bars": 352,
+    "grid bars": 4485,
+    "grid bars with forecast <= -10": 820,
+    "days (clusters) in the regression": 427
+  },
+  "decided_by": "The slope's day-clustered t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -1.340 (below 1), 352 cases (30 needed).",
+  "reading": "The regression is OLS with an intercept on all grid bars (positions 0,5,10,... of each window, needing a close 5 bars later in the same window); the t uses residual-times-centred-forecast sums per UTC day (cluster-robust, G/(G-1) correction); a supporting check with no bar at or below -10 counts as failed; the plan's minimums (100 negative-forecast grid bars, 30 days) give 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.340 (below 1), 352 cases (30 needed)",
+    "t_in_idea_direction": -1.3398909611950924,
+    "cases": 352
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of forecast x (20-bar forward return minus coin's mean 20-bar return), calm bars on non-overlapping 20-bar grid",
+    "value": 0.026568547043442185,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.13312380384953337
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 100 cases"
+  },
+  "supporting_check": null,
+  "counts": {
+    "non-overlapping calm cases": 560,
+    "days": 125
+  },
+  "decided_by": "Inconclusive: t is strictly between -2 and 2 (or not computable) with at least 100 cases. No effect (common/verdicts.md): t in the idea's direction +0.133 (below 1), 560 cases (30 needed).",
+  "reading": "Situation check: an active bar agrees when the sign of the raw scaled_ret20 value equals the forecast's sign; the coin's mean 20-bar return is the mean of its non-overlapping grid returns over all its windows (all bars, not only calm); every calm grid bar with a forward return in its window is a case, including forecast 0; the day-clustered t uses a D/(D-1) correction.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 12106,
+    "in_regime": 12106,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.133 (below 1), 560 cases (30 needed)",
+    "t_in_idea_direction": 0.13312380384953337,
+    "cases": 560
+  }
+}
