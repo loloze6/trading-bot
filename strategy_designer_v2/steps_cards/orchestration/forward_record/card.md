@@ -18,7 +18,8 @@ cost nothing but waiting. v4 by year on the common records: +18 to +54 % a year 
 | Frozen | the version's strategies (each one's plan and config) and weights, as they are at the record's first call; never changed after |
 | Start day | the UTC day the version was built: the date of `made_utc` in its `portfolio.json` |
 | Forward day | a complete UTC day **after** the start day. The start day itself is not one: the version was built during it |
-| Last complete day | the latest day in the portfolio coins' daily files (the data tool writes finished days only). A coin whose file ends earlier is refused by the engine for that update, and named |
+| Last complete day | the last complete day **every** file the version reads covers: the minimum over the portfolio coins and over the bar sizes its strategies read (each strategy's plan, `data-bar`; an intraday day is complete at its last bar). Since 2026-12-21: before, the latest day of the daily files, and the fresh-dates test lost every 1-hour and 4-hour strategy, whose files ended 9 days earlier (`../../runs/A1220_NEXT_VERSION_RUN.md`, section 6) |
+| A strategy with no record | an update stops, writing no day, and names it: a portfolio without some of its strategies is not the version (2026-12-21) |
 | Warm-up | the earlier days a strategy reads to compute its measures; they are before the first forward day and are not counted |
 | Portfolio coins | `common/coins.py`, `portfolio_group()`: 25 coins; the final coins are not among them |
 | A day's portfolio return | coin by coin, the sum of the strategies' returns that day at the version's weights; then the mean over the coins (`combine/card.md`, rule 6) |

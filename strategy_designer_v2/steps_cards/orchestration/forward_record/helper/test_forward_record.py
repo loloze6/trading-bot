@@ -187,7 +187,7 @@ def test_the_last_tests_coins_are_never_read(tmp_path, monkeypatch):
     steps, ports = make(tmp_path)
     calls, asked = [], []
     monkeypatch.setattr(F, "extend_data", lambda python, coin_list: asked.append(list(coin_list)) or "")
-    monkeypatch.setattr(F, "last_complete_day", lambda coin_list, data=None: asked.append(list(coin_list)) or DAYS[-1])
+    monkeypatch.setattr(F, "last_complete_day", lambda coin_list, data=None, bars=None: asked.append(list(coin_list)) or DAYS[-1])
     F.update("vT", "py", update_data=True, folder=tmp_path / "rec", portfolios=ports, steps=steps,
              run_book=fake_runner(calls, tmp_path, {k: {} for k in VALUES}), guard=lambda p, w: None)
     final = set(F.coins.FINAL)
@@ -200,3 +200,44 @@ def test_the_last_tests_coins_are_never_read(tmp_path, monkeypatch):
     monkeypatch.setattr(F.subprocess, "run", lambda c, **k: cmd.append(c) or type("R", (), {"stdout": "", "stderr": ""})())
     F.extend_data("py", F.coins.common_record_coins())
     assert cmd[0][cmd[0].index("--coins") + 1:] == F.coins.common_record_coins()   # the tool gets the coins by name
+
+
+# --- 2026-12-21: the window's last day, every file the version reads, and no strategy silently left out ---------
+def files(tmp, coin, bar, last):
+    """A coin's file of `bar` ending at the timestamp `last` (two rows)."""
+    tmp.mkdir(parents=True, exist_ok=True)
+    (tmp / f"kraken_{coin}USD_{bar}.csv").write_text(f"timestamp,close\n2030-01-01 00:00:00,1\n{last},1\n")
+
+
+def test_the_last_day_is_the_last_complete_day_every_file_read_covers(tmp_path):
+    """The fresh-dates test of 2026-12-21: daily files to 11-26, hourly to 11-17 23:00: the 1h strategies had no window.
+    The last day is the minimum over the version's coins and bar sizes, an intraday day complete at its last bar."""
+    d = tmp_path / "data"
+    for c in ("A", "B"):
+        files(d, c, "1d", "2030-03-15")
+        files(d, c, "1h", "2030-03-12 23:00:00")
+        files(d, c, "4h", "2030-03-12 16:00:00")            # the day's last 4h bar (20:00) missing: 03-11 is complete
+    files(d, "B", "1d", "2030-03-14")
+    assert F.last_complete_day(["A", "B"], d) == "2030-03-14"                     # every coin, not the latest one
+    assert F.last_complete_day(["A", "B"], d, bars=["1d", "1h"]) == "2030-03-12"
+    assert F.last_complete_day(["A", "B"], d, bars=["1d", "1h", "4h"]) == "2030-03-11"
+
+
+def test_the_bars_a_version_reads_come_from_its_plans(tmp_path):
+    steps, ports = make(tmp_path)
+    (steps / "03_test_plan" / "run_a" / "plans" / "s2.md").write_text("---\ndata-bar: 1h\n---\nplan s2\n")
+    frozen = F.freeze("vT", ports, steps)
+    assert F.bars_of(frozen, steps) == ["1h", "1d"]
+
+
+def test_a_strategy_with_no_record_stops_the_update_and_nothing_is_written(tmp_path):
+    """Before 2026-12-21 a strategy with no window was left out silently and the portfolio computed without it."""
+    steps, ports = make(tmp_path)
+    runner = fake_runner([], tmp_path)
+
+    def no_s2(book, *a):
+        return (None, f"{book['id']}: not run (no window)") if book["key"] == "run_a__s2" else runner(book, *a)
+    with pytest.raises(SystemExit, match="run_a__s2"):
+        F.update("vT", "py", folder=tmp_path / "rec", until=LAST, portfolios=ports, steps=steps, run_book=no_s2,
+                 guard=lambda p, w: None, coin_list=["A", "B"])
+    assert F.read_days(tmp_path / "rec" / "days.csv") == []

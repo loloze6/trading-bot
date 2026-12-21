@@ -77,9 +77,44 @@ def changed(frozen, steps=STEPS):
     return out
 
 
-def last_complete_day(coin_list, data=coins.DATA):
-    """The latest day in the coins' daily files (the data tool writes finished days only)."""
-    return max(coins.dates(c, data)[-1] for c in coin_list).isoformat()
+def file_last_complete_day(path, bar):
+    """The last complete day of one price file: a daily file's last day; an intraday file's last day when it holds the
+    day's last bar (23:00 for 1h, 20:00 for 4h), else the day before."""
+    with open(path, "rb") as f:
+        f.seek(0, 2); f.seek(max(0, f.tell() - 4096)); tail = f.read().decode(errors="ignore").strip().splitlines()
+    t = dt.datetime.fromisoformat(next(l for l in reversed(tail) if l[:1].isdigit()).split(",")[0][:19].replace("T", " "))
+    step = coins.bar_seconds(bar)
+    if step >= 86400:
+        return t.date()
+    return t.date() if t.hour * 3600 + t.minute * 60 + step >= 86400 else t.date() - dt.timedelta(days=1)
+
+
+def last_complete_day(coin_list, data=coins.DATA, bars=("1d",)):
+    """The forward window's last day: the last complete day EVERY file the version reads covers, the minimum over its
+    coins and its bar sizes (each bar's file as the engine finds it, coins.bar_file). Before 2026-12-21 it was the
+    latest day of the daily files: on the fresh-dates test the hourly files ended 9 days earlier and every 1-hour and
+    4-hour strategy had no window (runs/A1220_NEXT_VERSION_RUN.md, section 6)."""
+    days = []
+    for c in coin_list:
+        for b in bars:
+            f = coins.bar_file(c, b, data)
+            if f is None:
+                raise SystemExit(f"forward record stopped, nothing run: no {b} file for {c}")
+            days.append(file_last_complete_day(f, b))
+    return min(days).isoformat()
+
+
+def bar_of(plan):
+    """The bar a strategy reads: its plan's `data-bar:` line (1d when it names none)."""
+    for line in Path(plan).read_text(encoding="utf-8").splitlines():
+        if line.startswith("data-bar:"):
+            return line.split(":", 1)[1].strip()
+    return "1d"
+
+
+def bars_of(frozen, steps=STEPS):
+    """The bar sizes the frozen version's strategies read, sorted by length."""
+    return sorted({bar_of(steps / b["plan"]) for b in frozen["books"]}, key=coins.bar_seconds)
 
 
 def extend_data(python, coin_list):
@@ -249,7 +284,7 @@ def update(version, python, update_data=False, folder=None, engine_root=None, st
     days_file = folder / "days.csv"
     append(days_file, [], start)                                        # the file exists from the first call
     said = [extend_data(python, coin_list)] if update_data else []
-    until = until or last_complete_day(coin_list)
+    until = until or last_complete_day(coin_list, bars=bars_of(frozen, steps))
     last = None
     if until <= start:
         said.append(f"no forward day yet: the last complete day ({until}) is not after the start day ({start}); "
@@ -270,6 +305,10 @@ def update(version, python, update_data=False, folder=None, engine_root=None, st
             lines.append(line)
             if chart is not None:
                 charts[b["key"]] = chart
+        missing = [b["key"] for b in frozen["books"] if b["key"] not in charts]
+        if missing:                  # a portfolio without some of its strategies is not the version (2026-12-21)
+            sys.exit("forward record stopped, no day written: no record for " + "; ".join(missing)
+                     + ". Their runner's lines: " + " | ".join(l for l in lines if any(m.split('__', 1)[1] in l for m in missing))[:2000])
         days = keep_forward(portfolio_and_holding(weights, charts), start)
         days = days[days.index < pd.Timestamp(until)]      # the window's last day waits: the engine closes every
         #                                                    position on a window's last bar, a cost the portfolio
