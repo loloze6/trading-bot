@@ -7,7 +7,8 @@ judges it. Each check returns a list of failures (empty when it passes).
   check_hand       the class matches an independent hand computation that uses only the rows up to bar t
   check_engine     the engine runs it as a forecast source, with standardise first as step 3 writes every config;
                    the config validator accepts it in a strategy and in a regime rule
-  check_real_data  on every cached coin's daily bars, a finite value on every bar once warm
+  check_real_data  on every cached coin's daily bars, a finite value on every bar once warm where every input it
+                   reads has a value (a bar with an input missing may have none: counted, topic 77)
   check_defaults   (a class given a new setting) its output at the old defaults is unchanged on real data
   check_new_setting (a class given a new setting) its output at the wish's settings differs on real data from the
                    output without the new setting: a setting that changes nothing is not added
@@ -296,14 +297,39 @@ def values_on(cls, params, d):
     return np.array(vals)
 
 
-def check_real_data(cls, params, data=None):
+def real_data_bars(cls, params, data=None):
+    """{coin: (bars once warm, bars with an input missing, bars without a value whose inputs are all there)}.
+
+    An input missing (2026-12-21, topic 77's rule): a feed stored in a file that the component reads (its
+    consumes_feeds, the other coins' family apart: real_data starts it where another coin always has a close) is empty
+    on one of the rows the component reads at the bar, the last get_required_periods() rows. Since topic 77 a measure
+    whose input is missing gives no value, so such a bar may have none; it is counted, never a failure. Every other bar
+    once warm must have a finite value."""
+    feeds = [f for f in getattr(cls, "consumes_feeds", ()) if f != "other_coins"]
     data = real_data(feeds=getattr(cls, "consumes_feeds", ())) if data is None else data
-    out = []
+    req = max(cls(parameters=dict(params)).get_required_periods(), 1)
+    out = {}
     for coin, d in data.items():
         v = values_on(cls, params, d)
-        bad = int((~np.isfinite(v)).sum())
+        cols = [f for f in feeds if f in d.columns]
+        if cols:
+            gap = d[cols].isna().any(axis=1).astype(int).rolling(req, min_periods=1).max().to_numpy()[req - 1:] > 0
+        else:
+            gap = np.zeros(len(v), dtype=bool)
+        out[coin] = (len(v), int(gap.sum()), int((~np.isfinite(v) & ~gap).sum()))
+    return out
+
+
+def check_real_data(cls, params, data=None, counts=None):
+    """Once warm, a finite value on every bar where every input the component reads has a value (real_data_bars).
+    `counts`: a dict filled with {coin: (bars, input missing, without a value)} for the caller to report."""
+    out = []
+    for coin, (n, missing, bad) in real_data_bars(cls, params, data).items():
+        if counts is not None:
+            counts[coin] = (n, missing, bad)
         if bad:
-            out.append(f"real data {params}: {coin}: {bad} of {len(v)} bars without a finite value once warm")
+            out.append(f"real data {params}: {coin}: {bad} of {n} bars without a finite value once warm, every input "
+                       f"there ({missing} other bars with an input missing)")
     return out
 
 
@@ -390,7 +416,11 @@ def main():
     fails += check_hand(cls, spec.SETTINGS, spec.hand)
     if args.real_data:
         for p in spec.SETTINGS:
-            fails += check_real_data(cls, p)
+            counts = {}
+            fails += check_real_data(cls, p, counts=counts)
+            n, missing = sum(c[0] for c in counts.values()), sum(c[1] for c in counts.values())
+            print(f"real data {p}: {n} bars checked on {len(counts)} coins, {missing} with an input missing "
+                  f"(no value allowed there: topic 77)")
     if args.old_source:
         old_text = args.old_source.read_text(encoding="utf-8")
         old = load_class_from_source(old_text, spec.CLASS)
