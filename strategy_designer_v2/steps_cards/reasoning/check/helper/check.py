@@ -80,7 +80,7 @@ def portfolio_file(portfolio):
     never reads another portfolio's falls in its place."""
     for f in (Path(portfolio), STEPS / portfolio, STEPS.parents[1] / portfolio):
         if f.exists():
-            return str(f)
+            return str(f.resolve())   # always the full path, wherever the caller runs from
     raise FileNotFoundError(f"the need's portfolio file is not found: {portfolio}")
 
 

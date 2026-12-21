@@ -38,6 +38,6 @@ def test_a_need_s_portfolio_file_is_found_or_refused(tmp_path):
     """A relative path is read from the cards' folder; a file that is nowhere is refused, never replaced."""
     import pytest
     rel = "orchestration/combine/portfolios/INDEX.md"
-    assert CK.portfolio_file(rel) == str(CK.STEPS / rel)
+    assert CK.portfolio_file(rel) == str((CK.STEPS / rel).resolve())
     with pytest.raises(FileNotFoundError):
         CK.portfolio_file("runs/nowhere/portfolio.json")
