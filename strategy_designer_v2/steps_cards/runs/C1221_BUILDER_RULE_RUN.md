@@ -1,7 +1,7 @@
 # C1221: a component rebuild never deletes another component's helper (E34, branch `c1221-builder-rule`)
 
 ## State
-2026-12-21 04:20 UTC: done. One commit on `c1221-builder-rule` (from the working branch `0463b190fbd`), pushed, nothing
+2026-12-21 03:43 UTC: done. One commit on `c1221-builder-rule` (from the working branch `0463b190fbd`), pushed, nothing
 merged. For the designer's review, then his merge.
 
 ## For the operator
@@ -21,7 +21,7 @@ merge), plus the section comments under several more.
 | Check | Result |
 |---|---|
 | A toy file (a class, then a section comment, a constant, a function, then another class), rebuilt | the comment, constant and function stay; fails on the old rule |
-| Every class of the real components file (180+), rebuilt from its exact code plus one line | only that class's lines change, the rest byte for byte; on the old rule it fails (first at KeltnerBreakoutComponent: its section comment) |
+| Every class of the real components file (208), rebuilt from its exact code plus one line | only that class's lines change, the rest byte for byte; on the old rule it fails (first at KeltnerBreakoutComponent: its section comment) |
 | Real past builds re-applied (`components/builds/*/answer.md`, at the commit where the file first held the recorded class) | 170 builds: 6 give the recorded file exactly; 164 the recorded class with every other line of the file before kept (their commit changed the file elsewhere too: merges, several classes); **0 differ**; 12 records hold no class in that form |
 | The components step's tests | 18 passed |
 | The bot suite (with `test_built_components.py`) | 2,035 passed, 8 skipped, 0 failed |
