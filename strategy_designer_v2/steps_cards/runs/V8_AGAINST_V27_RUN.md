@@ -8,6 +8,13 @@ logic on which decision should be taken by which test."
 returns were shown at different sizes (v27's weights add to 1.0, v8's to 1.97, and v27 is meant to be sized up about 4
 times more). No expected outcome was written before this measure.
 
+**Correction (2026-12-21, found by the next designer session, verified here): the table of section 1 has holes.** On five
+of the 24 live coins (XLM, SOL, UNI, LINK, SHIB) only 9 of v27's 37 strategies have a record (35 % of its weight; 140
+strategy-coin pairs missing); v8's 15 have all theirs. On the 19 other coins (v27: 60 pairs missing there): v8 +43.8 %
+a year, Sharpe 2.12, fall 17.7 %; v27 **+65.4 %**, 2.65, 13.2 %; from 2022, +23.9 % against +39.2 %. v27 still leads;
+its figure on the 24 coins is not known. **And v27 cannot start on the bot:** 022-04 (1.06 % of its weight) asks for 1,880 days
+of history (the next longest 962, v8's own longest 962), more than Kraken's perpetuals have (at most 1,735 days, that session's count).
+
 ## 1. As they would trade live (`v8_against_v27/compare.py`)
 The live file of v8; v27's written by the standard tool (`trading-bot/live/tools/portfolio_from_research.py`, in a
 scratch folder; nothing under `trading-bot/portfolios/`). Both: the 24 live coins, 538 USD, the same accepted fall
@@ -50,4 +57,6 @@ live mode with v27's file. These are the live preparation's.
 
 ## 5. Decided (the operator, 2026-12-21: "Yes")
 The three tests and what each decides: `../orchestration/combine/card.md`, "Which version trades". Read by them: 1 v27,
-2 v27, 3 not stopped. **v27 replaces v8 live** once its live preparation is done; v8 trades until the operator's go for the switch.
+2 v27, 3 not stopped. Then: "v27 replaces v8". **To be taken again:** the
+version was chosen before anyone asked whether it can be traded (the correction above); the path from a strategy to live is
+with the operator.

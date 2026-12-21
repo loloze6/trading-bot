@@ -189,8 +189,8 @@ order, and nothing after the third reopens the choice.
 - **The live preparation** (`live_preparation/00_plan.md`) comes after and does not judge the version: it asks whether
   the bot trades it as the backtest does, on the host. A failure there is a fault of the bot or the host to repair.
 - **The switch itself** is the operator's go.
-- **First use:** v27 replaces v8 (`../../runs/V8_AGAINST_V27_RUN.md`): 1, +54.5 % against +38.4 % a year; 2, +58.3 %
-  against +44.5 %; 3, not stopped (+0.64 % against -17.9 % for holding; its 25th percentile).
+- **First use (v27, 2026-12-21): to be taken again.** v27 was chosen before it was asked whether each strategy can be
+  traded live on every live coin; two gaps were found after (`../../runs/V8_AGAINST_V27_RUN.md`, "Correction").
 
 ## What a run adds to the portfolio (next steps A8, 2026-11-27; `helper/addition.py`)
 **The question:** did this run, or this batch (a list of runs), make the portfolio better? A run is judged by the

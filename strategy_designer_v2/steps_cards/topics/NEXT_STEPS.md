@@ -30,9 +30,10 @@ their risk than any one alone.
 ## Now, in order (2026-12-21, the hand-over to the next designer session; the operator decides)
 | Order | What | Status | Next action |
 |---|---|---|---|
-| 1 | **v27's live preparation** (decided 2026-12-21: v27 replaces v8, by the three tests of `orchestration/combine/card.md`, "Which version trades") | **GO** | the stages v8 passed (`live_preparation/00_plan.md`), in order: the live file by `portfolio_from_research.py` (a new folder); the backtest check; the host's load (888 strategy-coin pairs against 360); the mocked rehearsal; then the operator's go for one switch. v8 trades until then |
-| 2 | **The live bot** (`live_preparation/06_live.md`; its own session) | **RUNNING** | the first nightly replay of `session_02` (2026-12-22 00:20 UTC); what the restart of 2026-12-21 cost (asked, the answer due); topic 80's build |
+| 1 | **The standard path from a strategy to live: one question per stage** (the operator, 2026-12-21: "We need a standard, clear, logical process for testing from portfolio creation to go-live") | **DECIDE** | the designer's proposal of 2026-12-21, with the operator; then written once and applied to the next version. v27 waits: 022-04 cannot warm up on the bot, and 28 of its 37 strategies have no backtest on 5 of the 24 live coins (`runs/V8_AGAINST_V27_RUN.md`, "Correction"). v8 trades |
+| 2 | **The live bot** (`live_preparation/06_live.md`; its own session) | **RUNNING** | the first nightly replay of `session_02` (2026-12-22 00:20 UTC); what the restart of 2026-12-21 cost (asked, the answer due) |
 | 3 | **The data cards** (35 cards, `common/data/`) | **REVIEW** | the review with the operator; then which information the next research runs read |
+| - | **Each past live session checked with the code that ran it** ([topic 80](80_a-record-column-added-after-a-live-session.md)) | **PARKED** | the operator, 2026-12-21; reopen before an update that changes the bot's records |
 
 **Standing decisions (the operator, 2026-12-21):** a portfolio is built by step 10's rules only, never by hand; the
 reasoning layer keeps its written goal, not to be extended. **Already answered, not to be reopened from zero:** why v8
@@ -105,7 +106,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; to reopen after the live start (the card); live since 2026-12-09 (`live_preparation/06_live.md`) |
 | T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | `../reasoning/`; built 2026-12-09, rebuilt 2026-12-13 and 2026-12-16 (facts → why → need → direction → check); open items in the card |
 | T78 | [A coin without a candle in the last hour of a period](78_a-coin-without-a-candle-in-the-last-hour.md) | parked 2026-12-20 (the operator: "to note and park") |
-| T80 | [A record column added after a live session started](80_a-record-column-added-after-a-live-session.md) | decided 2026-12-21: A (replay with the session's own commit); the live session builds it |
+| T80 | [A record column added after a live session started](80_a-record-column-added-after-a-live-session.md) | **PARKED** (the operator, 2026-12-21): option A agreed (each session replayed with the code that ran it), not built. Until then, replay a stopped session by hand on the old code before an update, as on 2026-12-21 |
 | T82 | [The backtest's per-window files fill the repository](82_backtest-records-fill-the-repository.md) | step 4, "records stay small"; open (2026-12-18, the clean-up): 96 % of the tracked files; measure who reads what first |
 | T76 | [Reading the market: what is left](76_reading-the-market-what-is-left.md) | step 5 (a relative-value idea scored on the coin's own return), the bot (another coin's own bars), step 1 (its refusal); opened 2026-12-17, night session 3 |
 | T73 | [How a variant of a held strategy can replace it](73_a-variant-replaces-its-parent.md) | combine's rule 4, the reasoning layer; open (line A37) |
