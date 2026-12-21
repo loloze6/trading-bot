@@ -1,6 +1,7 @@
 from strategies.strategy_base import (
     SubStrategyComponent,
     ComponentOutput,
+    ZERO_ACTIVITY,
 )
 from typing import Dict, Any, List, Optional, Tuple
 import pandas as pd
@@ -15312,9 +15313,13 @@ class TakerBuyShareComponent(SubStrategyComponent):
             return
         buy = pd.to_numeric(data['taker_buy_volume'].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
         total = pd.to_numeric(data['taker_total_volume'].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
-        if np.isnan(buy).any() or np.isnan(total).any() or total.sum() <= 0:
+        if np.isnan(buy).any() or np.isnan(total).any():
             self._raw_value = float("nan")
             self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'taker_volume_missing'}
+            return
+        if total.sum() <= 0:                  # topic 81: nothing traded, the share is 0/0: no value, said so
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': ZERO_ACTIVITY}
             return
         self._raw_value = float(buy.sum() / total.sum() - 0.5)
         self.confidence = 1.0
@@ -15364,9 +15369,13 @@ class LiquidationShareComponent(SubStrategyComponent):
         rows = data[list(self.consumes_feeds)].iloc[-self.period:].apply(pd.to_numeric, errors="coerce")
         liq = rows["liquidation_volume"].to_numpy(dtype=float)
         vol = (rows["perp_buy_volume"] + rows["perp_sell_volume"]).to_numpy(dtype=float)
-        if np.isnan(liq).any() or np.isnan(vol).any() or vol.sum() <= 0:
+        if np.isnan(liq).any() or np.isnan(vol).any():
             self._raw_value = float("nan")
             self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        if vol.sum() <= 0:                    # topic 81: nothing traded, the share is 0/0: no value, said so
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': ZERO_ACTIVITY}
             return
         self._raw_value = float(liq.sum() / vol.sum())
         self.confidence = 1.0
@@ -15418,9 +15427,13 @@ class PerpBuyShareComponent(SubStrategyComponent):
         rows = data[list(self.consumes_feeds)].iloc[-self.period:].apply(pd.to_numeric, errors="coerce")
         buy = rows["perp_buy_volume"].to_numpy(dtype=float)
         total = (rows["perp_buy_volume"] + rows["perp_sell_volume"]).to_numpy(dtype=float)
-        if np.isnan(buy).any() or np.isnan(total).any() or total.sum() <= 0:
+        if np.isnan(buy).any() or np.isnan(total).any():
             self._raw_value = float("nan")
             self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'perp_feeds_missing'}
+            return
+        if total.sum() <= 0:                  # topic 81: nothing traded, the share is 0/0: no value, said so
+            self._raw_value = float("nan")
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': ZERO_ACTIVITY}
             return
         self._raw_value = float(buy.sum() / total.sum() - 0.5)
         self.confidence = 1.0
@@ -15470,9 +15483,13 @@ class OpenInterestChangeComponent(SubStrategyComponent):
             return
         now = pd.to_numeric(data["open_interest"].iloc[-1], errors="coerce")
         then = pd.to_numeric(data["open_interest"].iloc[-1 - self.period], errors="coerce")
-        if not (now > 0 and then > 0):
+        if np.isnan(now) or np.isnan(then):
             self._raw_value = float("nan")
             self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'open_interest_missing'}
+            return
+        if not (now > 0 and then > 0):        # topic 81: no position open on one of the days: the log change is
+            self._raw_value = float("nan")    # undefined: no value, said so
+            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': ZERO_ACTIVITY}
             return
         self._raw_value = float(np.log(now / then))
         self.confidence = 1.0

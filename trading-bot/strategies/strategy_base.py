@@ -71,6 +71,11 @@ class StrategyNode(ABC):
     @abstractmethod
     def get_required_periods(self) -> int: ...
 
+# Topic 81: the reason a component gives (debug_info["reason"]) when its measure is undefined because the activity it
+# is measured against was zero on a real day (see SubStrategyComponent.nan_policy).
+ZERO_ACTIVITY = "zero_activity"
+
+
 class SubStrategyComponent(StrategyNode):
     """
     Base class for sub-strategy components.
@@ -93,6 +98,11 @@ class SubStrategyComponent(StrategyNode):
     #: A component that needs a different policy documents why on its own
     #: class, it does not change this default silently.
     nan_policy: str = "propagate_invalid"
+    #: Topic 81 (the operator, 2026-12-21, option A): a measure undefined on a real day because the activity it is
+    #: measured against was zero (a share of a day's volume when nothing traded: 0/0; the log change of an open
+    #: interest that was zero) gives no value too, as a missing input does (topic 77): the bot holds that bar and
+    #: counts it. The component says so with debug_info["reason"] = ZERO_ACTIVITY; the components' real-data check
+    #: allows a bar without a value only there (or where an input is missing).
 
     def __init__(self, name: str, weight: float = 1.0, parameters: Optional[Dict[str, Any]] = None):
         super().__init__(name, weight, parameters)

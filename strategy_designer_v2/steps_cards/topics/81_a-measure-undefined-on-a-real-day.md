@@ -1,6 +1,6 @@
 # Topic 81: a measure undefined on a real day
 
-Status: decided 2026-12-21 (option A); being built  
+Status: closed (2026-12-21: built, branch `c1221-undefined-day`; record `runs/C1221_UNDEFINED_DAY_RUN.md`)  
 Where: the components' real-data check (`trading-bot/tests/component_harness.py`) and the components that divide by a day's activity  
 Opened: 2026-12-21, by the designer, from session C's harness fix (`runs/C1221_HARNESS_GAPS_RUN.md`, "found, not changed")
 
@@ -34,7 +34,11 @@ Recommended (the designer): **A**.
 | 2026-12-21 | option A: a measure undefined on a real day (0/0) gives no value; the bot holds that bar and counts it | the operator ("B, C, E recommendation") | one rule with topic 77 | B (a chosen value): a guess the strategy acts on |
 
 ## Status and next
-The operator's choice; session C builds it.
+Built (session C, 2026-12-21): a component whose measure is undefined because the activity it is measured against was
+zero gives no value and says so (`debug_info["reason"] = ZERO_ACTIVITY`, `strategy_base.py`); the real-data check
+allows a missing value only there (or where an input is missing) and counts it. The three components pass: 68 coin
+failures before, 0 after; the allowed bars equal the zero-activity days in the data on every coin. Components' rule 4
+(`components/card.md`) names the case.
 
 ## Links
 `runs/C1221_HARNESS_GAPS_RUN.md`; topic 77.

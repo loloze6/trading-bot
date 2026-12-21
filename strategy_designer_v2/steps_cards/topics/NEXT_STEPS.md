@@ -118,7 +118,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T71 | [Why the coin ranking was not used](71_why-the-coin-ranking-was-not-used.md) | parked 2026-12-08: remove, enhance or use the ranking; to reopen after the live start (the card); live since 2026-12-09 (`live_preparation/06_live.md`) |
 | T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | `../reasoning/`; built 2026-12-09, rebuilt 2026-12-13 and 2026-12-16 (facts → why → need → direction → check); open items in the card |
 | T78 | [A coin without a candle in the last hour of a period](78_a-coin-without-a-candle-in-the-last-hour.md) | parked 2026-12-20 (the operator: "to note and park") |
-| T81 | [A measure undefined on a real day](81_a-measure-undefined-on-a-real-day.md) | decided 2026-12-21: A (no value, as topic 77); session C builds it |
+| T81 | [A measure undefined on a real day](81_a-measure-undefined-on-a-real-day.md) | decided 2026-12-21: A (no value, as topic 77); built by session C (`c1221-undefined-day`), for the designer's merge |
 | T80 | [A record column added after a live session started](80_a-record-column-added-after-a-live-session.md) | decided 2026-12-21: A (replay with the session's own commit); the live session builds it |
 | T79 | [The final test when the coins run out](79_the-final-test-when-the-coins-run-out.md) | line A40 |
 | T82 | [The backtest's per-window files fill the repository](82_backtest-records-fill-the-repository.md) | step 4, "records stay small"; open (2026-12-18, the clean-up): 96 % of the tracked files; measure who reads what first |
