@@ -193,3 +193,71 @@ correlation of the two versions' days); and the same four metrics on the 32 days
 **My expectation: G2 by a small gap** (Sharpe within 0.3 of each other): 15 of 18 strategies shared at nearly equal
 weights, so the versions' days will be close to identical (correlation above 0.95); one of the 3 is hourly, and v24's
 hourly part was its best (section 3), which may be that strategy's doing or the 3 others'; I do not know which.
+
+## 5. The reading of v8 (2026-12-21, run 20:24 to 20:51 UTC; numbers: `a1221_fill_and_fresh_dates/compare.py`)
+v8 ran whole: 15 of 15 strategies, 25 coins, 110 days, 2026-09-01 to 2026-12-19. Its 15 charts are byte-identical to
+the same strategies' charts in v24's run (15 of 15), and its 9 shared with v27 to v27's (9 of 9): the engine gave the
+same strategy the same result in all three runs.
+
+**Warnings first.**
+1. **The gap is real arithmetic, its cause is three strategies.** v8 is v24 less 3 strategies at nearly the same
+   weights; the versions' days are almost the same series (correlation 0.983), so the error on the Sharpe gap is about
+   0.34, and the gap found (+0.69) is about 2 errors: the clearest difference of these readings, and still 110 days in
+   one falling stretch, decided by 3 strategies' results.
+2. **This is not the live bot.** The same strategies and weights as the live file, on the 25 research coins, without
+   the live sizing (size 0.9357, coin factors, the 40 % stop, the leverage cap) and on 19 of its 24 coins.
+3. **Not every day is fresh to every reading.** No rule that built v8 read a day after 2026-08-31, but 10 of its 15
+   strategies were run alone to 2026-11-17 before v8 was built. On the 32 days fresh to every reading (11-18 to 12-19)
+   the Sharpe has an error of about 3.4 on its own and the gap's error is about 2.8 (correlation 0.65 there): those days
+   can rank nothing. Their yearly return at a 20 % fall is negative for every version (a loss scaled up): not a ranking.
+4. The Sharpe of the 32 days is computed with no 60-day minimum (the forward record would say "too few days").
+
+**Which expected outcome happened: G1, v8 wins M1 to M4** (not my expectation, G2: the 3 strategies did not pay).
+
+| Every day (110) | Weights add to | Return | Sharpe | Worst fall | Yearly at a 20 % fall | Return at size 1 | Worst fall at size 1 | Above holding: return / Sharpe |
+|---|---|---|---|---|---|---|---|---|
+| **v8** | 1.9694 | +6.56 % | **2.46** | −2.56 % | **+183 %** | **+3.31 %** | **−1.31 %** | yes / yes |
+| v24 | 2.1372 | +4.96 % | 1.77 | −3.47 % | +101 % | +2.33 % | −1.63 % | yes / yes |
+| v27 | 0.9998 | +0.64 % | 0.86 | −0.85 % | +50 % | +0.64 % | −0.85 % | yes / yes |
+| Holding the 25 coins | | −17.89 % | −0.66 | −48.67 % | | | | |
+
+| The 32 days fresh to every reading | Return | Sharpe | Worst fall | Return at size 1 | Worst fall at size 1 | Above holding: return / Sharpe |
+|---|---|---|---|---|---|---|
+| v8 | −1.00 % | −5.21 | −1.46 % | −0.51 % | −0.74 % | yes / no |
+| v24 | −1.85 % | −6.02 | −2.43 % | −0.87 % | −1.14 % | yes / no |
+| v27 | −0.69 % | −6.70 | −0.70 % | −0.69 % | −0.70 % | yes / no |
+| Holding | −15.54 % | −2.39 | −24.58 % | | | |
+
+On those 32 days v8 still wins the four metrics against v24; all three versions lost a little while the coins lost
+15.5 %; their Sharpe is below holding's only because a small, steady loss has a worse Sharpe than a large, jagged one.
+
+**Where the gap comes from: v24's 3 strategies not in v8**, each at its v24 weight:
+
+| Strategy | Bar | Weight in v24 | Return | Sharpe | Worst fall |
+|---|---|---|---|---|---|
+| 122-02.d1_concentrated-fall-of-real-size | 1d | 0.1111 | −0.33 % | −0.82 | −0.80 % |
+| 103-02.g1.d1.b1_wide-day-lift-more-coins | 1d | 0.0909 | +0.11 % | 0.55 | −0.26 % |
+| 028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers | 1h | 0.0909 | −0.51 % | −1.46 | −1.33 % |
+| The three together | | 0.2929 | −0.73 % | −1.08 | −2.15 % |
+
+Two of the three lost; the hourly one most. So v24's strong hourly part (section 3) was not that strategy's doing: it
+came from the 3 hourly strategies v8 also holds.
+
+**v8 per bar size and by stretch:**
+
+| v8 part | Weight | Return | Sharpe | Worst fall |
+|---|---|---|---|---|
+| daily (11) | 1.4694 | +2.61 % | 1.51 | −1.97 % |
+| 4-hour (1) | 0.1000 | +0.60 % | 1.68 | −0.75 % |
+| hourly (3) | 0.4000 | +3.27 % | 3.95 | −0.54 % |
+
+To 11-25 (86 days): +7.29 %, Sharpe 3.11, worst fall −2.56 %. After 11-25 (24 days): −0.68 %, worst fall −1.05 %.
+
+**What it says, plainly.** On these 110 days the live portfolio's strategies did better than v24 and v27 on every
+metric: Sharpe 2.46 against 1.77 and 0.86, and, at the same size, more return (+3.31 % against +2.33 % and +0.64 %)
+for a fall between the two (−1.31 %; v27's −0.85 % is the shallowest). v24's 3 additions cost 0.73 %. All three
+versions earned while the coins fell 18 %, and all three lost a little in the last month. What it cannot tell: whether
+the 3 additions are weak strategies or had a bad stretch (3 strategies, 110 days); and how the live bot itself did,
+with its own coins and sizing (its live record, from 2026-12-09, is the place for that).
+
+Nothing here touched the live file.
