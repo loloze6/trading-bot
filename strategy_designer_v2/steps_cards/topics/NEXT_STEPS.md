@@ -30,7 +30,7 @@ their risk than any one alone.
 ## Now, in order (the designer, 2026-12-21; the operator decides)
 | Order | Line | Why |
 |---|---|---|
-| 1 | **A40: v27's final test on fresh dates** (the operator, 2026-12-21: "go for fresh dates test") | **DONE 2026-12-21: F2, the two cannot be told apart on 110 days** (v27 +0.64 %, Sharpe 0.86, fall −0.85 %; v24 +4.96 %, 1.77, −3.47 %; holding −17.89 %): the operator's choice, v8 live meanwhile |
+| 1 | **A40: v27's final test on fresh dates** (the operator, 2026-12-21: "go for fresh dates test") | **DONE 2026-12-21: F2, the two cannot be told apart on 110 days** (v27 +0.64 %, Sharpe 0.86, fall −0.85 %; v24 +4.96 %, 1.77, −3.47 %; holding −17.89 %). **v8 (live) added the same evening ("Ok to run v8"): the best of the three, +6.56 %, Sharpe 2.46, fall −2.56 %**; it wins the four metrics against v24, whose 3 added strategies lost 0.73 % together. v8 stays live |
 | 2 | **E31: the working branch to master** | **DONE** (2026-12-21, the operator: "E31 go"; master fast-forwarded to `15e3bdc3355`); the host's update by the live session, with the operator |
 | 3 | **E32: the data cards** (the operator, 2026-12-21: "Go, then we review together") | **RUNNING** (session D): one card per business information of the list; then the review with the operator |
 | 4 | **A41: two of the six stopped runs resumed** (the operator: "some - pick 2 research run session for 25usd each") | **DONE**: both finished, 0 real and paying; their claims tested and not supported (broad co-movement; funding against its own past) |
