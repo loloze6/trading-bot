@@ -31,8 +31,32 @@ c2-c5 (listed as a proposal), `trading-bot/` code.
 | (a2) cards the night's branches changed | orchestration: run_brief 7 + 5 missing, run_idea 6 + 4, select_next 6 + 3, loop 7 + 2, combine 17 + 3 (it still describes brief_order as the rules in force), portfolio_rule_judge 5 + 2, distinct_bets 6 + 2, components card 7 + 2, components INDEX 4 | 65 + 23 | `f1221_clean_up/picture_orchestration.md` |
 | (a2) | steps 01 6, 02 9, 03 7; common: data_available 5 (19 coins; 66 today), data_card 2, data/*.md 4, data_map 13, extra_series 10 (D1, D3, D4, D7 open: all fixed), run_coins 4, coins 6, README 9 | 75 | `f1221_clean_up/picture_steps_data.md` |
 | (a2) | live_preparation: README 18 (status rows and index), 06_live 14, 04_hosting 11, 02_bot_portfolio 11, 03_operations 10, 03_live_mode 7 (still "no real order"), 03_bot_parameters 7, 00_plan 3 (still "nothing trades"), 21 other cards 52 | 133 | `f1221_clean_up/picture_live.md` |
-| (a3) re-check of the cards corrected on 2026-12-18, against the code changed since | | (running) | |
+| (a3) re-check of the cards corrected on 2026-12-18, against the code changed since | information 8, data_use 8, common_record 5, 04_backtest 3, the change judge 3, forward_record 3, orchestration README 3, 14 others 1 or 2 | 44 + 13 | `f1221_clean_up/picture_recheck.md` |
 | proposed, not done | c2 (three judges: `reasoning/check`, `reasoning/judge`, `orchestration/portfolio_rule_judge`: the words), c3 (helper names: `conductor.py`, `analyse_portfolio.py`, `compare.py`, `catalogue.py`), c4 (record names: 12 `BUILD_<X>.md`, 6 without `_RUN`, 1 lower case), c5 (`topics/57_review/`'s 1,081 files of 22 records to `runs/`; `08_review/` to topic 44); CLAUDE.md's live sentence | | |
+
+## The commits (each its own kind, approvable apart)
+| Commit | Kind | What | Proof |
+|---|---|---|---|
+| `75731ca4ac3` | c1 | the need's tests beside the need; `observations` moved into facts | facts on v8, code before and after, today: 3 files byte-identical |
+| `bf76226ef05` | a | the documents of 2026-12-18 (conflicts in 3 files resolved) | words only |
+| `c7868b114bb` | b1 | the 12 replaced reasoning folders' code and cards removed; their records kept | the tests below |
+| `bae2481afdf` | b2 | common code only they read | the tests below |
+| `108b0939586` | b3 | `run_viewer/runs.html` untracked (its card's rule: committed on the run-visualizer branch only) | |
+| `fcfd7ad9fad` | e1 | topic 80 (the backtest's files: 1,788,777 of 1,856,920) | |
+| `33fdd83ad24` | a fix | the 2026-12-18 review's 10 errors | |
+| `9329f6bff5a` | record | this record, the reviewers' tables, the night's record carried over | |
+| `be5cdf400d0` | a2 | orchestration: run_brief, run_idea, select_next, loop, combine, portfolio_rule_judge, distinct_bets, components (61 sentences + Open lines) | words only |
+| `257e91a79f9` | a2 | live_preparation: 27 files, about 115 sentences | words only |
+| `0daa96a7d5e` | a2 | steps 01-03 and the data cards, coins, run_coins, common/README (about 70) | `data_available.md`'s two tables and capital words checked unchanged |
+| `97ed44ca072` | a3 | 19 cards of 2026-12-18 brought to today's code (about 55) | the tables code reads (direction.md, information card) checked unchanged |
+| `cd9f1337fa7` | a fix | the independent review's 8 errors (`f1221_clean_up/review_of_the_documentation.md`) | |
+**Tests** (`pytest -n 2`, the pinned venv): base `0463b190fbd` **685 passed** (685 collected; 27 min 56 s); after
+`97ed44ca072` **563 passed, 0 failed** (26 min 59 s) = 685 − 122 (the replaced folders' tests 120 + `test_portfolio_gap` 2;
+the need's 5 moved, kept). The edits after it are 10 words in 10 cards. **Commands**: `run_idea`, `loop`, `run_brief`
+`--help` (with `--python`), `select_next`, facts, why, need, direction, check, `judge_rule` `--help` (with the venv): all run.
+**Left on purpose:** sentences of cards a model call pastes (`backtest_record.md`, `idea_category.md`, the fold lists of
+`data_available.md`); CLAUDE.md and HOW_WE_DESIGN (the earlier proposal stays on `night20261218-clean-up`; its
+"nothing trades live yet" is wrong today: live since 2026-12-09, `06_live.md`).
 
 ## Found, not touched (faults in rules or code; for the designer and the operator)
 | # | What | Evidence |
@@ -55,5 +79,6 @@ c2-c5 (listed as a proposal), `trading-bot/` code.
 - 03:37 the cards' tests at the base (`pytest -n 2`, 27 min 56 s): **685 passed, 0 failed** (685 collected; the 2
   night-merge replays pass here). The designer expected 707 passed, 2 failed: a different count, not explained here.
 - 03:40 three read-only reviewers on the cards the night's branches changed (their tables in `f1221_clean_up/`).
+- 05:30 the review's 8 errors fixed; tests after: 563 passed, 0 failed; pushed.
 - 04:10 c1 re-proven on today's state: facts on v8 with the code before and after: `days.csv`, `facts.json`,
   `facts.md` byte-identical. The 7 commits carried over (3 files' conflicts resolved); pushed.
