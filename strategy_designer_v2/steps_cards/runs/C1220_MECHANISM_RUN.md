@@ -1,7 +1,41 @@
 # C1220: closing the data mechanism (branch `c1220-mechanism`)
 
 ## State
-2026-12-20 23:40 UTC: started. Branch `c1220-mechanism` from the working branch `ccr-6624e33e-aakrpv` (`3f5178604f8`).
+2026-12-21 00:40 UTC: done. Two commits on `c1220-mechanism` (from the working branch `3f5178604f8`): topic 77
+`03650fe41e0`, D6 `624d6879841`; each alone, each with its proof. Nothing running. For the designer's review, then his
+merge into the working branch; master is the operator's.
+
+## For the operator
+**What each rule does, in plain words**
+| Rule | Before | Now |
+|---|---|---|
+| **No value, never 0** (topic 77) | when a measure did not yet have the history it needs (a 90-day average with 20 days of data), it gave 0, and the strategy decided on that 0: a filter "below its average" was then always true | it gives **no value**: the strategy opens nothing new on that bar (it keeps its position, as during the warm-up), and the bar is counted in the run's record (`metrics.json`, "nan_forecast"). The warm-up now also waits for the history the regime filters need |
+| **A slower series on a faster bar** (D6) | a daily series (a day's volume) was refused on hourly or 4-hour bars | each value is read **from the moment it is published** (its time + the period it covers + its delay) and kept until the next one: on hourly bars, day D's volume from the hour closing at midnight to the end of the next day. Any period against any bar (a week on daily bars works the same) |
+
+**The wiring, in three lines**
+```
+a series' rows ──(published at stamp + period + delay)──▶ the bar grid: finer than the bar summed, coarser read from publication ──▶ the guard: no row before its bar's close
+   ──▶ the bar's columns ──▶ the components and their transforms (short of history: no value) ──▶ the regime filters and the strategy
+   ──▶ the forecast (no value: the bot holds and counts the bar) ──▶ the order
+```
+
+**The proof (counts)**
+| | Same files | Changed, and why |
+|---|---|---|
+| Topic 77 | v8's 15 strategies, 10 plans drawn at random, 3 of the 4 short cases: 28 of 29 | 1: night6 031-02.b1.b2.b2, whose old result was made on silent zeros (its filter fired on 90 of 120 days; now 3) |
+| D6 | every existing feed strategy (funding 1d and 1h, the other coins, lending, yields) and v8's 15: 20 of 20 | none; new: a daily count on hourly bars runs (refused before): 2,880 of 2,880 bars read the day ended by their close |
+| Suites | bot: 2,017 passed, 0 failed; cards: 674 passed, 5 failed: the same 5 fail on the base code (portfolio book 2, judge 1, part sizing 2: reference files of the live book), so none is from this work | |
+
+**The risk**
+- Topic 77 changes a result only where a measure read too short a history (measured: 1 config in 30, none in v8).
+  Live: a strategy that stops being ready after it was (e.g. a gap reset its history) now keeps its position instead
+  of closing it; the gap rules still close on a large gap.
+- D6 changes nothing that ran (those feeds were refused before). The four components of daily series still count
+  their period in bars, so they stay "daily bars only" (as step 1 and 2 read it) until they count in days: the next
+  step, not built.
+
+**The decision for the operator:** merge the two commits (each can be taken alone). Next, if wanted: the components
+of daily series counting in days, so the hourly strategies can use them.
 
 ## The need (re-read at each stage)
 **"Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -25,7 +59,7 @@ decides on a value it does not have, and never reads a value before it was publi
 2. D6: a daily series on hourly bars shows each value from its publication hour on, never before (a cut test); every
    existing feed's runs give the same files.
 
-## Topic 77: no value, never 0 (built 2026-12-21 00:00 to 00:45 UTC)
+## Topic 77: no value, never 0 (built 2026-12-20 23:15 to 2026-12-21 00:00 UTC)
 **Where the rule sits** (one rule: a value a decision reads that lacks its history, or has none, is no value):
 - `registry.apply_transform_pipeline`: a history op (identity, percentile, zscore, ratio_to_mean, ema, standardise) with
   fewer values than its minimum (`transform_min_periods`) gives NaN; an empty history too (before: 0.0, or the op on a
@@ -64,7 +98,7 @@ reason): `test_standardise_op.py` (3), `test_history_op_readiness.py` (4), `test
 (NaN-aware comparisons, the warm-up test renamed), `test_vol_target_transform.py`, `test_signed_power_op.py`. The rule's
 own tests: `tests/test_no_value_rule.py` (6).
 
-## D6: a series coarser than the bar (built 2026-12-21 00:00 to 01:10 UTC)
+## D6: a series coarser than the bar (built 2026-12-20 23:50 to 2026-12-21 00:05 UTC)
 **The declarations (already one per series, now with one meaning).** `FEED_WINDOW_SECONDS`: the period one row covers
 (a day for a daily count; 0 for a level read at an instant). `FEED_DELAY_SECONDS`: its publication delay. A row is
 published at **stamp + window + delay**. Written in `feed_registry.py` and `data/ADDING_A_FEED.md`.
@@ -103,3 +137,12 @@ hourly bars a daily value repeats on 24 bars, so `period` 7 would mean 7 hours o
 bars only" (their docstrings and `common/data_available.md`, which step 1 and 2 read), so no idea is written on them at
 1h or 4h until they count in the series' own rows (the `<feed>_stamp` design, `extra_series.md` 4b). A monthly series
 has no fixed number of seconds: none exists today; it would need its own declaration.
+
+## Reading: which expected outcome happened
+1. Topic 77: **as expected on the same files** (v8's 15, the 10 sampled, 0 files differ). **Not as written on the short
+   cases:** I expected their short bars to be held and counted; instead the warm-up now covers the regime filters'
+   history, so 0 bars were held in the 29 runs, and 3 of the 4 short cases were already full at the window's start
+   (since the veto fix of 2026-12-18). The fourth, night6 031-02.b1.b2.b2, changed: its old result came from silent
+   zeros. The "held and counted" path is proven by its tests (`test_no_value_rule.py`), not by a real run.
+2. D6: **as expected**: each value from its publication hour, never before (the cut and publication tests, 1h and 4h);
+   every existing feed's runs the same files.
