@@ -76,14 +76,45 @@ def call_components(args):
     return p.returncode, (out[-1:] or [""])[0]
 
 
-def components_due(args, why_stop):
+def last_components(run, root=ORCH):
+    """The run's last components line in loop.jsonl (None if the step was never called)."""
+    last = None
+    for t in turns(run, root):
+        if "components" in t:
+            last = t
+    return last
+
+
+def unanswered(line):
+    """A components call that did not answer: refused by the model service, or ended in an error (its line's outcome is
+    not "ok"). A call cut before its end writes no line: the earlier line, or the turns since, decide."""
+    return line is not None and line.get("outcome") != "ok"
+
+
+def components_due(args, why_stop, asked_here=False):
     """Call the components step now? When the run has open wishes, and either 10 turns have passed since its last call,
     or the loop would stop for no candidate left. Never twice without a turn between (a call that failed before
-    answering is not repeated in a row)."""
+    answering is not repeated in a row), but one rule (E35, the operator 2026-12-21: "no risk of loop hole"): when the
+    loop would stop for no candidate left and the last call did not answer (refused or an error), it is asked again
+    **once per call of the loop** (`asked_here`: this call of the loop already asked it); if that call does not answer
+    either, the loop stops naming the cause (`stop_for_components`)."""
     if not wishes.open_wishes([args.run], STEPS):
         return False
     n = turns_since_components(args.run, ORCH)
-    return n >= COMPONENTS_EVERY or (why_stop == "no candidate left" and n > 0)
+    if n >= COMPONENTS_EVERY or (why_stop == "no candidate left" and n > 0):
+        return True
+    return why_stop == "no candidate left" and n == 0 and unanswered(last_components(args.run, ORCH)) and not asked_here
+
+
+def stop_for_components(args, why_stop):
+    """The loop's stop line when it would stop for no candidate left while open wishes wait on a components call that
+    did not answer, and no call is due: the cause, never "no candidate left" (E35). None otherwise."""
+    if why_stop != "no candidate left" or not wishes.open_wishes([args.run], STEPS):
+        return None
+    last = last_components(args.run, ORCH)
+    if turns_since_components(args.run, ORCH) == 0 and unanswered(last):
+        return f"the components step did not answer ({last['outcome']}): {last['components'][:200]}"
+    return None
 
 
 def failed(run, root=ORCH):
@@ -296,6 +327,7 @@ def main():
             return
         if code:
             log_turn(args.run, {"idea": iid, "outcome": f"failed: {last[0][:300]}"})
+    asked_here = False                                  # E35: the components step asked again at most once per call
     while True:
         if not brief_discoveries(args):
             return
@@ -303,16 +335,19 @@ def main():
         cands = [r for r in ranking if r["status"] == "candidate"]
         used = spent(args.run)
         why = stop_reason(args.budget, used, cands)
-        if not (why or "").startswith("budget") and components_due(args, why):
+        if not (why or "").startswith("budget") and components_due(args, why, asked_here):
+            asked_here = True
             code, last = call_components(args)
             log_turn(args.run, {"components": last[:300], "outcome": "ok" if code == 0 else f"failed (exit {code})",
                                 "spent_before": used})
             print(f"{args.run}: components: {last[:200]}")
             if code == SERVICE_REFUSED:
-                log_turn(args.run, {"stop": f"{REFUSED} (the components step; resume the loop later)", "spent": used})
-                print(f"{args.run}: stopped: {REFUSED} (the components step)")
+                stop = f"{REFUSED} (the components step: {last[:200]}; resume the loop later)"
+                log_turn(args.run, {"stop": stop, "spent": used})
+                print(f"{args.run}: stopped: {stop}")
                 return
             continue
+        why = stop_for_components(args, why) or why     # E35: a components call that did not answer is the cause
         write_queue(args.run, ranking)
         if why:
             log_turn(args.run, {"stop": why, "spent": used})
