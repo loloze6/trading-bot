@@ -28,8 +28,8 @@ def test_a_feed_gap_is_counted_not_failed():
     cls = H.SC.FundingRateComponent
     counts = {}
     assert H.check_real_data(cls, {"period": 7}, data={"X": _bars()}, counts=counts) == []
-    n, missing, bad = counts["X"]
-    assert (n, bad) == (60 - 7 + 1, 0)
+    n, missing, idle, bad = counts["X"]
+    assert (n, idle, bad) == (60 - 7 + 1, 0, 0)
     assert missing == 4 + 7 - 1                                # the 4 empty days and the 6 bars whose 7 rows reach one
     # the rows a component reads are taken as its warm-up length (an upper bound): period 1 warms up on 2 rows
     req = cls(parameters={"period": 1}).get_required_periods()

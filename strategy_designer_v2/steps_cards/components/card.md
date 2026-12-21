@@ -54,7 +54,10 @@ bar, that a config can use as a forecast source or in a regime rule.** Five rule
    two ways of doing one job (two ways to centre a value) are one setting with one value per way (operator,
    2026-11-17; exercise 3: `centred` and `log` on `VolumeRatioComponent` became `form`).
 3. **Graded**: its value grows with what it measures (step 3 refuses an on/off forecast).
-4. **A value on every bar of real data once warm**; no value (NaN) only where the data itself is missing.
+4. **A value on every bar of real data once warm**; no value (NaN) only where the data itself is missing (topic 77),
+   or where the measure is undefined because the activity it is measured against was zero on that day: a share of a
+   day when nothing traded (0/0), the log change of an open interest that was zero (topic 81, the operator,
+   2026-12-21). The component then says why: `debug_info["reason"] = ZERO_ACTIVITY` (`strategy_base.py`).
 5. **No lookahead**: the value at bar t uses only rows up to t; its docstring carries the "why this can't leak" note.
 
 ## The three answers

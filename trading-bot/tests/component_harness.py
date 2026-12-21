@@ -31,7 +31,7 @@ import pandas as pd
 TBOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TBOT))
 
-from strategies.strategy_base import MarketRegime  # noqa: E402
+from strategies.strategy_base import MarketRegime, ZERO_ACTIVITY  # noqa: E402
 from strategies.strategy_engine import ConfigDrivenStrategyEngine  # noqa: E402
 from tools.validate_config import validate  # noqa: E402
 import strategies.strategy_components as SC  # noqa: E402
@@ -286,47 +286,55 @@ def feed_on_bars(name, coin, seconds, start="2020-01-01", end="2020-01-02"):
     return x.groupby("timestamp", as_index=False)[name].agg(FEED_AGG[name])
 
 
-def values_on(cls, params, d):
-    """The component's value on every bar of d once warm (each computed from the rows up to that bar)."""
+def values_on(cls, params, d, reasons=None):
+    """The component's value on every bar of d once warm (each computed from the rows up to that bar). `reasons`: a
+    list filled with the component's own reason on each of those bars (debug_info["reason"], None without one)."""
     c = cls(parameters=dict(params))
     req = c.get_required_periods()
     vals = []
     for t in range(max(req, 1) - 1, len(d)):
         c.update(d.iloc[: t + 1])
         vals.append(float(c.raw_value()) if c.is_ready() else float("nan"))
+        if reasons is not None:
+            reasons.append((getattr(c, "debug_info", None) or {}).get("reason"))
     return np.array(vals)
 
 
 def real_data_bars(cls, params, data=None):
-    """{coin: (bars once warm, bars with an input missing, bars without a value whose inputs are all there)}.
+    """{coin: (bars once warm, bars with an input missing, bars undefined for zero activity, bars without a value
+    otherwise)}.
 
     An input missing (2026-12-21, topic 77's rule): a feed stored in a file that the component reads (its
     consumes_feeds, the other coins' family apart: real_data starts it where another coin always has a close) is empty
     on one of the rows the component reads at the bar, the last get_required_periods() rows. Since topic 77 a measure
     whose input is missing gives no value, so such a bar may have none; it is counted, never a failure. Every other bar
-    once warm must have a finite value."""
+    once warm must have a finite value, except (topic 81, the operator 2026-12-21) a bar where the component says its
+    measure is undefined because the activity it is measured against was zero (debug_info["reason"] ZERO_ACTIVITY: a
+    share of a day when nothing traded); also counted, never a failure."""
     feeds = [f for f in getattr(cls, "consumes_feeds", ()) if f != "other_coins"]
     data = real_data(feeds=getattr(cls, "consumes_feeds", ())) if data is None else data
     req = max(cls(parameters=dict(params)).get_required_periods(), 1)
     out = {}
     for coin, d in data.items():
-        v = values_on(cls, params, d)
+        why = []
+        v = values_on(cls, params, d, reasons=why)
         cols = [f for f in feeds if f in d.columns]
         if cols:
             gap = d[cols].isna().any(axis=1).astype(int).rolling(req, min_periods=1).max().to_numpy()[req - 1:] > 0
         else:
             gap = np.zeros(len(v), dtype=bool)
-        out[coin] = (len(v), int(gap.sum()), int((~np.isfinite(v) & ~gap).sum()))
+        idle = ~np.isfinite(v) & ~gap & np.array([r == ZERO_ACTIVITY for r in why], dtype=bool)
+        out[coin] = (len(v), int(gap.sum()), int(idle.sum()), int((~np.isfinite(v) & ~gap & ~idle).sum()))
     return out
 
 
 def check_real_data(cls, params, data=None, counts=None):
     """Once warm, a finite value on every bar where every input the component reads has a value (real_data_bars).
-    `counts`: a dict filled with {coin: (bars, input missing, without a value)} for the caller to report."""
+    `counts`: a dict filled with {coin: (bars, input missing, zero activity, without a value)} for the caller."""
     out = []
-    for coin, (n, missing, bad) in real_data_bars(cls, params, data).items():
+    for coin, (n, missing, idle, bad) in real_data_bars(cls, params, data).items():
         if counts is not None:
-            counts[coin] = (n, missing, bad)
+            counts[coin] = (n, missing, idle, bad)
         if bad:
             out.append(f"real data {params}: {coin}: {bad} of {n} bars without a finite value once warm, every input "
                        f"there ({missing} other bars with an input missing)")
@@ -419,8 +427,9 @@ def main():
             counts = {}
             fails += check_real_data(cls, p, counts=counts)
             n, missing = sum(c[0] for c in counts.values()), sum(c[1] for c in counts.values())
+            idle = sum(c[2] for c in counts.values())
             print(f"real data {p}: {n} bars checked on {len(counts)} coins, {missing} with an input missing "
-                  f"(no value allowed there: topic 77)")
+                  f"(topic 77), {idle} undefined for zero activity (topic 81): no value allowed there")
     if args.old_source:
         old_text = args.old_source.read_text(encoding="utf-8")
         old = load_class_from_source(old_text, spec.CLASS)
