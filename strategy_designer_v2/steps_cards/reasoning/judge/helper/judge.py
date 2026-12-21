@@ -11,7 +11,8 @@ return at the accepted fall on all years and on the judge part (from 2022, or th
 
 Why this cannot leak: it reads finished records and daily closes; a modifier's scale of day d uses data known at day
 d-1's close (`modifiers.py`, each function's note; `test_judge.py`); add and remove change weights for the whole
-history, as the portfolio's rule 5 gives them (the judge part is read unchanged, never used to choose).
+history, as the version's own weight rule gives them (rule 5 or equal risk contribution, `weights`; the judge part is
+read unchanged, never used to choose).
 """
 import argparse, json, sys, time
 from pathlib import Path
@@ -39,6 +40,14 @@ def rule5(cells, keys):
     import combine as cb
     boxes = cb.boxes_of(cells[cells.key.isin(set(keys))])
     return cb.rule5({k: boxes[k] for k in keys if k in boxes})[0]
+
+
+def weights(cells, keys, rows, version):
+    """The weights of the strategies `keys` by the weight rule of the version they come from (2026-12-21: rule 5 for
+    brief-order versions such as v8 and v24, equal risk contribution for "distinct_bets" versions such as v27;
+    `update.parts_of`, `update.weigh`: no copy of a rule here)."""
+    import update as up
+    return up.weigh(up.parts_of(version), keys, rows, cells)
 
 
 def row_helps(row, base):
@@ -171,11 +180,13 @@ def judge(change):
             res["candidate_coins"] = join_candidate(B, cand)
             cells = up.cells(B.rows, keys + [cand])
             new_keys = keys + [cand]
-        check = rule5(cells, keys)
-        res["rule5_check"] = {"gives_the_files_weights": bool(set(check) == set(w0) and all(abs(check[k] - w0[k]) < 1e-3 for k in w0))}
-        w_new = rule5(cells, new_keys)
+        version = B.file["research_version"]
+        check = weights(cells, keys, B.rows, version)
+        res["weights_check"] = {"rule": up.parts_of(version)["weights"], "version": version,
+                                "gives_the_files_weights": bool(set(check) == set(w0) and all(abs(check[k] - w0[k]) < 1e-3 for k in w0))}
+        w_new = weights(cells, new_keys, B.rows, version)
         if kind == "add" and cand not in w_new:
-            res["candidate_note"] = "the candidate has no box (rule 1): rule 5 gives it no weight"
+            res["candidate_note"] = "the candidate has no box (rule 1): the version's weight rule gives it no weight"
     else:
         raise SystemExit(f"unknown kind: {kind}")
     res["band"] = {"setting": (change.get("modifier") or {}).get("setting"), "settings": settings, "rule": rule}

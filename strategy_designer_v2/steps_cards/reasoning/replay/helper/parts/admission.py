@@ -160,14 +160,16 @@ class constants:
             setattr(cb, k, v)
 
 
-def select(keys, rows, cells, related=None):
+def select(keys, rows, cells, related=None, parts=None):
     """update.select (rules 2, 4, 5 on the common records), or combine.choose with another rule 4 test (`related`),
-    fed the same way. Returns (weights, left out)."""
+    fed the same way, by the rules of the version replayed (`parts`, update.parts_of; 2026-12-21: never a rule of its
+    own). Returns (weights, left out)."""
     if related is None:
-        _, w, _, _, log = up.select(keys, rows, c=cells)
+        _, w, _, _, log = up.select(keys, rows, c=cells, parts=parts)
         return w, log
     c = cells[cells.key.isin(set(keys))]
-    w, _, _, log = cb.choose([rows[k] for k in keys], c[c.regime.notna()], related=related)
+    w, _, _, log = cb.choose([rows[k] for k in keys], c[c.regime.notna()], related=related, parts=parts,
+                             alone=up.alone_on(rows))
     return w, log
 
 
@@ -408,10 +410,11 @@ def related_today(rows, pairs):
 # ---- one setting ---------------------------------------------------------------------------------------------------
 def decide(spec, setting, keys, rows, cells, cache):
     """The portfolio the rules give at `setting` from the inputs `keys`: (weights, why each input is out, facts)."""
+    parts = up.parts_of(live_weights(spec)[1])        # the rules of the version replayed
     out, facts = {}, {}
     if not setting or set(setting) <= set(THRESHOLDS):
         with constants(**(setting or {})):
-            w, log = select(keys, rows, cells)
+            w, log = select(keys, rows, cells, parts=parts)
         return w, log, facts
     if "step6_on" in setting:
         a, b = setting["step6_on"]
@@ -426,7 +429,7 @@ def decide(spec, setting, keys, rows, cells, cache):
         out = {k: f"its return in up windows before {setting['before']} {v['return']} under holding's {v['holding']}"
                for k, v in res.items() if v is not None and v["passed"] is False}
     elif setting.get("added_bar") == "box_peers_gain":
-        today, _ = select(keys, rows, cells)
+        today, _ = select(keys, rows, cells, parts=parts)
         res = box_peers_bar(keys, cells, list(today), rows, setting["before"], cache)
         facts["added_bar"] = res
         facts["peers_pool"] = sorted(today)
@@ -449,13 +452,13 @@ def decide(spec, setting, keys, rows, cells, cache):
         days, fl = cache.setdefault(("falls", setting["falls"], tuple(setting["falls_on"])),
                                     fall_days(spec, setting["falls"], setting["falls_on"]))
         pairs, today_pairs = [], []
-        w, log = select(keys, rows, cells, related_on_days(rows, days, pairs))
-        select(keys, rows, cells, related_today(rows, today_pairs))      # today's rule 4, its pairs' numbers shown
+        w, log = select(keys, rows, cells, related_on_days(rows, days, pairs), parts=parts)
+        select(keys, rows, cells, related_today(rows, today_pairs), parts=parts)      # today's rule 4, its pairs' numbers shown
         facts.update({"falls": fl, "fall_days": len(days), "pairs_tested": pairs, "pairs_tested_today": today_pairs})
         return w, log, facts
     else:
         raise SystemExit(f"admission: unknown setting {setting}")
-    w, log = select([k for k in keys if k not in out], rows, cells)
+    w, log = select([k for k in keys if k not in out], rows, cells, parts=parts)
     return w, [f"{why}: {k}" for k, why in out.items()] + log, facts
 
 
@@ -474,7 +477,7 @@ def replay(spec, settings):
     keys, inputs = None, "held only"
     if built and all(k in rows and up.has_common_record(rows[k]) for k in built):
         cells = up.cells(rows, built)
-        w, _ = select(built, rows, cells)
+        w, _ = select(built, rows, cells, parts=up.parts_of(version))
         check["built_from"] = {"version": version, "candidates": len(built), "today_reproduced": same(w, live),
                                "differences": differences(w, live)}
         if same(w, live) or spec.get("inputs") == "built from":

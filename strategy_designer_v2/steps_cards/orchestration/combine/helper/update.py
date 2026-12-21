@@ -93,8 +93,9 @@ def record_sha256(r):
 
 def candidates(books, parts=None):
     """Step 10's list: the paying books with a common record, by key; with the admission "paying_or_calmar_only", also
-    the confirmed books whose step 6 failed on the Calmar alone (combine.calmar_only)."""
-    wide = (parts or {}).get("admit") == "paying_or_calmar_only"
+    the confirmed books whose step 6 failed on the Calmar alone (combine.calmar_only). `parts`: a set's parts (default:
+    the rules in force, IN_FORCE: a tool building a new portfolio reads them, never a rule of its own; 2026-12-21)."""
+    wide = (parts or PARTS[IN_FORCE]).get("admit") == "paying_or_calmar_only"
     return sorted(r["key"] for r in books if (r.get("kind") == "paying" or (wide and cb.calmar_only(r))) and has_common_record(r))
 
 
@@ -315,6 +316,25 @@ def write_index_line(name, line):
     cb.write_atomic(idx, "\n".join(lines) + "\n")
 
 
+def parts_of(version):
+    """The rule parts a version was built by (2026-12-21: a tool that replays or re-weights a given version reads its
+    rules, never a rule of its own): its portfolio.json's `rule_set`, else the set whose text its `rules` are; a version
+    with no such text was built by brief order and rule 5 (every version before 2026-12-20)."""
+    p = json.loads((PORTFOLIOS / version / "portfolio.json").read_text())
+    name = p.get("rule_set") or next((n for n, r in RULE_SETS.items() if p.get("rules") == r), "brief_order")
+    return PARTS[name]
+
+
+def weigh(parts, keys, rows, cells):
+    """The weights of the strategies `keys` by a set's weight rule: rule 5 (1 / the strategies in its most crowded box,
+    from rule 1's rows `cells`; a strategy with no box gets none) or equal risk contribution (their common records).
+    The one place a tool re-weights a set of strategies (the judge's add and remove, the replays)."""
+    if parts["weights"] == "erc":
+        return cb.erc_weights(list(keys), alone_on(rows))
+    boxes = cb.boxes_of(cells[cells.key.isin(set(keys))])
+    return cb.rule5({k: boxes[k] for k in keys if k in boxes})[0]
+
+
 def alone_on(rows, records=COMMON):
     """Each book's daily return on its own, on a record (rule 6 on it alone): what equal risk contribution reads."""
     return lambda keys: pd.concat({k: cb.portfolio({k: 1.0}, rows, records)[0] for k in keys}, axis=1)
@@ -323,7 +343,9 @@ def alone_on(rows, records=COMMON):
 def select(keys, rows, data=bx.DATA, c=None, parts=None):
     """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
     boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more.
-    `parts`: the rules' parts (PARTS; default today's)."""
+    `parts`: the rules' parts (PARTS; default the rules in force, IN_FORCE; a tool replaying a given version passes
+    that version's, `parts_of`)."""
+    parts = parts or PARTS[IN_FORCE]
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
