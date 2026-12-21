@@ -2,7 +2,8 @@
 
 (Shared definition for stage 2, `02_bot_portfolio.md`; written 2026-12-03 with the operator. It describes the
 research's own portfolio arithmetic, `strategy_designer_v2/steps_cards/orchestration/combine/card.md`, rules 5 and 6,
-in the words the operator used; it changes no rule. It could move to `steps_cards/common/` on the operator's go.)
+in the words the operator used (rule 5 as in the set "brief_order"; since 2026-12-20 the set in force is "distinct_bets":
+Open, below); it changes no rule. It could move to `steps_cards/common/` on the operator's go.)
 
 ## Business objective, one question
 **When one account trades several strategies on several coins, how much of the money does each strategy trade on
@@ -78,7 +79,7 @@ smaller than 20 % of its part (the band, `risk/risk_manager.py`). 077-01 invests
 change is 10 %: no trade. To know it holds 60 %, it cannot ask the exchange: the exchange says "bought 40 USD of BTC",
 the three strategies together. The same for its holding period ("hold 18 bars since my bet started") and its sizing.
 So, for each strategy on each coin, the bot keeps the accounts its backtest keeps: its part, what it holds, its last
-bet and for how long, run by the backtest's own code (the `live-kraken-futures` branch keeps exactly this for its one
+bet and for how long, run by the backtest's own code (the `live-kraken-futures` branch kept exactly this for its one
 strategy: its "local book").
 
 ## Several coins
@@ -91,6 +92,10 @@ The operator's remark: with 3 strategies in agitated rising long and a fourth tr
 fourth 1/4 in every box, including the five where it is alone; three quarters of the coin's money then stay unused
 there. A weight per box (1/4 in agitated rising long, 1 elsewhere) would use it. A research question (lookahead,
 topic 53 option D, measured as a new version); the bot follows whatever weights the research fixes.
+
+**Open (found 2026-12-21):** since 2026-12-20 the research's set of rules in force, "distinct_bets", sets rule 5's weight
+by equal risk contribution (`combine.erc_weights`; `orchestration/combine/card.md`, "The rules, by version"), not by
+the fullest box this card describes; the remark above is not ruled as such.
 
 ## What this card does not do
 It does not set the weights (the research does) nor the coins or the account (stage 3).

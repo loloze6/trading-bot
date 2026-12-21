@@ -48,6 +48,9 @@ only). The exchange steps come from Kraken's instruments list at the run's start
 P1 must hold exactly. P2 and P3: the differences allowed are the rounding to the exchange's steps and the fees netted
 per coin; their tolerance is written before the run (in the build's proof file).
 
+**Open (found 2026-12-21):** the code passes P2 at **half** a step, not one (`live/proof/portfolio_proof.py`: the largest
+gap at most 0.5 of a step); its own docstring still says one step.
+
 ## The test's coins and windows (measured from the research's records, 2026-12-03)
 Every strategy trades every coin, and a start refuses an instance whose data or warm-up is missing (B.1, B.3). So
 the test uses coins and windows where **all 15 v8 strategies** have a research record (the research's own data and

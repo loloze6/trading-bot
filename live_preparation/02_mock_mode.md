@@ -2,7 +2,7 @@
 
 (Stage 2, `02_bot_portfolio.md`; the second rung of `02_modes.md`; agreed with the operator 2026-12-03. Words:
 `02_slice.md`, `02_warm_up.md`, `02_target_per_coin.md`, `02_execution.md`. Stage 5 (`05_mock_paper_trading.md`)
-uses it on the last month.)
+used it on the unseen months, 2026-09-01 to 2026-12-07.)
 
 ## Business objective, one question
 **Does the bot, fed by the exchange's own candles through the function live will use, decide and trade on a past
@@ -44,6 +44,9 @@ rehearsal's period, found 2026-12-18; `06_live.md`); nothing is rounded on fetch
 | P1 | each instance decides as the backtest: the backtest engine replays the session's recorded candles (from the same warm-up start, same cut-off), its per-bar record compared with the instance's `record.csv` | byte-identical, every instance |
 | P2 | the account holds the targets | every coin within one step, every hour |
 | P3 | the account earns rule 6 on the same records (each record x its weight x the coin's multiplier), the measured rounding to whole units subtracted (each coin's gap between target and position x the hour's price move, from the recorded candles; the operator, 2026-12-08) | the residual: the tolerance given to the proof (stage 5: 0.01 % a day, 0.5 point in total; `02_build.md`'s 0.05 % a day was set at 10,000 USD) |
+
+**Open (found 2026-12-21):** the code passes P2 at **half** a step, not one (`live/proof/portfolio_proof.py`: the
+largest gap at most 0.5 of a step; `05_mock_paper_trading.md` says half a step).
 
 ## The first test
 The test portfolio of the backtest mode (`trading-bot/portfolios/v8_12coins/`: v8's 15 strategies on 12 coins), over

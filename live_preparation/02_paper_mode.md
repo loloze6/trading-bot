@@ -35,13 +35,14 @@ account's actual position. That the account reaches its targets is proven in `ba
 A failed cycle (the exchange down) is logged; the next hour fetches everything since the last candle fed, so no bar is
 skipped (its decision comes late; only the current target makes an order).
 
-**At a stop (Ctrl+C):** the records close; the closing orders computed and recorded, not sent.
+**At a stop (Ctrl+C, or `SIGTERM` from the service):** the records close; the closing orders computed and recorded, not
+sent.
 
 ## The key
 Reading the account needs a Kraken Futures API key with **read-only** permission, in the environment variables
 `KRAKEN_FUTURES_API_KEY` and `KRAKEN_FUTURES_API_SECRET` on the machine that runs the bot (as the live branch), never in
-git. Without them, `paper` refuses to start. There is none in this session: `paper` is tested here on a simulated
-clock with a fake Kraken; its first real run is stage 4's.
+git. Without them, `paper` refuses to start. There was none in the session that built it (2026-12-03): `paper` was tested on a simulated
+clock with a fake Kraken; its first real run was stage 4's, on the host from 2026-12-06 (`04_hosting.md`).
 
 ## The proof of a paper run (`live/proof/portfolio_proof.py RUN_DIR paper`)
 | Check | Pass |

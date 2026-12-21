@@ -39,16 +39,16 @@ same bar, and does the bot refuse to trade when one cannot be?**
 **Why this cannot leak:** only completed candles are fetched (the bar forming at launch is not in the history: the
 warm-up of a 1h instance launched at 14:20 ends with the 13:00 bar); warm-up bars never trade.
 
-**Example (v8 on its 25 coins, today):** one instance is refused: the daily strategy 011-01 (turbulent weekend fall
+**Example (v8 on its 25 coins, 2026-12-03; `v8_24coins`, `06_live.md`'s file, has no TAO):** one instance is refused: the daily strategy 011-01 (turbulent weekend fall
 rebound) on TAO needs 962 days; Kraken's TAO perpetual has 889. The run does not start; stage 3 leaves TAO out, or
 waits until about mid-February 2027.
 
 ## Today, for comparison
 | Where | Warm-up | Not ready |
 |---|---|---|
-| The backtest | 2 × `required_bars` before each window | the run stops (`core/backtester.py:367`) |
+| The backtest | 2 × `required_bars` before each window | the run stops (`core/backtester.py`, `warmup_not_ready`) |
 | The research | the same, through the backtest | a coin's window is left out before running when the history does not cover the warm-up (`common/data_use.md`, section 3) |
-| The live branch (one instance) | 2 × `required_bars`, checked on a copy | refuses to start |
+| The live branch (one instance; removed 2026-12-04) | 2 × `required_bars`, checked on a copy | refuses to start |
 | **The portfolio (this card)** | 2 × `required_bars` per instance, from one history per coin, checked on a copy | **refuses to start**, listing every instance |
 
 ## Parked

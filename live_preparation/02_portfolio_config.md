@@ -6,7 +6,7 @@
 **What does the operator give the bot at launch so that it trades a research portfolio (several strategies, several
 coins, fixed weights) with no portfolio written in the code?**
 
-## Today
+## Today (2026-12-03; this path, `run_live`, removed 2026-12-04)
 The live branch (`live-kraken-futures`) runs one strategy on one coin: `python main.py run_live --run NAME --strategy
 PATH --symbol BTCUSD`; it copies the strategy config into `live_runs/<NAME>/` and writes its settings in
 `live_runs/<NAME>/live_config.json`.
@@ -46,6 +46,7 @@ portfolios/<name>/
 | `strategies[].config` | the strategy's config, path from `portfolio.json`'s folder: **the research's strategy config, unchanged** (the file the backtest reads, `AdvancedStrategy(config_path)`) | each strategy on each coin, built as in the backtest | the strategy cannot decide as in its backtest |
 | `strategies[].bar` | the strategy's bar size: `1h`, `4h` or `1d` (not in a strategy config: in the research it is the plan's `data-bar`, the backtest's `interval_seconds`) | the bars built for that strategy | the strategy would decide on bars it was not tested on |
 | `strategies[].weight` | the strategy's fixed part of each coin's slice (research rule 5, `02_slice.md`) | the target per coin (B.4) | no way to add the strategies into one position per coin |
+| `size`, `stop_fall`, `max_leverage`, `coin_scaling` (added in stage 3) | the size, the safety stop, the cap, coin scaling (`03_size.md`, `03_safety_stop.md`, topic 70, `03_coin_scaling.md`) | `live/portfolio.py` | size 1, no safety stop, no cap, no coin scaling |
 
 | Command argument | For | Without it |
 |---|---|---|
@@ -72,11 +73,12 @@ portfolios/<name>/
 
 ## Refused at start (before any order, the message names the cause)
 - a config that does not load (`AdvancedStrategy` refuses it), or that needs an aux feed (not supported live yet;
-  since 2026-12-18 on branch `night20261218-market-raw`, awaiting the operator's go: the other coins of the
+  since 2026-12-20 on master (branch `night20261218-market-raw`, the operator's go): the other coins of the
   portfolio's list are accepted, `02_market_data.md`, "The other coins of the portfolio"; any other feed is still
   refused);
 - a `bar` other than `1h`, `4h`, `1d`; a `weight` not above 0; a coin twice; a strategy twice;
 - a coin with no Kraken Futures perpetual;
+- a `size` not above 0, a `stop_fall` not between 0 and 1, a `max_leverage` not above 0, a `coin_scaling` block not valid;
 - a pair whose warm-up the history does not cover, or not ready after it (B.3).
 
 ## From a research portfolio to this folder

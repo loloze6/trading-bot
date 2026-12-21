@@ -6,7 +6,7 @@
 Status: **done 2026-12-08.** Specified and built (the operator's six decisions, "approve all six"); rehearsed in a design
 session (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`); **the rehearsal counts as stage 5: no mock
 on the host, no paper day; next, stage 6** (the operator, "Go for all", 2026-12-08). P3 subtracts the measured rounding
-(the operator, 2026-12-08; built on branch `p3-rounding`, merging the operator's go).
+(the operator, 2026-12-08; built on branch `p3-rounding`, on master since: `portfolio_proof.rounding`).
 
 ## Business objective, one question
 **Before real money: how would the bot, exactly as it will trade (the final portfolio, the account's money, its stop
@@ -115,7 +115,10 @@ It reads only the run folder and writes `report.md` there (its test: every other
 | Per strategy | its contribution: weight x the coin's multiplier x the record's daily return / the number of coins, summed; the gap to the account's sum shown | `contribution.md`, `03_coin_scaling.md` |
 | Orders, cap, stop | leverage every hour (mean, highest); the hours the cap acted and its smallest factor; the stop: tripped or not, the worst hourly fall against 40 % | `leverage.md`, `03_safety_stop.md` |
 | Day by day | the account's value at each day's end, its return, holding's, the records' | |
-Stage 6 reuses it on the live run (fills from `fills.csv`); its daily comparison with this run is stage 6's to specify.
+Stage 6 reuses it on the live run (fills from `fills.csv`); its daily comparison with this run is stage 6's (specified:
+L6 and L9, `06_live.md`).
+**Open (found 2026-12-21):** in `live`, `fills.csv`'s fee is empty (Kraken's reply to an order carries none,
+`06_live.md`), so the report has no fee to read for a live run (Kraken's fills or account log would give it).
 
 ## The rehearsal (design session, 2026-12-08)
 The launch sheet's commands exactly (98 days, 2026-09-01 to 2026-12-07; 538 USD; one worker), in a cloud container
@@ -135,7 +138,8 @@ The launch sheet's commands exactly (98 days, 2026-09-01 to 2026-12-07; 538 USD;
 between target and position x the hour's price move, from the recorded candles) and checks what is left, the residual,
 against a tight daily tolerance: one rule for any account size. On the rehearsal the residual is at most 0.0043 % a
 day and +0.017 point in total (the raw difference 0.093 % and −0.13 point); the tolerance 0.01 % a day. Built on
-branch `p3-rounding` (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`, "P3 with the rounding").
+branch `p3-rounding` (`strategy_designer_v2/steps_cards/runs/STAGE5_MOCK_BUILD_RUN.md`, "P3 with the rounding"), on
+master since.
 
 ## What this stage does not do
 It does not judge the strategies (the final test did); it does not choose a coin, a size or a limit (stage 3 and the

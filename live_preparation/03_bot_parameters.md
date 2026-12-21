@@ -1,7 +1,7 @@
 # Stage 3: the mechanisms that let the bot be set
 
-Status: **mechanisms agreed with the operator, specified one at a time** (started 2026-12-03). Branch
-`live-prep-bot-parameters`. Nothing in `trading-bot/` changes before the operator's go on each card (CLAUDE.md,
+Status: **mechanisms agreed with the operator, specified one at a time** (started 2026-12-03); **built, and merged into
+master 2026-12-04** (Decisions). Branch `live-prep-bot-parameters`. Nothing in `trading-bot/` changes before the operator's go on each card (CLAUDE.md,
 "Shared code needs the operator's go").
 
 **Scope (the operator, 2026-12-03): this stage builds mechanisms, not values.** As in stage 2, which coins, how much
@@ -24,6 +24,7 @@ let it send real orders?**
 | # | Mechanism | In plain words | Card | Status |
 |---|---|---|---|---|
 | 1 | **Size** | one number that multiplies every position: 1 as in the research, 0.5 half, 2 double | `03_size.md` | built 2026-12-04 |
+| 1b | **Coin scaling** | each coin's money at a set daily volatility, then one correlation factor; a switch back to the size alone | `03_coin_scaling.md` | built 2026-12-07 |
 | 2 | **Safety stop** | if the account falls X % below its highest value, the bot closes everything and stops; only the operator restarts it | `03_safety_stop.md` | built 2026-12-04 |
 | 2b | **Cap on leverage** (topic 70) | `max_leverage` in `portfolio.json`: the open positions' total value kept at most that many times the account, every coin scaled alike (`cap.csv` when it acts); absent: no cap | topic 70 (`strategy_designer_v2/steps_cards/topics/70_structuring-leverage.md`) | built 2026-12-07 |
 | 3 | **`live` mode** | the bot sends its orders to Kraken: the trading key, an order refused or partly filled, a switch at launch against sending by mistake | `03_live_mode.md` | built 2026-12-04; trading real money since 2026-12-09 (`06_live.md`) |
@@ -33,18 +34,18 @@ let it send real orders?**
 |---|---|---|---|
 | `backtest` | yes | yes, with size and stop | nothing |
 | `mock` | yes (Kraken's public candles, no key) | yes | nothing; stage 5's comparison month is its own work (`05_mock_paper_trading.md`) |
-| `paper` | yes, built and tested offline (no real run yet) | yes | the read-only key and the host (stage 4) |
-| `live` | yes (built 2026-12-04) | yes | the trading key and the host (stage 4); the values chosen (coins, money, size, stop); stages 4 and 5 passed (`00_plan.md`) |
+| `paper` | yes, built and tested offline; real runs on the host from 2026-12-06 (`04_hosting.md`) | yes | nothing (stage 4 done 2026-12-08) |
+| `live` | yes (built 2026-12-04) | yes | nothing: the trading key, the host, the values and stages 4 and 5 were in place before live, 2026-12-09 (`06_live.md`) |
 
 ## Operational cases
 What the bot does in each case while it runs (a stop, a crash, a control, a change of setting or of portfolio):
-`03_operations.md` (agreed and built 2026-12-04, except what comes with `live` mode and hosting).
+`03_operations.md` (agreed and built 2026-12-04; case 12 came with `live` mode, case 3's restart and alert with hosting, stage 4).
 
 ## Clean-up (proposed 2026-12-03; done 2026-12-04 on the operator's go "Go for all")
 The audit of stage 2's work against the card standard. Fixed already (documentation only): stale statuses in
 `02_bot_portfolio.md` ("nothing is built", `paper` in a simulated account, B.9 "in progress"), `00_plan.md`'s stage 2
 and 3 lines, `02_modes.md` (where `live` is built), the missing decisions section of `02_slice.md`.
-Done (both rows); `live_check` kept (moved to `live/kraken.py`, the read-only connectivity check, useful for the host); `build_book` moved from `runner.py` to `live/instance.py`, unchanged; the sizing test checks `instance.py`. Proof: `cleanup_proof/` (below, "Clean-up proof").
+Done (both rows); `live_check` kept (moved to `live/kraken.py`, the read-only connectivity check, useful for the host); `build_book` moved from `runner.py` to `live/instance.py`, unchanged; the sizing test checks `instance.py`. Proof: below, "Clean-up proof" (no folder `cleanup_proof/` is in the repository).
 | # | What | Why | Risk |
 |---|---|---|---|
 | 1 | **Remove the one-strategy live path** (the live branch's, 2026-11-18): commands `run_live` and `live_check` in `main.py`, `live/runner.py`, `live/proof/replay_session.py`, `tests/test_live_session_parity.py` (and the sizing test's check of `runner.py`, moved to `portfolio.py`), the three old run folders `live_runs/first_paper`, `high_rsi_trend_paper`, `uptrend_momentum_paper` | two live paths for one job: `run_portfolio` runs one strategy on one coin as well (a `portfolio.json` with one of each), with the same warm-up, records and proof; git keeps the old one | the bot's tests change (the old path's go away); the proof: the remaining suites pass, and the portfolio's Tests 1 and 2 are unchanged |

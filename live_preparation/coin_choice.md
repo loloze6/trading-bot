@@ -1,10 +1,11 @@
 # Coin choice: which coins the live bot trades, and what the portfolio earns on them at the real account
 
 Status: built 2026-12-07 (`strategy_designer_v2/steps_cards/runs/COIN_CHOICE_REPLAY_RUN.md`: the build, its proofs and
-its first replay); the cut is the operator's decision.  
+its first replay); the cut is the operator's decision. The live coins were decided without the ranking (the 24 tested
+coins, `v8_24coins`, F4 done 2026-12-09; topic 71, "Why the coin ranking was not used", parked).  
 Where: this card; its helper and files in `coin_choice/`. Unnumbered: it is not a stage of `00_plan.md`'s order but
 the input of stage 3 (the bot's parameters: which coins, at which size), and can be run again for any portfolio
-version (topic 69; next steps F4, F11).  
+version (topic 69; next steps F4, F11, both done and removed from `topics/NEXT_STEPS.md` on 2026-12-09).  
 Sources: topic 69 (`../strategy_designer_v2/steps_cards/topics/69_choosing-the-coins.md`: the words, the filters,
 the ranking's formula, the decisions), `../strategy_designer_v2/steps_cards/common/sizing.md` (the multipliers, topic
 66), `common/data_use.md` section 3 (the usable windows).
