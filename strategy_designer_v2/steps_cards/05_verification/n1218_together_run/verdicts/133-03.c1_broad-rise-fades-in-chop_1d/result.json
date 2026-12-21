@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-direction 5-day unusual move (return minus drift)",
+    "value": -0.00021141028632018385,
+    "statistic": {
+      "name": "t of the mean, cases clustered by day",
+      "value": -0.03546375246574794
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above-median size minus below-median size",
+    "value": 0.008355529092008863,
+    "passed": true
+  },
+  "counts": {
+    "distinct days carrying cases": 402,
+    "cases": 845
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.035 (below 1), 402 cases (30 needed).",
+  "reading": "Situation computed from closes inside each window (own close vs 3 bars earlier; other coins' share up = up / coins with both closes), active bars whose 3-day values cannot be computed in-window left out of the agreement; cases are short bets (forecast rise of >= 2 points on the short side) taken first per 5-bar grid cell with a full in-window 5-bar return, drift = coin's mean 5-bar return on the window grids, t clusters cases by UTC day, check excludes cases at the median size, and the plan's 'fewer than 30 distinct days' rule is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 2174,
+    "in_regime": 2174,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.035 (below 1), 402 cases (30 needed)",
+    "t_in_idea_direction": -0.03546375246574794,
+    "cases": 402
+  }
+}

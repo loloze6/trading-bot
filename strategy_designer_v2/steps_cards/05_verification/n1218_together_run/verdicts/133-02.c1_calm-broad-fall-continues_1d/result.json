@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed 5-bar unusual move (return minus coin drift)",
+    "value": 0.001216978927231753,
+    "statistic": {
+      "name": "t clustered by day",
+      "value": 0.18333826131990794
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "larger |forecast| half minus smaller half, mean short-signed unusual move",
+    "value": 0.012395708510624829,
+    "passed": true
+  },
+  "counts": {
+    "cases": 813,
+    "distinct days": 191
+  },
+  "decided_by": "The t lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.183 (below 1), 813 cases (30 needed).",
+  "reading": "Situation bars are those where the coin's 3-bar close return (within the window) is below 0 and the share of other coins closing below their close 3 bars earlier exceeds 0.5 (recorded broad_fall_share raw value where present, else recomputed from other_close columns over coins with both closes), with active bars whose situation cannot be computed (first 3 rows of a window) left out of the agreement; cases are grid bars (positions 0,5,10,... of each window) with forecast < 0 and a close 5 bars later in the same window, the drift is the coin's mean 5-bar return over the same grid on all its windows, the day-clustered t sums deviations per UTC day with a G/(G-1) correction, the |forecast| split puts cases above the median in the larger half and the rest in the smaller half, and the plan's 'fewer than 30 cases or 20 days' rule is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 4268,
+    "in_regime": 4268,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.183 (below 1), 813 cases (30 needed)",
+    "t_in_idea_direction": 0.18333826131990794,
+    "cases": 813
+  }
+}

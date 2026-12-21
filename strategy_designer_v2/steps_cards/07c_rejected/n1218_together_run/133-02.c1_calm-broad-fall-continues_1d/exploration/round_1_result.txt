@@ -1,0 +1,96 @@
+## unusual move (long-signed) by situation
+        agit         sit   h       n     mean%         t
+0       calm  fall_broad   1   774.0 -0.221458 -1.317319
+1       calm  fall_broad   3   252.0 -1.239291 -2.416837
+2       calm  fall_broad   5   145.0 -2.549528 -2.938697
+3       calm  fall_broad  10    75.0 -6.196040 -4.228609
+4       calm   fall_lone   1   250.0 -0.043921 -0.142829
+5       calm   fall_lone   3    81.0 -0.502086 -0.612819
+6       calm   fall_lone   5    44.0  0.644435  0.497816
+7       calm   fall_lone  10    21.0  5.205854  1.928599
+8       calm  rise_broad   1   702.0 -0.375510 -2.198533
+9       calm  rise_broad   3   224.0  0.382784  0.837916
+10      calm  rise_broad   5   134.0 -1.337185 -1.799510
+11      calm  rise_broad  10    58.0 -1.711033 -1.044709
+12      calm   rise_lone   1   253.0 -0.223186 -0.695625
+13      calm   rise_lone   3    93.0 -1.914770 -2.435010
+14      calm   rise_lone   5    58.0  0.625881  0.466284
+15      calm   rise_lone  10    30.0  0.211025  0.083369
+16  agitated  fall_broad   1   597.0  0.340248  1.067362
+17  agitated  fall_broad   3   192.0  0.569745  0.692914
+18  agitated  fall_broad   5   112.0 -1.153342 -0.964130
+19  agitated  fall_broad  10    57.0 -0.162140 -0.070269
+20  agitated   fall_lone   1   191.0  0.313263  0.649691
+21  agitated   fall_lone   3    68.0  1.374675  1.006744
+22  agitated   fall_lone   5    40.0  2.029258  0.775051
+23  agitated   fall_lone  10    27.0  2.300009  0.673531
+24  agitated  rise_broad   1   689.0 -0.019676 -0.095026
+25  agitated  rise_broad   3   219.0  0.227740  0.350358
+26  agitated  rise_broad   5   131.0  1.838794  1.683499
+27  agitated  rise_broad  10    53.0  4.455475  2.068735
+28  agitated   rise_lone   1   191.0  0.409548  0.716992
+29  agitated   rise_lone   3    73.0  1.261901  0.891914
+30  agitated   rise_lone   5    40.0 -0.154131 -0.064975
+31  agitated   rise_lone  10    15.0 -2.234158 -0.289989
+32       all  fall_broad   1  1628.0  0.040981  0.260496
+33       all  fall_broad   3   525.0 -0.606236 -1.430404
+34       all  fall_broad   5   311.0 -2.129043 -3.243785
+35       all  fall_broad  10   153.0 -3.826447 -3.164500
+36       all   fall_lone   1   557.0  0.195051  0.779997
+37       all   fall_lone   3   191.0  0.545384  0.683932
+38       all   fall_lone   5   106.0  2.137068  1.483251
+39       all   fall_lone  10    61.0  5.043281  2.172843
+... (48 rows, first 40 shown)
+
+## calm falls by share, 5d
+             count      mean
+bin                         
+(0.0, 0.25]      4  0.011373
+(0.25, 0.5]     27 -0.006190
+(0.5, 0.75]     20  0.005556
+(0.75, 0.9]     10 -0.007467
+(0.9, 1.0]     115 -0.032463
+
+## calm broad fall 5d by coin
+         count      mean
+coin                    
+BCHUSD      30 -0.014659
+DOGEUSD     10  0.010357
+LTCUSD      48 -0.034019
+TRXUSD       8  0.003676
+XMRUSD      49 -0.035860
+
+## calm broad fall 5d by year
+      count      mean
+year                 
+2018     44 -0.041199
+2019     40 -0.043797
+2020     23 -0.022166
+2021     38  0.009938
+
+## calm broad fall 5d by trend
+         count      mean
+trend                   
+choppy      41 -0.005491
+falling     79 -0.035764
+rising      25 -0.025853
+
+## 5d unusual by rel3 quintile x agit
+        count                   mean                    
+agit agitated calm unknown  agitated      calm   unknown
+q                                                       
+0          80   65      25 -0.008078 -0.009480  0.051052
+1          61   75      33  0.007976 -0.015680 -0.010311
+2          50   88      32  0.007543 -0.008524 -0.059031
+3          60   82      27  0.030604 -0.027006 -0.026559
+4          72   71      27 -0.002591 -0.001201  0.038578
+
+## 5d unusual by market 3d return quintile x agit
+        count                   mean                    
+agit agitated calm unknown  agitated      calm   unknown
+mq                                                      
+0          67   76      27  0.003847 -0.029443  0.024717
+1          58   78      33 -0.007638 -0.007293 -0.064087
+2          60   84      26 -0.001527 -0.006696  0.020048
+3          55   85      29  0.025509 -0.009842  0.022464
+4          83   58      29  0.008928 -0.010976 -0.012194

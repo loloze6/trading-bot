@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed 5-bar excess return over the coin's drift, short side",
+    "value": -0.00018885436800240453,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -0.031666813044163696
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2; at least 30 independent case-days"
+  },
+  "supporting_check": {
+    "name": "larger-|forecast| half minus smaller half, mean signed excess (Welch t 0.999)",
+    "value": 0.008611464911609176,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 401,
+    "cases": 845
+  },
+  "decided_by": "The main t lies between -2 and 2 (or cannot be computed): the inconclusive rule. No effect (common/verdicts.md): t in the idea's direction -0.032 (below 1), 401 cases (30 needed).",
+  "reading": "Bets are short-side forecast moves of >= 2 points from the least-short level since the last bet (reset at flat or side change), first bet per 5-bar grid cell from each window's first row, cases without 5 bars left in the window dropped; the t clusters deviations by UTC day; the supporting split puts |forecast| above the median in the larger half and at or below it in the smaller, passing when the difference is above 0; in the situation check the others-up share uses the recorded broad_share raw value where present, else the other coins' closes, and active bars lacking 3 bars of history are left out.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 2174,
+    "in_regime": 2174,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.032 (below 1), 401 cases (30 needed)",
+    "t_in_idea_direction": -0.031666813044163696,
+    "cases": 401
+  }
+}
