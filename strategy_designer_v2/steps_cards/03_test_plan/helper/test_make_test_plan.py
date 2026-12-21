@@ -40,7 +40,8 @@ def test_the_holding_period_is_the_plan_s_horizon():
 
 
 def test_the_prompt_has_no_placeholder_left():
-    assert "{{" not in (HERE / "system_prompt.md").read_text()
+    """The prompt sent: its {{DATA_PROVIDED}} is rendered from common/data_available.md (2026-12-21)."""
+    assert "{{" not in m.system_prompt()
 
 
 def test_the_brief_side_is_enforced_by_code_on_every_component():

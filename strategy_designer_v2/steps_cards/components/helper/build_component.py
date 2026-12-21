@@ -27,7 +27,7 @@ REPO = STEPS.parents[1]
 TBOT = REPO / "trading-bot"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
-from lib import call, write_atomic, CATALOGUE, utc_now, common_text, data_version  # noqa: E402  (shared helpers, common/lib.py)
+from lib import call, write_atomic, CATALOGUE, utc_now, common_text, data_version, with_common  # noqa: E402  (shared helpers, common/lib.py)
 import idea_category as IC  # noqa: E402  (the components' classing, common/idea_category.md)
 import wishes as W  # noqa: E402
 
@@ -132,7 +132,7 @@ def system_prompt():
     base = class_source(BASE_FILE.read_text(encoding="utf-8"), "SubStrategyComponent")
     example = class_source(COMPONENTS_FILE.read_text(encoding="utf-8"), EXAMPLE)
     spec = (SPECS / f"{EXAMPLE}.py").read_text(encoding="utf-8")
-    return ((HERE / "system_prompt.md").read_text(encoding="utf-8")
+    return (with_common((HERE / "system_prompt.md").read_text(encoding="utf-8"))   # the data a strategy reads, derived
             + f"\n\n[COMPONENT CATALOGUE]\n{CATALOGUE.read_text(encoding="utf-8")}"
             + f"\n[THE BASE CLASS]\n{base}"
             + f"\n[A WORKED EXAMPLE: A CLASS]\n{example}"

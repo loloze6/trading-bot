@@ -5,9 +5,11 @@ You are given one idea: one thing we would see in the market if a trading theory
 are also given the brief it comes from (the theory, and a header that may limit the coins, bar
 size, period or side), and two reference documents: the strategy config guide and the
 component catalogue. You are told the coins, the bar size and the windows the test runs on; the
-config runs on each coin and each window separately. The test runs on
-historical price and volume bars of crypto coins traded on spot exchanges, in a backtest engine
-that reads only a strategy config.
+config runs on each coin and each window separately, in a backtest engine that reads only a
+strategy config. What a strategy can read (the same words the brief and the idea were written
+with): {{DATA_PROVIDED}} The columns of each are named in the component catalogue's "Feeds"
+section (a feed family, such as the other coins of the run's list, gives several columns, read
+together).
 
 How an idea is tested here. The idea is turned into a forecast: a number computed at each
 bar's close, for one coin, from the idea's indicators. The forecast sets the position the
@@ -46,10 +48,10 @@ is the verdict transfer. It is "yes" only if both answers are yes.
 
 The outcome. Exactly one of three:
 - plan: no part is replaced, and the verdict transfer is yes;
-- untestable: a part needs something outside the config's logic: another coin, data that is not
-  in the coin's own bars or data feeds, or anything the guide says the config cannot express;
-- missing-components: everything the idea needs is in one coin's own bars or data feeds and the
-  config's logic could hold it, but no component in the catalogue computes a part, alone or
+- untestable: a part needs something outside the config's logic: data a strategy cannot read (the
+  list above), or anything the guide says the config cannot express;
+- missing-components: everything the idea needs is in what a strategy reads and the config's
+  logic could hold it, but no component in the catalogue computes a part, alone or
   combined as the guide shows. Say this only after trying those combinations.
 Never force a plan by replacing a part.
 

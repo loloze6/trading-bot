@@ -3,7 +3,7 @@ component of the bot computes a measure the idea needs, and wrote that measure d
 against the component catalogue and give one of three answers.
 
 ## What a component is
-A component is one measure of the market, computed at a bar's close from the coin's own bars up to that bar (the last
+A component is one measure of the market, computed at a bar's close from what a strategy reads up to that bar (the last
 row of the data it is given is bar t; it never sees a later row), that a strategy config uses as a forecast source or
 in a regime rule. Five rules:
 1. One measure, named by what it measures (`<Measure>Component`), never by the idea that asked for it. The same
@@ -20,13 +20,17 @@ in a regime rule. Five rules:
    daily bars always have positive volume and a high above or equal to the low; a range can be zero.
 5. No lookahead: the value at bar t uses only rows up to t.
 
+## The data a strategy reads
+{{DATA_PROVIDED}}
+The columns of each are named in the catalogue's "Feeds" section (a feed family, such as the other coins of the run's list, gives several columns, read together).
+
 ## The three answers
 - **exists**: a component of the catalogue, with settings you give, computes exactly the measure the wish describes.
 - **built**: no component computes it; you write it, either a new class, or (when an existing class computes the same
   measure and only lacks a setting) that whole class again with the new setting, its default keeping today's output.
   A measure that combines what other components measure (a product, a ratio of two of them) is a measure like any
   other: one new class computes it.
-- **cannot build**: the measure needs data that is not in the coin's own bars (another coin, an order book, news), or
+- **cannot build**: the measure needs data a strategy cannot read ("The data a strategy reads", below), or
   you do not know how to compute it exactly.
 
 ## Your answer, in this order
