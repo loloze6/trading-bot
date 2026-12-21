@@ -25,7 +25,7 @@ before it is adopted** (1 to 4 below), the first a contradiction in the card's o
    found after stage 4 adds a check to stage 1 "and a new version starts again from there". That is v27's story again, now
    allowed by the card. No wording can forbid it (a fault never seen before can always appear). What can be done: ask stage 5's
    question about the *file* before the choice: **the bot loads the version and warms up on every live coin, right after stage 2**
-   (no result read, about half an hour). It would have caught 022-04 without anyone thinking of the check. And say in rule 2
+   (no result read; 24 minutes measured for v27 without 022-04). It would have caught 022-04 without anyone thinking of the check. And say in rule 2
    that this restart exists, instead of promising that it does not.
 2. **Stage 4's "1 in 10" is not a measure.** The bar is the worst 10 % of the version's own past, then checked on that same past:
    10 % by construction. That past was also used to choose its strategies. On the walk-forward record (each period played by a portfolio
@@ -65,7 +65,11 @@ before it is adopted** (1 to 4 below), the first a contradiction in the card's o
 | Stage 3 on 19 coins | +65.4 % against +43.8 %; from 2022 +39.2 % against +23.9 % | the same | would be BETTER, with 60 holes left in v27 |
 | Stage 4, edge gone caught at 110 days | v8 46 %, v27 50 % | 49 %, 52 % | the same (blocks of 10 days against 20) |
 | Stage 4, sound versions rejected | 10 % (17 to 18 % from 2022) | **19 % (22 to 24 %)** | point 2 |
-| Stage 5, 3 GB | proposed, not measured | **being measured** on 24 coins (36 strategies); from 2 coins, about 1.4 GB for the bot | |
+| Stage 5, 3 GB | proposed, not measured | the bot **1.46 GB** at its highest (36 strategies x 24 coins, 864 instances, the repository's hourly files as candles, a cloud container); warm-up 24 min on one core; the 00:00 cycle 17 s without Kraken's own delay | |
+
+**On the 3 GB:** reasonable. The bot's 1.46 GB and v8's nightly check (0.92 GB, stage 5's rehearsal) make about 2.4 GB of the
+host's 4 GB. **Not measured:** the nightly check with v27 on 24 coins, the two at the same time, and anything on the host itself; the rehearsal
+gives them. On 2 coins the check answered 74 of 74 records identical (four cycles, spot prices).
 
 ## Recommendation
 **Adopt the path after corrections 1 to 4**, points 5 to 8 written in the card at the same time; then apply it to the next version.
