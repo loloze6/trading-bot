@@ -1,4 +1,4 @@
-133-01_high-funding-precedes-decline_1d: missing-components: The idea needs the day's funding against its own 90-day mean. That is in the coin's `funding_rate` feed and fits [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
+133-01_high-funding-precedes-decline_1d: plan (fit: exact) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-02_low-funding-precedes-rise_1d: missing-components: The `funding_rate` feed holds everything the idea needs, and a graded forecast could hold the gap. But `standardise` must come [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-03_sustained-long-carry-precedes-decline_1d: plan (fit: exact) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-04_sustained-short-carry-precedes-rise_1d: plan (fit: exact) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]

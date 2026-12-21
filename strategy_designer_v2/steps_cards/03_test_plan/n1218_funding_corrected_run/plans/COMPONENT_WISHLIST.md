@@ -2,9 +2,6 @@
 
 One block per idea that needs components the catalogue does not have.
 
-## 133-01_high-funding-precedes-decline_1d
-- Component: FundingRateDeviationComponent: the last `period` bars' mean of `funding_rate` (default 1) minus its mean over the prior `base_period` bars (90, bar t excluded), in basis points, optionally divided by the base window's standard deviation (a z-score form); signed, 0 at the usual level, growing as the day's funding rises above its 90-day mean, with `negate` for the contrarian reading | measures: comparison
-
 ## 133-02_low-funding-precedes-rise_1d
 - Component: FundingDeviationFromMean: last day's funding minus the mean of the prior 90 days' funding, from the `funding_rate` feed, in basis points (sign flipped so it is positive and grows as funding falls further below its usual level), 0 at the usual level | measures: comparison
 
