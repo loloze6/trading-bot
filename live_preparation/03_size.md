@@ -1,8 +1,7 @@
 # The size: one number that multiplies every position
 
 (Mechanism 1 of stage 3, `03_bot_parameters.md`. Words: `02_slice.md`, `02_target_per_coin.md`.)
-Status: **built** (2026-12-04, the operator's go "Yes go, build the size"); its proof below. On the working branch;
-merging into master stays the operator's go.
+Status: **built** (2026-12-04, the operator's go "Yes go, build the size"); its proof below. Merged into master 2026-12-04 (`03_bot_parameters.md`, Decisions).
 
 ## Business objective, one question
 **How does the operator trade the research's portfolio bigger or smaller than the research did, with every strategy
@@ -39,7 +38,7 @@ by multiplying all its positions by one number (v8: × 3.15). The size is that n
 
 ## What it does not do
 - It does not check that Kraken accepts the positions. At size 1 v8 uses at most 70 % of the account (measured,
-  `03_bot_parameters.md`); above about 1.4, the positions can exceed the account and need Kraken's margin. An order
+  `03_bot_parameters.md`, without coin scaling; `v8_24coins`, `06_live.md`'s file, has coin scaling on and the cap at 3); above about 1.4, the positions can exceed the account and need Kraken's margin. An order
   Kraken refuses (for margin or anything else) is handled in `live` mode (mechanism 3).
 - It does not choose the size by itself: since 2026-12-07 the size is **computed**, see below.
 

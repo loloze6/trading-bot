@@ -3,7 +3,8 @@
 Status: designed with the operator, approved 2026-12-15; built 2026-12-16 night; **its metric replaced 2026-12-16 by
 the rule below (the operator's review of the night, points 6 and 10: "find a !standard! way so that the reasoning
 steps are generating the best metrics")**, unit-tested on the night's data (section 7). It replaces the need of
-`../room/` (kept until the clean-up list). The step before is the why (`../why/card.md`); the step after is the how.
+the earlier `../room/`. The step before is the why (`../why/card.md`); the step after is the direction (`../direction/card.md`), which reads
+`need.json`.
 
 ## 1. Objective
 **What does the portfolio lack so that the cause the why found weighs less?** One metric that shows the cause is
@@ -25,7 +26,7 @@ coin group), the checks, the why's explanation kept beside (`explained by`).
    (the falls that set the size: the five deepest of the explore half, the why's rule 8). Its target: that loss
    smaller, an absolute reduction.
 2. **Levels 2 and 3 explain, they are not the metric.** The exposure, the share kept and the gap say why the loss
-   happens; they are kept beside, for the how. Why: a proxy can move while the loss does not (the night of 2026-12-16:
+   happens; they are kept beside, for the direction. Why: a proxy can move while the loss does not (the night of 2026-12-16:
    the finds held a little less before market falls, the gap said "reduces", and they lost up to 14.6 % in a fall).
 3. **Every split adds up** to the metric (by kind of part, by fall, by strategy); nothing filtered.
 4. **Checked as the why:** each half, on its own five deepest falls.
@@ -39,7 +40,7 @@ choose it. **The validation is not a step control** (the operator, 2026-12-16): 
 
 ## 6. Logic
 `helper/need.py`: `build` (reads the why's `the loss in the worst falls`), `markdown`, `run`. Tests:
-`../how/helper/test_need_how_box_theme.py`, `../direction/helper/test_direction.py`.
+`helper/test_need.py` (5), `../direction/helper/test_direction.py` (4).
 
 ## 7. First run and unit test (2026-12-16, v8, the night's records)
 **The need:** the side loses **73.0 points** over the 194 days of v8's five deepest falls of 2016-2021 (signals -45.5,
@@ -52,8 +53,8 @@ added to v8 on 2016-2021, `runs/reasoning_e2e/d1_*.jsonl`):
 | new, at least 0 (holding nothing counts) | 10 | 8 (80 %) | 11 of 127 (9 %) | 6.3 | yes |
 | **old (the night's gap):** above 0 | 133 | 19 (14 %) | 0 of 4 | 0.8 | **no** |
 **The night's finds:** 133-01.e1 -22.1, 133-02.e1 -10.4, 133-02.e2.e1 -22.1, 133-02.e2.e2 -31.2 points in the worst
-falls: the new metric says none reduces the cause (the judge: none helps); the old gap said all four did (+0.008 to
+falls: the new metric says none reduces the cause (the change judge, `../judge/`: none helps); the old gap said all four did (+0.008 to
 +0.019).
-**Limits:** the known cases' effect is the judge with the portfolio's weights (the marginal addition, the review's
+**Limits:** the known cases' effect is the change judge with the portfolio's weights (the marginal addition, the review's
 point 7, is a later step); the window's judge is partly set by the same falls (its size); only 7 strategies on the
 "reduces" side.

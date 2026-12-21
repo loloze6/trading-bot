@@ -3,7 +3,7 @@
 (Step 9 of `common/data_use.md`, build plan part 4; built from `unseen_test --coins`, the closest existing mechanism.)
 
 ## Business objective, one question
-**What does a candidate do on every portfolio coin, over every research window, so that every candidate is measured
+**What does a candidate do on every coin of the common records, over every research window, so that every candidate is measured
 on the same data and the portfolio is built from records that compare?**
 
 Why (`common/data_use.md`, 1.2 and 4): each run finds and checks its strategies on its own 12 coins; a portfolio built
@@ -13,7 +13,8 @@ the same 25 coins and the same windows. It records; it decides nothing (steps 10
 ## Input
 - One candidate's plan: `03_test_plan/<run>/plans/<id>.md` (and its config beside it), and its in-sample
   `05_verification/<run>/verdicts/<id>/measure.py` (step 5's criterion, applied again unchanged).
-- The coins: `common/coins.py`, `portfolio_group()` (25 coins; the final group left out).
+- The coins: `common/coins.py`, `common_record_coins()` (25 coins, `RECORDED`; the final group left out). The
+  portfolio group (`portfolio_group()`) is 35 coins since 2026-12-18; the 10 that joined wait for `coins.md`, Open 3.
 - The windows: `04_backtest/windows/research_2016.json` (32 windows of 4 months, 2016 onward).
 - The usable windows: `common/data_use.md`, section 3 (`coins.left_out`): one count, made before the engine runs, the
   same as step 4's.
@@ -24,7 +25,7 @@ The candidate's common record, its step 5 and step 6, and its result file and in
 interface: the portfolio's builders read these paths and fields.
 
 ## What a common record is
-**The candidate's plan, config unchanged, run by the bot's backtest on every portfolio coin over the research windows,
+**The candidate's plan, config unchanged, run by the bot's backtest on every coin of the common records over the research windows,
 a coin in a window only when the window is usable for it (`common/data_use.md`, section 3: after the coin's first 90
 days, its history covering the warm-up the wrapper loads for the plan, no hole of more than a day); then step 5's
 measure on it (the plan's
@@ -64,12 +65,16 @@ orchestration/common_record/
   <name>_run/<id>.json         one candidate's result
 The steps' files, in the run's usual folders, under common/:
   04_backtest/<name>_run/common/backtests/<id>/        run.md, config.json, <SYMBOL>/wK/, <SYMBOL>/windows/,
+                                                       periods.zip (since 2026-12-20),
                                                        chart_bars.csv.gz, chart_trades.csv.gz (committed names)
   05_verification/<name>_run/common/verdicts/<id>/     result.json, verdict.md, measure.py, size.json
   06_profitability/<name>_run/common/checks/<id>/      result.json, check.md
 ```
 As in every record, the windows' large files (`wK/*.gz`) stay local; the chart files are committed (a candidate is
-worth a chart), so the record is read on any machine (`orchestration/combine/helper/boxes.py`, `coin_days`).
+worth a chart), so the record is read on any machine (`orchestration/combine/helper/boxes.py`, `coin_days`). Since
+2026-12-20 a new record's per-period files (`wK/` manifest, metrics, forecast distribution; `windows/` engine log,
+protocol summary, trade diagnostics) are packed in `<id>/periods.zip` (committed, lossless; `common/record_files.py`,
+read loose or packed) once its windows ran. On 2026-12-21 no record is packed yet.
 
 ## Who calls it, and when
 - **`run_idea`**, right after a strategy becomes a candidate (step 5 confirmed and step 6 profitable enough, read
@@ -77,7 +82,7 @@ worth a chart), so the record is read on any machine (`orchestration/combine/hel
   `"version": 2` (the loop's data-use mode). Any other run is unchanged. Journal line `common_record`; the row's field
   `common_record` (in `table.json`, not a column of `table.md`).
 - **The operator, for the existing candidates:** `--register --shard i/n`, every `paying` book of
-  `orchestration/ideas_similarities_check/register/books.json` (120 on 2026-11-26). **Its plan and `measure.py`**
+  `orchestration/ideas_similarities_check/register/books.json` (148 on 2026-12-18). **Its plan and `measure.py`**
   (designer, 2026-11-27): each found by the plan id in the book's own run first; else in the one other run whose
   plan's config equals the book's record config (`04_backtest/<run>/backtests/<id>/config.json`); none or several:
   refused, the message naming them, and the shard goes on; several matches whose plan and `measure.py` are
@@ -96,7 +101,8 @@ python3 orchestration/common_record/helper/common_record.py --register --keys-fi
 - A step whose output exists is not called again (step 4's: `run.md` and one window run); a book whose result exists
   is not run again. So a stopped shard is resumed by calling it again.
 - Step 4 is step 4's own code (`04_backtest/helper/run_backtest.py`: `protocol` and `run_part`, unchanged), called
-  once per coin on its usable windows, as many coins at once as the machine has cores.
+  once per coin on its usable windows, as many coins at once as the machine has cores. Each call carries the record's
+  whole coin list (those left out included), for a strategy that reads the other coins (`common/run_coins.md`).
 - `backtest(plan, python, dest, windows, coin_list, usable=...)` is also step 12's runner (`combine/helper/final_test.py`,
   on the final coins) and the forward record's: its name and arguments are fixed.
 - Shards run at the same time on one machine: each index (step 4's, 5's, 6's, this function's) is written under a lock
@@ -105,7 +111,7 @@ python3 orchestration/common_record/helper/common_record.py --register --keys-fi
 ## Why this cannot leak
 No rule changes how a bar is read: each window is its own `run_backtest` call with its own dates, warm-up and holdout
 guard, as in step 4. The 90-day rule reads each coin's first day only. **The final group's coins are never read:** the
-coins come from `portfolio_group()`, which leaves them out, and the helper's code never names them (a test says so).
+coins come from `common_record_coins()`, which leaves them out, and the helper's code never names them (a test says so).
 
 ## The AI
 None: code only; step 5 is called with `--measure`, so no model call. Cost: 0 USD; engine time only (see the build
@@ -143,8 +149,12 @@ same files as before on a fixed plan. Status: see `runs/BUILD_A4_COMMON.md`.
   starts later gets "the dates were not fetched" in the windows before it (recorded, not dropped).
 - **The candidate of A2** (confirmed, failing step 6 on Calmar alone) is not called by `run_idea`: A2 is not agreed.
   For A2's test (`runs/A2_TEST_RUN.md`, 2026-11-29) their records are made by hand with `--keys-file` (a list of
-  register keys of any kind); a record of a book that is not `paying` is in no portfolio version (`update.py` reads
-  the paying books only).
+  register keys of any kind). Since 2026-12-20 the rules in force (`distinct_bets`, `update.py` `candidates`) also admit
+  a Calmar-only book (step 5 confirmed, step 6 failed on its Calmar alone) that has a common record; any other book
+  that is not `paying` is in no portfolio version.
+- **Open (found 2026-12-21, not decided): a Calmar-only book of a new run never gets a common record.** `run_idea` calls
+  step 9 for confirmed and profitable-enough books only (`run_idea.py`, step 9's call), while the rules in force admit
+  Calmar-only books that have one; the night's 3 were made by hand with `--keys-file` (`ed27b447f89`).
 
 ## What this function does not do
 It does not choose candidates, change a plan, build or judge a portfolio, or read the final coins.

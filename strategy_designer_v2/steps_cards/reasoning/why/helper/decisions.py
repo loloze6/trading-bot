@@ -27,7 +27,7 @@ STEP = HERE.parent
 REASONING = STEP.parent
 STEPS = REASONING.parent
 ROOT = STEPS.parents[1]
-for _p in (STEPS / "common", REASONING / "comparison" / "helper", REASONING / "room" / "helper",
+for _p in (STEPS / "common", REASONING / "comparison" / "helper",
            STEPS / "orchestration" / "common_record" / "helper", STEPS / "04_backtest" / "helper",
            ROOT / "live_preparation" / "coin_choice" / "helper"):
     if str(_p) not in sys.path:
@@ -128,7 +128,7 @@ def frame(portfolio, root=RECORDS, start=EXPLORE_START, end=EXPLORE_END, allow_m
     x = pd.concat(rows, ignore_index=True)
     comps = [c for c in x.columns if c.startswith("c:")]
     x[comps] = x[comps].fillna(0.0)                              # another strategy's components: 0
-    ix = R.index[R.index.get_level_values("coin").str[:-3].isin(coins)]            # the sizing's coin-days (room.observations)
+    ix = R.index[R.index.get_level_values("coin").str[:-3].isin(coins)]            # the sizing's coin-days (facts.observations)
     n_day = pd.Series(1, index=ix).groupby(level="day").size()
     x["scale"] = x.weight * x.coin.map(cf) * corr / x.day.map(n_day)
     x["value"] = x.scale * x.ret

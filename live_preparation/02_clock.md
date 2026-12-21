@@ -17,9 +17,9 @@ once a day. With B.4 and B.5 it comes out of the arithmetic: the targets change 
 |---|---|---|
 | 1 | a few seconds after the hour (UTC), for each coin: fetch the hourly candles completed since the last one fed (one retry if missing); record them | `02_market_data.md` |
 | 2 | for each coin: hand its candles to every instance on it; each instance whose bar has closed (1h every hour; 4h at 00, 04, 08, 12, 16, 20; 1d at 00:00) decides on its record | `02_market_data.md`, `02_target_per_coin.md` |
-| 3 | **at 00:00 only:** read the account's total; set every record's scale for the day | `02_target_per_coin.md` |
-| 4 | for each coin: target − the account's position, rounded to the nearest step; a market order if not zero | `02_execution.md` |
-| 5 | write the hour's records (candles, decisions, targets, orders, total) | B.8 |
+| 3 | read the account's total and positions (every hour: the safety stop and the cap read it); **at 00:00 only:** set every record's scale for the day | `02_target_per_coin.md` |
+| 4 | the cap on the targets (when `max_leverage` is given); for each coin: target − the account's position, rounded to the nearest step; a market order if not zero | `02_execution.md` |
+| 5 | write the hour's records (candles, decisions, targets, orders, total); the safety stop's check; `alerts.json`; each strategy's record, after the orders | B.8, `03_safety_stop.md`, `06_live.md` |
 Then wait for the next hour.
 
 **Example, 00:00 UTC.** (1) 25 requests return the 23:00 candles. (2) On each coin the 1h, 4h and 1d instances close
@@ -38,7 +38,8 @@ rounded difference is not zero. (5) Written. At 01:00: the same without step 3, 
 the machine allows.
 
 ## Parked
-- A cycle longer than an hour (to measure; v8: 335 instances, about 48 hourly).
+- A cycle longer than an hour (to measure; v8: 335 instances, about 48 hourly). Measured on the host: decisions 16 to 28 s
+  after the hour (`04_hosting.md`, check 4; `06_live.md`; the host; no record in the repository).
 - The bot down for several hours: B.7.
 
 ## Decisions

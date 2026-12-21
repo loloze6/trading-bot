@@ -6,17 +6,18 @@ has not: the turn of the loop, the selection of the next idea, stop rules, failu
 ## Business objective, one question
 Which ideas should the workflow try next, and what did it learn from them?
 
-**Establish, from one starting idea, a chain of tested ideas in which each next idea is one the analysis lines
+**Establish, from one starting idea (or the ideas already written in the run), a chain of tested ideas in which each next idea is one the analysis lines
 proposed, chosen by one rule fixed in advance, until a stop rule is met, so that the workflow follows its own leads
 towards ideas that are real and books that pay.**
 
 ## Input and output
-- **Input:** a starting idea (step 2's or step 7's format) with its brief, a run name, and an optional budget.
+- **Input:** a starting idea (step 2's or step 7's format) with its brief, optional when the run already holds ideas
+  (how `run_brief` calls it), a run name, and an optional budget.
 - **Output:** every idea it ran, each run by `run_idea` (its row, journal, logs); the queue (every idea proposed in
   the run, with its place in the order and what happened to it); the run's consumption.
 
 ## What a loop is
-**A loop is a sequence of `run_idea` calls in one run: the first on the starting idea, each next one on the idea the
+**A loop is a sequence of `run_idea` calls in one run: the first on the starting idea (when one is given), each next one on the idea the
 selection rule picks among those the step 7 lines proposed in the run and not yet tested, until a stop rule is met.**
 
 - **It chooses; the steps judge.** The only decision it makes is which idea comes next, by a rule written here.
@@ -30,8 +31,9 @@ selection rule picks among those the step 7 lines proposed in the run and not ye
 3. Call `run_idea` on the first candidate; go to 1.
 
 ## The selection of the next idea
-Delegated to `select_next` (`../select_next/card.md`): the run's candidates ranked by one score (the record of the
-line that wrote the idea / (1 + its generation)), the first is the next idea. The loop writes the ranking it used in its queue.
+Delegated to `select_next` (`../select_next/card.md`): the run's candidates ranked by the run's subject, then group,
+then priority (score x w, the score being the record of the line that wrote the idea / (1 + its generation)), the
+first is the next idea. The loop writes the ranking it used in its queue.
 
 ## Duplicates
 Found by `select_next`: an idea already tested or already a candidate (same text, same data) is not run again.
@@ -43,7 +45,7 @@ The loop has no natural end (every tested idea brings new ones) and no default l
 - **a budget is given and reached** (`--budget USD`, optional): an idea already started is finished;
 - **no candidate is left.**
 
-An idea **confirmed with a profitable book** is marked in the queue and the table ("goal reached"); the loop goes on.
+An idea **confirmed with a profitable book** is marked in the queue ("GOAL REACHED"); the loop goes on.
 
 ## The components step (2026-11-17)
 Between two ideas (after an idea's step 7, before the next is chosen), when the run has open wishes (components step 3
@@ -75,8 +77,9 @@ the budget is reached; a refused model call stops the loop, and the discovery is
 2 count in the run's spend.
 
 **Corrected data (2026-12-18):** at its start (and on resume), the loop checks its run's tested ideas
-(`../../common/corrections.py`): an idea whose step 4 record read rows the data files no longer hold is listed in
-`corrections.json` and one line in `loop.jsonl` (`"corrections"`); `select_next` offers it again and `run_idea` tests
+(`../../common/corrections.py`; after taking a boxed run's ideas, before any turn, in every run): an idea whose step 4
+record read rows the data files no longer hold is listed in `corrections.json` (written only when one is found, or to
+clear an earlier file) and one line in `loop.jsonl` (`"corrections"`); `select_next` offers it again and `run_idea` tests
 it again from step 4 (`../../common/data_use.md`, section 3, "Corrected data"). Code only.
 
 **In a run with a target box** (`../../common/target_box.md`, written by `run_brief --target-box`; next steps B2.1,
@@ -93,7 +96,7 @@ the untested ideas (no step 5 answer in any run) of every other run whose `regim
 word and whose own side is known and is the box's side (the same reading as `in_box`; before 2026-11-27 the brief's side
 was read, and a brief without a side line counted as both: pilot A4's long box took ideas betting short). Each is copied into the run's step 2 folder with `taken-from: <its run>`
 (its id and brief kept; its brief copied into the run's briefs), one line in `loop.jsonl` each (`"taken"`, `"from"`);
-`select_next` then ranks them with the run's own ideas by its one score, unchanged; each of their turns carries
+`select_next` then ranks them with the run's own ideas by its groups and priority, unchanged; each of their turns carries
 `taken_from`.
 
 ## When a step fails
@@ -128,10 +131,12 @@ the queue from these files.
 
 ## Visibility
 - **The queue** (`<name>_run/queue.md`, `queue.json`): every idea written in the run: its line, generation, record,
-  score, rank (its parent is its id), and what happened (tested: its step 5 and step 6, a goal marked; candidate:
-  waiting; duplicate of; excluded: its call failed).
-- **The turns** (`<name>_run/loop.jsonl`): one line per turn: the idea picked, why (its score and its parts), the run's
-  USD so far (in a boxed run, `in_box`); one line per call of the components step (its summary); one line per discovery turned into a brief.
+  score, rank (its parent is its id; not its group, priority or w), and what happened (tested: its step 5 and step 6, a
+  goal marked; candidate: waiting; duplicate of; excluded: its call failed; not testable: its id is too long).
+- **The turns** (`<name>_run/loop.jsonl`): one line per turn: the idea picked, why (its score and its parts; not the
+  group or priority that decided it), the run's USD so far (in a boxed run, `in_box`); one line per call of the
+  components step (its summary); one line per discovery turned into a brief; also `stop`, `resumed`, `taken`,
+  `corrections` lines, and an idea's outcome when its call failed (`failed: ...`) or the model service refused it.
 - **What each idea did:** `run_idea`'s table, journal and logs, unchanged.
 
 ## Storage
@@ -145,6 +150,8 @@ orchestration/loop/
     loop.jsonl               one line per turn
     data_use.json            a run in the new data use (run_brief --data-use 2)
     target_box.json          a run with a target box (run_brief --target-box; common/target_box.md)
+    need.json                a run that serves a need (run_brief --need)
+    corrections.json         its tested ideas whose records read data since corrected (common/corrections.py)
 (the ideas' own runs: orchestration/run_idea/<name>_run/ and the steps' <name>_run/ folders)
 ```
 

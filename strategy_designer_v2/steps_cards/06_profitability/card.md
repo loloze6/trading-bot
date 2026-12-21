@@ -91,7 +91,7 @@ Of the 1,501 stored step 6 results, 12 failed that bar alone: they would pass un
 - **Mean daily return, on days in a position** (information): the mean of all the daily returns divided by the share of (coin, day) pairs in which the coin held a position (held into one of the day's bars, or traded on it): a day out of the market earns 0, so it is the mean over the days in a position (operator, 2026-11-22; Calmar stays on calendar days: on days in a position it is about Calmar divided by that share, rewarding time out of the market; topic 45).
 - **Daily standard deviation**, **yearly return** and **days in a position** (informative measures): the standard deviation (ddof 1) of the daily returns; the
   same chain as Calmar, compounded to one year.
-- **Trades:** the backtest's trades, minus those closed on a window's last bar (forced closes), per bar of the record.
+- **Trades:** the backtest's trades, minus those closed on a window's last bar (forced closes), per coin-day of the regime.
 
 **On a portfolio** (the final test's report, `../orchestration/combine/card.md`, "The final test"; 2026-12-02): the
 same five measures, the same rule file and the same function (`judge` in `helper/check_profitability.py`), on a
@@ -144,7 +144,7 @@ The operator: "given these numbers, would I trade this book?". The tests check t
 The tests pass, and on the real records every check's numbers are consistent with the record and every status follows the rule. Status: met by exercise 3 (`validation/reading.md`).
 
 ## To observe
-- **No real book has passed yet.** "Profitable enough" is reached only by the hand-made records.
+- **Real books pass.** 569 index lines across the run folders read "profitable enough" (count of 2026-12-17).
 - **Calmar fails most books.** A trend book fell 83 % at its worst over 8 years. Whether 0.75 is right for crypto is to be seen on more books.
 
 - **"Sharpe minus holding's" in a falling regime** (topic 58): holding loses there, so the check is easy to pass; kept as

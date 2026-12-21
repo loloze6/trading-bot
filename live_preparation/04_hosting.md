@@ -47,7 +47,7 @@ change proposed now.
 | D2 | The host's size | **decided**: netcup VPS 500 G12.5, 4 GB, 9.58 EUR a month |
 | D3 | The system and the install | **decided**: Debian 13, one install command, a read-only GitHub key, the phone as backup |
 | D4 | Restart after a crash or a reboot | **decided**: systemd; restarted after a crash, at most 3 times an hour |
-| D5 | The key | **decided**: read-only, in a protected file on the host |
+| D5 | The key | **decided**: read-only, in a protected file on the host; replaced by the trading key on 2026-12-09 (L2, `06_live.md`) |
 | D6 | Access to the host | **decided**: SSH keys only, firewall in |
 | D7 | Alerts | **decided**: a dead man's switch at healthchecks.io, by email |
 | D8 | Seeing the state | **decided**: one command, `status` |
@@ -108,7 +108,7 @@ Measured again on the host in the connectivity run: the warm-up time, the memory
 | The packages | a venv at `/opt/trading-bot/venv` from the pinned `requirements.txt` | the backtests' versions |
 | The run folder | where the bot writes it: `trading-bot/live_runs/<NAME>/` | git ignores the session files: an update never touches them |
 | The install | one script in git, `deploy/trading_bot/install.sh`, run once as administrator by one pasted command; safe to run twice | the recorder's pattern (`deploy/kraken_recorder/`) |
-| Updating the code (`03_operations.md`, case 8) | one command: `git pull`, then a restart of the same run | |
+| Updating the code (`03_operations.md`, case 8) | one command: `git pull`, then a restart of the same run (RUNBOOK today: stop, `git pull`, `install.sh`, start; a planned change: `stop_keep` first, `06_live.md`) | |
 | Acting when away | the phone: an SSH app (Termius) set up in the guided session; netcup's panel in the browser (web console, restart and stop buttons); at stage 6, Kraken's app (close the positions, delete the key) | the operator's PC is not on all the time |
 
 The install files reach the host through `master`: merged on the operator's go before the install.
@@ -136,7 +136,7 @@ change.
 | A refusal (no key, the run marked stopped, the lock: case 14) | exit 1, tried again | within the same limit of 3 an hour, then "failed" and an alert |
 
 **The run it runs:** `/etc/trading-bot/run.env` (not in git): the run's name, the portfolio file, the mode. A new run
-(cases 6 and 7): edit the file, restart. The bot is given 120 s to stop cleanly before it is killed.
+(cases 6 and 7): edit the file, restart. The bot is given 300 s to stop cleanly before it is killed (120 s until 2026-12-08, `06_live.md`).
 
 | Option | Why not |
 |---|---|
@@ -187,7 +187,7 @@ company in Latvia, since 2015, open source).
 | Delay | at most about 2 h 15 min after the last good cycle (90 + 45 min: a normal restart's 17 to 30 min warm-up does not alert) |
 | Sent | the request only; nothing about the account, the positions or the keys |
 | The check's address | in a file on the host (`/etc/trading-bot/healthcheck.env`), pasted in the guided session; not in git |
-| **The fall alerts** (topic 70, 2026-12-07) | after the liveness signal, the same timer reads the run's `fall.json` (the safety stop writes the account's fall every hour) and signals one check per level in `HC_FALL_ALERTS` (20 % and 30 %): `/fail` at or above the level, success below; healthchecks.io emails when a check goes down and when it comes back. Those checks: period and grace 1 day (the liveness check already catches a silent bot). Delay: at most about 15 min after the hour the fall crosses a level. Sent: "fail" or "success" only. Proof: `live_preparation/leverage_cap_proof/alerts_proof.py` |
+| **The fall alerts** (topic 70, 2026-12-07) | after the liveness signal, the same timer reads the run's `fall.json` (the safety stop writes the account's fall every hour) and signals one check per level in `HC_FALL_ALERTS` (20 % and 30 %; 40 % added 2026-12-08, `06_live.md`; the same way, each category of `HC_ALERTS`, *broken* and *high exposure*, from the run's `alerts*.json`): `/fail` at or above the level, success below; healthchecks.io emails when a check goes down and when it comes back. Those checks: period and grace 1 day (the liveness check already catches a silent bot). Delay: at most about 15 min after the hour the fall crosses a level. Sent: "fail" or "success" only. Proof: `live_preparation/leverage_cap_proof/alerts_proof.py` |
 
 Other channels (WhatsApp, Telegram) later, if email is not seen in time (the operator, 2026-12-04: "focus email, we
 will see after").
@@ -201,8 +201,8 @@ will see after").
 ### D8. Seeing the state (decided)
 One command, `status` (`deploy/trading_bot/status.py`, Python's standard library only), typed over SSH from the PC or the phone; it only reads, and
 prints: the service (running since, restarts today), the run and its mode, the last cycle (hour, seconds after the
-hour, age), cycles and hours missing since the start, the account's total, today's errors in `run.log`, the last
-signal sent to healthchecks.io, disk and memory used; then the run's `summary.md`. Used by the daily check (D11) and
+hour, age), cycles and hours missing since the start, the account's total, today's errors in the bot's log (`logs/portfolio_<MODE>.log`), the last
+signal sent to healthchecks.io, disk and memory used, the alerts and the last replay proof (lines `Alerts`, `Replay proof`, `06_live.md`); then the run's `summary.md`. Used by the daily check (D11) and
 after an alert.
 
 | Option | Why not |
@@ -282,7 +282,7 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 **The daily check (the operator, about 2 minutes):** `status`, its output sent to the designer's session for reading.
 **The end:** `systemctl stop` (a clean stop), then the proof and the report (a section of this card).
 
-## Build (2026-12-04, branch `live-prep-hosting`; new files only, nothing existing changed)
+## Build (2026-12-04, branch `live-prep-hosting`, on master since; new files only, nothing existing changed)
 | File | What | Proof | Not proven |
 |---|---|---|---|
 | `deploy/trading_bot/install.sh` | D3 to D9: packages, UTC and network time, user `bot`, sparse code at `/opt/trading-bot`, venv, `/etc/trading-bot/` templates (`kraken.env` and `healthcheck.env` 0640 root:bot), units, `ufw`, automatic security updates without reboot, the `status` command | run twice in a **Debian 13 container** (fresh, real `apt`, real `pip` on Python 3.13, real sparse clone from git): all 9 steps; a filled `kraken.env` and an edited `run.env` kept on the second run; owners and modes as specified; `shellcheck` clean; `bash -n` | `timedatectl`, `systemctl`, `ufw` were stubs (a container has no systemd): their effect (UTC, firewall rules, timer enabled, `Automatic-Reboot` read by apt) is untested; the real install on netcup is untested; the clone from GitHub with the deploy key is untested (the test cloned a local path) |
@@ -303,7 +303,7 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 
 **Findings that changed the build (what the host really needs):**
 - The bot imports `strategy-research/tools/recorder` (`data/fetchers/whale_footprint_fetcher.py`): without it `main.py` fails at start (`No module named 'recorder'`); it is in the host's code set.
-- The bot's log is not `live_runs/<run>/run.log` (no such file exists in `paper`): it is `trading-bot/logs/portfolio_paper.log` (warnings and errors, UTC lines); `status` reads that one.
+- The bot's log is not `live_runs/<run>/run.log` (no such file exists in `paper`): it is `trading-bot/logs/portfolio_paper.log` (warnings and errors, UTC lines; in `live`, `portfolio_live.log`); `status` reads that one.
 - `git` refuses the root-owned `/opt/trading-bot` for user `bot`, so the session's commit record would have been empty: `install.sh` sets `safe.directory` (checked: after, `git rev-parse` works as `bot`).
 - The alert's timer is `OnCalendar=*:00/15` (every quarter hour).
 
@@ -337,7 +337,7 @@ disk per day, the restarts, the decision delay of each first cycle after a start
 | 22:35:33 | the one-off timer started the service (**T-c**, a start from flat): session_04, launched 22:35:37; **warmed at 23:12:42: 37 min** (20 min in the afternoon) | `status`, `stat session.json` |
 | 23:15 | the first signal after the warm-up: healthchecks.io's **UP email at 00:15:29 Paris** ("the downtime lasted 45 minutes") | the operator's email |
 | 2026-12-07 00:00 to 08:00 | session_04's first cycles: **the daily cycle at 00:00 UTC** (01:00 Paris), then every hour, 9 cycles, 0 missing, 0 late (16 s), 0 errors, account 104.83 USD; at 08:00 **16 of 20 orders not zero** (a short on most coins: Monday's daily decisions), 0 sent | `status` |
-| 08:45 | the replay proof on session_04 while it runs: **0 records**: an instance writes its `record.csv` at its session's stop (`live/instance.py`, `stop`); the proof of session_04 is therefore made after its stop. (Session_02's 80 records were its hourly and 4-hour instances, 4 strategies × 20 coins: its daily ones had no bar closed after their cut-off) | its output |
+| 08:45 | the replay proof on session_04 while it runs: **0 records**: an instance writes its `record.csv` at its session's stop (`live/instance.py`, `stop`; since 2026-12-08 whenever it decides, `06_live.md` case 5); the proof of session_04 is therefore made after its stop. (Session_02's 80 records were its hourly and 4-hour instances, 4 strategies × 20 coins: its daily ones had no bar closed after their cut-off) | its output |
 
 | 2026-12-08 09:00 | session_04's last cycle: **34 cycles since 00:00 UTC on 2026-12-07, 0 missing, 0 late (16 s), 0 errors**, both daily cycles; the account **538.61 USD** (the operator added about 434 USD and closed the BTC position: the next 00:00 set the scales from the new total, `03_operations.md` case 10) | `status` |
 | 09:03 | **the end**: `systemctl stop`: a clean stop (`inactive`, result success; "Stopped: the records closed") | `status` |
@@ -362,7 +362,7 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
   can trade (topic 65, `strategy_designer_v2/steps_cards/topics/65_coin-eligibility-live-history.md`, part of F4).
 - **`install.sh` sets the deploy key (`core.sshCommand`) after its first fetch** (`sparse-checkout set`), and the
   runbook's clone passes the key for the clone only: the first fetch failed (`Permission denied (publickey)`); worked
-  around on the host by setting `core.sshCommand` first. To fix in `install.sh` and `RUNBOOK.md`.
+  around on the host by setting `core.sshCommand` first. Fixed since: `install.sh` sets it before `sparse-checkout set`.
 - The runbook's commands that start Python by hand (T-a) print a matplotlib warning about `/nonexistent` (the unit sets
   `MPLCONFIGDIR`; a hand-run command does not): harmless; to fold into the same runbook fix.
 - **The proof script** (`live/proof/portfolio_proof.py`, shared code) had two faults the simulated clock never showed:
@@ -370,7 +370,7 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
   on a stop's row left the time columns unread (`TypeError` in the timing check). Both fixed on the branch
   (`cf2f315f9e0`: proven, PASS 84 of 84 on a run with such a session, the old script stopping on it; `c4a80947ec8`:
   checked on a file shaped as the host's); with both, `tests/test_live_portfolio.py` 36 passed and the whole bot suite
-  **1,735 passed, 16 skipped, 0 failed**, the same counts as after stage 3; merging is the operator's go.
+  **1,735 passed, 16 skipped, 0 failed**, the same counts as after stage 3; both commits are on master.
 - The web console shows lines `systemd-ssh-generator: Failed to query local AF_VSOCK CID`: Debian looking for a link some
   virtual machines have; none on netcup; harmless.
 
@@ -392,7 +392,7 @@ first empty page of 2,000 hours, so the history ends at the hole and the warm-up
 **Measured on the host (not judged):** warm-up 20 min in the afternoon, 37 min at night (17 here); memory about 1.3 GB used on the host with the bot
 warmed (1.0 to 1.1 GB for the bot); disk 2.6 GB of 66 GB; cost 9.58 EUR a month.
 
-**Faults found and fixed on the branch (the operator's go to merge):** `install.sh`'s deploy key set after its first
+**Faults found and fixed on the branch (on master since):** `install.sh`'s deploy key set after its first
 fetch; the runbook's hand-run commands; the proof script on a session stopped in its warm-up and on the real clock's
 fractions of a second. **Findings for later:** FET's 139-day hole on Kraken Futures (stage 6's coins: topic 65, a coin eligible only if its
 live history covers the longest warm-up); at 100 USD half of v8's targets round to zero (D10's table, stage 6's amount).

@@ -6,9 +6,9 @@ How will we know whether this idea is real?
 **Establish, before any data is seen, how an idea will be tested: a strategy that trades what the idea says, and the measure and thresholds that will confirm or reject it, or why it cannot be tested.** (operator, 2026-11-15)
 
 ## Input
-(With the strategy config guide, the component catalogue, `../common/backtest_record.md` and `../common/measures.md`, so that every measure can be computed from what the backtest records.)
+(With the strategy config guide, the component catalogue, `../common/backtest_record.md`, `../common/forecast.md`, `../common/measures.md` and `../common/regime.md`, so that every measure can be computed from what the backtest records.)
 
-One idea, from step 2 or from a step 7 analysis, with its brief. Step 3 reads only these fields of the idea file: `brief`, `instruments`, `bar`, `period`, `Idea:` and `Consequence:` (operator, 2026-11-14). Everything else (a step 7 idea's `Why:`, with numbers measured on the data; a source line) is left out by code, so the plan is written closed book.
+One idea, from step 2 or from a step 7 analysis, with its brief. Step 3 reads only these fields of the idea file: `brief`, `instruments`, `bar`, `period`, `regime`, `Idea:` and `Consequence:` (operator, 2026-11-14), and its brief (code applies the brief's `side:` line). Everything else (a step 7 idea's `Why:`, with numbers measured on the data; a source line) is left out by code, so the plan is written closed book.
 
 ## Output
 One test plan per idea, with one of three outcomes: **plan**, **untestable** or **missing-components**.
@@ -35,6 +35,8 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
   - **missing-components:** everything is in one coin's own bars or feeds and the config's logic could hold it, but no catalogue component computes a part, alone or combined. The idea goes in the component wish list.
 
   Neither refusal is a failure. A plan is never forced by replacing a part.
+
+  Open (found 2026-12-21, not decided): steps 1 and 2 are told that a strategy reads the other coins of its run's list together and market-wide series (`../common/data_available.md`); the untestable outcome here and step 3's prompt (`helper/system_prompt.md`) still say "another coin, data not in the coin's own bars or feeds".
 
 ## What a forecast is
 **The forecast is a number computed at each bar's close, for one coin, from the idea's indicators. It sets the position the idea calls for: the share of the portfolio held in that coin. Positive means long, negative means short, and the size grows with how strongly the indicators show the idea's situation. Zero means no position.**
@@ -73,7 +75,7 @@ the risk the sizing aims at, the same for every strategy** (`../common/forecast.
    - For: what is tested, and from which theory.
    - Used by: step 4, step 5, the operator.
    - Without it: a result cannot be traced to its idea.
-2. **data-instruments, data-bar, data-period:** from the idea's header, else the default: BTC, ETH, LTC, XMR, XRP, ZEC (the cached coins with data in all four folds), 1d, folds A, B, C, D (24 windows). One idea has one bar size, decided before the test (`--bar` exists for exercises only). The model is told them; it does not choose them. The config has no key for them.
+2. **data-instruments, data-bar, data-period:** from the idea's header, else the default: BTC, ETH, LTC, XMR, XRP, ZEC (`DEFAULT_DATA`: the cached coins with data in all four folds when it was set; with 66 coins' files today, BCH, DASH and ETC also have data in all four folds), 1d, folds A, B, C, D (24 windows). One idea has one bar size, decided before the test (`--bar` exists for exercises only). The model is told them; it does not choose them. The config has no key for them.
    - For: where and on what bars the test runs.
    - Used by: step 4.
    - Without it: step 4 picks the data, and the plan's settings (which depend on the bar size) may not fit.
@@ -163,11 +165,11 @@ the risk the sizing aims at, the same for every strategy** (`../common/forecast.
     forecast_scale.py          the forecast's measured scale (--scale measured): the only part of step 3 that reads market data
     check_plans.py             code checks on saved plans, for the readings
     reference/                 trimmed copies of the strategy config guide and the component catalogue
-  plans/                       created by the helper when it runs (default):
+  plans/                       created by the helper when it runs (default; none today):
     INDEX.md                   one line per plan
     COMPONENT_WISHLIST.md      one block per missing-components plan
-    REVIEW.md                  the review of a real run
-    run_log*.txt               the logs of real runs
+    REVIEW.md                  the review of a real run (not written by the helper)
+    run_log*.txt               the logs of real runs (not written by the helper)
     NNN-KK_short-name_<bar>.md one test plan per idea and bar size
     NNN-KK_short-name_<bar>_config.json   its config (plans only)
     NNN-KK_short-name_<bar>_category.json the idea's category, written by code from the config (plans only; since
@@ -175,18 +177,18 @@ the risk the sizing aims at, the same for every strategy** (`../common/forecast.
     NNN-KK_short-name_<bar>_scale.json    the forecast's measured scale (plans made with --scale measured; F9,
                                           2026-12-07)
   validation/reading.md        the reading of the exercise that validated this card
-  full_data_run/, hourly_run/, validation_run/   the plans of named runs
+  NAME_run/                    the plans of named runs (127 today, e.g. full_data_run/)
 ```
 
 ## The AI
 **Closed book**, as in steps 1 and 2: one call per idea. The two trimmed references are in the system prompt; the idea, its brief and the data are in the request.
 
-**The references** are trimmed copies of the originals in `strategy-research/docs/`. Everything that does not help write a config was removed:
+**The references** are trimmed copies of the originals (`strategy-research/docs/COMPONENT_CATALOG.md`; no guide is there today; the earlier guide is `trading-bot/DOC/old_STRATEGY_CONFIG_GUIDE.md`). Everything that does not help write a config was removed:
 - pipeline stages and decision numbers;
 - the block manifest and the block combiner;
 - the campaign sizing block.
 
-Three passages were aligned with this card: regimes only when the idea is a condition, and `standardise` sets the scale, never `vol_target`. The copies must be refreshed by hand when the originals change.
+Three passages were aligned with this card: regimes only when the idea is a condition, and `standardise` sets the scale, never `vol_target`. The copies must be refreshed by hand when the originals change; the components step edits the catalogue copy in place (`lib.CATALOGUE`).
 
 **Checks in code** (`make_test_plan.py`). It refuses only a major deviation:
 - a fidelity line missing, or one without kept, adapted or replaced;

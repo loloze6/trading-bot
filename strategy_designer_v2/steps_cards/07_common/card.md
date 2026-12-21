@@ -7,15 +7,15 @@ Step 7 is a set of analysis lines, each with its own objective and its own card:
 | 7.a | `../07a_not_observable/` | step 5: not observable | why the idea could not be observed, and how to make it observable |
 | 7.b | `../07b_inconclusive/` | step 5: inconclusive | why the result is unclear, and what idea would give a clear answer |
 | 7.c | `../07c_rejected/` | step 5: no effect (an old "rejected" included; `../common/verdicts.md`) | what the market did instead, and what other idea on the theme could be confirmed |
-| 7.d | `../07d_not_profitable/` | step 5: confirmed, step 6: not profitable enough, at most 2 of its 6 measures failed (B12) | why the book does not pay, and what idea would make it pay |
+| 7.d | `../07d_not_profitable/` | step 5: confirmed, step 6: not profitable enough, at most 2 of its 5 measures failed (B12) | why the book does not pay, and what idea would make it pay |
 | 7.e | `../07e_profitable_unproven/` | step 6: profitable enough, step 5: not confirmed | what the book really earns from |
 | 7.g | `../07g_patterns/` | none | what patterns the bars and the book show |
 
-(Shared card. Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "Business objective, one question", because a line's card holds its own objective.)
+(Shared card. Sections adapted from `../HOW_WE_DESIGN_A_CARD.md`: no "Business objective, one question", because a line's card holds its own objective.)
 
 ## Input (every line)
 One backtest record (its bars, its trades, its book day by day; its explorations see the exploration folds only, B
-and C: see "How it reads the data"), the idea it tested (the fields step 3 reads: brief, data lines, Idea, Consequence; found by the plan's idea id, or `--idea`; operator, 2026-11-15), the plan it ran and its brief, step 5's verdict on the idea and step 6's check of the book, **the idea's size and what one
+and C: see "How it reads the data"), the idea it tested (the fields step 3 reads: brief, data lines, regime, Idea, Consequence; found by the plan's idea id, or `--idea`; operator, 2026-11-15), the plan it ran and its brief, step 5's verdict on the idea and step 6's check of the book, **the idea's size and what one
 trade cost the backtest** (operator, 2026-11-20): step 5's `size.json` ("not measured" when the verdict has none), and
 the cost of a trade the backtest applied, read from its record (`../common/measures.md`, "The cost of a trade"). Why:
 of 103 confirmed ideas that did not pay, 53 had a move per case smaller than the cost of a trade, and none of those
@@ -71,7 +71,7 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
    - For: an idea step 3 can read as it reads step 2's ideas.
    - Used by: step 3.
    - Without it: an idea cannot be tested.
-   - **Id:** `<tested idea id>.<line letter><n>_<short name>`, for example `002-03_price-cross-above-long-sma.d1_above-average-with-rising-month`.
+   - **Id:** the tested idea's lineage code (`../common/idea_created_from.md`), then `.<line letter><n>_<short name>`, for example `002-03.d1_above-average-with-rising-month`.
    - **Its regime** (header `regime:`, topic 49): when the idea names one; a same-idea-on block copies the tested idea's.
    - **Its side** (header `side:`, next steps A12, 2026-11-27): `long`, `short` or `both`, what the idea bets
      (`../common/idea_definition.md`); mandatory in every idea block; a same-idea-on block copies the tested idea's (none
@@ -126,15 +126,22 @@ and 7.g may also write discoveries: findings off the brief's theme, each written
 
 **Checks in code.** They refuse only an answer they cannot read, and send it back (three attempts): no findings; an idea without its sentence, consequence or findings; an idea resting on a finding that does not exist; a field over 300 words; neither ideas nor "no-ideas"; a `same-idea-on:` block (the tested idea unchanged, on other data) whose data is not in `../common/data_available.md`; a `regime:` line that names no regime (`../common/regime.md`); an idea without a `side:` line saying long, short or both. For that block, code copies the tested idea's Idea and Consequence into the idea file. A function that fails returns its error as the round's result, without any file path. Code also refuses a period named by its months and year (a month name next to a year, a quarter with its year, a year and month written as numbers): periods are named by window or by year. The verdict and check text given to the model carry no path lines.
 
+Open (found 2026-12-18, not decided): code builds the coins a `same-idea-on:` block may name from the text of
+`../common/data_available.md` (`helper/analyse.py`, `COINS`), which on 2026-12-21 names 22 of the 66 coins with daily
+data (and 8 words that are not coins: API, DVOL, FRED, OHLCV, PAIR, SHA, US, VIX); the 44 other coins cannot be proposed.
+
 **Model.** Opus. **Cost.** About 0.3 USD and 1 to 2 minutes per analysis.
 
-**Prompts.** `helper/common_rules.md` + the workflow's measuring definitions (`../common/measures.md`) + the line's `line_prompt.md` + `helper/output_one_call.md`, with the definition of an idea (`../common/idea_definition.md`) and of the regimes (`../common/regime.md`); lines 7.b, 7.c, 7.e and 7.g also get the definition of a theme (`../common/theme.md`); shared files are pasted where a prompt names them (`{{NAME}}`).
+**Prompts.** `helper/common_rules.md` + the workflow's measuring definitions (`../common/measures.md`) + the line's `line_prompt.md` + `helper/output_one_call.md`, with the definition of an idea (`../common/idea_definition.md`) and of the regimes (`../common/regime.md`); lines 7.b, 7.c, 7.e and 7.g also get the definition of a theme (`../common/theme.md`); shared files are pasted where a prompt names them (`{{NAME}}`), and texts rendered by code from the information provided (`{{DATA_PROVIDED}}`, `{{DATA_RULE}}`, the latter inside `idea_definition.md`; `../common/lib.py`, `with_common`).
 
-**In a run with a target box** (`../common/target_box.md`; next steps B2.1, the operator 2026-11-27), every line (7.a to
-7.g) gets the box as part of the brief's theme: one note pasted after the brief in the request (`helper/analyse.py`,
-from `target_box.py`'s `theme_note`; the run read from the plan's folder): every idea keeps to the box's regime (named
-in a `regime:` line) and side, and a discovery (lines 7.e and 7.g) is looked for inside the box only. Written once for
-all lines, not line by line. Without a box the request is byte for byte as before.
+**In a run with a direction** (`../common/target_box.md`, `../common/direction.md`; next steps B2.1, the operator
+2026-11-27), every line (7.a to 7.g) gets the run's direction as part of the brief's theme: one note pasted after the
+brief in the request (`helper/analyse.py`, from `target_box.py`'s `theme_note`; the run read from the plan's folder):
+the box, then the kinds the portfolio lacks, then the kinds of idea, each when the run was given it. With a box, every
+idea keeps to the box's regime (named in a `regime:` line) and side, and a discovery (lines 7.e and 7.g) is looked for
+inside the box only. Written once for all lines, not line by line. In a run that serves a need (`run_brief --need`),
+line 7.d also gets the judge's answer after it, when the judge says the idea reduces the cause
+(`../reasoning/check/helper/in_run.py`, `note`). A run with neither: the request is byte for byte as before.
 
 ## Quality criteria (every line)
 - **Every finding states its numbers,** and they are in its exploration results.

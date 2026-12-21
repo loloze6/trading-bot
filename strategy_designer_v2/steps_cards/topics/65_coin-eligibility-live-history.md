@@ -1,6 +1,6 @@
 # Topic 65: which coins can trade: the live history against the portfolio's longest warm-up
 
-Status: open (a question of the coin choice, F4)  
+Status: answered by F4's decision (2026-12-08, topic 69: the 24 tested coins; the venue's history over the warm-up is a filter with a label, `69_choosing-the-coins.md` item 3); left: whether each of the 24 coins' Kraken history covers v8's 962-day warm-up is not recorded here  
 Where: live preparation, stage 6's choice of coins (`live_preparation/00_plan.md`; F4 in `NEXT_STEPS.md`)  
 Opened: 2026-12-06, by the stage 4 session, from the connectivity run on the host (v8 on 21 coins refused to start);
 reframed the same day with the design session (the download fix first proposed would not let FET run)

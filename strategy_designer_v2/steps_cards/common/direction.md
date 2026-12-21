@@ -20,7 +20,7 @@ hourly book reads the regime at its own bar size).
 **Added 2026-12-04 (topic 61; the operator: "try it and observe it, alternating"; `runs/LOOP_ALTERNATING_VARIETY_BUILD_RUN.md`):
 a third optional part, the kinds the portfolio lacks, given to a variety run** (below, "A variety run").
 **Added 2026-12-10 (R4, the operator's frame for the reasoning layer; branch `night20261210_layer_r4`): a research
-direction, the reasoning layer's one output: a theme and a box for `run_brief`, ranked by the gap it targets** (below,
+direction, what the reasoning layer gives `run_brief`** (below,
 "A research direction").
 
 ## Business objective, one question
@@ -168,7 +168,9 @@ note and the fields read the run's file, header lines and a plan's category.
   information lacked: trades and the order book, derivatives, on-chain, sentiment and news, macro and other markets;
   sources lacked: carry, value, volatility, flow and liquidity, relative value between assets, event. **Kept (2026-12-04):
   macro and other markets; relative value between assets. Since 2026-12-06 none of these two: no strategy reads another
-  asset's bars (`data_available.md`).**
+  asset's bars (`data_available.md`).** Since 2026-12-18 a strategy reads the other coins of its run's list, and
+  "macro and other markets" is among the information provided (`target_box.available_information`, measured
+  2026-12-21), so both can be kept again.
 - **A variety run** is a run given the kept kinds as part of its brief's theme (`--target-box "<box>; lacking information:
   a, b; lacking source: c, d"`, written in `target_box.json` as `lacking`, `lacking_from`). Its theme note is the box's
   part, then one block: "this research looks for ideas of these kinds, which none of the portfolio's strategies has",
@@ -180,34 +182,21 @@ note and the fields read the run's file, header lines and a plan's category.
   with nothing to ask).
 - **Not refused, not filtered:** an idea of a kind the portfolio holds is tested like any other. Its category is
   recorded as for every idea (`idea_category_record.md`), so the reading can count the ideas of a lacked kind.
-- **Known before the first run:** no component of the bot reads another coin today (`idea_category_components.csv`):
-  a kept "other coins" idea needs the components step to build one. That is visible in the variety runs' files.
+- **Known before the first run:** no component of the bot read another coin (`idea_category_components.csv`): a kept
+  "other coins" idea needed the components step to build one. That is visible in the variety runs' files. On 2026-12-21
+  five components read the other coins (`consumes_feeds = ("other_coins",)`, `strategy_components.py`).
 
-## A research direction: what the reasoning layer gives the research (R4; the operator, 2026-12-10)
-**Business definition first.** **A research direction is what the research workflow should look for next to make the
-portfolio stronger: a theory of market behaviour to research, where (a box: a regime and a side, when the evidence
-names one), with which information, and why it would strengthen the portfolio: the portfolio's weakness or gap that
-the reasoning layer's tests measured, and its size.** It is the reasoning layer's one output (`reasoning/README.md`):
-the layer gives direction to the research; it does not change the workflow's rules, the judge, the admission, the
-sizing or the portfolio's composition (the operator, R4).
-| Word | What it is, in plain words |
-|---|---|
-| **theme** | the theory, in the operator's words for a brief (`run_brief --theme`): how the market behaves, why, and what would prove it wrong; no workflow words (no threshold, setting, step name) |
-| **box** | the run's target box when the evidence names one (`run_brief --target-box "falling calm, long"`, this card's "How a run is given it"); none otherwise |
-| **information** | the kind of information the theory reads (`idea_category.md`, question 1); said in the theme |
-| **position** | how the strategy sought would strengthen the portfolio: both ways, rise without cost, rise with cost, or hedge (`hypothesis.md`, decided 2026-12-13) |
-| **need** | the need sentence of its target, written by code (`reasoning/room/card.md`): "I need: a <side> strategy that earns in <market type> markets ... Because: ..."; it closes the theme, so the research reads what the portfolio needs |
-| **gap** | where the portfolio's falls come from and what it lacks there (`portfolio_gap.md`, since 2026-12-11): the market state where it loses over its deepest falls, the side that carried the loss; the direction looks for strategies that earn when the portfolio loses there, or move apart from what it holds (not "against holding", which describes the market) |
-| **gap size** | the portfolio's loss in **points of return** over its deepest falls in the market state the direction's box names, carried by the sides other than the box's own (`portfolio_gap.md`), written by code from the campaign's diagnosis; none when the direction names no box |
-- **One direction = one `run_brief` call:** a theme, and a box when there is one. Written by the reasoning cycle as
-  `reasoning/cycle/<campaign>_run/directions/<H>.json` (`theme`, `target_box`, `information`, `gap`, `gap_points`,
-  `evidence`, `rank`, `command`) and `<H>.theme.txt` (the theme alone, for `--theme "$(cat ...)"`).
-- **Written only from a supported hypothesis** (a test's verdict kept by its challenge): a direction rests on measured
-  evidence, never on an explanation alone.
-- **Ranked by its gap size** (`reasoning_cycle.md`, "The research directions, ranked"). The gap as defined measures the
-  room of a hedge or a both-ways strategy (the portfolio's loss in the falls); one ranking across the four positions
-  is open (`hypothesis.md`, open point 2).
-- It refuses nothing and runs nothing: the operator (or the designer) launches `run_brief` with it.
+## A research direction: what the reasoning layer gives the research
+**A research direction is what a new strategy must do to reduce the need's metric (the portfolio's measured
+weakness), and where.** Written by `reasoning/direction/`'s code (`../reasoning/direction/card.md`,
+`helper/direction.py`) from the why's chain and the need, in `reasoning/direction/<campaign>_run/`:
+- `direction.json`, `direction.md`: the requirements (one per measured part of the need's split, each with the check
+  it names; the judge, `reasoning/check/`, reads none of them: it checks the idea's side points in the falls, total and
+  per coin group), where (the coins the why named), and what is open;
+- `research.txt`: the same requirements in words, the research run's theme;
+- `command.md`: the research run's command (`run_brief --theme "$(cat research.txt)" --need <campaign> --data-use 2`).
+- No box by default, no ranking. The operator launches the run with `run_brief`; its ideas are judged (`reasoning/check`)
+  only when it is launched with `--need <campaign>`, as the command does (`reasoning/check/helper/in_run.py`).
 
 ## What this definition does not do
 It does not write a brief, choose an idea (`select_next` is unchanged) or refuse an idea outside the direction.

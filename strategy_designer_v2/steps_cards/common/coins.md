@@ -1,8 +1,8 @@
 # Coins: the universe, the categories, the final draw
 
 (Shared definition, read by `data_use.md`. Written 2026-11-26, the operator's go on `data_use.md`'s design; the research
-draw among drawable coins, 2026-11-27, next steps A12; the second final draw, 2026-12-18 (session E of the night, on its
-branch, for the operator's approval). Code: `common/coins.py`.)
+draw among drawable coins, 2026-11-27, next steps A12; the second final draw, 2026-12-18 (session E of the night; in `coins.py`
+on the working branch since `d1b2996c5e7`). Code: `common/coins.py`.)
 
 ## Business objective, one question
 **Which coins may the research, the portfolio and the final test use, so that every kind of crypto is represented and
@@ -20,8 +20,8 @@ Left out on 2026-11-26 by rule 3: STORJ (14k USD a day), OCEAN (18k), YFI (23k),
 
 ## The universe's rule from 2026-11-28 (next steps A13; the operator's go, "Go for all", then "Ok, continue")
 **Decided; applied in `coins.py`, the common records and the portfolio the next time the common records are rerun
-anyway (postponed 2026-11-28: 2 thin coins do not justify 25 to 30 engine hours).** Until then the code and the lists below are those of
-2026-11-26.
+anyway (postponed 2026-11-28: 2 thin coins do not justify 25 to 30 engine hours).** Applied at the draw of 2026-12-18
+(below: 39 coins, `coins.py`); only the common records stay on their 25 coins (`RECORDED`, Open 3).
 
 Why: the universe was "the coins we have a file for" (39, of which 20 asked for by the designer). The coins the work
 may use are every coin that passes the rules, measured on every pair Kraken trades against USD
@@ -38,14 +38,14 @@ may use are every coin that passes the rules, measured on every pair Kraken trad
    one; AKT and LUNA pass rules 1 to 3 and have none: they stay out.
 
 **The rule decides who enters; a coin already in stays** until the next final draw (the universe is fixed between
-draws). So TAO, ONDO, SUI, PEPE, NEAR, LDO (portfolio) and FET (final), which do not pass rule 3 today, stay.
+draws). So TAO, ONDO, SUI, PEPE, NEAR, LDO (portfolio) and FET (final; a portfolio coin since 2026-12-18), which do not pass rule 3 today, stay.
 
 **On 2026-11-28 two coins enter, both in the portfolio group: BAT and MANA** (BAT: on Kraken since 2019-08-22, 102,000
 USD a day, 14 of 14 check-half windows; MANA: since 2020-12-15, 111,000 USD, 10 of 14). The final group does not
 change. **Their category is an eighth one, "Applications"** (a token used inside one consumer application: BAT
 advertising in a browser, MANA a game world); none of the seven fits, and every coin has one category. Consequence:
 the research draw takes one coin per category, so every run draws BAT or MANA; the final group has no Applications
-coin until the next final draw.
+coin until the next final draw (at the draw of 2026-12-18 MANA became final: every run draws BAT).
 
 ## The universe at the draw of 2026-12-18: the rule of 2026-11-28, applied
 The universe's rule is applied once per final draw (above). At the draw of 2026-12-18 it is the rule of 2026-11-28,
@@ -111,7 +111,7 @@ the group of 2026-11-26 (2026-12-02, the operator's go on 2026-12-03):
 research step until the final test (`data_use.md`, step 12). Redrawn only after that test, with a new seed.
 **Read outside the workflow before the draw (said so the final test's reading can weigh it):** v8's books were run on
 ICP and QNT in the live backtest of 2026-12-07 (`runs/F4_LIVE_BACKTEST_RUN.md`: ICP Sharpe 0.38 after costs, QNT
-−0.46) and on CVX and MANA on 2026-12-17 (`runs/NIGHT_20261217_COIN_SELECTION_RUN.md` on its branch: the 18 venue
+−0.46) and on CVX and MANA on 2026-12-17 (`runs/NIGHT_20261217_COIN_SELECTION_RUN.md` on its branch, not in the repository: the 18 venue
 coins earned less than the tested ones, MANA at the 0.47 percentile). No version was built or weighed on them; a
 version made of v8's books is expected to earn less on them than on the portfolio coins.
 
@@ -155,7 +155,8 @@ So a run draws 6 coins by category and 6 among the 13 left (12 of the 19 drawabl
 run has an AI coin. The list is counted again at each run's start (a coin becomes drawable as its history grows).
 
 **Drawable at the draw of 2026-12-18** (the 35 portfolio coins, today's warm-up of 475 days, `test_coins.py`): **31**;
-not drawable: ONDO, PEPE, SUI, TAO. AI now has a drawable coin (FET, a used final coin); Applications has BAT.
+not drawable: ONDO, PEPE, SUI, TAO. AI now has a drawable coin (FET, a used final coin); Applications has BAT. So a run now draws 8 coins by category and 4
+among the other 23: FET and BAT are in every run, and at least one of DOGE and SHIB.
 
 ## Data notes (the data session, `runs/DATA_COINS_RUN.md`)
 XLM misses 177 days in a row (August 2017 to February 2018); DASH and ETC 1 day each; BCH's first day has a bad price

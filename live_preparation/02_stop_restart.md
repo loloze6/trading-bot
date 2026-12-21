@@ -7,11 +7,11 @@
 **When the bot stops (on purpose, a crash, the machine restarting) and starts again, what happens to the money, and
 does the bot go on trading the portfolio the research tested?**
 
-## Today
+## Today (2026-12-03)
 - The research's backtest: every 4-month window starts **flat**, with a fresh strategy and a fresh 1,000 USD, and every
   position is **closed** at the window's end (`BacktestEngine._end_of_backtest` → `TradingBot.stop`). The research's
   results already contain a restart from flat every 4 months (32 times on 2016 to 2026).
-- The live branch: a stop closes its record's position (operator 2026-11-17: "close for security"); a restart warms up
+- The live branch (removed 2026-12-04): a stop closes its record's position (operator 2026-11-17: "close for security"); a restart warms up
   again and starts flat.
 
 ## What the bot holds
@@ -24,7 +24,9 @@ does the bot go on trading the portfolio the research tested?**
 
 ## The rule (agreed)
 - **At a stop:** every coin's position is closed (one market order per coin; in `backtest` and `mock`, in the simulated
-  account; in `paper`, recorded and not sent).
+  account; in `paper`, recorded and not sent; in `live`, the account read again and what is still open sent again, at
+  most 3 times 30 s apart, `06_live.md` case 4). Except a stop marked by `stop_keep` (2026-12-08, Decisions): the
+  closing orders recorded, not sent.
 - **At a restart:** a new start like the first: warm up again (`02_warm_up.md`), every record starts flat at 1,000 USD,
   the total is read and the scales set at once (not waiting for 00:00), then the hourly cycle (`02_clock.md`).
 - **A crash needs no special case:** after a crash the records restart flat, so at the first cycle every coin's target
@@ -40,7 +42,7 @@ does the bot go on trading the portfolio the research tested?**
 |---|---|
 | Leave positions, resume by replaying every candle recorded since the run's first warm-up | exact (as if never stopped), but the replay grows with the run and it is more code; worth building if restarts turn out frequent (stage 4's connectivity run counts them) |
 | Save the state to a file every hour and load it | a saved Python object breaks when the code changes; a second copy of the state to keep consistent |
-| A stop that keeps positions open on purpose (e.g. a short update) | with the replay above, if ever |
+| A stop that keeps positions open on purpose (e.g. a short update) | with the replay above, if ever; built 2026-12-08 without the replay (`stop_keep`, Decisions) |
 
 ## Decisions
 | Date | Decision | By | Why |

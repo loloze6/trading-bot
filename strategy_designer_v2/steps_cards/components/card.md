@@ -8,7 +8,7 @@ on the working branch; merging into master stays the operator's go, with the bui
 Its card has sections a step card usually has not ("When it is called", "Unblocking"): like `loop`, it is called by
 another function and changes what that function does next.
 
-(Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no "Done when", its content (the checks and the status) is under "Validation (once, while the card is designed)".)
+(Sections adapted from `../HOW_WE_DESIGN_A_CARD.md`: no "Done when", its content (the checks and the status) is under "Validation (once, while the card is designed)".)
 
 ## Business objective, one question
 Which components must the bot gain so that the ideas waiting for them can be tested?
@@ -93,12 +93,14 @@ them) is a measure like any other: built as one component.
 
 ## The index line
 `components/INDEX.md`, one line per wish answered, for every run:
-`<run> | <plan id> | <wish name> | built: <class> (<settings>) | exists: <class> (<settings>) | cannot build: <reason>`
+`<run> | <plan id> | <wish name> | built: <Class> {<settings as JSON>} | exists: <Class> {<settings as JSON>} | cannot build: <reason>`
 - For: what each wish became, and which wishes are still open.
-- Used by: `select_next` (which blocked ideas are unblocked), the operator.
+- Used by: `select_next` (which blocked ideas are unblocked), `run_idea` (`wishes.unblocked`: step 3 called again),
+  `loop` (`wishes.open_wishes`: when to call this step), the operator.
 - Without it: a wish is answered twice, or a blocked idea is never unblocked.
 
-**Still open** = the wishes in the runs' wish lists with no line in the index: computed by code when needed, never
+**Still open** = the wishes in the runs' wish lists with no line in the index, or whose last line is a limit of the
+data at another data version ("A limit of the data"): computed by code when needed, never
 written by hand. The runs' wish lists are never changed: they are the runs' record.
 
 ## When it is called
@@ -124,7 +126,9 @@ VENV_PYTHON components/helper/build_component.py --runs NAME_run [NAME_run ...] 
 - The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - `--runs`: the runs whose open wishes are answered (`loop` passes the run in progress).
 - `--python`: the venv that runs the checks.
-- `--list`: prints the open wishes of those runs (run, plan id, wish name), with no model call and nothing built.
+- `--model`: the model (default `claude-opus-5-5`).
+- `--list`: prints the open wishes of those runs (run, plan id, wish name), the answered ones with their answer, and
+  the count of open wishes, with no model call and nothing built.
 Called again, it answers only the wishes still open: a wish with a line in the index is not asked twice, unless its
 line is a limit of the data and what the data gives a component has changed since ("A limit of the data").
 
@@ -187,6 +191,7 @@ components/
     wishes.py            the wishes, their answers, the open ones, the unblocking rule (used by select_next, run_idea)
     test_components.py   the tests of this code (a fake model call)
   builds/<class>/        per component built: answer.md (the calls' answers, then "checks:", the checks' output and the bot's suite)
+  builds/not_built/<run>/<plan>/<wish>/answer.md   per build tried and undone
   validation/reading.md  the validation (exercises 1 to 3 and the second night)
 (in trading-bot/: the class in strategies/strategy_components.py; its spec, the settings and the hand computation, in
  tests/built_components/<class>.py; the standard checks in tests/component_harness.py, run on every spec by
@@ -236,7 +241,7 @@ second night.
 - step 3: the catalogue's version in each plan's header (code only).
 
 ## Proof of the build (2026-11-17)
-- Tests: this step's 6, loop's and select_next's new ones; the cards' suite passes (57); the bot's suite passes (1,518,
+- Tests: this step's 6 (16 on 2026-12-21), loop's and select_next's new ones; the cards' suite passes (57); the bot's suite passes (1,518,
   with the harness run on `VolumeRatioComponent`, the first spec, which passes every check, real data included: 19
   coins, 13 s).
 - Nothing that runs today changes: `select_next`'s ranking of all 11 runs, old code against new, is identical (426
@@ -277,6 +282,13 @@ specs' `SETTINGS` are joined. Any difference, or neither side reads all the sett
 for the operator, as before. Built as `../orchestration/night_merge/card.md` rule 8; proof
 `../runs/MERGE_MECHANICS_BUILD_RUN.md` (both real cases replayed by rule to the class the hand resolution kept). No
 open wish is re-asked: the kept class already reads both runs' settings.
+
+## Open
+- Open (found 2026-12-21, not decided): a wish whose name holds " | " is never read as answered. `wish_name` keeps
+  what step 3 wrote before the first colon, which can hold " | " (`DownDayVolumeFadeRatio (...) | measures`);
+  `wishes.answers` splits an index line on " | ", so its line (`INDEX.md`, `night10_fallcalmlong_run`, plan 089-03)
+  reads as another wish: the wish stays open, is asked again at each call for that run, and the plan is never
+  unblocked.
 
 ## What this step does not do
 It does not test an idea, choose which ideas to run, change a component's output at its defaults, or change how the

@@ -63,7 +63,8 @@ in order with one result per step, and the run's cost and time.**
    - Used by: the operator.
    - Without it: no result to read.
 6. **Book by window**: each window's net return (`metrics.json`) averaged over the coins, chained in the windows' time
-   order, from 1. Labelled with years only.
+   order, from 1. Labelled with years only. `metrics.json` and `manifest.json` are read loose or from the record's
+   `periods.zip` (`common/record_files.py`).
    - For: seeing how the book's value moved over time.
    - Used by: the operator.
    - Without it: the measures of step 6 with no picture.
@@ -115,7 +116,7 @@ steps_cards/run_viewer/
     page.html        the page: style and code; build_page.py puts the data into it
     test_build_page.py
   runs.html          the output, rebuilt by the script; committed on the run-visualizer branch so a phone can open it
-                     (operator, 2026-11-17); ignored elsewhere (.gitignore)
+                     (operator, 2026-11-17); ignored elsewhere (.gitignore; untracked on the working branch 2026-12-18)
 ```
 Practice copied: a static report page (like a test coverage report): built from the files, one self-contained file,
 rebuilt in seconds, never edited by hand.
@@ -134,7 +135,7 @@ None: this function reads files and writes one page. No model call.
 The operator, by opening the page.
 
 ## Done when
-- [x] The page lists the 11 runs, and for each tested idea shows steps 3, 5, 6 and the step 7 lines from the files.
+- [x] The page lists every run (11 on 2026-11-17; 127 run names on 2026-12-18), and for each tested idea shows steps 3, 5, 6 and the step 7 lines from the files.
 - [x] The idea tree follows the ids, across runs.
 - [x] The book by window is drawn for every idea with a backtest.
 - [x] The operator has opened it on a phone (2026-11-17). First feedback built: dates, purpose subtitle, idea states,
@@ -155,8 +156,10 @@ It does not judge, rank, filter or recompute a result; it does not read prices; 
 
 ## How to use
 ```
-python strategy_designer_v2/steps_cards/run_viewer/helper/build_page.py
+VENV_PYTHON strategy_designer_v2/steps_cards/run_viewer/helper/build_page.py [--cards STEPS_CARDS_DIR] [--out FILE]
 ```
+It runs only on the pinned venv (`common/pinned_environment.md`) and takes no `--python`: started with another Python,
+it refuses. `--cards` and `--out` default to this `steps_cards/` and `run_viewer/runs.html`.
 Then open `strategy_designer_v2/steps_cards/run_viewer/runs.html`. On a phone: copy the file to it (any file app opens
 it), or serve the folder on the home network:
 `python -m http.server 8770 --bind 0.0.0.0 --directory strategy_designer_v2/steps_cards/run_viewer` and open

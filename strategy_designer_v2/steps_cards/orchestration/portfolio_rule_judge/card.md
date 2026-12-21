@@ -1,7 +1,8 @@
 # portfolio_rule_judge: is a rule of portfolio creation better on years not used to choose it?
 
 **Status: built and proven 2026-12-18 (night of 2026-12-18, session A, `../../runs/NIGHT_20261218_PORTFOLIO_RULE_RUN.md`),
-its proof below; called by `../combine/helper/update.py --honest` (two figures per version); for the operator's review.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`); no model call, so the AI
+its proof below; called by `../combine/helper/update.py --honest`, and by `update.py` after every new version (step 10,
+so through `run_idea` and `night_merge`), with `--made-before` the version's `made_utc` (two figures per version); for the operator's review.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`); no model call, so the AI
 section says why it has none. It makes standard the method of the night of 2026-12-17 (session 1,
 `../../runs/NIGHT_20261217_PORTFOLIO_CREATION_RUN.md`, iterations 28 to 43) and adds nothing of its own to it but the
 named rules and one file per judgement.
@@ -16,7 +17,8 @@ on all years, +41.4 % with it read only on the past (session 1, iteration 28). A
 can win by its lookahead. One judge, one frame, the same for every rule.
 
 ## Input
-- **One or more rules by name** (`RULES` in `helper/judge_rule.py`), each three parts, the words of
+- **One or more rules by name** (`RULES` in `helper/judge_rule.py`: 11 names; combine's brief_order is the judge's
+  `today`, with `today_sign` and `today_in_sample`; `update.judge_rule_of` maps a version's rules to a name), each three parts, the words of
   `../../common/distinct_bets.md` and the rules of `../combine/card.md`:
   | Part | Values | Meaning |
   |---|---|---|
@@ -31,6 +33,7 @@ can win by its lookahead. One judge, one frame, the same for every rule.
 - `--draws N`: N random tie-breaks per rule (for brief order, N random orders; for the largest set, N random second
   weights), drawn with the same seeds for every rule, so draw i of one rule is paired with draw i of the other.
 - `--against NAME`: the rule the others are compared with, window by window.
+- `--workers N` (default 3): parallel steps; `--without-run RUN` (repeatable): the books of that run left out.
 
 ## Output
 One file (`--out FILE.json`), the daily out-of-sample series beside it (`FILE.daily.csv.gz`) and the strategies held at each step (`FILE.held.json.gz`), and one line per rule
@@ -38,7 +41,7 @@ on the screen. Per rule: its parts; the strategies held and admitted (mean over 
 step; whether every set was solved to optimality; **the figures** (below); with `--draws`, the spread of the drawn
 tie-breaks (10 / 50 / 90 %) and the own tie-break's percentile; with `--against`, the windows won (2018-2026 and by
 sub-period, with the luck of a coin toss), the draws above the other's paired draws, and whether the own figure is
-above the other's 90th percentile.
+above the other's 90th percentile. The file also records `made_before` and `without_runs`.
 
 ## What an honest judgement is (the definition, before any field)
 **Walk-forward:** for every step k from 8 to 31 (windows 1..k known), the rule builds a portfolio from what was known
@@ -59,7 +62,8 @@ lucky tie-break is not read as the rule.
 **What stays uncorrected (said on every judgement):** step 5's verdict on the common record (read on all 32 windows:
 its measure needs window files not on this machine); step 5's verdict on the research record (it defines which books
 exist in the register); the ideas themselves (step 7 explored 2018-2021); the rules' own design (chosen after reading
-these years). Books without a research chart (62 of 259 on 2026-12-18) are out of the universe.
+these years). Books without a research chart (62 of 259 on 2026-12-18; 62 of 291 books with a common record on 2026-12-21) are out
+of the universe.
 
 ## Storage and naming
 `orchestration/portfolio_rule_judge/helper/judge_rule.py` (the judge), `test_judge_rule.py` (its tests). A judgement is
@@ -89,7 +93,9 @@ None: the judge computes. A model would add nothing a rule cannot state.
   the size; equal risk contribution gives equal shares (`test_judge_rule.py`).
 
 ## Done when
-The proof holds (done: the record, stage 2); every version's measures carry its honest figure beside the in-sample one.
+The proof holds (done: the record, stage 2); every version's measures carry its honest figure beside the in-sample one
+(2026-12-21: v8 to v27 and the three named versions do; v3 to v7 carry "not judged" (rules not recorded); v1, v2, v2b
+carry no `figures`).
 
 ## What this function does not do
 It builds no version and changes no rule (`../combine/`); it does not judge a change to the live book

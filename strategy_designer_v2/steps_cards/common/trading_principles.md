@@ -1,5 +1,7 @@
 # Trading principles: what every conclusion is checked against
 
+**2026-12-18: the step that read it (the challenge, `reasoning/challenge/`) was removed (`../runs/NIGHT_20261218_CLEAN_UP_RUN.md`, b1); no step reads it today. Kept: the operator's principles (in force 2026-12-10); whether a step of today's chain should read them is the operator's.**
+
 (Shared definition. **Status: in force 2026-12-10 (the operator: "Go for both"; proposed 2026-12-09, topic 72).** Read by the challenge step
 (`reasoning/challenge/`), pasted in its prompt. A principle is added only by the operator, or by a measured finding the
 operator accepts; each names its source.)

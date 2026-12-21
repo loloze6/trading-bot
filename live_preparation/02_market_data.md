@@ -6,11 +6,12 @@
 **Does every strategy on every coin receive, at the end of each of its bars, that bar's candle as its backtest
 received it, and never before the bar has ended?**
 
-## Today
+## Today (2026-12-03)
 - **The backtest** reads the coin's price file at the strategy's bar size (`local_data/kraken_<COIN>_<bar>.csv`,
   Kraken spot) and feeds the bars one by one to the bot's `CandleBuilder`, which hands each completed bar to
   `TradingBot._process_symbol_candle_completion`.
-- **The live branch** (one strategy, one coin) asks Kraken Futures every 60 s for the hourly candles completed since
+- **The live branch** (one strategy, one coin; removed 2026-12-04: the portfolio bot fetches 3 s after each hour, one
+  retry 5 s later, `live/portfolio_paper.py`) asks Kraken Futures every 60 s for the hourly candles completed since
   the last one fed (the forming one dropped: `live/kraken.py`, `fetch_completed_candles`), writes them to
   `candles.csv`, and feeds them to the same `CandleBuilder` (`DataManager.ingest_completed_rows`), which builds the
   strategy's 1h, 4h or 1d bar and closes it as soon as its last hour is in. Measured there: daily bars from hourly
@@ -36,7 +37,7 @@ each decides. Then ETH, and so on. At 01:00 only the 1h strategies have a bar to
 **Why this cannot leak:** only candles whose whole hour has passed are fetched; a bar is closed only when all its
 hours are in.
 
-## The other coins of the portfolio (2026-12-18, branch `night20261218-market-raw`; awaiting the operator's go)
+## The other coins of the portfolio (2026-12-18, branch `night20261218-market-raw`; on the working branch since 2026-12-20, on master since 2026-12-21 (E31); the host's commit in `06_live.md`, `4342b228232`, predates it)
 Only when a strategy of the portfolio reads the other coins of its run's list (the feed family `other_coins`:
 `trading-bot/data/other_coins.py`; the shared definition `strategy_designer_v2/steps_cards/common/run_coins.md`: the
 market of a run is the coins it trades). Live, the list is **the portfolio's own coins**:

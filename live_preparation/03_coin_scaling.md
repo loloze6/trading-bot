@@ -4,7 +4,8 @@
 Status: **built** (2026-12-07, the operator's go: "Go. Let's make it parametrized so that we can switch it on/off and
 back to the previous logic if results are very much deviating"). The code is in `trading-bot/live/portfolio.py`
 (`Portfolio.multiplier`), used by `portfolio_run.py` (`backtest`, `mock`) and `portfolio_paper.py` (`paper`, `live`).
-Its proof is below. It is on the working branch `coin-scaling`; merging into master stays the operator's go.
+Its proof is below. Built on branch `coin-scaling`; it is on master (already before the merge of 2026-12-21, `15e3bdc3355`) and
+on in `v8_24coins` (`06_live.md`'s file).
 
 ## Business objective, one question
 **Does each coin's money move about the same daily volatility, whatever the number of strategies on it, and does the
@@ -46,7 +47,7 @@ operator switch back to the previous sizing at once?**
   files are written exactly as before. `scales.csv` already holds the scale, scalar and factor included.
 - **The portfolio:** `trading-bot/portfolios/v8_20coins_coinscaled/`: v8_20coins' 15 strategy configs unchanged
   (byte-identical), `size` 1, and the block on with the values measured on active days (designer session,
-  `strategy_designer_v2/steps_cards/runs/f5_sizing/coin_scaling_active.json` on branch `ccr-6624e33e-aakrpv`). The
+  `strategy_designer_v2/steps_cards/runs/f5_sizing/coin_scaling_active.json`, made on branch `ccr-6624e33e-aakrpv`). The
   first values the brief gave (all days: factor 1.613, default 1.32) were replaced by these at the designer
   session's request before the proof was run. `portfolios/v8_20coins` is unchanged.
 

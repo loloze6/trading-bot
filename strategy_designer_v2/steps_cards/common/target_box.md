@@ -1,7 +1,8 @@
 What a run's target box is, how it is chosen, and how a run keeps to it (the operator, 2026-11-27; next steps B2.1,
 revised the same day). Read by `run_brief` (which writes it and checks the brief), step 2 and every step 7 line (the
 box is part of the brief's theme: `theme.md`), and `loop` (which records whether each idea acts in it).
-Code: `common/target_box.py`.
+Code: `common/target_box.py` (the file also holds the data's derived picture: `available_information`,
+`handed_bar_columns`, `feed_columns`, `workflow_venue`, `feed_files`, `data_text`; documented in `data_available.md`).
 
 **A run's target box is the box (`regime.md`: one of the six regimes and a side, long or short;
 twelve boxes) where the run searches for strategies.** It is where the portfolio lacks strategies: each run searches
@@ -31,7 +32,7 @@ analysis of the last version, `auto` is the rule below, unchanged.
   regime map": step 5 confirmed, step 6 profitable enough) whose idea names **exactly** the box's regime, on the
   box's side (a "both" strategy counts on each side). An idea naming only "agitated" or only "rising" does not count
   for "rising agitated": it does not say its effect lives there.
-- **Its share of market days:** the market's own share of the box's regime **on the 25 portfolio coins, 2016-2026**:
+- **Its share of market days:** the market's own share of the box's regime **on the 25 coins of the common records, 2016-2026** (the portfolio group is 35 since 2026-12-18):
   the coins and days of the common records (`data_use.md`, steps 9 and 10). Read from the last portfolio version built
   on them (`orchestration/combine/portfolios/<v>/boxes.csv`, the box reader `boxes.py` on each candidate's common
   record), each candidate counted once. **Why these coins:** the portfolio trades and is judged on them; a box is worth
@@ -58,12 +59,13 @@ brief's theme is the run's question; a theme about another market would set ever
 In a boxed run, **the theme's situation includes the box's regime and side** (`theme.md`). One note, written by code
 from the run's `target_box.json` (`target_box.py`, `theme_note`), is pasted after the brief wherever a prompt is given
 the brief: step 1 when it writes the run's brief or a discovery's brief (`01_brief/helper/make_brief.py --run`, which
-`run_brief` passes only for a boxed run; the brief then has `regime:` and `side:` header lines), step 2
+`run_brief` passes for a run given a direction (a box or kinds) or a data use; a boxed run's brief then has `regime:` and `side:` header lines), step 2
 (`02_ideation/helper/make_ideas.py`) and every step 7 line (`07_common/helper/analyse.py`, the
 lines 7.a to 7.g). It asks every idea to keep to the box: its situation in the box's regime, named in a `regime:`
 line, its position on the box's side, named in its `side:` line; and a discovery (a pattern off the theme) to be looked for inside the box only.
-Without a box the note is empty and the prompts are byte for byte as before. A variety run's note adds, after the box's part, the kinds the
-portfolio lacks (`direction.md`, "A variety run"; 2026-12-04); a normal run's note is unchanged.
+Without a box the box's part is empty. A variety run's note adds, after the box's part, the kinds the
+portfolio lacks (`direction.md`, "A variety run"; 2026-12-04), and a run given kinds of idea adds them last
+(`direction.md`); a run given no direction gets no note, and the prompts are byte for byte as before.
 
 ## A boxed run starts from the ideas already written in its box (next steps B13; the operator, 2026-11-27)
 **Before its first turn, a boxed run takes the untested ideas of every other run that name its box exactly**; they are

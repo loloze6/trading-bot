@@ -6,11 +6,12 @@
 **How does the account come to hold, on each coin, the target the strategies' records give, with as few orders as
 possible and no special case?**
 
-## Today
+## Today (2026-12-03; since 2026-12-04 `live` sends market orders: `03_live_mode.md`)
 - The backtest fills every trade of a record at the bar's close, with the Kraken futures fee (5 bps) and the coin's
   slippage (`config/cost_model.json`, `MockExecutionHandler`), any size.
 - The live branch sends no order (orders off; its steps 4 "orders logged" and 5 "real orders" not started).
-- This branch's Binance order code (`execution/execution_handler.py`, `ExecutionHandler`) goes with the merge.
+- This branch's Binance order code (`execution/execution_handler.py`, `ExecutionHandler`) goes with the merge (removed
+  2026-12-03, `02_build.md` step 1).
 
 ## The words
 | Word | Meaning |
@@ -23,7 +24,8 @@ possible and no special case?**
 ## The mechanism (agreed)
 1. **Every hour, after the bars of that hour are decided** (and at 00:00 after the scales are set), **for every coin**:
    the target, the account's position, the difference rounded to the **nearest** step (0.00072 → 0.0007;
-   0.00076 → 0.0008).
+   0.00076 → 0.0008). Before the difference, when `max_leverage` is given, the cap scales every target alike so that
+   the positions stay at most `max_leverage` × the account (topic 70; `live/portfolio.py`, `cap`).
 2. **One market order per coin** when the rounded difference is not zero and worth at least the minimum order value: buy if positive, sell if negative; a sell
    larger than the long turns the position short in the same order.
 3. **Nothing else.** The target changes only when a record trades or at 00:00, and the position only when an order
@@ -40,13 +42,14 @@ The same steps 1 to 3; only who fills the order and where the total and the posi
 |---|---|---|
 | `backtest`, `mock` | a simulated exchange account, filled at the hour's close with the backtest's costs | that simulated account |
 | `paper` | **nothing is sent**: the orders are computed and recorded | Kraken Futures' API (the real account) |
-| `live` | Kraken Futures, market orders | Kraken Futures' API (`portfolioValue`, open positions: `live/kraken.py`, `account_snapshot`) |
+| `live` | Kraken Futures, market orders | Kraken Futures' API (`portfolioValue`, open positions: `live/kraken.py`, `account`) |
 `paper` (revised 2026-12-03, `02_modes.md`): it reads the real account and sends nothing, so the real position stays as
 it is; its orders are what `live` would send from the account's actual position. That the account reaches its
 targets is proven in `backtest` and `mock`.
 
 ## Parked
-- An order refused, partly filled, or the exchange down (beyond the next hour's catch-up).
+- An order refused, partly filled, or the exchange down (beyond the next hour's catch-up). Built in `live` since: each
+  recorded in `fills.csv` and counted in `summary.md`; at a stop, sent again up to 3 times (`06_live.md`, case 4).
 - Margin and leverage: stage 3.
 - The real fees and fill prices against the records': B.8.
 - The order in which the coins' orders are sent; limit orders.

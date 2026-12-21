@@ -21,7 +21,7 @@ cost nothing but waiting. v4 by year on the common records: +18 to +54 % a year 
 | Last complete day | the last complete day **every** file the version reads covers: the minimum over the portfolio coins and over the bar sizes its strategies read (each strategy's plan, `data-bar`; an intraday day is complete at its last bar). Since 2026-12-21: before, the latest day of the daily files, and the fresh-dates test lost every 1-hour and 4-hour strategy, whose files ended 9 days earlier (`../../runs/A1220_NEXT_VERSION_RUN.md`, section 6) |
 | A strategy with no record | an update stops, writing no day, and names it: a portfolio without some of its strategies is not the version (2026-12-21) |
 | Warm-up | the earlier days a strategy reads to compute its measures; they are before the first forward day and are not counted |
-| Portfolio coins | `common/coins.py`, `portfolio_group()`: 25 coins; the final coins are not among them |
+| Portfolio coins | `common/coins.py`, `common_record_coins()`: the 25 coins of the common records; the final coins are not among them (the portfolio group, `portfolio_group()`, is 35 since 2026-12-18) |
 | A day's portfolio return | coin by coin, the sum of the strategies' returns that day at the version's weights; then the mean over the coins (`combine/card.md`, rule 6) |
 | A day's holding return | on the same coins that day, each coin's close-to-close return; their mean (equal weight) |
 | Forward record | one version's file of forward days, each with the portfolio's return and holding's |
@@ -81,7 +81,7 @@ whatever the day shows. It lists no idea, no attempt and no choice, and nothing 
   returns are computed only between two closes of the forward window, so the first one ends on the day after the start
   day; then the code keeps only days strictly after the start day and refuses to append any other (two tests).
 - The data tool writes finished days only, and never changes a row it already has.
-- **The final coins are never read:** the coins come from `portfolio_group()`, the data tool is called with those coins
+- **The final coins are never read:** the coins come from `common_record_coins()`, the data tool is called with those coins
   by name, and the helper's code never names the final group (a test says so, as `common_record`'s).
 
 ## The holdout dates
@@ -121,10 +121,12 @@ orchestration/forward_record/
   <version>/days.csv              appended only
   <version>/record.md             rewritten at each update
 The engine's files of the last update, in each strategy's run, beside its common record:
-  04_backtest/<run>/forward_<version>/backtests/<plan id>/   run.md, config.json, <SYMBOL>/w1/, chart_bars.csv.gz
+  04_backtest/<run>/forward_<version>/backtests/<plan id>/   run.md, config.json, <SYMBOL>/w1/, chart_bars.csv.gz,
+                                                            periods.zip (since 2026-12-20)
 ```
 The engine's files are replaced at each update (the window is run again from the start day); the chart files are
-committed with the update, the windows' large files stay local, as in every record. `run.md` is the runner's: its Data
+committed with the update, the windows' large files stay local, as in every record; since 2026-12-20 the runner
+(`common_record.backtest`) packs the per-period files in `periods.zip` (`common/record_files.py`). `run.md` is the runner's: its Data
 line names the research windows file (the runner's fixed text); the window run is the forward one.
 
 ## How to call it
@@ -161,14 +163,16 @@ The tests pass; v4's record exists; the proof on past days is in `runs/BUILD_A9.
    tool extends the daily files only. The hourly files of 6 portfolio coins (BTC, ETH, LTC, XMR, XRP, ZEC) stop on
    2026-11-17, those of 10 others at the end of 2025. Until they are extended, the record holds v4's 10 daily
    strategies, and each day's line says so (`strategies`). Kraken's public API serves the last 30 days of hourly bars:
-   an hourly extension of the 6 coins is possible **until about 2026-12-17**, after which the gap needs Kraken's
-   archive. It is a change to the data tool (shared code: the operator's go). A day written without the strategy stays
+   an hourly extension of the 6 coins was possible until about 2026-12-17; it was not made (their files still stop on
+   2026-11-17, checked 2026-12-18), so the gap now needs Kraken's archive. It is a change to the data tool (shared code: the operator's go). A day written without the strategy stays
    so: the file is never rewritten.
 3. **How the monthly update is started:** by hand, by the batch command, or by a schedule (`runs/BUILD_A9.md` proposes).
 4. **The start is flat.** A strategy that would have been in a position on the start day (entered earlier) is not in
    it here; on the 60-day proof this explains the gap with the common records (-1.905 % against -1.901 %).
-5. **Holding** here is the mean of the coins the portfolio has a return on that day; if next steps A10 fixes one
-   holding bar, this definition follows it.
+5. **Holding** here is the mean of the coins the portfolio has a return on that day, each coin's close read from the
+   strategies' chart files (`forward_record.py`, `day_returns`). Open (found 2026-12-18, not decided): next steps A10
+   (2026-11-27) made `combine` read holding from the coins' daily data files (`../combine/card.md`, "Holding is one
+   number"); this function did not follow, so the two read holding differently.
 
 ## What this function does not do
 It does not choose or change a version, a strategy or a weight; it does not read the final coins, judge the version,

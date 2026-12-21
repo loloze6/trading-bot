@@ -1,6 +1,6 @@
 # Topic 34: why a real idea does not pay, and an idea that pays for its trip
 
-Status: open (designing)  
+Status: decided 2026-11-20 (the operator): the diagnosis is a temporary tool (`34_review/`); what it found is built into the steps: the idea's size in step 5 (`size.json`, `05_verification/card.md` 6b) and the size against the cost of a trade in step 7 (`07_common/card.md`, `07_common/helper/analyse.py`)  
 Where: research: shared definitions (`common/`), the observe-and-advise stage (topic 08), steps 2 and 7  
 Opened: 2026-11-20, a session, from the holding night (`runs/HOLDING_NIGHT_RUN.md`, sets 1 and 2); widened the same day
 by the operator: "identified too late, closed too late, or...", and "do not bet on a trending market by holding".

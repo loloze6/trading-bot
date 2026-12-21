@@ -2,8 +2,9 @@
 
 A function card (no model call): whether a result's loss is the regime's or the strategy's, read after the fact.
 (Sections adapted from `../../HOW_WE_DESIGN_A_CARD.md`: no model of its own, so "The AI" says why there is none; no
-variants were compared, the standard was chosen by `../../runs/REGIME_OR_STRATEGY_PICTURE_RUN.md`; "When" and "By
-whom" are added because this function is called by people only.)
+variants were compared, the standard was chosen by the picture run `REGIME_OR_STRATEGY_PICTURE_RUN.md` of the branch
+`regime-or-strategy-picture`, a file not in this repository: `../../runs/REGIME_OR_STRATEGY_TOOL_BUILD_RUN.md` quotes it, and
+`../../runs/regime_or_strategy_tool/proof_b.md` reproduces its numbers; "When" and "By whom" are added because this function is called by people only.)
 **Why its own folder:** every function has its own card. It reads the portfolio's contributions with the analysis's
 own code (`../portfolio_analysis/helper/analyse_portfolio.py`: `record_coin_days`, `weighted`, `contributions`), but
 it is not part of the analysis: nothing it gives is written in a version's folder or read by the direction.

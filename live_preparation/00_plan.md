@@ -1,7 +1,7 @@
 # Live preparation: the plan
 
-Status: agreed with the operator, 2026-12-02 (this card). Nothing here trades: each stage below says what it needs and
-who decides.  
+Status: agreed with the operator, 2026-12-02 (this card). Stage 6 trades real money since 2026-12-09 17:00 UTC (`06_live.md`; the host's run records are not in the repository)
+(`06_live.md`); each stage below says what it needs and who decides.  
 Where: this folder, `live_preparation/`, one card per stage (`NN_<subject>.md`) with its files beside it. The research
 workflow stays in `strategy_designer_v2/steps_cards/`; its next steps (section F, "Toward live") point here.
 
@@ -23,9 +23,9 @@ risk checked before it is taken?**
 | 1 | **Funding** | a quick check of what perpetual futures' funding would cost v8 (spot prices are the backtests' stand-in; the futures-price topic is not reopened: judged not decisive earlier) | the operator, on the check | `01_funding_check.md` |
 | 2 | **The bot runs a portfolio** | the bot's features for several strategies on several coins at once, at fixed weights, as the portfolio is built (`combine.py`, rule 6); what exists, what is missing | discussed with the operator first | `02_bot_portfolio.md` (specified and built for backtest, mock, paper, 2026-12-03; report `02_report.md`; `live` mode moved to stage 3) |
 | 3 | **The bot's parameters** | the mechanisms that let the bot be set and trade: the size, the safety stop, `live` mode (sending orders); what happens in every operational case. Mechanisms, not values (the operator, 2026-12-03) | the operator | `03_bot_parameters.md` (built 2026-12-04: size, safety stop, `live` mode, the operational cases) |
-| 4 | **Hosting, then a connectivity run** | where the bot runs; then paper trading for 2 to 3 days: the bot connects, reads prices, places paper orders, keeps its state; nothing judged on profit | the operator | `04_hosting.md` (specified and built 2026-12-04; installed on netcup 2026-12-06; the connectivity run passed 2026-12-08) |
+| 4 | **Hosting, then a connectivity run** | where the bot runs; then paper trading for one day after the tests (D11 in `04_hosting.md`, planned 2 to 3 days): the bot connects, reads prices, places paper orders, keeps its state; nothing judged on profit | the operator | `04_hosting.md` (specified and built 2026-12-04; installed on netcup 2026-12-06; the connectivity run passed 2026-12-08) |
 | 5 | **Paper trading, mocked and fast-forwarded** | the bot as it will trade (v8_24coins, 538 USD, its stop and cap) played fast on the unseen months (2026-09-01 to the day before the run), its decisions replayed by the backtest engine, its result read in a standard report against the expected range. In parallel with stage 4 | the operator, after stage 2 | `05_mock_paper_trading.md` (**done 2026-12-08**: built and rehearsed, replay 360 of 360, +12.35 % on the unseen months against holding's −26.1 %; the rehearsal counts as stage 5, no host mock or paper day, the operator: "Go for all") |
-| 6 | **Live, small money, closely watched** | the bot trades real money at a small size; daily checks against the expected results | the operator | `06_live.md` (**live since 2026-12-09**: `v8_24coins` on 538.60 USD) |
+| 6 | **Live, small money, closely watched** | the bot trades real money at a small size; daily checks against the expected results | the operator | `06_live.md` (**live since 2026-12-09**: `v8_24coins` on 538.60 USD, as `06_live.md` says (the host; no record in the repository); which file the host trades is open there) |
 
 Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 
@@ -40,7 +40,9 @@ Stages 4 and 5 run in parallel once stage 3 is done; stage 6 needs both.
 ## Points to keep in mind
 - **Research while live preparation runs:** the research loop (topic 60) is not restarted automatically after the final
   test; the operator restarts it. A later portfolio version would need its own final test (on the newly drawn coins)
-  before it could replace the traded one; the rule for replacing a traded version is to be written before stage 6.
+  before it could replace the traded one; the rule for replacing a traded version was to be written before stage 6.
+- **Open (found 2026-12-21):** that rule is not written, and stage 6 runs since 2026-12-09 (`06_live.md`'s L8 covers a
+  smaller size or a strategy or coin off, and a new strategy or coin only after its final test).
 - **The mocked months must be unseen:** research used the 4-month windows up to the last complete one
   (`04_backtest/windows/research_2016.json`, ending 2026-08-31); the days after it were not used to choose anything.
   Stage 5 plays all of them (the operator, 2026-12-08), on Kraken's own candles fetched by the mock (the research's

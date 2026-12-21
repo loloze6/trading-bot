@@ -40,8 +40,9 @@ every strategy decides exactly as in its backtest?**
 1. **A bar closes** on a coin and a bar size: each strategy on that coin and bar size decides on its own record,
    exactly as in its backtest. Its record may change (it bought, sold, closed) or not.
 2. **At 00:00 UTC, once a day**, after the daily bars are decided: the account's **total** is read (`live`: from the
-   exchange's API, Kraken Futures' `portfolioValue`: collateral plus open profit or loss and funding, as the live
-   branch reads it in `live/kraken.py`, `account_snapshot`), and for each strategy on each coin:
+   exchange's API, Kraken Futures' `portfolioValue`: collateral plus open profit or loss and funding, in
+   `live/kraken.py`, `account`; in `paper` and `live` it is read every hour, for the safety stop and the cap, and used
+   for the scales at 00:00), and for each strategy on each coin:
    `scale = weight × (total ÷ N) ÷ its record's value`.
 3. **Its real holding** = its scale × the coins its record holds. Between two trades of its record it does not move
    (it drifts with the price, as the record does).

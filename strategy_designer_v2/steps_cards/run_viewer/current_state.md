@@ -1,3 +1,5 @@
+Measured 2026-11-17 on 11 runs; not updated since (127 run names on 2026-12-18): read as that day's picture.
+
 # The run viewer: current state (measured 2026-11-17 on branch ccr-6624e33e-aakrpv at 374eb5a48)
 
 ## The runs

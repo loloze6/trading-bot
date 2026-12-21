@@ -2,7 +2,7 @@
 
 Status: **specified and built for `backtest`, `mock` and `paper` (2026-12-03); the build and its proofs: `02_build.md`;
 the session's report: `02_report.md`.** `live` mode moved to stage 3 (`03_bot_parameters.md`).
-Where: `live_preparation/` (`00_plan.md`, stage 2). Branch `live-prep-bot-portfolio`.
+Where: `live_preparation/` (`00_plan.md`, stage 2). Branch `live-prep-bot-portfolio`, merged into master 2026-12-04 (`03_bot_parameters.md`, Decisions).
 
 **Scope (the operator, 2026-12-03): this stage builds the bot's capabilities, not its parameters.** Which strategies,
 which coins, which weights, how many coins, the account size: all of it is written in the configuration given at
@@ -38,7 +38,7 @@ coins, at fixed weights), with each strategy deciding exactly as its backtest de
 coin the position the portfolio's own arithmetic gives?**
 
 ### A.2 From the bot of today to a portfolio, one step at a time (agreed 2026-12-03; the full definition: `02_slice.md`)
-**Today:** the bot trades **1 coin with 1 strategy**: all the account's money is that strategy's, on that coin.
+**Before stage 2:** the bot traded **1 coin with 1 strategy**: all the account's money is that strategy's, on that coin.
 
 **Three words** (the operator's vocabulary, 2026-12-03):
 | Word | Meaning | Example |
@@ -102,7 +102,7 @@ This is the research's rule 6: on a coin, each strategy's result × its weight, 
 Example: its backtest refuses a change smaller than 20 % of its part (the band). 077-01 invests 60 %; if it now asks
 for 50 %, the change is 10 %: no trade. To know it holds 60 %, it cannot ask the exchange: the exchange says "bought 40
 USD of BTC", the three strategies together. So the bot keeps, for each strategy on each coin, the accounts its
-backtest keeps: its part, what it holds, its last bet and for how long (the live branch keeps exactly this for its
+backtest keeps: its part, what it holds, its last bet and for how long (the live branch kept exactly this for its
 single strategy: its "local book").
 
 **Step 2: several coins.** Each coin gets its slice (1/N, agreed) and does step 1. Once a day every slice is set back
@@ -140,7 +140,7 @@ any case. **Recommended: coin first**, as rule 6 is written.
 | Make `TradingBot` multi-coin, multi-strategy | changes the backtest's own decision code: the research's results would no longer come from the code that trades; `TradingBot` refuses several coins on purpose ("a capable multi-symbol path is a separate orchestrator, not this class behind a flag", `core/trading_bot.py:97`) |
 | **Two layers in one process (chosen to discuss)** | every pair is the backtest's code, so its decisions can be proven identical by replay (already done for one pair); the portfolio layer is small, new, and testable by hand values |
 
-### A.5 What is reused, what is new
+### A.5 What is reused, what is new (2026-12-03; `live/runner.py` removed 2026-12-04, `build_book` is in `live/instance.py`)
 | Block | Reused (where) | New |
 |---|---|---|
 | 1 Market data | `live/kraken.py` `fetch_completed_candles`; `DataManager.ingest_completed_rows` → `CandleBuilder` (live branch) | one fetch per coin handed to all its pairs |
@@ -172,7 +172,7 @@ discuss** until the operator rules; then **agreed** with the date. Details below
 | B.6 | The clock: one hourly cycle | **closed** (2026-12-03): `02_clock.md` |
 | B.7 | State: stop and restart | **closed** (2026-12-03): `02_stop_restart.md` |
 | B.8 | Records | **closed** (2026-12-03): `02_records.md` |
-| B.9 | The modes and the proof | **in progress**: four modes agreed (`02_modes.md`); `backtest`, `mock`, `paper` built (`02_backtest_mode.md`, `02_mock_mode.md`, `02_paper_mode.md`); `live` to discuss |
+| B.9 | The modes and the proof | **built**: four modes agreed (`02_modes.md`); `backtest`, `mock`, `paper` built (`02_backtest_mode.md`, `02_mock_mode.md`, `02_paper_mode.md`); `live` built 2026-12-04 in stage 3 (`03_live_mode.md`) |
 
 ### B.1 The launch configuration: what runs (closed 2026-12-03: `02_portfolio_config.md`)
 One `portfolio.json` (the coins; per strategy its config, bar size, weight) on top of the research's strategy configs,
@@ -206,8 +206,8 @@ Every hour: fetch; the instances whose bar closed decide on their records; at 00
 set; every coin compared with its target, orders; records written. The full card: `02_clock.md`.
 
 ### B.7 State: stop and restart (closed 2026-12-03: `02_stop_restart.md`)
-A stop closes every position; a restart warms up again and starts every record flat (scales set at once); a crash is
-handled by the same rule (the first cycle closes what is left open); `paper`'s simulated account saved every hour.
+A stop closes every position (except `stop_keep`, 2026-12-08: `02_stop_restart.md`); a restart warms up again and starts every record flat (scales set at once); a crash is
+handled by the same rule (the first cycle closes what is left open); `paper` reads the real account (its simulated account dropped the same day).
 The full card: `02_stop_restart.md`.
 
 ### B.8 Records (closed 2026-12-03: `02_records.md`)
@@ -224,9 +224,9 @@ Four modes, one more real piece in each, built and proven in this order: `backte
 | Topic | Belongs to | Note |
 |---|---|---|
 | Warm-up: leave a not-warmed pair out instead of refusing the run; re-check at each start | B.3 | parked by the operator, 2026-12-03 |
-| Account-level risk limits (a stop on a fall, a cap on exposure) | stage 3 | the risk gate exists per pair, off; nothing added without the operator's ask |
+| Account-level risk limits (a stop on a fall, a cap on exposure) | stage 3 | built: the safety stop (2026-12-04, `03_safety_stop.md`), the cap `max_leverage` (2026-12-07, topic 70) |
 | Funding paid: recorded per coin and day | B.8 | `01_funding_check.md`: about 1.2 points a year on v8 |
-| Order refused, partly filled, exchange down | B.5 | |
+| Order refused, partly filled, exchange down | B.5 | refused or partly filled (`live`): recorded in `fills.csv`, counted in `summary.md`, the next hour orders the rest; at a stop, sent again up to 3 times (`06_live.md`, case 4) |
 | Margin, leverage, the account's currency | B.5 / stage 3 | |
 | Exchange rate limits for many coins | B.2 | one request per coin and hour |
 | Spot candles in the research, futures candles live | B.2, topic 09 | accepted; 5 decisions in 321 days differ |
@@ -235,7 +235,7 @@ Four modes, one more real piece in each, built and proven in this order: `backte
 | Limit orders | B.5 | market orders agreed |
 | Notifications, monitoring, a viewer | topics 12, 14 | |
 | Hosting | stage 4, topic 11 | |
-| Replacing a traded portfolio by a newer version | `00_plan.md` | rule to write before stage 6 |
+| Replacing a traded portfolio by a newer version | `00_plan.md` | rule to write before stage 6; not written (`00_plan.md`, Open) |
 | Real fees and slippage against the modelled ones | B.8 | recorded beside the books' |
 
 ## D. Decisions

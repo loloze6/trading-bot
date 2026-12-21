@@ -1,6 +1,7 @@
 # Stage 2, the bot runs a portfolio: the session's report (2026-12-03)
 
-Branch `live-prep-bot-portfolio`, pushed; **nothing merged into master** (the operator's go, CLAUDE.md). The session
+Branch `live-prep-bot-portfolio`, pushed; **nothing merged into master** (the operator's go, CLAUDE.md; merged
+2026-12-04, `03_bot_parameters.md`). The session
 closes here (the operator, 2026-12-03). The specification: `02_bot_portfolio.md` and its feature cards; the build and
 its proofs: `02_build.md`.
 
@@ -77,6 +78,9 @@ two tests; mock fetched once, `--days N`; P3 before costs; instances in parallel
 matter for these cards. The operator's remark on rule 5 (a weight per box) was sent to the research designer.
 
 ## Open, for the next session
+Done since: `live` mode and the merge (2026-12-04, `03_bot_parameters.md`); a real `paper` run (from 2026-12-06,
+`04_hosting.md`).
+
 | Topic | Where |
 |---|---|
 | **`live` mode** (orders sent): the trading key, a refused or partly filled order, a safety switch at launch (e.g. `--orders on`), tests with a fake Kraken; first real orders only at stage 6 | `02_modes.md` |

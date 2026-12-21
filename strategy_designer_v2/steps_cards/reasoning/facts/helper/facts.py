@@ -4,7 +4,7 @@
 
 When the portfolio loses money, what exactly happened? Observed on the explore half only (2016-01-01 to 2021-12-31,
 common/data_use.md), on the portfolio as it is really traded and sized (the sizing's frame, read with
-reasoning/room/helper/room.py's `observations`): every losing day in its episode (a drawdown, from the last high to the
+`observations` below): every losing day in its episode (a drawdown, from the last high to the
 recovery), normal days beside, and the 5 deepest episodes shown apart. Writes facts/C_run/days.csv, facts.json, facts.md.
 
 Why this cannot leak: a description of finished records after the fact; no day after 2021-12-31 and no final coin is
@@ -21,7 +21,7 @@ STEP = HERE.parent
 REASONING = STEP.parent
 STEPS = REASONING.parent
 ROOT = STEPS.parents[1]
-for _p in (STEPS / "common", REASONING / "comparison" / "helper", REASONING / "room" / "helper"):
+for _p in (STEPS / "common", REASONING / "comparison" / "helper"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -204,12 +204,60 @@ def markdown(f):
     return "\n".join(L) + "\n"
 
 
+# The sizing's frame, one row per coin-day and book (moved verbatim from reasoning/room/helper/room.py on 2026-12-18, the
+# clean-up: today's chain reads it here; room/ is an earlier design).
+def observations(portfolio):
+    """The portfolio in the frame that sets its size (since 2026-12-14, `runs/NEED_STEP_RERUN_RUN.md`: "the portfolio's
+    falls" are the falls of the series whose worst fall sets the size; the judge measured that the portfolio's own 24
+    coins and the sizing's frame can disagree). The sizing's own code (`sizing.md`, combine/helper/sizing.py): the books'
+    returns on the common records' coins (`Book.common_records`), weighted (`sizing.combined`, here kept book by book),
+    at the coin factors and the correlation factor `sizing.factors` measures, the coins averaged day by day
+    (`sizing.at_coin_factors`); the 5 deepest falls of that daily series (`compare.falls_of`). One row per coin-day and
+    book: its term of the day's return in that frame (the terms of a day sum to the series), labelled with its fall
+    ("fall 1" .. "fall 5", "outside") and its box: the coin's regime at the previous close (`compare.coin_regime_prev`)
+    and the side of the book's previous-close position."""
+    import numpy as np
+    import pandas as pd
+    import compare
+    import portfolio_book as pb
+    import sizing as sz
+    B = pb.Book(538.0, portfolio)
+    R, P, w = B.common_records()
+    f = sz.factors(R, P, w, [c + "USD" for c in B.coins])
+    cf, corr = f["coin_factor"], f["correlation_factor"]
+    ret = sz.combined(R, w)
+    ret = ret[ret.index.get_level_values("coin").isin(list(cf))]
+    _, day = sz.at_coin_factors(ret, cf)
+    series = day * corr
+    falls = compare.falls_of(series)
+    listed = [{"fall": f"fall {k}", **x} for k, x in enumerate(pb.falls(series.sort_index(), compare.FALLS), 1)]
+    ix = ret.index
+    coins = ix.get_level_values("coin")
+    n_day = pd.Series(1, index=ix).groupby(level="day").transform("size").to_numpy()
+    scale = pd.Series(cf).reindex(coins).to_numpy() * corr / n_day
+    terms = (R.loc[ix] * w).mul(scale, axis=0)
+    pos = P.loc[ix]
+    long = terms.stack(future_stack=True).rename("value").reset_index()
+    long.columns = ["day", "coin", "strategy", "value"]
+    side = pos.stack(future_stack=True).to_numpy()
+    long["side"] = np.where(side > 0, "long", np.where(side < 0, "short", "flat"))
+    long = long[long.value.notna()].reset_index(drop=True)
+    long["coin"] = long.coin.str[:-3]
+    reg = compare.coin_regime_prev(long[["day", "coin"]].drop_duplicates())
+    long = long.merge(reg[["day", "coin", "regime"]], on=["day", "coin"], how="left")
+    long["regime"] = long.regime.fillna("unknown")
+    long["box"] = long.regime + ", " + long.side
+    long["fall"] = long.day.map(lambda d: falls.get(d, "outside"))
+    check = long.groupby("day").value.sum().reindex(series.index).fillna(0.0)
+    assert float((check - series).abs().max()) < 1e-9, "the terms do not sum to the sizing's series"
+    return long[["day", "coin", "strategy", "value", "fall", "box", "regime"]], listed
+
+
 def run(portfolio, out_dir):
     import compare
     import coins as coin_rules
     import portfolio_book as pb
-    import room
-    obs, _ = room.observations(portfolio)
+    obs, _ = observations(portfolio)
     obs = obs[(obs.day >= EXPLORE_START) & (obs.day <= EXPLORE_END)].reset_index(drop=True)
     final = set(coin_rules.FINAL)
     assert not final & set(obs.coin), f"a final coin was read: {final & set(obs.coin)}"

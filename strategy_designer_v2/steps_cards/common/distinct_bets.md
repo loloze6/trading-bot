@@ -2,10 +2,10 @@
 
 (Shared definition, `../HOW_WE_DESIGN_A_CARD.md`; a definitions card: no input, output or model sections, so the card's
 shape is the words, each with its business definition, its reason, one real example and how it is read. Written
-2026-12-18 (night of 2026-12-18, session A, `runs/NIGHT_20261218_PORTFOLIO_RULE_RUN.md`), before any code of the new
+2026-12-18 (night of 2026-12-18, session A, `../runs/NIGHT_20261218_PORTFOLIO_RULE_RUN.md`), before any code of the new
 rule. Asked by the operator, 2026-12-17: ""keep the largest set of really different bets" ok if we define properly and
 cleany the terms "set" and "bets" meaning busines definition and card." The designer's draft was the starting point;
-where this card departs from it, it says so and why. Examples: `runs/night_20261218/portfolio_rule/definitions_examples.py`
+where this card departs from it, it says so and why. Examples: `../runs/night_20261218/portfolio_rule/definitions_examples.py`
 and `definitions_examples2.py`, their `.json`; the common records of the 25 portfolio coins, all 32 windows, the
 register's kinds, unless said.)
 
@@ -14,7 +14,7 @@ register's kinds, unless said.)
 of strategies holds the most sources at once?**
 Why: a portfolio's return at the accepted fall grows with the number of independent sources of return it holds, not
 with the number of strategies (two copies of one source fall together). Night of 2026-12-17 (session 1): a portfolio
-holding as many distinct bets as possible beat today's rules (which keep whichever version of a bet was found first)
+holding as many distinct bets as possible beat the rules then in force ("brief_order", in force until 2026-12-20, which keep whichever version of a bet was found first)
 on years not used to choose, and the gain disappeared when near-copies were counted as distinct (rule 4's bar loosened
 to 0.7) or when "the same" was read on all days (a plain correlation).
 
@@ -44,7 +44,7 @@ This is rule 4's existing test (`orchestration/combine/card.md`, rule 4; `combin
   coin is, at the day's close, in the regime of a box both are placed in; its daily return there is the mean over
   those coins. **Why those days, not all days:** two strategies compete only where both trade; on the days either is
   flat its return is 0, and those days dilute the correlation, so a strategy that trades rarely looks unlike
-  everything. Measured (all 202 strategies admitted today, the register's kinds): of the **6,059 pairs** that are the
+  everything. Measured (all 202 strategies admitted on 2026-12-18, the register's kinds): of the **6,059 pairs** that are the
   same bet on the days of their shared boxes, **1,988 (33 %)** have a correlation under 0.6 over all calendar days. The
   pair above: 0.87 on its shared box's days, **0.27 over all days**. Session 1 (iteration 25): with a plain correlation
   the largest set holds near-copies (41 strategies against 37) and loses the whole gain (+49.2 % against +65.9 % a year
@@ -61,9 +61,9 @@ This is rule 4's existing test (`orchestration/combine/card.md`, rule 4; `combin
 
 ### A set of distinct bets
 **A group of admitted strategies, at one date (a version, built on the records known then), in which no two are the
-same bet.** "Admitted" is the portfolio's rule 2 in force (today: step 5 confirmed on its own run and on the
-portfolio coins, step 6 profitable enough, not shown to lose in a box; the new rule: the same without step 6's Calmar
-check).
+same bet.** "Admitted" is the portfolio's rule 2 in force (since 2026-12-20, distinct_bets's: step 5 confirmed on its
+own run and on the portfolio coins, step 6 profitable enough or failed on its Calmar alone (its other checks still
+asked), not shown to lose in a box; brief_order's, until then: the same with step 6 profitable enough).
 - *Example:* v24's 18 strategies: of their 153 pairs, 101 share a box on at least 365 days; the largest correlation
   among them is 0.595 (under 0.6), the mean 0.21. A set of distinct bets.
 
@@ -75,26 +75,28 @@ still equal, the first by key. It reads no return, no Sharpe, no verdict: only w
 how closely the others move together; it does not depend on the order the strategies were found in.
 - *Why the most:* each distinct bet is a separate source of return; at the same accepted fall, more independent
   sources give a higher return (the diversification argument; Grinold's law: the return per unit of risk grows with
-  the square root of the independent bets). Session 1 (iteration 17): today's 18 hold about 10.5 independent bets, the
+  the square root of the independent bets). Session 1 (iteration 17): brief_order's 18 hold about 10.5 independent bets, the
   largest set's 34 about 13.3.
 - *Why "move together least" to break a tie:* among sets of the same size, the one whose bets are the most really
   different. It is the designer's draft, made exact. **It departs from session 1's tie-break** (the lowest sum of
   correlations of each held strategy with the strategies it is related to), which had no business reason of its own
-  (it came from a heuristic's order). Measured today: both reach 34 strategies; they share 25; the sum over the held
+  (it came from a heuristic's order). Measured on 2026-12-18: both reach 34 strategies; they share 25; the sum over the held
   pairs is 86.8 (this card's) against 91.3 (session 1's).
 - *How it is found:* an exact integer program (`scipy.optimize.milp`): first the largest size, no two held strategies
   the same bet (the maximum independent set of the "same bet" graph, a standard problem); then, at that size, the
-  least sum. Today's 202 admitted strategies: 34 held, solved to optimality in 33 seconds.
-- *Example:* built today on all windows (paying + Calmar-only, register kinds), 202 admitted, 6,059 same-bet pairs:
-  the largest set holds **34** strategies; today's rules (brief order) hold 18.
-- *Today's rule 4 against this definition:* brief order also yields a set of distinct bets (no two the same bet),
+  least sum. The 202 admitted strategies of 2026-12-18: 34 held, solved to optimality in 33 seconds. The solver has
+  a 15-minute limit; a set not solved to optimality within it is said in the version's `left_out` (`combine.largest_set`).
+- *Example:* built on 2026-12-18 on all windows (paying + Calmar-only, register kinds), 202 admitted, 6,059 same-bet
+  pairs: the largest set holds **34** strategies; brief_order's rules hold 18. (v27, 2026-12-21, by the set in force:
+  290 candidates, 37 held.)
+- *brief_order's rule 4 (in force until 2026-12-20) against this definition:* brief order also yields a set of distinct bets (no two the same bet),
   but not the largest: it keeps whichever version of a bet was found first, which can block two other bets.
 
 ### A share of the portfolio's risk
 **The part of the portfolio's daily ups and downs (its variance) that comes from one strategy: its weight times how its
 daily return moves with the portfolio's (the covariance), divided by the portfolio's variance.** The shares add up to
 1; a strategy that offsets the others (a hedge) can have a share near 0 or below.
-**Equal risk contribution** (the new rule's weights): the weights at which every held strategy carries the same share,
+**Equal risk contribution** (distinct_bets's weights, in force since 2026-12-20): the weights at which every held strategy carries the same share,
 1 ÷ the number held. Standard: Maillard, Roncalli and Teiletche (2010); solved by Spinu's convex form, one solution
 whenever the covariance is positive definite.
 - *Read on:* each held strategy's daily return on its own (rule 6 on it alone: the mean over its coins of the day, 0 on
@@ -104,16 +106,16 @@ whenever the covariance is positive definite.
 - *Why the variance, not the worst fall:* the fall is one event, read once per history; a share of it cannot be
   estimated per strategy (tail parity was ill-posed when a member hedges: session 1, iteration 4). The variance is read
   on every day, and a strategy's risk carries from one period to the next while its return does not
-  (`runs/STRATEGY_TRAITS_RUN.md`: exposure 0.97, share of the falls 0.84; 2026-12-04: a result on one half says nothing
+  (`../runs/STRATEGY_TRAITS_RUN.md`: exposure 0.97, share of the falls 0.84; 2026-12-04: a result on one half says nothing
   of the other).
 - *Why equal shares:* once the admission cannot see the years judged, the members' returns cannot be estimated; the
   standard allocation is then by risk alone: no member, by moving more, decides the portfolio's fate, and a member that
   diversifies the others gets more money. No return is read.
-- *Example* (the largest set built today, 34 strategies, covariance on all 32 windows): with rule 5's weights the risk
+- *Example* (the largest set built on 2026-12-18, 34 strategies, covariance on all 32 windows): with rule 5's weights the risk
   shares run from **9.4 %** (`022-02...b1_28-day-m...`, weight 2.4 %) down to about **0 %**; with equal risk
   contribution each carries **2.9 %**, by moving money: `077-01.b1` 13 %, `074-01.b1.d2` (short) 10.5 %, `026-04`'s
   Calmar-only version 8.4 %, `022-02` 0.6 %.
-- *Today's rule 5 against this definition:* rule 5 shares money by crowding (1 ÷ the strategies in its most crowded
+- *brief_order's rule 5 (in force until 2026-12-20) against this definition:* rule 5 shares money by crowding (1 ÷ the strategies in its most crowded
   box), not by risk; its risk shares are unequal.
 
 ## Why none of this can leak

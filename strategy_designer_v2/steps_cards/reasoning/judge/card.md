@@ -1,7 +1,10 @@
 # judge: does one change (add, modify, remove) help the live portfolio, whatever its exact setting?
 
 **Status: built and proven 2026-12-10 (topic 72, the night build, branch `reasoning-judge`): P0 to P8 held, the
-references of 2026-12-09 reproduced exactly (`validation/reading.md`); for the operator's review.** Function card (`../../HOW_WE_DESIGN_A_CARD.md`; no model call, so the AI section says why
+references of 2026-12-09 reproduced exactly (`validation/reading.md`); for the operator's review.** On 2026-12-21, its 12 tests
+pass (`test_the_frame_sizes_today_as_the_live_file` failed on 2026-12-18; since 2026-12-20 it reads the records the live file
+was made on, `common/live_file_records.py`: one of them, 001-01.a1.c1's common record, was rerun on 2026-12-15). The change judge (the
+operator's tool), not the reasoning chain's judge (`../check/`). Function card (`../../HOW_WE_DESIGN_A_CARD.md`; no model call, so the AI section says why
 it has none). Notion C, `../../common/change.md`: this card applies that definition; it adds no rule of its own.
 
 ## Business objective, one question
@@ -12,14 +15,14 @@ OWN_RESULTS_WINDOW_CURVE_RUN.md`), a strategy that expired could not leave, and 
 own script in its own frame (fast_vol re-measured the coin factors, the others did not). One tool, one frame, one rule.
 
 ## Input
-- **A change file** (`../README.md`, "A change"): `{"kind": "add|modify|remove", "portfolio": path or null,
+- **A change file** (`helper/judge.py`'s docstring): `{"kind": "add|modify|remove", "portfolio": path or null,
   "strategies": [keys or short names] or "all", "modifier": {"name": "...", "setting": value} or null,
   "candidate": key or null}`.
   - `modify`: `modifier` names one function of `helper/modifiers.py` and its setting; `strategies` the held strategies
     it is added to (`"all"`: every held one).
   - `remove`: `strategies` the held strategies that leave.
-  - `add`: `candidate` a strategy of the version's candidates (`orchestration/combine/portfolios/<v>/portfolio.json`,
-    `candidates`).
+  - `add`: `candidate` a register book's key (`orchestration/ideas_similarities_check/register/books.json`, read by
+    `Book`) that the portfolio does not hold (one already held is refused), joined on the portfolio's coins.
 - **The portfolio** (default the live file `trading-bot/portfolios/v8_24coins/portfolio.json`), read by
   `../../common/portfolio_book.py`'s `Book` at 538 USD: its strategies' common records per (coin-day, strategy), its
   multipliers, the venue's measured costs.
@@ -36,8 +39,8 @@ fall is higher on all years and on the judge part** (the rule since 2026-12-10; 
 at the factors not higher).
 - **The frame** (`change.md`, since 2026-12-10): each portfolio sized as a version with its weights would be: its coin
   factors, correlation factor and worst fall at the factors measured again (`Book.version_factors`, `sizing.factors` on
-  the common records), its size 0.40 ÷ (2 × that fall); every measure read on that sized portfolio. Today's weights give
-  the live file's figures (a test).
+  the common records), its size 0.40 ÷ (2 × that fall); every measure read on that sized portfolio. A test checks that today's
+  weights give the live file's figures, on the records the file was made on (`live_file_records.pinned()`; it passes on 2026-12-21: Status).
 - **What each kind changes in `Book`:** `modify`: a scale per (coin-day, strategy) from the modifier, on the targeted
   strategies (1 elsewhere); a change of scale on a held position is a trade charged at the measured cost (`Book.daily`).
   `remove`: the weights, given again by the version's weight rule to the strategies that stay. `add`: the candidate's
@@ -55,7 +58,7 @@ at the factors not higher).
 
 ## The fields of a result (three lines each)
 - **`change`**: the change file as read, with the strategies' full keys.
-  - For: what was judged. Used by: the reader, the cycle. Without it: a verdict without its subject.
+  - For: what was judged. Used by: the reader. Without it: a verdict without its subject.
 - **`band`**: the settings judged, the modifier's band rule and the setting (`[null]` for add and remove).
   - For: P5, "a band of settings". Used by: the reader. Without it: a verdict at one lucky setting.
 - **`rows`**: one per setting plus `none`, each: `calmar_all`, `calmar_judge`, `yearly_all`, `yearly_judge`,
@@ -64,13 +67,13 @@ at the factors not higher).
   `yearly_accepted_judge` (the return at the accepted fall), `acts` (the share of held strategy-coin-days whose
   position the change alters: modify, scale below 1; remove, the leaving strategies'; add, the candidate's),
   `falls` (the five deepest), `weights` (add and remove), `helps` (this row against `none`).
-  - For: the numbers behind the verdict. Used by: the reader, the challenge. Without them: a verdict that cannot be
+  - For: the numbers behind the verdict. Used by: the reader. Without them: a verdict that cannot be
     checked.
 - **`verdict`**: `helps` or `does not help`; **`decided_by`**: the first setting that failed (and which test), or
   `every setting` when it helps.
-  - For: the one answer. Used by: the cycle, the operator. Without it: each reader applies his own rule.
+  - For: the one answer. Used by: the operator. Without it: each reader applies his own rule.
 - **`seconds`**: the run time (loading, then per setting).
-  - For: the cycle calls the judge many times. Used by: the operator. Without it: a slow tool found late.
+  - For: knowing what a judgement costs in time. Used by: the operator. Without it: a slow tool found late.
 
 ## Storage and naming
 ```
@@ -81,7 +84,7 @@ reasoning/judge/
   helper/test_judge.py     the fast tests on hand-made books
   validation/changes/      the proofs' change files;  validation/reading.md their reading, with every number
   validation/results/      their result files (not committed: `.gitignore`, `**/results/`; rebuilt in 10-30 s each)
-  <campaign>_run/H001.json a campaign's results (written by the cycle, `../README.md`)
+  <campaign>_run/H001.json a campaign's results (`second_20261210_run/`, from the earlier designs; no step writes here today)
 ```
 
 ## The modifiers (`helper/modifiers.py`; ported from the measures of 2026-12-09, their rule unchanged)
@@ -97,8 +100,8 @@ record returns to day d-1, and the position held at close d-1 (the record's `pre
 `test_judge.py` (data changed from day d on leaves every scale to day d unchanged).
 
 ## The AI
-None: the judge is arithmetic on records by one rule. Choosing which change to judge is the plan step's
-(`../plan_test/`); reading the verdict, the read step's.
+None: the judge is arithmetic on records by one rule. Choosing which change to judge, and reading the verdict,
+are the operator's.
 
 ## Quality criteria
 - The baseline reproduces the live file: `common/test_portfolio_book.py` (3,864 days, worst fall at the factors 21.38 %).
@@ -145,7 +148,8 @@ Status: see `validation/reading.md`.
    (5 settings). Not built: no run asked for it yet.
 3. ~~**The judge part** from 2022 for every change~~: done 2026-12-10, an optional `"judge_from": "YYYY-MM-DD"` in the
    change file (used by the replay tool, whose rule may choose on 2022 and after).
-4. **`add` on the 5 final coins:** a candidate has records on the 19 common coins only (the held strategies have
+4. **`add` on v8's 5 coins without a common record** (XLM, SOL, UNI, LINK, SHIB: the final coins of v8's final test,
+   in the portfolio group since 2026-12-18): a candidate has records on the 19 common coins only (the held strategies have
    records on all 24); on the 5 others it does not trade. Said in the result (`candidate_coins`).
 5. **An equal return at the accepted fall** counts as not higher (strict), compared at 4 decimals (0.01 point a year).
 6. ~~**The frame keeps the coin factors**~~ **decided 2026-12-10 (the operator: "fix the judge's frame"): the frame measures them again, as a version does.** My recommendation below (keep it) was wrong: it misled twice on 2026-12-10 (`runs/STRATEGY_TRAITS_RUN.md`). Kept for the record: `change.md` keeps the coin and

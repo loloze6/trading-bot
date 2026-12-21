@@ -11,6 +11,8 @@ changes to shared files: `core/launcher.py` (`build_risk_and_forecast_managers` 
 `data/data_manager.py` (`ingest_completed_rows`), `execution/execution_handler.py` and `execution/portfolio_info.py`
 (the Binance live code removed), `main.py` (`run_live`, `live_check`), `config/settings.py`, `requirements.txt`
 (`python-binance` and `python-dotenv` removed, `truststore` added).
+Since (the clean-up, 2026-12-04, `03_bot_parameters.md`): `live/runner.py`, `run_live` and the three paper runs'
+folders removed; `build_book` is in `live/instance.py`.
 Two resolutions: `.gitignore` (both sides' lines kept); `live/runner.py` takes the backtest's gap rule for its bar size
 (`default_gap_policy(interval)`; master had replaced the fixed `DEFAULT_GAP_POLICY` since the live branch was made).
 

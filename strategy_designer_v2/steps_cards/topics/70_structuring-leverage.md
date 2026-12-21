@@ -1,6 +1,6 @@
 # Topic 70: structuring the leverage the live bot uses
 
-Status: built and proven on `f10-leverage` (2026-12-07); merging into master: the operator's go  
+Status: built and proven on `f10-leverage` (2026-12-07); the code is on the working branch (`trading-bot/live/portfolio.py`, `max_leverage`; `common/leverage.md`) and the cap runs on the host (`live_preparation/06_live.md`, 2026-12-08: the leverage cap at 3); merging into master: the operator's go (master not checkable in this clone)  
 Where: live preparation, the bot's sizing and its protections (next steps F10); the sizing (`../common/sizing.md`,
 topic 66); the bot's mechanisms on master (`live_preparation/03_size.md`, `03_safety_stop.md`, `04_hosting.md` D7)  
 Opened: 2026-12-07, from topic 66 (the operator: "i am fine into using leverage. We just need to structure it");

@@ -1,7 +1,8 @@
 # Idea category: five standard questions about an idea
 
-(Shared definition. **Status: accepted by the operator 2026-11-30 ("Ok for definition"): the standard for classing an idea; recorded for every idea since 2026-11-30 (`idea_category_record.md`, topic 59).** No
-step reads it yet: what it is used for is the operator's next decision. Asked by the operator in topic 57 (2026-11-29), then, on the first version: "challenge your own
+(Shared definition. **Status: accepted by the operator 2026-11-30 ("Ok for definition"): the standard for classing an idea; recorded for every idea since 2026-11-30 (`idea_category_record.md`, topic 59).** Read by
+`target_box.py` (`category_words`): its tables give the words of the kinds and lacking-kinds notes pasted into steps 1, 2
+and 7. Asked by the operator in topic 57 (2026-11-29), then, on the first version: "challenge your own
 categorization to avoid a tendency to patch what you observed; think standard category, reusable, even if none was
 already tested" ("Go for proposal", 2026-11-30). First used by the census B21 (`runs/B21_RUN.md`; the classing of
 every component: `common/idea_category_components.csv`, moved there from `topics/57_review/b21/` on 2026-11-30, unchanged; the calculation: `common/idea_category.py`).)

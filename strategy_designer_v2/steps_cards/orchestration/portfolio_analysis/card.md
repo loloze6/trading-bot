@@ -22,7 +22,7 @@ target_box.md`); the category is in a census, not in any result. Three readings 
 ## Input
 - **The portfolio version:** `../combine/portfolios/<v>/portfolio.json` (its strategies, weights, candidates).
 - **The candidates' common records:** each strategy's chart file `04_backtest/<run>/common/backtests/<id>/chart_bars.csv.gz`
-  (position and value per coin and day) and result `../common_record/<run>/<id>.json`; the 25 portfolio coins, the 32
+  (position and value per coin and day) and result `../common_record/<run>/<id>.json`; the 25 coins of the common records, the 32
   windows of `04_backtest/windows/research_2016.json`.
 - **The regime per coin-day:** the record's columns `regime_trend` and `regime_agitation` at the day's last bar
   (`../../common/regime.md`, the regime's contract, rule 3; a record made before the contract: step 4's own calculation,
@@ -96,7 +96,7 @@ recommended target for the next run.** Standard practice: **performance attribut
 ```
 orchestration/portfolio_analysis/
   card.md
-  helper/analyse_portfolio.py        (when built) the analysis of one version; test_analyse_portfolio.py
+  helper/analyse_portfolio.py        the analysis of one version (called by combine/helper/update.py); test_analyse_portfolio.py
   <v>/analysis.md, periods.csv, contributions.csv.gz, supply.csv, direction.json
   INDEX.md                           one line per version: weak windows (by number), the direction, the gap
 ```

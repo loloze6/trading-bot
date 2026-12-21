@@ -309,8 +309,9 @@ gate, no verdict. On bars other than daily, the measures read the record's colum
   - **Kept by code:** `orchestration/ideas_similarities_check/register/REGIME_MAP.md`, rewritten each time a book enters
     the register, and after a night's merge. Read by lines 7.e and 7.g: a discovery is looked for where the map is
     empty or thin, by regime and by side.
-  - **A run's target box** (`target_box.md`) is chosen from the map, counting only the strategies whose idea names the
-    box's regime exactly (a cell here also holds those whose idea names a wider regime).
+  - **A run's target box** is chosen by the money left (`direction.md`); only when the last portfolio version has no
+    analysis is it chosen from the map (`target_box.md`), counting only the strategies whose idea names the box's
+    regime exactly (a cell here also holds those whose idea names a wider regime).
 - **The books built before B23** were built with the market profile's rule (their plans' `Regime:` line still points
   to `market_profile.md`); their idea's named regime is read with the same words, and their presence in a box with the
   rule above.

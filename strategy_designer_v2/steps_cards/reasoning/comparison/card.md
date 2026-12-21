@@ -3,21 +3,22 @@
 **Status: built 2026-12-10 (topic 72, notion B); the proof's reading: `validation/reading.md`.** Function card
 (`../../HOW_WE_DESIGN_A_CARD.md`, adapted as `../../orchestration/README.md` says for a code-only function: no model
 call, so the AI section says why it has none). The definition it implements is `../../common/comparison.md`; the
-contract (command line, JSON keys) is `../README.md`.
+contract (command line, JSON keys) is `helper/compare.py` (its docstring; `read_spec`, `DEFAULTS`).
 
 ## Business objective, one question
 **Is a result different from what would have happened otherwise, where, and is the difference more than chance?**
-(`common/comparison.md`.) One standard function answers it for every reading the reasoning layer asks: the twelve
-measures made by hand on 2026-12-09 are each one specification of it.
+(`common/comparison.md`.) One standard function answers it for any reading the operator asks: the twelve
+measures made by hand on 2026-12-09 are each one specification of it. No step of today's chain runs a specification;
+the facts, the why and the judge (`../check/`) import its functions (`falls_of`, `market_regime_prev`, `sources_of`).
 
 ## Input
-- **A specification** (`SPEC.json`, the shape of `../README.md`): subject, portfolio, measure, split, filter, baseline,
+- **A specification** (`SPEC.json`, the keys of `read_spec`): subject, portfolio, measure, split, filter, baseline,
   parts, period_split, test, seed. An `expected` key is accepted and ignored: the expected outcomes are the plan's
-  (`common/comparison.md`, 2026-12-10), read by `read_test`.
+  (`common/comparison.md`, 2026-12-10).
 - **The records it reads** (nothing else; it runs no backtest and changes nothing):
   - the portfolio file (default the live one, `trading-bot/portfolios/v8_24coins/portfolio.json`) and its research
     version's records, through `common/portfolio_book.py` (`Book`);
-  - the strategies' trades: the engine's `trade_diagnostics.json.gz` of each strategy's records, the same records and
+  - the strategies' trades: the engine's `trade_diagnostics.json.gz` of each strategy's records (loose or in the record's `periods.zip`, `common/record_files.py`), the same records and
     coins `Book` reads (first source holding the coin: common records, then the final test's);
   - the coins' price files `trading-bot/local_data/kraken_<COIN>USD_<bar>.csv` (closes, highs, lows);
   - the test windows `04_backtest/windows/research_2016.json`; each strategy's category (`analyse_portfolio.category_of`).
@@ -73,12 +74,12 @@ stated parts of the history, with its expected outcomes written before it is rea
 
 ## The fields of the result (three lines each)
 - **`spec`**: the specification as read, defaults filled.
-  - For: what was asked, beside what was found. Used by: the reader, the challenger. Without it: a result without its question.
+  - For: what was asked, beside what was found. Used by: the reader. Without it: a result without its question.
 - **`tables`**: `{"all": ...}` or `{"choose": ..., "judge": ...}`; each `{"rows": [...], "tests": [...]}`. A row: the
   split's values, `member`, `measure`, `baseline`, `difference`, `days`, `episodes`, `members` (in the cell), and per
   measure `share_of_positions` (share_of_losses) or `trades`, `baseline_trades` (trades). A test: the cell's values and
   `lower`, `higher`, `ties`, `higher_share` (higher ÷ (lower + higher)), `p` (sign_across) or `difference`, `t`, `n`, `clusters` (difference).
-  - For: the numbers, taken apart. Used by: `read_test`, the cycle's report. Without it: a reading by impression.
+  - For: the numbers, taken apart. Used by: the reader. Without it: a reading by impression.
 - **`checks`**: the parts' sum against `Book.daily` (largest difference), trades without a price bar, coin-days
   without a regime.
   - For: visibility. Used by: the operator. Without it: a silent gap.
@@ -94,7 +95,7 @@ reasoning/comparison/
   helper/compare.py            the function; helper/test_compare.py its tests (hand-made records, seconds)
   validation/check_expected.py reads the proof's expected outcomes on its results
   validation/specs/P1..P4.json the proof's specifications; validation/proof/ their results; validation/reading.md
-  <campaign>_run/H001.json     a campaign's results, one per hypothesis (written by the cycle, ../README.md)
+  <campaign>_run/H001.json     a campaign's results, one per hypothesis (written by the earlier designs' cycle; no step writes here today)
 ```
 
 ## The AI
@@ -109,11 +110,11 @@ None: a comparison is arithmetic on records; a model would add cost and drift, n
 | Proof | Specification | It must show |
 |---|---|---|
 | **P1** market regime | portfolio, `mean`, split `market_regime.trend` × `period` (2022-01-01), baseline `holding` | `runs/MARKET_REGIME_CHECK_RUN.md`'s table to 0.1 bps: rising +16.1 / +3.8, choppy +11.4 / +18.9, falling +9.7 / +3.9 bps a day before 2022 / from; days 1,465 / 482, 264 / 327, 445 / 881. The holding column near the market's +78.9 / -5.8, +28.3 / +15.0, +13.6 / -0.4 but not equal (holding is on the portfolio's coin-days, the market index on every coin's data) |
-| **P2** worst falls | strategies, `share_of_losses`, split `fall` | fall 1 = 2025-07-23 to 2026-05-17 (299 days); 001-01.a1.c1 about 26 % of the losses on 12 % of the positions, 018-05.b1 about 24 % on 15 % (`runs/WORST_FALLS_RUN.md`). The positions exactly (same definition); the losses within 3 points: the run counted only coin-days held at the previous close, this function counts every coin-day (018-05 is a 1-hour strategy) |
+| **P2** worst falls | strategies, `share_of_losses`, split `fall` | fall 1 = 2025-07-23 to 2026-05-17 (299 days); 001-01.a1.c1 about 26 % of the losses on 12 % of the positions, 018-05.b1 about 24 % on 15 % (`runs/WORST_FALLS_RUN.md`, not on this branch). The positions exactly (same definition); the losses within 3 points: the run counted only coin-days held at the previous close, this function counts every coin-day (018-05 is a 1-hour strategy) |
 | **P3** expiry on the live 15 | strategies, `sharpe`, split `market`, baseline `other_part` 2022-01-01, test `sign_across` | a new reading. Expected (before reading, as EXPIRY_17's E1-E3): down windows: at least 12 of 15 lower from 2022, p < 0.05; up windows: not significant (p ≥ 0.05). v21's numbers (16 of 17, p 0.0003; 11 of 17, p 0.33) are **not reproduced**: they measured each strategy alone on its own coins (weight 1); a strategy's share of the portfolio is another frame, and v21 is not a portfolio file `Book` reads. Untested, said |
 | **P4** move kept | trades, `best_gain`, baseline `random_entry`, split `market` × `period`, test `sign_across`, seed 0 | a new reading on the live 15 (both sides: up to 30 strategy-sides). Expected as v21's headline: down windows before 2022, most strategy-sides above random (v21: 16 of 21); from 2022 about half (v21: 10 of 21) |
 | Tests | `helper/test_compare.py` | hand-made records: each split, baseline and test gives the number computed by hand; the same specification gives the same bytes; an invalid value is refused naming the allowed values. Under 10 seconds |
-| Run time | each proof | recorded; any specification over a minute is said (the cycle calls this often) |
+| Run time | each proof | recorded; any specification over a minute is said (a specification may be run often) |
 
 **Status (2026-12-10, `validation/reading.md`): met.** P1 reproduced exactly (12 of 12 conditions). P2: positions
 exact, losses 24.5 % and 22.5 % (the run's 26 / 24 when only coin-days held at the previous close count, as
@@ -121,7 +122,7 @@ predicted); its "299 days" condition was mis-copied (299 calendar days, 296 days
 windows 13 of 15 lower (p 0.0074), up 10 of 15 (p 0.30). P4: down windows 18 of 19 strategy-sides above random
 before 2022, 10 of 20 from 2022. Tests: 43 passed in 0.6 s. Run times 13 to 24 s; same bytes on rerun.
 **Additions of 2026-12-10** (designer: `coin_age`, `bars_held`, filter `period`, `correlation`; `expected` ignored;
-shares on the days split): 50 tests pass (0.7 s); P1-P4's tables byte-identical after them; the diagnosis set's 12
+shares on the days split): 51 tests pass (2026-12-17); P1-P4's tables byte-identical after them; the diagnosis set's 12
 specifications and 3 using the additions run on the records in 10.6 to 18.2 s (`validation/reading.md`, addendum).
 
 ## Open (for the operator)
@@ -139,8 +140,8 @@ specifications and 3 using the additions run on the records in 10.6 to 18.2 s (`
 - **A day's portfolio coin-days without a trade file.** 29 strategy-coins have returns but no
   `trade_diagnostics.json.gz` (026-03 on 11 coins): the `trades` subject misses them, counted in `checks`. Rebuilding
   those diagnostics would need the engine (not done: no backtest tonight).
-- **Each call reads the portfolio's records again (about 10 s).** Fine for a cycle of tens of comparisons; if the cycle
-  runs hundreds, a cache of `Book` per portfolio file is the change (not built: not asked).
+- **Each call reads the portfolio's records again (about 10 s).** Fine for tens of comparisons; for hundreds,
+  a cache of `Book` per portfolio file is the change (not built: not asked).
 
 ## What this function does not do
 It does not change what trades, choose a strategy, write an idea or judge a hypothesis.

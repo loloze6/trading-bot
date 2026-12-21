@@ -4,7 +4,7 @@
 `02_target_per_coin.md` (the account's total).)
 Status: **built** (2026-12-04, the operator's go "Please implement the changes then", on `03_operations.md`);
 code `trading-bot/live/safety.py`, used by `portfolio_run.py` (`backtest`, `mock`) and `portfolio_paper.py`; its proof
-below. On the working branch; merging into master stays the operator's go.
+below. Merged into master 2026-12-04 (`03_bot_parameters.md`, Decisions).
 
 ## Business objective, one question
 **If the account loses more than the operator accepts, does the bot stop trading by itself, flat, and stay stopped
@@ -27,7 +27,7 @@ until the operator decides?**
 3. **A run marked stopped refuses to start again.** Trading again is a deliberate act of the operator: a new run
    (`--run` a new name), possibly with a smaller size or another portfolio (`03_operations.md`, case 6).
 4. **The fall is written every hour** to `fall.json` in the run folder (hour, total, highest, fall, stop fall), read by
-   the host's fall alerts at 20 % and 30 % (topic 70, `04_hosting.md` D7; added 2026-12-07).
+   the host's fall alerts at 20 %, 30 % and 40 % (40 %: the safety stop acted, `06_live.md`) (topic 70, `04_hosting.md` D7; added 2026-12-07).
 5. **The highest value is kept in the run folder** (`highest.json`, rewritten when it rises), so a restart after a
    crash or a manual stop does not forget it: a stop cannot be loosened by restarting.
 
@@ -48,7 +48,8 @@ same either way.
   (`03_operations.md`, case 10): to withdraw, stop the run, withdraw, start a new run. Money added only raises the
   highest value.
 - Between two hourly checks the account is not watched: a crash inside an hour is caught at the next hour. Kraken's
-  own liquidation (if positions exceeded the margin) is the last line; at size 1 v8 uses at most 70 % of the account.
+  own liquidation (if positions exceeded the margin) is the last line; at size 1 v8 uses at most 70 % of the account
+  (without coin scaling; `v8_24coins`, `06_live.md`'s file, has coin scaling on and the cap at 3: `06_live.md`, case 6).
 - It does not choose the stop fall: a value, set by the operator.
 
 ## Built with it (from `03_operations.md`, small)

@@ -1,11 +1,13 @@
 # Step card: the judge (folder `check/`)
 
+Two folders are called a judge: this one (`check/`) is the reasoning chain's last step, "the judge" in the operator's
+words; `../judge/` is the change judge (the operator's tool, built 2026-12-10), which judges any change to the live
+portfolio (add, modify, remove) on its return at the accepted fall.
+
 Status: **defined with the operator 2026-12-16 (the review of the night, point 12, and its answers), built and
 unit-tested the same day; this card for the operator's approval.** The last step of the loss-remediation workflow
-(`../README.md`, "Scope"): why → need → direction → (the research run) → **the judge**. Not to be confused with
-`../judge/` (built 2026-12-10): that tool judges any change to the live portfolio (add, modify, remove) on its return at
-the accepted fall; it stays a tool for the operator. The old content of this folder (the night's provisional check: the
-judge's add plus the need's gap) is replaced.
+(`../README.md`, "Today's chain"): why → need → direction → (the research run) → **the judge**. The old content of this folder (the night's provisional check: the
+change judge's add plus the need's gap) stays in `v8_run/` as a record; this step neither reads nor writes it.
 
 ## 1. Business objective, one question
 **Does this idea reduce the cause the reasoning found?** (the operator: "Main outcome is the answer --> this idea is
@@ -17,16 +19,17 @@ the judge's (topic 74 holds the admission question).
 ## 2. Input
 | Input | What | Where |
 |---|---|---|
-| The idea | a backtested idea whose effect step 5 confirmed (a register book: confirmed or paying; paying alone is not required: a strategy that reduces a loss in the falls may not pay alone) | its common record's daily file (`04_backtest/<run>/common/backtests/<id>/chart_bars.csv.gz`) |
+| The idea | a backtested idea: by hand, a register book (`--key`, or `--register` for every one the live portfolio does not hold; confirmed or paying; paying alone is not required: a strategy that reduces a loss in the falls may not pay alone) or any chart file (`--chart`); inside a run, every backtested idea, whatever steps 5 and 6 say | its daily chart file: a register book's common record (`04_backtest/<run>/common/backtests/<id>/chart_bars.csv.gz`); inside a run, the run's record (`04_backtest/<run>/backtests/<rid>/chart_bars[.local].csv.gz`) |
 | The need | its metric's falls (the five deepest of 2016-2021, with their dates) and the coins the why named | `need/<campaign>_run/need.json` |
 | The why's cuts | the cut of each coin characteristic (the median the why grouped by) | `why/<campaign>_run/chain.json`, "on which coins", `thresholds` |
 | The market and the portfolio's falls outside | the coins' daily closes; the portfolio's common records from 2022 on | `trading-bot/local_data/`, `common/portfolio_book.py` |
 Never read: the final coins. First try (the operator): ideas step 5 confirmed; watch whether step 5 filters out too much.
 
 ## 3. Output
-`check/<campaign>_run/check.json` and `check.md`: one row per idea: its points in the window (total, days held in the
+`check/<campaign>_run/<name>.json` and `<name>.md` (`--name N`, default `check`): one row per idea: its points in the window (total, days held in the
 falls, on each coin group named), its points outside, "reduces the cause" (yes/no), "confirmed outside" (yes/no, or
-none when it held nothing there).
+none when it held nothing there). Inside a run (`--out F`, one idea): its answer in F,
+`../../orchestration/run_idea/<run>/judge/<rid>.json`.
 
 ## 4. What a judgement is
 **The idea's own side points on the days of the portfolio's worst falls, per unit of weight: its mean position over its
@@ -56,12 +59,14 @@ loses; it reduces the cause.
 |---|---|---|
 | **Portfolio candidates** (first user) | the ideas that reduce the cause | a candidate when it reduces the cause in the window and is confirmed outside; how it enters is portfolio creation's (topic 74) |
 | **The research run** (second user; built 2026-12-16: `helper/in_run.py`) | the answer for every backtested idea of a run that serves a need (`run_brief --need C`), right after its backtest, whatever steps 5 and 6 say | line 7.d's repair keeps the reduction; select_next puts the follow-ups of an idea that reduces the cause right after the brief's own ideas; the other lines do not read it. A run without a need: nothing judged (no need's metric to judge against) |
-| The reasoning layer | not now | back with the ranking step |
+| The reasoning layer | not now | none today (it was planned "back with the ranking step": `rank/`, a replaced design) |
 
 ## 7. Logic (`helper/check.py`)
-`coins_read`, `market`, `positions`, `side_points`, `window_falls`, `outside_falls`, `groups`, `judge`, `markdown`,
-`run`. Tests: `helper/test_check.py` (a short in the falls reduces the cause, a long adds to it; being out does not
-reduce it; the sign does not depend on the weight).
+`coins_read`, `market`, `positions`, `side_points`, `window_falls`, `portfolio_file`, `outside_falls`, `groups`,
+`judge`, `markdown`, `register_keys`, `charts_of`, `judge_one`, `run`; inside a run, `helper/in_run.py` (the need a run
+serves, the answer's file, its label, what 7.d and select_next read). Tests: `helper/test_check.py` (4: a short in the
+falls reduces the cause, a long adds to it; being out does not reduce it; the sign does not depend on the weight; the
+need's portfolio file is found or refused), `helper/test_in_run.py` (4).
 
 ## 8. First run (2026-12-16, v8, `v8coins_run/`)
 The long run's eight finds and v14's two additions: **none reduces the cause**; every find loses in the window (-9.6 to
@@ -71,5 +76,11 @@ absent in the window's falls (-0.1, held 10 days) and gains outside (+21.9): not
 ## 9. Limits
 - Per unit of weight: the idea's mean position over its own coins, not the portfolio's scale; the sign is the answer,
   the size compares ideas with each other.
-- The parts of the idea's decision (signal, holding period) are not read: its common record has the position only.
-- The falls outside are the portfolio's as it is today (v8 on its common records).
+- The parts of the idea's decision (signal, holding period) are not read: its chart file has the position only.
+- The falls outside are those of the need's portfolio (`need.json`, "portfolio"), on its common records: the file as
+  written, else read from the cards' folder or the repository's root; a file found nowhere is refused.
+
+## 10. Open
+- Open (found 2026-12-18, not decided): rule 6 and section 2 say "ideas step 5 confirmed"; the code judges, inside a
+  run, every backtested idea whatever steps 5 and 6 say (section 6), and by hand any chart given with `--chart`; only
+  `--register` limits the input to register books.

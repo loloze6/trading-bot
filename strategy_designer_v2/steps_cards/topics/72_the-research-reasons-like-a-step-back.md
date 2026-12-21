@@ -1,7 +1,7 @@
 # Topic 72: the research reasons like the step back of 2026-12-09
 
 Status: **decided to build (the operator, 2026-12-09: "Yes, write card 72 ... work in autonomy creating this new
-workflow"); built; reframed to research directions only (R4, 2026-12-10); its directions are launched by hand.** Where: `../reasoning/` (the layer), `../common/` (its definitions).
+workflow"); built 2026-12-09; reframed to research directions only (R4, 2026-12-10); rebuilt 2026-12-13 (v2: diagnosis, hypotheses, room, rank; `runs/REASONING_LAYER_V2_TEST_RUN.md`) and 2026-12-16 as a loss-remediation workflow: facts → why → need → direction → (a research run, `run_brief --need`) → check (`../reasoning/README.md`, `../reasoning/direction/card.md`); open: the section "Open" below (brought up to date 2026-12-11).** Where: `../reasoning/` (the layer), `../common/` (its definitions).
 
 ## Question
 The step back of 2026-12-09 (topic 68) reached in one day what several research nights had not: the portfolio is weak
