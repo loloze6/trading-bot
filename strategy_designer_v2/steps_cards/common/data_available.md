@@ -110,7 +110,7 @@ Merged 2026-12-18 (session C on session B's line, branch `night20261218-data-on-
 `other_coins` in place of the three market columns, with every outside feed above.
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.
 Open (found 2026-12-21, not decided): step 7's `analyse.py` takes the coins a line may name from every word of 2 to 5
-capital letters in this card: 19 coins, and words that are not coins; 66 coins have files.
+capital letters in this card: 22 coins, and words that are not coins; 66 coins have files.
 Open (found 2026-12-21, not decided): `feed_columns` judges a feed from one coin only (bitcoin, the last 90 days) and
 does not read the venue's drop list, so a per-coin feed counts as provided for every coin when bitcoin has it.
 

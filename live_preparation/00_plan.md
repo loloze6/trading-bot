@@ -1,6 +1,6 @@
 # Live preparation: the plan
 
-Status: agreed with the operator, 2026-12-02 (this card). Stage 6 trades real money since 2026-12-09 17:00 UTC
+Status: agreed with the operator, 2026-12-02 (this card). Stage 6 trades real money since 2026-12-09 17:00 UTC (`06_live.md`; the host's run records are not in the repository)
 (`06_live.md`); each stage below says what it needs and who decides.  
 Where: this folder, `live_preparation/`, one card per stage (`NN_<subject>.md`) with its files beside it. The research
 workflow stays in `strategy_designer_v2/steps_cards/`; its next steps (section F, "Toward live") point here.

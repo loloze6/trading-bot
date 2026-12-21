@@ -37,7 +37,7 @@ each decides. Then ETH, and so on. At 01:00 only the 1h strategies have a bar to
 **Why this cannot leak:** only candles whose whole hour has passed are fetched; a bar is closed only when all its
 hours are in.
 
-## The other coins of the portfolio (2026-12-18, branch `night20261218-market-raw`; on master since 2026-12-20; the host's commit in `06_live.md`, `4342b228232`, predates it)
+## The other coins of the portfolio (2026-12-18, branch `night20261218-market-raw`; on the working branch since 2026-12-20, on master since 2026-12-21 (E31); the host's commit in `06_live.md`, `4342b228232`, predates it)
 Only when a strategy of the portfolio reads the other coins of its run's list (the feed family `other_coins`:
 `trading-bot/data/other_coins.py`; the shared definition `strategy_designer_v2/steps_cards/common/run_coins.md`: the
 market of a run is the coins it trades). Live, the list is **the portfolio's own coins**:

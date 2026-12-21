@@ -73,7 +73,7 @@ portfolios/<name>/
 
 ## Refused at start (before any order, the message names the cause)
 - a config that does not load (`AdvancedStrategy` refuses it), or that needs an aux feed (not supported live yet;
-  since 2026-12-20 on master (branch `night20261218-market-raw`, the operator's go): the other coins of the
+  since 2026-12-20 on the working branch (branch `night20261218-market-raw`, the operator's go) and since 2026-12-21 on master (E31): the other coins of the
   portfolio's list are accepted, `02_market_data.md`, "The other coins of the portfolio"; any other feed is still
   refused);
 - a `bar` other than `1h`, `4h`, `1d`; a `weight` not above 0; a coin twice; a strategy twice;

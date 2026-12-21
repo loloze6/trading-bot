@@ -105,7 +105,7 @@ where it searches. The value is a direction (`../../common/direction.md`), parts
 `auto kinds`, a box in words (the operator's choice), `source: ...`, `horizon: ...`, `lacking information: ...`,
 `lacking source: ...`. `auto` reads the last portfolio version's analysis (`portfolio_analysis/<v>/direction.json`)
 and takes the first box of its ranking with a ranked value above 0 (money left / (1 + failed tries)), and its kinds of
-idea; only when that version has no analysis, it applies the rule (share of market days on the 25 portfolio coins /
+idea when that box is the analysis's own (another box first: no kinds, `kinds_from` says why); only when that version has no analysis, it applies the rule (share of market days on the 25 portfolio coins /
 (1 + strategies whose idea names the box exactly); a tie of a regime's two sides to the side with fewer strategies
 acting there in the regime map). Before step 1 (after the data use and the need), it writes
 `orchestration/loop/<run>/target_box.json` once: the regime, the side (both null when `auto` ranks no box above 0),

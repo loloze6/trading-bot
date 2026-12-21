@@ -33,7 +33,7 @@ something is broken and able to stop it in a minute?**
 |---|---|
 | `live` mode | built and tested on a fake Kraken (`03_live_mode.md`, tests A to E); no real order sent before 2026-12-09 (see "Live now") |
 | The host | netcup, running `paper` on `v8_20coins_sized` since 2026-12-08; the connectivity run passed (`04_hosting.md`: replay 300 of 300) |
-| The service | passes `--mode ${MODE}` and **never `--orders on`**: with `MODE=live` the bot refuses to start (`deploy/trading_bot/trading-bot.service`; since L3, 2026-12-09, it passes `$ORDERS`) |
+| The service | on 2026-12-08: passed `--mode ${MODE}` and never `--orders on` (with `MODE=live` the bot refused to start); since L3, 2026-12-09, it passes `$ORDERS`, which `run.env` sets (`deploy/trading_bot/trading-bot.service`) |
 | The key on the host | read only, restricted to the host's IPv4 |
 | The account | about 538 USD; margin mode cross on every market (`leveragePreferences: []`); no open position |
 | Alerts | liveness (healthchecks.io, D7 of stage 4); falls of 20 % and 30 % by email (topic 70, tested end to end 2026-12-08) |

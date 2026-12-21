@@ -4,7 +4,7 @@
 `03_operations.md`.)
 Status: **built** (2026-12-04, the operator's go "Go for all"): `live/portfolio_paper.py` (`send`, `_fill`,
 `start_live`), `live/kraken.py` (`send_market_order`), `main.py` (`--orders on`); tested against a fake Kraken (below).
-**Real orders sent since 2026-12-09 17:00 UTC** (stage 6, `06_live.md`).
+**Real orders sent since 2026-12-09 17:00 UTC** (stage 6, `06_live.md`; the host's run records are not in the repository).
 
 ## Business objective, one question
 **Does the bot send to Kraken exactly the orders `paper` computes, record what Kraken did with each, and never send

@@ -4,7 +4,7 @@
 Status: **built** (2026-12-07, the operator's go: "Go. Let's make it parametrized so that we can switch it on/off and
 back to the previous logic if results are very much deviating"). The code is in `trading-bot/live/portfolio.py`
 (`Portfolio.multiplier`), used by `portfolio_run.py` (`backtest`, `mock`) and `portfolio_paper.py` (`paper`, `live`).
-Its proof is below. Built on branch `coin-scaling`; it is on master (in `15e3bdc3355`, `topics/NEXT_STEPS.md` E31) and
+Its proof is below. Built on branch `coin-scaling`; it is on master (already before the merge of 2026-12-21, `15e3bdc3355`) and
 on in `v8_24coins` (`06_live.md`'s file).
 
 ## Business objective, one question
