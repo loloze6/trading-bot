@@ -38,7 +38,7 @@ code that reads it, which evolves (the operator: "Artifacts component : no as it
 | **Frequency** | how often a new value exists | every hour |
 | **Refresh time** | how long after its period ends a value can be read live | at the hour (H:00:00) |
 | **Revisions** | whether a value already published is changed later, and how that is known | not revised (0 of 166,229 hours) |
-| **Stand-in** | when history comes from another venue or source than live: whether it carries (a trader earns if the two disagree) and how closely it matches, coin by coin | Binance for Kraken: good on 15 coins, poor on 9 |
+| **Stand-in** | when history comes from another venue or source than live: whether it carries (a trader earns if the two disagree) and how closely it matches, coin by coin | Binance for Kraken: good on 15 coins, poor on 10 |
 | **Quality** | the checks made, with their rule written before measuring, and their results | gaps, outliers, agreement with a second source |
 | **Why it can't leak** | from the frequency and the refresh time: the bot reads a value only from the moment it was published, never at the start of the period it describes | a funding hour is read at its end, H:00:00 |
 
@@ -52,4 +52,4 @@ code that reads it, which evolves (the operator: "Artifacts component : no as it
 ## What it is not
 - Not a source card: a source (Wikipedia, Binance, Kraken) appears inside the cards of the information it provides.
 - Not a design of the bot's mechanism (how a series is joined to the bars, aggregated or carried): that topic is
-  separate (`extra_series.md` on session C's branch, topic 77, D6).
+  separate (`extra_series.md`, in this folder, D6 in its 4b; topic 77).

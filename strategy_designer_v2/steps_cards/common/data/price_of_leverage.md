@@ -2,12 +2,12 @@
 
 (A data card, `../data_card.md`. Filled 2026-12-20 by session D from measured files; each measure dated, its rule
 written before it was measured; the measures: `runs/d1220_data_cards/` (this card's), `runs/night_20261218/data_mechanism/`
-(session C, 2026-12-18), `runs/night_20261218/data_sources/` (session D, 2026-12-18).)
+(session C, 2026-12-18), `runs/night_20261218/data_sources/` (not in the repository; session D, 2026-12-18).)
 
 | Element | What is known | How it was measured |
 |---|---|---|
 | **Business information** | What traders pay to borrow dollars for 30 days to trade crypto with leverage: the interest rate of the last loan of the day in a public lending market for margin traders, a share of the loan per day (0.00025 a day is about 9 % a year). | the market's definition (Bitfinex's margin funding market, 30-day dollar loans, `fUSD`, period 30) |
-| **Why it could matter** | Borrowed dollars buy coins. When many want to borrow, the rate rises: longs are crowded and leveraged, the ground of a liquidation cascade when the price turns; a cheap rate means little leverage waiting to unwind. | (the reasoning). How it moves with leverage on our venue: its weekly mean against the mean funding of the 19 non-final coins, 2020 on: correlation 0.29 on the levels, 0.30 on the weekly changes (session C, 2026-12-18) |
+| **Why it could matter** | Borrowed dollars buy coins. When many want to borrow, the rate rises: longs are crowded and leveraged, the ground of a liquidation cascade when the price turns; a cheap rate means little leverage waiting to unwind. | (the reasoning). How it moves with leverage on our venue: its weekly mean against the mean funding of the 19 coins other than the five former final coins (XLM, SOL, UNI, LINK, SHIB: final until the draw of 2026-12-18, portfolio coins since, `../coins.py`), 2020 on: correlation 0.29 on the levels, 0.30 on the weekly changes (session C, 2026-12-18) |
 | **Scope** | One value for the whole market (the same for every coin). | |
 | **Coin coverage** | All coins (market-wide). | |
 | **Time coverage** | **From 2016-07-31 to 2026-12-16** (the stored history, 3,779 days); **12 days missing**: 2016-08-03 to 2016-08-11 (9 days, after the lending market's operator was hacked), 2022-10-27, 2025-02-16, 2026-03-25; **31 days at exactly 0** (2016-2017). The choose years 2016-2021 are covered (2016 from August). | L1 (`card_measures.py`, rule: the days missing between the first and last day; the days at exactly 0) |

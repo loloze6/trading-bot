@@ -15,9 +15,11 @@ it makes of them (an average, a count, a rank) is its components' own measure.
 |---|---|---|
 | a research run (`run_idea`, step 4) | the run's coins: its 12 drawn coins with `--data-use 2` (`data_use.md`), else the plan's coins | step 4's helper (`04_backtest/helper/run_backtest.py`: every call's protocol carries `coin_list`) |
 | the unseen test on coins (`unseen_test --coins`) | the plan's unseen coins (`unseen_coins.md`) | the same helper, given `--coins` |
-| a common record (step 9) | the 25 portfolio coins (`coins.py`, `portfolio_group()`) | `orchestration/common_record` (`backtest`, the same protocol) |
-| a final test (step 12) | the final coins (`coins.py`, `FINAL`: 7 today) | `orchestration/combine/helper/final_test.py`, through the common record's runner |
-| the live portfolio | the portfolio's coins (`portfolio.json`, `coins`: 12 for v8) | `trading-bot/live/` (the run's own candles of its coins: no other coin is fetched) |
+| a common record (step 9) | the 25 coins of the common records (`coins.py`, `common_record_coins()`, `RECORDED`; `portfolio_group()` has 35 since 2026-12-18) | `orchestration/common_record` (`backtest`, the same protocol) |
+| a final test (step 12) | the final coins (`coins.py`, `FINAL`: 4 today) | `orchestration/combine/helper/final_test.py`, through the common record's runner |
+| the live portfolio | the portfolio's coins (`portfolio.json`, `coins`: 24 in `v8_24coins`, the file the host trades per `live_file_records.py`; `deploy/trading_bot/install.sh` writes `v8_20coins`, 20 coins) | `trading-bot/live/` (the run's own candles of its coins: no other coin is fetched) |
+Open (found 2026-12-21, not decided): `live_file_records.py` and `deploy/trading_bot/install.sh` name different
+portfolio files (`v8_24coins`, `v8_20coins`); which one the host runs is not known here.
 
 **The words**
 | Word | Meaning |
@@ -27,9 +29,9 @@ it makes of them (an average, a count, a rank) is its components' own measure.
 | a coin with no bar at a bar | not listed yet, in its first 90 days (`data_use.md`: "never used"), an hour without a trade, its file ended, days outside its file's coverage: its values are empty there; a component decides what an empty value means (the components of the bot: the coin does not count at that bar) |
 
 **Consequences, named plainly**
-1. **A measure of the market must hold for any list size** (12, 25, 7, 24, or 2 unseen coins): a share, an average, a
+1. **A measure of the market must hold for any list size** (12, 25, 4, 24, or 2 unseen coins): a share, an average, a
    rank, a third of the coins, never a count or a sum over coins.
-2. **A result on a short list is noisier**: an average over 7 coins moves more than over 25; the same idea gives other
+2. **A result on a short list is noisier**: an average over 4 coins moves more than over 25; the same idea gives other
    numbers on another list. A run's result is about its own list.
 3. **The market of a research run is not the live portfolio's**: an idea found on 12 drawn coins is then tested on the
    25 portfolio coins (the common record) and on the final coins, as every idea is; live, its market is the portfolio's

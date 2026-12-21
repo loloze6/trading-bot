@@ -26,7 +26,7 @@ The ideas the theory gives. Their number follows from the theory, not from a quo
   brief says the behaviour lives in one kind of market, or its reasons depend on which way the coin has been going or
   how much it has been swinging; and only what the brief implies: its trend ("in a choppy market"), its agitation, or
   both. Brief 023 ("a coin that has gone nowhere for weeks") gives "choppy"; brief 025 ("a coin falling for months")
-  gives "falling"; brief 031 (a wide flat day after a run) gives none (proof, 2026-11-24: `../topics/49_ideas-name-their-regime.md`).
+  gives "falling"; brief 031 (a wide flat day after a run) gives none (proof, 2026-11-24: `../topics/49_ideas-name-their-market-profile.md`).
 - Not a new idea:
   - the same idea with another setting, such as a 21-bar RSI instead of a 14-bar one;
   - the same idea for another reason: that is another theory, so a new brief.
@@ -36,7 +36,7 @@ The ideas the theory gives. Their number follows from the theory, not from a quo
    - For: says which theory the idea comes from.
    - Used by: the operator, and anyone who reads the idea later.
    - Without it: the idea's number gives only the brief's number, and the theory must be looked up.
-2. **The brief's header lines** (header, copied by the script, word for word): venue, instruments, bar, period, source, whichever the brief has. Not its `side:` line: an idea states its own (2d).
+2. **The brief's header lines** (header, copied by the script, word for word): venue, instruments, bar, period, source, a boxed brief's regime, whichever the brief has. Not its `side:` line: an idea states its own (2d).
    - For: the context the idea holds in, readable without opening the brief.
    - Used by: the next steps, which check the idea where the brief says it applies.
    - Without it: the idea file looks unlimited when its brief is limited.
@@ -86,41 +86,42 @@ Modelled on step 1: a pre-registered hypothesis, one numbered file per record, n
     system_prompt.md       the helper's instructions
     make_ideas.py          one closed-book call; refuses only a major deviation; saves one file per idea; adds the index lines
   validation/reading.md    the reading of the exercises that validated this card
-  ideas/                   created by the helper when it runs (default): INDEX.md, one NNN-KK_short-name.md per idea
+  ideas/                   created by the helper when it runs (default; none today): INDEX.md, one NNN-KK_short-name.md per idea
   full_data_run/, hourly_run/   the ideas of a named run
 ```
 
 - **One file per idea**: each idea is confirmed or rejected on its own, so each has its own id.
 - **Naming**: `NNN` is the brief's number; `KK` numbers the ideas from that brief; `short-name` is three to five words. The file name is the idea's id.
 - **Never edited** once the pipeline has read it. A reworded idea gets a new number.
-- **Index line format**: `NNN-KK_short-name: the idea in one short sentence [the brief's market lines]`.
+- **Index line format**: `NNN-KK_short-name: the idea in one short sentence [the brief's market lines, then the idea's own bar, regime and side lines]`.
 
-**Example** (`ideas/001-01_rsi-high-extreme-gives-back.md`):
+**Example** (`ideas/001-01_rsi-high-extreme-gives-back.md`, an example: no such file today):
 ```
 ---
 brief: 001_rsi-extremes-predict-next-move
 instruments: BTC, ETH, BNB
+side: short
 ---
 Idea: after a coin's RSI reaches an extreme high, price gives back part of the run over the
 following bars.
 Consequence: the reversal answer: a run that pushes RSI to an extreme reflects crowding that
 unwinds once the pressure is spent.
 ```
-Index line: `001-01_rsi-high-extreme-gives-back: after an extreme high RSI, price gives back part of the run [instruments: BTC, ETH, BNB]`
+Index line: `001-01_rsi-high-extreme-gives-back: after an extreme high RSI, price gives back part of the run [instruments: BTC, ETH, BNB, side: short]`
 
 ## The AI
 **What it does.** It reads one brief and the ideas index, and writes the ideas the brief gives. One brief, one call. Running it is the operator's act.
 
-**Closed book**, as in step 1. One model call: no tools, no files, no web, no repository, an empty working folder, no settings. The brief and the index are pasted into the call. The script writes the header, saves one file per idea and adds the index lines. It refuses only a major deviation: a block without its idea or its consequence, or a field over 300 words (a guard against a runaway answer, not a length rule). A refused answer is sent back with the reason, up to three attempts. Minor deviations are fixed, not refused: bold and headings are stripped, the short-name is made file-safe (at most eight words), a missing index line falls back to the idea, a missing `already-indexed` line is recorded as not given.
+**Closed book**, as in step 1. One model call: no tools, no files, no web, no repository, an empty working folder, no settings. The brief and the index are pasted into the call; the prompt's `{{DATA_PROVIDED}}` and `{{REGIME}}`, and the idea definition's `{{DATA_RULE}}`, are filled by code (`lib.with_common`; the data from `../common/data_available.md`). The script writes the header, saves one file per idea and adds the index lines. It refuses only a major deviation: a block without its idea or its consequence, a field over 300 words (a guard against a runaway answer, not a length rule), a missing or unknown `side:` line, a `regime:` line that names no regime, or an answer with no block and no `already-indexed` line. A refused answer is sent back with the reason, up to three attempts. Minor deviations are fixed, not refused: bold and headings are stripped, the short-name is made file-safe (at most eight words), a missing index line falls back to the idea, a missing `already-indexed` line is recorded as not given.
 
 **Model.** Opus. Over exercises 2 and 3, opus wrote 58 ideas with no fault and respected the index on the repeated brief both times. Sonnet costs half as much, but wrote duplicates on both repeats and kept turning one brief's exit-like sentence into duplicate ideas.
 
 **Cost.** 0.02 to 0.05 USD per brief; a retry doubles it.
 
 **In a run with a target box** (`../common/target_box.md`; next steps B2.1, the operator 2026-11-27): the box is part
-of the brief's theme; code pastes one note after the brief (`target_box.py`, `theme_note`, from the run's
-`target_box.json`, the run read from the ideas folder): every idea keeps to the box's regime (named in a `regime:`
-line) and side. Without a box the request is byte for byte as before.
+of the brief's theme; code pastes one note after the brief (`target_box.py`, `theme_note`: the run's whole direction, the box, then the
+kinds lacked, then the kinds; the run read from the ideas folder): every idea keeps to the box's regime (named in a
+`regime:` line) and side. Without a direction (no box, no kinds) the request is byte for byte as before.
 
 **Prompt**: `helper/system_prompt.md`, with the definition of an idea from `../common/idea_definition.md` (shared with step 7; operator, 2026-11-14).
 
@@ -131,7 +132,8 @@ line) and side. Without a box the request is byte for byte as before.
 - What we would see, not how to check it: no condition such as what to control for, or which coins it must hold for. A baseline that gives the idea its meaning ("more often than after random points", "more than after neutral readings") is not a test condition.
 - Faithful: a consequence of the brief, for the brief's reasons, where its header says it applies.
 - Concrete: someone looking at the bars could tell whether it is there.
-- About one coin at a time: what we would see in one coin's own bars. A consequence that needs two coins at once is not an idea here; when no consequence of a brief is about one coin, the helper writes `no-ideas` with the reason.
+- About one coin at a time: what we would see in what a strategy reads of that coin (the definition's `{{DATA_RULE}}`, rendered by code: its own bars and feeds, the other coins of the run's list read together, market-wide series). A consequence that needs one named coin's bars, or a coin outside the run's list, is not an idea here; when no consequence of a brief is about one coin, the helper writes `no-ideas` with the reason.
+  Open (found 2026-12-21, not decided): the prompt's `no-ideas` example still says "every consequence needs two coins at once" (`helper/system_prompt.md`).
 - Its time in real time (its horizon, and the past period of its situation), from the brief or the theory's convention; no level or threshold, no trading rule, no result, no price (operator, 2026-11-15).
 - Distinct: no two ideas differ only by a setting. A span between two events the brief names (from one cross to the opposite cross) is a situation of its own.
 - Together, the ideas cover the brief's consequences, and every answer of a question brief that has a reason.

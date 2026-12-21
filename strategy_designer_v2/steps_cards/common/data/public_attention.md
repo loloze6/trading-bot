@@ -2,15 +2,15 @@
 
 (A data card, `../data_card.md`. Filled 2026-12-20 by session D from measured files; each measure dated, its rule
 written before it was measured; the measures: `runs/d1220_data_cards/` (this card's), `runs/night_20261218/data_mechanism/`
-(session C, 2026-12-18: `wiki_history.py`, `live_probe/wiki_publication_probe.txt`). The five final coins (XLM, SOL,
-UNI, LINK, SHIB): dates and counts only, never a value.)
+(session C, 2026-12-18: `wiki_history.py`, `live_probe/wiki_publication_probe.txt`). The five former final coins (XLM, SOL,
+UNI, LINK, SHIB: final until the draw of 2026-12-18, portfolio coins since, `../coins.py`): dates and counts only, never a value.)
 
 | Element | What is known | How it was measured |
 |---|---|---|
 | **Business information** | How many people look a coin up in a day: the number of times people (not machines) open the coin's encyclopedia article, under its current title or any older title that now leads to it. | the publisher's definition: Wikimedia's daily page views of the English article, agent "user", every title redirecting to the article summed (an article renamed keeps its old views under its old title) |
 | **Why it could matter** | A surge of people looking a coin up is the crowd arriving, often late, near the coin's own top; a fading attention is interest leaving. It concerns one coin's own moves more than the market's. | (the reasoning; no measure) |
 | **Scope** | One value per coin and per day. | |
-| **Coin coverage** | **20 of 24** live coins have an article found by name (no article found for ATOM, CRV, LDO, NEAR under the names tried). **8 have a whole, unbroken history:** BTC, ETH, LTC, DOGE, XRP, BCH, FIL, ALGO (their file stored). The 12 others: days without any view (AAVE 2,326, DOT 1,073, TRX 541, AVAX 257, ADA 211), or breaks (AAVE 2 in 2025, ADA 1 in 2018-05, TRX 2 in 2019), or a short history (GRT 2023-08, INJ 2023-09); the final coins (dates only): XLM 2015-07, UNI 2020-11, LINK 2021-04, SHIB 2021-05, SOL 2021-08. | C's `wiki_history.py` (2026-12-18; rules: a day without a row after the first is a missing day; a break = a 30-day median below a tenth of the 90 days before) |
+| **Coin coverage** | **20 of 24** live coins have an article found by name (no article found for ATOM, CRV, LDO, NEAR under the names tried). **8 have a whole, unbroken history:** BTC, ETH, LTC, DOGE, XRP, BCH, FIL, ALGO (their file stored). The 12 others: days without any view (AAVE 2,326, DOT 1,073, TRX 541, AVAX 257, ADA 211), or breaks (AAVE 2 in 2025, ADA 1 in 2018-05, TRX 2 in 2019), or a short history (GRT 2023-08, INJ 2023-09); the five former final coins (dates only): XLM 2015-07, UNI 2020-11, LINK 2021-04, SHIB 2021-05, SOL 2021-08. | C's `wiki_history.py` (2026-12-18; rules: a day without a row after the first is a missing day; a break = a 30-day median below a tenth of the 90 days before) |
 | **Time coverage** | The publisher's history starts **2015-07-01**. Stored: BTC, ETH, LTC, DOGE, XRP from 2015-07-01, BCH 2017-07-28, FIL 2017-08-11, ALGO 2021-02-21, all to 2026-12-15; **0 days at zero** on 7 of them, **45 on ALGO**. Choose years 2016-2021: whole on BTC, ETH, LTC, DOGE, XRP; from mid-2017 on BCH and FIL; 2021 only on ALGO. | the stored rows (2026-12-20; rule: a day at 0 = no view recorded) |
 | **History source** | **Wikimedia's page views API** (`wikimedia.org/api/rest_v1/metrics/pageviews`, free, no key; it limits this host's rate, about one call every few seconds, and refused it for a while with 429 on 2026-12-18), with Wikipedia's own API for the list of titles redirecting to each article. | called 2026-12-18 (C) and 2026-12-20 (the re-fetch, below) |
 | **Live source** | The same API, one call per title a day. | |

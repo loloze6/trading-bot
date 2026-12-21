@@ -1,12 +1,13 @@
 The data the workflow can test an idea on (Kraken; folds by year; each fold has its windows). A coin is run only in
 the windows where it has data; the others are skipped.
 
-**Bar sizes** (2026-11-18): the files hold daily and hourly bars for the 19 coins (daily to 2026-11-17, hourly to
-2025-12-31). Any other bar size is built from the largest of them that divides it evenly: 4h, 2h or 12h from the
-hourly bars (`trading-bot/data/coverage.py`, `data_bar`). The daily files are the hourly bars added up by day (measured:
+**Bar sizes** (2026-11-18; counted 2026-12-21): the files hold daily, hourly and 4h bars (4h since 2026-12-15) for 66
+coins (daily to 2026-11-17, 2026-11-25 or 2026-11-26; hourly and 4h to 2025-12-31, 2026-11-17 or 2026-11-26). Any other
+bar size is built from the largest of them that divides it evenly: 2h from the hourly bars, 12h from the 4h bars (`trading-bot/data/coverage.py`, `data_bar`). The daily files are the hourly bars added up by day (measured:
 identical on 2,921 days for each default coin).
 
-The coins with data in each fold (the same on daily and hourly bars):
+The coins with data in each fold (the same on daily and hourly bars; listed 2026-11-18: 19 of the 66 coins with files
+today, the others are not listed; Open below):
 
 - All four folds A, B, C and D: BTC, ETH, LTC, XMR, XRP, ZEC (the default data).
 - Folds A and D, and part of B and C: ADA, DOGE, LINK, TRX, UNI, AAVE (in B and C: ADA 8 of 12 windows, DOGE 5,
@@ -37,7 +38,8 @@ reaches the steps with no other edit; a branch adds its row here.
 **The information the workflow's data provides is the set of `idea_category.md` question 1 values that the bar files
 the backtest reads hold.** Derived by code from the files themselves, never a hand list (`target_box.py`,
 `available_information`): the Kraken bar files (`trading-bot/local_data/kraken_*.csv`, the files above), each column
-that has a value on at least one bar, classed by the table below (the classing rule of `idea_category.md`: columns to
+that the engine hands a strategy (`handed_bar_columns`) and that has a value on at least one bar and is not 0 on every
+bar, classed by the table below (the classing rule of `idea_category.md`: columns to
 information). **Provided means a strategy can read it:** until 2026-12-17 the backtest gave a strategy one coin's bars
 only, so **macro and other markets** (another coin, BTC's trend for an altcoin) was not provided, though the files hold
 several coins (2026-12-06, the operator's go: `loop20261206_r01_run`, a variety run aimed at it, stopped at step 1, "not
@@ -48,8 +50,9 @@ these same files (`trading-bot/data/other_coins.py`, the feed family `other_coin
 The family is classed below and counts as provided when it holds a value (`target_box.py`, `feed_columns`). A strategy
 reads no coin by name and no coin outside its run's list.
 **Since 2026-12-17 (the data map, branch `night20261217-data-map`, `runs/NIGHT_20261217_DATA_MAP_RUN.md`) a feed the
-bot fetches from outside and stores (funding, fear and greed) counts too**, when the workflow's venue does not drop it
-and the file the engine reads for it on that venue holds a value (`target_box.py`, `feed_files`, `feed_columns`: the
+bot fetches from outside and stores (funding, fear and greed) counts too**, when the feed, built from the local files
+for the first portfolio coin (bitcoin) on the Kraken venue over the last 90 days of its daily file, holds a value
+(`target_box.py`, `feed_columns`; the venue's drop list is not read: Open below; the backtest reads the
 file the engine's own fetcher names, e.g. the Kraken venue reads funding from `krakenfutures_<SYMBOL>_funding_1h.csv`).
 The backtest reads those files only, inside their coverage (`trading-bot/local_data/README.md`, 3.3b): a window before
 a coin's first rate is not run. The funding files (48 coins) hold Kraken Futures' own hourly rates from 2025-12-10 and,
@@ -106,6 +109,10 @@ a rerun proof, a live need): it is never rendered as provided.
 Merged 2026-12-18 (session C on session B's line, branch `night20261218-data-on-market-raw`): the family
 `other_coins` in place of the three market columns, with every outside feed above.
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.
+Open (found 2026-12-21, not decided): step 7's `analyse.py` takes the coins a line may name from every word of 2 to 5
+capital letters in this card: 19 coins, and words that are not coins; 66 coins have files.
+Open (found 2026-12-21, not decided): `feed_columns` judges a feed from one coin only (bitcoin, the last 90 days) and
+does not read the venue's drop list, so a per-coin feed counts as provided for every coin when bitcoin has it.
 
 ## What the data gives a component, and its version (session E, 2026-12-18; for the components step)
 **What the data gives a component is the rows it is handed at a bar:** the bar's columns and the feeds' columns merged
