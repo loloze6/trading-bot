@@ -58,7 +58,7 @@ USD, median daily traded value of the last 12 months at least 100,000 USD, testa
 (39) is then in a group.** So the draw depends on the coins that enter the universe now.
 **Measured** (the measure of 2026-11-28, `common/universe_measure_2026-11-28.csv`, 664 Kraken pairs; and Kraken's
 public daily candles to 2026-12-19 for the 31 coins with a perpetual and 4 years that were near or under the bar,
-`/tmp/claude-0/s/609300344799/scratchpad/kraken_spot/liquidity_2026-12-20.json`):
+`runs/a1220_next_version/liquidity_2026-12-20.json`):
 | Coin | Enters the universe? | 4 years at the draw? | Eligible for the final draw |
 |---|---|---|---|
 | ARB | yes (227,000 USD a day; 7 of 14 windows) | no (on Kraken since 2023-03-23) | no |
