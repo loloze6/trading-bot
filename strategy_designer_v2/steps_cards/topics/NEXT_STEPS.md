@@ -117,6 +117,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T72 | [The research reasons like the step back](72_the-research-reasons-like-a-step-back.md) | `../reasoning/`; built 2026-12-09, rebuilt 2026-12-13 and 2026-12-16 (facts → why → need → direction → check); open items in the card |
 | T78 | [A coin without a candle in the last hour of a period](78_a-coin-without-a-candle-in-the-last-hour.md) | parked 2026-12-20 (the operator: "to note and park") |
 | T79 | [The final test when the coins run out](79_the-final-test-when-the-coins-run-out.md) | line A40 |
+| T80 | [The backtest's per-window files fill the repository](80_backtest-records-fill-the-repository.md) | step 4, "records stay small"; open (2026-12-18, the clean-up): 96 % of the tracked files; measure who reads what first |
 | T76 | [Reading the market: what is left](76_reading-the-market-what-is-left.md) | step 5 (a relative-value idea scored on the coin's own return), the bot (another coin's own bars), step 1 (its refusal); opened 2026-12-17, night session 3 |
 | T73 | [How a variant of a held strategy can replace it](73_a-variant-replaces-its-parent.md) | combine's rule 4, the reasoning layer; open (line A37) |
 | T74 | [Admitting a strategy that reduces the portfolio's cause of loss](74_admitting-a-strategy-that-reduces-the-cause.md) | combine's rules 1 to 6; reopened 2026-12-16, for the operator's decision (line A38) |
