@@ -116,6 +116,38 @@ def test_parse_a_built_answer_and_refusals():
             B.parse(bad, CAT)
 
 
+def test_a_rebuild_never_deletes_the_module_code_after_its_class():
+    """E34 (the operator, 2026-12-21): a class's source stops at the first top-level line that is not the class's, so a
+    rebuilt class replaces its own lines only; a module-level constant, a function or a section comment after it stays
+    (before: everything up to the next class was replaced, the helpers deleted)."""
+    module = ("class AComponent(Base):\n    a = 1\n\n    def f(self):\n        return HELP\n\n\n"
+              "# ==== the next section ====\n\nHELP = 3\n\n\ndef helper(x):\n    return x\n\n\n"
+              "class BComponent(Base):\n    b = 1\n")
+    assert B.class_source(module, "AComponent") == "class AComponent(Base):\n    a = 1\n\n    def f(self):\n        return HELP\n"
+    rebuilt = B.with_class(module, "AComponent", "class AComponent(Base):\n    a = 2\n")
+    assert rebuilt == module.replace("    a = 1\n\n    def f(self):\n        return HELP\n", "    a = 2\n")
+    assert "HELP = 3" in rebuilt and "def helper(x):" in rebuilt and "# ==== the next section ====" in rebuilt
+    assert B.class_source(module, "BComponent") == "class BComponent(Base):\n    b = 1\n"
+    assert B.class_source(module, "CComponent") is None
+
+
+def test_rebuilding_any_real_class_changes_only_that_class():
+    """On the real components file: every class rebuilt from its own code as Python reads it (its `class` line to its
+    last statement, what a builder's answer holds), plus one line, changes the file at that class only: the module-level
+    code after it (constants, helper functions, section comments) stays byte for byte. Before E34 this deleted the
+    helpers under GatedSmaTrendLongOnlyComponent, DistanceFromHighComponent and VolumeBelowAverageStreakComponent."""
+    import ast
+    module = B.COMPONENTS_FILE.read_text(encoding="utf-8")
+    lines = module.split("\n")
+    spans = {n.name: (n.lineno, n.end_lineno) for n in ast.parse(module).body if isinstance(n, ast.ClassDef)}
+    assert len(spans) > 150
+    for name, (first, last) in spans.items():
+        code = "\n".join(lines[first - 1:last])                       # the class as Python reads it
+        rebuilt = B.with_class(module, name, code + "\n    _rebuilt = True\n")
+        want = "\n".join(lines[:last] + ["    _rebuilt = True"] + lines[last:])
+        assert rebuilt == want, name
+
+
 def test_the_files_a_build_writes():
     module = "x = 1\n\n\nclass AComponent(Base):\n    a = 1\n\n\nclass BComponent(Base):\n    b = 1\n"
     replaced = B.with_class(module, "AComponent", "class AComponent(Base):\n    a = 2\n")
