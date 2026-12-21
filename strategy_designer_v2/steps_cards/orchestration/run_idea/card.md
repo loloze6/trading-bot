@@ -57,6 +57,10 @@ step before it, and recorded under one run name.**
 - **It can be resumed.** A step whose output for the idea already exists in the run is not called again, but step 3
   for a missing-components refusal the components step has unblocked: it is called again, its new answer replaces the
   refusal, and the run of the idea goes on from there (`../../components/card.md`, "Unblocking"; 2026-11-17).
+  **And an idea whose record read data since corrected** (`../../common/data_use.md`, section 3, "Corrected data";
+  session E, 2026-12-18): listed by the loop's check (`corrections.json`), its step 4 record, step 5 verdict, step 6
+  check and judge's answer are set aside (`<step>/<run>/superseded/<id>__<record>/`) and steps 4 to 6 run again on
+  today's data; the journal says so (`retest`). Step 7's lines are not called again (their ideas are written).
 
 ## The fields of a run's row
 In `<name>_run/table.md` (and `table.json`, for code), one row per idea:

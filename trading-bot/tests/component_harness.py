@@ -56,6 +56,20 @@ def synthetic_bars(n=400, seed=7):
 SYNTHETIC_FEEDS = {
     "funding_rate": lambda rng, n: rng.normal(0.0001, 0.0003, n),
     "fear_greed": lambda rng, n: rng.integers(5, 95, n).astype(float),
+    "taker_total_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n),
+    "taker_buy_volume": lambda rng, n: rng.lognormal(10.0, 0.5, n) * 0.5,
+    "dvol": lambda rng, n: rng.uniform(30.0, 120.0, n),
+    "perp_buy_volume": lambda rng, n: rng.lognormal(8.0, 0.5, n),
+    "perp_sell_volume": lambda rng, n: rng.lognormal(8.0, 0.5, n),
+    "liquidation_volume": lambda rng, n: rng.lognormal(3.0, 1.0, n),
+    "open_interest": lambda rng, n: 3000.0 * np.exp(np.cumsum(rng.normal(0.0, 0.03, n))),
+    "sp500": lambda rng, n: 4000.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, n))),
+    "vix": lambda rng, n: 12.0 + rng.gamma(2.0, 4.0, n),
+    "bitfinex_usd_lending": lambda rng, n: rng.uniform(0.0001, 0.001, n),
+    "us_10y_yield": lambda rng, n: 3.0 + np.cumsum(rng.normal(0.0, 0.05, n)),
+    "us_2y_yield": lambda rng, n: 2.5 + np.cumsum(rng.normal(0.0, 0.05, n)),
+    "wiki_views": lambda rng, n: rng.integers(100, 20000, n).astype(float),
+    "trade_count": lambda rng, n: rng.integers(50, 5000, n).astype(float),
 }
 
 
@@ -213,20 +227,62 @@ def real_data(bar="1d", feeds=(), coins=None):
         d["timestamp"] = pd.to_datetime(d["timestamp"])
         d = d.reset_index(drop=True)
         if feeds:
-            from data.other_coins import other_coins_frame
-            other = [x for x in feeds if x != "other_coins"]
-            if other:
-                raise ValueError(f"real data: feed(s) {other} are not computed by the harness")
             seconds = {"1h": 3600, "4h": 14400, "1d": 86400}[bar]
-            m = other_coins_frame(coin, listed, str(d["timestamp"].min().date()), str(d["timestamp"].max().date()),
-                                  seconds, "kraken")
-            d = d.merge(m, on="timestamp", how="left")
-            has = d[[c for c in m.columns if c.startswith("other_close_")]].notna().any(axis=1)
-            # from the bar after which another coin always has a close (before it the run has no market at some
-            # bars: a component reading it has nothing to read there, an honest NaN, not a defect)
-            d = d[has[::-1].cummin()[::-1]].reset_index(drop=True) if has.iloc[-1] else d.iloc[:0]
+            lo, hi = str(d["timestamp"].min().date()), str(d["timestamp"].max().date())
+            if "other_coins" in feeds:
+                from data.other_coins import other_coins_frame
+                m = other_coins_frame(coin, listed, lo, hi, seconds, "kraken")
+                d = d.merge(m, on="timestamp", how="left")
+                has = d[[c for c in m.columns if c.startswith("other_close_")]].notna().any(axis=1)
+                # from the bar after which another coin always has a close (before it the run has no market at some
+                # bars: a component reading it has nothing to read there, an honest NaN, not a defect)
+                d = d[has[::-1].cummin()[::-1]].reset_index(drop=True) if has.iloc[-1] else d.iloc[:0]
+            files = [x for x in feeds if x != "other_coins"]
+            for x in files:   # a feed stored in a file (2026-12-17)
+                d = d.merge(feed_on_bars(x, coin, seconds, lo, hi), on="timestamp", how="left")
+                if FEED_FILL_OF(x) == "carry_forward":
+                    d[x] = d[x].ffill()
+            if files:
+                has = d[files].notna().all(axis=1)
+                d = d[has.cummax()].reset_index(drop=True) if has.any() else d.iloc[:0]
         out[coin] = d
     return out
+
+
+def FEED_FILL_OF(name):
+    from data.feed_registry import FEED_FILL
+    return FEED_FILL[name]
+
+
+def feed_on_bars(name, coin, seconds, start="2020-01-01", end="2020-01-02"):
+    """A feed stored in a file, as a bar of `seconds` reads it on the Kraken venue: the file the engine's own fetcher
+    names for the coin (data/feed_registry.py: the funding of Kraken from krakenfutures_<COIN>_funding_1h.csv), its rows
+    shifted by the feed's delay (FEED_DELAY_SECONDS), bucketed on the bar grid (the bar [T, T + bar) takes the rows
+    stamped inside it) and combined by the feed's FEED_AGG,
+    as DataManager._premerge_aux_feeds does; the fill is applied by the caller. A feed whose window is longer than the
+    bar is refused, as the engine's causality guard refuses it. A feed on the run's bar (BAR, other than the market's)
+    is computed by its own fetcher at the bar over [start, end]. Empty when the coin has no file."""
+    from data.feed_registry import FEED_AGG, FEED_DELAY_SECONDS, FEED_REGISTRY, FEED_WINDOW_SECONDS
+    window = FEED_WINDOW_SECONDS[name]
+    if not isinstance(window, str) and window > seconds:
+        raise ValueError(f"real data: feed {name} covers {window} s, longer than a bar of {seconds} s: the engine "
+                         f"refuses it on this bar")
+    if isinstance(window, str):    # a feed on the run's bar (BAR): its fetcher computes it at the bar, over the span
+        x = FEED_REGISTRY[name]([coin], start, end, data_dir=str(DATA), exchange="kraken",
+                                bar_seconds=seconds).get_data(coin)
+        return x[["timestamp", name]] if len(x) else pd.DataFrame(columns=["timestamp", name])
+    fetcher = FEED_REGISTRY[name]([coin], "2020-01-01", "2020-01-02", data_dir=str(DATA), exchange="kraken")
+    f = Path(fetcher._csv_path(coin))
+    if not f.exists():
+        return pd.DataFrame(columns=["timestamp", name])
+    x = pd.read_csv(f, usecols=["timestamp", name])
+    shift = pd.Timedelta(seconds=float(FEED_DELAY_SECONDS[name]))   # usable only from its stamp + the feed's delay
+    if FEED_AGG[name] == "accrue":   # a rate summed over the bar, as the engine does (DataManager.accrue_on_grid)
+        from data.data_manager import accrue_on_grid
+        x["timestamp"] = pd.to_datetime(x["timestamp"]) + shift
+        return accrue_on_grid(x, name, float(fetcher.interval_seconds), seconds)
+    x["timestamp"] = (pd.to_datetime(x["timestamp"]) + shift).dt.floor(f"{seconds}s")
+    return x.groupby("timestamp", as_index=False)[name].agg(FEED_AGG[name])
 
 
 def values_on(cls, params, d):

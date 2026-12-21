@@ -224,10 +224,53 @@ def feed_columns(data=DATA):
             fetcher = factory([symbol], str(start.date()), str(end.date()), str(DATA), exchange="kraken", **kw)
             fetcher.remote = False                       # the local files only, as a backtest reads them
             frame = fetcher.get_data(symbol)
+            if frame.empty:                              # a market-wide feed (fear_greed, sp500...) is stored under
+                every = fetcher.get_data()               # its own name: read as the engine does (DataManager)
+                frame = next(iter(every.values()), pd.DataFrame()) if isinstance(every, dict) else every
             cols = fetcher.columns if name in FEED_FAMILIES else [name]
             out[name] = bool(any(c in frame.columns and frame[c].notna().any() for c in cols))
         except Exception:                                # not buildable from the files: it holds no value here
             out[name] = False
+    return out
+
+
+def workflow_venue():
+    """The workflow's (exchange, the feeds it drops): 04_backtest's VENUE, resolved by the engine's own resolver
+    (moved here from reasoning/information/helper/catalogue.py on 2026-12-17, so that the catalogue and `feed_files`
+    read one definition)."""
+    import ast
+    import importlib.util
+    tree = ast.parse((STEPS / "04_backtest" / "helper" / "run_backtest.py").read_text())
+    venue = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+                 and any(getattr(t, "id", None) == "VENUE" for t in n.targets))
+    # The engine's resolver, loaded from its file: another helper's `backtest` module (live_preparation/coin_choice)
+    # can hold the name in the same process (common/portfolio_book.py), so the package is not imported by name.
+    spec = importlib.util.spec_from_file_location("engine_venue_resolver",
+                                                  STEPS.parents[1] / "trading-bot" / "backtest" / "venue_resolver.py")
+    venue_resolver = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(venue_resolver)
+    r = venue_resolver.resolve(*venue) or {}
+    return r.get("exchange", venue[0]), r.get("drop_feeds", [])
+
+
+def feed_files(data=DATA):
+    """The files the engine reads for each feed it fetches from outside and stores (trading-bot/data/feed_registry.py:
+    a fetcher with `outside_source`), on the workflow's venue, one per coin with Kraken daily bars, existing or not
+    ({feed: [path, ...]}): the names the engine's own fetcher gives for that venue (the funding of Kraken is read from
+    krakenfutures_<SYMBOL>_funding_1h.csv). A feed the venue drops, or one computed from the bars (BAR), is left out."""
+    _bot()
+    import logging
+    from data.feed_registry import FEED_REGISTRY, FEED_WINDOW_SECONDS
+    logging.getLogger("trading_bot").setLevel(logging.ERROR)
+    exchange, dropped = workflow_venue()
+    symbols = sorted(p.name[len(exchange) + 1:-len("_1d.csv")] for p in Path(data).glob(f"{exchange}_*_1d.csv"))
+    out = {}
+    for name, factory in FEED_REGISTRY.items():
+        if name in dropped or isinstance(FEED_WINDOW_SECONDS.get(name), str) or not symbols:  # BAR: computed
+            continue
+        fetcher = factory(symbols[:1], "2020-01-01", "2020-01-02", data_dir=str(data), exchange=exchange)
+        if getattr(fetcher, "outside_source", True):
+            out[name] = sorted({Path(fetcher._csv_path(sym)) for sym in symbols})
     return out
 
 

@@ -1,9 +1,11 @@
 from collections import deque
+import math
 from typing import Dict, Any, List, Tuple
 import pandas as pd
 import logging
 
-from strategies.registry import apply_transform_pipeline, _load_class, component_effective_lookback
+from strategies.registry import (apply_transform_pipeline, _load_class, component_effective_lookback,
+                                 transform_min_periods, HISTORY_OPS)
 from strategies.strategy_base import MarketRegime, SubStrategyComponent
 
 logger = logging.getLogger("trading_bot")
@@ -57,6 +59,13 @@ class ConfigDrivenRegimeEngine:
                 cid = c_spec["id"]
                 needed = component_effective_lookback(c_spec, base_periods.get(cid, 1))
                 base_periods[cid] = max(base_periods.get(cid, 1), needed)
+        # Vetoes: a veto's transforms read the same history deque, so their minimums count as the score
+        # regimes' do. Before, a veto standardised over 90 bars on a 4-value history read 0 on every bar
+        # (night of 2026-12-18, run n1218_lending_rate_run).
+        for veto in self._veto_cfgs:
+            cid = veto["id"]
+            needed = component_effective_lookback(veto, base_periods.get(cid, 1))
+            base_periods[cid] = max(base_periods.get(cid, 1), needed)
         # At least 1: a component that needs 0 bars (BuyAndHoldStrategy) still has a
         # value to keep. With deque(maxlen=0) every value was dropped, is_ready()
         # (len >= 1) could never hold, and the strategy never became ready
@@ -68,6 +77,12 @@ class ConfigDrivenRegimeEngine:
             cid: deque(maxlen=self.lookback) for cid in self._components
         }
         self._veto_bars: Dict[str, int] = {v["id"]: 0 for v in self._veto_cfgs}
+        # topic 77: the history values each component's vetoes need before they give a value
+        self._veto_need: Dict[str, int] = {}
+        for v in self._veto_cfgs:
+            need = max((transform_min_periods(s["op"], s.get("params", {})) for s in v.get("transforms", [])
+                        if s["op"] in HISTORY_OPS), default=1)
+            self._veto_need[v["id"]] = max(self._veto_need.get(v["id"], 1), need)
 
         # threshold_rules config
         self._rules          = config.get("rules", [])
@@ -101,11 +116,16 @@ class ConfigDrivenRegimeEngine:
 
     def is_ready(self) -> bool:
         if self._mode == "threshold_rules":
-            return all(len(h) >= 1 for h in self._history.values())
+            # topic 77: a component is ready once it holds the history its vetoes' transforms need (1 without one),
+            # so a veto never reads a short history after the warm-up
+            return all(len(h) >= self._veto_need.get(cid, 1) for cid, h in self._history.items())
         return all(len(h) >= self.lookback for h in self._history.values())
 
     def get_required_periods(self) -> int:
-        return max((c.get_required_periods() for c in self._components.values()), default=0)
+        # a component's first history value comes at its own required periods, the n-th one its vetoes'
+        # transforms need n - 1 bars later (topic 77; 1 without a history op: unchanged)
+        return max((c.get_required_periods() + self._veto_need.get(cid, 1) - 1
+                    for cid, c in self._components.items()), default=0)
 
     def required_feeds(self) -> dict[str, tuple[str, ...]]:
         """Feed name -> sorted tuple of consuming component names (declared via
@@ -128,6 +148,8 @@ class ConfigDrivenRegimeEngine:
         for veto in self._veto_cfgs:
             cid   = veto["id"]
             val   = apply_transform_pipeline(self._series(cid), veto["transforms"], self._data)
+            if not math.isfinite(val):
+                return self._no_value(debug, f"veto {cid}")   # topic 77: whether it fires is unknown
             fired = all(self._compare(val, rule) for rule in veto["rules"])
             self._veto_bars[cid] = self._veto_bars[cid] + 1 if fired else 0
             if self._veto_bars[cid] >= veto.get("consecutive_bars", 1):
@@ -137,12 +159,24 @@ class ConfigDrivenRegimeEngine:
                 return self.current_regime, debug
 
         if self._mode == "threshold_rules":
-            self.current_regime = self._classify_threshold_rules()
+            regime = self._classify_threshold_rules()
         elif self._mode == "score_product":
-            self.current_regime = self._classify_score_product(debug)
+            regime = self._classify_score_product(debug)
         else:
-            self.current_regime = self._classify_score(debug)
+            regime = self._classify_score(debug)
+        if regime is None:
+            return self._no_value(debug, debug.get("no_value_in", "a rule"))
+        self.current_regime = regime
 
+        self._tick(debug)
+        return self.current_regime, debug
+
+    def _no_value(self, debug: Dict[str, Any], what: str) -> Tuple[MarketRegime, Dict[str, Any]]:
+        """Topic 77 (the operator, 2026-12-20: "no value gives no decision, visibly"): a value the
+        classification needs is missing (a transform short of its history, a component with no value), so the
+        regime is unknown: the regime stays as it was and the caller makes no new decision on this bar
+        (AdvancedStrategy: a NaN forecast, held and counted)."""
+        debug["no_value"] = what
         self._tick(debug)
         return self.current_regime, debug
 
@@ -152,15 +186,27 @@ class ConfigDrivenRegimeEngine:
     def _classify_threshold_rules(self) -> MarketRegime:
         raw = {cid: list(self._history[cid])[-1] for cid in self._components if self._history[cid]}
         for rule in self._rules:
-            if self._matches_rule(rule, raw):
+            m = self._matches_rule(rule, raw)
+            if m is None:
+                return None          # topic 77: a value the rule reads is missing, the match is unknown
+            if m:
                 return _REGIME_MAP.get(rule["regime"], MarketRegime.UNKNOWN)
         return _REGIME_MAP.get(self._default_regime, MarketRegime.UNKNOWN)
 
-    def _matches_rule(self, rule: Dict, raw: Dict) -> bool:
+    def _matches_rule(self, rule: Dict, raw: Dict):
+        """True, False, or None when unknown (topic 77): a condition set with a false condition is false; one
+        with no false condition but a missing value is unknown; a rule is true if a set is true, unknown if none
+        is true and one is unknown."""
+        unknown = False
         for condition_set in rule["any_of"]:
-            if all(self._eval_cond(c, raw) for c in condition_set):
-                return True
-        return False
+            results = [self._eval_cond(c, raw) for c in condition_set]
+            if False in results:
+                continue
+            if None in results:
+                unknown = True
+                continue
+            return True
+        return None if unknown else False
 
     @staticmethod
     def _compare(val: float, cond: Dict) -> bool:
@@ -174,9 +220,11 @@ class ConfigDrivenRegimeEngine:
         return False
 
     @staticmethod
-    def _eval_cond(cond: Dict, raw: Dict) -> bool:
+    def _eval_cond(cond: Dict, raw: Dict):
         val = raw.get(cond["id"])
-        return False if val is None else ConfigDrivenRegimeEngine._compare(val, cond)
+        if val is None or not math.isfinite(val):
+            return None              # topic 77: no value, the condition is unknown (never false)
+        return ConfigDrivenRegimeEngine._compare(val, cond)
 
     # ------------------------------------------------------------------
     # score mode
@@ -191,6 +239,9 @@ class ConfigDrivenRegimeEngine:
             )
             scores[rname] = score / total_w if total_w > 0 else 0.0
 
+        if not all(math.isfinite(s) for s in scores.values()):
+            debug["no_value_in"] = "a regime score"        # topic 77: the winner is unknown
+            return None
         winner      = max(scores, key=scores.get)
         sorted_vals = sorted(scores.values(), reverse=True)
         margin      = sorted_vals[0] - sorted_vals[1] if len(sorted_vals) > 1 else 1.0
@@ -216,6 +267,9 @@ class ConfigDrivenRegimeEngine:
                 product *= (val / divisor) if divisor != 0.0 else val
             scores[rname] = product
 
+        if not all(math.isfinite(s) for s in scores.values()):
+            debug["no_value_in"] = "a regime score"        # topic 77: the winner is unknown
+            return None
         winner      = max(scores, key=scores.get)
         sorted_vals = sorted(scores.values(), reverse=True)
         margin      = sorted_vals[0] - sorted_vals[1] if len(sorted_vals) > 1 else 1.0

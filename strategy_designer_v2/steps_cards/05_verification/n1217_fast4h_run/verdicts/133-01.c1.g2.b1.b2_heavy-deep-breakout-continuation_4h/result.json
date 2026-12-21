@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move after each bet (return from signal close minus coin's normal 3-bar drift), day-clustered t",
+    "value": 0.0031080693410784157,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 3.5776325354289176
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 100 cases on 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on forecast",
+    "value": 0.0008711177872303274,
+    "passed": true
+  },
+  "counts": {
+    "cases": 8728,
+    "distinct days": 2471
+  },
+  "decided_by": "The mean unusual move is above 0 with t >= 2 and the slope on the forecast is above 0.",
+  "reading": "A case is a long or short bet (forecast rise of >= 2 points from its lowest level on its side since the last bet), the first one in each 3-bar grid cell counted from each window's first row, with its move taken from that signal bar's close (dropped if the window ends within 3 bars), drift is the coin's mean 3-bar return on the same grid over all its windows, t is day-clustered (deviations summed per UTC day, D/(D-1) correction), and the slope is OLS of the move on the signal bar's forecast.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001492 on the check half (2022 onward) against +0.003108 on every window",
+    "main": 0.0014924744002731045,
+    "statistic": 1.673879768583339,
+    "counts": {
+      "cases": 5234,
+      "distinct days": 1248
+    }
+  }
+}

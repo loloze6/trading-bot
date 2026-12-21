@@ -67,6 +67,9 @@ class FearGreedFetcher(BaseFetcher):
     # This prevents false positives on weekends / API downtime.
     expected_gap_tolerance: float = 2.0
 
+    #: The data tool that writes this fetcher's file (base_fetcher.py, `data_tool`; 2026-12-17).
+    data_tool = "trading-bot/tools/fetch_fear_greed.py"
+
     def __init__(
         self,
         start_date,

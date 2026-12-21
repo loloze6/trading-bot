@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9879089026915114,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return per case",
+    "value": 0.0030255407519974727,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 3.484722684479145
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean excess return (median forecast split)",
+    "value": 0.005268543495694776,
+    "passed": true
+  },
+  "counts": {
+    "cases": 8524,
+    "upper half cases": 4262,
+    "lower half cases": 4262,
+    "days": 2472
+  },
+  "decided_by": "The mean excess 3-bar return is positive with t >= 2 and the heavier half's mean excess return is above the lighter half's.",
+  "reading": "Situation computed per window as close > max of the 6 prior highs and volume > mean of the 30 prior volumes (recorded heavy_volume raw value > 0 used where present), long side, active bars without enough history counted as not agreeing; a case is the first bet (rise of >= 2 forecast points from its lowest long level since the last bet) in each 3-bar grid cell from each window's first row, with a full 3-bar return inside the window; the coin's mean 3-bar return is taken on the same non-overlapping grid over all its windows; t clusters deviations by UTC day of the signal bar; halves are split by forecast rank (lower floor(n/2) cases vs the rest, ties by time order).",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001443 on the check half (2022 onward) against +0.003026 on every window",
+    "main": 0.0014427354442407329,
+    "statistic": 1.622823161774764,
+    "counts": {
+      "cases": 5114,
+      "upper half cases": 2557,
+      "lower half cases": 2557,
+      "days": 1249
+    }
+  }
+}

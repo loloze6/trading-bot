@@ -1,0 +1,51 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.9991008811364862,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 6-bar move of the cases (long), day-pooled t",
+    "value": 0.004009001709718856,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled",
+      "value": 2.0964716773493164
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move above-median forecast minus at-or-below-median",
+    "value": 0.006381753044383823,
+    "passed": true
+  },
+  "counts": {
+    "cases": 3609,
+    "distinct days": 1736
+  },
+  "decided_by": "Confirmed on every window, but the main measure points the other way on the check half (2022 onward), the years step 7 does not explore: main measure -0.0002533 on the check half (2022 onward) against +0.004009 on every window.",
+  "reading": "Cases are the bets (long forecast rising at least 2 points from its low since the last bet, or from 0 after a flat), first per 6-bar grid cell of each window, kept only on bars whose regime_trend is 'rising' since the plan's book is flat outside it; the day-pooled t uses per-day sums of deviations with a D/(D-1) correction; heavy volume uses the recorded vol_log raw value (recomputed from prices where missing).",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 5561,
+    "in_regime": 5561,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": false,
+    "why": "main measure -0.0002533 on the check half (2022 onward) against +0.004009 on every window",
+    "main": -0.0002533482631369491,
+    "statistic": -0.14189767960954297,
+    "counts": {
+      "cases": 1940,
+      "distinct days": 800
+    }
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.096 (not below 1), 3609 cases (30 needed)",
+    "t_in_idea_direction": 2.0964716773493164,
+    "cases": 3609
+  }
+}

@@ -1,5 +1,5 @@
 """common_record: a candidate's common record (common/data_use.md, step 9). One plan, its config unchanged, on every
-portfolio coin (common/coins.py, portfolio_group(): 25 coins) over the 32 windows of
+portfolio coin with a common record (common/coins.py, common_record_coins(): 25 coins) over the 32 windows of
 04_backtest/windows/research_2016.json, a (coin, window) pair only when coins.usable(coin, window start) (after the
 coin's first 90 days); then the record's chart files, step 5's measure (the plan's own measure.py, no model call:
 information) and step 6's check.
@@ -23,7 +23,7 @@ A step whose output exists is not called again. Prints one last line: the result
 
 Why this cannot leak: no bar is read here; the engine runs each window as step 4 does (its own dates and warm-up), and
 the 90-day rule reads only each coin's first day. The final group's coins are never read: the coins come from
-portfolio_group(), which leaves them out.
+common_record_coins(), which leaves them out.
 """
 import argparse, contextlib, fcntl, json, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -36,6 +36,7 @@ sys.path.insert(0, str(STEPS / "common"))
 sys.path.insert(0, str(STEPS / "04_backtest" / "helper"))
 from lib import write_atomic, utc_now, header_fields  # noqa: E402
 import coins  # noqa: E402  (the coin groups and the 90-day rule)
+import record_files as rf  # noqa: E402  (a record's per-period files, loose or packed: common/record_files.py)
 import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 import run_backtest as rb  # noqa: E402  (step 4's own calls of the engine, used unchanged)
 
@@ -146,12 +147,13 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
                  f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, "
                  f"unchanged; warm-up loaded before each window\n\n" + "\n".join(report) + "\n")
     ran = any(done.get(c, ([], []))[0] for c in coin_list)
+    rf.pack(dest)          # the record's per-period files packed in one file, lossless (common/record_files.py, 2026-12-20)
     return f"{plan_id}: {'ran' if ran else 'not run'}: {'; '.join(summary)} [{bar}, windows {WINDOWS.stem}]"
 
 
 def ran(record):
     """Step 4's output exists: run.md and at least one window run."""
-    return (record / "run.md").exists() and any(record.glob("*/w*/metrics.json"))
+    return (record / "run.md").exists() and bool(rf.glob(record, "*/w*/metrics.json"))
 
 
 def call(cmd):
@@ -177,8 +179,7 @@ def commit():
 
 def coverage(record):
     """{symbol: windows run} of a record."""
-    return {d.name: len(list(d.glob("w*/metrics.json"))) for d in sorted(record.iterdir())
-            if d.is_dir() and any(d.glob("w*/metrics.json"))} if record.is_dir() else {}
+    return rf.windows_by_coin(record) if record.is_dir() else {}
 
 
 def index_line(rel_id, r):
@@ -243,7 +244,7 @@ def record_one(plan, run, python, steps=None, coin_list=None, usable=coins.usabl
     measure_py = measure_py or steps / "05_verification" / run / "verdicts" / rid / "measure.py"
     if not measure_py.exists():
         sys.exit(f"no in-sample measure.py for {rid} in {run}")
-    coin_list = coin_list or coins.portfolio_group()
+    coin_list = coin_list or coins.common_record_coins()
     windows = json.loads(WINDOWS.read_text(encoding="utf-8"))
     t0, made_by = time.time(), commit()      # the code, read before this call writes any (tracked) index
     record = f["backtests"] / rid

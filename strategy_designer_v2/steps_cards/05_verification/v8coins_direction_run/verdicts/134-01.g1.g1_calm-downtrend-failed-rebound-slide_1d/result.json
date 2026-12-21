@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on slide value (day-clustered t)",
+    "value": 0.003212417339273367,
+    "statistic": {
+      "name": "slope t, cases summed per day",
+      "value": 0.3896178123475087
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 and supporting check passes; reject: slope < 0 with t <= -2; minimum 30 cases on 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean short-side 10-bar excess return on cases with forecast < -2",
+    "value": 0.04296659223139218,
+    "passed": true
+  },
+  "counts": {
+    "cases": 140,
+    "distinct days": 75,
+    "bet cases (forecast < -2)": 76
+  },
+  "decided_by": "The slope's t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.390 (below 1), 76 cases (30 needed).",
+  "reading": "The sharp fall is recomputed from closes as the 1-bar return two bars back over the 20-bar std of daily returns, accepted under any of the usual std conventions (window ending at the fall day, at the bar, or the day before the fall; ddof 0 or 1), active bars without enough in-window history are left out of the agreement; cases are bars with regime 'trending', regime_trend 'falling' and regime_agitation 'calm' that have a slide value and an in-window 10-bar forward return, spaced per coin by at least 10 days in timestamp; the coin's mean 10-bar return uses the non-overlapping grid 0,10,20,... of every window; the slope's t is cluster-robust by UTC day with a G/(G-1) correction; the supporting check uses the kept cases with forecast < -2 and fails if there are none.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 112,
+    "in_regime": 112,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.390 (below 1), 76 cases (30 needed)",
+    "t_in_idea_direction": 0.3896178123475087,
+    "cases": 76
+  }
+}

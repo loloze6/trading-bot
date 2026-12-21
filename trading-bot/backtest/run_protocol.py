@@ -2614,6 +2614,11 @@ def main():
         print(f"[cost-override] {args.cost_model_override}: fee={commission_bps} bps; "
               f"slippage_bps={cost_override.get('slippage_bps', 'cost_model.json')}")
     _override_kw = {"cost_model_override": cost_override} if cost_override is not None else {}
+    # 2026-12-17: funding as a cost (the engine's model_funding), asked by the protocol's top-level
+    # "model_funding": true (written by venue_resolver when cost_model.yaml's perp.funding.modeled is true).
+    # Absent or false: nothing below changes.
+    if protocol.get("model_funding"):
+        _override_kw = {**_override_kw, "model_funding": True}
     # The run's list of coins (protocol field `coin_list`, 2026-12-18; common/run_coins.md): handed to every
     # run_backtest() call, read only by a strategy reading the other coins of the list. Absent: nothing below changes.
     _list_kw = {"coin_list": list(protocol["coin_list"])} if protocol.get("coin_list") is not None else {}

@@ -36,24 +36,29 @@ each decides. Then ETH, and so on. At 01:00 only the 1h strategies have a bar to
 **Why this cannot leak:** only candles whose whole hour has passed are fetched; a bar is closed only when all its
 hours are in.
 
-## The market's coins (2026-12-17, branch `night20261217-market-layer`; awaiting the operator's go)
-Only when a strategy of the portfolio reads one of the market's columns (`market_return`, `market_coins`,
-`coin_rank`: `trading-bot/data/market.py`, the average move of the 25 portfolio-group coins):
-1. **More requests:** each hour, the same request for each market coin the portfolio does not trade (v8's 12 coins:
-   13 more, 38 an hour in all), with the same one retry; at launch, the same warm-up fetch.
-2. **Recorded like the traded coins:** `candles/<COIN>.csv` (what a restart, a replay and the mock read).
-3. **The market's rows:** for each market-reading strategy and coin, computed by the backtest's own function from those
-   candles (`live/portfolio_run.py`, `market_rows`), and given to the strategy only for bars that have ended
-   (`Fed.advance`), attached by its `DataManager` through the backtest's feed transform and causality guard
-   (`push_feed_rows`).
-4. **A late candle:** a market coin whose last hour is still missing after the retry counts with its bar as known
-   then (closed at its last candle in: live cannot tell a late candle from an hour without a trade); the decision is
-   not delayed; the paper proof's replay, on every recorded candle, shows the difference. The traded coin's own late
-   candle: its bar's market row is computed when that candle comes, as the bar is then decided (review of 2026-12-17).
-A portfolio that reads no market column fetches and computes nothing more (tested).
-Proven (`tests/test_live_market.py`): the backtest mode's records equal the engine's (Test 2); a mock run and a paper
-run replay identically (the replay computes the market from the recorded candles); no market row is given before its
-bar has ended.
+## The other coins of the portfolio (2026-12-18, branch `night20261218-market-raw`; awaiting the operator's go)
+Only when a strategy of the portfolio reads the other coins of its run's list (the feed family `other_coins`:
+`trading-bot/data/other_coins.py`; the shared definition `strategy_designer_v2/steps_cards/common/run_coins.md`: the
+market of a run is the coins it trades). Live, the list is **the portfolio's own coins**:
+1. **No other request:** the run already fetches each traded coin's closed candles every hour; the other coins' rows
+   are built from those same candles. A portfolio of 12 coins makes 12 requests an hour (plus the retries), reading the
+   other coins or not. (The night before's version fetched 13 more coins: removed.)
+2. **Recorded as today:** `candles/<COIN>.csv` (what a restart, a replay and the mock read): no new file.
+3. **The rows:** for each strategy reading the other coins and each coin, built by the backtest's own function from
+   the portfolio's candles (`live/portfolio_run.py`, `other_coins_rows`: per other coin, its candle at the bar), given
+   to the strategy only for bars that have ended (`Fed.advance`), attached by its `DataManager` through the backtest's
+   feed transform and causality guard (`push_feed_rows`), one column per other coin and field.
+4. **A late candle of another coin:** the hour's decision is not delayed. On 1h bars that coin has no values at that
+   bar (as an hour without a trade); on 4h and 1d bars its bar is built from the hours in by then. Live cannot tell a
+   late candle from an hour without a trade; the backtest made later has the bar: the one difference, shown by the
+   paper proof's replay on every recorded candle. The traded coin's own late candle: unchanged (no decision that hour;
+   its bar's row comes with the candle).
+5. **The research and live markets differ by their lists:** a strategy found on a research run's 12 drawn coins reads,
+   live, the portfolio's coins (`run_coins.md`, consequence 3).
+A portfolio that reads no other coin builds nothing more (tested). Proven (`trading-bot/tests/test_live_other_coins.py`):
+the backtest mode's records equal the engine's (Test 2); a mock run and a paper run ask Kraken only for the portfolio's
+coins and replay identically; no row is given before its bar has ended. The live steps for such a portfolio:
+`strategy_designer_v2/steps_cards/runs/NIGHT_20261218_MARKET_RAW_RUN.md`, stage 7.
 
 ## The source
 Kraken Futures hourly candles of the linear perpetual (`PF_<COIN>USD`): the price the bot trades. The research used
@@ -61,7 +66,7 @@ Kraken spot: the gap is known and accepted (topic 09: on 321 days, 5 decisions d
 
 ## Parked
 - Data missing or late for a while (the backtest's gap policy applies meanwhile; `02_portfolio_config.md`, parked).
-- The exchange's request limits (25 requests an hour, far below them: to measure).
+- The exchange's request limits (one request per traded coin an hour, far below them: to measure).
 - A candle revised after use (measured unchanged on the live branch; recorded if it happens).
 
 ## Decisions

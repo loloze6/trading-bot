@@ -1,0 +1,20 @@
+# The daily replay proof (live_preparation/06_live.md, "The daily replay proof"), run by trading-bot-proof.timer.
+# It replays the run's changed sessions through the backtest engine and writes alerts_proof.json in the run folder:
+# any decision different from the engine is *broken* (healthcheck.sh sends the broken email). It reads the run's
+# files only; the bot keeps running. It takes one core for up to about an hour: at the lowest priority, and the first
+# the system stops if memory runs out, so the bot is never the one stopped.
+[Unit]
+Description=Trading bot: the daily replay proof
+
+[Service]
+Type=oneshot
+User=bot
+Group=bot
+WorkingDirectory=/opt/trading-bot/trading-bot
+EnvironmentFile=/etc/trading-bot/run.env
+Environment=PYTHONUNBUFFERED=1
+Environment=MPLCONFIGDIR=/tmp/matplotlib-bot
+ExecStart=/opt/trading-bot/venv/bin/python live/proof/daily.py live_runs/${RUN_NAME}
+Nice=19
+IOSchedulingClass=idle
+OOMScoreAdjust=1000

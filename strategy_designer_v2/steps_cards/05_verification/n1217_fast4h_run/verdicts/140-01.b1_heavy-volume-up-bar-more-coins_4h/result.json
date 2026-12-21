@@ -1,0 +1,39 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 6-bar return per case (bet), net of the coin's normal 6-bar drift, before costs",
+    "value": 0.00258007703966979,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 2.2418621888834576
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope on forecast > 0 with t >= 2; reject: mean t <= -2 or slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess return on forecast, t clustered by day",
+    "value": 0.0005355895736049739,
+    "passed": true,
+    "t": 2.2607485344517877
+  },
+  "counts": {
+    "distinct days with cases": 2869,
+    "cases": 8718
+  },
+  "decided_by": "Confirm rule: positive mean excess return with t >= 2 and positive slope on forecast size with t >= 2.",
+  "reading": "Situation = close above the prior close in the same window and volume / mean of the 30 prior bars >= 2 (ratio taken as exp of the recorded log component where present, else recomputed from volumes), long side = forecast > 0, active bars whose situation cannot be computed (window start) left out of the agreement; a case is the first bet (forecast rise >= 2 from its lowest long level since the last bet, from 0 after flat) in each 6-bar grid cell of its window, its return taken from the signal bar's close over 6 bars inside the window, minus the coin's mean 6-bar return on the non-overlapping grid of all its windows; t's cluster by UTC day of the signal bar with a G/(G-1) correction; fewer than 100 days is reported as 'not observable' per the workflow.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.001439 on the check half (2022 onward) against +0.00258 on every window",
+    "main": 0.0014392645884593134,
+    "statistic": 1.1494660892856636,
+    "counts": {
+      "distinct days with cases": 1504,
+      "cases": 5613
+    }
+  }
+}

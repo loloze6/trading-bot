@@ -27,7 +27,7 @@ REPO = STEPS.parents[1]
 TBOT = REPO / "trading-bot"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STEPS / "common"))
-from lib import call, write_atomic, CATALOGUE, utc_now, common_text  # noqa: E402  (shared helpers, common/lib.py)
+from lib import call, write_atomic, CATALOGUE, utc_now, common_text, data_version  # noqa: E402  (shared helpers, common/lib.py)
 import idea_category as IC  # noqa: E402  (the components' classing, common/idea_category.md)
 import wishes as W  # noqa: E402
 
@@ -151,7 +151,8 @@ def parse(text, catalogue_text):
     if not reason:
         raise ValueError("the reason line is missing")
     out = {"answer": kind, "reason": reason}
-    if kind == "cannot build":
+    if kind == "cannot build":                  # what is missing: the data (the rows given) or the method; read, not refused
+        out["limit"] = "data" if field(text, "limit").lower().startswith("data") else "method"
         return out
     name = field(text, "class").strip("`")
     try:
@@ -320,8 +321,9 @@ def answer_wish(wish, python, model):
             note = f"\n\nYour previous answer was refused: {e}. Give your answer again."
             log.append(f"refused: {e}\n")
             continue
-        if a["answer"] == "cannot build":
-            return f"cannot build: {a['reason']}", cost, attempt, log, None
+        if a["answer"] == "cannot build":       # a limit of the data carries the data's version: asked again when it changes
+            limit = f" [a limit of the data; data version {data_version()}]" if a["limit"] == "data" else ""
+            return f"cannot build: {a['reason']}{limit}", cost, attempt, log, None
         settings = json.dumps(a["settings"], sort_keys=True)
         if a["answer"] == "exists":
             return f"exists: {a['name']} {settings}", cost, attempt, log, None

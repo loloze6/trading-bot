@@ -1,0 +1,229 @@
+{
+  "core": {
+    "net_return_pct": -3.54,
+    "sharpe": -1.261,
+    "max_drawdown_pct": -4.206,
+    "trade_count": 21,
+    "win_rate": 61.9,
+    "avg_trade_net_pnl": -1.764565,
+    "fees_paid": 4.875265,
+    "gross_pnl": -32.180604,
+    "net_pnl": -37.055869,
+    "cost_drag_pct": 15.1497,
+    "forecast_return_corr": 0.240866,
+    "forecast_return_corr_pvalue": 0.387162,
+    "forecast_return_corr_pvalue_block_adjusted": 0.809659,
+    "forecast_return_corr_n_eff": 2,
+    "forecast_return_corr_all_bars": 0.060166,
+    "forecast_return_corr_all_bars_pvalue_block_adjusted": 0.515181,
+    "forecast_return_corr_all_bars_n_eff": 120,
+    "gap_skipped_pairs": 1,
+    "gap_skipped_pct": 0.1381,
+    "avg_trade_duration_bars": 5.05,
+    "sigma_bar_bps": 282.4815,
+    "sigma_bar_bps_is_placeholder": false,
+    "post_backtest_cost_check": {
+      "estimated_gross_edge_bps_per_trade": 152.9013,
+      "cost_bps_per_trade": 18.5,
+      "edge_to_cost_ratio": 8.2649,
+      "safety_factor_required": 2.0,
+      "pass": true
+    },
+    "post_backtest_route": "inconclusive_insufficient_data",
+    "post_backtest_route_rationale": "Insufficient data to reach a verdict: n_eff=2 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "real_round_trip_cost_bps": 10.0,
+    "real_gross_edge_bps_per_trade": 95.436,
+    "post_backtest_cost_check_real": {
+      "estimated_gross_edge_bps_per_trade": 95.436,
+      "cost_bps_per_trade": 10.0,
+      "edge_to_cost_ratio": 9.5436,
+      "safety_factor_required": 2.0,
+      "pass": true,
+      "basis": "real"
+    },
+    "post_backtest_route_real": "inconclusive_insufficient_data",
+    "post_backtest_route_real_rationale": "Insufficient data to reach a verdict: n_eff=2 < min_n_eff=5 (block-adjusted effective sample size is below the floor needed to trust the significance test).",
+    "sharpe_annualization": "sqrt(365) for daily Sharpe (crypto, 365 days/year)"
+  },
+  "per_regime": {
+    "chop": {
+      "bar_count": 413,
+      "avg_forecast": 0.0
+    },
+    "trending": {
+      "bar_count": 19,
+      "avg_forecast": 10.816432,
+      "trade_count": 21,
+      "total_net_pnl": -37.055867
+    },
+    "unknown": {
+      "bar_count": 293,
+      "avg_forecast": 0.0
+    }
+  },
+  "forecast_bins": {
+    "0_to_5": {
+      "total_forecasts": 2,
+      "profitable_trades": 2,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 2.6761,
+      "avg_pnl_per_trade_usd": 1.338
+    },
+    "5_to_10": {
+      "total_forecasts": 4,
+      "profitable_trades": 1,
+      "success_rate_pct": 25.0,
+      "total_net_pnl_usd": -30.1749,
+      "avg_pnl_per_trade_usd": -7.5437
+    },
+    "10_to_15": {
+      "total_forecasts": 3,
+      "profitable_trades": 3,
+      "success_rate_pct": 100.0,
+      "total_net_pnl_usd": 31.1349,
+      "avg_pnl_per_trade_usd": 10.3783
+    },
+    "15_to_very_positive": {
+      "total_forecasts": 12,
+      "profitable_trades": 7,
+      "success_rate_pct": 58.33,
+      "total_net_pnl_usd": -40.6919,
+      "avg_pnl_per_trade_usd": -3.391
+    }
+  },
+  "dynamic": {
+    "debug_info.components.ret5d.last_history_value": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 5.653439,
+        "std": 8.912775
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.ret5d.post_pipeline_value": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 10.816432,
+        "std": 8.390474
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.ret5d.weight_normalized": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    },
+    "debug_info.components.ret5d.weighted_contribution": {
+      "chop": {
+        "mean": null,
+        "std": null
+      },
+      "trending": {
+        "mean": 10.816432,
+        "std": 8.390474
+      },
+      "unknown": {
+        "mean": null,
+        "std": null
+      }
+    }
+  },
+  "regime_validity": {
+    "chop": {
+      "forward_return_mean": -0.00011064,
+      "forward_return_std": 0.03291598,
+      "n_bars": 412,
+      "informative": true
+    },
+    "trending": {
+      "forward_return_mean": 0.01156096,
+      "forward_return_std": 0.03169808,
+      "n_bars": 19,
+      "informative": true
+    },
+    "unknown": {
+      "forward_return_mean": -0.00109295,
+      "forward_return_std": 0.01941345,
+      "n_bars": 293,
+      "informative": true
+    }
+  },
+  "bar_equity": {
+    "max_drawdown_pct": -10.7271,
+    "sharpe": -0.8674,
+    "sortino": -1.1456,
+    "exposure_pct": 8.2759,
+    "turnover": 9.904577,
+    "n_bars_total": 725,
+    "n_bars_warmup_excluded": 0,
+    "n_daily_returns": 120,
+    "n_downside_days": 8,
+    "basis": "postRebalance_total_value, post-warmup (regime != 'NOT_READY', normalized); sharpe: daily-resampled closes (resample('D').last()), annualized sqrt(365); sortino: same daily basis, downside deviation = sqrt(mean(min(r,0)^2)) over ALL daily returns (target 0), not the sample std of negative days alone"
+  },
+  "data_quality": {
+    "gaps_detected": 4,
+    "events": [
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2019-07-28 04:00:00",
+        "previous_timestamp": "2019-07-27 20:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2019-07-28 12:00:00",
+        "previous_timestamp": "2019-07-28 04:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2019-08-04 00:00:00",
+        "previous_timestamp": "2019-08-03 16:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      },
+      {
+        "symbol": "ATOMUSD",
+        "timestamp": "2020-02-01 08:00:00",
+        "previous_timestamp": "2020-02-01 00:00:00",
+        "expected_step_seconds": 14400,
+        "actual_delta_seconds": 28800.0,
+        "bars_missing": 1,
+        "tier": "ignore"
+      }
+    ]
+  },
+  "component_errors": {
+    "count": 0,
+    "samples": []
+  }
+}

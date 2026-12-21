@@ -11,16 +11,22 @@ from data.fetchers import CcxtFetcher
 from data.fetchers import FundingRateFetcher, FearGreedFetcher
 from data.feed_registry import (
     BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES, FEED_FILL, FEED_SCOPE, FEED_WINDOW_SECONDS,
-    build_daily_funding_series,
+    build_daily_funding_series, build_funding_accrual, funding_venue,
 )
 from data.data_manager import Candle
+
+
+def _funding_by_accrual(exchange) -> bool:
+    """True when the run's funding file is not Binance's 8-hour file: funding is then accrued per bar from the venue's
+    own file (feed_registry.FundingAccrual), any bar size."""
+    return funding_venue(exchange) != "binance"
 from execution.portfolio_info import flatten_dict_columns
 from reporting.run_artifact import (
     new_run_dir, write_manifest, write_bars_csv, write_trades_json,
     write_metrics_json, write_forecast_distribution,
     build_core, build_per_regime, build_forecast_bins, build_dynamic, build_regime_validity,
     build_bar_equity,
-    _get_git_sha,
+    _get_git_sha, run_git_sha,
 )
 """
 Backtesting Engine
@@ -158,7 +164,10 @@ class BacktestEngine:
         # decision time (look-ahead) -- hence the guard below. Default False: no funding
         # series is built and the hook is never entered, so output is byte-identical to
         # before this parameter existed (see tests/test_model_funding_bit_identical.py).
-        if model_funding and candle_interval_seconds != 86400:
+        # 2026-12-17: on a venue whose funding file is not Binance's 8-hour file (Kraken: the hourly file of
+        # FundingRateFetcher), funding is accrued per bar from the rates in force (feed_registry.FundingAccrual), so
+        # any bar size is sound; the daily-bar rule below stays for the Binance file's daily-summed series.
+        if model_funding and candle_interval_seconds != 86400 and not _funding_by_accrual(exchange):
             raise ValueError(
                 "model_funding requires daily bars (candle_interval_seconds=86400); got "
                 f"{candle_interval_seconds}. The daily-summed funding series would "
@@ -296,6 +305,12 @@ class BacktestEngine:
                     # the other coins are read at the traded coin's own file bar (the same candles, summed the same way)
                     bar_opt["file_bar_seconds"] = getattr(self.data_manager, "fetch_interval_seconds", None)
                 fetcher = factory(self.symbols, start_date, end_date, data_dir = data_storage_dir, exchange = self.exchange, **feed_opt_out, **bar_opt)
+                # A backtest reads local data only, never an exchange (operator 2026-11-18, data/coverage.py): a feed
+                # fetched from outside (funding, fear & greed) is read from its stored file, inside its coverage, as
+                # the price is (2026-12-17, the data map); a feed computed from local files is read as before.
+                if getattr(fetcher, "outside_source", False):   # a BaseFetcher declares it; anything else is left as is
+                    fetcher.remote = False
+                    fetcher.localStorage = True   # read the file; with `remote` off nothing is ever written to it
                 if family:
                     self.feed_family_coins[feed_name] = dict(fetcher.coins)
                     self.feed_family_columns[feed_name] = list(fetcher.columns)
@@ -337,7 +352,22 @@ class BacktestEngine:
         
         self.logger.debug("Initiate Trading bot...")
         funding_daily = None
-        if self.model_funding:
+        if self.model_funding and _funding_by_accrual(self.exchange):
+            # 2026-12-17: the venue's own funding file, accrued per bar (feed_registry.build_funding_accrual: local file,
+            # inside its coverage). Its window is the traded bars only: warm-up bars never touch the portfolio
+            # (TradingBot returns before the funding hook), so the file need not cover them.
+            core_dir = os.path.dirname(os.path.abspath(__file__))
+            frames = self.data_manager.historical_data.values()
+            first_bar = min(df["timestamp"].min() for df in frames)
+            if self.warmup_cutoff_timestamp is not None:
+                first_bar = max(first_bar, pd.Timestamp(self.warmup_cutoff_timestamp))
+            funding_daily = build_funding_accrual(
+                self.symbols, os.path.join(os.path.dirname(core_dir), "local_data"),
+                start=first_bar,
+                end=max(df["timestamp"].max() for df in frames), exchange=self.exchange,
+            )
+            self._funding_accrual = funding_daily
+        elif self.model_funding:
             core_dir = os.path.dirname(os.path.abspath(__file__))
             project_dir = os.path.dirname(core_dir)
             frames = self.data_manager.historical_data.values()
@@ -651,10 +681,15 @@ class BacktestEngine:
             ),
             symbols=self.symbols,
             timeframe=f"{self.data_manager.interval_seconds}s",
-            git_sha=_get_git_sha(),
+            git_sha=run_git_sha(),
             lookback=self.strategy.strategy_engine.lookback,
             warmup=self.strategy.strategy_engine._warmup,
             feeds=feeds,
+            # 2026-12-17: a run charged the venue's funding names, per coin, the sources of the rates it charged (the
+            # funding file's coverage over the run: the venue's own, or a declared stand-in, marked POOR where
+            # measured so). Off (the default) or the Binance daily path: None, the manifest unchanged.
+            funding_cost=({"sources": {sym: acc.sources for sym, acc in self._funding_accrual.items()}}
+                          if getattr(self, "_funding_accrual", None) else None),
         )
 
         # Write trades JSON

@@ -84,6 +84,8 @@ make_file run.env 0644 root <<'EOT'
 RUN_NAME=connectivity_v8_20coins
 PORTFOLIO=portfolios/v8_20coins/portfolio.json
 MODE=paper
+# Live only (live_preparation/06_live.md, L3): with MODE=live, add the line ORDERS=--orders on. Absent: no order is
+# ever sent (MODE=live is then refused at start).
 EOT
 make_file kraken.env 0640 "$BOT_USER" <<'EOT'
 # Kraken Futures key (D5): paste the two values after the = signs with nano; never on a command line.
@@ -96,18 +98,25 @@ make_file healthcheck.env 0640 "$BOT_USER" <<'EOT'
 # No quotes, no spaces.
 HC_URL=
 # The fall alerts (topic 70): each level and its own check's address, separated by commas, e.g.
-# HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...   (empty: no fall alert)
+# HC_FALL_ALERTS=0.20=https://hc-ping.com/...,0.30=https://hc-ping.com/...,0.40=https://hc-ping.com/...   (empty: none)
 HC_FALL_ALERTS=
+# The alerts broken and high exposure (live_preparation/06_live.md): each category and its own check's address, e.g.
+# HC_ALERTS=broken=https://hc-ping.com/...,high_exposure=https://hc-ping.com/...   (empty: no such alert)
+HC_ALERTS=
 EOT
 
 say "7/9 The systemd units"
-for u in trading-bot.service trading-bot-healthcheck.service trading-bot-healthcheck.timer; do
+for u in trading-bot.service trading-bot-healthcheck.service trading-bot-healthcheck.timer \
+         trading-bot-proof.service trading-bot-proof.timer; do
     install -m 0644 "$SRC/$u" "/etc/systemd/system/$u"
 done
 systemctl daemon-reload
 # The alert's timer runs from now on (it sends nothing while HC_URL is empty). The bot itself is NOT started or enabled
 # here: the operator does it after the key (RUNBOOK.md).
 systemctl enable --now trading-bot-healthcheck.timer
+# The daily replay proof (live_preparation/06_live.md): from now on, every day at 00:20 UTC; nothing to prove while no
+# run has started.
+systemctl enable --now trading-bot-proof.timer
 
 say "8/9 Firewall: everything in refused except SSH, everything out allowed"
 SSH_PORT="$(sshd -T 2>/dev/null | awk '$1 == "port" {print $2; exit}')"
@@ -117,7 +126,7 @@ ufw default allow outgoing
 ufw allow "$SSH_PORT/tcp"
 ufw --force enable
 
-say "9/9 Security updates by themselves, reboots never; the status command"
+say "9/9 Security updates by themselves, reboots never; the status and stop_keep commands"
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOT'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -127,6 +136,7 @@ cat > /etc/apt/apt.conf.d/52trading-bot-unattended <<'EOT'
 Unattended-Upgrade::Automatic-Reboot "false";
 EOT
 ln -sf "$SRC/status.py" /usr/local/bin/status
+ln -sf "$SRC/stop_keep.sh" /usr/local/bin/stop_keep
 
 echo
 echo "Installed. The bot is NOT started. Next: RUNBOOK.md (the Kraken key, live_check, the alert's address, start)."

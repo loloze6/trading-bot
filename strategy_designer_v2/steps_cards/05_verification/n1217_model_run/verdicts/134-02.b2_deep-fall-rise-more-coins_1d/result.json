@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess next-day return (forecast > 0)",
+    "value": 0.0014495106099993813,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": 1.181072735020541
+    },
+    "threshold": "confirm: > 0 with t >= 2 and top-minus-bottom third > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess, top third minus bottom third of forecasts",
+    "value": 0.0035515551664922346,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with forecast > 0": 3057,
+    "bars with forecast > 0": 15348
+  },
+  "decided_by": "The t of the weighted mean excess next-day return lies between -2 and 2.",
+  "reading": "Situation bars are those with a raw scaled fall > 0 (price fall where the raw value is missing) and the expected side is long; the coin's mean daily return is over all its windows' one-bar returns; the t clusters weighted deviations by UTC day with a G/(G-1) correction; the thirds are split by forecast rank over all pooled cases (ties broken by coin then time) and compared on unweighted mean excess; the 200-day minimum counts distinct UTC days with a usable forecast > 0 case.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.181 (not below 1), 3057 cases (30 needed)",
+    "t_in_idea_direction": 1.181072735020541,
+    "cases": 3057
+  }
+}

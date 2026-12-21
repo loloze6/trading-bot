@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast, rising-regime bars",
+    "value": 0.00047775138832018634,
+    "statistic": {
+      "name": "t of the slope",
+      "value": 3.2036224109483022
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check passes); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-fifth mean next-day excess return > 0 on up-shock and on down-shock days",
+    "value": 0.002660956871121108,
+    "passed": true,
+    "up_shock_mean": 0.002660956871121108,
+    "down_shock_mean": 0.004020084215030009
+  },
+  "counts": {
+    "rising-regime bars with a forecast": 16851,
+    "top-fifth up-shock bars": 2914,
+    "top-fifth down-shock bars": 3717
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top-fifth excess return is above 0 for both shock signs.",
+  "reading": "Rising-regime bars are those with regime_trend == 'rising' and a non-missing forecast (zero forecasts included) and a next-day return inside the window; the excess return subtracts the coin's mean one-day return over all its windows; the slope is ordinary least squares with an intercept, pooled over coins and windows, t = slope / its standard error; the top fifth is the pooled rising-regime bars with forecast at or above the 80th percentile; up/down-shock days are read from the non-zero shock_up/shock_down raw value (the bar's own return where not recorded).",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 16996,
+    "in_regime": 16996,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

@@ -70,10 +70,8 @@ def test_agg_last_feed_picks_the_freshest_reading_before_candle_close():
         symbols=[SYMBOL], interval_seconds=4 * 3600, mode="backtest",
         fetch_interval_seconds=3600,
     )
-    # 2026-12-18 (D7, common/extra_series.md, session B's fix): a feed declared 'none' is empty after its last reading;
-    # carrying a value forward is a level's declaration ('carry_forward'), which this test means (session C's fix)
     dm.register_feed(name="aux_val", fetcher=_StubFetcher(aux, "aux_val"),
-                      window_seconds=0, agg="last", fill="carry_forward")
+                      window_seconds=0, agg="last")
     dm.historical_data[SYMBOL] = price
     dm.initialize()
 
@@ -105,7 +103,7 @@ def test_agg_last_feed_forward_fills_when_no_reading_falls_in_the_candle():
         fetch_interval_seconds=3600,
     )
     # 2026-12-18 (D7, common/extra_series.md, session B's fix): a feed declared 'none' is empty after its last reading;
-    # carrying a value forward is a level's declaration ('carry_forward'), which this test means (session C's fix)
+    # carrying a value forward is a level's declaration ('carry_forward'), which this test means
     dm.register_feed(name="aux_val", fetcher=_StubFetcher(aux, "aux_val"),
                       window_seconds=0, agg="last", fill="carry_forward")
     dm.historical_data[SYMBOL] = price
@@ -137,10 +135,8 @@ def test_agg_last_feed_is_byte_identical_when_fetch_interval_matches_interval():
     })
 
     dm = DataManager(symbols=[SYMBOL], interval_seconds=4 * 3600, mode="backtest")
-    # 2026-12-18 (D7, common/extra_series.md, session B's fix): a feed declared 'none' is empty after its last reading;
-    # carrying a value forward is a level's declaration ('carry_forward'), which this test means (session C's fix)
     dm.register_feed(name="aux_val", fetcher=_StubFetcher(aux, "aux_val"),
-                      window_seconds=0, agg="last", fill="carry_forward")
+                      window_seconds=0, agg="last")
     dm.historical_data[SYMBOL] = price
     dm.initialize()
 

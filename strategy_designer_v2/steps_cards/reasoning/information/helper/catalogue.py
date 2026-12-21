@@ -63,18 +63,9 @@ def live_sources():
 
 
 def workflow_venue():
-    """The workflow's (exchange, the feeds it drops): run_backtest.py's VENUE, resolved by the engine's own resolver."""
-    tree = ast.parse((STEPS / "04_backtest" / "helper" / "run_backtest.py").read_text())
-    venue = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
-                 and any(getattr(t, "id", None) == "VENUE" for t in n.targets))
-    # The engine's resolver, loaded from its file: another helper's `backtest` module (live_preparation/coin_choice)
-    # can hold the name in the same process (common/portfolio_book.py), so the package is not imported by name.
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("engine_venue_resolver", BOT / "backtest" / "venue_resolver.py")
-    venue_resolver = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(venue_resolver)
-    r = venue_resolver.resolve(*venue) or {}
-    return r.get("exchange", venue[0]), r.get("drop_feeds", [])
+    """The workflow's (exchange, the feeds it drops): common/target_box.py's `workflow_venue` (one definition)."""
+    import target_box
+    return target_box.workflow_venue()
 
 
 def other_assets(data=DATA):
@@ -127,6 +118,9 @@ def build(data=DATA):
     data = Path(data)
     classes, comps, live = column_classes(), components(), live_sources()
     exchange, dropped = workflow_venue()
+    import target_box
+    engine_reads = {str(f.resolve()) for fs in target_box.feed_files(data).values() for f in fs} \
+        if data.resolve() == target_box.DATA.resolve() else set()   # the feed files the engine reads on the venue
     files, not_data, by = [], [], {}
     for p in sorted(data.rglob("*")):
         if p.is_dir():
@@ -137,7 +131,7 @@ def build(data=DATA):
             continue
         coin, venue, feed, bar = name_parts(p)
         kinds, unclassed = read_file(p, classes)
-        read = (venue in (None, exchange)) and feed not in dropped
+        read = ((venue in (None, exchange)) or str(p.resolve()) in engine_reads) and feed not in dropped
         why = ("yes" if read else f"no: the feed {feed} is dropped on {exchange} (backtest/venue_resolver.py, drop_feeds)"
                if feed in dropped else f"no: venue {venue}, the workflow reads {exchange} (run_backtest.py, VENUE)")
         files.append({"file": rel, "coin": coin, "venue": venue, "feed": feed, "bar": bar,

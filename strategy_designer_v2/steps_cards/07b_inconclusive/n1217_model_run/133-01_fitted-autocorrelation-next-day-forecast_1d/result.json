@@ -1,0 +1,37 @@
+{
+  "line": "7.b",
+  "backtest": "133-01_fitted-autocorrelation-next-day-forecast_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 2,
+  "cost": 0.40500079999999994,
+  "findings": {
+    "F1": "The test's flat result comes from two halves that cancel. Where the fitted 60-day lag-one coefficient is positive (2,884 bars, 28 % of the bars with a value), the slope of the next-day unusual return on the forecast is \u22129.19 bps per forecast unit (t \u22124.45), the opposite of the idea. Where it is negative (7,259 bars), the slope is +0.57 bps (t 0.93), indistinguishable from zero. The pooled main measure therefore lands on the wrong side (\u22124.05e-5, t \u22121.31).",
+    "F2": "The effect is graded, and its sign is the reverse of the theory's. Among bars with a positive coefficient, the next-day unusual return regressed on the last move's z-score has a slope of \u221240.6 bps per z (t \u22122.96, 1,898 bars). On the recomputed coefficient's top quintile the slope is \u221262.3 bps per z (t \u22123.96); the lower quintiles have |t| under 1.5.",
+    "F3": "With a positive coefficient, the next day gives back the last move. The mean reversal is +39.5 bps unusual (+38.7 bps total), t 1.79 with each day's cases taken together (2,884 cases on 1,395 days). It grows with the coefficient's tercile (\u221233, +44, +54 bps) and with the last move's size (|z| quartiles \u221223, \u221213, +56, +73 bps). Per case this is about 1.4 times the cost of one trade (0.28 %), against 0.0 times for the tested idea.",
+    "F4": "The cases with the largest forecasts carry the wrong sign. The signed next-day unusual move in the top |forecast| quartile is \u221242.0 bps (2,537 bars), against +4.5, +18.9 and +2.5 bps in the three lower quartiles. The book's \u22129.05 bps a day in a position comes from betting on continuation exactly where reversal follows.",
+    "F5": "The tested slope's sign changes from window to window, from w16 (\u221214.0 bps, t \u22122.81) to w17 (+5.8 bps, t +2.48). Only 5 of 12 coins have a positive slope. Mixing the coefficient's two signs into one forecast leaves no stable direction.",
+    "F6": "The reversal under a positive coefficient is not confined to one trend regime: rising +41.9 bps (t 1.21), falling +33.7 bps (t 1.47) and choppy +40.2 bps (t 0.95). It is positive in 8 of 10 coins, with ZEC at +90 bps (t 2.32) and GRT at +477 bps (t 2.54, 17 cases)."
+  },
+  "ideas": [
+    {
+      "idea": "The next day's return has the sign of minus the coin's last one-day return, only while its rolling 60-day lag-one autocorrelation coefficient is positive. The move is larger the larger that coefficient and the larger the last day's move.",
+      "consequence": "A recently fitted positive serial dependence is a sign of an exhausted run, so a trader fades the last day's move there, harder the higher the coefficient and the bigger the move, instead of following it.",
+      "name": "positive autocorrelation day reverses",
+      "from": "F1, F2, F3, F4, F6",
+      "side": "both",
+      "refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-01.b1_positive-autocorrelation-day-reverses"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

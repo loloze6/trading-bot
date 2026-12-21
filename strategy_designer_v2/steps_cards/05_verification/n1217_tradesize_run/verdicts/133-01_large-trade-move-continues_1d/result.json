@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean directional 5-bar return minus normal drift per bet case",
+    "value": -0.01096621692567448,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -1.273381542295593
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and slope > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of directional unusual 5-bar return on |forecast| at signal bar",
+    "value": 0.01639888175829459,
+    "passed": true
+  },
+  "counts": {
+    "distinct days carrying cases": 280,
+    "cases": 305
+  },
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -1.273 (below 1), 280 cases (30 needed).",
+  "reading": "A case is the first bet (forecast rise of >= 2 points on its side from its low since the last bet) in each 5-bar cell counted from each window's first row, the drift is the coin's mean non-overlapping 5-bar return over all its windows, and the t uses day-summed deviations with a G/(G-1) correction.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.273 (below 1), 280 cases (30 needed)",
+    "t_in_idea_direction": -1.273381542295593,
+    "cases": 280
+  }
+}

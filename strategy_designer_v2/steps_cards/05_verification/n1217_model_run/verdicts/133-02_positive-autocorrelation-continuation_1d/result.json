@@ -1,0 +1,33 @@
+{
+  "situation_check": {
+    "agreement": 0.9999064196144488,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean of forecast-signed next-day excess return",
+    "value": -0.002608495618933347,
+    "statistic": {
+      "name": "day-clustered t of the weighted mean",
+      "value": -1.709674535052154
+    },
+    "threshold": "confirm: weighted mean > 0 with t >= 2 and top-minus-bottom > 0; reject: weighted mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean signed excess by |forecast|",
+    "value": -0.0037650609435836684,
+    "passed": false
+  },
+  "counts": {
+    "in-regime cases": 10600,
+    "distinct days": 2849
+  },
+  "reading": "In-regime means the detector's 'trending' regime column; the expected side is the sign of today's return centred on its 60-day mean (raw ac_cont sign where in-window history is short, where the regime column also stands for the autocorrelation rule); the coin's mean is the mean of all its in-window next-day returns; the t is the weighted mean over a day-clustered standard error (weighted deviations summed per UTC day); thirds are the lowest and highest n//3 cases by |forecast| pooled over coins, compared by unweighted mean; the plan's minimum counts, when not reached, give 'not observable'.",
+  "status": "no effect",
+  "decided_by": "The t lies between -2 and 2, meeting neither the confirm nor the reject rule. No effect (common/verdicts.md): t in the idea's direction -1.710 (below 1), 10600 cases (30 needed).",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.710 (below 1), 10600 cases (30 needed)",
+    "t_in_idea_direction": -1.709674535052154,
+    "cases": 10600
+  }
+}

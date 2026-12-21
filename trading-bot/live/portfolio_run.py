@@ -210,13 +210,15 @@ class Start:
     processes (an instance never reads the account, so its decisions do not depend on the cycle); pass 2 runs the
     same cycle on their decisions. The two give the same files (live_preparation/02_build.md, the proof)."""
 
-    def __init__(self, portfolio, account, steps, session_dir, cutoff, candles, bars, safety=None):
+    def __init__(self, portfolio, account, steps, session_dir, cutoff, candles, bars, safety=None, min_order_value=0.0):
         """`candles(coin, interval, fetch_interval, start_day)`: the completed candles of the coin from that day to
-        the start's end (backtest: the research's files; mock: the exchange's, fetched at the start)."""
+        the start's end (backtest: the research's files; mock: the exchange's, fetched at the start).
+        `min_order_value`: an order worth less is not filled (mock: Kraken's, as live; backtest: none; the operator,
+        2026-12-18, on the design session's recommendation: live_preparation/02_execution.md)."""
         from strategies.main_strategy import AdvancedStrategy
         self.p, self.account, self.steps, self.dir = portfolio, account, steps, Path(session_dir)
         self.cutoff, self.bars = pd.Timestamp(cutoff), bars
-        self.safety, self.tripped = safety, None
+        self.safety, self.tripped, self.min_order_value = safety, None, min_order_value
         self.dir.mkdir(parents=True, exist_ok=True)
         self.slots, self.instances = [], []
         self.marks, self.mark_time, self.scales = {}, {}, {}
@@ -279,7 +281,7 @@ class Start:
                         [h, total, leverage, self.p.max_leverage, factor])
         for c, tgt in targets.items():
             before = self.account.position(c)
-            qty = pf.order(tgt, before, self.steps[c])
+            qty = pf.order(tgt, before, self.steps[c], self.marks[c], self.min_order_value)
             fill = self.account.fill(c, qty, self.marks[c]) if qty else {"price": "", "fee": ""}
             self._write("coins.csv", ["hour", "coin", "target", "position_before", "order", "price", "fee",
                                       "gap_left"],
@@ -431,7 +433,7 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
 
     account = SimulatedAccount(start_value, p.coins)
     st = Start(p, account, steps, session, cutoff, candles, "1h",
-               SafetyStop(run_dir, p.stop_fall) if p.stop_fall else None)
+               SafetyStop(run_dir, p.stop_fall) if p.stop_fall else None, min_order_value=kraken.MIN_ORDER_VALUE)
     info = {"mode": "mock", "window": f"last {int(days)} days", "days": int(days), "cutoff": str(cutoff), "end": str(end), "commit": _commit(),
             "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "total_at_start": float(start_value), "instances": len(st.slots), "steps": {c: steps[c] for c in p.coins},

@@ -38,19 +38,36 @@ import combine as cb  # noqa: E402
 COMMON = "common"                                   # the common record's folder under 04_backtest/<run>/
 PORTFOLIOS = cb.FUNC / "portfolios"
 SECTION = "## Versions by rule, on the common records (common/data_use.md, steps 10 to 12)"
-HEADER = ["| Version | Commit | Candidates | Books | Portfolio coins: Sharpe (holding) | Yearly at a 20 % worst fall (scale) | Ready | Final test |",
-          "|---|---|---|---|---|---|---|---|"]
+HEADER = ["| Version | Commit | Candidates | Books | Portfolio coins: Sharpe (holding) | In sample: yearly at a 20 % worst fall (scale) | Honest: 2018-2026 at a 20 % worst fall (Sharpe) | Ready | Final test |",
+          "|---|---|---|---|---|---|---|---|---|"]
+JUDGE = cb.STEPS / "orchestration" / "portfolio_rule_judge" / "helper" / "judge_rule.py"
+UNCORRECTED = ["step 5's verdict on the common record (all 32 windows)", "step 5's verdict on the research record (which books exist)",
+               "the ideas (step 7 explored 2018-2021)", "the rules' own design (chosen after reading these years)"]
 HOLDING = "holding the same coins, equal weight, the same days"
 VERSION_LINE = re.compile(r"^\| (v\d+\w*) \|")
-# The rules in force (the card, "The rules"): one place, written in each version's portfolio.json (`rules`); step 10
-# builds a version when they differ from the last version's. A parameter's change changes them.
-RULES = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
-         "2 admit": f"paying on its own run; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
-         "3 one per family": "dropped",
-         "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
-         "5 weights": "1 / the number of strategies in its most crowded box, fixed"}
+# The rules by version (the card, "The rules, by version"; 2026-12-18, the operator 2026-12-17: "Ok for change"): each
+# set names its text (written in each version's portfolio.json, `rules`) and its parts (combine.choose). IN_FORCE is
+# the set step 10 builds by; a version is built when the rules in force differ from the last version's (a parameter's
+# change changes them). Another set builds a version only when asked by name (--rules), under a name that cannot be
+# taken for a version of the set in force (it does not start with "v" and a number).
+RULES_BRIEF_ORDER = {"1 place": f"every box holding at least {bx.PLACE:.0%} of its days in a position",
+                     "2 admit": f"paying on its own run; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
+                     "3 one per family": "dropped",
+                     "4 unrelated": f"brief order; correlation under {cb.RELATED} on the days of the boxes it shares, or under {cb.MIN_DAYS} such days",
+                     "5 weights": "1 / the number of strategies in its most crowded box, fixed"}      # v18 to v24
 # The rules of a version built before `rules` was recorded (v1 to v7; 2026-12-01, COMBINE_RULES_BUILD_RUN.md)
-RULES_BEFORE = {**RULES, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
+RULES_BEFORE = {**RULES_BRIEF_ORDER, "2 admit": "paying on its own run; its return above 0 on the pool of its boxes"}
+RULE_SETS = {
+    "brief_order": RULES_BRIEF_ORDER,
+    "distinct_bets": {"1 place": RULES_BRIEF_ORDER["1 place"],
+                      "2 admit": f"paying on its own run, or step 5 confirmed with step 6 failed on its Calmar alone; step 5 confirmed on its common record; not shown to lose in any of its boxes (t above {cb.LOSING_T:g}, step 5's level)",
+                      "3 one per family": "dropped",
+                      "4 unrelated": f"the largest set of distinct bets (common/distinct_bets.md): no two the same bet (correlation at or above {cb.RELATED} on at least {cb.MIN_DAYS} days of the boxes they share); among the largest, the one whose strategies move together least",
+                      "5 weights": "equal risk contribution: each held strategy the same share of the portfolio's variance, on the records known"}}
+PARTS = {"brief_order": cb.PARTS_TODAY, "distinct_bets": {"admit": "paying_or_calmar_only", "choose": "largest", "weights": "erc"}}
+IN_FORCE = "distinct_bets"     # the operator, 2026-12-20 ("yes" to adopting it; runs/A1220_NEXT_VERSION_RUN.md)
+RULES = RULE_SETS[IN_FORCE]    # the rules in force, as written in each version (read at the call: a test may change them)
+OWN_NAME = re.compile(r"^v\d")                    # the names of the set in force's versions
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
 AT_FALL = "at_worst_fall_20pct"
 
@@ -74,9 +91,11 @@ def record_sha256(r):
     return h.hexdigest()
 
 
-def candidates(books):
-    """Step 10's list: the paying books with a common record, by key."""
-    return sorted(r["key"] for r in books if r.get("kind") == "paying" and has_common_record(r))
+def candidates(books, parts=None):
+    """Step 10's list: the paying books with a common record, by key; with the admission "paying_or_calmar_only", also
+    the confirmed books whose step 6 failed on the Calmar alone (combine.calmar_only)."""
+    wide = (parts or {}).get("admit") == "paying_or_calmar_only"
+    return sorted(r["key"] for r in books if (r.get("kind") == "paying" or (wide and cb.calmar_only(r))) and has_common_record(r))
 
 
 def versions():
@@ -189,17 +208,103 @@ def measure(weights, rows, records=COMMON, data=None):
             "ready": bool(sv > sh), "above_0": bool(sv > 0)}
 
 
+def honest_cell(name):
+    """The version's honest figure (its honest.json, the judge's), as the INDEX shows it; "not judged" without one."""
+    f = PORTFOLIOS / name / "honest.json"
+    if not f.exists():
+        return "not judged"
+    h = json.loads(f.read_text())
+    if "rules" not in h:
+        return f"not judged: {h.get('why', '')}"
+    r = next(iter(h["rules"].values()))["figures"]["2018-2026"]
+    return f"{r['at_20pct_own_scale']:+.1%} ({r['sharpe']})"
+
+
 def index_line(name, sha, n_cand, n_books, m, final="not made"):
     v, h = m["this version"], m[HOLDING]
     sharpe = f"{v['sharpe']} ({h['sharpe']})" if v else "-"
     a = v.get(AT_FALL) if v else None
     at = f"{a['yearly']:+.1%} (x {a['scale']})" if a else "-"
-    return f"| {name} | {sha[:10]} | {n_cand} | {n_books} | {sharpe} | {at} | {'ready' if m['ready'] else 'not ready'} | {final} |"
+    return (f"| {name} | {sha[:10]} | {n_cand} | {n_books} | {sharpe} | {at} | {honest_cell(name)} | "
+            f"{'ready' if m['ready'] else 'not ready'} | {final} |")
+
+
+def judge_rule_of(p):
+    """The portfolio rule judge's name for a version's rules (its portfolio.json), or None with the reason."""
+    if p.get("rule_set") == "distinct_bets" or p.get("rules") == RULE_SETS["distinct_bets"]:
+        return "distinct_bets", None
+    r = p.get("rules")
+    if not r or "brief order" not in r.get("4 unrelated", "") or "1 / the number" not in r.get("5 weights", ""):
+        return None, "built before its rules were recorded, or by rules the judge does not name"
+    if "not shown to lose" in r["2 admit"]:
+        return "today", None
+    if "its return above 0 in each of its boxes" in r["2 admit"]:
+        return "today_sign", None
+    return None, "its admission is not one the judge names"
+
+
+def honest(name, python=sys.executable, judge=True):
+    """Two figures per version (the operator, 2026-12-17): the portfolio rule judge on the version's own rules, on the
+    books made before the version (a register book with a common record and a research chart), step 6 read only on the
+    past; written in the version's honest.json, beside the in-sample figure in its measures.json (`figures`), and its
+    INDEX line."""
+    folder = PORTFOLIOS / name
+    p = json.loads((folder / "portfolio.json").read_text())
+    rule, why = judge_rule_of(p)
+    if not judge and (folder / "honest.json").exists():
+        pass                                              # the judgement made, only the figures written again
+    elif rule is None:
+        cb.write_atomic(folder / "honest.json", json.dumps({"version": name, "why": why}, indent=1) + "\n")
+    else:
+        r = subprocess.run([python, str(JUDGE), "--rule", rule, "--made-before", p["made_utc"], "--out", str(folder / "honest.json")],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"the judge failed on {name}: {(r.stderr or r.stdout)[-400:]}")
+    m = json.loads((folder / "measures.json").read_text())
+    again = folder / "measured_again.json"            # the figure the INDEX shows when the version was measured again
+    v = ((json.loads(again.read_text()) if again.exists() else m).get("portfolio_coins") or {}).get("this version") or {}
+    h = json.loads((folder / "honest.json").read_text())
+    m["figures"] = {"in_sample": {"yearly_at_a_20pct_worst_fall": (v.get(AT_FALL) or {}).get("yearly"), "sharpe": v.get("sharpe"),
+                                  "read_from": "measured_again.json" if again.exists() else "measures.json (as built)",
+                                  "what": "the version's books and weights, on every window of its records: its admission read step 6 on the years judged"},
+                    "honest": ({"rule": rule, **{k: x for k, x in next(iter(h["rules"].values()))["figures"].items() if k != "scale"},
+                                "universe": h["universe"], "made_before": h["made_before"],
+                                "what": "the judge (orchestration/portfolio_rule_judge): the version's rules rebuilt at each window's end on what was known then (step 6 read only on the past), run on the next window, 2018-2026 at one scale"}
+                               if rule else {"why": why}),
+                    "uncorrected": UNCORRECTED}
+    cb.write_atomic(folder / "measures.json", json.dumps(m, indent=1))
+    old = next((l for l in (PORTFOLIOS / "INDEX.md").read_text().splitlines() if l.startswith(f"| {name} |")), None)
+    cells = [c.strip() for c in old.strip().strip("|").split("|")] if old else None
+    if cells:
+        cells = cells[:6] + [honest_cell(name)] + cells[-2:]
+        write_index_line(name, "| " + " | ".join(cells) + " |")
+    return m["figures"]
+
+
+def add_honest_column():
+    """Once: the INDEX's section of versions by rule gets the honest column ("not judged" until judged)."""
+    idx = PORTFOLIOS / "INDEX.md"
+    lines = idx.read_text().splitlines()
+    if HEADER[0] in lines:
+        return
+    out = []
+    for l in lines:
+        if l.startswith("| Version | Commit | Candidates |"):
+            out += HEADER; continue
+        if l.startswith("|---|---|---|---|---|---|---|---|"):
+            continue
+        cells = [c.strip() for c in l.strip().strip("|").split("|")]
+        if l.startswith("| ") and len(cells) == 8 and not l.startswith("| Version"):
+            l = "| " + " | ".join(cells[:6] + ["not judged"] + cells[6:]) + " |"
+        out.append(l)
+    cb.write_atomic(idx, "\n".join(out) + "\n")
 
 
 def write_index_line(name, line):
     """The version's line in INDEX.md's section of versions by rule (the section added after the older table)."""
     idx = PORTFOLIOS / "INDEX.md"
+    if idx.exists() and SECTION in idx.read_text():
+        add_honest_column()
     lines = idx.read_text().splitlines() if idx.exists() else ["# Portfolio versions (every version tried stays listed)"]
     if SECTION not in lines:
         lines += ["", SECTION, ""] + HEADER
@@ -210,25 +315,35 @@ def write_index_line(name, line):
     cb.write_atomic(idx, "\n".join(lines) + "\n")
 
 
-def select(keys, rows, data=bx.DATA, c=None):
+def alone_on(rows, records=COMMON):
+    """Each book's daily return on its own, on a record (rule 6 on it alone): what equal risk contribution reads."""
+    return lambda keys: pd.concat({k: cb.portfolio({k: 1.0}, rows, records)[0] for k in keys}, axis=1)
+
+
+def select(keys, rows, data=bx.DATA, c=None, parts=None):
     """Rules 1, 2, 4 and 5 (rule 3 dropped, 2026-12-01) on the common records of the candidates `keys`: (the rows of boxes.csv, the weights, each book's
-    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more."""
+    boxes, the box counts, who was left out and why). `c`: rows of boxes.csv already read, for these keys or more.
+    `parts`: the rules' parts (PARTS; default today's)."""
     c = cells(rows, keys, data) if c is None else c[c.key.isin(set(keys))]
     known = c[c.regime.notna()] if "regime" in c.columns else c.iloc[0:0]
     if known.empty:
         return c, {}, {}, {}, [f"not admitted (no record on this machine): {k}" for k in keys]
-    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data)))
+    return (c, *cb.choose([rows[k] for k in keys], known, related=cb.related_on(rows, COMMON, data), parts=parts,
+                          alone=alone_on(rows)))
 
 
-def build(name, keys, rows, data=bx.DATA, sha256=None, why=None):
+def build(name, keys, rows, data=bx.DATA, sha256=None, why=None, rule_set=None):
     """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line.
-    `sha256`: each candidate's record_sha256; `why`: what changed since the last version."""
-    c, weights, boxes, crowd, log = select(keys, rows, data)
+    `sha256`: each candidate's record_sha256; `why`: what changed since the last version; `rule_set`: a name of
+    RULE_SETS (default the set in force)."""
+    rule_set = rule_set or IN_FORCE
+    rules = RULES if rule_set == IN_FORCE else RULE_SETS[rule_set]          # the set in force: RULES, read at the call
+    c, weights, boxes, crowd, log = select(keys, rows, data, parts=PARTS[rule_set])
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys), "rules": RULES,
+        "records": "common", "candidates": list(keys), "rules": rules, **({} if rule_set == "brief_order" else {"rule_set": rule_set}),
         "records_sha256": sha256 if sha256 is not None else {k: record_sha256(rows[k]) for k in keys}, "built_because": why or [],
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
@@ -250,7 +365,7 @@ def update(data=bx.DATA):
     measures) or (None, why)."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
-    keys = candidates(books)
+    keys = candidates(books, PARTS[IN_FORCE])
     if not keys:
         return None, "no candidate has a common record: no version"
     last, before, rules = last_list()
@@ -293,7 +408,29 @@ def measure_again(name, data=None):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--measure-again", nargs="+", metavar="VERSION", default=[])
+    a.add_argument("--rules", choices=sorted(RULE_SETS), help="build one version by this rule set, on its candidates")
+    a.add_argument("--honest", nargs="+", metavar="VERSION", default=[], help="the honest figure of these versions (the judge)")
+    a.add_argument("--name", help="with --rules: the version's name (not 'v' and a number: those are the set in force's)")
     args = a.parse_args()
+    if args.honest:
+        add_honest_column()
+        for v in args.honest:
+            f = honest(v)
+            h = f["honest"]
+            print(f"update: {v}: in sample {f['in_sample']['yearly_at_a_20pct_worst_fall']}; honest "
+                  + (f"{h['2018-2026']['at_20pct_own_scale']} (Sharpe {h['2018-2026']['sharpe']})" if "2018-2026" in h else h.get("why", "")), flush=True)
+        return
+    if args.rules:
+        if not args.name or OWN_NAME.match(args.name):
+            sys.exit("update: --rules needs --name, not starting with 'v' and a number (the set in force's versions)")
+        books = json.loads((cb.REG / "books.json").read_text())
+        rows = {r["key"]: r for r in books}
+        keys = candidates(books, PARTS[args.rules])
+        weights, m = build(args.name, keys, rows, rule_set=args.rules, why=[f"asked by name: the rules {args.rules!r}"])
+        v = m["portfolio_coins"]["this version"]
+        print(f"update: {args.name} built by the rules {args.rules!r}: {len(keys)} candidates, {len(weights)} books; "
+              f"Sharpe {v['sharpe'] if v else '-'}; at a 20 % worst fall {v[AT_FALL] if v else '-'}")
+        return
     for v in args.measure_again:
         m = measure_again(v)
         pc = m["portfolio_coins"]
@@ -307,6 +444,12 @@ def main():
     else:
         v = m["portfolio_coins"]["this version"]
         why = json.loads((PORTFOLIOS / name / "portfolio.json").read_text())["built_because"]
+        try:                                               # two figures per version (the operator, 2026-12-17)
+            f = honest(name)["honest"]
+            print(f"update: {name}'s honest figure: " + (f"{f['2018-2026']['at_20pct_own_scale']} at a 20 % worst fall, 2018-2026"
+                                                          if "2018-2026" in f else f.get("why", "")))
+        except Exception as e:                             # recorded, not a gate: the version stands without it
+            print(f"update: {name}'s honest figure not made: {e}")
         print(f"update: {name} built; {'ready' if m['ready'] else 'not ready'} for the final test"
               + (f" (Sharpe {v['sharpe']}, holding {m['portfolio_coins'][HOLDING]['sharpe']})" if v else "")
               + f"; changed: {'; '.join(w.split(':')[0] for w in why)}")

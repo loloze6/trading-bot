@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9943181818181818,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "|forecast|-weighted mean short-side 20-bar excess move",
+    "value": 0.06662583008881348,
+    "statistic": {
+      "name": "t of weighted mean, cases of a day summed",
+      "value": 2.842510346762128
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "deep-half minus shallow-half mean short-side excess move > 0",
+    "value": 0.0468951896144236,
+    "passed": true
+  },
+  "counts": {
+    "cases": 147,
+    "distinct days": 65
+  },
+  "decided_by": "The weighted mean short-side excess move is above 0 with t >= 2 and the deep-minus-shallow check is > 0.",
+  "reading": "Cases are the first bar with forecast < 0 in each 20-bar grid cell of each coin-window (one case per cell, as the workflow reads cases), the coin's mean 20-bar return is taken on the same non-overlapping grid over all its windows, the day-clustered t uses per-day sums of |forecast|-weighted deviations, the supporting check splits cases by the raw slide value (deeper = more negative, middle case dropped when odd) and compares unweighted means, and the situation check recomputes the lag-2 fall from closes accepting a 20-day vol ending on the fall day or the signal day, skipping active bars where it cannot be computed; the regime is not filtered here.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 210,
+    "in_regime": 210,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

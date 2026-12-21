@@ -1,0 +1,976 @@
+[
+ {
+  "case": "077-01 1d BTC",
+  "expected": "same",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 12,
+  "differ": [],
+  "before": {
+   "results/20261218T071041Z_eab6bc45": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "results/20261218T071042Z_eab6bc45": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   }
+  },
+  "after": {
+   "results/20261218T071046Z_eab6bc45": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "results/20261218T071052Z_eab6bc45": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   }
+  }
+ },
+ {
+  "case": "031-01 1d ETH",
+  "expected": "same",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 8,
+  "differ": [],
+  "before": {
+   "results/20261218T071056Z_745cad3d": {
+    "trade_count": 10,
+    "net_return_pct": 3.802,
+    "sharpe": 0.694,
+    "max_drawdown_pct": -5.999
+   }
+  },
+  "after": {
+   "results/20261218T071059Z_745cad3d": {
+    "trade_count": 11,
+    "net_return_pct": -4.288,
+    "sharpe": -0.953,
+    "max_drawdown_pct": -9.619
+   },
+   "results/20261218T071104Z_745cad3d": {
+    "trade_count": 10,
+    "net_return_pct": 3.802,
+    "sharpe": 0.694,
+    "max_drawdown_pct": -5.999
+   }
+  }
+ },
+ {
+  "case": "018-05 1h ADA",
+  "expected": "same",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 13,
+  "differ": [],
+  "before": {
+   "results/20261218T071114Z_fa0719dc": {
+    "trade_count": 75,
+    "net_return_pct": 84.171,
+    "sharpe": 4.586,
+    "max_drawdown_pct": -3.317
+   },
+   "results/20261218T071121Z_fa0719dc": {
+    "trade_count": 70,
+    "net_return_pct": 56.835,
+    "sharpe": 3.776,
+    "max_drawdown_pct": -7.14
+   }
+  },
+  "after": {
+   "results/20261218T071131Z_fa0719dc": {
+    "trade_count": 75,
+    "net_return_pct": 84.171,
+    "sharpe": 4.586,
+    "max_drawdown_pct": -3.317
+   },
+   "results/20261218T071143Z_fa0719dc": {
+    "trade_count": 70,
+    "net_return_pct": 56.835,
+    "sharpe": 3.776,
+    "max_drawdown_pct": -7.14
+   }
+  }
+ },
+ {
+  "case": "092-01 4h XRP",
+  "expected": "same",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 13,
+  "differ": [],
+  "before": {
+   "results/20261218T071149Z_cd7fd7a9": {
+    "trade_count": 23,
+    "net_return_pct": 51.227,
+    "sharpe": 2.856,
+    "max_drawdown_pct": -3.123
+   },
+   "results/20261218T071151Z_cd7fd7a9": {
+    "trade_count": 14,
+    "net_return_pct": -23.71,
+    "sharpe": -4.063,
+    "max_drawdown_pct": -23.759
+   }
+  },
+  "after": {
+   "results/20261218T071155Z_cd7fd7a9": {
+    "trade_count": 23,
+    "net_return_pct": 51.227,
+    "sharpe": 2.856,
+    "max_drawdown_pct": -3.123
+   },
+   "results/20261218T071200Z_cd7fd7a9": {
+    "trade_count": 14,
+    "net_return_pct": -23.71,
+    "sharpe": -4.063,
+    "max_drawdown_pct": -23.759
+   }
+  }
+ },
+ {
+  "case": "night6 031-02.g1.b1 1d BTC",
+  "expected": "changes",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 1,
+  "differ": [
+   {
+    "file": "interim_trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "protocol_summary.json",
+    "keys": [
+     "per_symbol_summary.BTCUSD.max_abs_drawdown_pct",
+     "per_symbol_summary.BTCUSD.median_sharpe",
+     "per_symbol_summary.BTCUSD.min_trade_count",
+     "per_symbol_summary.BTCUSD.zero_trade_slot_pct",
+     "protocol_file",
+     "protocol_run_id",
+     "results[0].core.avg_trade_duration_bars",
+     "results[0].core.avg_trade_net_pnl",
+     "results[0].core.cost_drag_pct",
+     "results[0].core.fees_paid",
+     "results[0].core.forecast_return_corr",
+     "results[0].core.forecast_return_corr_all_bars",
+     "results[0].core.forecast_return_corr_all_bars_n_eff",
+     "results[0].core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "results[0].core.forecast_return_corr_n_eff",
+     "results[0].core.forecast_return_corr_pvalue",
+     "results[0].core.forecast_return_corr_pvalue_block_adjusted",
+     "results[0].core.gross_pnl",
+     "results[0].core.net_pnl",
+     "results[0].core.net_return_pct",
+     "results[0].core.post_backtest_cost_check",
+     "results[0].core.post_backtest_cost_check_real",
+     "results[0].core.post_backtest_route",
+     "results[0].core.post_backtest_route_rationale",
+     "results[0].core.post_backtest_route_real",
+     "results[0].core.post_backtest_route_real_rationale",
+     "results[0].core.real_gross_edge_bps_per_trade",
+     "results[0].core.real_round_trip_cost_bps",
+     "results[0].core.trade_count",
+     "results[0].core.win_rate",
+     "results[0].per_regime.mean_reversion",
+     "results[0].per_regime.unknown.bar_count",
+     "results[0].regime_validity.mean_reversion",
+     "results[0].regime_validity.unknown.forward_return_mean",
+     "results[0].regime_validity.unknown.forward_return_std",
+     "results[0].regime_validity.unknown.n_bars",
+     "results[0].run_id",
+     "results[1].core.avg_trade_duration_bars",
+     "results[1].core.avg_trade_net_pnl",
+     "results[1].core.cost_drag_pct",
+     "results[1].core.fees_paid",
+     "results[1].core.forecast_return_corr",
+     "results[1].core.forecast_return_corr_all_bars",
+     "results[1].core.forecast_return_corr_all_bars_n_eff",
+     "results[1].core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "results[1].core.forecast_return_corr_n_eff",
+     "results[1].core.forecast_return_corr_pvalue",
+     "results[1].core.forecast_return_corr_pvalue_block_adjusted",
+     "results[1].core.gross_pnl",
+     "results[1].core.max_drawdown_pct",
+     "results[1].core.net_pnl",
+     "results[1].core.net_return_pct",
+     "results[1].core.post_backtest_cost_check",
+     "results[1].core.post_backtest_cost_check_real",
+     "results[1].core.post_backtest_route",
+     "results[1].core.post_backtest_route_rationale",
+     "results[1].core.post_backtest_route_real",
+     "results[1].core.post_backtest_route_real_rationale",
+     "results[1].core.real_gross_edge_bps_per_trade",
+     "results[1].core.real_round_trip_cost_bps",
+     "results[1].core.sharpe",
+     "results[1].core.trade_count",
+     "results[1].core.win_rate",
+     "results[1].per_regime.mean_reversion",
+     "results[1].per_regime.unknown.bar_count",
+     "results[1].regime_validity.mean_reversion",
+     "results[1].regime_validity.unknown.forward_return_mean",
+     "results[1].regime_validity.unknown.forward_return_std",
+     "results[1].regime_validity.unknown.n_bars",
+     "results[1].run_id",
+     "trade_diagnostics_summary"
+    ]
+   },
+   {
+    "file": "results/<run 2021-01>/bars.csv"
+   },
+   {
+    "file": "results/<run 2021-01>/forecast_distribution.csv"
+   },
+   {
+    "file": "results/<run 2021-01>/metrics.json",
+    "keys": [
+     "bar_equity.exposure_pct",
+     "bar_equity.max_drawdown_pct",
+     "bar_equity.n_downside_days",
+     "bar_equity.sharpe",
+     "bar_equity.sortino",
+     "bar_equity.turnover",
+     "core.avg_trade_duration_bars",
+     "core.avg_trade_net_pnl",
+     "core.cost_drag_pct",
+     "core.fees_paid",
+     "core.forecast_return_corr",
+     "core.forecast_return_corr_all_bars",
+     "core.forecast_return_corr_all_bars_n_eff",
+     "core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "core.forecast_return_corr_n_eff",
+     "core.forecast_return_corr_pvalue",
+     "core.forecast_return_corr_pvalue_block_adjusted",
+     "core.gross_pnl",
+     "core.net_pnl",
+     "core.net_return_pct",
+     "core.post_backtest_cost_check",
+     "core.post_backtest_cost_check_real",
+     "core.post_backtest_route",
+     "core.post_backtest_route_rationale",
+     "core.post_backtest_route_real",
+     "core.post_backtest_route_real_rationale",
+     "core.real_gross_edge_bps_per_trade",
+     "core.real_round_trip_cost_bps",
+     "core.sharpe",
+     "core.trade_count",
+     "core.win_rate",
+     "dynamic.debug_info.components.fall_low.last_history_value",
+     "dynamic.debug_info.components.fall_low.post_pipeline_value",
+     "dynamic.debug_info.components.fall_low.weight_normalized",
+     "dynamic.debug_info.components.fall_low.weighted_contribution",
+     "forecast_bins.15_to_very_positive",
+     "forecast_bins.5_to_10",
+     "per_regime.mean_reversion",
+     "per_regime.unknown.bar_count",
+     "regime_validity.mean_reversion",
+     "regime_validity.unknown.forward_return_mean",
+     "regime_validity.unknown.forward_return_std",
+     "regime_validity.unknown.n_bars"
+    ]
+   },
+   {
+    "file": "results/<run 2021-01>/portfolio_states.csv"
+   },
+   {
+    "file": "results/<run 2021-01>/trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "results/<run 2021-01>/tradesxl.xlsx"
+   },
+   {
+    "file": "results/<run 2023-01>/bars.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/forecast_distribution.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/metrics.json",
+    "keys": [
+     "bar_equity.exposure_pct",
+     "bar_equity.max_drawdown_pct",
+     "bar_equity.n_downside_days",
+     "bar_equity.sharpe",
+     "bar_equity.sortino",
+     "bar_equity.turnover",
+     "core.avg_trade_duration_bars",
+     "core.avg_trade_net_pnl",
+     "core.cost_drag_pct",
+     "core.fees_paid",
+     "core.forecast_return_corr",
+     "core.forecast_return_corr_all_bars",
+     "core.forecast_return_corr_all_bars_n_eff",
+     "core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "core.forecast_return_corr_n_eff",
+     "core.forecast_return_corr_pvalue",
+     "core.forecast_return_corr_pvalue_block_adjusted",
+     "core.gross_pnl",
+     "core.max_drawdown_pct",
+     "core.net_pnl",
+     "core.net_return_pct",
+     "core.post_backtest_cost_check",
+     "core.post_backtest_cost_check_real",
+     "core.post_backtest_route",
+     "core.post_backtest_route_rationale",
+     "core.post_backtest_route_real",
+     "core.post_backtest_route_real_rationale",
+     "core.real_gross_edge_bps_per_trade",
+     "core.real_round_trip_cost_bps",
+     "core.sharpe",
+     "core.trade_count",
+     "core.win_rate",
+     "dynamic.debug_info.components.fall_low.last_history_value",
+     "dynamic.debug_info.components.fall_low.post_pipeline_value",
+     "dynamic.debug_info.components.fall_low.weight_normalized",
+     "dynamic.debug_info.components.fall_low.weighted_contribution",
+     "forecast_bins.15_to_very_positive",
+     "forecast_bins.5_to_10",
+     "per_regime.mean_reversion",
+     "per_regime.unknown.bar_count",
+     "regime_validity.mean_reversion",
+     "regime_validity.unknown.forward_return_mean",
+     "regime_validity.unknown.forward_return_std",
+     "regime_validity.unknown.n_bars"
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/portfolio_states.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/tradesxl.xlsx"
+   }
+  ],
+  "before": {
+   "results/20261218T071203Z_a6399934": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "results/20261218T071204Z_a6399934": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   }
+  },
+  "after": {
+   "results/20261218T071207Z_a6399934": {
+    "trade_count": 2,
+    "net_return_pct": 6.315,
+    "sharpe": 3.441,
+    "max_drawdown_pct": 0.0
+   },
+   "results/20261218T071211Z_a6399934": {
+    "trade_count": 5,
+    "net_return_pct": -0.956,
+    "sharpe": -0.646,
+    "max_drawdown_pct": -3.278
+   }
+  }
+ },
+ {
+  "case": "night6 031-02.b1.b2.b2 1d BTC",
+  "expected": "changes",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 13,
+  "differ": [],
+  "before": {
+   "results/20261218T071214Z_b6de3c80": {
+    "trade_count": 20,
+    "net_return_pct": -29.478,
+    "sharpe": -4.892,
+    "max_drawdown_pct": -26.16
+   },
+   "results/20261218T071215Z_b6de3c80": {
+    "trade_count": 26,
+    "net_return_pct": -39.071,
+    "sharpe": -6.489,
+    "max_drawdown_pct": -34.356
+   }
+  },
+  "after": {
+   "results/20261218T071219Z_b6de3c80": {
+    "trade_count": 20,
+    "net_return_pct": -29.478,
+    "sharpe": -4.892,
+    "max_drawdown_pct": -26.16
+   },
+   "results/20261218T071224Z_b6de3c80": {
+    "trade_count": 26,
+    "net_return_pct": -39.071,
+    "sharpe": -6.489,
+    "max_drawdown_pct": -34.356
+   }
+  }
+ },
+ {
+  "case": "lending 133-01 1d BTC",
+  "expected": "changes",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 1,
+  "differ": [
+   {
+    "file": "interim_trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "protocol_summary.json",
+    "keys": [
+     "per_symbol_summary.BTCUSD.max_abs_drawdown_pct",
+     "per_symbol_summary.BTCUSD.median_sharpe",
+     "per_symbol_summary.BTCUSD.min_trade_count",
+     "per_symbol_summary.BTCUSD.zero_trade_slot_pct",
+     "protocol_file",
+     "protocol_run_id",
+     "results[0].core.avg_trade_duration_bars",
+     "results[0].core.avg_trade_net_pnl",
+     "results[0].core.cost_drag_pct",
+     "results[0].core.fees_paid",
+     "results[0].core.forecast_return_corr",
+     "results[0].core.forecast_return_corr_all_bars",
+     "results[0].core.forecast_return_corr_all_bars_n_eff",
+     "results[0].core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "results[0].core.forecast_return_corr_n_eff",
+     "results[0].core.forecast_return_corr_pvalue",
+     "results[0].core.forecast_return_corr_pvalue_block_adjusted",
+     "results[0].core.gross_pnl",
+     "results[0].core.max_drawdown_pct",
+     "results[0].core.net_pnl",
+     "results[0].core.net_return_pct",
+     "results[0].core.post_backtest_cost_check",
+     "results[0].core.post_backtest_cost_check_real",
+     "results[0].core.post_backtest_route",
+     "results[0].core.post_backtest_route_rationale",
+     "results[0].core.post_backtest_route_real",
+     "results[0].core.post_backtest_route_real_rationale",
+     "results[0].core.real_gross_edge_bps_per_trade",
+     "results[0].core.real_round_trip_cost_bps",
+     "results[0].core.sharpe",
+     "results[0].core.trade_count",
+     "results[0].core.win_rate",
+     "results[0].per_regime.chop.bar_count",
+     "results[0].per_regime.unknown",
+     "results[0].regime_validity.chop.forward_return_mean",
+     "results[0].regime_validity.chop.forward_return_std",
+     "results[0].regime_validity.chop.n_bars",
+     "results[0].regime_validity.unknown",
+     "results[0].run_id",
+     "results[1].core.avg_trade_duration_bars",
+     "results[1].core.avg_trade_net_pnl",
+     "results[1].core.cost_drag_pct",
+     "results[1].core.fees_paid",
+     "results[1].core.forecast_return_corr",
+     "results[1].core.forecast_return_corr_all_bars",
+     "results[1].core.forecast_return_corr_all_bars_n_eff",
+     "results[1].core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "results[1].core.forecast_return_corr_n_eff",
+     "results[1].core.forecast_return_corr_pvalue",
+     "results[1].core.forecast_return_corr_pvalue_block_adjusted",
+     "results[1].core.gross_pnl",
+     "results[1].core.max_drawdown_pct",
+     "results[1].core.net_pnl",
+     "results[1].core.net_return_pct",
+     "results[1].core.post_backtest_cost_check",
+     "results[1].core.post_backtest_cost_check_real",
+     "results[1].core.post_backtest_route",
+     "results[1].core.post_backtest_route_rationale",
+     "results[1].core.post_backtest_route_real",
+     "results[1].core.post_backtest_route_real_rationale",
+     "results[1].core.real_gross_edge_bps_per_trade",
+     "results[1].core.real_round_trip_cost_bps",
+     "results[1].core.sharpe",
+     "results[1].core.trade_count",
+     "results[1].core.win_rate",
+     "results[1].per_regime.chop.bar_count",
+     "results[1].per_regime.unknown",
+     "results[1].regime_validity.chop.forward_return_mean",
+     "results[1].regime_validity.chop.forward_return_std",
+     "results[1].regime_validity.chop.n_bars",
+     "results[1].regime_validity.unknown",
+     "results[1].run_id",
+     "trade_diagnostics_summary"
+    ]
+   },
+   {
+    "file": "results/<run 2021-01>/bars.csv"
+   },
+   {
+    "file": "results/<run 2021-01>/forecast_distribution.csv"
+   },
+   {
+    "file": "results/<run 2021-01>/metrics.json",
+    "keys": [
+     "bar_equity.exposure_pct",
+     "bar_equity.max_drawdown_pct",
+     "bar_equity.n_downside_days",
+     "bar_equity.sharpe",
+     "bar_equity.sortino",
+     "bar_equity.turnover",
+     "core.avg_trade_duration_bars",
+     "core.avg_trade_net_pnl",
+     "core.cost_drag_pct",
+     "core.fees_paid",
+     "core.forecast_return_corr",
+     "core.forecast_return_corr_all_bars",
+     "core.forecast_return_corr_all_bars_n_eff",
+     "core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "core.forecast_return_corr_n_eff",
+     "core.forecast_return_corr_pvalue",
+     "core.forecast_return_corr_pvalue_block_adjusted",
+     "core.gross_pnl",
+     "core.max_drawdown_pct",
+     "core.net_pnl",
+     "core.net_return_pct",
+     "core.post_backtest_cost_check",
+     "core.post_backtest_cost_check_real",
+     "core.post_backtest_route",
+     "core.post_backtest_route_rationale",
+     "core.post_backtest_route_real",
+     "core.post_backtest_route_real_rationale",
+     "core.real_gross_edge_bps_per_trade",
+     "core.real_round_trip_cost_bps",
+     "core.sharpe",
+     "core.trade_count",
+     "core.win_rate",
+     "dynamic.debug_info.components.fall_depth.last_history_value",
+     "dynamic.debug_info.components.fall_depth.post_pipeline_value",
+     "dynamic.debug_info.components.fall_depth.weight_normalized",
+     "dynamic.debug_info.components.fall_depth.weighted_contribution",
+     "dynamic.debug_info.components.rate_centre.last_history_value",
+     "dynamic.debug_info.components.rate_centre.post_pipeline_value",
+     "dynamic.debug_info.components.rate_centre.weight_normalized",
+     "dynamic.debug_info.components.rate_centre.weighted_contribution",
+     "dynamic.debug_info.components.rate_level.last_history_value",
+     "dynamic.debug_info.components.rate_level.post_pipeline_value",
+     "dynamic.debug_info.components.rate_level.weight_normalized",
+     "dynamic.debug_info.components.rate_level.weighted_contribution",
+     "forecast_bins.minus_10_to_minus_5",
+     "forecast_bins.minus_5_to_0",
+     "per_regime.chop.bar_count",
+     "per_regime.unknown",
+     "regime_validity.chop.forward_return_mean",
+     "regime_validity.chop.forward_return_std",
+     "regime_validity.chop.n_bars",
+     "regime_validity.unknown"
+    ]
+   },
+   {
+    "file": "results/<run 2021-01>/portfolio_states.csv"
+   },
+   {
+    "file": "results/<run 2021-01>/trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "results/<run 2021-01>/tradesxl.xlsx"
+   },
+   {
+    "file": "results/<run 2023-01>/bars.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/forecast_distribution.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/metrics.json",
+    "keys": [
+     "bar_equity.exposure_pct",
+     "bar_equity.max_drawdown_pct",
+     "bar_equity.n_downside_days",
+     "bar_equity.sharpe",
+     "bar_equity.sortino",
+     "bar_equity.turnover",
+     "core.avg_trade_duration_bars",
+     "core.avg_trade_net_pnl",
+     "core.cost_drag_pct",
+     "core.fees_paid",
+     "core.forecast_return_corr",
+     "core.forecast_return_corr_all_bars",
+     "core.forecast_return_corr_all_bars_n_eff",
+     "core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "core.forecast_return_corr_n_eff",
+     "core.forecast_return_corr_pvalue",
+     "core.forecast_return_corr_pvalue_block_adjusted",
+     "core.gross_pnl",
+     "core.max_drawdown_pct",
+     "core.net_pnl",
+     "core.net_return_pct",
+     "core.post_backtest_cost_check",
+     "core.post_backtest_cost_check_real",
+     "core.post_backtest_route",
+     "core.post_backtest_route_rationale",
+     "core.post_backtest_route_real",
+     "core.post_backtest_route_real_rationale",
+     "core.real_gross_edge_bps_per_trade",
+     "core.real_round_trip_cost_bps",
+     "core.sharpe",
+     "core.trade_count",
+     "core.win_rate",
+     "dynamic.debug_info.components.fall_depth.last_history_value",
+     "dynamic.debug_info.components.fall_depth.post_pipeline_value",
+     "dynamic.debug_info.components.fall_depth.weight_normalized",
+     "dynamic.debug_info.components.fall_depth.weighted_contribution",
+     "dynamic.debug_info.components.rate_centre.last_history_value",
+     "dynamic.debug_info.components.rate_centre.post_pipeline_value",
+     "dynamic.debug_info.components.rate_centre.weight_normalized",
+     "dynamic.debug_info.components.rate_centre.weighted_contribution",
+     "dynamic.debug_info.components.rate_level.last_history_value",
+     "dynamic.debug_info.components.rate_level.post_pipeline_value",
+     "dynamic.debug_info.components.rate_level.weight_normalized",
+     "dynamic.debug_info.components.rate_level.weighted_contribution",
+     "forecast_bins.minus_10_to_minus_5",
+     "forecast_bins.minus_5_to_0",
+     "per_regime.chop.bar_count",
+     "per_regime.unknown",
+     "regime_validity.chop.forward_return_mean",
+     "regime_validity.chop.forward_return_std",
+     "regime_validity.chop.n_bars",
+     "regime_validity.unknown"
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/portfolio_states.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/tradesxl.xlsx"
+   }
+  ],
+  "before": {
+   "results/20261218T071227Z_b157f2d6": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "results/20261218T071228Z_b157f2d6": {
+    "trade_count": 0,
+    "net_return_pct": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown_pct": 0.0
+   }
+  },
+  "after": {
+   "results/20261218T071231Z_b157f2d6": {
+    "trade_count": 16,
+    "net_return_pct": 2.373,
+    "sharpe": 1.477,
+    "max_drawdown_pct": -1.86
+   },
+   "results/20261218T071235Z_b157f2d6": {
+    "trade_count": 18,
+    "net_return_pct": -9.701,
+    "sharpe": -2.9,
+    "max_drawdown_pct": -9.41
+   }
+  }
+ },
+ {
+  "case": "lending 133-02 1d BTC",
+  "expected": "changes",
+  "exit_before": 0,
+  "exit_after": 0,
+  "same": 1,
+  "differ": [
+   {
+    "file": "interim_trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "protocol_summary.json",
+    "keys": [
+     "per_symbol_summary.BTCUSD.max_abs_drawdown_pct",
+     "per_symbol_summary.BTCUSD.median_sharpe",
+     "per_symbol_summary.BTCUSD.min_trade_count",
+     "protocol_file",
+     "protocol_run_id",
+     "results[0].core.avg_trade_duration_bars",
+     "results[0].core.avg_trade_net_pnl",
+     "results[0].core.cost_drag_pct",
+     "results[0].core.fees_paid",
+     "results[0].core.forecast_return_corr",
+     "results[0].core.forecast_return_corr_all_bars",
+     "results[0].core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "results[0].core.forecast_return_corr_n_eff",
+     "results[0].core.forecast_return_corr_pvalue",
+     "results[0].core.forecast_return_corr_pvalue_block_adjusted",
+     "results[0].core.gross_pnl",
+     "results[0].core.max_drawdown_pct",
+     "results[0].core.net_pnl",
+     "results[0].core.net_return_pct",
+     "results[0].core.post_backtest_cost_check.edge_to_cost_ratio",
+     "results[0].core.post_backtest_cost_check.estimated_gross_edge_bps_per_trade",
+     "results[0].core.post_backtest_cost_check_real.edge_to_cost_ratio",
+     "results[0].core.post_backtest_cost_check_real.estimated_gross_edge_bps_per_trade",
+     "results[0].core.post_backtest_route_rationale",
+     "results[0].core.post_backtest_route_real_rationale",
+     "results[0].core.real_gross_edge_bps_per_trade",
+     "results[0].core.sharpe",
+     "results[0].core.trade_count",
+     "results[0].core.win_rate",
+     "results[0].per_regime.chop",
+     "results[0].per_regime.mean_reversion.avg_forecast",
+     "results[0].per_regime.mean_reversion.bar_count",
+     "results[0].per_regime.mean_reversion.total_net_pnl",
+     "results[0].per_regime.mean_reversion.trade_count",
+     "results[0].per_regime.unknown.bar_count",
+     "results[0].regime_validity.chop",
+     "results[0].regime_validity.mean_reversion.forward_return_mean",
+     "results[0].regime_validity.mean_reversion.forward_return_std",
+     "results[0].regime_validity.mean_reversion.n_bars",
+     "results[0].regime_validity.unknown.forward_return_mean",
+     "results[0].regime_validity.unknown.forward_return_std",
+     "results[0].regime_validity.unknown.n_bars",
+     "results[0].run_id",
+     "results[1].core.avg_trade_duration_bars",
+     "results[1].core.avg_trade_net_pnl",
+     "results[1].core.cost_drag_pct",
+     "results[1].core.fees_paid",
+     "results[1].core.forecast_return_corr",
+     "results[1].core.forecast_return_corr_all_bars",
+     "results[1].core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "results[1].core.forecast_return_corr_n_eff",
+     "results[1].core.forecast_return_corr_pvalue",
+     "results[1].core.forecast_return_corr_pvalue_block_adjusted",
+     "results[1].core.gross_pnl",
+     "results[1].core.net_pnl",
+     "results[1].core.net_return_pct",
+     "results[1].core.post_backtest_cost_check.edge_to_cost_ratio",
+     "results[1].core.post_backtest_cost_check.estimated_gross_edge_bps_per_trade",
+     "results[1].core.post_backtest_cost_check_real.edge_to_cost_ratio",
+     "results[1].core.post_backtest_cost_check_real.estimated_gross_edge_bps_per_trade",
+     "results[1].core.post_backtest_route_rationale",
+     "results[1].core.post_backtest_route_real_rationale",
+     "results[1].core.real_gross_edge_bps_per_trade",
+     "results[1].core.sharpe",
+     "results[1].core.trade_count",
+     "results[1].core.win_rate",
+     "results[1].per_regime.chop",
+     "results[1].per_regime.mean_reversion.avg_forecast",
+     "results[1].per_regime.mean_reversion.bar_count",
+     "results[1].per_regime.mean_reversion.total_net_pnl",
+     "results[1].per_regime.mean_reversion.trade_count",
+     "results[1].per_regime.unknown.bar_count",
+     "results[1].regime_validity.chop",
+     "results[1].regime_validity.mean_reversion.forward_return_mean",
+     "results[1].regime_validity.mean_reversion.forward_return_std",
+     "results[1].regime_validity.mean_reversion.n_bars",
+     "results[1].regime_validity.unknown.forward_return_mean",
+     "results[1].regime_validity.unknown.forward_return_std",
+     "results[1].regime_validity.unknown.n_bars",
+     "results[1].run_id",
+     "trade_diagnostics_summary.entry_efficiency_median",
+     "trade_diagnostics_summary.exit_efficiency_median",
+     "trade_diagnostics_summary.exit_reason_breakdown.end_of_window_pct",
+     "trade_diagnostics_summary.exit_reason_breakdown.inferred_classification_pct",
+     "trade_diagnostics_summary.exit_reason_breakdown.signal_flip_pct",
+     "trade_diagnostics_summary.fee_reduction_metrics.combine_nearby_trades.avg_reentry_gap_bars",
+     "trade_diagnostics_summary.fee_reduction_metrics.combine_nearby_trades.same_direction_reentry_rate",
+     "trade_diagnostics_summary.fee_reduction_metrics.enter_earlier.avg_pre_entry_drift_pct",
+     "trade_diagnostics_summary.fee_reduction_metrics.enter_earlier.pct_better_entry_1bar_earlier",
+     "trade_diagnostics_summary.fee_reduction_metrics.exit_later.avg_post_exit_drift_pct",
+     "trade_diagnostics_summary.fee_reduction_metrics.exit_later.pct_better_exit_1bar_later",
+     "trade_diagnostics_summary.fee_reduction_metrics.trade_less_often.boundary_recross_rate",
+     "trade_diagnostics_summary.fee_reduction_metrics.trade_less_often.frequency_vs_volatility_ratio",
+     "trade_diagnostics_summary.holding_period_distribution.p90_bars",
+     "trade_diagnostics_summary.mae_mfe_ratio_median",
+     "trade_diagnostics_summary.per_trade_expectancy_bps.mean",
+     "trade_diagnostics_summary.per_trade_expectancy_bps.n",
+     "trade_diagnostics_summary.per_trade_expectancy_bps.se",
+     "trade_diagnostics_summary.per_trade_expectancy_bps.t_stat",
+     "trade_diagnostics_summary.pnl_concentration.pct_pnl_from_top_decile_trades",
+     "trade_diagnostics_summary.pnl_concentration.pct_pnl_from_worst_decile_trades",
+     "trade_diagnostics_summary.realized_edge_to_cost_ratio",
+     "trade_diagnostics_summary.win_rate_net"
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/bars.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/forecast_distribution.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/metrics.json",
+    "keys": [
+     "bar_equity.exposure_pct",
+     "bar_equity.max_drawdown_pct",
+     "bar_equity.n_downside_days",
+     "bar_equity.sharpe",
+     "bar_equity.sortino",
+     "bar_equity.turnover",
+     "core.avg_trade_duration_bars",
+     "core.avg_trade_net_pnl",
+     "core.cost_drag_pct",
+     "core.fees_paid",
+     "core.forecast_return_corr",
+     "core.forecast_return_corr_all_bars",
+     "core.forecast_return_corr_all_bars_pvalue_block_adjusted",
+     "core.forecast_return_corr_n_eff",
+     "core.forecast_return_corr_pvalue",
+     "core.forecast_return_corr_pvalue_block_adjusted",
+     "core.gross_pnl",
+     "core.net_pnl",
+     "core.net_return_pct",
+     "core.post_backtest_cost_check.edge_to_cost_ratio",
+     "core.post_backtest_cost_check.estimated_gross_edge_bps_per_trade",
+     "core.post_backtest_cost_check_real.edge_to_cost_ratio",
+     "core.post_backtest_cost_check_real.estimated_gross_edge_bps_per_trade",
+     "core.post_backtest_route_rationale",
+     "core.post_backtest_route_real_rationale",
+     "core.real_gross_edge_bps_per_trade",
+     "core.sharpe",
+     "core.trade_count",
+     "core.win_rate",
+     "dynamic.debug_info.components.fall_depth.last_history_value.chop",
+     "dynamic.debug_info.components.fall_depth.last_history_value.mean_reversion.mean",
+     "dynamic.debug_info.components.fall_depth.last_history_value.mean_reversion.std",
+     "dynamic.debug_info.components.fall_depth.post_pipeline_value.chop",
+     "dynamic.debug_info.components.fall_depth.post_pipeline_value.mean_reversion.mean",
+     "dynamic.debug_info.components.fall_depth.post_pipeline_value.mean_reversion.std",
+     "dynamic.debug_info.components.fall_depth.weight_normalized.chop",
+     "dynamic.debug_info.components.fall_depth.weighted_contribution.chop",
+     "dynamic.debug_info.components.fall_depth.weighted_contribution.mean_reversion.mean",
+     "dynamic.debug_info.components.fall_depth.weighted_contribution.mean_reversion.std",
+     "dynamic.debug_info.components.rate_low.last_history_value.chop",
+     "dynamic.debug_info.components.rate_low.last_history_value.mean_reversion.mean",
+     "dynamic.debug_info.components.rate_low.last_history_value.mean_reversion.std",
+     "dynamic.debug_info.components.rate_low.post_pipeline_value.chop",
+     "dynamic.debug_info.components.rate_low.post_pipeline_value.mean_reversion.mean",
+     "dynamic.debug_info.components.rate_low.post_pipeline_value.mean_reversion.std",
+     "dynamic.debug_info.components.rate_low.weight_normalized.chop",
+     "dynamic.debug_info.components.rate_low.weighted_contribution.chop",
+     "dynamic.debug_info.components.rate_low.weighted_contribution.mean_reversion.mean",
+     "dynamic.debug_info.components.rate_low.weighted_contribution.mean_reversion.std",
+     "dynamic.debug_info.components.rate_offset.last_history_value.chop",
+     "dynamic.debug_info.components.rate_offset.post_pipeline_value.chop",
+     "dynamic.debug_info.components.rate_offset.weight_normalized.chop",
+     "dynamic.debug_info.components.rate_offset.weighted_contribution.chop",
+     "forecast_bins.0_to_5.avg_pnl_per_trade_usd",
+     "forecast_bins.0_to_5.profitable_trades",
+     "forecast_bins.0_to_5.success_rate_pct",
+     "forecast_bins.0_to_5.total_forecasts",
+     "forecast_bins.0_to_5.total_net_pnl_usd",
+     "forecast_bins.10_to_15.avg_pnl_per_trade_usd",
+     "forecast_bins.10_to_15.profitable_trades",
+     "forecast_bins.10_to_15.total_forecasts",
+     "forecast_bins.10_to_15.total_net_pnl_usd",
+     "forecast_bins.5_to_10.avg_pnl_per_trade_usd",
+     "forecast_bins.5_to_10.profitable_trades",
+     "forecast_bins.5_to_10.success_rate_pct",
+     "forecast_bins.5_to_10.total_forecasts",
+     "forecast_bins.5_to_10.total_net_pnl_usd",
+     "per_regime.chop",
+     "per_regime.mean_reversion.avg_forecast",
+     "per_regime.mean_reversion.bar_count",
+     "per_regime.mean_reversion.total_net_pnl",
+     "per_regime.mean_reversion.trade_count",
+     "per_regime.unknown.bar_count",
+     "regime_validity.chop",
+     "regime_validity.mean_reversion.forward_return_mean",
+     "regime_validity.mean_reversion.forward_return_std",
+     "regime_validity.mean_reversion.n_bars",
+     "regime_validity.unknown.forward_return_mean",
+     "regime_validity.unknown.forward_return_std",
+     "regime_validity.unknown.n_bars"
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/portfolio_states.csv"
+   },
+   {
+    "file": "results/<run 2023-01>/trades.json",
+    "keys": [
+     ""
+    ]
+   },
+   {
+    "file": "results/<run 2023-01>/tradesxl.xlsx"
+   },
+   {
+    "file": "trade_diagnostics.json",
+    "keys": [
+     "summary.entry_efficiency_median",
+     "summary.exit_efficiency_median",
+     "summary.exit_reason_breakdown.end_of_window_pct",
+     "summary.exit_reason_breakdown.inferred_classification_pct",
+     "summary.exit_reason_breakdown.signal_flip_pct",
+     "summary.fee_reduction_metrics.combine_nearby_trades.avg_reentry_gap_bars",
+     "summary.fee_reduction_metrics.combine_nearby_trades.same_direction_reentry_rate",
+     "summary.fee_reduction_metrics.enter_earlier.avg_pre_entry_drift_pct",
+     "summary.fee_reduction_metrics.enter_earlier.pct_better_entry_1bar_earlier",
+     "summary.fee_reduction_metrics.exit_later.avg_post_exit_drift_pct",
+     "summary.fee_reduction_metrics.exit_later.pct_better_exit_1bar_later",
+     "summary.fee_reduction_metrics.trade_less_often.boundary_recross_rate",
+     "summary.fee_reduction_metrics.trade_less_often.frequency_vs_volatility_ratio",
+     "summary.holding_period_distribution.p90_bars",
+     "summary.mae_mfe_ratio_median",
+     "summary.per_trade_expectancy_bps.mean",
+     "summary.per_trade_expectancy_bps.n",
+     "summary.per_trade_expectancy_bps.se",
+     "summary.per_trade_expectancy_bps.t_stat",
+     "summary.pnl_concentration.pct_pnl_from_top_decile_trades",
+     "summary.pnl_concentration.pct_pnl_from_worst_decile_trades",
+     "summary.realized_edge_to_cost_ratio",
+     "summary.win_rate_net",
+     "trades"
+    ]
+   }
+  ],
+  "before": {
+   "results/20261218T071239Z_d3e1410f": {
+    "trade_count": 27,
+    "net_return_pct": 10.52,
+    "sharpe": 2.722,
+    "max_drawdown_pct": -2.455
+   }
+  },
+  "after": {
+   "results/20261218T071243Z_d3e1410f": {
+    "trade_count": 27,
+    "net_return_pct": 6.161,
+    "sharpe": 3.36,
+    "max_drawdown_pct": -1.177
+   },
+   "results/20261218T071246Z_d3e1410f": {
+    "trade_count": 18,
+    "net_return_pct": 25.696,
+    "sharpe": 2.643,
+    "max_drawdown_pct": -2.455
+   }
+  }
+ }
+]

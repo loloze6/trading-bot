@@ -1,19 +1,34 @@
 import coins
 
+# the portfolio group of the draw of 2026-11-26 (coins.md): the checks of 2026-11-27 below are made on it
+PORTFOLIO_20261126 = ["BTC", "LTC", "XRP", "BCH", "ETH", "ADA", "ATOM", "ALGO", "TRX", "DOT", "AVAX", "NEAR", "SUI",
+                      "ZEC", "XMR", "CRV", "AAVE", "INJ", "LDO", "ONDO", "FIL", "GRT", "TAO", "DOGE", "PEPE"]
+
 
 def test_groups_split_the_universe():
     port, univ = coins.portfolio_group(), [c for v in coins.CATEGORIES.values() for c in v]
-    assert len(univ) == 32 and len(coins.FINAL) == 7 and len(port) == 25
+    assert len(univ) == 39 and len(coins.FINAL) == 4 and len(port) == 35
     assert not set(port) & set(coins.FINAL) and set(port) | set(coins.FINAL) == set(univ)
-    assert all(sum(c in v for c in coins.FINAL) == 1 for v in coins.CATEGORIES.values())
+    assert all(sum(c in v for c in coins.FINAL) <= 1 for v in coins.CATEGORIES.values())   # at most one per category
+
+
+def test_the_final_draws_are_reproduced_from_their_seeds():
+    """coins.md, "The final draw": the rule gives each draw's group from its seed and its eligible coins."""
+    assert coins.final_draw(20261126, coins.DRAWS[20261126]) == ["XLM", "SOL", "DASH", "UNI", "LINK", "FET", "SHIB"]
+    assert coins.final_draw(20261218, coins.DRAWS[20261218]) == coins.FINAL == ["ICP", "CVX", "QNT", "MANA"]
+    used = coins.final_draw(20261126, coins.DRAWS[20261126])
+    assert set(used) <= set(coins.portfolio_group())            # rule 6: the used final coins joined the portfolio group
+    eligible = {c for v in coins.DRAWS[20261218].values() for c in v}
+    assert not eligible & set(PORTFOLIO_20261126 + used)        # drawn among coins in no group before the draw
+    assert list(coins.DRAWS[20261218]) == list(coins.CATEGORIES)   # the categories in the table's order
 
 
 def test_research_draw_is_fixed_by_the_run_name_and_takes_one_coin_per_category_that_has_a_drawable_one():
-    pool = [c for c in coins.portfolio_group() if c not in ("TAO", "PEPE", "SUI")]      # AI has no drawable coin
+    pool = [c for c in PORTFOLIO_20261126 if c not in ("TAO", "PEPE", "SUI")]      # AI has no drawable coin
     a = coins.research_draw("night10_example_run", pool)
     assert a == coins.research_draw("night10_example_run", pool) and len(a) == coins.RESEARCH_SIZE == 12 == len(set(a))
     assert set(a) <= set(pool) and not set(a) & set(coins.FINAL)
-    assert all(any(c in v for c in a) for k, v in coins.CATEGORIES.items() if k != "ai")
+    assert all(any(c in v for c in a) for k, v in coins.CATEGORIES.items() if any(c in pool for c in v))
     assert "DOGE" in a                                   # the only drawable meme coin is in every draw
     assert coins.research_draw("another_run", pool) != a
 
@@ -63,17 +78,18 @@ def test_the_drawable_coins_on_the_real_files():
     import json
     wins = json.loads(coins.WINDOWS.read_text())
     assert len(coins.check_half(wins)) == 14 and coins.draw_need(wins) == 7
-    counts = coins.testable_counts(YEAR2, wins)
+    counts = coins.testable_counts(YEAR2, wins, PORTFOLIO_20261126)
     ok = coins.drawable(counts, coins.draw_need(wins))
     assert sorted(set(counts) - set(ok)) == ["LDO", "NEAR", "ONDO", "PEPE", "SUI", "TAO"]
     assert counts["TAO"] == 0 and counts["AVAX"] == 7 and counts["BTC"] == 14
     # 331 counted in calendar days; 329 in bars (topic 62, 2026-12-04): LTC's file holds 614 and 735 days before
     # w1 and w2 (holes in its early years), fewer than the 790 bars the wrapper loads
-    assert sum(len(coins.testable(c, YEAR2, wins)) for c in coins.portfolio_group()) == 329
+    assert sum(len(coins.testable(c, YEAR2, wins)) for c in PORTFOLIO_20261126) == 329
 
 
 def test_a_run_s_data_use(monkeypatch):
     monkeypatch.setattr(coins, "detector_warmup", lambda python: YEAR2)
+    monkeypatch.setattr(coins, "portfolio_group", lambda: PORTFOLIO_20261126)       # the count of 2026-11-27
     du = coins.new_data_use("night10_example_run", "py")
     assert du["version"] == 2 and du["windows"] == "04_backtest/windows/research_2016.json"
     assert du["draw"]["warmup_days"] == 790 and du["draw"]["check_windows"] == 14 and du["draw"]["needed"] == 7
@@ -111,3 +127,12 @@ def test_a_plan_on_hourly_bars_needs_its_hourly_file_to_cover_the_warm_up_and_th
     assert coins.left_out("X", "2021-06-01", "2021-06-30", tmp_path, days, w, "1d") is None           # a daily plan: unchanged
     assert coins.left_out("Y", "2021-06-01", "2021-06-30", tmp_path, days, w, "1h", None) == "no file for its 1h bars"
     assert coins.bar_file("X", "4h", tmp_path).name == "kraken_XUSD_1h.csv"            # built from the hourly file
+
+
+def test_the_drawable_coins_of_the_portfolio_group_of_2026_12_18():
+    """The 35 coins at today's warm-up (475 days): 31 drawable; ONDO, PEPE, SUI, TAO not (coins.md, the draw of
+    2026-12-18)."""
+    import json
+    wins = json.loads(coins.WINDOWS.read_text())
+    counts = coins.testable_counts(475 * 86400, wins)
+    assert len(counts) == 35 and sorted(set(counts) - set(coins.drawable(counts, 7))) == ["ONDO", "PEPE", "SUI", "TAO"]

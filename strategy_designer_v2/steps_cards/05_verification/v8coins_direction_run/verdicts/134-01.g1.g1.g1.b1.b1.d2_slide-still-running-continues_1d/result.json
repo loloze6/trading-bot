@@ -1,0 +1,40 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-side unusual 10-bar move of short bets (forecast <= -2)",
+    "value": 0.04901568911003873,
+    "statistic": {
+      "name": "t of the mean, cases of a day summed",
+      "value": 2.732151419695374
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 cases (distinct days); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "Spearman |forecast| vs short-side unusual move",
+    "value": -0.10433487804673806,
+    "passed": false
+  },
+  "counts": {
+    "cases": 110,
+    "distinct days": 59
+  },
+  "reading": "The fall day is recomputed from closes as the 1-bar return of bar t-2 over the 20-bar standard deviation of 1-bar returns (accepted with the deviation ending either at t-2 or at t, active bars without enough history left out of the check); a case is a bar with forecast <= -2 whose 10-bar forward return lies inside its window, the drift is the coin's mean 10-bar return on each window's grid 0,10,20,..., the t uses deviations summed per day (clustered by day), the minimum is 30 distinct days, and the Spearman uses every case.",
+  "status": "inconclusive",
+  "decided_by": "A confirming t (>= 2, mean above 0) but the Spearman correlation is not above 0.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 142,
+    "in_regime": 142,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +2.732 (not below 1), 110 cases (30 needed)",
+    "t_in_idea_direction": 2.732151419695374,
+    "cases": 110
+  }
+}

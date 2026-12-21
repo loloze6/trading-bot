@@ -38,7 +38,10 @@ def test_same_names_the_differences():
 
 @pytest.fixture(scope="module")
 def frames():
-    return sz_part.inputs(spec())
+    """The live file's frames, on the records it was made on (common/live_file_records.py; option B, 2026-12-20)."""
+    import live_file_records
+    with live_file_records.pinned():
+        return sz_part.inputs(spec())
 
 
 def test_today_reproduced_and_the_filter_neutral(frames):
@@ -66,8 +69,10 @@ def test_a_window_changes_the_factors(frames):
 def book():
     sys.path.insert(0, str(rp.JUDGE))
     import judge as jg
+    import live_file_records
     import portfolio_book as pb
-    return jg, pb, pb.Book(jg.ACCOUNT)
+    with live_file_records.pinned():
+        return jg, pb, pb.Book(jg.ACCOUNT)
 
 
 def test_the_book_at_today_s_factors_is_today_s_book(book):

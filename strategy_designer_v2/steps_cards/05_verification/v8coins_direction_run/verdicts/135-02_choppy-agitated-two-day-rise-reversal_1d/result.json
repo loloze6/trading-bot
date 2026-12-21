@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of 10-bar excess return on forecast (choppy-agitated, forecast < 0, non-overlapping grid)",
+    "value": 0.004693170853355705,
+    "statistic": {
+      "name": "slope t, cases of the same day summed",
+      "value": 1.8635378227046664
+    },
+    "threshold": "confirm: slope t >= 2 and mean short-direction excess move > 0; reject: slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar move in the short direction",
+    "value": 0.025173774447235713,
+    "passed": true
+  },
+  "counts": {
+    "cases": 93,
+    "distinct days": 66
+  },
+  "decided_by": "The slope's t is between -2 and 2.",
+  "reading": "Coin's mean 10-bar return is taken over all its non-overlapping grid bars of all windows; the day-clustered t uses OLS with per-day summed score deviations and a G/(G-1) correction; the plan's minimum of 50 cases on 30 distinct days is applied as 'not observable' when unmet; situation check uses the recorded raw rise2d (recomputed from closes where missing), expecting raw > 0 with forecast < 0.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 826,
+    "in_regime": 826,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.864 (not below 1), 93 cases (30 needed)",
+    "t_in_idea_direction": 1.8635378227046664,
+    "cases": 93
+  }
+}

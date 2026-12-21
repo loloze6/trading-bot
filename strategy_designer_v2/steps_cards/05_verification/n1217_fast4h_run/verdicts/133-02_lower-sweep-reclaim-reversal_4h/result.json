@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9998413286084519,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return of long sweep-and-reclaim bets over the coin's mean 3-bar return",
+    "value": -0.0009532682405976053,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -1.505428557586907
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (day-clustered); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, larger-forecast half minus smaller-forecast half",
+    "value": 0.00032355994514356547,
+    "passed": true
+  },
+  "counts": {
+    "cases": 15381,
+    "distinct days": 2998
+  },
+  "decided_by": "|t| < 2: the mean excess return cannot be told from 0. No effect (common/verdicts.md): t in the idea's direction -1.505 (below 1), 15381 cases (30 needed).",
+  "reading": "A case is a holding-period bet (a rise of the long forecast of at least 2 points from its lowest level since the last bet, from 0 after a flat) on a bar where the sweep-and-reclaim situation holds, the first such bet in each 3-bar grid cell of its window; the coin's mean 3-bar return pools the non-overlapping grid returns of all its windows; the day-clustered t uses a D/(D-1) correction; the median split puts forecasts above the median in the larger half and the rest in the smaller half; the plan's 'fewer than 100 cases over at least 50 days' is applied as a minimum count giving 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -1.505 (below 1), 15381 cases (30 needed)",
+    "t_in_idea_direction": -1.505428557586907,
+    "cases": 15381
+  }
+}

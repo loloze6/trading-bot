@@ -45,7 +45,9 @@ def test_tiny_folder_gives_the_expected_rows(tmp_path):
     assert b["available"] == "yes" and b["read_by_the_workflow"].startswith("no: venue binance")
     f = row(cat, "derivatives", "BBB")
     assert (f["available"], f["from"], f["to"], f["bar"]) == ("yes", "2022-03-01", "2022-03-03", ["8h"])
-    assert f["read_by_the_workflow"].startswith("no: the feed funding_rate is dropped")
+    # Since 2026-12-17 (the data map) the Kraken venue drops no feed: a Binance funding file is not read for its venue
+    # (the Kraken venue reads funding from krakenfutures_<SYMBOL>_funding_1h.csv), no longer for a dropped feed.
+    assert f["read_by_the_workflow"].startswith("no: venue binance")
     assert f["request"] == {"from": "2022-03-01", "to": "2022-03-01", "covers_choose_part": False}
     g = row(cat, "sentiment and news", "all")
     assert (g["available"], g["from"], g["read_by_the_workflow"]) == ("yes", "2018-02-01", "yes")

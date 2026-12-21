@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of position x (next-day return - coin mean daily return) on forecast > 0 bars",
+    "value": 0.0005521237056477927,
+    "statistic": {
+      "name": "t, cases of one day summed",
+      "value": 1.0498756086466672
+    },
+    "threshold": "confirm t >= 2 with positive top-minus-bottom difference; reject t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-minus-bottom third mean next-day excess return (Welch t 3.731)",
+    "value": 0.00483368664990086,
+    "passed": true
+  },
+  "counts": {
+    "down-day cases": 15345,
+    "days": 3056,
+    "top third cases": 5115,
+    "bottom third cases": 5115
+  },
+  "decided_by": "Inconclusive: the main-measure t lies between -2 and 2.",
+  "reading": "Situation bars are those whose raw fall_depth value (one-day vol-scaled return) is below 0 with a positive forecast; cases are bars with forecast > 0 and a next close in the same window; the main t uses a day-clustered standard error (per-day sums of deviations, with D/(D-1) correction); thirds are cut at the 1/3 and 2/3 quantiles of the pooled cases' forecasts; the supporting check compares unweighted excess returns; the 300-case minimum gives 'not observable' when not reached.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.050 (not below 1), 5115 cases (30 needed)",
+    "t_in_idea_direction": 1.0498756086466672,
+    "cases": 5115
+  }
+}

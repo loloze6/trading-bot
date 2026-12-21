@@ -72,8 +72,9 @@ portfolios/<name>/
 
 ## Refused at start (before any order, the message names the cause)
 - a config that does not load (`AdvancedStrategy` refuses it), or that needs an aux feed (not supported live yet;
-  since 2026-12-17 on branch `night20261217-market-layer`, awaiting the operator's go: the market's columns are
-  accepted, `02_market_data.md`, "The market's coins"; any other feed is still refused);
+  since 2026-12-18 on branch `night20261218-market-raw`, awaiting the operator's go: the other coins of the
+  portfolio's list are accepted, `02_market_data.md`, "The other coins of the portfolio"; any other feed is still
+  refused);
 - a `bar` other than `1h`, `4h`, `1d`; a `weight` not above 0; a coin twice; a strategy twice;
 - a coin with no Kraken Futures perpetual;
 - a pair whose warm-up the history does not cover, or not ready after it (B.3).

@@ -1,0 +1,49 @@
+## corr forecast vs absz on shocks
+0.125; share fc>0 1.000
+
+## slope x1 on forecast (fc>0)
+slope 0.01273 t 0.56 n 997
+
+## slope x1 on absz (fc>0)
+slope 0.01592 t 2.16
+
+## shock winsorised all
+       n   days      mean   median         t
+0  997.0  571.0  0.005208  0.00133  1.886326
+
+## shock winsorised by sign
+          n   days      mean    median        t
+sign                                           
+down  415.0  215.0  0.006793  0.008652  1.43623
+up    582.0  381.0  0.004078 -0.002366  1.25347
+
+## winsorised by size
+               n   days      mean    median         t
+big                                                  
+1-1.5      537.0  391.0  0.000397  0.000233  0.120918
+absz>=1.5  460.0  322.0  0.010825  0.004009  2.776870
+
+## winsorised by size x sign
+                    n   days      mean    median         t
+big       sign                                            
+1-1.5     down  242.0  158.0  0.006248  0.007986  1.098541
+          up    295.0  245.0 -0.004403 -0.005136 -1.204786
+absz>=1.5 down  173.0  108.0  0.007557  0.009446  1.229833
+          up    287.0  215.0  0.012795 -0.000503  2.536556
+
+## slope xw on absz, shocks
+slope 0.01025 t 3.09
+
+## ex-DOGE raw
+       n   days      mean   median         t
+0  964.0  563.0  0.005463  0.00172  1.973668
+
+## ex-DOGE slope x1 on absz
+slope 0.00738 t 2.08
+
+## by window group winsorised
+              n   days      mean    median         t
+wg                                                  
+(0, 6]    246.0  201.0  0.008312  0.003723  2.048013
+(6, 12]   121.0   78.0 -0.004484 -0.009392 -0.604275
+(12, 18]  630.0  292.0  0.005858  0.001479  1.535988

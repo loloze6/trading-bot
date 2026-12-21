@@ -29,7 +29,9 @@ Data gathering and backtesting are separate (operator, 2026-11-18; `trading-bot/
   exchange's own (Kraken's hourly files leave out the hours without a trade) and is read as it is.
 - `start: null` means from the exchange's first data for the pair: the Kraken files come from Kraken's complete
   archive, so before a file's first row the pair did not trade on Kraken.
-- Not covered by this rule: the auxiliary feeds (funding, fear and greed), read by their own loader.
+- Since 2026-12-17 (the data map) the same rule covers the auxiliary feeds fetched from outside (funding, fear and
+  greed): a backtest reads their files here only, inside their coverage (`core/backtester.py`, `outside_source`). A
+  feed computed from files already here (the market, the recorder's whale features) is computed as before.
 
 ---
 
@@ -248,6 +250,22 @@ Daily files: the same 19 coins as `kraken_<COIN>USD_1d.csv`, and since 2026-11-2
 Kraken's newer full archive (to 2026-09-30, read by byte ranges) then the public OHLC API
 (`strategy_designer_v2/steps_cards/runs/DATA_COINS_RUN.md`).
 
+**Coins outside the first 39** (daily, hourly and four-hour files, by `live_preparation/coin_choice/helper/prices.py`'s
+source rule: Kraken spot when its history is the longest, else Kraken Futures' `PF_<COIN>USD` candles when within 90
+days of the longest, else Binance spot `<COIN>USDT`; every file named `kraken_<COIN>USD_<bar>.csv`, its source in
+`coverage.yaml`):
+- 2026-12-07, the coin-choice replay: ALICE, APT, ARB, AXS, BAT, CFX, ICP, PAXG, QNT
+  (`strategy_designer_v2/steps_cards/runs/COIN_CHOICE_REPLAY_RUN.md`);
+- 2026-12-18, the 18 venue coins read on 2026-12-17 (fetched again, the files identical in rows, first and last bar
+  and source to that night's): OP, SAND, DYDX, QTUM, JASMY, FLOW, GALA, STX, MANA, CHZ, EGLD, LPT, SUSHI, RUNE, ENS,
+  IMX, APE, CVX; 54 files, 114 MB (`strategy_designer_v2/steps_cards/runs/NIGHT_20261218_COINS_RULES_RUN.md`, task 2).
+  The command (from `live_preparation/coin_choice/helper/`, a venv with `requirements.txt`): `VENV_PYTHON coin_choice.py
+  prices --coins <COINS> --out <DIR> --daily-until 2026-11-26 --hourly-until 2026-11-26 --python VENV_PYTHON`
+  (a coin with a daily file is skipped).
+- 2026-12-18, the hourly and four-hour files of the 7 coins that had a daily file only (COMP, ETC, OCEAN, SNX, STORJ,
+  XTZ, YFI): Kraken's archive to 2025-12-31, then its quarterly archives to 2026-11-26; 14 files, 56 MB
+  (`strategy_designer_v2/steps_cards/runs/night_20261218/coins_rules/hourly_7.py`); their daily files unchanged.
+
 ### 3.3 Funding rates — `FundingRateFetcher` (**Binance convention**)
 
 `AVAXUSDT_funding_8h.csv`, `BTCUSDT_funding_8h.csv`, `ETHUSDT_funding_8h.csv`,
@@ -262,6 +280,101 @@ These are **Binance perpetual-futures funding**: three settlements per day at an
 cadence. Do not conflate them with the Kraken `PF_*USD.csv` archive in §2.2, which is a
 different venue, a different schema, and a ~1-hour cadence. Inception dates:
 BTCUSDT 2019-09-10, ETHUSDT 2019-11-27 (`campaign_data_policy.yaml:26-27`).
+
+### 3.3b Funding on the Kraken venue — `krakenfutures_<SYMBOL>_funding_1h.csv` (2026-12-17)
+
+The funding a backtest on the Kraken venue reads (feed `funding_rate`: `data/feed_registry.py` routes `kraken` to
+`krakenfutures`), one file per coin with a Kraken daily bar file (48 on 2026-12-17). Columns `timestamp,
+funding_rate, mark_price` (mark price empty). **`funding_rate` is a rate per hour**, as a share of the position:
+positive, longs pay shorts. **On a bar, the engine gives the funding paid over the bar** (2026-12-17: the rates in
+force during it summed, each weighted by its hours there; `data/data_manager.py` `accrue_on_grid`): an hour's rate on
+1h bars, the day's funding on 1d bars. Written by `tools/capture_krakenfutures_funding.py --all --lookback-days 400
+--stand-in binance`; append-only (rows already here never change). Two sources, each range recorded in
+`coverage.yaml` with its source:
+- **Kraken Futures' own hourly rates** (`relativeFundingRate`, through ccxt), from the first hour its API still
+  serves: the API keeps a rolling ~12 months (on 2026-12-17: from 2025-12-10 09:00). **Run the tool at least every
+  few months**, or the hours between two runs that fall out of the window are lost.
+- **Before it, a declared stand-in**: the same coin's Binance USD-M perpetual (`<COIN>USDT`, or `1000<COIN>USDT`),
+  from Binance's public archive (`data.binance.vision`, monthly files), its rate for its interval (8 h, or 4 h on some
+  coins) divided by the interval's hours; rows stamped at Binance's settlement times. From each contract's listing in
+  the archive (BTC 2020-01-01; most coins 2020; the latest 2024). Measured difference with Kraken's own
+  (`live_preparation/01_funding_check.md`): same size and sign, daily correlation 0.59, Kraken cheaper for a long by
+  about 0.011 % a day.
+
+Before a file's first row no rate was fetched: a backtest window (warm-up included) before it stops with "not fetched".
+**Why this can't leak:** a funding rate is fixed at the instant it is stamped (Kraken: the hour it applies from, the
+ticker's current rate, checked 2026-12-17 00:16 UTC; Binance: its settlement) and its published history is not
+revised; the engine attaches a rate to the first bar starting at or after its stamp (window 0, delay 0) and carries
+it forward until the next one. The map of every kind of data: `strategy_designer_v2/steps_cards/common/data_map.md`.
+
+### 3.3c Buying against selling volume — `binance_<PAIR>_taker_1d.csv` (2026-12-17)
+
+The volume bought by takers (orders that crossed the spread to buy) and the whole volume, per day, of the coin's
+Binance spot pair against USDT (`timestamp, taker_buy_volume, taker_total_volume`, coin units), one file per coin with a
+Kraken daily bar file (47 of 48 on 2026-12-17; first days: BTC, ETH 2017-08, most coins 2019-2020; XMR ends 2024-02-20,
+OCEAN 2024-07-01, STORJ 2026-09-03, delisted there). Written by `tools/fetch_taker_volume.py` from Binance's public
+archive (monthly files; to the last complete month), append-only, its days in `coverage.yaml`. Why Binance: our Kraken
+bars carry no aggressor side (`data/fetchers/taker_volume_fetcher.py`). Feeds `taker_buy_volume`, `taker_total_volume`:
+a row stamped D holds [D, D + 1 day), attached only to a bar closing at or after D + 1 day: **daily bars only**.
+**Why this can't leak:** a day's volumes are that day's trades, final at its end; the archive's files are not revised.
+
+### 3.3d The venue perpetual's day — `krakenfutures_<SYMBOL>_analytics_1d.csv` (2026-12-17)
+
+What the coin's Kraken Futures perpetual (`PF_<COIN>USD`, the live bot's market) recorded each closed day, from Kraken
+Futures' public analytics API (no key, whole history kept): `perp_buy_volume`, `perp_sell_volume` (takers' buying and
+selling volume, coins), `liquidation_volume` (positions closed by force, coins), `open_interest` (contracts open at the
+day's end, coins; from 2023-03-07). From 2022-03-23 for the first coins, 2023 for INJ, LDO, SHIB, SUI; 48 files.
+Written by `tools/fetch_kraken_futures_analytics.py`, append-only, closed days only, coverage recorded. Feeds of the
+same names: a row stamped D holds [D, D + 1 day), attached only to a bar closing at or after D + 1 day: **daily bars
+only**. Left out: the API's `cvd` (a running total from the query's start: not a history) and its basis (rounded to
+0.01 %; the funding rate carries it). **Why this can't leak:** closed days only; closed buckets are not revised
+(checked twice 30 minutes apart, 2026-12-17).
+
+### 3.3e Traditional markets — `fred_SP500_1d.csv`, `fred_VIXCLS_1d.csv` (2026-12-17)
+
+The S&P 500's and the VIX's daily closes from FRED (no key; `timestamp, sp500` / `timestamp, vix`; US trading days),
+market-wide feeds `sp500`, `vix` (the same value for every coin). Written by `tools/fetch_macro.py` (S&P 500 from
+2016-12-19: FRED keeps 10 years; the VIX from 2016-01-04 as fetched, FRED has it from 1990), coverage recorded.
+**Why this can't leak:** a market close is final once published; each row is stamped at 23:00 UTC of the day FRED
+publishes it (the next US trading day; the observation day is the column `date`), so a bar reads it only when it
+closes after that time (on daily bars: the bar of the next trading day reads the previous trading day's close). Note: FRED drops a client announcing itself as "research-client"; the tool uses the requests library's agent.
+
+### 3.3f Crypto's implied volatility — `deribit_DVOL_BTC_1d.csv` (2026-12-17)
+
+Deribit's DVOL index of bitcoin (no key; `timestamp, date, dvol`), the options market's expected volatility of bitcoin
+over 30 days in percent a year, a market-wide feed `dvol` (the same value for every coin). One row a day from
+2021-03-24 (the index's first day), **stamped at the day's end** (00:00 UTC of the next day: the daily candle's close,
+which equals the index's value at that instant, measured 2026-12-17); the current day is not written. Written by
+`tools/fetch_dvol.py`, coverage recorded. **Why this can't leak:** each value is the index's at its stamp; the first
+bar that starts at or after the stamp reads it (on daily bars, day D reads the value at D's start, the end of D - 1). Two fetches on 2026-12-17 gave the same 2,093 days.
+
+### 3.3g The price of leverage — `bitfinex_fUSD_p30_1d.csv` (2026-12-18)
+
+Bitfinex's 30-day dollar lending rate (no key; `timestamp, date, bitfinex_usd_lending`), a rate per day: what traders
+pay to borrow dollars for margin, market-wide. One row a day from 2016-07-31 (12 days missing, 9 after Bitfinex's hack
+of 2016-08; 31 days at exactly 0 in 2016-2017), **stamped at the day's end** (the daily candle's close, the last loan of
+the day); the current day is not written. Written by `tools/fetch_bitfinex_lending.py`, coverage recorded. **The data
+side only:** no feed name yet in `data/feed_registry.py` (left to the feed mechanism's merge, 2026-12-18). **Why this
+can't leak:** a day's last traded loan is final at the day's end, the row's stamp.
+
+### 3.3h US yields — `fred_DGS10_1d.csv`, `fred_DGS2_1d.csv` (2026-12-18)
+
+The 10-year and 2-year Treasury yields from FRED (no key; `timestamp, date, us_10y_yield` / `us_2y_yield`), percent,
+market-wide, from 2016-01 (the files; FRED has decades). Stamped like the S&P 500 (3.3e): the close of day D at 23:00 UTC
+of the next trading day, when FRED publishes it. **Point in time:** FRED does not revise them (2016-2021 as published on
+2022-01-03 equal today's on 1,501 of 1,501 days each); the revised dollar index and Nasdaq are left out. Written by
+`tools/fetch_macro.py --feeds us_10y_yield us_2y_yield`, coverage recorded. **The data side only:** `DATA_SERIES` in
+`data/fetchers/macro_fetcher.py`, no feed name yet (left to the feed mechanism's merge).
+
+### 3.3i Attention — `wikipedia_<SYMBOL>_views_1d.csv` (2026-12-18)
+
+Each coin's English Wikipedia article's daily views by people (Wikimedia's pageviews API, agent `user`, no key;
+`timestamp, date, wiki_views`), **the article's and every title redirecting to it, summed** (a renamed article keeps its
+old views under its old title). The 8 coins whose history is whole and unbroken (BTC, ETH, LTC, DOGE, XRP from
+2015-07-01; BCH 2017-07, FIL 2017-08, ALGO 2021-02); a day without a row in the API is 0. **Stamped at the end of the
+next day** (00:00 UTC of D + 2): Wikimedia publishes a day during the next one. Automated traffic is split out only from
+2020-05 (8 to 22 % of the people's count since). Written by `tools/fetch_wikipedia_views.py` (slow: Wikimedia
+rate-limits this host), coverage recorded. **The data side only:** no feed name yet (left to the feed mechanism's merge).
 
 ### 3.4 Sentiment — `FearGreedFetcher`
 

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed excess 2-bar return of non-zero-forecast bars (grid), before costs",
+    "value": 0.002316328975633576,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.994387466175122
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and upper-minus-lower > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "upper-half minus lower-half mean signed excess return (split at median |forecast|)",
+    "value": 0.0006930727156595463,
+    "passed": true
+  },
+  "counts": {
+    "cases": 2653,
+    "distinct days": 1063
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.994 (below 1), 2653 cases (30 needed).",
+  "reading": "The day's move is the close-to-close return (close over open on a window's first bar), the t sums the cases' deviations per UTC day with a G/(G-1) correction, and the median split ranks cases by |forecast| (ties broken by day, coin, window, bar) and puts the smaller half (floor of n/2) below and the rest above.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.994 (below 1), 2653 cases (30 needed)",
+    "t_in_idea_direction": 0.994387466175122,
+    "cases": 2653
+  }
+}

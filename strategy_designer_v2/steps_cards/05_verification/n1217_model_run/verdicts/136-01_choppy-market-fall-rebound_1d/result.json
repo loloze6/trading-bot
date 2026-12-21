@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "t of the slope of choppy-grid 2-day excess return on forecast",
+    "value": 2.3577266479172323,
+    "statistic": {
+      "name": "OLS slope t, day-clustered (slope=0.0005137623181294142)",
+      "value": 2.3577266479172323
+    },
+    "threshold": "confirm if t >= 2 (with positive mean excess on forecast > 0); reject if t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean 2-day excess return on choppy grid bars with forecast > 0",
+    "value": 0.003711538293259881,
+    "passed": true
+  },
+  "counts": {
+    "choppy grid bars": 3421,
+    "days with forecast > 0": 843,
+    "grid bars with forecast > 0": 1686,
+    "days (clusters)": 1415
+  },
+  "decided_by": "The slope's t is 2 or more and the mean excess return on forecast > 0 grid bars is positive.",
+  "reading": "Cases of one day are pooled through day-clustered (CR1) standard errors of the OLS slope; the grid is positions 0,2,4,... of each window, kept when regime_trend is 'choppy' and t+2 is in the window; holding is the coin's mean 2-day return on that grid over all its windows; '40 days with forecast > 0' counts distinct UTC dates among choppy grid bars with forecast > 0; and a missing minimum gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3408,
+    "in_regime": 3408,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +1.276 on the check half (2022 onward) against +2.358 on every window",
+    "main": 1.2761669744834507,
+    "statistic": 1.2761669744834507,
+    "counts": {
+      "choppy grid bars": 2243,
+      "days with forecast > 0": 496,
+      "grid bars with forecast > 0": 1128,
+      "days (clusters)": 782
+    }
+  }
+}

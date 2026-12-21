@@ -1,0 +1,45 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 20-bar move in the short's direction (return minus normal drift), before costs",
+    "value": 0.0777388254677298,
+    "statistic": {
+      "name": "t of the mean, same-day cases grouped",
+      "value": 2.386131152462584
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on |forecast|",
+    "value": 0.013773647029164546,
+    "passed": true
+  },
+  "counts": {
+    "cases": 60,
+    "cases on distinct days": 39
+  },
+  "decided_by": "The mean unusual move in the short's direction is positive with t >= 2 and the slope is above 0.",
+  "reading": "Cases are bets (a rise of the short forecast of at least 2 points from its lowest level since the last bet), the first per 20-bar grid cell of each window, with a full 20-bar return inside the window; the normal drift is the coin's mean non-overlapping 20-bar return over all its windows; the t sums deviations per UTC day with a G/(G-1) correction; the 30-case minimum counts distinct days and, below it, the status is 'not observable'; active bars whose situation cannot be computed inside the window (first two bars) are left out of the agreement.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 78,
+    "in_regime": 78,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (28 cases, 28 days)",
+    "main": 0.0495934466658817,
+    "statistic": 1.3725937261246028,
+    "counts": {
+      "cases": 48,
+      "cases on distinct days": 28
+    }
+  }
+}

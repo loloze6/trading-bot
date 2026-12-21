@@ -2,20 +2,20 @@
 
 (Written by `helper/catalogue.py` from the disk; card: `card.md`. Do not edit by hand.)
 
-Data: `trading-bot/local_data`, 136 csv files, 48 coins. The workflow's venue: kraken, feeds dropped: funding_rate.
+Data: `trading-bot/local_data`, 232 csv files, 48 coins. The workflow's venue: kraken, feeds dropped: none.
 
 ## By kind
 
 | Kind | Coins on disk | Read by the workflow | From | Bars on disk | Files | Components that read it | Live (source, bar, known after the close) |
 |---|---|---|---|---|---|---|---|
-| price | 48 | 48 | 2013-10-06 | 1d, 1h, 4h | 134 | 160 | yes: Kraken Futures hourly candles of the coin's perpetual (`PF_<COIN>USD`), built into 4h and 1d bars, 1h, about 2 seconds |
-| volume | 48 | 48 | 2013-10-06 | 1d, 1h, 4h | 134 | 30 | yes: the same candles, 1h, about 2 seconds |
-| trades and the order book | 0 | 0 | - | - | 0 | 1 | no |
-| derivatives | 2 | 0 | 2023-11-27 | 8h | 2 | 2 | no |
+| price | 48 | 48 | 2013-10-06 | 1d, 1h, 4h | 134 | 172 | yes: Kraken Futures hourly candles of the coin's perpetual (`PF_<COIN>USD`), built into 4h and 1d bars, 1h, about 2 seconds |
+| volume | 48 | 48 | 2013-10-06 | 1d, 1h, 4h | 182 | 35 | yes: the same candles, 1h, about 2 seconds |
+| trades and the order book | 48 | 48 | 2017-08-17 | 1d | 48 | 2 | no |
+| derivatives | 48 | 48 | 2020-01-01 | 1h, 8h | 50 | 3 | no |
 | on-chain | 0 | 0 | - | - | 0 | 0 | no |
 | sentiment and news | 0 | 0 | - | - | 0 | 2 | no |
-| calendar | 48 | 48 | 2013-10-06 | 1d, 1h, 4h, 8h | 136 | 7 | yes: the bot's clock (UTC), any, at once |
-| macro and other markets (other assets at the same time) | - | no | - | - | - | 0 | no |
+| calendar | 48 | 48 | 2013-10-06 | 1d, 1h, 4h, 8h | 232 | 7 | yes: the bot's clock (UTC), any, at once |
+| macro and other markets (other assets at the same time) | - | no | - | - | - | 3 | no |
 
 **Other assets at the same time: no** (the engine runs one symbol per backtest and an idea is about one coin): `trading-bot/core/launcher.py:598` "Wire and run a single-symbol backtest"; `strategy_designer_v2/steps_cards/common/idea_definition.md:8` "is about one coin at a time".
 
@@ -23,8 +23,102 @@ Data: `trading-bot/local_data`, 136 csv files, 48 coins. The workflow's venue: k
 
 | Kind | Coin | From | To | Bar | Source (venue) | Read by the workflow |
 |---|---|---|---|---|---|---|
-| derivatives | AVAX | 2023-11-27 | 2025-10-28 | 8h | `AVAXUSDT_funding_8h.csv` (binance) | no: the feed funding_rate is dropped on kraken (backtest/venue_resolver.py, drop_feeds) |
-| derivatives | SOL | 2023-11-27 | 2025-10-28 | 8h | `SOLUSDT_funding_8h.csv` (binance) | no: the feed funding_rate is dropped on kraken (backtest/venue_resolver.py, drop_feeds) |
+| trades and the order book | AAVE | 2020-10-15 | 2026-11-30 | 1d | `binance_AAVEUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ADA | 2018-04-17 | 2026-11-30 | 1d | `binance_ADAUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ALGO | 2019-06-22 | 2026-11-30 | 1d | `binance_ALGOUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ALICE | 2021-03-15 | 2026-11-30 | 1d | `binance_ALICEUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | APT | 2022-10-19 | 2026-11-30 | 1d | `binance_APTUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ARB | 2023-03-23 | 2026-11-30 | 1d | `binance_ARBUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ATOM | 2019-04-29 | 2026-11-30 | 1d | `binance_ATOMUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | AVAX | 2020-09-22 | 2026-11-30 | 1d | `binance_AVAXUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | AXS | 2020-11-04 | 2026-11-30 | 1d | `binance_AXSUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | BAT | 2019-03-04 | 2026-11-30 | 1d | `binance_BATUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | BCH | 2019-11-28 | 2026-11-30 | 1d | `binance_BCHUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | BTC | 2017-08-17 | 2026-11-30 | 1d | `binance_BTCUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | CFX | 2021-03-29 | 2026-11-30 | 1d | `binance_CFXUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | COMP | 2020-06-25 | 2026-11-30 | 1d | `binance_COMPUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | CRV | 2020-08-15 | 2026-11-30 | 1d | `binance_CRVUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | DASH | 2019-03-28 | 2026-11-30 | 1d | `binance_DASHUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | DOGE | 2019-07-05 | 2026-11-30 | 1d | `binance_DOGEUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | DOT | 2020-08-18 | 2026-11-30 | 1d | `binance_DOTUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ETC | 2018-06-12 | 2026-11-30 | 1d | `binance_ETCUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ETH | 2017-08-17 | 2026-11-30 | 1d | `binance_ETHUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | FET | 2019-02-28 | 2026-11-30 | 1d | `binance_FETUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | FIL | 2020-10-15 | 2026-11-30 | 1d | `binance_FILUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | GRT | 2020-12-17 | 2026-11-30 | 1d | `binance_GRTUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ICP | 2021-05-11 | 2026-11-30 | 1d | `binance_ICPUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | INJ | 2020-10-21 | 2026-11-30 | 1d | `binance_INJUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | LDO | 2022-05-09 | 2026-11-30 | 1d | `binance_LDOUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | LINK | 2019-01-16 | 2026-11-30 | 1d | `binance_LINKUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | LTC | 2017-12-13 | 2026-11-30 | 1d | `binance_LTCUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | NEAR | 2020-10-14 | 2026-11-30 | 1d | `binance_NEARUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | OCEAN | 2020-08-19 | 2024-07-01 | 1d | `binance_OCEANUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ONDO | 2025-04-11 | 2026-11-30 | 1d | `binance_ONDOUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | PAXG | 2020-08-28 | 2026-11-30 | 1d | `binance_PAXGUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | PEPE | 2023-05-05 | 2026-11-30 | 1d | `binance_PEPEUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | QNT | 2021-07-29 | 2026-11-30 | 1d | `binance_QNTUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | SHIB | 2021-05-10 | 2026-11-30 | 1d | `binance_SHIBUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | SNX | 2020-07-09 | 2026-11-30 | 1d | `binance_SNXUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | SOL | 2020-08-11 | 2026-11-30 | 1d | `binance_SOLUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | STORJ | 2020-07-30 | 2026-09-03 | 1d | `binance_STORJUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | SUI | 2023-05-03 | 2026-11-30 | 1d | `binance_SUIUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | TAO | 2024-04-11 | 2026-11-30 | 1d | `binance_TAOUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | TRX | 2018-06-11 | 2026-11-30 | 1d | `binance_TRXUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | UNI | 2020-09-17 | 2026-11-30 | 1d | `binance_UNIUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | XLM | 2018-05-31 | 2026-11-30 | 1d | `binance_XLMUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | XMR | 2019-03-15 | 2024-02-20 | 1d | `binance_XMRUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | XRP | 2018-05-04 | 2026-11-30 | 1d | `binance_XRPUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | XTZ | 2019-09-24 | 2026-11-30 | 1d | `binance_XTZUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | YFI | 2020-08-10 | 2026-11-30 | 1d | `binance_YFIUSDT_taker_1d.csv` (binance) | yes |
+| trades and the order book | ZEC | 2019-03-21 | 2026-11-30 | 1d | `binance_ZECUSDT_taker_1d.csv` (binance) | yes |
+| derivatives | AAVE | 2020-10-16 | 2026-12-17 | 1h | `krakenfutures_AAVEUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ADA | 2020-01-19 | 2026-12-17 | 1h | `krakenfutures_ADAUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ALGO | 2020-06-01 | 2026-12-17 | 1h | `krakenfutures_ALGOUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ALICE | 2021-03-15 | 2026-12-17 | 1h | `krakenfutures_ALICEUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | APT | 2022-10-18 | 2026-12-17 | 1h | `krakenfutures_APTUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ARB | 2023-03-23 | 2026-12-17 | 1h | `krakenfutures_ARBUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ATOM | 2020-02-06 | 2026-12-17 | 1h | `krakenfutures_ATOMUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | AVAX | 2020-09-22 | 2026-12-17 | 1h, 8h | `AVAXUSDT_funding_8h.csv` (binance), `krakenfutures_AVAXUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | AXS | 2020-11-20 | 2026-12-17 | 1h | `krakenfutures_AXSUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | BAT | 2020-02-13 | 2026-12-17 | 1h | `krakenfutures_BATUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | BCH | 2020-01-01 | 2026-12-17 | 1h | `krakenfutures_BCHUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | BTC | 2020-01-01 | 2026-12-17 | 1h | `krakenfutures_BTCUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | CFX | 2023-02-20 | 2026-12-17 | 1h | `krakenfutures_CFXUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | COMP | 2020-06-30 | 2026-12-17 | 1h | `krakenfutures_COMPUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | CRV | 2020-09-01 | 2026-12-17 | 1h | `krakenfutures_CRVUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | DASH | 2020-02-04 | 2026-12-17 | 1h | `krakenfutures_DASHUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | DOGE | 2020-07-10 | 2026-12-17 | 1h | `krakenfutures_DOGEUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | DOT | 2020-08-20 | 2026-12-17 | 1h | `krakenfutures_DOTUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ETC | 2020-01-16 | 2026-12-17 | 1h | `krakenfutures_ETCUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ETH | 2020-01-01 | 2026-12-17 | 1h | `krakenfutures_ETHUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | FET | 2023-01-16 | 2026-12-17 | 1h | `krakenfutures_FETUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | FIL | 2020-10-16 | 2026-12-17 | 1h | `krakenfutures_FILUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | GRT | 2020-12-19 | 2026-12-17 | 1h | `krakenfutures_GRTUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ICP | 2022-09-01 | 2026-12-17 | 1h | `krakenfutures_ICPUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | INJ | 2022-08-16 | 2026-12-17 | 1h | `krakenfutures_INJUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | LDO | 2022-09-22 | 2026-12-17 | 1h | `krakenfutures_LDOUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | LINK | 2020-01-17 | 2026-12-17 | 1h | `krakenfutures_LINKUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | LTC | 2020-01-09 | 2026-12-17 | 1h | `krakenfutures_LTCUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | NEAR | 2020-10-14 | 2026-12-17 | 1h | `krakenfutures_NEARUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | OCEAN | 2020-11-02 | 2025-06-19 | 1h | `krakenfutures_OCEANUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ONDO | 2024-01-20 | 2026-12-17 | 1h | `krakenfutures_ONDOUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | PAXG | 2025-03-27 | 2026-12-17 | 1h | `krakenfutures_PAXGUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | PEPE | 2023-05-05 | 2026-12-17 | 1h | `krakenfutures_PEPEUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | QNT | 2022-10-20 | 2026-12-17 | 1h | `krakenfutures_QNTUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | SHIB | 2021-05-10 | 2026-12-17 | 1h | `krakenfutures_SHIBUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | SNX | 2020-08-14 | 2026-12-17 | 1h | `krakenfutures_SNXUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | SOL | 2020-09-13 | 2026-12-17 | 1h, 8h | `SOLUSDT_funding_8h.csv` (binance), `krakenfutures_SOLUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | STORJ | 2020-09-15 | 2026-08-26 | 1h | `krakenfutures_STORJUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | SUI | 2023-05-03 | 2026-12-17 | 1h | `krakenfutures_SUIUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | TAO | 2024-04-11 | 2026-12-17 | 1h | `krakenfutures_TAOUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | TRX | 2020-01-15 | 2026-12-17 | 1h | `krakenfutures_TRXUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | UNI | 2020-09-17 | 2026-12-17 | 1h | `krakenfutures_UNIUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | XLM | 2020-01-19 | 2026-12-17 | 1h | `krakenfutures_XLMUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | XMR | 2020-02-01 | 2026-12-17 | 1h | `krakenfutures_XMRUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | XRP | 2020-01-06 | 2026-12-17 | 1h | `krakenfutures_XRPUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | XTZ | 2020-02-04 | 2026-12-17 | 1h | `krakenfutures_XTZUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | YFI | 2020-08-31 | 2026-12-17 | 1h | `krakenfutures_YFIUSD_funding_1h.csv` (krakenfutures) | yes |
+| derivatives | ZEC | 2020-02-04 | 2026-12-17 | 1h | `krakenfutures_ZECUSD_funding_1h.csv` (krakenfutures) | yes |
 
 ## Every coin: price (and volume, calendar) as read by the workflow
 
@@ -85,8 +179,6 @@ A kind not read by the workflow for a coin would need its history over the choos
 
 | Kind | Coins lacking it | Of them, with price days in the choose part |
 |---|---|---|
-| trades and the order book | 48 | 36 |
-| derivatives | 48 | 36 |
 | on-chain | 48 | 36 |
 | sentiment and news | 48 | 36 |
 

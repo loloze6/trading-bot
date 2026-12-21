@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "pooled slope of excess 5-bar forward return on raw width (regime bars, non-overlapping grid)",
+    "value": 0.01049936679217558,
+    "statistic": {
+      "name": "slope t (day-clustered)",
+      "value": 1.601179575555254
+    },
+    "threshold": "slope t >= 2 confirms (with widest-minus-narrowest fifth > 0); t <= -2 rejects; between is inconclusive"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, widest fifth minus narrowest fifth",
+    "value": 0.020383630078776964,
+    "passed": true
+  },
+  "counts": {
+    "non-overlapping cases": 1091,
+    "distinct days": 364
+  },
+  "decided_by": "The slope's t lies between -2 and 2 (inconclusive rule).",
+  "reading": "Situation for the check is a raw width above 0 on the long side (the regime is left to code); widths missing from the record are recomputed from prices as range over its 20-bar mean (today included) minus 1; the coin's mean 5-bar return uses the non-overlapping grid of all its bars in all windows; the slope's t uses OLS with standard errors clustered by calendar day (UTC) without small-sample correction; the widest/narrowest fifths are cases with width at or above the 80th / at or below the 20th percentile; the plan's minimum of 100 cases on 60 days is treated as a minimum count, so missing it gives 'not observable'.",
+  "regime_check": {
+    "regime": "choppy calm",
+    "active_bars": 2556,
+    "in_regime": 2556,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.601 (not below 1), 1091 cases (30 needed)",
+    "t_in_idea_direction": 1.601179575555254,
+    "cases": 1091
+  }
+}

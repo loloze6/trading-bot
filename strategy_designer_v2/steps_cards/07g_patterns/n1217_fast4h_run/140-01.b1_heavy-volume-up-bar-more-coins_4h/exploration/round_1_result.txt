@@ -1,0 +1,110 @@
+## ex by dir x volratio
+                                                      key     n  days  mean_ex_%     t
+0            ('down', Interval(0.0, 0.5, closed='right'))  2224  1097     -0.071 -0.41
+1            ('down', Interval(0.5, 0.8, closed='right'))  1379   828      0.194  0.86
+2            ('down', Interval(0.8, 1.2, closed='right'))  1096   701     -0.124 -0.53
+3            ('down', Interval(1.2, 2.0, closed='right'))   926   575      0.091  0.24
+4            ('down', Interval(2.0, 3.0, closed='right'))   373   270      1.128  3.00
+5            ('down', Interval(3.0, 5.0, closed='right'))   203   146     -0.236 -0.37
+6   ('down', Interval(5.0, 1000000000.0, closed='right'))    72    58      0.049  0.08
+7              ('up', Interval(0.0, 0.5, closed='right'))  1836   978     -0.612 -3.40
+8              ('up', Interval(0.5, 0.8, closed='right'))  1300   775     -0.495 -1.98
+9              ('up', Interval(0.8, 1.2, closed='right'))   989   666     -0.263 -0.98
+10             ('up', Interval(1.2, 2.0, closed='right'))   797   542      0.823  0.67
+11             ('up', Interval(2.0, 3.0, closed='right'))   341   265      0.808  1.55
+12             ('up', Interval(3.0, 5.0, closed='right'))   196   157      0.863  1.01
+13    ('up', Interval(5.0, 1000000000.0, closed='right'))   108    94      0.595  0.60
+
+## heavy bars by dir x trend
+                   key    n  days  mean_ex_%     t
+0   ('down', 'choppy')  141   111      0.191  0.33
+1  ('down', 'falling')  199   129      0.585  1.29
+2   ('down', 'rising')  249   171      0.738  1.10
+3  ('down', 'unknown')   59    59      0.831  1.05
+4     ('up', 'choppy')  186   156      0.008  0.01
+5    ('up', 'falling')  207   138      0.113  0.18
+6     ('up', 'rising')  207   156      1.435  1.96
+7    ('up', 'unknown')   45    44      4.156  1.49
+
+## heavy up by agitation
+             key    n  days  mean_ex_%     t
+0  ('agitated',)  169   119      0.398  0.59
+1      ('calm',)  205   152      0.558  1.02
+2   ('unknown',)  271   222      1.207  1.50
+
+## ex by 1-bar ret decile (scaled)
+    key     n  days  mean_ex_%     t
+0  (0,)  1184   475      0.466  1.01
+1  (1,)  1184   664      0.301  1.20
+2  (2,)  1184   735      0.010  0.05
+3  (3,)  1184   752      0.113  0.62
+4  (4,)  1184   778     -0.230 -1.24
+5  (5,)  1184   776     -0.513 -3.01
+6  (6,)  1184   795     -0.167 -0.78
+7  (7,)  1184   764     -0.293 -1.48
+8  (8,)  1184   704      0.433  0.51
+9  (9,)  1184   606     -0.483 -1.22
+
+## ex by 6-day ret quintile x trend
+                             key     n  days  mean_ex_%     t
+0    ('choppy', np.float64(0.0))   682   307      0.021  0.04
+1    ('choppy', np.float64(1.0))   586   422     -0.215 -0.88
+2    ('choppy', np.float64(2.0))   628   475     -0.356 -1.57
+3    ('choppy', np.float64(3.0))   565   408     -0.030 -0.10
+4    ('choppy', np.float64(4.0))   605   374     -0.272 -0.66
+5   ('falling', np.float64(0.0))   624   248     -0.537 -1.31
+6   ('falling', np.float64(1.0))   748   388     -0.079 -0.36
+7   ('falling', np.float64(2.0))   766   426     -0.271 -1.40
+8   ('falling', np.float64(3.0))   762   410      0.390  1.49
+9   ('falling', np.float64(4.0))   499   230      0.204  0.48
+10   ('rising', np.float64(0.0))   878   432     -0.478 -1.13
+11   ('rising', np.float64(1.0))   907   592     -0.531 -2.51
+12   ('rising', np.float64(2.0))   780   559      0.429  0.35
+13   ('rising', np.float64(3.0))   902   624      0.043  0.18
+14   ('rising', np.float64(4.0))  1070   598      0.492  1.34
+15  ('unknown', np.float64(0.0))   164   137      0.130  0.16
+16  ('unknown', np.float64(1.0))   106   105     -0.560 -0.87
+17  ('unknown', np.float64(2.0))   173   169     -1.335 -3.43
+18  ('unknown', np.float64(3.0))   118   117      1.724  2.02
+19  ('unknown', np.float64(4.0))   174   165      0.963  1.09
+
+## ex by hour
+     key      n  days  mean_ex_%     t
+0   (0,)  10458  2065     -0.003 -0.02
+1   (4,)    314   287     -0.695 -2.22
+2   (8,)    236   236     -0.196 -0.65
+3  (12,)    321   261      0.672  1.63
+4  (16,)    328   221     -0.619 -1.20
+5  (20,)    183   180     -0.823 -1.68
+
+## ex by weekday
+    key     n  days  mean_ex_%     t
+0  (0,)  1705   298     -0.105 -0.28
+1  (1,)  1682   296     -0.318 -0.94
+2  (2,)  1701   299     -0.021 -0.06
+3  (3,)  1701   298      0.280  0.42
+4  (4,)  1682   297      0.468  1.47
+5  (5,)  1681   297     -0.206 -0.80
+6  (6,)  1688   298     -0.354 -1.22
+
+## heavy up by year
+       key    n  days  mean_ex_%     t
+0  (2016,)   38    33      0.424  0.71
+1  (2017,)   46    41      6.584  2.24
+2  (2018,)   86    59     -0.166 -0.13
+3  (2019,)  117    69     -0.702 -0.98
+4  (2020,)  161   102      1.751  2.23
+5  (2021,)  197   113      0.023  0.03
+
+## book vs coin daily by prev regime (bps)
+        rt        ra     n   book   coin
+0   choppy  agitated   740   6.01  40.82
+1   choppy      calm  1296   1.33  -0.61
+2   choppy   unknown  1228   6.78  32.10
+3  falling  agitated   715   1.77  50.41
+4  falling      calm  1726   6.59   8.58
+5  falling   unknown  1151   8.97  35.23
+6   rising  agitated  2148   6.84  44.05
+7   rising      calm  1096  13.05  -4.84
+8   rising   unknown  1549  25.41  79.40
+9  unknown   unknown   792  21.49  72.24

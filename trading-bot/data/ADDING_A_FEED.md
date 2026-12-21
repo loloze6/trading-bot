@@ -79,11 +79,20 @@ data_manager.register_feed(
 )
 ```
 
+The two declarations together say when a row is published: **its stamp + its window + its delay**. One
+rule then reads every feed on any bar (D6, the operator, 2026-12-20; `strategy_designer_v2/steps_cards/common/
+extra_series.md` 4b):
+- a window shorter than the bar, or equal to it: the bar sums or takes its rows (`agg`), as before;
+- a window longer than the bar (a day's volume on hourly bars, a week's on daily bars): each row is read from the
+  first bar that closes at or after its publication, and kept until the next row (a count, `fill` 'none': at most
+  one window; a level, `fill` 'carry_forward': until a new row). `DataManager._feed_on_grid`, the same in a backtest
+  and live.
+
 The guard TRUSTS this declaration — it does not re-derive it from how the
 value was actually computed. Declare the TRUE window (when is this value
 actually finalized, relative to its own `timestamp`?), not the smallest one
-that happens to pass. Understating it defeats the guard; overstating it just
-means your feed gets rejected on bar grids too fine for it.
+that happens to pass. Understating it defeats the guard; overstating it reads
+your feed later than it could be.
 
 If you add the feed to `feed_registry.py`'s `FEED_REGISTRY` /
 `RESERVED_FEED_REGISTRY`, add the matching entry to `FEED_WINDOW_SECONDS` in

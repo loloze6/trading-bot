@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (choppy agitated, forecast > 0)",
+    "value": 0.0003548591541786998,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.259098153806481
+    },
+    "threshold": "confirm: slope t >= 2 with mean excess > 0; reject: slope t <= -2; at least 100 cases on 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return > 0",
+    "value": 0.003180648742043399,
+    "passed": true
+  },
+  "counts": {
+    "down-day cases in the regime": 936,
+    "distinct days": 625
+  },
+  "decided_by": "A slope t between -2 and 2 is inconclusive.",
+  "reading": "Situation = raw scaled_fall above 0 (the close below the previous close where the raw value is not recorded), expected side long; cases are choppy-agitated bars with forecast > 0 and a next close in the same window, every bar counted (1-bar horizon); slope by OLS with intercept of excess return on the forecast, its t from standard errors clustered by UTC calendar day (CR1 correction); 'down-day cases' = these cases.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 943,
+    "in_regime": 943,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.259 (not below 1), 936 cases (30 needed)",
+    "t_in_idea_direction": 1.259098153806481,
+    "cases": 936
+  }
+}

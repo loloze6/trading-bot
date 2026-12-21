@@ -1,0 +1,106 @@
+## 10d excess by regime (grid)
+                      n      mean         t
+reg                                        
+choppy agitated    47.0  0.036425  1.155135
+choppy calm        77.0 -0.028618 -2.028650
+choppy unknown     25.0  0.030776  0.748053
+falling agitated   38.0  0.026570  1.077758
+falling calm      117.0 -0.018312 -1.489978
+falling unknown    16.0 -0.027580 -1.791283
+rising agitated   119.0  0.024143  0.889896
+rising calm        65.0 -0.031867 -1.452456
+rising unknown     51.0  0.009699  0.285337
+
+## after z<=-2 fall day: 10d excess by regime
+                     n      mean         t
+reg                                       
+choppy agitated    9.0  0.005877  0.126899
+choppy calm       13.0 -0.035422 -1.489927
+choppy unknown     7.0 -0.119218 -1.759487
+falling agitated   1.0       NaN       NaN
+falling calm      27.0 -0.043330 -1.620877
+falling unknown    5.0  0.001882  0.110158
+rising agitated   12.0  0.087160  1.755706
+rising calm       12.0 -0.032077 -0.919279
+rising unknown     9.0  0.049188  1.847302
+
+## after z>=2 up day: 10d excess by regime
+                     n      mean         t
+reg                                       
+choppy agitated   11.0  0.026192  0.909288
+choppy calm       13.0 -0.020030 -0.428897
+choppy unknown     6.0  0.067954  1.126265
+falling agitated  11.0  0.061814  1.582635
+falling calm      25.0 -0.037653 -1.708508
+falling unknown    2.0       NaN       NaN
+rising agitated   28.0  0.109321  1.634712
+rising calm       13.0  0.017866  0.223584
+rising unknown    11.0  0.178044  1.005429
+
+## 2d after fall, by recovered share (all regimes)
+         n      mean         t
+recq                          
+<0    35.0 -0.069094 -3.172284
+0-.5  33.0 -0.007226 -0.370052
+.5-1  16.0  0.017205  0.846498
+>1     9.0  0.074906  0.917283
+
+## 2d after fall, by share, rising agitated only
+        n      mean         t
+recq                         
+<0    2.0       NaN       NaN
+0-.5  4.0  0.113445  1.392113
+.5-1  2.0       NaN       NaN
+>1    4.0  0.132576  0.713811
+
+## corr rec vs x10 by trend
+            n  spearman
+trend                  
+choppy   27.0  0.278999
+falling  35.0  0.511765
+rising   31.0 -0.090726
+
+## grid: past 20d quintile -> 10d excess
+      n      mean         t
+q                          
+0  94.0 -0.022587 -1.282181
+1  91.0 -0.031270 -2.250965
+2  92.0 -0.004035 -0.232681
+3  91.0  0.026888  1.035614
+4  93.0  0.065884  2.542666
+
+## grid: past20 quintile x trend mean x10
+q               0         1         2         3         4
+trend                                                    
+choppy  -0.008599 -0.072701  0.029850  0.058820  0.028911
+falling  0.005313 -0.036629 -0.012114 -0.034728  0.039830
+rising  -0.081784 -0.003113 -0.015653  0.049552  0.089046
+
+## daily return by weekday
+        n      mean         t
+wd                           
+0   814.0  0.001294  0.562576
+1   809.0  0.000598  0.297338
+2   807.0  0.004823  1.911927
+3   819.0 -0.001118 -0.463323
+4   811.0  0.004342  2.229486
+5   808.0  0.008588  4.436761
+6   811.0  0.001542  0.959798
+
+## grid: 20d vol quartile -> 10d excess
+          n      mean         t
+volq                           
+0.0   120.0  0.014361  1.002940
+1.0   111.0  0.011940  0.671965
+2.0   116.0 -0.006702 -0.361565
+3.0   114.0  0.008445  0.355645
+
+## coin windows/rows
+coin
+ADAUSD      610
+ALGOUSD     122
+DOGEUSD     245
+LTCUSD     2190
+TRXUSD      122
+XMRUSD     1341
+XRPUSD     1096

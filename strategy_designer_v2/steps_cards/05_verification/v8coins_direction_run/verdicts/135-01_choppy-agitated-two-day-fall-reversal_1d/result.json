@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 10-day return (over holding)",
+    "value": 0.04272664251065833,
+    "statistic": {
+      "name": "t of the weighted mean, cases of a day summed",
+      "value": 1.4468002183811537
+    },
+    "threshold": "confirm: t >= 2 with slope > 0; reject: t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of excess 10-day return on forecast > 0",
+    "value": 0.005967574698664097,
+    "passed": true
+  },
+  "counts": {
+    "cases": 64,
+    "distinct days": 49
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Cases are grid bars (positions 0,10,20,... of each window) with forecast > 0 and a close 10 bars later in the same window; holding is the coin's mean 10-day return on the same grid over all its windows; the t uses per-day sums of forecast-weighted deviations from the weighted mean (clustered by day); the plan's 'fewer than 30 cases or 20 days' minimums give 'not observable'.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 857,
+    "in_regime": 857,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.447 (not below 1), 64 cases (30 needed)",
+    "t_in_idea_direction": 1.4468002183811537,
+    "cases": 64
+  }
+}

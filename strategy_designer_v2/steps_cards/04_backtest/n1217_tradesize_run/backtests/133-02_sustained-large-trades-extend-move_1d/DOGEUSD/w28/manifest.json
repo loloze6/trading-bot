@@ -1,0 +1,113 @@
+{
+  "run_id": "20261217T072413Z_f9554f4c",
+  "created_utc": "2026-12-17T07:24:17.609518+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [],
+      "rules": [],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "unknown": {
+          "components": [
+            {
+              "id": "large_trade_run",
+              "class": "strategies.strategy_components.MoveSignedTradeSizeRunExcessComponent",
+              "params": {
+                "period": 30,
+                "min_run": 3,
+                "max_bars": 60,
+                "return_period": 3
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 89,
+                    "min_periods": 22
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "trending": null,
+        "mean_reversion": null,
+        "chop": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 5
+    },
+    "aux_feeds": [
+      "trade_count"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "f9554f4c09e4294a20fe84cf9a6565df04543806683fc8e8734fee2bf7f09ba6",
+  "data": {
+    "symbols": [
+      "DOGEUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2024-07-07 00:00:00",
+    "end": "2025-04-30 00:00:00",
+    "bar_count": 298,
+    "data_sha256": "00e03d1d1eba4422be0ce766a0642562687a24085c80f48ecd4d401be77e1f79"
+  },
+  "git_sha": "f1c221a786a9689a9aaf5f14870617f5476c2598",
+  "engine": {
+    "lookback": 90,
+    "warmup": 90
+  },
+  "feeds": {
+    "registered": [
+      "trade_count"
+    ],
+    "dropped": [],
+    "required": [
+      "trade_count"
+    ]
+  }
+}

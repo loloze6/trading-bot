@@ -1,0 +1,31 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 0.9996272630457934,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 3-bar excess fall on |forecast| (post_pipeline_value of sweep_volume)",
+    "value": -0.0001654762193517049,
+    "statistic": {
+      "name": "day-clustered OLS slope t",
+      "value": -2.5656402999656103
+    },
+    "threshold": "confirm: slope t >= 2 with mean excess fall > 0; reject: slope t <= -2; otherwise inconclusive; needs >= 300 independent cases on >= 100 distinct days"
+  },
+  "supporting_check": {
+    "name": "mean excess fall over all cases > 0",
+    "value": -0.00037076523536571136,
+    "passed": false
+  },
+  "counts": {
+    "independent cases": 13342,
+    "distinct days": 3177
+  },
+  "decided_by": "The slope's t is -2 or less: heavier-volume sweeps are followed by smaller falls (reject rule). No effect (common/verdicts.md): the plan's reject rule is met.",
+  "reading": "Situation recomputed per window from prices (high above the prior 6-bar high, close below it), bars without 6 prior bars in their window left out of the check; a case is a bar with regime 'mean_reversion' and forecast < 0, skipped if it lies 3 bars or fewer after the previous kept case of the same coin in the same window and kept only if close[t+3] is in that window; the coin's normal drift is the mean 3-bar return on the non-overlapping grid (positions 0, 3, 6, ...) of all its windows; |forecast| is |post_pipeline_value| (|forecast| where it is missing); the slope's t uses a day-clustered (UTC date) standard error with a G/(G-1) correction; the plan's 'fewer is inconclusive' minimum is reported as 'not observable' as the workflow requires.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "the plan's reject rule is met"
+  }
+}

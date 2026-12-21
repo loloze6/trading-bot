@@ -87,6 +87,10 @@ An idea's latest record counts once.
 | 110-03.e2.e1_calm-rise-nearness-to-high_1d | paying | loop20261206_r02_run | 1d | 12 | 501f25a25 | 2026-12-07T03:52:55 |
 | 103-03.b1.e2.e1.e1_stretch-age-ten-day-rebound_1d | paying | loop20261206_r04_run | 1d | 12 | e7eabad85 | 2026-12-07T05:10:32 |
 | 016-03_up-jump-price-reversal.g1_late-evening-utc-rebound.d2_volatile-evening-fall-rebound.b1_volatile-evening-fall-more-coins_1h | confirmed | more_coins_1h_run | 1h | 19 | 42ce8a105 | 2026-11-20T18:07:38 |
+| 133-02.g2.d1_crowd-up-burst-keeps-rising_1d | paying | n1217_tradesize_run | 1d | 12 | 7879bdf1e | 2026-12-17T07:48:26 |
+| 133-02.g2.d2_crowd-up-burst-in-uptrend_1d | paying | n1217_tradesize_run | 1d | 12 | 8a7549b23 | 2026-12-17T08:25:45 |
+| 133-02.g2.g1_rising-crowd-burst-rise-continues_1d | paying | n1217_tradesize_run | 1d | 12 | 23ff8df8e | 2026-12-17T09:05:45 |
+| 133-02.g2_crowd-burst-move-continues_1d | confirmed | n1217_tradesize_run | 1d | 12 | 1346f69b4 | 2026-12-17T07:35:16 |
 | 092-01.e1.e1.e1_long-run-pause-continues_4h | paying | night11_riserun_run | 4h | 9 | 41c79f7ea | 2026-11-29T03:19:32 |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | paying | night11_riserun_run | 4h | 9 | 67b76b9d7 | 2026-11-29T04:10:56 |
 | 064-01.g2.c2.b2_volume-growth-fades-over-40-days_1d | confirmed | night20261203_r01_run | 1d | 12 | ffe72817a | 2026-12-03T01:28:08 |
@@ -467,6 +471,15 @@ An idea's latest record counts once.
 | 016-05_up-even-volume-continuation.g1_evening-utc-hour-drift.d2_four-hour-volatile-evening-rise_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:46:19 |
 | 017-05_settlement-move-reverses-after.d1_volatile-settlement-move-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T00:56:38 |
 | 017-05_settlement-move-reverses-after.d2_volatile-two-hour-overreaction-reverses_1h | confirmed | step7ab_bp_run | 1h | 6 | 54bb0652c | 2026-11-21T01:06:34 |
+| 134-01.g1.b1.g1.d1.d1.b1_sharper-fall-more-coins_1d | confirmed | v8coins_direction_run | 1d | 12 | cd4059732 | 2026-12-17T07:46:09 |
+| 134-01.g1.b1.g1.d1_calm-slide-falls-twenty-days_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:40:07 |
+| 134-01.g1.b1.g1_falling-calm-weak-rebound-slide_1d | confirmed | v8coins_direction_run | 1d | 12 | 9826efad6 | 2026-12-17T02:25:40 |
+| 134-01.g1.g1.g1.b1.b1.d1.d1_unrecovered-fall-graded-by-slip_1d | confirmed | v8coins_direction_run | 1d | 12 | be5df3726 | 2026-12-18T01:12:22 |
+| 134-01.g1.g1.g1.b1.b1.d1_sharpest-unrecovered-fall-continues_1d | confirmed | v8coins_direction_run | 1d | 12 | 209b29da4 | 2026-12-18T00:01:41 |
+| 134-01.g1.g1.g1.b1.b1_falling-calm-slide-continues_1d | confirmed | v8coins_direction_run | 1d | 12 | 209b29da4 | 2026-12-17T23:50:25 |
+| 134-01.g1.g1.g1.b1.b2_falling-calm-slide-twenty-days_1d | confirmed | v8coins_direction_run | 1d | 12 | be5df3726 | 2026-12-18T01:57:59 |
+| 135-02.b1_two-day-rise-reversal-more-coins_1d | confirmed | v8coins_direction_run | 1d | 12 | 356f9b0ed | 2026-12-17T03:50:14 |
+| 135-02.b2_choppy-agitated-two-day-reversal_1d | confirmed | v8coins_direction_run | 1d | 12 | 5f09e7ea1 | 2026-12-17T07:34:01 |
 | 002-03_price-cross-above-long-sma.b1_distance-above-200-day-more-coins_1d | confirmed | validation_run | 1d | 15 | 0e3ee75cd | 2026-11-15T14:20:04 |
 | 002-03_price-cross-above-long-sma.g1_calm-regime-daily-move-continuation_1d | confirmed | validation_run | 1d | 6 | 346a5cef9 | 2026-11-15T17:01:58 |
 | 003-01_thin-volume-rise-reverses.g1_sharp-rises-carry-on_1d | confirmed | volume_run | 1d | 6 | a999f385f | 2026-11-18T01:56:47 |

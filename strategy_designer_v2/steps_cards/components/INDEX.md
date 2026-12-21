@@ -340,6 +340,8 @@ night20261210_c3_run | 122-01_floor-break-after-long-quiet_1d | QuietSinceLowBre
 night20261210_c3_run | 122-03_floor-break-after-many-tests_1d | FloorTouchCountComponent | built: FloorTouchCountComponent {"band": 1.0, "gate": "none", "period": 20}
 night20261210_c3_run | 126-02_calm-uptrend-quiet-run-fade_1d | LowVolumeStreakLength | built: VolumeBelowAverageStreakComponent {"exclude_current": 0, "max_bars": 60, "period": 20}
 live_20261214_h016_run | 039-02.d3.b1.b1_wide-day-high-close-next-day-giveback_1d | CloseOffMidRangePercentComponent | built: CloseFromMidRangeInMeanRangesComponent {"base": "percent"}
+v8coins_direction_run | 134-01.g1.b1.g1.d1.d1.b1.d1_sharp-fall-shallow-slide_1d | LaggedFallToSlideRatio | built: LaggedFallToSlideRatioComponent {"lag": 2, "vol_period": 20}
+v8coins_direction_run | 134-01.g1.b1.g1.d1.d2.b1_fresh-slide-all-coins_1d | SlideAfterSharpFallDiscountedByPriorFallComponent | built: SlideAfterSharpFallDiscountedByPriorFallComponent {"k": 2.0, "lag": 2, "prior_period": 60, "vol_period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | MarketMoveComponent | built: MarketMoveComponent {"period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
 night20261217_market_layer | the market layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
@@ -347,3 +349,24 @@ n1218_together_run | 133-01_broad-fall-coin-rebounds_1d | OtherCoinsFallShareCom
 n1218_together_run | 133-02_broad-rise-coin-pulls-back_1d | coins rising over period | built: OtherCoinsFallShareComponent {"coins": "all", "form": "centred", "side": "up"}
 n1218_together_run | 133-04_lone-fall-continues_1d | OtherCoinsFallShareComponent | exists: OtherCoinsFallShareComponent {"coins": "others", "form": "share", "period": 3, "side": "down"}
 n1218_together_run | 133-03.c1_broad-rise-fades-in-chop_1d | CoinsRisingShareOverPeriodComponent | built: OtherCoinsFallShareComponent {"coins": "others", "form": "net", "period": 3, "side": "up"}
+night20261217_data_map | the funding series made usable (no plan: built with stage D) | FundingRateComponent (a window) | built: FundingRateComponent {"period": 7}
+night20261217_data_map | buying against selling volume made usable (no plan: built with series 2) | TakerBuyShareComponent | built: TakerBuyShareComponent {"period": 7}
+night20261217_data_map | the venue's own buying against selling made readable (no plan: the flow theme pointed at the venue, 03:50) | PerpBuyShareComponent | built: PerpBuyShareComponent {"period": 7}
+night20261217_data_map | the venue perpetual's liquidations made usable (no plan: built with series 3) | LiquidationShareComponent | built: LiquidationShareComponent {"period": 3}
+night20261217_data_map | the venue perpetual's open interest made usable (no plan: built with series 3) | OpenInterestChangeComponent | built: OpenInterestChangeComponent {"period": 7}
+night20261217_data_map | US equities made usable (no plan: built with the macro series) | EquityMarketMoveComponent | built: EquityMarketMoveComponent {"period": 20}
+night20261217_data_map | crypto's own implied volatility made usable (no plan: built with the DVOL series) | DvolLevelComponent | built: DvolLevelComponent {"period": 5}
+night20261217_data_map | US equities' fear made usable (no plan: built with the macro series) | VixLevelComponent | built: VixLevelComponent {"period": 5}
+night20261217_data_map | the trade count made readable (the designer's lead from session 5; no plan) | AverageTradeSizeComponent | built: AverageTradeSizeComponent {"period": 3, "base_period": 30}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | MarketMoveComponent | built: MarketMoveComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinAgainstMarketComponent | built: CoinAgainstMarketComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinRankAmongCoinsComponent | built: CoinRankAmongCoinsComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinsMovingTogetherComponent | built: CoinsMovingTogetherComponent {"period": 20}
+night20261218_market_raw | the raw layer (no plan: built with the layer) | CoinBehindLeadersComponent | built: CoinBehindLeadersComponent {"period": 20}
+night20261218_data_on_market_raw | the price of leverage made readable (no plan: built with its feed, the merge of 2026-12-18) | LendingRateLevelComponent | built: LendingRateLevelComponent {"period": 5}
+night20261218_data_on_market_raw | US yields made readable (no plan: built with their feeds, the merge of 2026-12-18) | YieldChangeComponent | built: YieldChangeComponent {"period": 20, "maturity": "2y"}
+n1217_tradesize_run | 133-02_sustained-large-trades-extend-move_1d | SignedLargeTradeRunStrength | built: MoveSignedTradeSizeRunExcessComponent {"max_bars": 60, "min_run": 3, "period": 30, "return_period": 3}
+n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | TradeCountRatioComponent | built: TradeCountRatioComponent {"period": 30}
+n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | CrowdBurstReversalComponent | built: SmallTradeBurstScaledReversalComponent {"count_period": 30, "size_period": 30, "vol_period": 30}
+n1217_model_run | 133-03_negative-autocorrelation-reversal_1d | AutocorrelationWeightedReversal | built: AutocorrelationWeightedScaledReversalComponent {"period": 60}
+n1217_fast4h_run | 137-01_deep-heavy-breakout-joint-continuation_4h | HeavyBreakoutDepthComponent | built: BreakoutInMeanRangesVolumeRatioComponent {"base_period": 30, "period": 6, "volume_period": 30}

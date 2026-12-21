@@ -64,7 +64,29 @@ bar, that a config can use as a forecast source or in a regime rule.** Five rule
   finding on step 3, which should have found it: recorded in the line; fixed in step 3 if it repeats.
 - **cannot build:** the measure needs data not in the coin's own bars or feeds, or the model does not know how, or its
   code still fails the checks after three attempts. Nothing is added; the idea stays blocked. Its index line holds the
-  reason, so the wish is not asked again on every call (the operator decides what to do with it).
+  reason, so the wish is not asked again on every call; **a limit of the data is asked again once what the data gives a
+  component changes** (below); any other reason: the operator decides what to do with it.
+
+## A limit of the data (session E, 2026-12-18; the gap found by the funding run, 2026-12-17)
+**A "cannot build" is a limit of the data when the rows a component is given do not hold what the measure needs**
+(`../common/data_available.md`, "What the data gives a component"); otherwise it is a limit of the method (the model
+does not know how, or no answer passed the checks). **The one rule: a limit of the data is asked again, once, when what
+the data gives a component has changed since the answer.**
+- The model says which (its answer's `limit: data | method`; a missing line reads as method, not refused). Code writes,
+  on a limit of the data, the version of what the data gives (`lib.data_version`) at the end of the index line:
+  `cannot build: <reason> [a limit of the data; data version <12 hex>]`. A failed build is a limit of the method.
+- `wishes.open_wishes`: a wish is open when it has no line, **or its last line is a limit of the data at another
+  version than today's**. The next call answers it again: a new line (the last line wins), so one call per change.
+- **Why:** on 2026-12-17 the funding run's 5 wishes were answered "cannot build" because a daily bar held only the
+  day's last hourly funding rate; the bot's data code was fixed the same morning (`93fdec8ce4a`), and the card gave no
+  way back: the designer removed the 5 lines by hand (`67ebb8b8664`) to have them asked again; all 5 then existed.
+- **Options weighed:** (A, kept) the code's version and the model's word; (B) every "cannot build" asked again on every
+  data change: no model word, but calls for method limits a data change cannot help; (C) the information set
+  (`data_available.md`, topic 61) as the version: it did not change on 2026-12-17 (the column was there, its value per
+  bar changed), so it misses the case that showed the gap; (D) by hand, as today: the operator's or a session's act each
+  time.
+- **Cost:** a change to the data code that gives a component nothing new asks those wishes once more for nothing.
+- **Before 2026-12-18:** the index's lines carry no version; they are not asked again by this rule (unchanged).
 
 A measure that combines components in a way the config cannot (the config averages components, it does not multiply
 them) is a measure like any other: built as one component.
@@ -103,7 +125,8 @@ VENV_PYTHON components/helper/build_component.py --runs NAME_run [NAME_run ...] 
 - `--runs`: the runs whose open wishes are answered (`loop` passes the run in progress).
 - `--python`: the venv that runs the checks.
 - `--list`: prints the open wishes of those runs (run, plan id, wish name), with no model call and nothing built.
-Called again, it answers only the wishes still open: a wish with a line in the index is not asked twice.
+Called again, it answers only the wishes still open: a wish with a line in the index is not asked twice, unless its
+line is a limit of the data and what the data gives a component has changed since ("A limit of the data").
 
 ## Unblocking
 **An idea refused as missing-components is unblocked when every wish of its refusal is answered built or exists, and

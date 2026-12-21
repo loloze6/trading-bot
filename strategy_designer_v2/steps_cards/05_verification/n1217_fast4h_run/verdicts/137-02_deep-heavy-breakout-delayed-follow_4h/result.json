@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9998434401419476,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 3-bar return of the bets",
+    "value": 0.001727213407419247,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 2.289898799936245
+    },
+    "threshold": "confirm: > 0 with t >= 2 (and top-minus-bottom third > 0); reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess 3-bar return (ranked by forecast)",
+    "value": 0.0027239894817854098,
+    "passed": true
+  },
+  "counts": {
+    "separate days with cases": 2847,
+    "cases": 12609
+  },
+  "decided_by": "The forecast-weighted mean excess 3-bar return is positive with t >= 2 and the top-third minus bottom-third difference is above 0.",
+  "reading": "Cases are the first bet (long forecast rising >= 2 points from its lowest level since the last bet, from 0 after a flat) in each 3-bar grid cell from each window's first row; the coin mean is over the non-overlapping 3-bar grid of all its windows; t is the day-clustered t of the forecast-weighted mean (weighted deviations summed per UTC day); the thirds are n//3 cases by forecast, compared on unweighted means; fewer than 100 days gives 'not observable'.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.000429 on the check half (2022 onward) against +0.001727 on every window",
+    "main": 0.00042904754508040475,
+    "statistic": 0.5270306480451924,
+    "counts": {
+      "separate days with cases": 1403,
+      "cases": 7721
+    }
+  }
+}

@@ -216,6 +216,10 @@ class AdvancedStrategy(MainStrategy):
         regime, debug_regime = self._classify_once()
 
         forecast, debug_components = self.strategy_engine.forecast(regime)
+        if debug_regime.get("no_value"):
+            # topic 77: the regime detector lacked a value (a transform short of its history, a component with no
+            # value): no decision on this bar, held and counted by the bot (metrics.json "nan_forecast")
+            forecast = float("nan")
         forecast_delta = forecast - self.last_forecast
         self.last_forecast = forecast
 

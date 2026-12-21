@@ -37,7 +37,7 @@ OUTSIDE_FROM = pd.Timestamp("2022-01-01")
 def coins_read():
     """The coins the layer may read: the common records' coins, never the final ones."""
     import coins as coin_rules
-    return sorted(set(coin_rules.portfolio_group()) - set(coin_rules.FINAL))
+    return sorted(set(coin_rules.common_record_coins()) - set(coin_rules.FINAL))
 
 
 def market(coins):
@@ -74,12 +74,22 @@ def window_falls(need):
     return days
 
 
+def portfolio_file(portfolio):
+    """The need's portfolio file: as written when it exists, else read from the cards' folder or the repository's
+    root (a need written on another machine stores a relative path). A file that is nowhere is an error: the judge
+    never reads another portfolio's falls in its place."""
+    for f in (Path(portfolio), STEPS / portfolio, STEPS.parents[1] / portfolio):
+        if f.exists():
+            return str(f.resolve())   # always the full path, wherever the caller runs from
+    raise FileNotFoundError(f"the need's portfolio file is not found: {portfolio}")
+
+
 def outside_falls(portfolio=None):
     """The portfolio's five deepest falls from 2022 on, on its common records (the sizing's series)."""
     import portfolio_book as pb
     import sizing as sz
     import compare
-    B = pb.Book(538.0, portfolio if portfolio and Path(portfolio).exists() else pb.LIVE)
+    B = pb.Book(538.0, portfolio_file(portfolio) if portfolio else pb.LIVE)
     R, P, w = B.common_records()
     f = sz.factors(R, P, w, [c + "USD" for c in B.coins])
     ret = sz.combined(R, w)

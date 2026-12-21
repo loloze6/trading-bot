@@ -39,6 +39,10 @@ _LAST_SIZE = 4
 class OtherCoinsFetcher(BaseFetcher):
     """The other coins' bars for one traded symbol, on the run's bar (see the module's docstring)."""
 
+    #: Computed from the coins' bar files on this machine (base_fetcher.py, `outside_source`; declared in the merge
+    #: of 2026-12-18 with the data map's line, which reads a feed fetched from outside from its stored file only).
+    outside_source = False
+
     def __init__(self, start_date, end_date, symbols, exchange: str, bar_seconds=None, coin_list=None,
                  localStorage: bool = False, data_dir: str = "data", rows_of=None, file_bar_seconds=None):
         """`coin_list`: the run's list of coins (symbols, e.g. 'BTCUSD'), required. `file_bar_seconds`: the bar of the

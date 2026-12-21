@@ -1,0 +1,104 @@
+{
+ "portfolio_coins": {
+  "this version": {
+   "days": 3864,
+   "sharpe": 2.51,
+   "yearly": 0.0704,
+   "worst_fall": 0.0217,
+   "calmar": 3.24,
+   "at_worst_fall_20pct": {
+    "scale": 10.003,
+    "yearly": 0.9108
+   },
+   "overlap_share": 0.0,
+   "coins": [
+    "AAVEUSD",
+    "ADAUSD",
+    "ALGOUSD",
+    "ATOMUSD",
+    "AVAXUSD",
+    "BCHUSD",
+    "BTCUSD",
+    "CRVUSD",
+    "DOGEUSD",
+    "DOTUSD",
+    "ETHUSD",
+    "FILUSD",
+    "GRTUSD",
+    "INJUSD",
+    "LDOUSD",
+    "LTCUSD",
+    "NEARUSD",
+    "ONDOUSD",
+    "PEPEUSD",
+    "SUIUSD",
+    "TAOUSD",
+    "TRXUSD",
+    "XMRUSD",
+    "XRPUSD",
+    "ZECUSD"
+   ],
+   "years": "2016-2026"
+  },
+  "holding the same coins, equal weight, the same days": {
+   "days": 3864,
+   "sharpe": 1.064,
+   "yearly": 0.7092,
+   "worst_fall": 0.9173,
+   "calmar": 0.773,
+   "read_from": "the coins' daily data files, on the version's coin-days",
+   "coin_days": 56265,
+   "coin_days_without_a_close_to_close": 9
+  }
+ },
+ "ready_rule": "ready when this version's Sharpe after costs is above holding the same coins, equal weight, the same days (common/data_use.md, step 11)",
+ "ready": true,
+ "figures": {
+  "in_sample": {
+   "yearly_at_a_20pct_worst_fall": 0.9108,
+   "sharpe": 2.51,
+   "read_from": "measures.json (as built)",
+   "what": "the version's books and weights, on every window of its records: its admission read step 6 on the years judged"
+  },
+  "honest": {
+   "rule": "distinct_bets",
+   "2018-2026": {
+    "yearly_at_one_scale": 0.6764,
+    "worst_fall_at_one_scale": 0.2,
+    "sharpe": 2.113,
+    "at_20pct_own_scale": 0.6764,
+    "days": 2898
+   },
+   "2018-21": {
+    "yearly_at_one_scale": 1.2679,
+    "worst_fall_at_one_scale": 0.1893,
+    "sharpe": 2.862,
+    "at_20pct_own_scale": 1.3773,
+    "days": 1208
+   },
+   "2022-25": {
+    "yearly_at_one_scale": 0.4011,
+    "worst_fall_at_one_scale": 0.2,
+    "sharpe": 1.571,
+    "at_20pct_own_scale": 0.4011,
+    "days": 1449
+   },
+   "2026": {
+    "yearly_at_one_scale": 0.0838,
+    "worst_fall_at_one_scale": 0.1111,
+    "sharpe": 0.527,
+    "at_20pct_own_scale": 0.1304,
+    "days": 241
+   },
+   "universe": 227,
+   "made_before": "2026-12-21T00:24:10Z",
+   "what": "the judge (orchestration/portfolio_rule_judge): the version's rules rebuilt at each window's end on what was known then (step 6 read only on the past), run on the next window, 2018-2026 at one scale"
+  },
+  "uncorrected": [
+   "step 5's verdict on the common record (all 32 windows)",
+   "step 5's verdict on the research record (which books exist)",
+   "the ideas (step 7 explored 2018-2021)",
+   "the rules' own design (chosen after reading these years)"
+  ]
+ }
+}

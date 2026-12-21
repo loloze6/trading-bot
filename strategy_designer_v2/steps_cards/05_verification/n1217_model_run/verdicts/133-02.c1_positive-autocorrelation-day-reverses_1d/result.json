@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "position x (next-day return - coin mean daily return), in-regime bars with nonzero position",
+    "value": -4.846539871265955e-05,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.0873411701648226
+    },
+    "threshold": "confirm t >= 2 with supporting difference > 0; reject t <= -2; needs >= 300 cases over >= 100 days"
+  },
+  "supporting_check": {
+    "name": "signed excess next-day return, top third minus bottom third of |forecast|",
+    "value": 0.0018921692178617295,
+    "passed": true
+  },
+  "counts": {
+    "in-regime cases": 10825,
+    "distinct days": 2938
+  },
+  "decided_by": "The main measure has -2 < t < 2 (inconclusive rule). No effect (common/verdicts.md): t in the idea's direction -0.087 (below 1), 10825 cases (30 needed).",
+  "reading": "The situation is the 60-pair lag-one autocorrelation of daily close returns recomputed inside each window from the bar's past closes (bars without 61 past returns in the window are judged on the side only), the side is opposite the sign of the fade component's raw value; in-regime means the record's `regime` column is mean_reversion, a case is such a bar with a nonzero postRebalance_current_allocation and a next close in the window, the value is the mean per case with t on per-day sums, and the thirds of |forecast| are the bottom and top n//3 cases pooled over all coins ranked by |forecast|.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.087 (below 1), 10825 cases (30 needed)",
+    "t_in_idea_direction": -0.0873411701648226,
+    "cases": 10825
+  }
+}

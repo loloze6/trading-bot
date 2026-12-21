@@ -1,0 +1,43 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 10-bar excess return on |forecast|, on grid bars with forecast < 0",
+    "value": -0.004693170853355703,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": -2.50135109934426
+    },
+    "threshold": "confirm: slope t <= -2 with mean excess < 0 on >= 30 cases; reject: slope t >= +2"
+  },
+  "supporting_check": {
+    "name": "mean excess 10-bar return below 0",
+    "value": -0.025173774447235713,
+    "passed": true
+  },
+  "counts": {
+    "independent cases": 93
+  },
+  "decided_by": "The slope's t (-2.50) is -2 or less and the mean excess return is below 0, on 93 cases.",
+  "reading": "Cases are the grid bars (positions 0, 10, 20, ... of each window) with forecast < 0 and a 10-bar forward return inside the window; holding is the coin's mean 10-bar return over the same grid of all its windows; the regime filter is left to the forecast, which is already 0 outside choppy agitated bars; the situation check treats a positive raw component (or, where unrecorded, a positive two-day return) as the two-day rise, expected short.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 826,
+    "in_regime": 826,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (65 cases, None days)",
+    "main": -0.0016315426105031302,
+    "statistic": -0.7777431490450274,
+    "counts": {
+      "independent cases": 65
+    }
+  }
+}

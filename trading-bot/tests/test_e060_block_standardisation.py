@@ -104,7 +104,7 @@ def test_transform_ops_registry_is_unchanged():
         "vol_target",  # added after E-060 by the vol_target PR (tests/test_vol_target_transform.py)
         "standardise",  # added after E-060 by the standardise PR (tests/test_standardise_op.py)
         "signed_power"])  # added after E-060 by the signed_power PR (tests/test_signed_power_op.py)
-    h = pd.Series([1.0, -2.0, 3.0, 0.5, 4.0])
+    h = pd.Series([1.0, -2.0, 3.0, 0.5, 4.0] * 6)   # 30 values: the ops' minimum history (topic 77: fewer, no value)
     assert apply_transform_pipeline(h, [{"op": "ratio_to_mean"}]) == 4.0 / h.abs().mean()
     z = (4.0 - h.mean()) / h.std()
     assert apply_transform_pipeline(h, [{"op": "zscore"}, {"op": "scale", "params": {"factor": 10}}]) \
@@ -158,7 +158,7 @@ def test_engine_without_block_keys_matches_pre_s3a_engine_bar_for_bar(monkeypatc
             # so it can be ready before the old engine, never after; forecasts are compared where both are ready.
             if old.is_ready(regime):
                 assert new.is_ready(regime)
-                assert new.forecast(regime) == old.forecast(regime)
+                assert _nan_same(new.forecast(regime), old.forecast(regime))   # topic 77: no value is NaN
                 both_ready += 1
             n_compared += 1
         assert new.get_required_periods() == old.get_required_periods()
@@ -207,12 +207,18 @@ def _block_cfg(window=100, min_periods=30, w=(1.0, 3.0), y_factor=50, detector1=
     }
 
 
+def _nan_same(a, b):
+    """Equal, a no value (NaN, topic 77) equal to a no value."""
+    return json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str)
+
+
 def _run(cfg, df):
     eng = ConfigDrivenStrategyEngine(cfg)
     out = []
     for i in range(1, len(df) + 1):
         eng.update(df.iloc[:i])
-        out.append((eng.is_ready(MarketRegime.UNKNOWN),) + eng.forecast(MarketRegime.UNKNOWN))
+        r, (f, d) = eng.is_ready(MarketRegime.UNKNOWN), eng.forecast(MarketRegime.UNKNOWN)
+        out.append((r, None if f != f else f, d))   # topic 77: no value (NaN) kept as None, comparable
     return eng, out
 
 
@@ -393,11 +399,12 @@ def test_nan_block_value_fails_loud_and_never_becomes_zero(tmp_path):
     assert strat.component_error_count > 0
 
 
-def test_engine_warmup_emits_zero_until_ready():
+def test_engine_warmup_emits_no_value_until_ready():
+    # topic 77 (the operator, 2026-12-20): not ready is no value (NaN, kept as None by _run), never 0
     df = _ohlcv(200, seed=7)
     _, out = _run(_block_cfg(min_periods=40), df)
     first_ready = next(i for i, (r, _f, _d) in enumerate(out) if r)
-    assert all(f == 0.0 for r, f, _d in out[:first_ready])
+    assert first_ready > 0 and all(f is None for r, f, _d in out[:first_ready])
 
 
 def test_reset_history_clears_block_state():

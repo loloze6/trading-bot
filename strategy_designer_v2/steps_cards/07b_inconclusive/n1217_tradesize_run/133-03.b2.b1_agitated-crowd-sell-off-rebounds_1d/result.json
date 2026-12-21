@@ -1,0 +1,36 @@
+{
+  "line": "7.b",
+  "backtest": "133-03.b2.b1_agitated-crowd-sell-off-rebounds_1d",
+  "step5": "inconclusive",
+  "step6": "not profitable enough",
+  "explorations": 1,
+  "cost": 0.3367173,
+  "findings": {
+    "F1": "The main measure points the predicted way but falls short of the bar: the mean unusual 2-day return after a bet opens is +1.64 % with t 1.70 (183 cases on 116 days), and the idea's size is +1.42 % per case with t 2.34 (363 cases, 239 days), 0.186 of a usual move and 4.2 times the 0.34 % cost of a trade.",
+    "F2": "The test ran on only 5 of its 12 coins (BCH, DOGE, TRX, XRP, ZEC), and DOGE and TRX ran in only 2 and 1 windows; in the explore half that left 61 signals. More coins with daily trade counts are available (BTC, ETH, LTC, XMR, ADA, LINK, UNI, AAVE, AVAX, SOL, INJ, NEAR), so the shortfall is too few cases.",
+    "F3": "In the explore half the rebound is positive everywhere it can be split, with no part where it is absent:",
+    "F4": "At 2 days the grading the supporting check needs does not show:"
+  },
+  "ideas": [
+    {
+      "same-idea-on": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR; bar: 1d; period: folds A, B, C, D",
+      "name": "crowd sell-off more coins",
+      "from": "F1, F2, F3",
+      "refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "idea": "In an agitated market, a coin's one-day fall made on a day when its number of trades jumps above its own 30-day norm while its average trade size falls below its norm is partly given back over the next 2 days; the bigger the jump in trade count above its norm, the larger the rebound.",
+      "consequence": "In agitated markets, a crowd-driven sell-off with a burst of trades is a reason to buy for a two-day rebound, more so the larger the burst; in calm markets it is not.",
+      "data": "instruments: BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR; bar: 1d; period: folds A, B, C, D",
+      "regime": "agitated",
+      "side": "long"
+    }
+  ],
+  "idea_ids": [
+    "133-03.b2.b1.b1_crowd-sell-off-more-coins"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}
