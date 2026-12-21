@@ -144,81 +144,68 @@ day, 2022 40 M, 2025 2 M): not a thin-market effect. **Not spliced.** A finding 
 share belongs to its contract (two contracts of the same venue agree at about 0.1; Binance spot and the venue at
 0.10): a flow finding on one market does not carry to another.
 
-## The list, series by series (2026-12-18; replaces the ranking of 2026-12-17)
-(Session C of the night of 2026-12-18, the operator's plan point c: "list and prioritize each new data individually".
-Each row is one series of the map; its history, quality and live source are then taken one by one in this order
-(point d): results in "Each series taken one by one" below.)
+## The list, by business information (2026-12-20; replaces the list series by series of 2026-12-18)
+(Session D, 2026-12-20, the operator: "wikipedia is not a data but a source, we need to be clear on which business
+information we have for each 'data'". Each row is **one business information** (what the value tells about the market,
+without naming a source), with the sources that give it. Session C's 42 rows of 2026-12-18 are merged where they were
+the same information from different sources, and split where one row mixed two; the column "C's rows" keeps their
+numbers, which the measures below ("Each series taken one by one") still use. Each information gets its own card,
+`data/<name>.md` (`data_card.md`), once the operator has reviewed the first four: **funding, the price of leverage, the
+price of money, public attention** (filled 2026-12-20).)
 
-**The order: one rule, written before ranking** (from the need: a higher yearly return at the accepted worst fall, on
-years not used to choose). Compared in this order, the first difference decides:
-1. **point in time** (yes or unknown before no: a revised history leaks);
-2. **live from a host the bot reaches** (before blocked: a find on a blocked series cannot trade);
-3. **per coin on at least 20 of the 24 live coins** before market-wide (a market-wide value is the same on every coin:
-   a strategy on it makes one bet repeated 24 times; it stays usable as a filter inside a per-coin strategy);
-4. **full choose years**: whole calendar years of 2016-2021 in which the series has values on the median of the 24
-   live coins (a find can be chosen on some years and judged on others; `data_use.md`); for a series of events, the
-   years with an event on that coin (corrected 01:30: a listing announcement is one event a coin, not four years);
-5. **effort**, smaller first: built (a backtest strategy reads it today), S (one fetcher like the night's), M (a few
-   hours), L (a day or more). A tie keeps the brief's order.
+**The order** (session C's rule, unchanged, applied to the informations: the first difference decides): point in time,
+before revised; live from a host the bot reaches, before blocked; per coin on at least 20 of the 24 live coins, before
+market-wide; more full choose years (2016-2021) on the median live coin; smaller effort.
+**Sources from another market** are listed under the information they would stand in for, with their measure: a source
+of another venue carries only when a trader earns if the two disagree (price, funding, basis); it does not when it
+counts one venue's own crowd (who buys, who holds, open interest): measured on 8 pairs (`runs/NIGHT_20261218_DATA_SOURCES_RUN.md`).
 
-| # | Series | Kinds of idea it opens | Full choose years (median live coin) | Coins | Live: source, step | Point in time | Effort | State |
-|---|---|---|---|---|---|---|---|---|
-| **1** | **Funding rate** (Kraken's own; Binance's stand-in before 2025-12-10) | derivatives: carry, crowding reversal or trend | 1 (median coin from 2020-07; Kraken's perpetuals exist only from 2022-03-22, session D: before, a stand-in is the only history) | 24 | Kraken Futures, hourly, at once | yes (0 of 166,000 hours revised, d) | built | **d done**: 10 coins' stand-in poor; cryptohftdata.com (#33) would add Kraken's own from 2025-06-28 |
-| **2** | **Trade count per bar** (so the average trade size) | volume in more detail: informed or crowd flow | 1 (each spot pair's start; median coin 2020-03 to 2020-08) | 24 | Kraken spot OHLC, per bar (one more call a coin a cycle: the live candles are the futures') | yes | built | **d done**: Kraken spot's crowd, not the perpetual's (the trade size agrees at 0.00 to 0.26) |
-| **3** | Wikipedia page views of the coin's article | sentiment: attention, the crowd arriving | 1 to 3 (with the redirects summed: median first day 2018 to 2020) | 20 | Wikimedia, the next day | yes | S | **d done**: whole and unbroken on 8 coins |
-| 4 | Coinbase price against Kraken's (US buyers' premium) | other markets: relative value, demand | 1 (median 2020-12) | 23 (not TRX) | Coinbase Exchange, at once | yes | M | **d done**: usable on 14 of 18 checked; median gap 0.075 %, below a round trip's cost |
-| 5 | Kraken spot trades with their side (spot's buying against selling) | trades: flow and liquidity (4 ideas of 1,474) | 1 (median pair 2020-05) | 24 | Kraken spot `Trades`, at once | yes (final) | L (about 135 hours of paging) | **d done on a sample**: does not stand for the perpetual's flow (poor on 3 of 4) |
-| 6 | The perpetual's day: takers' buying and selling, liquidations, open interest (Kraken Futures) | derivatives, trades: forced flow, crowding | 0 (Kraken's perpetual market opened 2022-03-22 with 13 coins, the others 2022-06 to 2023-05: session D, matching the analytics files' first days; 5 coins from 2020 on an old contract, measured poor) | 24 | Kraken Futures analytics, hourly buckets | yes | built (daily bars; hourly needs D6) | check years only |
-| 7 | The recorder's Kraken spot book and trades | order book, trades | 0 (2026-07) | 19 | it is the live feed | yes | built (reserved) | grows on the operator's host |
-| 8 | Basis on Kraken Futures | derivatives: carry | 0 (2022-03) | 24 | analytics, at once | yes | S | rounded to 0.01 %; funding carries most of it |
-| 9 | Long and short accounts, top traders, book depth, spread, slippage (Kraken Futures) | derivatives, order book: crowding, liquidity | 0 (2023-05) | 24 | analytics, at once | yes | S | grows |
-| 10 | Funding on Hyperliquid | derivatives | 0 (2023-05) | 23 | Hyperliquid, hourly | yes | S | grows |
-| 11 | The dollar, US rates, the Nasdaq | macro: regime | 6 | market-wide | FRED, next trading day | yes for the yields; the dollar and the Nasdaq revised by rounding-size amounts (d) | S (the S&P's fetcher) | **d done** |
-| 12 | FOMC and CPI dates | calendar's events | 6 | market-wide | published ahead | yes (2 unscheduled meetings in 2016-2021) | S | **d done** (FOMC; CPI: BLS refuses this host) |
-| 13 | BTC transactions, hash rate | on-chain | 6 | market-wide (BTC) | blockchain.com: **10 days late** tonight (d) | mostly | S | **d done**: not usable live from this source |
-| 14 | **S&P 500 and VIX** | macro: risk appetite, regime | 5 (FRED keeps the S&P 10 years) | market-wide | FRED, next trading day | yes | built | usable |
-| 15 | Stablecoins in circulation | on-chain: flow, regime | 4 (2017-11) | market-wide | DefiLlama, daily | not measurable yet (a first vintage saved, d) | S | **d done** |
-| 16 | **Fear and Greed** | sentiment: contrarian reversal | 3 (2018-02) | market-wide | alternative.me, daily (used a day late) | unknown (no as-of record) | built | usable |
-| 17 | Gold (PAXG on Kraken) | other markets | 2 (2019-10) | market-wide | Kraken candles | yes | S (with session B's layer) | waits for B |
-| 18 | **Implied volatility (bitcoin's DVOL)** | derivatives: volatility | 0 (2021-03) | market-wide | Deribit, at once | yes | built | usable |
-| 19 | Other coins' bars | other markets: relative value, regime | as price | the run's list | the same candles | yes | session B tonight | B |
-| 20 | Calendar: funding settlement hours, options expiry, halvings | calendar | any | any | fixed in advance | yes | built | usable |
-| | **Blocked** (live not reachable from here; the live host unknown) | | | | | | | |
-| 21 | Binance spot taker-buy volume (another market's flow) | trades: flow | 1 (median 2020-03) | 24 | Binance API: 451 here | yes | built (daily) | fetched, not usable: 0.10 correlation with the venue's flow |
-| 22 | Binance futures basis | derivatives | 1 | 24 | Binance API: 451 | yes | S | blocked |
-| 23 | Binance open interest, long/short, taker ratio | derivatives | 0 (median 2021-12) | 24 | Binance API: 451 | yes | S | blocked |
-| 24 | Binance futures book depth | order book | 0 (2023-01) | 24 | Binance API: 451 | yes | S | blocked |
-| 25 | Social media and news | sentiment | | | Reddit 403, GDELT recent only, others keyed | | | not reachable |
-| 26 | Token unlocks; exchange listings | calendar's events | | | unlocks keyed or paid; listings from each pair's first trade | yes | S (listings) | unlocks not reachable |
-| | **Not point in time** (leak unless the revision is measured) | | | | | | | |
-| 27 | On-chain activity and MVRV (Coin Metrics) | on-chain: value, usage | 4 (median 2017-09) | 16 | daily, 1 to 2 days late | **no** (recomputed) | S | not usable as is |
-| 28 | Exchange inflows and outflows (Coin Metrics) | on-chain: flow | 6 | BTC, ETH | daily | **no** | S | not usable |
-| 29 | Value locked (TVL) | on-chain | 0 to 3 | 9 | daily | **no** | S | not usable |
-| | **The history of a series above, not a series of its own** | | | | | | | |
-| 30 | Binance USD-M funding | (#1 before 2025-12-10) | | 24 | live uses Kraken's own | yes | built | the stand-in |
-| 31 | The operator's bulk Kraken funding export | (#1, Kraken's own from 2022-03-22) | 0 | 19 checked | | yes | the operator copies it | would replace 2,940 to 4,074 stand-in rows a coin (each coin's Kraken listing, 2022-03 to 2023-04, to 2025-12-10); 2020-2021 stays Binance's |
-| 32 | Kraken's old inverse contracts (2020-2022) | (#6 before 2022) | 2 on 5 coins | 5 | closed | yes | fetched | measured poor: not spliced |
-| 33 | cryptohftdata.com (session D, branch `night20261218-data-sources`, 100bc305037) | (#1, #5, #6, the order book: Kraken Futures' own funding, open interest, liquidations, trades with their side, book) | 0 (from 2025-06-28) | 24 | (a history source; live stays Kraken's API) | yes | S | free; exact against Kraken on one hour of BTC (D's check); gives about 6 months of the venue's own funding before Kraken's rolling year |
-**Added from session D's search (2026-12-18, `NIGHT_20261218_DATA_SOURCES_RUN.md` stage 4), placed by the same rule**
-| # | Series | Kinds of idea | Full choose years | Coins | Live | Point in time | Effort | Place by the rule |
-|---|---|---|---|---|---|---|---|---|
-| 34 | Kraken Futures market history: every execution (maker, taker, type) and every order event of the perpetual | trades, order book: the venue's own flow and book | 0 (2022-03-23; BTC's old inverse 2021-05-27) | 24 | the same API, at once | yes | S (paged, 1,000 a call) | with #6 (the venue's own, check years only); **d: as session D sampled it** (every execution, 2022-03-23; not checked further: check years only) |
-| 35 | Binance listing and delisting announcements, with their publication time | calendar's events: attention, flows into a coin | 0 to 1 (the archive from 2017-10, but a coin has one listing and few other events: years with an event) | the coins Binance names | its website, at once | yes (publish time kept) | S | after #5 (per coin, events); **d done** (125 events, median 4 a coin in the choose years: an event study of its own, not a feed) |
-| 36 | Upbit's won prices (the Korean premium) | other markets: demand of another country's buyers | 4 on BTC, ETH, XRP, BCH (2017-09); the others later | 17 of 19 checked | Upbit API, at once | yes | M | **d done**: one market-wide premium (the same on every coin): with the market-wide series |
-| 37 | Bitfinex margin longs and shorts (another market's positioning: against Kraken's long/short accounts -0.08 to 0.09, poor on 12 of 12, session D) | derivatives: another crowd's positioning | 5 on BTC, ETH, LTC (2016-11); most coins 2019-2021 | 17 | Bitfinex, at once | yes | S | with the market-wide (fewer than 20 coins): an idea of its own, never a reading of our venue |
-| 38 | Bitfinex's dollar lending rate (the price of leverage) | derivatives: leverage demand | 5 (2016-07) | market-wide | Bitfinex, at once | yes | S | after #11; **d done** |
-| 39 | CFTC positions on CME bitcoin futures, by trader group | macro, derivatives: institutions' positioning | 3 (2018-04) | market-wide | CFTC, weekly (Friday) | yes at publication | S | after #14; **d done** |
-| 40 | GDELT news volume and tone | sentiment and news | 6 (2015-02) | market-wide | at once (15 min) | yes | L (a heavy scan) | after #13; **d done** (the 15-minute files reachable; the ready timeline refused by the proxy) |
-| 41 | Raw blocks (Blockchair dumps): on-chain point in time for BTC, ETH, LTC, BCH, DOGE | on-chain | 6 | 5 | daily | **yes** (raw chain) | L | with #13; **d done** (5 chains, daily to yesterday) |
-| 42 | Scheduled events on the venue: Kraken's status page (`status.kraken.com/history.json`), each event with the minute Kraken announced it and the time it planned (upgrades, forks, migrations, maintenance) | calendar's events: a known event ahead (a fork, a network upgrade): positioning before it, the move after | events from 2016 (3,855; 54 upgrades, forks, migrations, 15 on our coins: ETH, BCH, ATOM, FIL): few per coin, so 0 to 1 by the rule's years-with-an-event | the coins named | the same page, at once | **yes if read at the announcement minute**: an event is usable from the minute Kraken announced it, never from its planned time (a backtest that dated it at its planned time, or knew it before its announcement, would leak) | S | candidate (session D, commit `1a9ddec8218`, 2026-12-18); with it: Binance announcements (#35), KuCoin's (2019), Ethereum's fork list; token unlocks left out (no free clean source) |
-| - | Gate funding (a stand-in worse than Binance's: poor on 12 of 19), Deribit funding (BTC, ETH from 2019-04: a good stand-in there), Bybit's perpetual trades with side (another market's flow: does not carry, 0.175 for Binance's) | (#1 and #5's history) | | | | | | not series of their own |
+| # | Business information | Scope | C's rows | Sources: history (from) | Sources: live | State |
+|---|---|---|---|---|---|---|
+| 1 | **The funding paid between longs and shorts** | per coin, 24 | 1, 10, 30, 31, 33 | Kraken Futures' own (a rolling year; stored from 2025-12-10); Kraken's account export (2022-03-22, the operator's machine); cryptohftdata.com (2025-06-28); stand-ins before our venue existed: Binance's archive (2020-01; good on 10 of 19, poor on 9), Deribit (BTC, ETH 2019-04-30; good), Hyperliquid (2023-05), Gate (2019-11; poor on 12 of 19, not used) | Kraken Futures, hourly, at H:00:00 | **card filled** (`data/funding.md`); readable by a strategy |
+| 2 | **How many trades, and how large** (the trade count of a bar, so the average trade size: many small trades against few large ones) | per coin, 24 | 2 | Kraken spot's bars (each pair's start, 2013 to 2022); Kraken Futures' own count (analytics, from each perpetual's opening, 2022-03 on) | Kraken spot OHLC (final 7 s after the hour); futures analytics, hourly | readable by a strategy (spot's count); spot's trade size does not stand for the perpetual's (0.00 to 0.26, poor on 19 of 19) |
+| 3 | **Public attention to a coin** (how many people look the coin up) | per coin, 20 with an article (8 whole and unbroken) | 3 | Wikipedia page views of the coin's article and its redirects (2015-07); search interest (Google Trends: refused here) | Wikimedia, a day known 2 to 4 h after it ends | **card filled** (`data/public_attention.md`); readable by a strategy (8 coins) |
+| 4 | **US buyers' premium** (the coin's price on a US exchange against our venue's) | per coin, 23 (no TRX) | 4 | Coinbase's candles (BTC 2015-07, median coin 2020-12) | Coinbase Exchange candles (about 5 min late) or trades (at once) | measured (usable on 14 of 18; median gap 0.075 %) |
+| 5 | **Takers' buying against selling** (who crosses the spread to buy or to sell, on one market) | per coin, per market | 5, 6 (takers), 21, 33 (trades), 34 | **our perpetual:** Kraken Futures analytics (2022-03), its market history (every execution, 2022-03-23; BTC's old inverse 2021-05-27), cryptohftdata.com (2025-06-28). **Other markets (do not stand in, measured):** Kraken spot trades (each pair's start; 0.00 to 0.35), Binance spot (2017-08; 0.10), Binance perpetual (2020-01; median 0.175), Bybit perpetual (2019-10, not measured) | Kraken Futures analytics, hourly; market history, at once | readable by a strategy (our perpetual, daily; check years only) |
+| 6 | **Positions open on the perpetual** (open interest, and its change) | per coin, 24 | 6 (open interest), 23 (open interest) | Kraken Futures analytics (2023-03-07); cryptohftdata.com (2025-06-28). Other venues (the daily change does not carry: Bitfinex 0 of 7): Binance metrics (BTC 2020-09, most 2021-12), Bitfinex (2019-08) | Kraken Futures analytics, hourly | readable by a strategy (daily; check years only) |
+| 7 | **Positions closed by force** (liquidations) | per coin, 24 | 6 (liquidations), 32 | Kraken Futures analytics (2022-03; 5 coins from 2020-02 on the old inverse contracts, a poor stand-in); its market history (order type "Liquidation"); cryptohftdata.com (2025-06-28). Other venues: Binance snapshots 2023-06 to 2024-10 only; BitMEX refused here | Kraken Futures analytics, hourly | readable by a strategy (daily; check years only) |
+| 8 | **The perpetual's premium over the coin's spot price** (basis) | per coin, 24 | 8, 22 | Kraken Futures analytics (2022-03; rounded to 0.01 %) and its mark and index candles (2021-07 on the old inverse, 2022-03); other venues (carry: Bitfinex 6 of 7): Binance's premium index (2020-01), Bitfinex (2019-08), Bybit (2019-10 to 2020-03 only) | Kraken Futures, at once | listed |
+| 9 | **Which side traders hold** (accounts long against short; the largest traders') | per coin, 24 | 9 (long/short, top traders), 23 (long/short), 37 | Kraken Futures analytics (2023-05-31; top traders 2024-01-09). Other crowds (do not carry): Binance metrics (2021-12), Bitfinex margin positions (2016-11 on BTC, ETH, LTC; against Kraken 0 of 12) | Kraken Futures analytics, at once | listed; check years only |
+| 10 | **Liquidity near the price** (order book depth, spread, cost to trade a size) | per coin | 7, 9 (depth), 24, 33 (book) | Kraken Futures analytics (2023-05-31), its market history's order events (2022-03; the book rebuilt from them: not tried); the operator's recorder of Kraken spot (2026-07, 19 pairs); cryptohftdata.com (2025-06-28); Binance (2023-01); Tardis.dev (the first day of each month only, free) | Kraken Futures analytics, at once | listed; no free book history before 2023 |
+| 11 | **The direction of US stocks** (S&P 500, Nasdaq) | market-wide | 14 (S&P 500), 11 (Nasdaq) | FRED (S&P 500 the last 10 years: 2016-12; Nasdaq 1971, revised by tiny amounts) | FRED, a day late | readable by a strategy (S&P 500) |
+| 12 | **The fear priced in US stock options** (VIX) | market-wide | 14 (VIX) | FRED (2016-01; 1 of 1,511 days revised) | FRED, a day late | readable by a strategy |
+| 13 | **The dollar's strength** | market-wide | 11 (dollar) | FRED's broad dollar index (2006; revised by tiny amounts; weekly publication) | FRED, a week late | listed |
+| 14 | **The price of money** (US 2-year and 10-year rates, the curve) | market-wide | 11 (yields, Fed funds) | FRED and the US Treasury's own daily curve (identical, 2,739 of 2,739 days; decades) | the Treasury, the same evening; FRED a business day later | **card filled** (`data/price_of_money.md`); readable by a strategy |
+| 15 | **Dates of scheduled US macro announcements** (rate decisions, inflation releases) | market-wide | 12 | the Fed's calendars (2016 on; 2 unscheduled meetings in 2016-2021); inflation release dates from ALFRED's vintages (derivable, not built); BLS refused here | published ahead | measured (meetings) |
+| 16 | **US inflation as published** (the consumer price index as known each day) | market-wide | (new, session D) | ALFRED's vintages of CPI (decades; each date's published value, free) | FRED / ALFRED, on release days | listed |
+| 17 | **Use of a coin's network** (transactions, active addresses, fees, hash rate) | per coin with its own chain | 13, 27 (activity), 41 | the raw chain (Blockchair's daily dumps: BTC, BCH 2009, LTC, DOGE, ETH 2015; point in time); Coin Metrics (16 coins; flash values, history corrected); blockchain.com (BTC; 10 days late) | Blockchair, daily; Coin Metrics about 26 h after the day starts | listed |
+| 18 | **How far the price sits above what holders paid** (market value against realised value) | per coin | 27 (MVRV) | Coin Metrics (15 coins; recomputed history); from the raw chain (not tried) | Coin Metrics, daily | listed; not point in time as served |
+| 19 | **Coins moving to and from exchanges** | per coin | 28 | Coin Metrics (BTC, ETH; recomputed as address labels grow) | daily | not point in time |
+| 20 | **Dollars parked in crypto** (stablecoins in circulation) | market-wide | 15 | DefiLlama (2017-11; a first vintage saved 2026-12-18 to measure its revisions); Coin Metrics (USDT 2014-10, USDC 2018-08; flash values) | DefiLlama, at 00:00 UTC | listed; revision to measure |
+| 21 | **Value locked in a chain's applications** | per platform coin, 9 | 29 | DefiLlama (recomputed history) | daily | not point in time |
+| 22 | **The crowd's mood** (an index of fear and greed) | market-wide | 16 | alternative.me (2018-02; 0 of 3,237 revised); CoinMarketCap's index (2023-06) | daily, a day late | readable by a strategy |
+| 23 | **The price of gold** | market-wide | 17 | tokenised gold on Kraken (PAXG, 2019-10); Coinbase's PAXG (2025-05) as a second source (median gap 0.036 %) | Kraken candles, at once | listed |
+| 24 | **The size of moves the options market expects** (implied volatility) | market-wide (BTC, ETH; SOL 2022) | 18 | Deribit's volatility index (BTC, ETH 2021-03-24); Deribit option trades (2024-11 only); Binance's index (2023-06) | Deribit, at once | readable by a strategy (BTC's) |
+| 25 | **The rest of the market's moves** (bitcoin's trend, how many coins rise) | for each coin, the others | 19 | our own price candles | the same candles | built by session B (the market layer) |
+| 26 | **Dates fixed by rule** (funding settlement hours, options expiries, halvings) | market-wide | 20 | the calendar | fixed in advance | readable by a strategy |
+| 27 | **News coverage of a coin, and its tone** | per coin or market-wide | 25 (news), 40 | GDELT (every 15 minutes from 2015-02; a heavy scan; 0 to 10 articles a quarter hour name bitcoin) | GDELT, within minutes | listed; heavy |
+| 28 | **What people post about a coin** (social media) | per coin | 25 (social) | Reddit refused here; others need a key or payment | | not reachable for free |
+| 29 | **Listings and delistings of a coin on exchanges** (announced ahead) | per coin, events | 26 (listings), 35 | Binance's announcements (2017-09, the publication minute; 0 to 25 h before trading); KuCoin's (2019); Kraken: spot listing posts (dated to the day), futures delistings (a month ahead, from now on only: past announcement dates not kept), futures openings (the opening date only); OKX (2025-06) | the same pages, at once | measured (Binance: 125 events on our coins) |
+| 30 | **Supply released by schedule** (token unlocks) | per coin, events | 26 (unlocks) | **none free and clean**: DefiLlama's schedules cost $300 a month and some dates are assumed (ruled out, 2026-12-18); CoinMarketCap gives the next unlock only | | not reachable for free |
+| 31 | **Network upgrades and forks announced ahead** | per coin, events | 42 (network events) | Kraken's status page (2016 on, the announcement minute and the planned time; 14 events on our coins); Ethereum's own list of forks | the same page, at once | measured; few events |
+| 32 | **Our venue's maintenance** (deposits, withdrawals or trading of a coin suspended) | per coin, events | 42 (maintenance) | Kraken's status page (132 scheduled events on our coins from 2018-11; announced before the start on 132 of 132; rescheduled on 69) | the same page, at once | measured |
+| 33 | **Institutions' positions on regulated bitcoin futures** | market-wide | 39 | the CFTC's weekly report (2018-04; a Tuesday's positions published the Friday after) | the CFTC, weekly | measured |
+| 34 | **Korean buyers' premium** (crypto's price in Korea against the world's) | market-wide | 36 | Upbit's won prices (2017-09) with the won rate (FRED) | Upbit, at once | measured (the same premium on every coin) |
+| 35 | **The price of leverage** (the rate to borrow dollars for crypto trading) | market-wide | 38 | Bitfinex's lending market (2016-07-31) | the same, at once | **card filled** (`data/price_of_leverage.md`); readable by a strategy |
 
-Every row of the map is in this list: the venue perpetual's open interest, liquidations and takers' volume (three map
-rows, one source and one build) are #6; Kraken Futures' long/short accounts and its book depth (two rows) are #9; the
-FRED row is split into #11 and #14, the calendar's events row into #12 and #26; #32 is the map's section on the old
-inverse contracts.
+**C's rows that are not an information of their own:** #30 (Binance funding), #31 (Kraken's export), #33
+(cryptohftdata.com), #32 (Kraken's old inverse contracts) are sources of #1, #5, #6, #7 and #10 above; C's #7 (the
+recorder) is a source of #5 and #10. **Session D's price comparison** (Binance's price before Kraken lists a coin: 10
+coins gain 5 to 21 months, close on 7 of 7 measured) is a source of the price itself, not an extra information.
 
 ## Each series taken one by one (2026-12-18, session C; the operator's plan point d)
+(The numbers are session C's rows of 2026-12-18, kept in the column "C's rows" of the list above; these measures move into each
+information's card as it is filled.)
 For each series, in the list's order: its history (source, first and last date per live coin, holes), its quality (a
 check fixed before reading: against a second source where one exists, the stand-in measure where history is another
 market's), its live source (really called: delay, frequency). Scripts and outputs: `runs/night_20261218/data_mechanism/`;

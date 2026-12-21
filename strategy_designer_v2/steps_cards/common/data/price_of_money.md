@@ -1,0 +1,21 @@
+# The price of money (US 2-year and 10-year rates, and the curve between them)
+
+(A data card, `../data_card.md`. Filled 2026-12-20 by session D from measured files; each measure dated, its rule
+written before it was measured; the measures: `runs/d1220_data_cards/` (this card's), `runs/night_20261218/data_mechanism/`
+(session C, 2026-12-18).)
+
+| Element | What is known | How it was measured |
+|---|---|---|
+| **Business information** | What the US government pays to borrow for 2 years and for 10 years, in percent a year, at each US bond market's close: the 2-year rate follows what the market expects of the central bank's rate; the 10-year adds growth and inflation further out. **The curve** is the 10-year minus the 2-year: negative ("inverted") when money is expected to get cheaper later, usually ahead of a slowdown. | the publisher's definition: constant-maturity yields read from the US Treasury's daily par yield curve, itself from indicative closing bid quotes (Treasury's interest rate FAQ, read 2026-12-20) |
+| **Why it could matter** | Money costs more when these rise: leveraged and speculative assets, crypto first, are sold together when tightening is expected; a market-wide move, when every coin falls at once. | (the reasoning; no measure) |
+| **Scope** | One value for the whole market per rate (2-year, 10-year, the curve). | |
+| **Coin coverage** | All coins (market-wide). | |
+| **Time coverage** | **The stored history: 2015-12-31 to 2026-12-16**, 2,740 days each; **120 Monday-to-Friday days without a value**, all days on which the Treasury publishes none either (bond market holidays and closures). The publishers hold decades more (the 2-year from 1976, the 10-year from 1962: session C). The choose years 2016-2021 are whole. | Y1 (`card_measures.py`, rule: the Monday-to-Friday days missing between the first and last day; compared with the Treasury's days) |
+| **History source** | **FRED** (the St. Louis Fed's public database, series DGS2 and DGS10, a csv without a key; it refuses some automated clients, a plain one is served), and **the US Treasury's own daily par yield curve** (`home.treasury.gov`, one csv a year, free): the same numbers (below). | called 2026-12-20 |
+| **Live source** | **The US Treasury's daily par yield curve** (the origin, published the same evening: on Sunday 2026-12-20 23:21 UTC it served Friday 2026-12-18's rates); FRED republishes them a US business day later (at the same moment its newest was 2026-12-17's). | both called 2026-12-20 23:21 UTC |
+| **Frequency** | One value per US business day (the bond market's close). | the stored rows |
+| **Refresh time** | Treasury: the same day, after the US close; **its publication minute not measured** (not stated on its pages read). FRED: a business day later; on 2026-12-18 at 01:17 UTC its newest close was 2026-12-16's (session C), on 2026-12-20 at 23:21 UTC 2026-12-17's. | the calls above |
+| **Revisions** | **None found:** 0 of 2,740 stored days differ from a new FRED call (each rate, 2026-12-20); FRED's values of 2016-2021 as published on 2022-01-03 (its vintage archive, ALFRED) equal today's on 1,501 of 1,501 days each (session C, 2026-12-18). | Y3 (rule: revised when stored and new differ by more than 1e-9); C's `fred_more.py` |
+| **Stand-in** | Not used: the history is the information itself, and FRED and the Treasury are one origin (FRED reads the Treasury's curve). | |
+| **Quality** | **A second source agrees exactly:** FRED against the Treasury's own curve, 2,739 common days each (2016 to 2026-12-16): **2,739 of 2,739 equal** (largest gap 0.000 percentage point; the only day in one source alone is 2015-12-31, before the Treasury years fetched). | Y2 (`card_measures.py`, rule: agree within 0.005 percentage point; good when at least 99 % of the common days agree) |
+| **Why it can't leak** | A day's rate is a closing value, known only after the US bond market closes (evening, New York) and published then (Treasury) or the next business day (FRED); the bot reads day D's rate only from its publication, at the earliest the evening of D, never during D. Because the Treasury's publication minute is not measured, reading at FRED's publication (a business day later) is the safe rule until it is. No revision was found, so a past day reads what was known then. | from the refresh time and the revisions above |
