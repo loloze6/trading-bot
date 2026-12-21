@@ -342,7 +342,7 @@ def check_real_data(cls, params, data=None, counts=None):
 
 
 def check_defaults(old_cls, new_cls, params, data=None):
-    data = real_data() if data is None else data
+    data = real_data(feeds=getattr(new_cls, "consumes_feeds", ())) if data is None else data   # with the feeds it reads
     out = []
     for coin, d in list(data.items())[:3]:
         a, b = values_on(old_cls, params, d), values_on(new_cls, params, d)
@@ -371,7 +371,7 @@ def check_new_setting(old_cls, new_cls, params, known, data=None):
     new_keys = set(params) - set(known)
     if not new_keys:
         return []
-    data = real_data() if data is None else data
+    data = real_data(feeds=getattr(new_cls, "consumes_feeds", ())) if data is None else data   # with the feeds it reads
     base = {k: v for k, v in params.items() if k in known}
     for d in data.values():
         a, b = values_on(old_cls, base, d), values_on(new_cls, params, d)

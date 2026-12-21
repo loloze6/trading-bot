@@ -44,3 +44,24 @@ def test_steps_1_and_2_and_the_definition_are_rendered_with_no_placeholder_left(
         assert "{{" not in lib.with_common("{{IDEA_DEFINITION}}")
     finally:
         lib._RENDERED.clear()
+
+
+def test_every_step_told_what_a_strategy_reads_gets_the_same_derived_block():
+    """Steps 1 and 2, step 3 (the test plan) and the components step are told what a strategy can read by one block
+    rendered from data_available.md ({{DATA_PROVIDED}}), never by their own words, and each helper sends that rendered
+    prompt (2026-12-21, E38: step 3 said "another coin, data not in the coin's own bars", in its own words, and so
+    refused or misplanned an idea on the run's other coins)."""
+    import importlib, sys
+    block = tb.data_text()["DATA_PROVIDED"]
+    lib._RENDERED.clear()
+    try:
+        for prompt in ("01_brief", "02_ideation", "03_test_plan", "components"):
+            text = lib.with_common((STEPS / prompt / "helper" / "system_prompt.md").read_text())
+            assert block in text, prompt
+            assert "{{" not in text, prompt
+        for helper, module in (("03_test_plan", "make_test_plan"), ("components", "build_component")):
+            sys.path.insert(0, str(STEPS / helper / "helper"))
+            sent = importlib.import_module(module).system_prompt()
+            assert sent.startswith(lib.with_common((STEPS / helper / "helper" / "system_prompt.md").read_text())), module
+    finally:
+        lib._RENDERED.clear()

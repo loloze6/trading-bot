@@ -21,7 +21,7 @@ on the plan's coins and folds, through the strategy's own components: never a re
 import argparse, datetime, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
-from lib import call, write_atomic, header, idea_fields, common_text, catalogue_version  # noqa: E402  (shared helpers, common/lib.py)
+from lib import call, write_atomic, header, idea_fields, common_text, catalogue_version, with_common  # noqa: E402  (shared helpers, common/lib.py)
 import regime as R  # noqa: E402  (the regime's rule, common/regime.py)
 import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 
@@ -233,6 +233,21 @@ def brief_side(brief_text):
     return next((l.split(":", 1)[1].strip() for l in head if l.split(":", 1)[0].strip() == "side"), None)
 
 
+def system_prompt(ref=None):
+    """Step 3's system prompt: its instructions, what a strategy reads rendered from common/data_available.md
+    ({{DATA_PROVIDED}}, the same block as steps 1 and 2 and the components step: lib.with_common), and the references.
+    The references go in the system prompt: they are the same in every call, so from the second idea on they come
+    from the model's cache (exercise 8 probe: 0.26 USD for the first idea, about 0.07 after)."""
+    ref = REF if ref is None else ref
+    return (with_common((HERE / "system_prompt.md").read_text())
+            + f"\n\n[STRATEGY CONFIG GUIDE]\n{(ref / 'strategy_config_guide.md').read_text()}"
+            + f"\n[COMPONENT CATALOGUE]\n{(ref / 'component_catalogue.md').read_text()}"
+            + f"\n[WHAT A BACKTEST RECORDS]\n{common_text("backtest_record")}"
+            + f"\n[HOW A FORECAST IS BUILT]\n{common_text("forecast")}"
+            + f"\n[HOW THE WORKFLOW MEASURES]\n{common_text("measures")}"
+            + f"\n[REGIMES]\n{common_text("regime")}")
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("idea", type=Path)
@@ -255,16 +270,7 @@ def main():
         data["bar"] = args.bar
     plan_id = f"{idea_id}_{data['bar']}"   # the plan's id: one plan per idea and bar size
 
-    ref = REF
-    # The two references go in the system prompt: they are the same in every call, so from the second idea on
-    # they come from the model's cache (exercise 8 probe: 0.26 USD for the first idea, about 0.07 after).
-    system = ((HERE / "system_prompt.md").read_text()
-              + f"\n\n[STRATEGY CONFIG GUIDE]\n{(ref / 'strategy_config_guide.md').read_text()}"
-              + f"\n[COMPONENT CATALOGUE]\n{(ref / 'component_catalogue.md').read_text()}"
-              + f"\n[WHAT A BACKTEST RECORDS]\n{common_text("backtest_record")}"
-              + f"\n[HOW A FORECAST IS BUILT]\n{common_text("forecast")}"
-              + f"\n[HOW THE WORKFLOW MEASURES]\n{common_text("measures")}"
-              + f"\n[REGIMES]\n{common_text("regime")}")
+    system = system_prompt()
     request = (f"[DATA THE TEST RUNS ON]\ncoins: {data['instruments']}\nbar size: {data['bar']}\n"
                f"windows: {windows(data['period'], data['bar'])}\n\n"
                f"[IDEA]\n{idea_fields(idea_text)}\n[BRIEF]\n{brief_text}\n"

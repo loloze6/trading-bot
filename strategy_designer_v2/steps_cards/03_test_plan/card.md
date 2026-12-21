@@ -31,12 +31,12 @@ One test plan per idea, with one of three outcomes: **plan**, **untestable** or 
 - **The verdict transfer:** "if this test confirms, is the idea confirmed; if it rejects, is the idea rejected?". It is yes only if both answers are yes.
 - **The three outcomes:**
   - **plan:** no part replaced, and the verdict transfer is yes. Its **fit** is *exact* when every part is kept, and *adapted* otherwise. Code works the fit out from the fidelity lines.
-  - **untestable:** a part needs something outside the config's logic: another coin, data not in the coin's own bars or feeds, or anything the guide says the config cannot express.
-  - **missing-components:** everything is in one coin's own bars or feeds and the config's logic could hold it, but no catalogue component computes a part, alone or combined. The idea goes in the component wish list.
+  - **untestable:** a part needs something outside the config's logic: data a strategy cannot read (`../common/data_available.md`, the same block steps 1 and 2 are given), or anything the guide says the config cannot express.
+  - **missing-components:** everything is in what a strategy reads (the coin's own bars, its feeds, the other coins of the run's list read together, the market-wide series) and the config's logic could hold it, but no catalogue component computes a part, alone or combined. The idea goes in the component wish list.
 
   Neither refusal is a failure. A plan is never forced by replacing a part.
 
-  Open (found 2026-12-21, not decided): steps 1 and 2 are told that a strategy reads the other coins of its run's list together and market-wide series (`../common/data_available.md`); the untestable outcome here and step 3's prompt (`helper/system_prompt.md`) still say "another coin, data not in the coin's own bars or feeds".
+  What a strategy reads is told to this step the way it is told to steps 1 and 2 and the components step: the prompt's `{{DATA_PROVIDED}}` is rendered from `../common/data_available.md` (`lib.with_common`), never written here (operator, 2026-12-21; `runs/B1221_STEP3_DATA_RUN.md`).
 
 ## What a forecast is
 **The forecast is a number computed at each bar's close, for one coin, from the idea's indicators. It sets the position the idea calls for: the share of the portfolio held in that coin. Positive means long, negative means short, and the size grows with how strongly the indicators show the idea's situation. Zero means no position.**
@@ -215,7 +215,7 @@ Up to three attempts. The script tells the model the data's windows (from the fo
 - **Fidelity is filled, and it is honest:** each part's status matches what the config does, and the verdict transfer answers both questions.
 - **The outcome follows from the fidelity.** A plan has no replaced part and a "yes" transfer.
   - Untestable only for what the config's logic cannot hold.
-  - Missing-components only when the data is in one coin's own bars or feeds, and the catalogue's combinations were tried.
+  - Missing-components only when the data is in what a strategy reads, and the catalogue's combinations were tried.
 - **A refusal's reason** names what is missing. A wish block describes a component that could be built from the bars.
 - **For a plan:**
   - the forecast says in plain words what the config computes;
@@ -238,7 +238,7 @@ From step 2 (exercise 3, opus, and exercise 4 for 003-07), with their briefs:
 | `002-01` up-cross, then drift | plan; a steady relation; the default data |
 | `002-05` cross-to-cross span | plan; a state |
 | `003-01` low-volume up move reverts | plan; a condition, so a regime is allowed |
-| `004-01` altcoins follow bitcoin | untestable: another coin |
+| `004-01` altcoins follow bitcoin | untestable: one named coin's bars (bitcoin), which a strategy does not read |
 | `005-01` to `005-06` RSI divergence | missing-components: RSI at an earlier high or low |
 | `003-07` quiet-hours moves revert | missing-components: the bar's hour |
 
