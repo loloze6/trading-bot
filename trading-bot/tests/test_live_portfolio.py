@@ -718,6 +718,8 @@ def test_stop_and_keep_then_a_changed_portfolio_trades_only_the_difference(tmp_p
     assert ex.positions["ETHUSD"] == 0.0
 
 
+@pytest.mark.skipif(not V8.exists() or not (BOT / "local_data" / "kraken_BTCUSD_1h.csv").exists(),
+                    reason="test portfolio or data missing")
 def test_a_mark_left_by_a_stop_during_the_warm_up_is_not_carried_over(tmp_path):
     from live.portfolio_paper import PaperRun, KEEP
     clock = Clock("2025-05-20 14:20:07")
