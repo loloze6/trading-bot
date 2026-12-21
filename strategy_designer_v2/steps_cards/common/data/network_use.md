@@ -1,0 +1,21 @@
+# Use of a coin's network (transactions, active addresses, fees)
+
+(A data card, `../data_card.md`. Filled 2026-12-21 by session D; each measure dated, its rule written before it was
+measured: `runs/d1221_data_cards/c17_network_use.py` (this card's), session D's `coinmetrics_revisions.py` and
+Blockchair sample (2026-12-18), session C's checks (2026-12-18). The five final coins: dates and counts only.)
+
+| Element | What is known | How it was measured |
+|---|---|---|
+| **Business information** | How much a coin's own network is used in a day: the number of transactions, the number of distinct addresses that sent or received, the fees paid to have transactions included. For a token living on another chain (AAVE, CRV, LDO), the transfers of that token. | the chain's own records (each block lists its transactions), counted by day |
+| **Why it could matter** | A network used more is in demand (users, fees); a price rising without use is speculation; a surge of transfers can be holders moving coins to sell. | (the reasoning; no measure) |
+| **Scope** | One value per coin with its own chain (or token), per day. | |
+| **Coin coverage** | **The raw chain, free (Blockchair's dumps): 5 coins**: BTC, BCH, LTC, DOGE, ETH. **A vendor's counts (Coin Metrics' free tier): 16 coins** for transactions and active addresses (BTC, LTC, XRP, DOGE, ETH, BCH, ADA, TRX, ALGO, DOT, CRV, AAVE, LDO; final XLM, LINK, UNI), 9 for fees; none for ATOM, AVAX, FIL, GRT, INJ, NEAR (final SOL, SHIB). | N1, N2 (2026-12-21) |
+| **Time coverage** | Raw chain: BTC and BCH from 2009-01-03 (BCH's own blocks from its split, 2017-08-01), LTC 2011-10-07, DOGE 2013-12-06, ETH 2015-07-30, to yesterday. Coin Metrics: BTC 2009, LTC 2011, XRP 2013-01, DOGE 2013-12, ETH 2015-07, BCH 2017-08, ADA 2017-09, TRX 2018-06, ALGO 2019-06, CRV 2020-08, AAVE 2020-09, LDO 2020-12 (final XLM 2015-09, LINK 2017-09, UNI 2020-09), to 2026-12-20; **DOT stops on 2022-06-03**. Choose years 2016-2021: whole on BTC, LTC, XRP, DOGE, ETH; from 2017 to 2019 on BCH, ADA, TRX, ALGO. | N1, N2 (rule: the first and last day served) |
+| **History source** | **Blockchair's daily dumps** (`gz.blockchair.com/<chain>/blocks/`, one file a day; free, no key; **10 kB/s**, one file at a time: block files are small, transaction files are not practical). **Coin Metrics' free API** (community tier; free, no key; non-commercial terms). blockchain.com's charts (BTC only). | read 2026-12-18 and 2026-12-21 |
+| **Live source** | Blockchair's daily file (2026-12-20's was listed at 03:12 UTC on 12-21); Coin Metrics daily. blockchain.com: **10 days late** (on 2026-12-18 its newest value was 2026-12-08's: not a live source). | N2; C |
+| **Frequency** | One value per day (a block every 10 minutes on BTC, 12 seconds on ETH: any finer period can be counted from the raw chain). | |
+| **Refresh time** | Raw chain: yesterday's file within about 3 hours after midnight UTC (2026-12-20's listed at 03:12 UTC); a block itself is public within minutes. Coin Metrics: a day's value about 26 hours after the day starts (its own status time, e.g. ETH's 2026-12-16 at 2026-12-17 01:54 UTC). | N2; session D (2026-12-18) |
+| **Revisions** | **Raw chain: none by construction** (a block, once deep in the chain, does not change). **Coin Metrics: short-term none** (1 of 973 values changed in 5 hours, by 1e-8), **but its free values are "flash"** (preliminary; none had become "reviewed" in 45 days) and it corrects history without keeping the old versions (its status page, 2026-09-17: daily network metrics from 2026-05-20 corrected). | by construction; `coinmetrics_revisions.py` (2026-12-18; rule: differ by more than 1e-9) |
+| **Stand-in** | Not used (each coin's own chain). | |
+| **Quality** | Coin Metrics counts and the raw chain were not compared (not measured). | |
+| **Why it can't leak** | A day's blocks are public when mined; the bot reads day D's count only after D has ended and its file is published (raw chain: after 03:00 UTC of D + 1; Coin Metrics: after its status time, D + 1 about 02:00). Coin Metrics' history is corrected without versions: read as served today, it may hold corrections nobody had then; the raw chain is the point-in-time source. | from the refresh time and the revisions above |
