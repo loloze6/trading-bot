@@ -2,5 +2,7 @@
 133-04_sustained-short-carry-precedes-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 133-05.g3.d1_outsized-rise-then-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)
 133-05.g3.d2_agitated-outsized-rise-continues_1d: not run: entry condition not met (step 5: none; step 6: none)
+133-05.g3.d3.b1_outsized-rise-uptrend-more-coins_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
+133-05.g3.d3_outsized-rise-in-uptrend_1d: not run: entry condition not met (step 5: inconclusive; step 6: profitable enough)
 133-05.g3_outsized-day-then-rise_1d: not run: entry condition not met (step 5: confirmed; step 6: not profitable enough)
 133-05_negative-funding-precedes-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough)

@@ -6,6 +6,7 @@
 133-05.g2_extreme-funding-either-way-rises_1d: missing-components: The forecast needs the absolute z-score of funding against its 60-day mean and standard deviation. `FundingRateComponent` gives only the level [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-05.g3.d1_outsized-rise-then-rise_1d: plan (fit: adapted) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-05.g3.d2_agitated-outsized-rise-continues_1d: plan (fit: exact) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
+133-05.g3.d3.b1_outsized-rise-uptrend-more-coins_1d: plan (fit: exact) [BTC, ETH, LTC, XMR, XRP, ZEC, ADA, DOGE, LINK, TRX, UNI, AAVE, AVAX, SOL, INJ, NEAR, SUI, TAO, ONDO, 1d, folds A, B, C, D]
 133-05.g3.d3_outsized-rise-in-uptrend_1d: plan (fit: adapted) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-05.g3_outsized-day-then-rise_1d: plan (fit: exact) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]
 133-05_negative-funding-precedes-rise_1d: plan (fit: exact) [LTC, ALGO, XMR, LDO, FIL, DOGE, NEAR, AVAX, ADA, TRX, ATOM, ZEC, 1d, folds A, B, C, D]

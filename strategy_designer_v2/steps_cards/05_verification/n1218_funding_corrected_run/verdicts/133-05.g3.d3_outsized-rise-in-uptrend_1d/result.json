@@ -1,0 +1,30 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of 5-day forward return minus the coin's mean 5-day return on the forecast",
+    "value": 0.0013682466184199475,
+    "statistic": {
+      "name": "OLS slope t, clustered by day",
+      "value": 1.9505609429132948
+    },
+    "threshold": "confirm: slope > 0 with t >= 2; reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": null,
+  "counts": {
+    "grid cases in the regime": 2726,
+    "grid cases with a forecast above 0": 1516,
+    "days with grid cases in the regime": 597
+  },
+  "decided_by": "Inconclusive rule: t lies between -2 and 2.",
+  "reading": "Situation = 20-day return inside the window > 0 (the regime column where the 20 bars before are not recorded) and an up day (raw component > 0, else the day's return); 'active regime' = the detector's regime column equal to 'trending'; the coin's mean 5-day return is over all its non-overlapping grid cases in all windows; t is an OLS slope t with standard errors clustered by calendar day (CR1); the plan's minimum counts give 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.951 (not below 1), 597 cases (30 needed)",
+    "t_in_idea_direction": 1.9505609429132948,
+    "cases": 597
+  }
+}

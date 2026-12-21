@@ -1,0 +1,33 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean excess 5-bar return of cases (forecast > 0)",
+    "value": 0.016324406475697266,
+    "statistic": {
+      "name": "t of the weighted mean, cases of one day as one observation",
+      "value": 1.8231957079824646
+    },
+    "threshold": "confirm: > 0 with day-clustered t >= 2 and top-minus-bottom third > 0; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess 5-bar return, top third minus bottom third by forecast",
+    "value": 0.02452407183941393,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1516,
+    "distinct days": 455
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "The 20-day return is computed from closes inside each window (the regime detector's 'trending' slot is used on the first 20 bars where it cannot be), the rise is the sign of the recorded raw component (the day's close-to-close return where not recorded); cases are grid bars (positions 0,5,10,... of each window) with forecast > 0 and a 5-bar forward return inside the window; the coin's mean 5-bar return is the mean over the same grid of all its windows; the t clusters cases by UTC date (per-day sums of forecast-weighted deviations, with a D/(D-1) correction); thirds are split by sorted forecast into three near-equal groups with unweighted means; the plan's minimum counts (100 cases, 60 days) give 'not observable' when unmet.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.823 (not below 1), 1516 cases (30 needed)",
+    "t_in_idea_direction": 1.8231957079824646,
+    "cases": 1516
+  }
+}
