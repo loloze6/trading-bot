@@ -39,7 +39,8 @@ In the words of `../../common/idea_created_from.md`.
 | **1 + generation** | the generation is the number of analyses between the idea and its brief (0 for a brief's idea) | ideas close to the theory first; a deeper idea goes first only if its line's record is clearly better, so one thread does not take the run |
 
 **Order (operator, 2026-11-17): a brief's own ideas first.** The candidates of generation 0 (a brief's ideas) come
-first, ranked by the score among themselves; then every other candidate, by the score. Every idea of a theory is tested
+first, ranked by the score among themselves; then the groups 1.5 (a run that serves a need, last section), 2 and 3
+(below), each by priority = score x w; every idea on the run's subject before every discovery's idea (below). Every idea of a theory is tested
 once before the workflow goes deep on one of them. Why: with the score alone, a brief's idea scored 0.09 (step 2's
 record) against 0.15 to 0.33 for the lines' children, so one lineage took 26 of 30 turns in night_run and 28 of 33 in
 night_013_run, and 7 unblocked RSI ideas waited behind 010-01's children (the operator's options A to D, 2026-11-17, in git: `ranking_discussion.md`, removed once ruled). **A brief written from a discovery is not in this group (the operator, 2026-11-25; next steps 1n).** Its ideas rank as
@@ -78,7 +79,8 @@ own idea waiting goes first); `run_idea` calls the line only when it would rank 
 **Real ideas unlike what we hold next (operator, 2026-11-22; topic 45; the held books, 2026-11-24, P9).** After a brief's own ideas, the order has two
 more groups, each ranked by **priority = score x w**:
 - **w, the parent's difference** = 1 - the share of the parent's book explained by its nearest held book (a paying book
-  or one of the portfolio's: `../../common/measures.md`, "The held books"; the similarity register,
+  or one of the portfolio's: `../../common/measures.md`, "The held books"; read from `register/held.json`, topic 44's
+  20 books of 2026-11-24; the similarity register,
   `../ideas_similarities_check/`), when the idea was written from a confirmed idea (step 5) that is in the register;
   **0.5, no evidence, otherwise** (as a line with no record has 0.5). A comparison made before 2026-11-24 holds its
   nearest paying book only, and that is read.
@@ -125,8 +127,9 @@ same groups (2 then 3) and priorities among themselves, so a run never stops whi
   part of its theme (`target_box.md`): on its subject, ranked as before. What a run does once its subject is used up
   (A33's evidence: 40 of a night's 111 turns on those taken ideas, none paying directly; its options: the run ends, or
   step 1 writes another brief on the same direction) stays A33's open choice for the operator.
-- **What it costs:** a discovery's record is 0.157 today (20 of 132 analyses), below step 2's 0.239, 7.b's 0.225 and
-  7.d's 0.285: putting it after the subject gives up little in expected finds.
+- **What it costs:** a discovery's record was 0.157 on 2026-12-18 (20 of 132 analyses), below step 2's 0.239, 7.b's
+  0.225 and 7.d's 0.285: putting it after the subject gives up little in expected finds (2026-12-21: 0.166, 23 of 143;
+  step 2 0.228, 7.b 0.219, 7.d 0.280).
 - **Options weighed:** (A, kept) the subject first, the discoveries after: one key in the order, nothing dropped;
   (B) a share of the budget for discoveries: a limit nobody asked for, and a number to choose; (C) discoveries handed
   to a run of their own, untested here: a pool, a new hand-over in `loop` (more effort; possible later, as their
@@ -141,7 +144,8 @@ same groups (2 then 3) and priorities among themselves, so a run never stops whi
 **An idea whose plan's files cannot be written is not offered** (2026-11-23, night 5; topic 46): the longest file name its test
 writes over the 255-byte limit: step 3's config (`<id>_<bar>_config.json`) or the similarity register's returns
 (`<run>__<id>_<bar>.csv.gz`). Step 3, or the register after step 6, would fail on it ("File name too long"), the idea
-marked failed after its model calls. Its status says so in the ranking. Until topic 46 shortens the ids.
+marked failed after its model calls. Its status says so in the ranking ("not testable: its id is too long for a file
+name"). Topic 46 was built on 2026-11-23; the check stays.
 
 **Why a success is a book that pays, not a confirmation (operator, 2026-11-19; `topics/30_why-hourly-ideas-rarely-pay.md`).**
 The goal is an idea that is real and pays. On hourly bars a small effect is confirmed easily (a short horizon's random
@@ -168,7 +172,7 @@ afresh at every call, so the records grow with every run and the order adapts by
 
 **Not in the score:** step 7's own numbers (inflated by its search), a model's opinion (cost, not auditable).
 
-**Today's records** (every named run, 2026-11-16, after the loop's test on demo_run; ideas renamed by hand during the overnight run,
+**The records on 2026-11-16** (every named run, after the loop's test on demo_run; ideas renamed by hand during the overnight run,
 `N2-04` and the like, do not follow the id convention and are left out):
 
 | Line | Analyses | With a success | Record |
@@ -180,6 +184,10 @@ afresh at every call, so the records grow with every run and the order adapts by
 | 7.d | 4 | 2 | 0.50 |
 | 7.a | 2 | 0 | 0.25 |
 | step 2 | 3 (brief 001 in hourly_run; brief 002 in hourly_run and in full_data_run) | 0 | 0.20 |
+
+On 2026-12-21 (`select_next.records()`, successes of analyses): 7.e 93 of 120, 0.770; 7.d 77 of 277, 0.280; step 2
+32 of 143, 0.228; 7.b 97 of 445, 0.219; 7.g discovery 23 of 143, 0.166; 7.g 28 of 222, 0.129; 7.a 0 of 9, 0.091;
+7.c 1 of 33, 0.057.
 
 **Simulated** (2026-11-16; a new brief with 4 ideas, assumed results, 8 turns): the brief's ideas are tested at turns
 1, 6 and 8 (the fourth would come at turn 9), mixed with the best leads; no thread is followed down more than two
@@ -198,8 +206,10 @@ orchestration/select_next/
 ```
 VENV_PYTHON orchestration/select_next/helper/select_next.py --run NAME_run [--top N]
 ```
-- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
-Prints the ranking (score and its parts, candidates and duplicates). `loop` imports it.
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; it takes no `--python`, so started with another Python it refuses.
+Prints a line of the records, then the ranking, the first `--top` rows (default 20): rank, idea, line, generation,
+record, score, group, parent's difference, priority, status (candidate, tested, duplicate of, excluded: an idea the
+caller leaves out, `loop`'s failed ones; not testable: its id is too long; unreadable). `loop` imports it.
 
 ## Checks in code
 A run name not ending in `_run` is refused. An idea file it cannot read is listed as "unreadable", not ranked.
@@ -214,4 +224,9 @@ run).
 It does not test an idea, judge one, or change a step.
 
 ## In a run that serves a need (2026-12-16, the operator)
-The follow-ups of an idea the judge says reduces the cause (`reasoning/check/helper/in_run.py`, `reduces`) come right after the brief's own ideas (group 1.5), ranked by the same priority. No new number. A run without a need: unchanged.
+The follow-ups of an idea the judge says reduces the cause (`reasoning/check/helper/in_run.py`, `reduces`) come right after the brief's own ideas (group 1.5), ranked by the same priority. No new number. A run without a need: unchanged. Line 7.g's call treats only group 1 as a brief's own idea (a group 1.5 idea waiting does not by itself keep 7.g from being called).
+
+## Open
+- Open (found 2026-12-21, not decided): the held books are read from `register/held.json`, frozen at topic 44's 20
+  books (2026-11-24), not from the portfolio in force: of portfolio v27's 37 strategies 3 are in it, and 17 of its 19
+  confirmed (Calmar-only) books are held books for no comparison here.

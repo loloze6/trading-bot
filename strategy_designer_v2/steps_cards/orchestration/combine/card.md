@@ -1,4 +1,4 @@
-# combine: one portfolio from the research's strategies, by the boxes they trade in (designed 2026-11-25; not built)
+# combine: one portfolio from the research's strategies, by the boxes they trade in (designed 2026-11-25; built 2026-12-01)
 
 (Function card, `../../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt or model sections. It replaces the draft
 `../../topics/44_review/COMBINATION_STEP_DRAFT.md`, whose evidence E1 to E10 it keeps. Designed with the operator on
@@ -42,7 +42,9 @@ until the unseen coins confirm it); no strategy is weighted or dropped by its re
 comparison with (a) and (b) is made once and recorded whatever it shows; the holdout is opened once.
 
 **Where each rule lives in the code** (`helper/combine.py`): rules 2 and 4 in `choose`; rule 5 in `rule5`, on the boxes
-of `boxes_of` (rule 1's placement read from boxes.csv's rows), called by `choose` and by the judge
+of `boxes_of` (rule 1's placement read from boxes.csv's rows); under distinct_bets (`choose`'s `parts`, below) the
+admission also takes `calmar_only`, rule 4 is `same_bet_graph` then `largest_set`, and the weights `erc_weights`
+(`choose` computes `rule5`, then replaces it). `rule5` is called by `choose` and by the judge
 (`../../reasoning/judge/helper/judge.py`) and the replay through it: one copy of the rule (since 2026-12-11). The
 worst fall at the factors (`../../common/sizing.md`) is `helper/sizing.py`'s `fall_at_factors` / `worst_fall`, called by
 `sizing.factors` and by the reasoning layer's `common/portfolio_book.py`.
@@ -55,7 +57,8 @@ agitated").
 of really different bets" ok if we define properly and cleany the terms "set" and "bets"", "Ok for change"). The rules
 are named sets (`helper/update.py`, `RULE_SETS`, `PARTS` and `IN_FORCE`); **since 2026-12-20 "distinct_bets" is the set
 in force** (the operator's "yes"; `../../runs/A1220_NEXT_VERSION_RUN.md`): step 10 builds by it (v25). The rules of the
-table above (v18 to v24) are the named set **"brief_order"**, which still rebuilds v24 exactly. **"distinct_bets"** changes three parts, each switchable on its own
+table above (v18 to v24) are the named set **"brief_order"**, which rebuilt v24 exactly on 2026-12-18
+(`../../runs/NIGHT_20261218_PORTFOLIO_RULE_RUN.md`; no test pins it). **"distinct_bets"** changes three parts, each switchable on its own
 (`combine.choose`'s `parts`), each with its business reason; the words are `../../common/distinct_bets.md`'s:
 | Part | Today | distinct_bets | Business reason |
 |---|---|---|---|
@@ -65,9 +68,11 @@ table above (v18 to v24) are the named set **"brief_order"**, which still rebuil
 **Why the three go together** (session 1, iterations 26, 29, 39): each part alone is at today's level or below; the
 admission brings real bets that today's rules refuse, the largest set lets them in as **new** bets rather than as older
 versions of bets already held, and equal risk keeps the many bets from being run by the few that move most.
-A version built by another set than the one in force is asked by name (`update.py --rules distinct_bets --name NAME`),
+A version built by another set than the one in force is asked by name (`update.py --rules brief_order --name NAME`),
 under a name that does not start with "v" and a number, so it cannot be taken for the next version of the set in
-force; its `portfolio.json` says `rule_set`. Its judge: `../portfolio_rule_judge/card.md` (walk-forward, step 6 read
+force. A version built by distinct_bets (v25 on, and `a1218_distinct_bets`, `a1218_distinct_bets_full`) says
+`rule_set` in its `portfolio.json`; one built by brief_order carries none (`a1218_today`): its `rules` text tells it
+(`update.judge_rule_of`). Its judge: `../portfolio_rule_judge/card.md` (walk-forward, step 6 read
 only on the past).
 
 **Parked** (topic 53, option D): moving the money each day to the strategies that hold a position that day (more
@@ -79,17 +84,19 @@ or judges a version: three rules do.
 
 | Step | Rule | Where | Output |
 |---|---|---|---|
-| **10, a new version** | **when the list of candidates, the rules in force or a candidate's common record change** (the rules since 2026-12-02; the records since 2026-12-05: what the rules and measures read from a record, its daily chart file and step 5's answer, one sha256 per candidate in `portfolio.json`, `records_sha256`; a version without them counts as changed; `built_because` says what changed), the next version (`v<n+1>`) is built by rules 1 to 5 above (rule 3 dropped; since 2026-12-02 rule 2 on the common record's step 5 and per box), each candidate read on its **common record** (all portfolio coins, the windows of `research_2016.json`; step 9) in place of its research record; rule 4's correlation on the common records' daily returns, on the days of the shared boxes | `helper/update.py`, called by `run_idea` right after a candidate's common record (version 2 runs only) and by `night_merge` at the end, after the register's rebuild | the version's folder and its INDEX line |
-| **11, ready for the final test** | the version's daily Sharpe after costs on the portfolio coins **above** holding the same coins (equal weight, the coin-days it trades, the same days) | `update.py`, on every new version | `measures.json` (`portfolio_coins`, `ready`; the scale and the yearly return at a worst fall of 20 %, informative), the INDEX line |
+| **10, a new version** | **when the list of candidates, the rules in force or a candidate's common record change** (the rules since 2026-12-02; the records since 2026-12-05: what the rules and measures read from a record, its daily chart file and step 5's answer, one sha256 per candidate in `portfolio.json`, `records_sha256`; a version without them counts as changed; `built_because` says what changed), the next version (`v<n+1>`) is built by the set in force (distinct_bets since 2026-12-20; the table above is brief_order's rules 1 to 5; rule 3 dropped; since 2026-12-02 rule 2 on the common record's step 5 and per box), each candidate read on its **common record** (all portfolio coins, the windows of `research_2016.json`; step 9) in place of its research record; rule 4's correlation on the common records' daily returns, on the days of the shared boxes | `helper/update.py`, called by `run_idea` at the end of an idea's run whenever its common record exists (version 2 runs only) and by `night_merge` at the end, after the register's rebuild | the version's folder and its INDEX line |
+| **11, ready for the final test** | the version's daily Sharpe after costs on the portfolio coins **above** holding the same coins (equal weight, the coin-days it trades, the same days) | `update.py`, on every new version | `measures.json` (`portfolio_coins`, `ready`; the scale and the yearly return at a worst fall of 20 %, informative), the INDEX line; then the version's honest figure (`../portfolio_rule_judge/`, its own rules on the books made before it: `honest.json`, `honest.daily.csv.gz`, `honest.held.json.gz`, `figures` in `measures.json`, the INDEX column "Honest: 2018-2026") and its analysis (`../portfolio_analysis/`) |
 | **12, the final test, once** | a ready version's strategies, unchanged, at its weights, on the **final coins** (`common/coins.py`, `FINAL`), over the windows of `research_2016.json` past each coin's first 90 days (the same windows and rule as step 9's common record: one kind of record for steps 11 and 12; the designer, 2026-11-26); each strategy's plan found as step 9 finds it; **a report** (below), the workflow's bar shown as information; **the operator decides go or no-go** (2026-12-02); **once per final group**; several versions may be compared in that one test event: the versions and their expected outcomes are fixed before the first run (2026-12-18, the designer: "one test event per group: the versions compared are fixed, with their expected outcomes, before the first run"; `--expected FILE`, written in the group's record; each strategy run once, each version reported apart in `final_tests/<group>/<version>/`; no version can be added after; **a test stopped before any result** (a machine restart) **is continued, not repeated** (`--resume`, 2026-12-18): only while its record is still "started", with the same versions in the same order, the same expected outcomes, no result in it and the same strategies and weights; for the operator's approval) | `helper/final_test.py VERSION [VERSION ...]`, by hand (the operator's act) | `final_tests/<group>.json` (the record, with the operator's decision filled by hand), `final_tests/<group>/` (the report), `measures.json` (`final_test`), the INDEX line |
 
-- **A candidate:** a register book of kind `paying` (`books.json`; steps 5 and 6 answered) with a common record: its
+- **A candidate:** a register book of kind `paying` (`books.json`; steps 5 and 6 answered), or, under distinct_bets, of
+  kind `confirmed` with step 6 failed on the Calmar alone (`combine.calmar_only`; 290 candidates on 2026-12-21, 160 of
+  them paying), with a common record: its
   chart file `04_backtest/<run>/common/backtests/<plan id>/chart_bars.csv.gz` and its result
   `orchestration/common_record/<run>/<plan id>.json` (both, the interface of step 9).
 - **The list compared:** the sorted keys of the candidates, against `candidates` in the `portfolio.json` of the last
   version built this way (the INDEX's order).
-- **The rules in force** (2026-12-02): one place names them, `RULES` in `helper/update.py`: one line per rule of the
-  table above, with its parameters (rule 1's 10 %, rule 4's bar and its 365 days, read from the code's constants, so a
+- **The rules in force** (2026-12-02): one place names them, `RULES` in `helper/update.py` (`RULE_SETS[IN_FORCE]`:
+  distinct_bets's text since 2026-12-20; the table above is `RULES_BRIEF_ORDER`): one line per rule, with its parameters (rule 1's 10 %, rule 4's bar and its 365 days, read from the code's constants, so a
   changed parameter changes the rules). Each version writes them in its `portfolio.json` (`rules`); a version without
   them (v1 to v7) was built by `RULES_BEFORE`, the rules of 2026-12-01 (rule 2 on the pool of its boxes). Compared
   with the last version's. The same list and the same rules: nothing is written. Why: a version is the product of its
@@ -171,7 +178,7 @@ operator restarts it.
 **The question:** did this run, or this batch (a list of runs), make the portfolio better? A run is judged by the
 final product, not by its count of confirmed and profitable strategies (night 9: 11 candidates, almost nothing added).
 
-**The rule:** the portfolio is built twice by rules 1 to 5 (rule 3 dropped) on the common records, as step 10 builds it: **with** every
+**The rule:** the portfolio is built twice by rules 1 to 5 (rule 3 dropped) on the common records: **with** every
 candidate, and **without** the candidates of the run or batch. Both are then measured on the **same coin-days** (the
 coin-days on which both have a return), and the reading reports for both:
 - Sharpe, yearly return, worst fall, and the yearly return at a worst fall of 20 % with its scale (A11);
@@ -180,7 +187,8 @@ coin-days on which both have a return), and the reading reports for both:
   portfolio, not one per year);
 - which strategies entered the portfolio with the run, and which left it.
 
-It decides nothing and is in no rule: no version is built, nothing is written in `portfolios/`. It writes one small
+In the code (`addition.py`) both are built by brief_order (the paying candidates, brief order, rule 5), not by the set
+in force (Open, below). It decides nothing and is in no rule: no version is built, nothing is written in `portfolios/`. It writes one small
 file, `additions/<name>.md` (the run's name, or the batch's given with `--name`), that the run's reading quotes
 (`../../runs/NIGHT_RULES.md`). The file holds no date and no commit: the same candidates give the same file.
 Why this cannot leak: it reads finished records after the fact; the two portfolios are built by rules that read no
@@ -210,33 +218,40 @@ the rules having changed.
 ## Input
 The register (`../ideas_similarities_check/register/books.json`, each book's `side`), each book's records (steps 5
 and 6; step 4's chart file: positions and value per coin and day), the coins' daily data, the unseen coins' results
-(1u).
+(1u; read only by `judge_unseen.py`, for v1, v2, v2b).
 
 ## Output
 `orchestration/combine/portfolios/<version>/`: `boxes.csv` (each strategy's presence and times the market per box, its
 boxes, its return there), `portfolio.json` (the strategies, their boxes and weights, the commit), `measures.json`
 (in-sample; then the unseen coins; the overlap shown); one line per version in `portfolios/INDEX.md`.
 Versions by rule (steps 10 to 12): the same folder, `boxes.csv` read on the common records, `portfolio.json` with
-`records: common`, `candidates` and `rules` (the rules in force that built it, since 2026-12-02), `records_sha256` and `built_because` (since 2026-12-05), `measures.json` with `portfolio_coins`, `ready` and, after step 12, `final_test`;
+`records: common`, `candidates` and `rules` (the rules in force that built it, since 2026-12-02), `rule_set` (a version built by distinct_bets), `records_sha256` and `built_because` (since 2026-12-05), `measures.json` with `portfolio_coins`, `ready` and, after step 12, `final_test`;
 their lines in INDEX.md's second table ("Versions by rule"); `sizing.json`, the version's sizing factors on its coins (coin factors, correlation factor, max drawdown factor: `../../common/sizing.md`; `helper/sizing.py`, since 2026-12-07; `sizing.py VERSION --coins ... --accepted-fall ...` for another coin list or fall, as the live tool needs); `measured_again.json` when a version built before a
 change of measure is measured again by the current one (`update.py --measure-again`: its strategies and weights as
 stored, its `measures.json` untouched); `additions/<name>.md`, what a run or batch adds (A8);
 `final_tests/<final group>.json`, one per final group (with the operator's decision, filled by hand), and
 `final_tests/<final group>/` (`report.md`, `analysis/`: the report, "The final test" above);
+`honest.json`, `honest.daily.csv.gz`, `honest.held.json.gz` (the version's honest figure, `../portfolio_rule_judge/`)
+and `figures` in `measures.json`; a version asked by name with `--rules` (not in the v sequence; its INDEX line in the
+same table);
 the final records in `04_backtest/<run>/<final group>/backtests/<plan id>/` (per coin, made by step 9's runner
 `common_record.backtest` with the final coins, joined 2026-11-27: one runner for steps 9 and 12), with the book's chart
 file over the final coins.
 
-## How to call it (when built)
+## How to call it
 ```
-VENV_PYTHON orchestration/combine/helper/boxes.py                    # each register book's presence by box
+VENV_PYTHON orchestration/combine/helper/boxes.py [--kind KIND] [--out FILE]   # each register book's presence by box (default: paying)
 VENV_PYTHON orchestration/combine/helper/combine.py --version NAME    # a version, by the rules above
-VENV_PYTHON orchestration/combine/helper/update.py                    # steps 10 and 11: a version if the list changed, then its analysis (../portfolio_analysis/)
+VENV_PYTHON orchestration/combine/helper/update.py                    # steps 10 and 11: a version if the list, the rules or a record changed, then its honest figure and its analysis (../portfolio_analysis/)
 VENV_PYTHON orchestration/combine/helper/update.py --measure-again VERSION [VERSION ...]   # a built version, by today's measures
+VENV_PYTHON orchestration/combine/helper/update.py --rules SET --name NAME   # one version by a named rule set
+VENV_PYTHON orchestration/combine/helper/update.py --honest VERSION [VERSION ...]   # the honest figure of these versions
+VENV_PYTHON orchestration/combine/helper/sizing.py VERSION [--coins C,...] [--accepted-fall F] [--write]   # the sizing factors
+VENV_PYTHON orchestration/combine/helper/judge_unseen.py --version NAME   # the unseen coins, for v1, v2, v2b
 VENV_PYTHON orchestration/combine/helper/addition.py --runs RUN [RUN ...] [--name NAME]    # A8: what a run or batch adds
-python3 orchestration/combine/helper/final_test.py VERSION --python VENV_PYTHON   # step 12, once per final group
+python3 orchestration/combine/helper/final_test.py VERSION [VERSION ...] --python VENV_PYTHON [--expected FILE] [--resume]   # step 12, once per final group (several versions need --expected)
 ```
-- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
+- The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helpers run only on the pinned venv; `final_test.py`, started with another Python and `--python VENV_PYTHON`, starts again on the venv; the others take no `--python`: started with another Python, they refuse.
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day.
 
 ## Done when
@@ -247,7 +262,10 @@ their idea names; a first version is built and judged on the unseen coins agains
 Steps 10 to 12: their tests pass on hand-made records (`helper/test_update.py`: a changed list builds a version, an
 unchanged one does not, ready and not ready against holding, the final test's refusals, its record before the run);
 status 2026-11-26: met on hand-made records only; no common record exists yet, and no final test has been made
-(`../../runs/BUILD_A4_PORTFOLIO.md`).
+(`../../runs/BUILD_A4_PORTFOLIO.md`). On 2026-12-21: 291 register books have a common record; two final tests made,
+`final_XLM-SOL-DASH-UNI-LINK-FET-SHIB` (v8, decision "go", 2026-12-03) and `final_ICP-CVX-QNT-MANA` (`a1218_today` and
+`a1218_distinct_bets`, done, decision empty). Tests on 2026-12-21: `test_update.py` 31, `test_boxes.py` 5,
+`test_sizing.py` 3, `test_addition.py` 2.
 
 Holding from the data files (A10), the return at a 20 % fall (A11) and what a run adds (A8): their tests pass
 (`helper/test_update.py`, `helper/test_addition.py`); v3 and v4 measured again, nights 7 to 9 read; status 2026-11-27:
@@ -255,6 +273,16 @@ built (`../../runs/BUILD_A8_A10.md`).
 
 The final test's plan rule, refusal and report (2026-12-02, `helper/test_update.py`; the whole test end to end on
 three portfolio coins standing in for the final group: `../../runs/FINAL_TEST_REPORT_BUILD_RUN.md`).
+
+## Open
+- Open (found 2026-12-21, not decided): `addition.py` builds "with" and "without" by brief_order (`up.candidates` and
+  `up.select` without the parts in force), while step 10 builds by distinct_bets: what a run adds is measured on a
+  portfolio that is not the one in force.
+- Open (found 2026-12-21, not decided): the reasoning layer's judge (`../../reasoning/judge/helper/judge.py`) weighs an
+  added or removed strategy by `rule5` and checks the file's weights against it (`rule5_check`); a distinct_bets
+  version's weights are equal risk, so the check fails and the new weights are not those of the rules in force.
+- Open (found 2026-12-21, not decided): a version built by brief_order carries no `rule_set` (`update.build`); only its
+  `rules` text tells it.
 
 ## What this function does not do
 It does not change a strategy, choose ideas (step 7 and `select_next` never read it), read the unseen results to

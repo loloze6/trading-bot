@@ -28,7 +28,8 @@ step before it, and recorded under one run name.**
   code only), for the run viewer, for every backtest: under the committed names for a backtest confirmed by step 5 or
   profitable enough by step 6, under the local names (ignored by git) for any other; one journal line (`chart_files`).
   The rule is steps 5 and 6's results, not a judgment.
-- **The similarity register** (operator, 2026-11-22; topic 41): after the chart files, for an idea step 5 confirmed (its
+- **The similarity register** (operator, 2026-11-22; topic 41): after the chart files, the judge and (in the new data
+  use) step 9's common record, for an idea step 5 confirmed (its
   book paying or not), it calls `orchestration/ideas_similarities_check/` (code only): the book added to the register and
   compared with the paying books, a repair also with the idea it repairs; one journal line (`similarity_check`).
   `select_next` reads the register for the next idea's order. The rule is step 5's result.
@@ -42,14 +43,21 @@ step before it, and recorded under one run name.**
   (`unseen_test`). Step 7 has run before it and never reads its files. The rule is steps 5 and 6's results. **Not in
   the new data use** (`data_use.json` version 2; joined 2026-11-27): its unseen dates lie inside the research windows,
   and step 9's common record replaces it (`common/data_use.md`, "What it replaces").
+- **Step 9's common record** (`common/data_use.md`; `orchestration/common_record/card.md`): in a run whose `data_use.json`
+  says `"version": 2`, after the judge, for an idea step 5 confirmed and step 6 found profitable enough, it calls
+  `orchestration/common_record/helper/common_record.py PLAN --run --python` (code only); one journal line
+  (`common_record`); the row's `common_record`. Not called again when its file exists.
 - **The portfolio update** (2026-11-26, `common/data_use.md` step 10): in a run whose `orchestration/loop/<run>/data_use.json`
-  says `"version": 2`, right after a candidate's common record (its chart file and its result exist), it calls
-  `orchestration/combine/helper/update.py` (code only): a new portfolio version when the list of candidates changed;
+  says `"version": 2`, at the end of the run of the idea (after step 7 and the unseen test), whenever the candidate's
+  common record exists (its chart file and its result; a resumed call too), it calls
+  `orchestration/combine/helper/update.py` (code only): a new portfolio version when the list of candidates, the rules
+  in force or a candidate's record changed;
   one journal line (`portfolio_update`). A run without that file never calls it. The rule is the record's existence.
 - **A step that fails stops it** (2026-11-21, night 3): a called step whose helper fails ends the run of the idea, for
   steps 3 to 6, whose outputs the next step reads (an output left on disk by an earlier call is not read as this call's
   answer: step 3 called again for an unblocked refusal failed on the usage limit, and its old refusal was read instead).
-  A step 7 line, the chart files or the similarity check that fail are recorded in the journal and the run goes on. A model call the service
+  A step 7 line, the chart files, the judge, the common record, the similarity check, the unseen test or the portfolio
+  update that fail are recorded in the journal and the run goes on. A model call the service
   refused stops the run of the idea at any step with exit code `SERVICE_REFUSED` (`common/lib.py`), for the loop to
   retry later.
 - **It stops where a step stops.** A plan that is untestable or misses a component ends the run of that idea (the
@@ -60,7 +68,8 @@ step before it, and recorded under one run name.**
   **And an idea whose record read data since corrected** (`../../common/data_use.md`, section 3, "Corrected data";
   session E, 2026-12-18): listed by the loop's check (`corrections.json`), its step 4 record, step 5 verdict, step 6
   check and judge's answer are set aside (`<step>/<run>/superseded/<id>__<record>/`) and steps 4 to 6 run again on
-  today's data; the journal says so (`retest`). Step 7's lines are not called again (their ideas are written).
+  today's data; the journal says so (`retest`). Step 7's lines are not called again (their ideas are written), nor
+  step 9's common record (its file exists).
 
 ## The fields of a run's row
 In `<name>_run/table.md` (and `table.json`, for code), one row per idea:
@@ -104,6 +113,11 @@ In `<name>_run/table.md` (and `table.json`, for code), one row per idea:
    - Used by: the run's reading; the portfolio's analysis.
    - Without it: a census by hand each time.
 
+5d. **judge** (a column of `table.md`, 2026-12-16): the judge's answer, or "not judged: the run serves no need" (section
+   "The judge").
+5e. **common_record, retest, backtest** (`table.json` only): step 9's index line for the idea (new data use); "corrected
+   data" when the idea was tested again; the backtest's id (`<idea>_<bar>`), with the row's `cost` and `consumption`.
+
 **Next to the table:**
 
 6. **The journal** (`journal.jsonl`): one line per step call: the time, the backtest, the step, called or skipped (its
@@ -131,7 +145,9 @@ orchestration/run_idea/
   <name>_run/
     table.md, table.json       one row per idea run, then the run's consumption (totals, per step)
     journal.jsonl              one line per step call (called or skipped, USD, seconds, model calls, files written, log)
-    logs/<backtest>/<step>.txt each helper's own output
+    logs/<backtest>/<step>.txt each helper's own output (not in git: `.gitignore`, `logs/`)
+    judge/<backtest>.json      the judge's answer (a run that serves a need)
+    superseded/<backtest>__<record sha>/   a judge's answer set aside (corrected data)
 The steps' files for the run, in their usual named-run folders:
   01_brief/<name>_run/briefs/              the brief (a copy)
   02_ideation/<name>_run/ideas/            the idea (a copy)
@@ -140,6 +156,9 @@ The steps' files for the run, in their usual named-run folders:
   05_verification/<name>_run/verdicts/     its verdict
   06_profitability/<name>_run/checks/      its check
   07x_<line>/<name>_run/<backtest>/        each line's analysis, with its ideas/
+  04_backtest, 05_verification, 06_profitability/<name>_run/superseded/<backtest>__<record sha>/   files set aside (corrected data)
+  04_backtest/<name>_run/common/backtests/<backtest>/   step 9's common record (new data use)
+  orchestration/common_record/<name>_run/<backtest>.json   its result
   04_backtest, 05_verification, 06_profitability/<name>_run/unseen_*/   the unseen test's files (confirmed and profitable ideas)
   orchestration/unseen_test/<name>_run/   the unseen test's results
 ```
@@ -152,7 +171,7 @@ python3 orchestration/run_idea/helper/run_idea.py IDEA_FILE --run NAME_run --pyt
 - The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - `IDEA_FILE`: the idea (step 2's or step 7's format).
 - `--run`: the run's name; its folders are created when needed.
-- `--python`: the interpreter of a venv with `trading-bot/requirements.txt` (steps 4, 5 and 7 run code on the record with it).
+- `--python`: the interpreter of a venv with `trading-bot/requirements.txt` (steps 4, 5 and 7, step 9's common record and the unseen test run code with it).
 - `--brief`: the brief file; by default, the brief the idea's header names, found among the steps' brief folders.
 - `--model`: the model for steps 3, 5 and 7 (default: each helper's own).
 
@@ -190,4 +209,4 @@ Status: met on the fixed input (`validation/reading.md`), for the operator's rev
 It does not choose ideas, loop, change a step, or judge a result.
 
 ## The judge (2026-12-16, the operator: "launch the judge on every run of the research workflow independently from step 5 or 6 results")
-In a run that serves a need (`orchestration/loop/<run>/need.json`), right after the chart files, every backtested idea, whatever steps 5 and 6 say: `reasoning/check/helper/check.py --campaign C --chart <the record's daily file> --out orchestration/run_idea/<run>/judge/<rid>.json` (code only). The answer is in the idea's row (column "Judge"): reduces the cause or not, in the window and outside. A run without a need: "not judged: the run serves no need".
+In a run that serves a need (`orchestration/loop/<run>/need.json`), right after the chart files, every backtested idea, whatever steps 5 and 6 say: `reasoning/check/helper/check.py --campaign C --chart <the record's daily file> --out orchestration/run_idea/<run>/judge/<rid>.json` (code only). The answer is in the idea's row (column "Judge"): reduces the cause or not, in the window and outside. A run without a need: "not judged: the run serves no need". Not called again when its answer exists; a retest sets the answer aside, so the idea is judged again. Its readers: line 7.d is told the answer when the idea reduces the cause (`in_run.note`), and `select_next` puts the follow-ups of such an idea in group 1.5.
