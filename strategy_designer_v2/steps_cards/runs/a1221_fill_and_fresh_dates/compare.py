@@ -1,5 +1,5 @@
 """v8 against v24 (and v27) on the fresh dates (A1221_FILL_AND_FRESH_DATES_RUN.md, section 4): the four metrics of the
-expected outcomes (Sharpe; yearly return at a 20 % worst fall; return and worst fall at the same size), each against
+expected outcomes (Sharpe; yearly return at a 20 % worst fall, `update.at_fall`; return and worst fall at the same size), each against
 holding, the error on the Sharpe gap, the same on the days fresh to every reading, the parts by bar size and the
 stretches; and the check that a strategy run in two versions has the same chart. By the forward record's functions.
 
@@ -12,6 +12,8 @@ import pandas as pd
 STEPS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(STEPS / "orchestration" / "forward_record" / "helper")); sys.path.insert(0, str(STEPS / "common"))
 import forward_record as fr  # noqa: E402
+sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
+import update as up  # noqa: E402  (at_fall: the project's "yearly return at a 20 % worst fall")
 
 VERSIONS = ["v8", "v24", "v27"]
 FRESH_ALL = "2026-11-18"       # the first day no reading had seen (section 4 (c))
@@ -26,8 +28,8 @@ def metrics(r, size):
     """The four metrics on daily returns r at weights adding to `size`: at the same size (÷ size)."""
     r = np.asarray(r, dtype=float)
     s, s1 = fr.stats(r), fr.stats(r / size)
-    yearly = (1 + s["return"]) ** (365 / len(r)) - 1
-    at20 = yearly * 0.20 / s["worst_fall"] if s["worst_fall"] else None
+    af = up.at_fall(pd.Series(r))        # the scale for a 20 % worst fall on the daily returns, then compounded
+    at20 = af["yearly"] if af else None
     return {"days": len(r), "sharpe": s["sharpe"], "at20": at20, "return": s["return"], "fall": s["worst_fall"],
             "return1": s1["return"], "fall1": s1["worst_fall"]}
 

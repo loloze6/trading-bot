@@ -91,13 +91,19 @@ expectation was F2 with v27's worst fall shallower: **both happened** (v27 −0.
 
 | | Weights add to | Return | Sharpe | Worst fall | Yearly return at a 20 % fall |
 |---|---|---|---|---|---|
-| v27 | 1.000 | +0.64 % | 0.86 | −0.85 % | 50 % |
-| v24 | 2.137 | +4.96 % | 1.77 | −3.47 % | 101 % |
+| v27 | 1.000 | +0.64 % | 0.86 | −0.85 % | 42 % |
+| v24 | 2.137 | +4.96 % | 1.77 | −3.47 % | 135 % |
 | v24 at v27's size (÷ 2.137) | 1.000 | +2.33 % | 1.77 | −1.63 % | (same) |
 | Holding the 25 coins | | −17.89 % | −0.66 | −48.67 % | |
 
-(The last column, the yearly return scaled to a 20 % worst fall, is the one F1 names; on 110 days a worst fall under
-4 % makes it a rough figure: it ranks the versions as the Sharpe does.)
+(The last column, the yearly return scaled to a 20 % worst fall (`update.at_fall`), is the one F1 names; on 110 days a
+worst fall under 4 % makes it a ranking aid, not a forecast: it ranks the versions as the Sharpe does.)
+
+**Corrected 2026-12-21 (the designer's review):** the yearly return at a 20 % fall was first computed as the yearly
+return × 0.20 / the worst fall; it is now the project's measure, `at_fall` (`orchestration/combine/helper/update.py`:
+the scale that gives a 20 % worst fall on the daily returns, then the scaled returns compounded), in `reading.py`
+and `compare.py`. The figures changed (v27 50 % → 42 %, v24 101 % → 135 %, v8 183 % → 356 %), the ranking did not. On
+110 days, with worst falls of 1 to 4 %, this score scales a short record up many times: a ranking aid, not a forecast.
 
 **Per bar size** (each part: its strategies at their own weights, what the part added to the portfolio's day):
 
@@ -209,16 +215,20 @@ same strategy the same result in all three runs.
 3. **Not every day is fresh to every reading.** No rule that built v8 read a day after 2026-08-31, but 10 of its 15
    strategies were run alone to 2026-11-17 before v8 was built. On the 32 days fresh to every reading (11-18 to 12-19)
    the Sharpe has an error of about 3.4 on its own and the gap's error is about 2.8 (correlation 0.65 there): those days
-   can rank nothing. Their yearly return at a 20 % fall is negative for every version (a loss scaled up): not a ranking.
+   can rank nothing. Their yearly return at a 20 % fall is negative for every version (v8 −83 %, v24 −86 %, v27 −93 %: a month's
+   loss scaled up and compounded): not a ranking.
+5. The yearly return at a 20 % fall (`update.at_fall`; corrected after review, see section 3's note: 183 → 356 % for
+   v8, 101 → 135 % for v24, 50 → 42 % for v27, the ranking unchanged) scales 110 days with falls of 1 to 3 % up to a
+   20 % fall: a ranking aid, not a forecast.
 4. The Sharpe of the 32 days is computed with no 60-day minimum (the forward record would say "too few days").
 
 **Which expected outcome happened: G1, v8 wins M1 to M4** (not my expectation, G2: the 3 strategies did not pay).
 
 | Every day (110) | Weights add to | Return | Sharpe | Worst fall | Yearly at a 20 % fall | Return at size 1 | Worst fall at size 1 | Above holding: return / Sharpe |
 |---|---|---|---|---|---|---|---|---|
-| **v8** | 1.9694 | +6.56 % | **2.46** | −2.56 % | **+183 %** | **+3.31 %** | **−1.31 %** | yes / yes |
-| v24 | 2.1372 | +4.96 % | 1.77 | −3.47 % | +101 % | +2.33 % | −1.63 % | yes / yes |
-| v27 | 0.9998 | +0.64 % | 0.86 | −0.85 % | +50 % | +0.64 % | −0.85 % | yes / yes |
+| **v8** | 1.9694 | +6.56 % | **2.46** | −2.56 % | **+356 %** | **+3.31 %** | **−1.31 %** | yes / yes |
+| v24 | 2.1372 | +4.96 % | 1.77 | −3.47 % | +135 % | +2.33 % | −1.63 % | yes / yes |
+| v27 | 0.9998 | +0.64 % | 0.86 | −0.85 % | +42 % | +0.64 % | −0.85 % | yes / yes |
 | Holding the 25 coins | | −17.89 % | −0.66 | −48.67 % | | | | |
 
 | The 32 days fresh to every reading | Return | Sharpe | Worst fall | Return at size 1 | Worst fall at size 1 | Above holding: return / Sharpe |
