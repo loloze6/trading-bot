@@ -2,8 +2,7 @@
 
 ## State (read first when resumed)
 **2026-12-21 02:10 UTC.** The designer's review (2026-12-20 23:26) done: the three runs merged, v27 built with them,
-the clean figure, proposals A (ready, not run) and B (topic 79). Still running: today's rules on the full pool
-(context for section 5). Earlier state: **2026-12-20 23:30 UTC: done, for the designer's review.** Branch `a1220-next-version` from
+the clean figure, proposals A (ready, not run) and B (topic 79). Nothing running. Earlier state: **2026-12-20 23:30 UTC: done, for the designer's review.** Branch `a1220-next-version` from
 `origin/ccr-6624e33e-aakrpv` (`da444b6fb8a`). Done: the rules in force set to "distinct_bets"; v25 built by step 10
 with its two figures and its analysis; the final draw checked: no sound draw (not run; proposals below). Nothing
 running. Nothing writes the live file.
@@ -18,8 +17,7 @@ included); 2026 is 2 windows.
   were made here by the standard tool (6 confirmed books with neither are outside both rules).
 - **The version by the new rule with them is v27** (step 10; v26 is the same version built before the last 2 records,
   its strategies identical): **290 candidates, 37 strategies**, ready (Sharpe 2.51 against holding 1.06).
-- **Its two figures:** in sample **+91.1 %** a year at a 20 % worst fall; honest **+67.6 % (Sharpe 2.12)**. Today's rules
-  on the same pool: see section 5. **The clean figure, without the direction run's books (chosen on every year): +54.5 %
+- **Its two figures:** in sample **+91.1 %** a year at a 20 % worst fall; honest **+67.6 % (Sharpe 2.12)** against today's rules +39.4 % (1.57) on the same 229 books. **The clean figure, without the direction run's books (chosen on every year): +54.5 %
   (Sharpe 2.06) against today's rules +38.4 % (1.56)** on the same 222 books, 17 of 24 windows above (luck 3.2 %);
   2026 -6.1 % against +2.1 %.
 - **Of the night's runs, 2 strategies enter:** the model run's 136-01.g1.e2 ("a convex-scaled fall rebounds", 11.0 %;
@@ -134,7 +132,7 @@ that enters runs on 4-hour bars, which v8 already trades (one of its strategies 
 | | in sample | honest (the judge, every book with a common record and a research chart) | honest without the direction run's books |
 |---|---|---|---|
 | v27 (new rule) | +91.1 % (Sharpe 2.51) | **+67.6 % (2.12)**, 229 books | **+54.5 % (2.06)**, 222 books |
-| today's rules, the same pool | | (section 5) | **+38.4 % (1.56)**; the new rule above in 17 of 24 windows (luck 3.2 %) |
+| today's rules, the same pool | | +39.4 % (1.57); new rule's 2026 +8.4 % against +2.1 % (the direction run's part) | **+38.4 % (1.56)**; the new rule above in 17 of 24 windows (luck 3.2 %) |
 | by sub-period, without the direction run: 2018-21 / 2022-25 / 2026 at one scale | | | new +101.2 / +34.7 / **-6.1 %**; today's +73.3 / +20.7 / **+2.1 %** |
 **Reading.** The night's runs add one bet of weight (136-01.g1.e2) and one small one; the clean figure moves from about
 +60 % (2026-12-18, 197 books) to +54.5 % on the larger pool, still 16 points above today's rules on the same pool.
