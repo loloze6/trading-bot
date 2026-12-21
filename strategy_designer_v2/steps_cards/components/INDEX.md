@@ -366,3 +366,7 @@ n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | TradeCountRatio
 n1217_tradesize_run | 133-03_small-trade-burst-move-reverts_1d | CrowdBurstReversalComponent | built: SmallTradeBurstScaledReversalComponent {"count_period": 30, "size_period": 30, "vol_period": 30}
 n1217_model_run | 133-03_negative-autocorrelation-reversal_1d | AutocorrelationWeightedReversal | built: AutocorrelationWeightedScaledReversalComponent {"period": 60}
 n1217_fast4h_run | 137-01_deep-heavy-breakout-joint-continuation_4h | HeavyBreakoutDepthComponent | built: BreakoutInMeanRangesVolumeRatioComponent {"base_period": 30, "period": 6, "volume_period": 30}
+n1218_funding_corrected_run | 133-01_high-funding-precedes-decline_1d | FundingRateDeviationComponent | built: FundingRateComponent {"base_period": 90, "period": 1}
+n1218_funding_corrected_run | 133-02_low-funding-precedes-rise_1d | FundingDeviationFromMean | exists: FundingRateComponent {"base_period": 90, "period": 1, "scale": "bp"}
+n1218_funding_corrected_run | 133-05.g1_funding-below-own-norm-rises_1d | FundingRateZScoreComponent | built: FundingRateComponent {"base_period": 60, "exclude_current": 0, "period": 1, "scale": "std"}
+n1218_funding_corrected_run | 133-05.g2_extreme-funding-either-way-rises_1d | FundingRateDeviationZComponent | cannot build: no answer passed the checks after 3 attempts

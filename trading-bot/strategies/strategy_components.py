@@ -995,77 +995,110 @@ class FundingRateMeanReversionComponent(SubStrategyComponent):
 
 class FundingRateComponent(SubStrategyComponent):
     """
-    Graded version of FundingRateMeanReversionComponent (D-051). Every bar:
+    Funding against its own norm (contrarian sign), on every bar:
 
-        raw_value = -(mean of funding_rate over the last `period` rows, bar t included) x 10000
+        m = mean(funding_rate[t - period + 1 .. t])                       (bar t included)
+        base_period = 0:  raw_value = -m x 10000
+        base_period > 0:
+            exclude_current = 1 (default): B = funding_rate[t - base_period .. t - 1]   (bar t excluded)
+            exclude_current = 0:           B = funding_rate[t - base_period + 1 .. t]   (bar t included)
+            b = mean(B), d = m - b
+            scale = "bp" (default): raw_value = -d x 10000
+            scale = "std":          raw_value = -d / s, s = std (ddof 1) of B; 0.0 when s = 0
 
-    the funding rate in basis points, sign flipped (contrarian: negative when longs pay). `period` 1 (the default) is
-    the latest funding print, the original output, unchanged. A larger `period` is the average rate over the last
-    `period` bars (setting added 2026-12-17, the data map: the same measure over a window, components card rule 1):
-    a bar's row is the funding paid over the bar (FEED_AGG 'accrue', 2026-12-17: the rates in force during it summed),
-    so on 1h bars `period` 24 is the average hourly rate a position paid over the last day, and on 1d bars `period` 1
-    is the day's funding and `period` 7 the mean daily funding of the last week (before 2026-12-17 a 1d row carried
-    only the day's last hourly rate). Measured (12 portfolio coins, 2020-2026, before the sign flip, bp): 1h median
-    +0.13 (5th to 95th percentile -0.23 to +0.69); 1d median +2.5 (-4.3 to +16.0). No threshold and no scaling_factor:
-    natural units, the config's transforms scale it (`negate` gives the carry reading: positive when longs pay).
-    Units: basis points of the funding paid over one bar. On the Kraken venue (the workflow's) the feed is
-    local_data/krakenfutures_<SYMBOL>_funding_1h.csv, a rate per hour (a usual 0.01 % per 8 h reads 0.125 bp); before
-    Kraken's own history the rows are Binance's, converted to the same unit (local_data/README.md 3.3b).
+    With period 1, base_period 60, scale "std", exclude_current 0:
+        -(funding_rate[t] - mean(funding_rate[t-59 .. t])) / std(funding_rate[t-59 .. t]).
 
-    Data: 'funding_rate', merged by DataManager (agg 'accrue', fill 'carry_forward'): every bar carries the funding
-    paid over it, from rates known before its close.
-    No lookahead: a print is never attached before its own timestamp. A
-    missing column, None or NaN among the rows read gives NaN (a data gap -- never a fabricated
-    0.0, which would read as a real "no funding" print).
+    Range & sign: unbounded, signed. Positive when funding sits below its base (or below 0 with base_period 0),
+    negative above it, 0 when the recent mean equals the base mean. With "std" and exclude_current 0 the window holds
+    bar t, so with period 1 the size is at most (base_period - 1) / sqrt(base_period). Graded, continuous in the funding.
+    The defaults, and exclude_current 1 with every other setting, give the original output, unchanged.
+    Warm-up: max(2, period) with base_period 0; max(2, period, base_period + exclude_current) otherwise.
 
-    WHY THIS CANNOT LEAK: it reads only the funding_rate column of the last `period` rows, bar t included; a rate is
-    attached to a bar only when it was stamped before the bar's close (feed funding_rate: window 0, delay 0; the
-    causality guard of DataManager refuses a later one).
+    NaN: a missing `funding_rate` column, or a None or NaN among the rows read, gives NaN. s = 0 gives 0.0 ("std").
+    Building raises for period not an integer >= 1, base_period not an integer >= 0, exclude_current not 0 or 1,
+    base_period 1 with "std", scale other than "bp" or "std", or scale "std" with base_period 0.
+
+    WHY THIS CANNOT LEAK: it reads only the `funding_rate` column of the last max(period, base_period +
+    exclude_current) rows of data, the last row being bar t; it never reads a row after bar t.
     """
 
     consumes_feeds = ("funding_rate",)
 
     def __init__(self, name="FundingRate", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _list_period("FundingRateComponent", self.parameters.get("period", 1))
+        self.period = self._int_param("period", 1, 1)
+        self.base_period = self._int_param("base_period", 0, 0)
+        self.exclude_current = self._int_param("exclude_current", 1, 0)
+        if self.exclude_current not in (0, 1):
+            raise ValueError(
+                f"FundingRateComponent: exclude_current must be 0 or 1, got {self.exclude_current}")
+        self.scale = self.parameters.get("scale", "bp")
+        if self.scale not in ("bp", "std"):
+            raise ValueError(f"FundingRateComponent: scale must be 'bp' or 'std', got {self.scale!r}")
+        if self.scale == "std" and self.base_period == 0:
+            raise ValueError("FundingRateComponent: scale 'std' needs base_period >= 2")
+        if self.scale == "std" and self.base_period == 1:
+            raise ValueError("FundingRateComponent: scale 'std' needs base_period >= 2, got 1")
         self._raw_value = 0.0
 
-    def update(self, data: pd.DataFrame):
+    def _int_param(self, key, default, minimum):
+        v = self.parameters.get(key, default)
+        if isinstance(v, bool):
+            raise ValueError(f"FundingRateComponent: {key} must be an integer >= {minimum}, got {v!r}")
+        try:
+            iv = int(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"FundingRateComponent: {key} must be an integer >= {minimum}, got {v!r}")
+        if iv != v or iv < minimum:
+            raise ValueError(f"FundingRateComponent: {key} must be an integer >= {minimum}, got {v!r}")
+        return iv
+
+    def update(self, data):
         self.data = data
         self._raw_value = 0.0
         self.debug_info = {}
-
         if not self.is_ready():
             return
-
-        if "funding_rate" not in data.columns:
-            self._raw_value = float('nan')
-            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'funding_rate_missing'}
-            return
-        values = pd.to_numeric(data["funding_rate"].iloc[-self.period:], errors="coerce").to_numpy(dtype=float)
-        if np.isnan(values).any():
-            self._raw_value = float('nan')
-            self.debug_info = {'nan_policy': 'propagate_invalid', 'reason': 'funding_rate_missing'}
-            return
-
-        funding_rate = float(values.mean()) if self.period > 1 else float(values[-1])
-        self._raw_value = -funding_rate * 10000.0
         self.confidence = 1.0
-        self.debug_info = {"funding_rate": funding_rate, **({"period": self.period} if self.period > 1 else {})}
+        if "funding_rate" not in data.columns:
+            self._raw_value = float("nan")
+            self.debug_info = {"error": "missing funding_rate"}
+            return
+        f = pd.to_numeric(data["funding_rate"], errors="coerce").astype(float).to_numpy()
+        n = len(f)
+        recent = f[n - self.period:]
+        if np.isnan(recent).any():
+            self._raw_value = float("nan")
+            return
+        m = float(np.mean(recent))
+        if self.base_period == 0:
+            self._raw_value = float(-m * 10000.0)
+            self.debug_info = {"recent_mean": m}
+            return
+        stop = n - self.exclude_current
+        base = f[stop - self.base_period:stop]
+        if np.isnan(base).any():
+            self._raw_value = float("nan")
+            return
+        b = float(np.mean(base))
+        d = m - b
+        if self.scale == "bp":
+            self._raw_value = float(-d * 10000.0)
+            s = float("nan")
+        else:
+            s = float(np.std(base, ddof=1))
+            self._raw_value = 0.0 if not s > 0 else float(-d / s)
+        self.debug_info = {"recent_mean": m, "base_mean": b, "base_std": s,
+                           "exclude_current": self.exclude_current}
 
-    def is_ready(self) -> bool:
+    def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
-    def get_required_periods(self) -> int:
-        # 2, not 1: the strategy engine needs 2 history values before it
-        # forecasts, and a component's history buffer is sized from this.
-        return max(2, self.period)
-
-
-# ============================================================================
-# COMPONENT: FEAR & GREED CONTRARIAN  (H-041-C, Improvement 01)
-# edge_source.category: persistent_behavioral_bias
-# ============================================================================
+    def get_required_periods(self):
+        if self.base_period == 0:
+            return max(2, self.period)
+        return max(2, self.period, self.base_period + self.exclude_current)
 
 class FearGreedContrarianComponent(SubStrategyComponent):
     """
