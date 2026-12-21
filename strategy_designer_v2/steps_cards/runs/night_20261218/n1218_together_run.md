@@ -56,3 +56,28 @@ step 1 brief 0.61, step 2 ideas 0.14, step 3 plans 0.67, step 4 backtest 0.00 (n
 3. Most of the run's turns were lost not to the layer but to a missing quantity (a share of coins) and then a broken older test; both are now fixed, and the quantity exists.
 4. The ideas that matter most for the theme (a broad fall, a broad rise) are exactly the ones not yet tested: the result is "not yet known", not "nothing".
 5. I recommend resuming the loop for these 5 ideas (about 15 USD left) before judging the theme.
+
+## Resumption of 2026-12-21 (the operator's decision A41 "some": total budget 30 USD)
+Branch `n1218_together_run` at `34036ccccab` (brought onto working-branch code `15e3bdc3355`; component `OtherCoinsFallShareComponent` built). Resumed with
+`loop.py --run n1218_together_run --python /home/user/venv/bin/python --budget 30`, same brief 133 (no second brief, no discovery turned into a brief).
+Times UTC, 03:35 to 04:57 on 2026-12-21. Stop line: "budget reached (30.33 of 30.00 USD)". One loop process, no restart, no usage-limit refusal.
+
+| What | Count |
+|---|---|
+| Ideas turned (loop turns 8 to 26) | 19 |
+| Reached plan and backtest (step 3 plan using the share-of-coins component, step 4 ran) | 16, including the 4 unblocked ones: 133-01, 133-02, 133-04, 133-03.c1 |
+| Step 3 "missing-components" | 3: 133-01.c2.g1, 133-04.c2.g1, 133-04.c2.g2 (each 0.07 USD; wishes left open when the budget was reached) |
+| Step 5 verdicts | 16 "no effect" (from -0.78 for 133-04.c3 to +0.96 for 133-04); no "real" |
+| Step 6 | 16 "not profitable enough" (every one fails Sharpe minus holding's Sharpe, and Calmar or Lowest Sharpe) |
+| Real and paying | **0**; no id, no common record folder |
+| Unseen-dates test, judge | none run (nothing confirmed and profitable; no need given) |
+| Failures | none (no failed idea, no refused call). The run total is the loop's 30.33 USD |
+
+USD by step this resumption (journal, 20.31 of them): step 3 plans 3.41, step 4 0.00, step 5 verdicts 3.34, step 6 0.00, step 7.g 6.22, step 7.c 7.34. The components step ran once (04:26, 1 wish answered, 1.19 USD, in the loop's total). Whole run: 22 ideas in the table, 24 turns in all.
+
+### Reading (five lines)
+1. The four ideas the run rests on (broad falls, broad rises) are now tested with the share-of-coins component: 133-01 (-0.48), 133-02 (-0.07), 133-03.c1 (-0.04), plus the lone-move ideas: none has an effect.
+2. 16 of 16 backtested ideas read "no effect" and none pays; the theme's own last line (133-01.c2.c1, step 7.c) says the effect is not in the data: broad 5-day moves neither revert nor continue.
+3. This covers both sides, 1-day and week lookbacks, calm, choppy and falling regimes, on 12 coins, outcome the coin's own next 5 days; "calm broad falls continue" came closest (+0.35, +0.30) and still failed step 6.
+4. Not tested: other outcomes (relative to the other coins, not the coin's own move), another coin list or a bigger one, a faster bar; the 3 ideas stopped at step 3 (an agitation measure) wait for a component.
+5. Step back before another run on this theme: measured is the share of coins as the situation on this list; untested is the outcome side and the list.

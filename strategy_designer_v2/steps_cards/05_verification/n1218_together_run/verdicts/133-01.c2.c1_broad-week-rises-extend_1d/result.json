@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 10-bar excess return of in-regime cases over holding the coin",
+    "value": 0.0040117784972138635,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 0.29730828746489313
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and supporting check > 0); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess above median forecast minus below median",
+    "value": 0.035867281224182146,
+    "passed": true
+  },
+  "counts": {
+    "cases": 881,
+    "distinct days": 131
+  },
+  "decided_by": "The t of the mean excess return lies between -2 and 2: inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.297 (below 1), 881 cases (30 needed).",
+  "reading": "Coin 5-bar return recomputed from closes inside each window (first 5 bars of a window, where it cannot be computed, left out of the check), breadth taken as recorded centred share + 0.5 or recomputed from other closes; cases are grid bars (positions 0,10,20,...) with forecast > 0 and a full 10-bar forward return in the window; the coin's mean is over all its grid returns in all windows; cases equal to the median forecast are in neither half; t uses per-day summed deviations with a D/(D-1) correction; below the minimum counts the status is 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.297 (below 1), 881 cases (30 needed)",
+    "t_in_idea_direction": 0.29730828746489313,
+    "cases": 881
+  }
+}

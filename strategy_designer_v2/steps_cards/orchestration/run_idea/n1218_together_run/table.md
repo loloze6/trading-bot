@@ -22,20 +22,24 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-04.c2_lone-fall-continues-choppy | 133-04_lone-fall-continues | plan | no effect (-0.54) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c2.c1_choppy-broad-rise-reverts; 7.g: 133-04.c2.g1_choppy-agitated-broad-move-fades, 133-04.c2.g2_choppy-broad-rally-next-day-giveback | 1.35 | 6.9 |
 | 133-04.c2.g1_choppy-agitated-broad-move-fades | 133-04.c2_lone-fall-continues-choppy | missing-components | - | - | - | - | - | 0.07 | 0.2 |
 | 133-04.c2.g2_choppy-broad-rally-next-day-giveback | 133-04.c2_lone-fall-continues-choppy | missing-components | - | - | - | - | - | 0.07 | 0.2 |
+| 133-04.c3_broad-fall-continues | 133-04_lone-fall-continues | plan | no effect (-0.78) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c3.c1_broad-fall-rebounds-next-day, 133-04.c3.c2_deep-broad-fall-reverts; 7.g: no ideas: Across breadth buckets on 1-, 3- and 5-day lookbacks, both directions, regimes, years, own depth, weekdays and the book's extreme days, nothing stands out from chance at this many looks. The one regime cell near t 2 (falling calm, F4) repeats decline-fade shorts the map already holds, and the weekend pattern (F6) is unclustered coin-days of a short book, not an independent effect. | 1.14 | 5.4 |
+| 133-01.c1.c1_calm-broad-rises-revert | 133-01.c1_calm-broad-falls-continue | plan | no effect (-0.51) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.c1.c1.c1_calm-lone-rises-fade, 133-01.c1.c1.c2_calm-broad-falls-continue; 7.g: no ideas: I compared about a hundred cells across breadth, agreement, trend, agitation, move size, volatility ratio, weekday and the book's extreme days. The brief's breadth contrast is absent (F1, F2), the only cells near t 2 are either already held on the regime map (F4, F5) or do not hold up from one sample to the next (F5), and none stands out enough to count as more than chance given how many angles were looked at. | 1.18 | 6.7 |
+| 133-01.c2.c1_broad-week-rises-extend | 133-01.c2_calm-broad-week-falls-extend | plan | no effect (+0.30) | not profitable enough (failed: Sharpe minus holding's Sharpe, Calmar) | not judged: the run serves no need | - | 7.c: no ideas: The theme's effect is not in the data. Broad 5-day moves neither revert nor continue (F1, F3), the share of coins moving with a coin does not change what follows at any lookback or horizon (F2), and lone moves show continuation only in small, unsure groups (F4, F6) that do not support a trade.; 7.g: no ideas: The brief's contrast between broad and lone moves does not show here (F1, F2). The one pattern near significance is a coin's own volatility-scaled rise continuing (F3), which is not graded, does not hold across horizons, and repeats the swing-scaled rise-continuation books the map already holds. The remaining cells are within chance for the roughly 60 angles read (F4). | 1.10 | 5.0 |
+| 133-02.c1.c1_falling-calm-broad-fall-continues | 133-02.c1_calm-broad-fall-continues | plan | no effect (-0.31) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1.c1.c1_broad-fall-rebounds-calm-bear, 133-02.c1.c1.c2_lone-fall-rebounds-calm-bear; 7.g: 133-02.c1.c1.g1_lone-fall-rebounds | 1.26 | 6.9 |
 
 ## Consumption
-18 ideas, 17.96 USD, 98.4 minutes in all.
+22 ideas, 22.65 USD, 122.5 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 3.65 | 9.9 |
-| step4_backtest | 0.00 | 48.5 |
-| step5_verdict | 2.95 | 9.8 |
-| step6_check | 0.00 | 0.6 |
+| step3_plan | 4.08 | 11.8 |
+| step4_backtest | 0.00 | 58.7 |
+| step5_verdict | 3.75 | 12.4 |
+| step6_check | 0.00 | 0.8 |
 | chart_files | 0.00 | 0.3 |
-| step7_7.g | 4.88 | 11.9 |
-| step7_7.a | 0.00 | 0.1 |
-| step7_7.d | 0.00 | 0.1 |
-| step7_7.e | 0.00 | 0.1 |
-| step7_7.b | 0.00 | 0.1 |
-| step7_7.c | 6.49 | 16.9 |
+| step7_7.g | 6.63 | 16.5 |
+| step7_7.a | 0.00 | 0.2 |
+| step7_7.d | 0.00 | 0.2 |
+| step7_7.e | 0.00 | 0.2 |
+| step7_7.b | 0.00 | 0.2 |
+| step7_7.c | 8.19 | 21.2 |

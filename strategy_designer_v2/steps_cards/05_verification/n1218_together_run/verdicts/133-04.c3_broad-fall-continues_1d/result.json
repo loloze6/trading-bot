@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move in the short direction (return minus normal drift)",
+    "value": -0.004783411665097484,
+    "statistic": {
+      "name": "t of the mean, day-clustered",
+      "value": -0.7774832016474024
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger-|forecast| half minus smaller half",
+    "value": -0.0024894445980291,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 290,
+    "cases": 1948
+  },
+  "decided_by": "t of the mean unusual move lies between -2 and 2 (or sign and t disagree): neither confirm nor reject. No effect (common/verdicts.md): t in the idea's direction -0.777 (below 1), 290 cases (30 needed).",
+  "reading": "Active bars whose own 3-bar return cannot be computed inside the window (first 3 rows) or whose fall share is unknown are left out of the situation check; the fall share is the recorded broad_fall raw value (recomputed from other_close columns where missing); cases are grid bars (positions 0,5,10,... of each window) with forecast < 0 and a 5-bar return inside the window; drift is the coin's mean 5-bar return on the same grid over all its windows; t is the mean over a day-clustered standard error (deviations summed per calendar day); the larger-share half is |forecast| strictly above the median, the smaller-share half at or below it; the plan's 30 case-day minimum maps to 'not observable'.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.777 (below 1), 290 cases (30 needed)",
+    "t_in_idea_direction": -0.7774832016474024,
+    "cases": 290
+  }
+}

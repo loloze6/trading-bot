@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move after short bets (short direction)",
+    "value": -0.0026636024845012097,
+    "statistic": {
+      "name": "t of the mean, same-day cases summed",
+      "value": -0.5064453193812205
+    },
+    "threshold": "mean > 0 with day-clustered t >= 2 (confirm), t <= -2 (reject), with at least 30 distinct case days"
+  },
+  "supporting_check": {
+    "name": "top-half |forecast| mean unusual move minus bottom-half",
+    "value": -0.003982754454470743,
+    "passed": false
+  },
+  "counts": {
+    "distinct case days": 408,
+    "cases": 1453
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.506 (below 1), 408 cases (30 needed).",
+  "reading": "Situation recomputed from prices inside each window (coin 3-bar close return > 0 and, among the other coins with a valid 3-bar return on that bar, a share strictly rising > 0.5), bars whose situation cannot be computed (first 3 bars of a window) left out of the check; a case is a short-side bet (|forecast| rising >= 2 points from its lowest level on the short side since the last bet, reset at flat or a side change), the first such bet in each 5-bar grid cell (positions 0,5,10,... of each window), its return taken from the signal bar's close over 5 bars inside the window; normal drift is the coin's mean 5-bar return on the same grid over all its windows; the t clusters cases by UTC calendar day of the signal bar (deviations summed per day, G/(G-1) correction); the supporting check compares cases with |forecast| strictly above vs strictly below the median of the cases' |forecast| (not computable, so not passed, if either side is empty); the plan's 30-day minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 4099,
+    "in_regime": 4099,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.506 (below 1), 408 cases (30 needed)",
+    "t_in_idea_direction": -0.5064453193812205,
+    "cases": 408
+  }
+}

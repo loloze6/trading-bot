@@ -1,6 +1,9 @@
+133-01.c1.c1_calm-broad-rises-revert_1d: 2 ideas (2 explorations)
 133-01.c1_calm-broad-falls-continue_1d: 2 ideas (2 explorations)
+133-01.c2.c1_broad-week-rises-extend_1d: no ideas: The theme's effect is not in the data. Broad 5-day moves neither revert nor continue (F1, F3), the share of coins moving with a coin does not change what follows at any lookback or horizon (F2), and lone moves show continuation only in small, unsure groups (F4, F6) that do not support a trade.
 133-01.c2_calm-broad-week-falls-extend_1d: 2 ideas (2 explorations)
 133-01_broad-fall-coin-rebounds_1d: 2 ideas (2 explorations)
+133-02.c1.c1_falling-calm-broad-fall-continues_1d: 2 ideas (2 explorations)
 133-02.c1.g1_choppy-broad-rise-gives-back_1d: 2 ideas (2 explorations)
 133-02.c1_calm-broad-fall-continues_1d: 2 ideas (2 explorations)
 133-02.c2_choppy-broad-rise-pulls-back_1d: 3 ideas (2 explorations)
@@ -11,4 +14,5 @@
 133-03_lone-rise-continues_1d: 2 ideas (2 explorations)
 133-04.c1_lone-fall-rebounds-falling_1d: 2 ideas (2 explorations)
 133-04.c2_lone-fall-continues-choppy_1d: 1 ideas (2 explorations)
+133-04.c3_broad-fall-continues_1d: 2 ideas (2 explorations)
 133-04_lone-fall-continues_1d: 3 ideas (2 explorations)

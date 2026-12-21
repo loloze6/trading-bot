@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 10-bar move after short bets, signed for a short",
+    "value": -0.0033488103796757928,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.3096064231508542
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and check passed; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move upper |forecast| half minus lower half",
+    "value": 0.030622236088256365,
+    "passed": true
+  },
+  "counts": {
+    "cases": 507,
+    "distinct days": 209
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.310 (below 1), 507 cases (30 needed).",
+  "reading": "Own 3-day fall recomputed from closes inside each window and the others' down share read from broad_fall's last_history_value (+0.5), else recomputed from other_close columns, with active bars whose 3-day look-back falls before the window's first row left out of the agreement; a case is the first short bet (|forecast| rising at least 2 points from its lowest short level since the last bet) in each 10-bar grid cell from each window's first row, measured from that bar's close over 10 bars, drift is the coin's mean non-overlapping 10-bar return over all its windows, the day-clustered t uses sqrt(J/(J-1)\u00b7\u03a3_day(\u03a3 deviations)\u00b2)/n, and the split puts |post_pipeline_value| above the median in the upper half.",
+  "regime_check": {
+    "regime": "falling calm",
+    "active_bars": 2394,
+    "in_regime": 2394,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.310 (below 1), 507 cases (30 needed)",
+    "t_in_idea_direction": -0.3096064231508542,
+    "cases": 507
+  }
+}

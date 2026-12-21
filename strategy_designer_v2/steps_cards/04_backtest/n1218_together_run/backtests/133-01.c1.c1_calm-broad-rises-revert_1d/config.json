@@ -1,0 +1,121 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "breadth_share",
+        "class": "strategies.strategy_components.OtherCoinsFallShareComponent",
+        "params": {
+          "period": 3,
+          "side": "up",
+          "coins": "others",
+          "form": "share"
+        }
+      },
+      {
+        "id": "coin_rise",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 3
+        }
+      },
+      {
+        "id": "regime_agitation",
+        "class": "strategies.strategy_components.VolatilityMedianAgeComponent",
+        "params": {
+          "vol_period": 90,
+          "lookback_period": 365,
+          "max_bars": 20
+        }
+      }
+    ],
+    "vetoes": [
+      {
+        "id": "regime_agitation",
+        "transforms": [
+          {
+            "op": "identity"
+          }
+        ],
+        "rules": [
+          {
+            "op": "gt",
+            "value": -20
+          }
+        ],
+        "result": "chop"
+      }
+    ],
+    "rules": [
+      {
+        "regime": "mean_reversion",
+        "any_of": [
+          [
+            {
+              "id": "breadth_share",
+              "op": "gt",
+              "value": 0.5
+            },
+            {
+              "id": "coin_rise",
+              "op": "gt",
+              "value": 0.0
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "mean_reversion": {
+        "components": [
+          {
+            "id": "breadth_net",
+            "class": "strategies.strategy_components.OtherCoinsFallShareComponent",
+            "params": {
+              "period": 3,
+              "side": "up",
+              "coins": "others",
+              "form": "net"
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              },
+              {
+                "op": "negate"
+              }
+            ]
+          }
+        ]
+      },
+      "trending": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 5
+  },
+  "aux_feeds": [
+    "other_coins"
+  ]
+}
