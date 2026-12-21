@@ -6,14 +6,84 @@ coins (daily to 2026-11-17, 2026-11-25 or 2026-11-26; hourly and 4h to 2025-12-3
 bar size is built from the largest of them that divides it evenly: 2h from the hourly bars, 12h from the 4h bars (`trading-bot/data/coverage.py`, `data_bar`). The daily files are the hourly bars added up by day (measured:
 identical on 2,921 days for each default coin).
 
-The coins with data in each fold (the same on daily and hourly bars; listed 2026-11-18: 19 of the 66 coins with files
-today, the others are not listed; Open below):
+**The coins with data in each fold** are derived from the files, never written by hand (`common/data_coins.py`; line
+E37, the operator 2026-12-21): a coin with data has a daily file; its windows in a fold (A to D,
+`trading-bot/backtest/research_folds.py`) are those `data_use.md`'s section 3 uses, the warm-up aside (after its first
+90 days, no hole of more than one day, the file reaching the window's last day). The same list is what step 7 lets a
+line name (`07_common/helper/analyse.py`, `data_coins.coins()`). It replaces the hand list of 2026-11-18 (19 coins; 15
+of them equal to this rendering, 4 listed with fewer windows than the files give: `runs/E1221_COINS_RUN.md`).
 
-- All four folds A, B, C and D: BTC, ETH, LTC, XMR, XRP, ZEC (the default data).
-- Folds A and D, and part of B and C: ADA, DOGE, LINK, TRX, UNI, AAVE (in B and C: ADA 8 of 12 windows, DOGE 5,
-  LINK 6, TRX 4, UNI 2, AAVE 1).
-- Folds A and D only: AVAX, SOL, INJ, NEAR (NEAR in fold A: its last window only).
-- Fold D only: SUI, TAO, ONDO.
+<!-- the coins with data in each fold: rendered by common/data_coins.py from the files; never edited by hand -->
+66 coins with a daily file; for each, how many of the fold's 6 windows it is used in (blank: none).
+| Coin | A | B | C | D |
+|---|---|---|---|---|
+| AAVE | 6 | 1 | 1 | 6 |
+| ADA | 6 | 5 | 4 | 6 |
+| ALGO | 6 | 3 | 2 | 6 |
+| ALICE | 3 |  |  | 6 |
+| APE | 3 |  |  | 6 |
+| APT | 2 |  |  | 6 |
+| ARB | 1 |  |  | 6 |
+| ATOM | 6 | 4 | 3 | 6 |
+| AVAX | 5 |  |  | 6 |
+| AXS | 6 | 1 | 1 | 6 |
+| BAT | 6 | 3 | 3 | 6 |
+| BCH | 6 | 6 | 6 | 6 |
+| BTC | 6 | 6 | 6 | 6 |
+| CFX | 6 | 1 |  | 6 |
+| CHZ | 6 | 3 | 3 | 6 |
+| COMP | 6 | 2 | 1 | 6 |
+| CRV | 6 | 2 | 1 | 6 |
+| CVX | 5 |  |  | 6 |
+| DASH | 6 | 6 | 6 | 6 |
+| DOGE | 6 | 3 | 2 | 6 |
+| DOT | 6 | 2 | 1 | 6 |
+| DYDX | 6 |  |  | 6 |
+| EGLD | 6 | 2 | 1 | 6 |
+| ENS | 5 |  |  | 6 |
+| ETC | 6 | 6 | 6 | 6 |
+| ETH | 6 | 6 | 6 | 6 |
+| FET | 4 |  |  | 6 |
+| FIL | 6 | 1 | 1 | 6 |
+| FLOW | 6 | 1 | 1 | 6 |
+| GALA | 6 |  |  | 6 |
+| GRT | 6 | 1 | 1 | 6 |
+| ICP | 4 |  |  | 6 |
+| IMX | 5 |  |  | 6 |
+| INJ | 6 |  |  | 6 |
+| JASMY | 5 |  |  | 6 |
+| LDO | 4 |  |  | 6 |
+| LINK | 6 | 3 | 3 | 6 |
+| LPT | 6 | 1 |  | 6 |
+| LTC | 6 | 6 | 6 | 6 |
+| MANA | 6 | 2 | 1 | 6 |
+| NEAR | 3 |  |  | 6 |
+| OCEAN | 6 | 1 |  | 6 |
+| ONDO |  |  |  | 4 |
+| OP | 4 |  |  | 6 |
+| PAXG | 6 | 3 | 2 | 6 |
+| PEPE | 1 |  |  | 6 |
+| QNT | 4 |  |  | 6 |
+| QTUM | 6 | 5 | 5 | 6 |
+| RUNE | 6 | 2 | 1 | 6 |
+| SAND | 6 | 2 | 1 | 6 |
+| SHIB | 5 |  |  | 6 |
+| SNX | 6 | 2 | 1 | 6 |
+| SOL | 6 |  |  | 6 |
+| STORJ | 6 | 2 | 1 | 6 |
+| STX | 6 | 3 | 2 | 6 |
+| SUI | 1 |  |  | 6 |
+| SUSHI | 6 | 2 | 1 | 6 |
+| TAO |  |  |  | 3 |
+| TRX | 6 | 2 | 2 | 6 |
+| UNI | 6 | 1 | 1 | 6 |
+| XLM | 6 | 6 | 5 | 6 |
+| XMR | 6 | 6 | 6 | 6 |
+| XRP | 5 | 6 | 6 | 6 |
+| XTZ | 6 | 4 | 4 | 6 |
+| YFI | 6 | 1 | 1 | 6 |
+| ZEC | 6 | 6 | 6 | 6 |
+<!-- end of the rendered coins -->
 
 ## What a strategy can read, per information (2026-12-17; rendered into steps 1 and 2)
 **The steps' picture of the data is derived, never written in a prompt:** for each piece of information the table
@@ -109,8 +179,8 @@ a rerun proof, a live need): it is never rendered as provided.
 Merged 2026-12-18 (session C on session B's line, branch `night20261218-data-on-market-raw`): the family
 `other_coins` in place of the three market columns, with every outside feed above.
 **Why this cannot leak:** it reads which columns hold values, never a value used by a decision.
-Open (found 2026-12-21, not decided): step 7's `analyse.py` takes the coins a line may name from every word of 2 to 5
-capital letters in this card: 22 coins, and words that are not coins; 66 coins have files.
+Settled (2026-12-21, line E37): step 7's `analyse.py` took the coins a line may name from every word of 2 to 5 capital
+letters in this card (22 words, some not coins); it now reads `data_coins.coins()`, the coins with a daily file (above).
 Open (found 2026-12-21, not decided): `feed_columns` judges a feed from one coin only (bitcoin, the last 90 days) and
 does not read the venue's drop list, so a per-coin feed counts as provided for every coin when bitcoin has it.
 

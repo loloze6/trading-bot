@@ -207,11 +207,13 @@ def size_and_cost(size_file, record):
 MEASURES = (COMMON / "measures.md").read_text()
 
 
-COINS = set(re.findall(r"\b[A-Z]{2,5}\b", (COMMON / "data_available.md").read_text())) - {"UTC"}
+import data_coins  # noqa: E402  (the coins with data, from the files: common/data_coins.py; line E37, 2026-12-21)
+COINS = set(data_coins.coins())   # the coins a line may name: every coin with a daily file (common/data_available.md)
 
 
 def data_problems(spec):
-    """What a 'instruments: ...; bar: ...; period: ...' line names that is not in common/data_available.md."""
+    """What a 'instruments: ...; bar: ...; period: ...' line names that is not data: a coin without a daily file
+    (common/data_coins.py, the list of common/data_available.md), or a period that is not folds A to D."""
     d = {k: v.strip() for k, v in re.findall(r"(instruments|bar|period)\s*:\s*([^;]+)", spec)}
     if not d.get("instruments") or not d.get("period"):
         return "it needs 'instruments: ...; period: ...' (and 'bar: ...' if not the tested one)"
