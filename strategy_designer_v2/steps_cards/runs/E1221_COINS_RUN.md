@@ -50,9 +50,10 @@ this rule 15):
 | TAO | D only | 0, 0, 0, 3 | yes |
 | ONDO | D only | 0, 0, 0, 4 | yes |
 **15 of 19 equal, 4 not**, and in each of the 4 the card gives fewer windows than the files: ADA and AAVE one window of
-B and C fewer each, NEAR two windows of A fewer, SUI A's last window. No file changed in those windows since 2026-11-18
-(the files were extended at their end and the 20 coins of 2026-11-26 added; these four coins' early days are as
-they were). **I do not know** the rule the hand list used for these four: no single rule reproduces all 19 (the
+B and C fewer each, NEAR two windows of A fewer, SUI A's last window. No file changed in those windows since 2026-11-18,
+as far as the data tool's records tell (`trading-bot/local_data/coverage.yaml`: each of the four daily files' whole
+history recorded on 2026-11-18, the day the list was written, then only extended at its end, 2026-11-18 to 2026-11-26,
+recorded 2026-11-27; git's history in this checkout starts on 2026-12-03 and cannot show more). **I do not know** the rule the hand list used for these four: no single rule reproduces all 19 (the
 warm-up rules that give NEAR's "last window only" break the B and C counts). The hourly files give the same windows as
 the daily ones for all four (checked).
 
