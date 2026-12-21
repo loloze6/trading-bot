@@ -1,5 +1,6 @@
 133-03_sustained-long-carry-precedes-decline_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 3 of step 6's measures failed, at most 2)
 133-04_sustained-short-carry-precedes-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 4 of step 6's measures failed, at most 2)
 133-05.g3.d1_outsized-rise-then-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
+133-05.g3.d2_agitated-outsized-rise-continues_1d: not run: entry condition not met (step 5: none; step 6: none; None of step 6's measures failed, at most 2)
 133-05.g3_outsized-day-then-rise_1d: 3 ideas (2 explorations)
 133-05_negative-funding-precedes-rise_1d: not run: entry condition not met (step 5: no effect; step 6: not profitable enough; 2 of step 6's measures failed, at most 2)
