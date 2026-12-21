@@ -4,14 +4,10 @@ Branch `night20261218-market-raw`, from `night20261217-market-layer` (`6be27ad04
 `runs/night_20261218/prompts/00_common.md` and `B_market_raw.md` (working branch `ccr-6624e33e-aakrpv`). Times in UTC.
 
 ## State (updated at each stage; read first when resumed)
-- **Done (01:45 UTC):** stages 1 to 6; the report to "@parent" with the four run_brief commands (01:41); the feed
-  review's items D1, D3, D4, D7 (separate, with tests). Head `c673519fdb5` and the commit of this paragraph.
-- **Running:** nothing.
-- **Next:** stage 7 (the live steps for a portfolio reading the other coins: which to run, run backtest mode and mock);
-  hardening; the approval list (backtest side, live side, research rules, components, D items); the final message at
-  09:00 UTC.
-- Venv: `/home/user/venv` (made this session from `trading-bot/requirements.txt`). "Before" code: a worktree of
-  `6be27ad047c` in the session's scratch.
+- **Done (10:50 UTC):** stages 1 to 7; items D1, D3, D4, D7, G; the approval list; the known gaps K1 to K5; the final
+  message to "@parent". The usage limit stopped the session 03:37-05:40 and 07:15-10:40.
+- **Running:** nothing. **Open:** stage 7's P3 before costs with the hourly strategy reading the other coins (cause
+  not found); K5's first wish to ask again with the fixed harness.
 
 ## The need (re-read at each stage)
 **Make the live trading (the portfolio and its coins) stronger: a higher yearly return at the accepted worst fall, on
@@ -368,3 +364,110 @@ and `feed_registry.py` (this line: `FEED_FAMILIES`, `OTHER_COINS`, `FEED_SCOPE`;
 | **G. The commit mark once per process** (shared code; the designer's ask, measured by session E) | `reporting/run_artifact.run_git_sha`: `_get_git_sha` read once per process and working directory (`git status` over 1.75 M tracked files: about 5 s per window); `_get_git_sha` unchanged | new; commit `51805165580`, takeable alone | 6 windows (4 daily, 2 hourly) old against new in one tree: 36 of 36 files identical, the mark included; a daily window 6.5 s → 1.2 s after the process's first, an hourly 11.0 → 5.7 s; 2 tests | a tracked file edited during a run: before, the windows ending after it were marked `-dirty`; now every window of the process keeps its first mark. Right for code (loaded at the process's start: the mark names the code that ran); for a tracked data file edited mid-run, the mark was only approximate before (read at the window's end) | the operator's go |
 **Not to merge:** the trial's run folders (`market_raw_trial_run`, 2.7 MB) are trial records (their reading is here).
 **Merge order with session C's branch:** both change `data_manager.py` and `feed_registry.py` (the functions named above).
+
+## Stage 7. The live steps for a portfolio holding a strategy that reads the other coins (02:00-06:00 UTC)
+**The operator:** "we do not need watched paper run - look at live trading steps we did for current bot version
+(baxktest on server, mock, etc..) we just need to do the same". **The test portfolio:** `v8_12coins` (15 strategies, 12
+coins) + two strategies reading the other coins: the trial's plan 135-02 (1d; breadth regime, gap to the leaders) and
+the bot's test fixture `reads_the_other_coins` run on **1h** bars (a daily fixture: it trades almost every hour there).
+Weight 0.3333 each, no cap; `live/portfolio.load` accepts it (17 strategies, 204 instances). Nothing on the host.
+
+### The steps, and what each must show
+| # | Step (`live_preparation/`) | What it must show for such a portfolio | Run here | Result |
+|---|---|---|---|---|
+| 1 | `02_backtest_mode.md` **Test 1** (`--bars own --period windows`: each record against the research's common record, byte for byte) | the research reproduced, **provided the common record was made with the same list as the portfolio** (`run_coins.md`: the common record's list is the 25 portfolio coins; a portfolio trading other coins reads another market) | no: the two strategies have no common record (not research results) | for the operator: a portfolio holding such a strategy either trades the common record's coins, or its strategy's common record is made again on the portfolio's coins before Test 1 |
+| 2 | `02_backtest_mode.md` **Test 2** (`--bars 1h --period continuous`: each record against the engine on the same hourly files, `portfolio_proof engine`) | P1 every record identical to the engine run with the portfolio's coins as its list | `stage7_market_bt`, w28 (2025-01..04), 204 instances, 51 min | **P1 191 of 204**; the 13 others all on **ZEC**, every daily or 4h strategy (v8's 12 and 135-02): the engine closes one more last bar (121 against 120). **Pre-existing:** the base code on plain v8 gives the same 12 ZEC records (168 of 180). The two strategies reading the other coins: identical on every other coin (135-02 on 11, the 1h one on 12). P2 passed (0.500 of a step). P3: see below |
+| 3 | `02_mock_mode.md` / stage 5 (`--mode mock --days 30`: Kraken Futures' own candles fetched once, served hour by hour; `portfolio_proof replay`) | P1 the replay identical on the recorded candles; Kraken asked for the portfolio's coins only; P2; P3 | `stage7_market_mock`, the last 30 days (cutoff 2026-11-18, end 2026-12-18), real Kraken (public candles), 15 min | **P1 204 of 204 identical** (both strategies reading the other coins included); **12 candle files only** (no other coin fetched); each record of such a strategy carries its 11 other coins (55 columns). P2 passed (0.500). **P3 failed:** residual before costs daily max 0.000823 (tolerance 0.0005), cumulative +0.82 % (tolerance 0.5 point); after costs daily max 0.000162, cumulative +0.11 % (shown) |
+| 3' | the same mock, **plain v8** (the base line for P3) | | `stage7_v8_mock`, same 30 days | **PASS**: P1 180 of 180, P2 0.495, P3 residual daily max 0.000061, cumulative +0.006 % |
+| 4 | `04_hosting.md` / `06_live.md` L4: a 1-day `paper` on the host before any live use | the paper proof's replay identical; the hour's requests = the portfolio's coins | no (nothing on the host tonight) | for the operator, as for any new portfolio |
+| 5 | `06_live.md`, live | unchanged | no | |
+**Reading:** every decision of a strategy reading the other coins is the engine's, in backtest mode and on Kraken's own
+candles (P1), with no coin fetched beyond the portfolio's. Two failures, neither from the layer's decisions: the ZEC
+last bar (pre-existing, plain v8 too) and P3 with the two added strategies (plain v8 passes it). P3 is the account's
+return against the records' arithmetic before costs: its after-costs gap is small; the before-costs one grows with
+the cost the proof adds back per trade, and the 1h fixture trades almost every hour.
+
+### One branch or two (the designer's question, 05:50)
+Session C's `night20261218-data-on-market-raw` (head `0f7ca49dd09` at 05:52) carries every commit of this branch
+but the last (`f97d28d80c5`: D7's two older tests, which C fixed there with the same hunks) plus C's 69 commits.
+**Recommended: the operator approves item by item (the table above), and merges from C's one branch** once C's proofs
+at its head pass (the bot's suite counted at its head; the v8 reruns; my items' proofs hold there for my code paths,
+but `data_manager.py` and `feed_registry.py` carry both lines: the funding feed's rule changed on C's line, so a
+funding-reading run differs there by C's D2/D5, not by mine). Two items can be taken alone from this branch if the
+operator wants them before the rest: **G** (commit `51805165580`, the commit mark once per process) and **E'** (the
+batched join, inside `a32f3d6902c`, not separable without a cherry-pick of part of a commit: I would take it with A').
+
+### A defect of this branch that reached the market runs (found 06:00 UTC)
+The four market runs were launched from this branch after D7 (`c673519fdb5`) and before its two older tests were
+fixed (`f97d28d80c5`). The components step's checks run bot tests; one of them failed on D7's change, so every build
+in those runs failed whatever the class (the together run's `OtherCoinsFallShareComponent`: "built" three times, each
+refused by `test_aux_feed_agg_last_resample`). My error: I did not rerun the whole bot suite after the D items before
+saying the branch was proven. Told the designer at once with the remedy (bring `f97d28d80c5` into the runs' branches
+through the loop's conductor, then retry the builds). **Known gap, separate:** the leaders run asks for "the leaders'
+own move" as a condition; only the gap to the leaders exists in the catalogue.
+
+### P3, isolated (05:50-06:25 UTC, the same 30 days on Kraken's own candles, each run with its replay)
+| Portfolio | Trades of the added strategy | P1 | P2 | P3 before costs (residual daily max / cumulative; pass: 0.0005 / 0.5 point) | P3 after costs (shown) | Verdict |
+|---|---|---|---|---|---|---|
+| plain v8_12coins | | 180 of 180 | 0.495 | 0.000061 / +0.006 % | +0.048 % | **PASS** |
+| v8 + 135-02 (1d, reads the other coins) | 0 (its breadth regime never met in these 30 days) | 192 of 192 | 0.495 | 0.000061 / +0.006 % | +0.048 % | PASS (tests nothing of P3 for it) |
+| v8 + the 1h fixture rebuilt on the coin's own price (same transforms and sizing) | 2,767 | 192 of 192 | 0.500 | 0.000182 / +0.015 % | +0.125 % | **PASS** |
+| v8 + 135-02 + the 1h fixture **reading the other coins** | 3,119 | 204 of 204 | 0.500 | **0.000823 / +0.82 %** | +0.11 % | **FAIL (P3 before costs)** |
+**Reading, faithfully:** the decisions are the engine's in every run (P1), so the strategy reads the other coins live as
+in the backtest. The account's return after costs matches the records within the shown range in every run. The
+before-costs comparison fails only with the hourly strategy reading the other coins; turnover alone does not explain
+it (the own-price variant of the same turnover passes). The records' trade columns are present. **Cause not found
+tonight.** For the operator: stage 7's mock step is **not passed** for a portfolio holding such an hourly strategy until
+P3's before-costs gap is explained (the next check: P3 per coin and day, the account's fills against the records' cost
+estimate). The daily strategy reading the other coins passes, but it did not trade in the window.
+
+## Known gaps found by the market runs (for the operator; the designer's asks, 06:00-06:50 UTC)
+| # | Gap | Cause (measured) | Where it is | Done tonight |
+|---|---|---|---|---|
+| K1 | every component build in the four market runs failed (`OtherCoinsFallShareComponent`, together run) | this branch's D7 broke an older bot test the components step runs; the runs were launched before its fix | `f97d28d80c5` | the runs took `f97d28d80c5`; the together run's wish then built on attempt 1 (the designer, 06:50) |
+| K2 | the builder answered "cannot build: needs other-coin data" for "three-day return rank among coins" (mkttrend run) | its own prompt hard-coded "computed from the coin's own bars" and "cannot build: another coin"; it was not derived from `data_available.md` as steps 1 and 2 are since the night before; the rework had updated the catalogue only | `components/helper/system_prompt.md`, `build_component.system_prompt` | **fixed** (the prompt renders `{{DATA_PROVIDED}}` and points to the catalogue's Feeds; one rule for every prompt); re-asked the run's two wishes (`n1218_reask_run`): the first now **built** (a setting of `CoinRankAmongCoinsComponent`), its checks below |
+| K3 | the leaders run needs "the leaders' own move" as a condition | not in the catalogue (only the gap to the leaders) | the catalogue | no (a wish for the components step) |
+| K4 | strongweak run, idea 133-06.b2.b2: every window "warmup_prefetch: strategy not ready after 475 warm-up bars" | **not the family:** its regime detector is in `score` mode, whose readiness needs `lookback` values of each component's history beyond the component's own warm-up; a 475-bar component (`VolatilityMedianAgeComponent`, the agitation) gets 1 value at the cut-off. Reproduced with the agitation component alone, no other coin read: the same assertion | `regime_engine.is_ready` (score mode) against `AdvancedStrategy.stable_bars` (does not add the score lookback) | no (an older limit; for the operator) |
+
+| K5 | the re-ask (`n1218_reask_run`, 1.63 USD): "share of coins up over the period" **built** (`CoinsMovingTogetherComponent`, settings `form`, `horizon`; its default output unchanged, re-checked with the other coins); "three-day return rank among coins" built 3 times and refused 3 times: "the new setting changes nothing on real data" | **this branch's harness gap:** `check_defaults` and `check_new_setting` read real data without the class's feeds (no other coin: both outputs equal); `check_real_data` had the rule, these two did not | `tests/component_harness.py` | **fixed** (the same `real_data(feeds=...)` rule); the wish not asked again (the usage limit) |
+
+### P3: is the before-costs gap the check's own arithmetic from netted orders? (2026-12-20, the operator's quick check; no new run, no code changed)
+From the three mocks' files (`live_runs/stage7_*_mock/session_01`: each record's trades and P3's cost per trade, scaled
+to the account by `scales.csv`; the account's orders and costs from `coins.csv`, as P3 computes them; scratch
+`p3_netting.py`, `p3_split.py`). In % of the account's mean total, over the 30 days:
+| Run (P3) | Coin-hours traded | Netted (strategies trading one coin in opposite directions): account − records | Not netted: account − records | Not netted, where both traded: account order / records' trades (median; 95th pct) | Coin-hours with the account's order > 5 % larger: their share of the excess |
+|---|---|---|---|---|---|
+| v8 + the 1h strategy reading the other coins (**fails**, gap +0.82 %) | 3,351 | 136: **−0.146 %** (the account pays less: netting works as it should) | 3,215: **+0.844 %** | 1.000; **2.38** | **517 coin-hours: +0.846 %**, at every hour of the day (00:00: 48, others 20-30 each) |
+| v8 + the own-price 1h strategy of the same turnover (passes) | 2,993 | 141: −0.187 % | 2,852: −0.005 % | 1.000; 1.11 | 203: +0.009 % |
+| plain v8 (passes) | 358 | 76: −0.056 % | 282: −0.001 % | | |
+Split of the failing run's costs: the account's fees 349.7 against the records' 316.4 USD (+10.5 %), its slippage
+436.3 against 396.9 USD (+9.9 %): the account traded about 10 % more notional than the records on the same coin-hours.
+**Reading:** netting is **not** the cause (it works the other way). The gap is the account trading **more** than the
+records on 517 coin-hours where the records' trades all went one way: the account's order there is up to 2.4 times
+the sum of the records' trades, and those coin-hours carry the whole excess. Only with the hourly strategy reading the
+other coins (its records are identical to the engine's: P1). **Left, and where to look next:** on those coin-hours,
+the account's target (`coins.csv`, `target`) against the sum over strategies of scale × the instance's units after its
+decision: whether the account follows a position the record does not hold (for example units read at a bar the
+record did not trade), coin by coin and hour.
+
+### P3: why the account traded more than the records (2026-12-20, the operator's go; files only, no code changed)
+Scratch `p3_target.py`, `p3_flip.py`, on the same mocks' files.
+| Check | Failing run (1h strategy reading the other coins) | Passing run (own-price 1h, same turnover) |
+|---|---|---|
+| (b) the account's target against the sum over strategies of the day's scale × each instance's units after its decision | equal on all but 12 of 3,303 coin-hours with an order (start and rescale hours) | equal on all but 11 of 2,907 |
+| (c) the order against target − position (fill, step rounding) | at most 4.7 USD off (one step) | at most 4.7 USD |
+| units moving by more than the record's recorded trade on a traded hour (sum, USD) | 83,447 (388 instance-hours of the hourly strategy) | 8,332 (25) |
+| of the hourly strategy's trades where the allocation moved > 1 USD more than the recorded quantity: flips (long ↔ short) | **356 of 403** | 0 of 11 |
+| the part not in the recorded quantity | **251,770 of 2,281,494 USD traded (11 %)** | 12 of 1,231,227 USD |
+Example (a flip): allocation +2.01 → −0.29: the units moved 4.42, the record's `debug_execute_portfolio_rebalance.quantity`
+holds 0.56 (`trade_type` SHORT, the opening leg only).
+**Reading: none of (a), (b), (c).** The account is right: its target is the sum of scale × the instances' units, its
+order is target − position within a step, and its costs are what it traded. The gap is **the check's own arithmetic**:
+on a flip the engine closes and opens, and the record's trade columns keep one leg; P3 adds back the records' cost from
+those columns, so it misses the closing leg's cost (about 11 % of the hourly strategy's notional here), while the
+records' value does include it (after costs the account and the records agree: +0.11 %). **It does not depend on
+reading the other coins:** any strategy that flips between long and short gets it, daily or hourly; the fixture
+reading the other coins flips often (sizing up to ±2 and a regime switch), the own-price variant of the same turnover
+did not flip, v8's strategies rarely do. **For the operator:** the market layer's live path is not at fault; P3's
+cost add-back should take a flip's two legs (the record's allocation change × value / close, not the logged
+quantity), a fix to `live/proof/portfolio_proof.py` for its approval; stage 7's mock step then to be read again.

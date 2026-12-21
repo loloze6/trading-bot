@@ -15169,26 +15169,68 @@ class CoinRankAmongCoinsComponent(SubStrategyComponent):
 
 class CoinsMovingTogetherComponent(SubStrategyComponent):
     """
-    How many of the run's coins moved the same way, over the last `period` bars, on every bar:
+    Breadth of the run's market: how many of the run's coins moved up.
 
-        at a row  = (coins counted that rose - coins counted that fell) / coins counted
-        raw_value = mean of it over the last period rows
+    Coins: the traded coin (`close`) and the other coins of the run's list (`other_close_<k>`, k = 1 .. n).
 
-    The coins are the run's list (the traded coin and the other coins). From -1 (every coin fell at every row) to +1
-    (every coin rose at every row); near 0 when the coins split. A coin unchanged over a row counts in neither. How
-    broad the market's move is, whatever its size.
-    Warm-up: period + 1 rows. NaN: a row among the last period where no coin counts.
+        horizon = "bar" (default): for each row r of the last `period` rows (r = t-period+1 .. t), a coin counts when
+            its closes at r and r-1 are both present; it rose if close[r] > close[r-1], fell if close[r] < close[r-1]
+            (unchanged: counted, neither). x(r) = (rose - fell) / counted ("net") or rose / counted ("share").
+            raw_value = mean of x(r) over the `period` rows.
+        horizon = "period": a coin counts when its closes at t and t-period are both present; it rose if
+            close[t] > close[t-period], fell if below. raw_value = (rose - fell) / counted ("net") or
+            rose / counted ("share").
 
-    WHY THIS CANNOT LEAK: it reads the closes of the last period + 1 rows, bar t included (the other coins': see
-    MarketMoveComponent).
+    Defaults (horizon "bar", form "net") are the original output, unchanged.
+    Range: "net" -1 to +1, signed, grows with a rise; "share" 0 to 1, never negative, grows with a rise.
+    Graded, in steps of 1 / counted.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: a coin with a missing close at either bar read does not count. With "bar", a row where no coin counts
+    gives NaN; with "period", no coin counting at t gives NaN.
+
+    WHY THIS CANNOT LEAK: it reads only `close` and `other_close_<k>` of rows t-period .. t (the last period + 1
+    rows of data); each other coin's close at a row is that coin's bar closed by the row's close.
+
+    Building raises for period < 1, horizon not "bar"/"period", form not "net"/"share".
     """
 
     consumes_feeds = ("other_coins",)
 
     def __init__(self, name="Coins moving together", weight=1.0, parameters=None):
         super().__init__(name, weight, parameters or {})
-        self.period = _list_period("CoinsMovingTogetherComponent", self.parameters.get("period", 20))
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool) or int(p) != p or int(p) < 1:
+            raise ValueError(f"CoinsMovingTogetherComponent: period must be an integer >= 1, got {p!r}")
+        self.period = int(p)
+        self.horizon = self.parameters.get("horizon", "bar")
+        if self.horizon not in ("bar", "period"):
+            raise ValueError(f"CoinsMovingTogetherComponent: horizon must be 'bar' or 'period', got {self.horizon!r}")
+        self.form = self.parameters.get("form", "net")
+        if self.form not in ("net", "share"):
+            raise ValueError(f"CoinsMovingTogetherComponent: form must be 'net' or 'share', got {self.form!r}")
         self._raw_value = 0.0
+
+    @staticmethod
+    def _coin_columns(data):
+        others = []
+        for c in data.columns:
+            if isinstance(c, str) and c.startswith("other_close_"):
+                suffix = c[len("other_close_"):]
+                if suffix.isdigit():
+                    others.append((int(suffix), c))
+        others.sort()
+        return ["close"] + [c for _, c in others]
+
+    def _reading(self, now, before):
+        ok = np.isfinite(now) & np.isfinite(before)
+        counted = int(ok.sum())
+        if counted == 0:
+            return float("nan"), 0
+        rose = int(((now > before) & ok).sum())
+        fell = int(((now < before) & ok).sum())
+        if self.form == "share":
+            return rose / counted, counted
+        return (rose - fell) / counted, counted
 
     def update(self, data):
         self.data = data
@@ -15196,25 +15238,30 @@ class CoinsMovingTogetherComponent(SubStrategyComponent):
         self.debug_info = {}
         if not self.is_ready():
             return
-        value, info = self._measure(data)
+        cols = self._coin_columns(data)
+        closes = data[cols].astype(float).to_numpy()
+        t = len(closes) - 1
+        if self.horizon == "period":
+            value, counted = self._reading(closes[t], closes[t - self.period])
+            self.debug_info = {"coins_counted": counted}
+        else:
+            vals = []
+            for r in range(t - self.period + 1, t + 1):
+                x, _ = self._reading(closes[r], closes[r - 1])
+                if np.isnan(x):
+                    vals = None
+                    break
+                vals.append(x)
+            value = float("nan") if vals is None else float(np.mean(vals))
         self._raw_value = float(value)
         self.confidence = 1.0
-        self.debug_info = dict(info, period=self.period)
+        self.debug_info.update({"coins": len(cols), "horizon": self.horizon, "form": self.form})
 
     def is_ready(self):
         return self.data is not None and len(self.data) >= self.get_required_periods()
 
     def get_required_periods(self):
         return self.period + 1
-
-    def _measure(self, data):
-        own, others = coin_moves(data, self.period)
-        allm = np.column_stack([own, others]) if others.size else own.reshape(-1, 1)
-        counted = (~np.isnan(allm)).sum(axis=1)
-        net = (allm > 0).sum(axis=1) - (allm < 0).sum(axis=1)
-        with np.errstate(invalid="ignore", divide="ignore"):
-            share = np.where(counted > 0, net / np.where(counted > 0, counted, 1), np.nan)
-        return (float(share.mean()) if not np.isnan(share).any() else float("nan")), {}
 
 
 class CoinBehindLeadersComponent(SubStrategyComponent):

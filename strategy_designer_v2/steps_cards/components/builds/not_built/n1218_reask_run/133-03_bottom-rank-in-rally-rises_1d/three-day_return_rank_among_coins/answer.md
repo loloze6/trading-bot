@@ -1,0 +1,10247 @@
+# not built: n1218_reask_run | 133-03_bottom-rank-in-rally-rises_1d | three-day return rank among coins
+
+## attempt 1
+
+answer: built
+class: CoinRankAmongCoinsComponent
+settings: {"period": 3, "rank_of": "period_return"}
+reason: `CoinRankAmongCoinsComponent` measures the coin's place among the run's other coins, but only as the mean of one-bar ranks over `period` rows. That is a different statistic from the rank of the coin's own `period`-bar return, and the two differ on real data. The same measure under another statistic is one component, so the class is written again with a new setting, `rank_of`. Its default, "bar_moves", keeps today's output exactly.
+
+table: Directional components
+row: | `CoinRankAmongCoinsComponent` | `period` (20), `rank_of` ("bar_moves") | `rank_of` "bar_moves": mean over rows r = t-`period`+1 .. t of rank(r, r-1), minus 0.5. `rank_of` "period_return": rank(t, t-`period`) − 0.5. rank(i, j) = the share of the other coins counted, those with a close above 0 at both i and j, whose move other_close_k[i] / other_close_k[j] − 1 is below the coin's close[i] / close[j] − 1, with a tie counting half. With `period` 3 and "period_return": the share of the other coins whose 3-bar return is below the coin's, ties half, minus 0.5 | −0.5 to +0.5, signed. Positive when the coin beat more than half of the other coins, −0.5 when it is the weakest, +0.5 when it is the strongest. "period_return" moves in steps of 1/(2n), n being the number of coins counted, and it grows with the coin's rise against the others. "bar_moves" is pulled toward 0 by the averaging | graded | share of coins, centred (dimensionless) | `period` + 1 (21; 4 at the wished settings) | `close` and the feed family `other_coins` (`other_close_<k>`), at the bars read: rows t-`period` .. t for "bar_moves", bars t and t-`period` for "period_return". A NaN close of the coin, or one not above 0, at a bar read gives NaN. An other coin with no close at either bar of a move is not counted. A move where no other coin counts gives NaN. These settings raise when the component is built: `period` not an integer >= 1, `rank_of` other than "bar_moves" or "period_return" | stateless. `rank_of` "bar_moves" (default) is the original output, unchanged. "period_return" ranks the coin's whole `period`-bar return once, at bar t, and does not average one-bar ranks. Neither the average nor a config step gives it, hence the setting. It is a cross-section: the coin against the run's other coins over the same bars, never one coin by name. It steps when the coin's return crosses another coin's. On 1d bars the wished settings give the coin's place among the run's coins by 3-day return, minus 0.5. No `scaling_factor`: scale it with transforms |
+
+```python class
+class CoinRankAmongCoinsComponent(SubStrategyComponent):
+    """
+    The coin's place among the other coins of the run's list, centred at 0:
+
+        rank(i, j) = (number of other coins k counted with m_k < m + 0.5 x number with m_k == m) / n
+            m   = close[i] / close[j] - 1                         (the coin's move from bar j to bar i)
+            m_k = other_close_k[i] / other_close_k[j] - 1         (other coin k's move over the same bars)
+            a coin k is counted when its close is finite and above 0 at both i and j; n = coins counted
+        rank_of = "bar_moves" (default): raw = mean(rank(r, r-1), r = t-period+1 .. t) - 0.5
+        rank_of = "period_return":       raw = rank(t, t-period) - 0.5
+
+    Range -0.5 to +0.5, signed: positive when the coin did better than more than half of the other coins,
+    +0.5 when it was the strongest, -0.5 when it was the weakest. It grows with the coin's rise against the
+    other coins. "bar_moves" (the original output, unchanged) averages one-bar ranks. "period_return" ranks the
+    coin's period-bar return once.
+    Warm-up: period + 1 rows, bar t included.
+
+    NaN: a NaN close of the coin, or a close not above 0, at a bar read gives NaN. A move at which no other
+    coin is counted gives NaN. An other coin with a missing close (no bar yet) is simply not counted.
+    Building the component raises for a period that is not an integer >= 1 or an unknown rank_of.
+
+    WHY THIS CANNOT LEAK: it reads only `close` and the `other_close_<k>` columns of the rows up to and
+    including bar t (the last row of data), at most the last period + 1 rows. Each other coin's close at a row
+    is that coin's bar closed by the row's close.
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="CoinRankAmongCoins", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        p = self.parameters.get("period", 20)
+        if isinstance(p, bool):
+            raise ValueError(f"CoinRankAmongCoinsComponent: period must be an integer >= 1, got {p!r}")
+        try:
+            p_int = int(p)
+        except (TypeError, ValueError):
+            raise ValueError(f"CoinRankAmongCoinsComponent: period must be an integer >= 1, got {p!r}")
+        if p_int != p or p_int < 1:
+            raise ValueError(f"CoinRankAmongCoinsComponent: period must be an integer >= 1, got {p!r}")
+        self.period = p_int
+        self.rank_of = self.parameters.get("rank_of", "bar_moves")
+        if self.rank_of not in ("bar_moves", "period_return"):
+            raise ValueError(
+                f"CoinRankAmongCoinsComponent: rank_of must be 'bar_moves' or 'period_return', got {self.rank_of!r}")
+        self._raw_value = 0.0
+
+    @staticmethod
+    def _other_close_columns(data):
+        found = []
+        for c in data.columns:
+            if isinstance(c, str) and c.startswith("other_close_"):
+                suffix = c[len("other_close_"):]
+                if suffix.isdigit():
+                    found.append((int(suffix), c))
+        found.sort()
+        return [c for _, c in found]
+
+    @staticmethod
+    def _rank(own, others, i, j):
+        a = own[i]
+        b = own[j]
+        if not (np.isfinite(a) and np.isfinite(b) and a > 0 and b > 0):
+            return float("nan")
+        m = a / b - 1.0
+        below = 0.0
+        n = 0
+        for o in others:
+            x = o[i]
+            y = o[j]
+            if np.isfinite(x) and np.isfinite(y) and x > 0 and y > 0:
+                n += 1
+                mk = x / y - 1.0
+                if mk < m:
+                    below += 1.0
+                elif mk == m:
+                    below += 0.5
+        if n == 0:
+            return float("nan")
+        return below / n
+
+    def update(self, data: pd.DataFrame):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        own = data["close"].astype(float).to_numpy()
+        cols = self._other_close_columns(data)
+        others = [data[c].astype(float).to_numpy() for c in cols]
+        t = len(own) - 1
+        if self.rank_of == "period_return":
+            r = self._rank(own, others, t, t - self.period)
+            value = r - 0.5 if np.isfinite(r) else float("nan")
+        else:
+            total = 0.0
+            value = None
+            for k in range(self.period):
+                r = self._rank(own, others, t - k, t - k - 1)
+                if not np.isfinite(r):
+                    value = float("nan")
+                    break
+                total += r
+            if value is None:
+                value = total / self.period - 0.5
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {'rank_of': self.rank_of, 'other_coins': len(cols)}
+
+    def is_ready(self) -> bool:
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self) -> int:
+        return self.period + 1
+```
+
+```python hand
+def hand(df, params):
+    period = int(params.get("period", 20))
+    rank_of = params.get("rank_of", "bar_moves")
+    nan = float("nan")
+    close = [float(x) for x in list(df["close"])]
+    names = []
+    for c in df.columns:
+        s = str(c)
+        if s.startswith("other_close_") and s[len("other_close_"):].isdigit():
+            names.append(c)
+    others = [[float(x) for x in list(df[c])] for c in names]
+    t = len(close) - 1
+
+    def good(a, b):
+        return a == a and b == b and a > 0 and b > 0 and a != float("inf") and b != float("inf")
+
+    def place(i, j):
+        if not good(close[i], close[j]):
+            return nan
+        mine = close[i] / close[j] - 1.0
+        below = 0.0
+        count = 0
+        for o in others:
+            if good(o[i], o[j]):
+                count += 1
+                theirs = o[i] / o[j] - 1.0
+                if theirs < mine:
+                    below += 1.0
+                elif theirs == mine:
+                    below += 0.5
+        if count == 0:
+            return nan
+        return below / count
+
+    if rank_of == "period_return":
+        r = place(t, t - period)
+        if r != r:
+            return nan
+        return r - 0.5
+    total = 0.0
+    for k in range(period):
+        r = place(t - k, t - k - 1)
+        if r != r:
+            return nan
+        total += r
+    return total / period - 0.5
+```
+
+classing: {"information": "price + macro and other markets", "reading": "move", "source_of_return": "by sign", "direction": 1, "signal_form": "", "method": "one rule", "why": "the share of the run's other coins whose period-bar return is below the coin's, ties half, minus 0.5 (rank_of=period_return); default averages one-bar ranks"}
+
+checks:
+the standard checks:
+FAIL new setting ['rank_of'] {'period': 3, 'rank_of': 'period_return'}: the output equals the output without it on every bar of real data: it changes nothing (rule 2: the answer is exists)
+CoinRankAmongCoinsComponent: 1 failure(s)
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+
+## attempt 2
+
+answer: built
+class: CoinRankAmongCoinsComponent
+settings: {"period": 3, "move": "period"}
+reason: `CoinRankAmongCoinsComponent` already measures the coin's rank among the run's other coins (ties count half, minus 0.5). Today it only averages one-bar ranks over `period` rows. The wished reading ranks one `period`-bar return at bar t, which is the same measure over another window. So it is the whole class again with a `move` setting whose default "bar" keeps today's output.
+
+table: Directional components
+row: | `CoinRankAmongCoinsComponent` | `period` (20), `move` ("bar") | `move` "bar": mean over rows i = t-`period`+1 .. t of (share of the other coins counted at row i whose move close[i]/close[i-1] − 1 is below the coin's, a tie counting half), minus 0.5. `move` "period": (share of the other coins counted at bar t whose return other_close_k[t] / other_close_k[t-`period`] − 1 is below the coin's close[t] / close[t-`period`] − 1, a tie counting half) − 0.5. A coin is counted when both of its closes are present and above 0 | −0.5 to +0.5, signed; +0.5 when the coin beat every other coin, −0.5 when it lagged all of them, 0 in the middle; "period" moves in steps of 1/(2n) for n coins counted; grows with the coin's rise against the others | graded | share of coins (dimensionless), centred | `period` + 1 (21) | `close` and the feed family `other_coins` (`other_close_<k>`), at the rows read. A NaN or non-positive coin close among those read gives NaN; a row ("bar") or bar t ("period") where no other coin is counted gives NaN | stateless. `move` "bar" (default) is the original output, unchanged. "period" ranks the whole `period`-bar return once, at bar t, instead of averaging one-bar ranks; no config step gives it, hence the setting. The market is the run's own list. Ranks of simple and log returns are the same. Opens "compared with other assets at the same time". No `scaling_factor`: scale it with transforms |
+
+```python class
+class CoinRankAmongCoinsComponent(SubStrategyComponent):
+    """
+    The coin's rank among the other coins of the run's list, ties counting half, centred:
+
+        move(x, i, j) = x[i] / x[j] - 1, defined when both closes are finite and above 0
+        rank(own, others) = (number of others below own + 0.5 x number equal to own) / number of others counted
+
+        move = "bar" (default, the original output):
+            mean over rows i = t-period+1 .. t of rank(move(close, i, i-1), {move(other_close_k, i, i-1)}) - 0.5
+        move = "period":
+            rank(move(close, t, t-period), {move(other_close_k, t, t-period)}) - 0.5
+
+    Range: -0.5 (the coin lagged every other coin) to +0.5 (it beat every one); 0 in the middle. Signed and graded.
+    The value grows as the coin rises against the others.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: a NaN or non-positive close of the coin among those read gives NaN. A row ("bar"), or bar t ("period"),
+    where no other coin has both closes gives NaN. A coin without both closes is not counted.
+
+    WHY THIS CANNOT LEAK: it reads `close` and the `other_close_<k>` columns of rows t-period .. t only (the last
+    period + 1 rows of data). Each other coin's bar is closed by bar t's close.
+
+    Building the component raises for a period below 1 or a move other than "bar" or "period".
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="CoinRank", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 20))
+        if self.period < 1:
+            raise ValueError(f"CoinRankAmongCoinsComponent: period must be >= 1, got {self.period}")
+        self.move = self.parameters.get("move", "bar")
+        if self.move not in ("bar", "period"):
+            raise ValueError(f"CoinRankAmongCoinsComponent: move must be 'bar' or 'period', got {self.move!r}")
+        self._raw_value = 0.0
+
+    @staticmethod
+    def _mv(arr, i, j):
+        a = arr[i]
+        b = arr[j]
+        if not (np.isfinite(a) and np.isfinite(b)) or a <= 0 or b <= 0:
+            return float("nan")
+        return float(a / b - 1.0)
+
+    @staticmethod
+    def _rank(own, others):
+        if not np.isfinite(own) or len(others) == 0:
+            return float("nan")
+        below = 0.0
+        for x in others:
+            if x < own:
+                below += 1.0
+            elif x == own:
+                below += 0.5
+        return below / len(others)
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = len(data)
+        close = pd.to_numeric(data["close"], errors="coerce").to_numpy(dtype=float)
+        cols = [c for c in data.columns if str(c).startswith("other_close_")]
+        others = [pd.to_numeric(data[c], errors="coerce").to_numpy(dtype=float) for c in cols]
+        t = n - 1
+        p = self.period
+        if self.move == "period":
+            own = self._mv(close, t, t - p)
+            ms = [self._mv(o, t, t - p) for o in others]
+            ms = [m for m in ms if np.isfinite(m)]
+            r = self._rank(own, ms)
+            value = r - 0.5 if np.isfinite(r) else float("nan")
+            counted = len(ms)
+        else:
+            total = 0.0
+            value = None
+            counted = None
+            for i in range(t - p + 1, t + 1):
+                own = self._mv(close, i, i - 1)
+                ms = [self._mv(o, i, i - 1) for o in others]
+                ms = [m for m in ms if np.isfinite(m)]
+                r = self._rank(own, ms)
+                if not np.isfinite(r):
+                    value = float("nan")
+                    break
+                total += r
+                counted = len(ms)
+            if value is None:
+                value = total / p - 0.5
+        self._raw_value = float(value)
+        self.confidence = 1.0
+        self.debug_info = {"move": self.move, "other_coins": len(cols), "counted_at_t": counted}
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+```
+
+```python hand
+def hand(df, params):
+    import math
+    p = int(params.get("period", 20))
+    mode = params.get("move", "bar")
+    def num(x):
+        try:
+            return float(x)
+        except (TypeError, ValueError):
+            return float("nan")
+    c = [num(x) for x in list(df["close"])]
+    names = [k for k in df.columns if str(k).startswith("other_close_")]
+    oth = [[num(x) for x in list(df[k])] for k in names]
+    t = len(c) - 1
+
+    def ret(xs, i, j):
+        a, b = xs[i], xs[j]
+        if a != a or b != b or math.isinf(a) or math.isinf(b) or a <= 0 or b <= 0:
+            return None
+        return a / b - 1.0
+
+    def share(i, j):
+        own = ret(c, i, j)
+        if own is None:
+            return None
+        vals = []
+        for xs in oth:
+            r = ret(xs, i, j)
+            if r is not None:
+                vals.append(r)
+        if not vals:
+            return None
+        s = 0.0
+        for v in vals:
+            if v < own:
+                s += 1.0
+            elif v == own:
+                s += 0.5
+        return s / len(vals)
+
+    if mode == "period":
+        r = share(t, t - p)
+        return float("nan") if r is None else r - 0.5
+    acc = 0.0
+    for i in range(t - p + 1, t + 1):
+        r = share(i, i - 1)
+        if r is None:
+            return float("nan")
+        acc += r
+    return acc / p - 0.5
+```
+
+classing: {"information": "price + macro and other markets", "reading": "move", "source_of_return": "by sign", "direction": 1, "signal_form": "", "method": "one rule", "why": "the coin's rank among the run's other coins by return (one-bar ranks averaged, or one period-bar return at bar t), ties half, minus 0.5"}
+
+checks:
+the standard checks:
+FAIL new setting ['move'] {'period': 3, 'move': 'period'}: the output equals the output without it on every bar of real data: it changes nothing (rule 2: the answer is exists)
+CoinRankAmongCoinsComponent: 1 failure(s)
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  88 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  2 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  6 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  11 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  5 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  11 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  12 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  5 gap(s) detected in ALICEUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  1 gap(s) detected in DASHUSD data
+  1 gap(s) detected in ETCUSD data
+  1 gap(s) detected in ETHUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+  1 gap(s) detected in ZECUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  1 gap(s) detected in XRPUSD data
+  19 gap(s) detected in ALICEUSD data
+  1 gap(s) detected in BTCUSD data
+  COMPUSD: no records after date filter
+No OHLCV data available for COMPUSD
+  1 gap(s) detected in DASHUSD data
+  DASHUSD: no records after date filter
+No OHLCV data available for DASHUSD
+  1 gap(s) detected in ETCUSD data
+  ETCUSD: no records after date filter
+No OHLCV data available for ETCUSD
+  1 gap(s) detected in ETHUSD data
+  FETUSD: no records after date filter
+No OHLCV data available for FETUSD
+  LINKUSD: no records after date filter
+No OHLCV data available for LINKUSD
+  1 gap(s) detected in LTCUSD data
+  OCEANUSD: no records after date filter
+No OHLCV data available for OCEANUSD
+  SHIBUSD: no records after date filter
+No OHLCV data available for SHIBUSD
+  SNXUSD: no records after date filter
+No OHLCV data available for SNXUSD
+  SOLUSD: no records after date filter
+No OHLCV data available for SOLUSD
+  STORJUSD: no records after date filter
+No OHLCV data available for STORJUSD
+  UNIUSD: no records after date filter
+No OHLCV data available for UNIUSD
+  4 gap(s) detected in XLMUSD data
+  XLMUSD: no records after date filter
+No OHLCV data available for XLMUSD
+  1 gap(s) detected in XMRUSD data
+  2 gap(s) detected in XRPUSD data
+  XTZUSD: no records after date filter
+No OHLCV data available for XTZUSD
+  YFIUSD: no records after date filter
+No OHLCV data available for YFIUSD
+
+## attempt 3
+
+answer: built
+class: CoinRankAmongCoinsComponent
+settings: {"period": 3, "form": "return_rank"}
+reason: `CoinRankAmongCoinsComponent` measures the coin's place among the run's coins, but only as the mean of its one-bar ranks. The wish needs that same place read once, on the `period`-bar return. That is the same measure with another statistic, so the whole class is written again with a `form` setting. Its default, "mean_rank", keeps today's output exactly.
+
+table: Directional components
+row: | `CoinRankAmongCoinsComponent` | `period` (20), `form` ("mean_rank") | "mean_rank": mean over rows r = t-`period`+1 .. t of rank(r) − 0.5. rank(r) = (number of other coins counted at r whose move log(other_close_k[r] / other_close_k[r-1]) is below the coin's log(close[r] / close[r-1]) + 0.5 x the number equal to it) / the number of other coins counted at r. A coin counts at a row when both its closes there are finite and above 0. "return_rank": (number of other coins with x_k < x + 0.5 x the number with x_k = x) / the number counted − 0.5, with x = close[t] / close[t-`period`] − 1 and x_k = other_close_k[t] / other_close_k[t-`period`] − 1 over the other coins with both closes finite and above 0 | −0.5 to +0.5, signed. It is +0.5 when the coin beat every other coin, −0.5 when it trailed all of them, and grows with a rise. "return_rank" moves in steps of 1/(2n) | graded | share of coins (dimensionless) | `period` + 1 (21; 4 at the wished settings) | `close` and the feed family `other_coins` (`other_close_k`). "mean_rank": a row where the coin has no move or no other coin counts gives NaN. "return_rank": a NaN or non-positive close[t] or close[t-`period`] gives NaN, and so does a bar where no other coin has both closes. These settings raise when the component is built: `period` < 1, `form` other than "mean_rank" or "return_rank" | stateless. `form` "mean_rank" (default) is the original output, unchanged. "return_rank" ranks the single `period`-bar return instead of averaging the one-bar ranks, so it is not pulled toward the middle. No config step gives it. Reads the other coins together, never one by name. No `scaling_factor`: scale it with transforms |
+
+```python class
+class CoinRankAmongCoinsComponent(SubStrategyComponent):
+    """
+    The coin's place among the other coins of the run's list.
+
+        A coin "counts" at a row when its closes used there are finite and above 0.
+        form = "mean_rank" (default, the original output):
+            rank(r) = (#{k counted at r: m_k(r) < m(r)} + 0.5 x #{k: m_k(r) = m(r)}) / #{k counted at r}
+            m(r) = log(close[r] / close[r-1]), m_k(r) = log(other_close_k[r] / other_close_k[r-1])
+            raw_value = mean(rank(r), r = t-period+1 .. t) - 0.5
+        form = "return_rank":
+            x = close[t] / close[t-period] - 1, x_k = other_close_k[t] / other_close_k[t-period] - 1
+            raw_value = (#{k: x_k < x} + 0.5 x #{k: x_k = x}) / #{k counted} - 0.5
+
+    Range: -0.5 (the coin trails every other coin) to +0.5 (it beats every other coin). It is signed and grows with
+    a rise of the coin against the others.
+    Warm-up: period + 1 rows, bar t included.
+    NaN: the coin's own close missing or not above 0 where it is needed gives NaN, and so does a row (or, with
+    "return_rank", bar t) where no other coin counts. The other coins' missing bars only reduce the count.
+    Building the component raises for a period below 1 or an unknown form.
+
+    WHY THIS CANNOT LEAK: it reads `close` and the `other_close_<k>` columns of rows t-period .. t only (the last
+    period + 1 rows of data). Each of those is closed by bar t's close.
+    """
+
+    consumes_feeds = ("other_coins",)
+
+    def __init__(self, name="CoinRank", weight=1.0, parameters=None):
+        super().__init__(name, weight, parameters or {})
+        self.period = int(self.parameters.get("period", 20))
+        if self.period < 1:
+            raise ValueError(f"CoinRankAmongCoinsComponent: period must be >= 1, got {self.period}")
+        self.form = self.parameters.get("form", "mean_rank")
+        if self.form not in ("mean_rank", "return_rank"):
+            raise ValueError(
+                f"CoinRankAmongCoinsComponent: form must be 'mean_rank' or 'return_rank', got {self.form!r}")
+        self._raw_value = 0.0
+
+    @staticmethod
+    def _other_cols(data):
+        cols = []
+        for c in data.columns:
+            s = str(c)
+            if s.startswith("other_close_"):
+                suffix = s[len("other_close_"):]
+                if suffix.isdigit():
+                    cols.append((int(suffix), c))
+        cols.sort()
+        return [c for _, c in cols]
+
+    @staticmethod
+    def _ok(a, b):
+        return np.isfinite(a) and np.isfinite(b) and a > 0 and b > 0
+
+    @staticmethod
+    def _rank(x, others):
+        if len(others) == 0:
+            return float("nan")
+        below = 0.0
+        for v in others:
+            if v < x:
+                below += 1.0
+            elif v == x:
+                below += 0.5
+        return below / len(others)
+
+    def update(self, data):
+        self.data = data
+        self._raw_value = 0.0
+        self.debug_info = {}
+        if not self.is_ready():
+            return
+        n = self.period + 1
+        own = pd.to_numeric(data["close"].iloc[-n:], errors="coerce").to_numpy(dtype=float)
+        others = [pd.to_numeric(data[c].iloc[-n:], errors="coerce").to_numpy(dtype=float)
+                  for c in self._other_cols(data)]
+        p = self.period
+        if self.form == "return_rank":
+            a, b = own[p], own[0]
+            if not self._ok(a, b):
+                self._raw_value = float("nan")
+            else:
+                x = a / b - 1.0
+                vals = [o[p] / o[0] - 1.0 for o in others if self._ok(o[p], o[0])]
+                r = self._rank(x, vals)
+                self._raw_value = float(r - 0.5) if np.isfinite(r) else float("nan")
+            self.debug_info = {"form": self.form, "coins_counted": len(others)}
+        else:
+            ranks = []
+            for i in range(1, n):
+                if not self._ok(own[i], own[i - 1]):
+                    ranks = None
+                    break
+                m = float(np.log(own[i] / own[i - 1]))
+                vals = [float(np.log(o[i] / o[i - 1])) for o in others if self._ok(o[i], o[i - 1])]
+                r = self._rank(m, vals)
+                if not np.isfinite(r):
+                    ranks = None
+                    break
+                ranks.append(r)
+            self._raw_value = float("nan") if ranks is None else float(sum(ranks) / len(ranks) - 0.5)
+            self.debug_info = {"form": self.form}
+        self.confidence = 1.0
+
+    def is_ready(self):
+        return self.data is not None and len(self.data) >= self.get_required_periods()
+
+    def get_required_periods(self):
+        return self.period + 1
+```
+
+```python hand
+def hand(df, params):
+    import math
+    p = int(params.get("period", 20))
+    form = params.get("form", "mean_rank")
+
+    def num(v):
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            return float("nan")
+        return f
+
+    def good(a, b):
+        return a == a and b == b and math.isfinite(a) and math.isfinite(b) and a > 0 and b > 0
+
+    own = [num(v) for v in list(df["close"])]
+    t = len(own) - 1
+    names = []
+    for c in df.columns:
+        s = str(c)
+        if s.startswith("other_close_") and s[len("other_close_"):].isdigit():
+            names.append(c)
+    other = [[num(v) for v in list(df[c])] for c in names]
+
+    def share(x, vals):
+        if not vals:
+            return None
+        s = 0.0
+        for v in vals:
+            if v < x:
+                s += 1.0
+            elif v == x:
+                s += 0.5
+        return s / len(vals)
+
+    if form == "return_rank":
+        if not good(own[t], own[t - p]):
+            return float("nan")
+        x = own[t] / own[t - p] - 1.0
+        vals = []
+        for o in other:
+            if good(o[t], o[t - p]):
+                vals.append(o[t] / o[t - p] - 1.0)
+        r = share(x, vals)
+        return float("nan") if r is None else r - 0.5
+
+    total = 0.0
+    for r_i in range(t - p + 1, t + 1):
+        if not good(own[r_i], own[r_i - 1]):
+            return float("nan")
+        m = math.log(own[r_i] / own[r_i - 1])
+        vals = []
+        for o in other:
+            if good(o[r_i], o[r_i - 1]):
+                vals.append(math.log(o[r_i] / o[r_i - 1]))
+        r = share(m, vals)
+        if r is None:
+            return float("nan")
+        total += r
+    return total / p - 0.5
+```
+
+classing: {"information": "price + macro and other markets", "reading": "move", "source_of_return": "by sign", "direction": +1, "signal_form": "", "method": "one rule", "why": "the share of the run's other coins whose return (one-bar ranks averaged, or the period-bar return with form=return_rank) is below the coin's, minus 0.5"}
+
+refused: the classing line must be a JSON object
