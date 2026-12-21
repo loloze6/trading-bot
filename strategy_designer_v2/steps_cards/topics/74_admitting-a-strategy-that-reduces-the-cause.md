@@ -1,6 +1,6 @@
 # Topic 74: admitting a strategy that reduces the portfolio's cause of loss, and a step back on portfolio creation
 
-Status: **reopened 2026-12-16 (the operator: "Yes. With a real step back on what we have today in portfolio creation,
+Status: **closed 2026-12-20: the rule "distinct bets" in force (`../common/distinct_bets.md`)**. Before: **reopened 2026-12-16 (the operator: "Yes. With a real step back on what we have today in portfolio creation,
 and seeing if mechanical or agentic step could be necessary. Under which rule. Today finding timeline impacts portfolio
 creation that makes no sense")**; for the operator's decision  
 Where: the portfolio's rules (`orchestration/combine/card.md`, rules 1 to 6)  
