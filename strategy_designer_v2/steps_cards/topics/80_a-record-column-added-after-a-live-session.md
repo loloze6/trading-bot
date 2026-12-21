@@ -1,6 +1,6 @@
 # Topic 80: a record column added after a live session started
 
-Status: open (for the operator)  
+Status: decided 2026-12-21 (option A); being built  
 Where: the live bot's nightly replay proof (`live_preparation/`, stage 6), every change that adds or reshapes a record column  
 Opened: 2026-12-21, by the designer, from the live session's check of master `15e3bdc3355` for the host (run log `0a0f43c3114`
 on `live-prep-hosting`)
@@ -37,6 +37,7 @@ and needs no list of columns to ignore.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-12-21 | option A: a stopped session is replayed with the code of its own commit, byte for byte | the operator ("B, C, E recommendation": the designer's recommendation) | the proof keeps its one rule; no list of columns to ignore | B (compare like a running session): a column it does not compare is not seen |
 
 ## Status and next
 The operator's choice; the live session builds it in `live_preparation/` (its card).

@@ -1,6 +1,6 @@
 # Topic 81: a measure undefined on a real day
 
-Status: open (for the operator)  
+Status: decided 2026-12-21 (option A); being built  
 Where: the components' real-data check (`trading-bot/tests/component_harness.py`) and the components that divide by a day's activity  
 Opened: 2026-12-21, by the designer, from session C's harness fix (`runs/C1221_HARNESS_GAPS_RUN.md`, "found, not changed")
 
@@ -31,6 +31,7 @@ Recommended (the designer): **A**.
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-12-21 | option A: a measure undefined on a real day (0/0) gives no value; the bot holds that bar and counts it | the operator ("B, C, E recommendation") | one rule with topic 77 | B (a chosen value): a guess the strategy acts on |
 
 ## Status and next
 The operator's choice; session C builds it.
