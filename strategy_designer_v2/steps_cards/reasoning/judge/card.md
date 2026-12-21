@@ -40,14 +40,18 @@ at the factors not higher).
   the live file's figures (a test).
 - **What each kind changes in `Book`:** `modify`: a scale per (coin-day, strategy) from the modifier, on the targeted
   strategies (1 elsewhere); a change of scale on a held position is a trade charged at the measured cost (`Book.daily`).
-  `remove`: the weights, given again by the portfolio's rule 5 to the strategies that stay. `add`: the candidate's
-  coin-days joined to the book, and the weights given again by rule 5 to the held strategies and the candidate.
-- **Rule 5** (`orchestration/combine/helper/combine.py`, `rule5`, the function `choose` itself calls; the boxes read by
-  `combine.boxes_of`; the judge keeps no copy since 2026-12-11, `validation/reading.md`): each strategy's weight is 1 ÷ the
-  largest number of chosen strategies sharing one of its boxes (rule 1's boxes, `update.cells`). Only rule 5: the
-  admission rules (2 and 4) are not applied, since the judge replaces them for a change (`change.md`; topic 72, switch
-  1). As the leave-one-out of `runs/WORST_FALLS_RUN.md` (branch `measure-worst-falls`) did; checked: rule 5 on the 15
-  held strategies gives the file's weights.
+  `remove`: the weights, given again by the version's weight rule to the strategies that stay. `add`: the candidate's
+  coin-days joined to the book, and the weights given again by that rule to the held strategies and the candidate.
+- **The version's weight rule** (2026-12-21: one rule, every tool that builds or judges a portfolio reads the rules of
+  the version it is given, never a rule written in itself): `update.parts_of(version)` reads the version's rule set
+  (its `rule_set`, or its `rules` matched to `update.RULE_SETS`; "brief_order" before 2026-12-20), `update.weigh`
+  gives its weights: equal risk contribution on each strategy's daily return alone on the common records
+  (`combine.erc_weights`, "distinct_bets"), or rule 5 (`combine.rule5`, on the boxes read by `combine.boxes_of`:
+  each strategy's weight is 1 ÷ the largest number of chosen strategies sharing one of its boxes, rule 1's boxes,
+  `update.cells`; "brief_order"). Only the weights: the admission rules are not applied, since the judge replaces
+  them for a change (`change.md`; topic 72, switch 1). Checked (`test_judge.py`): the rule of v24 gives v24's weights
+  and the rule of v27 gives v27's; rule 5 on v8's 15 held strategies gives the live file's weights, as the
+  leave-one-out of `runs/WORST_FALLS_RUN.md` did. `weights_check` in a result says the same for the file judged.
 
 ## The fields of a result (three lines each)
 - **`change`**: the change file as read, with the strategies' full keys.
@@ -116,12 +120,12 @@ Every number of a reference is the reference script's own output (branches of 20
 reference's rounding (Calmar 3 decimals, falls 4 decimals, size 4, yearly 4).
 | # | Change file | What the proof must show |
 |---|---|---|
-| P0 | (the tests) | `test_judge.py` passes: a modifier's scale for day d unchanged when data from day d on changes (4 modifiers); the band rule (length, share, threshold, the edge of the share scale); the verdict needs every setting; remove's weights by rule 5 (hand-made boxes). Fast: under 10 s |
+| P0 | (the tests) | `test_judge.py` passes: a modifier's scale for day d unchanged when data from day d on changes (4 modifiers); the band rule (length, share, threshold, the edge of the share scale); the verdict needs every setting; remove's weights by the version's weight rule (hand-made boxes); v24 and v27 weighed by their own rules. Fast: under 10 s |
 | P1 | `keep_gain.json` (½, all) | the ½ row: Calmar 2.763 (all) / 1.600 (2022-26), factors fall 0.2054, size 0.9737, return at the accepted fall 0.4711 / 0.2731. **Exact.** Baseline row: 2.711 / 1.521, 0.2138, 0.9355, 0.4672 / 0.2624 |
 | P4 | `keep_gain.json` (band ⅓, ½, ⅔) | ⅓ row: 2.768 / 1.597, 0.2028 (exact). ⅔: reported, not known. Verdict: whatever the ⅔ row gives; expected "helps" if ⅔ is like ⅓ and ½ (both helped), the expectation is not a proof |
 | P2 | `own_results.json` (60, all) | the 60 row: 3.123 / 1.753, factors fall 0.1703, size 1.1744, accepted 0.5217 / 0.2904. **Exact** |
 | P3 | `own_results.json` (band 40, 60, 90) | 90 row: 2.207 / 1.154, factors fall 0.2351 (exact to the reference's rounding). 40: reported. **Verdict "does not help", decided by 90** (or by 40, if 40 also fails and comes first: the verdict is the same) |
-| P5 | `remove_018-05.json` | the weights: rule 5 on the 14 others equals the leave-one-out's; Calmar (all) 3.036, factors fall 0.1905, size 1.0499 (exact, `runs/worst_falls/loo.csv`). Calmar 2022-26 and the accepted return: reported (not in the reference) |
+| P5 | `remove_018-05.json` | the weights: rule 5 (v8's rule) on the 14 others equals the leave-one-out's; Calmar (all) 3.036, factors fall 0.1905, size 1.0499 (exact, `runs/worst_falls/loo.csv`). Calmar 2022-26 and the accepted return: reported (not in the reference) |
 | P6 | `stretch.json` (2, all) | the 2 row: 2.460 / 1.264, factors fall 0.2230, size 0.8969, accepted 0.3576 / 0.1859 (exact). Band 1.33, 3: reported; verdict "does not help" (2 already fails) |
 | P7 | `fast_vol.json` (10, all) | the 10 row: Calmar 2.314 / 1.230 and factors fall 0.2342, size 0.8540: **the same as that session's**, since its Calmar is at the file's multipliers and its factors fall is the same function. **Different:** the return at the accepted fall: that session 0.3811 / 0.1642 (coin factors re-measured on the scaled records, engine costs only); the judge's, the file's multipliers × 0.854 ÷ 0.9357, after measured costs, expected near 0.368 × 0.913 ≈ 0.34 (all years). Verdict "does not help" (factors fall higher) |
 | P8 | `add_candidate.json` | runs end to end on one candidate of v8 (the first not held with a box); its numbers reported, nothing expected. Untested against a reference: none exists |

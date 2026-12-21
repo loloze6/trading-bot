@@ -250,13 +250,13 @@ def decide(spec, settings, workers=None):
 
 
 def weights_after(spec, held, leaving):
-    """Rule 5 on the held books that stay (judge.rule5 on update.cells, as the judge's remove: combine.rule5)."""
+    """The version's weight rule on the held books that stay (judge.weights on update.cells, as the judge's remove)."""
     import judge as jg
     import portfolio_book as pb
     import update as up
     B = pb.Book(jg.ACCOUNT, spec.get("portfolio") or pb.LIVE)
     cells = up.cells(B.rows, list(B.weights))
-    return jg.rule5(cells, [k for k in B.weights if k not in leaving])
+    return jg.weights(cells, [k for k in B.weights if k not in leaving], B.rows, B.file["research_version"])
 
 
 def replay(spec, settings):

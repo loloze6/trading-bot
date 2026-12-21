@@ -95,8 +95,9 @@ def inputs(portfolio):
 class Records:
     """The input books' common records, read once (`lib.coin_days`), relabelled and written as runs on demand."""
 
-    def __init__(self, rows, keys, data=bx.DATA):
+    def __init__(self, rows, keys, data=bx.DATA, parts=None):
         self.rows, self.keys, self.data, self._days = rows, keys, data, {}
+        self.parts = parts            # the rules of the version replayed (update.parts_of): never a rule of its own
         self.tmp = Path(tempfile.mkdtemp(prefix="replay_regime_"))
 
     def days(self, k):
@@ -138,7 +139,7 @@ class Records:
     def admission(self, name, method, span=None):
         """Combine's rules 1, 2, 4, 5 (`update.select`, unchanged) on the records relabelled by `method`."""
         rows, unlabelled, labels = self.write(name, method, span)
-        c, w, boxes, crowd, log = up.select(self.keys, rows, self.data)
+        c, w, boxes, crowd, log = up.select(self.keys, rows, self.data, parts=self.parts)
         shutil.rmtree(self.tmp / name, ignore_errors=True)
         return {"weights": w, "boxes": boxes, "left_out": log, "unlabelled": unlabelled, "labels": labels}
 
@@ -168,12 +169,13 @@ def replay(spec, settings):
     base = dict(spec.get("setting") or {})
     method_of(base)                                                # refuses a setting regime.py does not take
     kind, keys, rows, held = inputs(spec.get("portfolio") or pb.LIVE)
-    rec = Records(rows, keys)
+    version = json.loads(Path(spec.get("portfolio") or pb.LIVE).read_text())["research_version"]
+    rec = Records(rows, keys, parts=up.parts_of(version))
     try:
         today_m = R.standard_method()
         # the check: today's lengths, every day, against today's code on the records as they are and the live file
         now = rec.admission("today_full", today_m)
-        _, w_ref, _, _, log_ref = up.select(keys, rows, rec.data)
+        _, w_ref, _, _, log_ref = up.select(keys, rows, rec.data, parts=rec.parts)
         live_w = {k: round(v, 4) for k, v in held.items()}
         mine = {k: round(v, 4) for k, v in now["weights"].items()}
         check = {"labels_differing": labels_differing(rec, now["labels"]),

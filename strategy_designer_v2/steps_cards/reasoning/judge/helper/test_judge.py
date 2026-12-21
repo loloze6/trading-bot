@@ -108,3 +108,18 @@ def test_the_frame_sizes_today_as_the_live_file():
     assert abs(r["size"] - B.file["size"]) < 1e-3
     assert abs(r["correlation_factor"] - B.file["coin_scaling"]["correlation_factor"]) < 1e-4
     assert abs(r["yearly_accepted_all"] - 0.4672) < 5e-4 and abs(r["yearly_accepted_judge"] - 0.2624) < 5e-4
+
+
+def test_the_judge_weighs_by_the_rules_of_the_version_it_is_given():
+    """2026-12-21 (session F's clean-up): the judge re-weighted by rule 5 whatever the version. It weighs by the
+    version's own rules: v27 (distinct_bets: equal risk contribution) gives v27's stored weights; v24 (brief order:
+    rule 5) gives v24's. Reads the repository's common records (about a minute)."""
+    import json
+    import update as up
+    rows = {r["key"]: r for r in json.loads((up.cb.REG / "books.json").read_text())}
+    for v in ("v27", "v24"):
+        p = json.loads((up.PORTFOLIOS / v / "portfolio.json").read_text())
+        stored = {b["key"]: b["weight"] for b in p["books"]}
+        keys = list(stored)
+        w = jg.weights(up.cells(rows, keys), keys, rows, v)
+        assert set(w) == set(stored) and all(abs(w[k] - stored[k]) < 1e-3 for k in stored), v

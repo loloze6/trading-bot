@@ -171,7 +171,8 @@ operator restarts it.
 **The question:** did this run, or this batch (a list of runs), make the portfolio better? A run is judged by the
 final product, not by its count of confirmed and profitable strategies (night 9: 11 candidates, almost nothing added).
 
-**The rule:** the portfolio is built twice by rules 1 to 5 (rule 3 dropped) on the common records, as step 10 builds it: **with** every
+**The rule:** the portfolio is built twice by the rules in force (`update.IN_FORCE`, today "distinct_bets"; until
+2026-12-21 it kept brief order and rule 5 of its own) on the common records, as step 10 builds it: **with** every
 candidate, and **without** the candidates of the run or batch. Both are then measured on the **same coin-days** (the
 coin-days on which both have a return), and the reading reports for both:
 - Sharpe, yearly return, worst fall, and the yearly return at a worst fall of 20 % with its scale (A11);

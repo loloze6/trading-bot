@@ -54,3 +54,18 @@ def test_the_same_candidates_give_the_same_text_and_a_run_without_candidates_cha
     none = ad.addition(["no_such_run"], world["data"])
     assert none["runs"] == [] and none["entered"] == [] and none["left"] == []
     assert none["periods"][0][1]["with"] == none["periods"][0][1]["without"]
+
+
+def test_addition_builds_both_portfolios_by_the_rules_in_force(world, monkeypatch):
+    """2026-12-21 (session F's clean-up): addition built both portfolios by brief order and rule 5 while the versions
+    were built by "distinct_bets". It reads the rules in force: here distinct_bets, so equal-risk weights (adding up
+    to 1) on both sides."""
+    monkeypatch.setattr(up, "IN_FORCE", "distinct_bets"); monkeypatch.setattr(up, "RULES", up.RULE_SETS["distinct_bets"])
+    book(world, "old_run", 1); book(world, "old_run", 2); book(world, "night1_x_run", 3)
+    out = ad.addition(["night1_*"], world["data"])
+    rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
+    for side in ("with", "without"):
+        w = out["weights"][side]
+        erc = cb.erc_weights(sorted(w), up.alone_on(rows))
+        assert w and all(abs(w[k] - erc[k]) < 1e-6 for k in w)    # the solver, to its tolerance; rule 5: 1 / the crowd
+        assert len({round(x, 6) for x in w.values()}) == len(w)              # unequal: not 1 / n
