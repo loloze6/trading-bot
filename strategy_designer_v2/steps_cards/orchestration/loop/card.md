@@ -51,8 +51,18 @@ could not find), the loop calls the components step (`../../components/card.md`)
 - **every 10 turns** since its last call (counted from `loop.jsonl`, so restarts and resumes count right);
 - **before stopping for "no candidate left"**: what it builds can unblock ideas, which `select_next` counts as candidates
   again, and the loop goes on.
-It is never called twice without a turn between (a call that fails before answering is not repeated), nor once the
-budget is reached. Its cost counts in the run's spend. Each call is one line in `loop.jsonl` (`"components"`).
+It is never called twice without a turn between in one call of the loop, nor once the budget is reached. Its cost
+counts in the run's spend. Each call is one line in `loop.jsonl` (`"components"`).
+
+**A call that did not answer is asked again once (E35; the operator, 2026-12-21: "go if no risk of loop hole";
+`../../runs/E1221_RUN.md`).** When the loop would stop for "no candidate left", open wishes remain, no turn has run since
+the last components call and that call did not answer (refused by the model service, or ended in an error: its line's
+outcome is not "ok"), the loop calls the components step again: **at most once per call of the loop**. It answers: the
+ideas it unblocks are tested. It does not: the loop stops with the cause, the service's refusal
+("not run: the model service refused a call (the components step: <its message>; resume the loop later)") or
+"the components step did not answer (<outcome>): <its message>", never "no candidate left", and never a second call.
+Why: on 2026-12-18 the leaders run's call was refused by the usage limit; resumed twice, the loop stopped "no candidate
+left" with 8 wishes open (the step was then called by hand).
 
 ## Discoveries become briefs (operator, 2026-11-24; topic 50)
 A discovery is a pattern off a brief's theme that line 7.e or 7.g found (`../../common/theme.md`), written in its

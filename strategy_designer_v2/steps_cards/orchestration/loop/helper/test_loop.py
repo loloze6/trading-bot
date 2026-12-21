@@ -73,7 +73,10 @@ def test_the_components_step_is_called_every_10_turns_and_before_stopping(tmp_pa
     assert not loop.components_due(args, None)                       # 1 turn since its last call
     assert loop.components_due(args, "no candidate left")            # but the loop would stop
     loop.log_turn("x_run", {"components": "failed", "outcome": "failed (exit 1)"}, root)
-    assert not loop.components_due(args, "no candidate left")        # never twice without a turn between
+    assert not loop.components_due(args, "no candidate left", asked_here=True)   # never twice in one call of the loop
+    assert loop.components_due(args, "no candidate left")            # E35: the next call of the loop asks it again, once
+    loop.log_turn("x_run", {"components": "1 built", "outcome": "ok"}, root)
+    assert not loop.components_due(args, "no candidate left")        # it answered: no turn since, not asked again
     monkeypatch.setattr(loop.wishes, "open_wishes", lambda runs, root=None: [])
     for i in range(13, 25):
         loop.log_turn("x_run", {"turn": i, "idea": f"i{i}"}, root)
@@ -239,3 +242,95 @@ def test_a_run_without_a_box_ignores_the_earlier_ideas_sides_file(tmp_path):
     box.parent.mkdir(parents=True)
     box.write_text(json.dumps({"regime": "falling calm", "side": "long"}))
     assert loop.box_field("a_run", f, tmp_path) == {"in_box": True}
+
+
+def leaders_case(tmp_path, monkeypatch, answers):
+    """The leaders run (E35, runs/night_20261218/n1218_leaders_run.md, branch n1218_leaders_run): its components call was
+    refused by the usage limit (exit 75) and the loop stopped; resumed later, it has no candidate and 8 open wishes.
+    `answers`: the components step's (exit, summary) for each call in this resume; once a call answers, the unblocked
+    idea is a candidate. Returns (the components calls, the ideas run, the lines written in this resume)."""
+    run = "n1218_leaders_run"
+    monkeypatch.setattr(loop, "ORCH", tmp_path)
+    log_turn, turns, table_rows = loop.log_turn, loop.turns, loop.table_rows        # their default folder: tmp_path
+    monkeypatch.setattr(loop, "log_turn", lambda r, e, root=tmp_path: log_turn(r, e, root))
+    monkeypatch.setattr(loop, "turns", lambda r, root=tmp_path: turns(r, root))
+    monkeypatch.setattr(loop, "table_rows", lambda r, root=tmp_path: table_rows(r, root))
+    log = tmp_path / "loop" / run
+    log.mkdir(parents=True)
+    old = [{"at": "2026-12-18T03:37:17Z", "run": run, "components": "model call refused by the service: You've hit your 5-hour limit",
+            "outcome": f"failed (exit {loop.SERVICE_REFUSED})", "spent_before": 3.42},
+           {"at": "2026-12-18T03:37:17Z", "run": run, "stop": f"{loop.REFUSED} (the components step; resume the loop later)", "spent": 3.42}]
+    (log / "loop.jsonl").write_text("".join(json.dumps(x) + "\n" for x in old))
+    (tmp_path / "run_idea" / run).mkdir(parents=True)
+    (tmp_path / "run_idea" / run / "table.json").write_text(json.dumps([{"idea": "133-03", "cost": 3.42}]))
+    state = {"answered": False}
+    calls, ran = [], []
+
+    def components(args):
+        code, summary = answers[len(calls)]
+        calls.append(code)
+        state["answered"] = state["answered"] or code == 0
+        return code, summary
+
+    def rank(r, exclude=()):
+        return [{"idea": "133-01.b1", "status": "candidate", "path": str(tmp_path / "133-01.b1.md"), "score": 0.1,
+                 "record": 0.2, "line": "7.b", "generation": 1}] if state["answered"] and not ran else []
+
+    monkeypatch.setattr(loop, "call_components", components)
+    monkeypatch.setattr(loop.wishes, "open_wishes", lambda runs, root=None: [] if state["answered"] else [(run, "p", "w", "t")])
+    monkeypatch.setattr(loop.select_next, "rank", rank)
+    monkeypatch.setattr(loop.select_next, "written_in", lambda r: [])
+    monkeypatch.setattr(loop, "brief_discoveries", lambda args: True)
+    monkeypatch.setattr(loop, "take_box_ideas", lambda r: None)
+    monkeypatch.setattr(loop.corrections, "write", lambda r: {})
+    monkeypatch.setattr(loop, "unfinished", lambda r, root=tmp_path: [])
+    monkeypatch.setattr(loop, "spent", lambda r, root=tmp_path: 3.42)
+    monkeypatch.setattr(loop, "write_queue", lambda r, ranking: None)
+    monkeypatch.setattr(loop, "call_run_idea", lambda path, args, brief=None: ran.append(Path(path).stem) or (0, ["ok"]))
+    monkeypatch.setattr(sys, "argv", ["loop.py", "--run", run, "--python", "py"])
+    loop.main()
+    new = turns(run, tmp_path)[len(old):]
+    return calls, ran, new
+
+
+def test_e35_a_refused_components_call_is_asked_again_once_and_the_unblocked_ideas_are_tested(tmp_path, monkeypatch):
+    """E35: resumed after a refused components call, with no candidate and open wishes, the loop asks the components
+    step again (once) instead of stopping "no candidate left"; it answers: the unblocked idea is tested."""
+    calls, ran, new = leaders_case(tmp_path, monkeypatch, [(0, "1 built, 7 cannot build")])
+    assert calls == [0] and ran == ["133-01.b1"]
+    assert new[-1]["stop"] == "no candidate left"                  # the unblocked idea tested, then nothing left
+
+
+def test_e35_refused_twice_stops_with_its_cause_never_no_candidate_left(tmp_path, monkeypatch):
+    """The operator's condition (no loop hole): refused again, the loop stops with the cause, after one call."""
+    calls, ran, new = leaders_case(tmp_path, monkeypatch, [(loop.SERVICE_REFUSED, "model call refused by the service: limit")] * 5)
+    assert calls == [loop.SERVICE_REFUSED] and ran == []
+    assert new[-1]["stop"].startswith(loop.REFUSED) and "limit" in new[-1]["stop"]
+
+
+def test_e35_another_failure_stops_with_its_cause_after_one_call(tmp_path, monkeypatch):
+    """A components call that fails otherwise (an error, not the service's refusal) is not asked again in the same run of
+    the loop: it stops naming the failure, never "no candidate left", never a second call."""
+    calls, ran, new = leaders_case(tmp_path, monkeypatch, [(1, "Traceback: an error")] * 5)
+    assert calls == [1] and ran == []
+    assert new[-1]["stop"].startswith("the components step did not answer") and "an error" in new[-1]["stop"]
+
+
+def test_e35_the_states_of_the_rule(tmp_path, monkeypatch):
+    """E35's states, for the record: no open wish (unchanged: nothing called, the loop's own stop); open wishes, the
+    last call answered and no turn since (unchanged: "no candidate left"); open wishes, the last call did not answer and
+    no turn since (asked again once; asked already in this call: the stop names the cause)."""
+    root = tmp_path / "orchestration"
+    monkeypatch.setattr(loop, "ORCH", root)
+    args = type("A", (), {"run": "x_run"})()
+    loop.log_turn("x_run", {"turn": 1, "idea": "a"}, root)
+    loop.log_turn("x_run", {"components": "refused", "outcome": f"failed (exit {loop.SERVICE_REFUSED})"}, root)
+    monkeypatch.setattr(loop.wishes, "open_wishes", lambda runs, root=None: [])
+    assert not loop.components_due(args, "no candidate left") and loop.stop_for_components(args, "no candidate left") is None
+    monkeypatch.setattr(loop.wishes, "open_wishes", lambda runs, root=None: [("x_run", "p", "w", "t")])
+    assert loop.components_due(args, "no candidate left")
+    assert not loop.components_due(args, "no candidate left", asked_here=True)
+    assert loop.stop_for_components(args, "no candidate left").startswith("the components step did not answer")
+    assert not loop.components_due(args, None) and loop.stop_for_components(args, None) is None   # candidates wait
+    loop.log_turn("x_run", {"components": "0 built", "outcome": "ok"}, root)
+    assert not loop.components_due(args, "no candidate left") and loop.stop_for_components(args, "no candidate left") is None
