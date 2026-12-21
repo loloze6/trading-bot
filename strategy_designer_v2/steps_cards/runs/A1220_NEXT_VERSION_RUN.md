@@ -205,3 +205,33 @@ new folders (`fresh_dates_2026-09-01_all_bars/`). The daily strategies' days to 
 (they were read here); the intraday strategies' days are read for the first time. Or: complete the hourly and 4-hour
 files to 2026-11-26 first (`trading-bot/tools/extend_kraken_hourly.py`, `derive_kraken_bars.py`; Kraken's public hourly
 history reaches back 720 hours, so the days from 2026-11-17 may not all be fetchable) and rerun to 2026-11-26.
+
+## 7. After the incomplete test (2026-12-21 03:47 UTC, the designer: build the rule, measure the data; no test run)
+**1. The general rule, built** (`38fd22204ed`, one commit): `orchestration/forward_record/helper/forward_record.py`:
+- **the window's last day is the last complete day every file the version reads covers**: the minimum over its coins
+  and over the bar sizes its strategies read (each plan's `data-bar`; an intraday day is complete at its last bar;
+  `last_complete_day(coins, bars=...)`, `bars_of`, `file_last_complete_day`); before, the latest day of the daily files;
+- **a strategy with no record stops the update, no day written, named** (before: left out silently);
+- the fresh-dates script (`runs/a1220_next_version/fresh_dates_test.py`) gives the engine its own folder,
+  `04_backtest/<test folder>/<version>/` (never `forward_<version>`), and takes `--name` for a rerun's folder.
+Tests: 3 new tests fail on the code before (the last day over bars and coins; the bars from the plans; no strategy
+silently left out) and pass now; the 11 others pass (14). On the real files: v27 and v24 read 1h, 4h and 1d; their
+last common day is **2026-11-17** (the daily files alone: 2026-11-26). The forward record's card says so.
+**2. Can the hourly and 4-hour files be completed, point in time, from the files' own source?** Measured, nothing
+fetched into the repository (`runs/a1220_next_version/trades_rebuild_check.py`, `.json`, `trades_gap_estimate.json`):
+- **The source:** the stored hourly files are Kraken's own (its quarterly archive, then its public Trades endpoint made
+  into hourly bars by `trading-bot/tools/extend_kraken_hourly.py`, which already checks the archive's last day against
+  the trades before writing). The 4-hour files are derived from the hourly ones (`derive_kraken_bars.py`).
+- **Equality:** 3 days (2026-11-14 to 16) rebuilt from Kraken's public trades by that tool's own function
+  (`trade_bars`, unchanged; its cache in the scratchpad): **BTC 72 of 72 hours equal, ZEC 72 of 72** (open, high, low,
+  close equal; volume within 1e-9; the trade count equal). Point in time: a bar holds only its hour's trades; only
+  finished days are written.
+- **Time:** BTC 680 calls for 3 days (15.5 minutes, Kraken's public limit of about one call a second), ZEC 89 (2
+  minutes). The whole gap, 2026-11-18 to 2026-12-20 on the 25 coins: 15.1 million trades (Kraken's daily candles'
+  trade counts), about 15,000 calls: **about 6 to 7 hours** (BTC about 2.5, ETH 0.7, XRP 0.5, ZEC 0.4 hour).
+- **The daily files** (to 2026-11-26): Kraken's public daily candles keep 720 days, so the month is there; the existing
+  tool (`extend_kraken_daily.py`, the forward record's own `--update-data`) takes about one call per coin: **a minute**.
+**The choice, for the operator** (the designer puts it): (a) fill the data (hourly about 6 to 7 hours, then 4-hour
+derived, daily a minute) and rerun to the last common day (about 2026-12-20: 111 days); (b) rerun now to 2026-11-17
+(77 days). Either reruns both versions into a new folder with every strategy; the daily strategies' days to 11-17 are
+read a second time.
