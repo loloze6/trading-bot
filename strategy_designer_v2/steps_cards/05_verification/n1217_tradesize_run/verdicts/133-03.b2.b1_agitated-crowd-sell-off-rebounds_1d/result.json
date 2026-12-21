@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 2-day return after a long bet opens (grid bars), before costs",
+    "value": 0.016359540163672606,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 1.7009397595881575
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passes; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual return, larger-forecast half minus smaller-forecast half",
+    "value": -0.005120007479567451,
+    "passed": false
+  },
+  "counts": {
+    "cases": 183,
+    "distinct days": 116
+  },
+  "decided_by": "Inconclusive rule: t lies between -2 and 2.",
+  "reading": "Situation = a one-day fall (close below previous close in the window, the bar's open on a window's first bar) with the component's raw value non-zero (which the Fidelity says encodes the count burst and size drop), side long; cases are only grid bars (positions 0, 2, ... of each window) on which a long bet opens, without an extra regime filter; t clusters case deviations summed per UTC day; the supporting check compares the top floor(n/2) against the bottom floor(n/2) cases by forecast; the plan's 'fewer than 30 cases on 30 distinct days' is applied as a minimum count (not observable).",
+  "regime_check": {
+    "regime": "agitated",
+    "active_bars": 538,
+    "in_regime": 538,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.701 (not below 1), 183 cases (30 needed)",
+    "t_in_idea_direction": 1.7009397595881575,
+    "cases": 183
+  }
+}

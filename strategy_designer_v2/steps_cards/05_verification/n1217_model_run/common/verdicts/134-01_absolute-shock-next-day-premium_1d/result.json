@@ -1,0 +1,40 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "slope of next-day excess return on forecast (day-clustered)",
+    "value": 0.000365175064660256,
+    "statistic": {
+      "name": "slope t, coin-days of one calendar day summed as one case",
+      "value": 2.6587538671074578
+    },
+    "threshold": "confirm: slope positive with t >= 2 and the up-day check passes; reject: t <= -2, or a confirming slope with top-20% up days' mean negative with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean next-day excess return after top-20% up days (t of the mean)",
+    "value": 0.0012635536347868626,
+    "passed": true,
+    "t": 2.158076095541614,
+    "up_minus_down": -0.0015075756751983652,
+    "up_minus_down_welch_t": -1.7075962844830204
+  },
+  "counts": {
+    "independent days": 3864,
+    "top-20% up-day cases": 11099,
+    "top-20% down-day cases": 11050,
+    "coin-days in the regression": 56144
+  },
+  "decided_by": "Confirm: the slope is positive with t >= 2 and the top-20% up days do not give back with t <= -2.",
+  "reading": "The slope's t uses OLS with intercept on all coin-days and a cluster-robust error with the scores of each calendar day summed; top 20% is forecast at or above each coin's 80th percentile, an up day is a bar whose shock_up raw value exceeds shock_down's (prices where missing), the up-day t is the ordinary t of the mean, and the plan's own reject rule is applied to a confirming slope whose up days give back.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

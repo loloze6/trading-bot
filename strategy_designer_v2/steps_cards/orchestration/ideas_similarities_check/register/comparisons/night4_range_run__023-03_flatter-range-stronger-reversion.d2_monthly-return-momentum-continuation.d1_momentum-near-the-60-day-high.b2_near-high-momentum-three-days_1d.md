@@ -67,6 +67,7 @@
 | 032-01.b1.b1.e2.d1.d1.d2_calm-chop-continuation-lean_1d | night7c_chopreversal_run | 1d | 1d | 2898 | 0.29 | same period | + | +0.0293 % (1.25) |
 | 031-02.b1.b1.b1.g1_wide-day-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.28 | same period | + | +0.0177 % (0.75) |
 | 031-01.b1.b1_wide-day-extends-run-more-coins_1d | night6_indecision_run | 1d | 1d | 2898 | 0.27 | same period | + | +0.0220 % (0.93) |
+| 133-02.g2.d1_crowd-up-burst-keeps-rising_1d | n1217_tradesize_run | 1d | 1d | 2898 | 0.27 | same period | + | +0.0334 % (1.41) |
 | 024-01_fading-volume-uprun-giveback-size.g2_calm-strong-advance-continues_4h | night4_exhaustion_run | 4h | 1d | 2898 | 0.27 | same period | + | +0.0278 % (1.17) |
 | 031-02.b1.b1.b1.g3_heavy-volume-extends-up-run_1d | night6_indecision_run | 1d | 1d | 2898 | 0.27 | same period | + | +0.0126 % (0.53) |
 | 031-03.g1.b1.g2_swelling-volume-after-rises_1d | night6_longreversal_run | 1d | 1d | 2898 | 0.27 | same period | + | +0.0210 % (0.88) |
@@ -85,6 +86,7 @@
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1h | paying_rerun_run | 1h | 1d | 2898 | 0.21 | same period | + | +0.0275 % (1.12) |
 | 034-01.e1_rising-market-breakout-distance-continuation_1d | replay_night7_rangefail_run | 1d | 1d | 2898 | 0.21 | same period | + | +0.0132 % (0.54) |
 | 058-03_calm-rise-stretch-continuation_1d | replay_night8_risingagitated_run | 1d | 1d | 2898 | 0.21 | same period | + | +0.0393 % (1.60) |
+| 140-01.b1.d2_heavy-up-bar-after-5-day-rise_4h | n1217_fast4h_run | 4h | 1d | 2898 | 0.21 | same period | + | +0.0274 % (1.11) |
 | 002-01_sma-golden-cross-upward-drift.b1_momentum-inside-golden-cross-uptrends-more-coins_1d | paying_rerun_run | 1d | 1d | 2898 | 0.19 | same period | + | +0.0342 % (1.38) |
 | 003-02_thin-volume-drop-rebounds.g1_heavy-volume-up-moves-continue_1d | volume_run | 1d | 1d | 2898 | 0.19 | same period | + | +0.0621 % (2.50) |
 | 127-01.e1.e1.e1_rising-above-mean-volume-continuation_1d | night20261210_c2a_run | 1d | 1d | 2897 | 0.19 | same period | + | +0.0398 % (1.60) |
@@ -106,14 +108,20 @@
 | 058-03.b1.d2.e1_calm-rise-signed-average-distance_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.15 | same period | + | +0.0362 % (1.42) |
 | 063-01.d2.e1.e1.e2.e2.e2.e1_calm-swing-scaled-rise-continues_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.15 | same period | + | +0.0377 % (1.48) |
 | 031-01.g1.g1.g2.g1.d1_thursday-rise-into-weekend_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.14 | same period | + | +0.0281 % (1.09) |
+| 135-01_rising-market-shock-next-rise_1d | n1217_model_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0488 % (1.90) |
 | 107-02.b1.e1_steady-rise-five-day-continuation_1d | loop20261203b_r08_run | 1d | 1d | 2897 | 0.13 | same period | + | +0.0477 % (1.85) |
+| 133-02.g2.d2_crowd-up-burst-in-uptrend_1d | n1217_tradesize_run | 1d | 1d | 2897 | 0.13 | same period | + | +0.0395 % (1.53) |
+| 133-02.g2.g1_rising-crowd-burst-rise-continues_1d | n1217_tradesize_run | 1d | 1d | 2897 | 0.13 | same period | + | +0.0395 % (1.53) |
 | 013-04_heavy-volume-below-high-breakout_1d | volume_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0514 % (1.99) |
 | 067-02.b1.b1.d3_calm-choppy-month-rise-continues_1d | replay_night9_chopmonth_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0434 % (1.68) |
 | 063-01.d2.e1.e1.e1.e1.e2_calm-ten-day-rise-continuation_1d | loop20261203b_r05_run | 1d | 1d | 2898 | 0.13 | same period | + | +0.0431 % (1.67) |
+| 140-01.b1.d3_rising-market-heavy-up-momentum_4h | n1217_fast4h_run | 4h | 1d | 2898 | 0.12 | same period | + | +0.0350 % (1.35) |
 | 092-01.e1.e2.e1_up-bar-count-continuation_4h | night11_riserun_run | 4h | 1d | 2898 | 0.11 | same period | + | +0.0285 % (1.09) |
 | 028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers_1h | night4_volumehour_run | 1h | 1d | 2898 | 0.11 | same period | + | +0.0407 % (1.56) |
+| 133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h | n1217_fast4h_run | 4h | 1d | 2898 | 0.10 | same period | + | +0.0371 % (1.41) |
 | 006-04_upside-squeeze-break-continuation.g1_volume-surge-precedes-rise_1d | night_006_run | 1d | 1d | 2898 | 0.10 | same period | + | +0.0466 % (1.77) |
 | 031-01.g1_weekly-gains-carry-into-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.09 | same period | + | +0.0415 % (1.58) |
+| 136-02_heavy-volume-breakout-continuation_4h | n1217_fast4h_run | 4h | 1d | 2898 | 0.09 | same period | + | +0.0414 % (1.57) |
 | 103-02.d1.e2_agitated-uptrend-twenty-day-strength_1d | loop20261203b_r03_run | 1d | 1d | 2779 | 0.08 | same period | + | +0.0535 % (1.96) |
 | 029-05_failed-breakout-multiday-drift.b1_volatility-scaled-failed-breakout-depth_1d | short_1d_run | 1d | 1d | 2898 | 0.08 | same period | - | +0.0739 % (2.79) |
 | 031-01.g1.g1.d1_midweek-gain-lifts-saturday_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.08 | same period | + | +0.0417 % (1.57) |
@@ -127,6 +135,8 @@
 | 103-02.g1.d1.b1_wide-day-lift-more-coins_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.06 | same period | + | +0.0584 % (2.12) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue_1h | retest_weekend_run | 1h | 1d | 2898 | 0.03 | same period | + | +0.0528 % (1.94) |
 | 034-01.d1_wide-range-low-close-rebound_1d | night7_steadydecline_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0536 % (1.97) |
+| 138-01.e1.e1_choppy-volume-graded-fall-rebound_1d | n1217_model_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0539 % (1.98) |
+| 138-02_choppy-heavy-volume-fall-rebound_1d | n1217_model_run | 1d | 1d | 2898 | 0.03 | same period | + | +0.0539 % (1.98) |
 | 026-01_weekend-rise-reverses-early-week.d1_calm-regime-weekend-move-continues_1h | night4_weekend_run | 1h | 1d | 2898 | 0.03 | same period | + | +0.0590 % (2.17) |
 | 026-02_weekend-drop-reverses-early-week.d2_weekend-break-of-rising-week_1h | night4_weekend_run | 1h | 1d | 2898 | 0.03 | same period | - | +0.0684 % (2.51) |
 | 103-02.g1.d1.b1.g2_calm-chop-wide-low-close_1d | loop20261203b_r02_run | 1d | 1d | 2779 | 0.03 | same period | + | +0.0644 % (2.30) |
@@ -165,11 +175,13 @@
 | 017-01_presettle-drop-after-uptrend.g2_hourly-move-reversal-by-volatility.d1_hourly-shock-reverses-over-day_1h | retest_settlement_run | 1h | 1d | 2898 | 0.00 | same period | - | +0.0663 % (2.40) |
 | 077-01_choppy-agitated-wide-low-close-rebound_1d | replay_night9_fallcalmwide_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0708 % (2.55) |
 | 058-02.b1.g1.b2.b1_agitated-falling-selloffs-rebound_1d | replay_night8_choppycalm_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0626 % (2.27) |
+| 136-01.d1.b1_choppy-agitated-rebound-more-coins_1d | n1217_model_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0627 % (2.27) |
 | 036-01.g1.b1_scaled-fall-rebound-more-coins_1d | night20261210_c2b_run | 1d | 1d | 2897 | 0.00 | same period | + | +0.0639 % (2.31) |
 | 021-02_below-falling-cloud-continues-down.b1_slow-cloud-fall-continues.b1_slow-cloud-fall-more-coins_1d | night3_ichimoku_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0661 % (2.39) |
 | 005-02_bullish-rsi-divergence-rebound.g1_volatile-day-move-reversal.g2_volatile-reversal-completes-quickly_1d | paying_rerun_run | 1d | 1d | 2898 | 0.00 | same period | - | +0.0691 % (2.50) |
 | 031-01.g1.g1.g1.g3_volatile-down-day-next-day-rebound_1d | night6_yearlow_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0631 % (2.28) |
 | 034-01.b2.b1_falling-agitated-fall-three-day-rebound_1d | loop20261203b_r09_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0698 % (2.51) |
 | 026-04_thinner-weekend-larger-reversal.b2_heavy-weekend-moves-continue.d1_heavy-weekend-continuation-calm-coins.d2_heavy-weekend-monday-morning-continuation.d2_heavy-weekend-falls-continue_1h | retest_weekend_run | 1h | 1d | 2898 | 0.00 | new one period ahead | + | +0.0663 % (2.38) |
+| 136-01.g1.e2_convex-scaled-fall-rebound_1d | n1217_model_run | 1d | 1d | 2898 | 0.00 | same period | + | +0.0642 % (2.32) |
 | 047-01.b1_scaled-fall-rebound-more-coins_1d | loop20261203b_r04_run | 1d | 1d | 2897 | 0.00 | new one period ahead | - | +0.0688 % (2.47) |
 | 011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b1_sunday-move-reverses-both-ways.d1_weekend-reversal-in-rising-volatility_1d | retest_monday_run | 1d | 1d | 2898 | 0.00 | new one period ahead | - | +0.0689 % (2.47) |

@@ -1,0 +1,51 @@
+{
+  "line": "7.g",
+  "backtest": "133-01.c1.g2.b1.b2_heavy-deep-breakout-continuation_4h",
+  "step5": "confirmed",
+  "step6": "profitable enough",
+  "explorations": 2,
+  "cost": 0.6739765,
+  "findings": {
+    "F1": "In a calm market, a 4h close below the prior 24-hour low on volume above the prior five days' mean keeps falling. The unusual move is \u221264.8 bp over 12 hours (t \u22123.32, 1092 cases on 471 days), about twice the 0.31 % cost of a trade; on the same bars in an agitated market it is +12.4 bp (t 0.39, 976 cases).",
+    "F2": "That calm heavy breakdown is graded. By volume quartile, lightest to heaviest, the 12-hour unusual move is \u221212.9, \u221272.9, \u221268.3 and \u2212104.4 bp (top quartile t \u22123.96). By depth quartile it is \u221231.2, \u221255.4, \u221266.5 and \u2212106.1 bp (top quartile t \u22122.82). The slope of strength on log volume ratio is \u22120.106.",
+    "F3": "The calm heavy breakdown is negative on 7 of 9 coins (BTC \u221242 bp t \u22122.30, LTC \u221251 t \u22121.99, XRP \u221262 t \u22122.13, ZEC \u221266 t \u22122.19, BCH \u221294 t \u22122.85, ADA \u2212210 t \u22123.67, DOGE \u2212186 t \u22122.55). By year it is negative from 2018 to 2021 (\u221293, \u221212, \u221281, \u2212106 bp) and positive only in 2016 and 2017 (+13 and +27 bp, on 82 and 15 cases). It holds in each calm trend: falling calm \u221250.7 bp (t \u22122.36), rising calm \u221294.4 bp (t \u22123.15), choppy calm \u221262.3 bp (t \u22121.72).",
+    "F4": "The tested heavy breakout's gain comes from bars opening 04:00 to 12:00 UTC. Those cases earn +99.3 bp over 12 hours (t 3.56, 1858 cases on 810 days), against \u22128.7 bp (t \u22120.63, 1814 cases) for bars opening 16:00 to 00:00. The day-session gain is positive in every year 2016 to 2021 (+46 to +142 bp); the other session's sign flips from year to year (\u221259 to +95 bp).",
+    "F5": "Hour alone does not carry this. On the unconditional 3-bar grid, hour 0 gives +3.8 bp (t 0.41) and hour 12 gives +0.5 bp (t 0.05), while heavy breakouts at hour 12 give +114 bp (t 3.06), at hour 8 +76 bp (t 2.60) and at hour 0 \u221217.6 bp (t \u22120.71).",
+    "F6": "Breakouts on volume below the five-day mean drift back. Their move is \u221220.9 bp over 4 hours (t \u22123.49) and \u221241.1 bp over 24 hours (t \u22122.22, 2152 cases), negative in 5 of 6 years. The reversal is not graded by volume: by quartile it is \u221262, +10, \u221269 and \u221244 bp. It is a weak lean, not a graded effect.",
+    "F7": "The brief's own situation shows no reversal. A bar that pierces the 24-hour high and closes back inside gives +2.8 bp over 12 hours (t 0.33, 5967 cases). A bar that pierces the low and closes back inside gives \u221217.2 bp (t \u22121.61, 5629 cases), the sweep's own direction."
+  },
+  "ideas": [
+    {
+      "idea": "In a calm market, when a 4-hour bar closes below the lowest low of the coin's previous 24 hours, the price keeps falling over the next 12 hours. The fall is larger the heavier the bar's volume against the coin's bars of the previous five days and the further the close sits below that low.",
+      "consequence": "A trader in a quiet market sells a heavy, deep break of the day's low in proportion to its volume and depth, instead of fading it as a stop sweep.",
+      "name": "calm heavy breakdown continuation",
+      "from": "F1, F2, F3",
+      "side": "short",
+      "regime": "calm",
+      "theme": "on",
+      "refs": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "idea": "When a 4-hour bar opening between 04:00 and 12:00 UTC closes above the highest high of the coin's previous 24 hours on volume heavier than its bars of the previous five days, the price keeps rising over the next 12 hours. The rise is larger the heavier that volume and the further the close sits above that high.",
+      "consequence": "A trader buys heavy breakouts of the day's high made during the European and American hours, sized by volume and depth, and leaves those made in the late and Asian hours.",
+      "name": "day session heavy breakout",
+      "from": "F4, F5",
+      "side": "long",
+      "theme": "on",
+      "refs": [
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "idea_ids": [
+    "133-01.c1.g2.b1.b2.g1_calm-heavy-breakdown-continuation",
+    "133-01.c1.g2.b1.b2.g2_day-session-heavy-breakout"
+  ],
+  "discovery_ids": [],
+  "no_ideas": null
+}

@@ -1,0 +1,38 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 0.9499473129610115,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 3-bar return per bet over the coin's normal 3-bar drift, before costs",
+    "value": 0.0046595405272164036,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 3.4674630314084265
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and positive slope; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 3-bar return on forecast at signal bar",
+    "value": 0.0008677059574414357,
+    "passed": true
+  },
+  "counts": {
+    "cases": 4783,
+    "distinct days": 1807
+  },
+  "decided_by": "The mean excess return is positive with t >= 2 and the slope on forecast size is positive.",
+  "reading": "A case is the first bet (forecast rise >= 2 points from its lowest level on its side since the last bet, from 0 after a flat) in each 3-bar grid cell counted from each window's first row; its day is the UTC date of the signal bar's timestamp; the t uses per-day summed deviations with a G/(G-1) correction; the plan's 'fewer gives inconclusive' minimum is reported as 'not observable' as the workflow requires.",
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0009453 on the check half (2022 onward) against +0.00466 on every window",
+    "main": 0.0009453456195784637,
+    "statistic": 0.7443226193213515,
+    "counts": {
+      "cases": 2859,
+      "distinct days": 953
+    }
+  }
+}

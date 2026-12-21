@@ -1,0 +1,187 @@
+{
+  "run_id": "20261217T033203Z_cdfcbb01",
+  "created_utc": "2026-12-17T03:32:09.192121+00:00",
+  "config": {
+    "regime_detector": {
+      "mode": "threshold_rules",
+      "components": [
+        {
+          "id": "ats",
+          "class": "strategies.strategy_components.AverageTradeSizeComponent",
+          "params": {
+            "period": 1,
+            "base_period": 30
+          }
+        },
+        {
+          "id": "move",
+          "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+          "params": {
+            "comparison_period": 1
+          }
+        }
+      ],
+      "vetoes": [],
+      "rules": [
+        {
+          "regime": "trending",
+          "any_of": [
+            [
+              {
+                "id": "ats",
+                "op": "gte",
+                "value": 1.0
+              },
+              {
+                "id": "move",
+                "op": "gt",
+                "value": 0.0
+              }
+            ]
+          ]
+        },
+        {
+          "regime": "mean_reversion",
+          "any_of": [
+            [
+              {
+                "id": "ats",
+                "op": "gte",
+                "value": 1.0
+              },
+              {
+                "id": "move",
+                "op": "lt",
+                "value": 0.0
+              }
+            ]
+          ]
+        }
+      ],
+      "default_regime": "unknown"
+    },
+    "strategies": {
+      "regimes": {
+        "trending": {
+          "components": [
+            {
+              "id": "ats_up",
+              "class": "strategies.strategy_components.AverageTradeSizeComponent",
+              "params": {
+                "period": 1,
+                "base_period": 30
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "mean_reversion": {
+          "components": [
+            {
+              "id": "ats_down",
+              "class": "strategies.strategy_components.AverageTradeSizeComponent",
+              "params": {
+                "period": 1,
+                "base_period": 30
+              },
+              "weight": 1.0,
+              "transforms": [
+                {
+                  "op": "standardise",
+                  "params": {
+                    "window": 60,
+                    "min_periods": 20
+                  }
+                },
+                {
+                  "op": "negate"
+                }
+              ]
+            }
+          ]
+        },
+        "chop": null,
+        "unknown": null
+      },
+      "sizing": {
+        "kind": "vol_target",
+        "window": 60,
+        "target_annual_vol": 0.382099,
+        "periods_per_year": 365,
+        "max_allocation": 2
+      },
+      "min_holding_bars": 5
+    },
+    "aux_feeds": [
+      "trade_count"
+    ],
+    "gap_rule": {
+      "gap_detection": true,
+      "gap_policy": {
+        "ignore_max_bars": 1,
+        "on_large_gap": "flatten"
+      }
+    },
+    "cost_model": {
+      "exchange": "kraken",
+      "market_type": "futures",
+      "fee_bps": 5.0,
+      "slippage_bps": {
+        "default": 18.2,
+        "BTCUSD": 0.1,
+        "ETHUSD": 0.5,
+        "XRPUSD": 3.0,
+        "LTCUSD": 6.4,
+        "ZECUSD": 7.2,
+        "XMRUSD": 10.7,
+        "SOLUSD": 1.1,
+        "DOGEUSD": 3.5,
+        "SUIUSD": 2.3,
+        "TRXUSD": 5.1,
+        "AVAXUSD": 6.5,
+        "LINKUSD": 5.1,
+        "UNIUSD": 7.3,
+        "TAOUSD": 6.2,
+        "ADAUSD": 8.9,
+        "ONDOUSD": 8.1,
+        "NEARUSD": 8.4,
+        "AAVEUSD": 8.4,
+        "INJUSD": 18.2
+      }
+    }
+  },
+  "config_sha256": "cdfcbb01fa05b953953352eb86bfdfe16125afc89b537e4a4bcd7140bc059109",
+  "data": {
+    "symbols": [
+      "FILUSD"
+    ],
+    "timeframe": "86400s",
+    "start": "2023-06-03 00:00:00",
+    "end": "2023-12-31 00:00:00",
+    "bar_count": 212,
+    "data_sha256": "8b3d5ee0d19cd75c10d10717dd1b895c46396e1be9a2bf281bf90c8f56ec6ac0"
+  },
+  "git_sha": "2e1b4fb329912f6f9bbc3c84069780c655f71b32",
+  "engine": {
+    "lookback": 61,
+    "warmup": 61
+  },
+  "feeds": {
+    "registered": [
+      "trade_count"
+    ],
+    "dropped": [],
+    "required": [
+      "trade_count"
+    ]
+  }
+}

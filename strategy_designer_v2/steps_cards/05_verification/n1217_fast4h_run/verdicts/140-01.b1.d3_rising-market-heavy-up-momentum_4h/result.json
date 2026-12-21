@@ -1,0 +1,45 @@
+{
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 6-bar move per case (return minus coin's normal 6-bar drift)",
+    "value": 0.010265156555812926,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 2.719053517309292
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 (and slope t >= 1); reject: t <= -2 or slope t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on signal forecast (t)",
+    "value": 2.1880167987529298,
+    "passed": true
+  },
+  "counts": {
+    "cases": 1464,
+    "distinct days": 892
+  },
+  "reading": "the situation is recomputed per window as close > prior close and volume >= 2x the mean of the 30 prior bars' volume, bars without 30 prior bars in the window are left out of the agreement, and the rising regime is not part of this check; a case is the first bet (forecast rise >= 2 from its low since the last bet, from 0 after a flat) in each 6-bar grid cell of its window, the day t uses the clustered variance sum over days of the summed deviations squared over n^2 with a D/(D-1) correction, and the slope t is the ordinary least-squares t",
+  "status": "confirmed",
+  "decided_by": "confirm rule: the mean unusual move is above 0 with t >= 2 and the slope on the forecast is positive with t >= 1",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 2363,
+    "in_regime": 2363,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.003142 on the check half (2022 onward) against +0.01027 on every window",
+    "main": 0.003141660778239101,
+    "statistic": 1.1095513289529972,
+    "counts": {
+      "cases": 770,
+      "distinct days": 418
+    }
+  }
+}

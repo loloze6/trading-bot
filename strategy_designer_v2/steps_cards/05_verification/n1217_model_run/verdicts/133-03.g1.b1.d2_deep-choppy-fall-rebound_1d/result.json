@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "forecast-weighted mean next-day excess return of bars with forecast > 0",
+    "value": 0.003106384191308302,
+    "statistic": {
+      "name": "t (cases of one day summed as one)",
+      "value": 1.6672916193444858
+    },
+    "threshold": "confirm: > 0 with t >= 2 and supporting check passes; reject: < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean excess return, top third of forecast minus bottom third",
+    "value": 0.005056973247203333,
+    "passed": true
+  },
+  "counts": {
+    "cases": 3377,
+    "distinct days": 1681
+  },
+  "decided_by": "The t lies between -2 and 2 (or its sign disagrees with the mean), which the plan calls inconclusive.",
+  "reading": "Cases are bars with forecast > 0 and a next close in the same window; excess = next-day return minus the coin's mean daily return over all its windows; the t is the weighted mean over a day-clustered standard error (weighted deviations summed per UTC day, with G/(G-1) correction); the top and bottom thirds are the first and last floor(n/3) cases ranked by forecast (ties broken by coin, time), compared on unweighted mean excess.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 3408,
+    "in_regime": 3408,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.667 (not below 1), 3377 cases (30 needed)",
+    "t_in_idea_direction": 1.6672916193444858,
+    "cases": 3377
+  }
+}

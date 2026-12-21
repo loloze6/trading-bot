@@ -1,0 +1,20 @@
+{
+  "status": "mismatch",
+  "situation_check": {
+    "agreement": 0.8810232004759072,
+    "passed": false
+  },
+  "main_measure": {
+    "name": "mean short-side excess return over 10 bars (sign flipped, minus coin's normal 10-bar drift)",
+    "value": null,
+    "statistic": null,
+    "threshold": "t >= 2 confirms (with larger-shortfall half falling at least as much); t <= -2 rejects"
+  },
+  "supporting_check": null,
+  "counts": {
+    "active_bars_checked": 1681,
+    "active_bars_uncomputable": 345
+  },
+  "decided_by": "Fewer than 90% of active bars are short bars of the plan's situation (3-day rise, 3-day trade size below its 30-day norm, trade count at or under its prior 30-day mean 3 bars running).",
+  "reading": "Situation check uses the recorded shortfall raw value (recomputed from volume/trade_count where missing), a trade-count ratio against the prior 30-bar mean, and leaves out of its denominator active bars whose history inside the window is too short to compute it; a short bet is a rise in short forecast size of at least 2 from its lowest size since the last bet (from 0 after a flat or long), the first bet in each 10-bar grid cell from each window's first row is the case, the day-clustered t uses deviations summed per UTC day with a G/(G-1) correction, and the median split puts cases with |forecast| above the median in the larger half (at or below in the smaller, switching to at-or-above when none is above)."
+}

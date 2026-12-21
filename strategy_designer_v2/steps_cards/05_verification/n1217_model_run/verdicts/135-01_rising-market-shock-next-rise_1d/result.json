@@ -1,0 +1,49 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-day excess return on forecast, rising-regime bars",
+    "value": 0.0005344506175910909,
+    "statistic": {
+      "name": "t of the slope",
+      "value": 2.5519761510853756
+    },
+    "threshold": "confirm: slope > 0 with t >= 2 (and supporting check passes); reject: slope < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-fifth mean next-day excess return > 0 on up-shock and on down-shock days",
+    "value": 0.0032169552067703765,
+    "passed": true,
+    "up_shock_mean": 0.0032169552067703765,
+    "down_shock_mean": 0.00451938061828847
+  },
+  "counts": {
+    "rising-regime bars with a forecast": 9955,
+    "top-fifth up-shock bars": 1731,
+    "top-fifth down-shock bars": 2175
+  },
+  "decided_by": "The slope is positive with t >= 2 and the top-fifth excess return is above 0 for both shock signs.",
+  "reading": "Rising-regime bars are those with regime_trend == 'rising' and a non-missing forecast (zero forecasts included) and a next-day return inside the window; the excess return subtracts the coin's mean one-day return over all its windows; the slope is ordinary least squares with an intercept, pooled over coins and windows, t = slope / its standard error; the top fifth is the pooled rising-regime bars with forecast at or above the 80th percentile; up/down-shock days are read from the non-zero shock_up/shock_down raw value (the bar's own return where not recorded).",
+  "regime_check": {
+    "regime": "rising",
+    "active_bars": 10039,
+    "in_regime": 10039,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": true,
+    "why": "main measure +0.0001811 on the check half (2022 onward) against +0.0005345 on every window",
+    "main": 0.0001811090352682924,
+    "statistic": 0.9161302768168008,
+    "counts": {
+      "rising-regime bars with a forecast": 5411,
+      "top-fifth up-shock bars": 918,
+      "top-fifth down-shock bars": 1206
+    }
+  }
+}

@@ -410,11 +410,13 @@ def main():
     a.add_argument("--against", default=None, help="the rule the others are compared with, window by window")
     a.add_argument("--out", default=None)
     a.add_argument("--workers", type=int, default=3)
+    a.add_argument("--without-run", action="append", default=[], help="leave out the books of this run (a reading without them)")
     args = a.parse_args()
-    keys = universe(args.made_before)
+    keys = [k for k in universe(args.made_before) if ROWS[k]["run"] not in set(args.without_run)]
     build_cache(sorted(k for k, r in ROWS.items() if up.has_common_record(r)), args.workers + 1)
     res, S = judge(args.rule, keys, args.draws, args.against, args.workers)
     res["made_before"] = args.made_before
+    res["without_runs"] = args.without_run
     txt = json.dumps(res, indent=1, default=str)
     if args.out:
         held = {n: r.pop("held_by_step") for n, r in res["rules"].items()}   # the names held, by step: beside, compressed

@@ -1,0 +1,35 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move after each bet (return from signal close minus coin's normal 3-bar drift), day-clustered t",
+    "value": 0.0025426524814683078,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 3.5807001215875616
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 100 cases on 60 distinct days"
+  },
+  "supporting_check": {
+    "name": "OLS slope of unusual move on forecast",
+    "value": 0.0007328806226316796,
+    "passed": true
+  },
+  "counts": {
+    "cases": 15022,
+    "distinct days": 2873
+  },
+  "decided_by": "The mean unusual move is above 0 with t >= 2 and the slope on the forecast is above 0.",
+  "reading": "A case is a long or short bet (forecast rise of >= 2 points from its lowest level on its side since the last bet), the first one in each 3-bar grid cell counted from each window's first row, with its move taken from that signal bar's close (dropped if the window ends within 3 bars), drift is the coin's mean 3-bar return on the same grid over all its windows, t is day-clustered (deviations summed per UTC day, D/(D-1) correction), and the slope is OLS of the move on the signal bar's forecast.",
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

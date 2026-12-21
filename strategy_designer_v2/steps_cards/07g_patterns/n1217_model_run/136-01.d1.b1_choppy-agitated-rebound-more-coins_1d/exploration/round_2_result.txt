@@ -1,0 +1,86 @@
+## up days z>1 by regime and horizon (n,mean,t, slope t on z+)
+                 reg  h      n    mean     t  slope_t_zpos
+0    choppy_agitated  1   82.0  0.0032  0.34         -0.71
+1        choppy_calm  1  115.0  0.0008  0.19         -0.04
+2   falling_agitated  1   69.0 -0.0018 -0.38         -1.10
+3    rising_agitated  1  301.0 -0.0011 -0.25          0.27
+4    choppy_agitated  2   44.0  0.0054  0.27         -0.46
+5        choppy_calm  2   56.0 -0.0060 -0.65         -0.33
+6   falling_agitated  2   35.0  0.0130  1.71          0.36
+7    rising_agitated  2  134.0  0.0033  0.49          0.97
+8    choppy_agitated  3   23.0  0.0063  0.14         -0.23
+9        choppy_calm  3   45.0 -0.0092 -1.20         -0.01
+10  falling_agitated  3   19.0  0.0131  1.02          0.40
+11   rising_agitated  3   92.0  0.0123  1.12          1.30
+12   choppy_agitated  5   11.0 -0.0310 -1.57         -0.81
+13       choppy_calm  5   24.0  0.0179  1.05          1.79
+14  falling_agitated  5    9.0  0.0428  1.02          1.20
+15   rising_agitated  5   52.0  0.0129  0.56          0.54
+
+## 5-day scaled move -> next h by regime
+                 reg  h    n  slope_t  n_lo  lo_mean  lo_t   n_hi  hi_mean  hi_t
+0    choppy_agitated  3  201    -0.49  25.0  -0.0087 -0.31   29.0  -0.0192 -1.18
+1        choppy_calm  3  261     0.19  28.0   0.0039  0.15   46.0  -0.0007 -0.09
+2   falling_agitated  3  175     0.78   4.0   0.0438  0.85   44.0   0.0207  2.10
+3       falling_calm  3  451     2.32  68.0  -0.0356 -3.31   53.0  -0.0031 -0.31
+4    rising_agitated  3  628     0.88  67.0   0.0087  0.58  126.0   0.0127  1.19
+5        rising_calm  3  288     1.50  16.0  -0.0143 -0.90   71.0   0.0015  0.12
+6    choppy_agitated  5  121    -0.20  19.0   0.0122  0.24   22.0  -0.0138 -0.51
+7        choppy_calm  5  155     1.16  20.0  -0.0210 -0.91   24.0   0.0071  0.35
+8   falling_agitated  5  104     0.74  10.0   0.0633  1.34   24.0   0.0521  2.19
+9       falling_calm  5  269     1.87  36.0  -0.0459 -2.90   25.0  -0.0186 -1.07
+10   rising_agitated  5  375     1.31  38.0  -0.0026 -0.12   69.0   0.0115  0.53
+11       rising_calm  5  173     2.32   7.0  -0.0201 -1.19   34.0   0.0256  0.80
+
+## h2 by agitation x width x close loc
+                          n    mean       t
+agit     wb     cb                         
+agitated narrow low   110.0 -0.0108 -1.4091
+                mid   221.0  0.0054  1.0180
+                high  166.0  0.0061  0.9950
+         mid    low   130.0 -0.0016 -0.2288
+                mid   175.0  0.0079  1.1942
+                high  197.0  0.0017  0.2514
+         wide   low   148.0  0.0104  1.3003
+                mid   160.0  0.0151  1.4997
+                high  186.0 -0.0097 -1.4977
+calm     narrow low   113.0 -0.0055 -0.7934
+                mid   193.0 -0.0087 -2.3016
+                high  159.0 -0.0130 -3.1323
+         mid    low   126.0 -0.0111 -1.7585
+                mid   174.0  0.0016  0.3364
+                high  183.0 -0.0118 -2.8788
+         wide   low   178.0  0.0100  2.2953
+                mid   166.0  0.0033  0.6151
+                high  201.0 -0.0043 -0.8970
+unknown  narrow low    46.0 -0.0015 -0.1410
+                mid    94.0 -0.0022 -0.2823
+                high   77.0 -0.0125 -1.5033
+         mid    low    47.0  0.0096  0.7471
+                mid    57.0 -0.0060 -0.8509
+                high   85.0  0.0008  0.1013
+         wide   low    53.0  0.0108  0.7487
+                mid    35.0  0.0424  1.1813
+                high   65.0 -0.0015 -0.1539
+
+## choppy agitated up days h2 by year
+         n    mean       t
+year                      
+2017   6.0 -0.0337 -0.8480
+2018   5.0  0.0444  3.1315
+2019   3.0 -0.0187 -0.4016
+2020  20.0 -0.0174 -1.1843
+2021  10.0  0.0622  0.7954
+
+## friday h1 by regime
+                      n    mean       t
+reg                                    
+choppy_agitated    97.0  0.0043  0.5823
+choppy_calm       126.0  0.0008  0.2202
+choppy_unknown     52.0  0.0043  0.4464
+falling_agitated   81.0  0.0101  3.9839
+falling_calm      220.0 -0.0005 -0.2196
+falling_unknown    45.0  0.0060  1.2922
+rising_agitated   303.0  0.0025  0.6790
+rising_calm       146.0  0.0097  2.1928
+rising_unknown    100.0  0.0106  1.8970

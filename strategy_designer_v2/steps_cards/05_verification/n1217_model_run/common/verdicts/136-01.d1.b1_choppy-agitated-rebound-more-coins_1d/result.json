@@ -1,0 +1,42 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "OLS slope of next-2-bar excess return on forecast, choppy agitated grid bars, pooled",
+    "value": 0.0008187748230565505,
+    "statistic": {
+      "name": "OLS slope t",
+      "value": 2.6175770669404783
+    },
+    "threshold": "slope t >= 2 with the check passing confirms; slope t <= -2 rejects"
+  },
+  "supporting_check": {
+    "name": "mean next-2-bar excess return on regime grid bars with forecast > 0, above 0",
+    "value": 0.0033222752423016292,
+    "passed": true
+  },
+  "counts": {
+    "independent grid cases with forecast above 0 in the regime": 760,
+    "choppy agitated grid bars": 1541
+  },
+  "decided_by": "The slope's t is 2.62 (2 or more) and the mean excess return after scaled falls is above 0: the confirm rule.",
+  "reading": "The slope is an OLS fit with intercept of the excess 2-bar return on the forecast over every choppy agitated grid bar (forecast 0 included), the coin's mean 2-bar return taken over all its windows' grid bars in every regime, and the plan's 'fewer than 100 cases' is applied as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 1570,
+    "in_regime": 1570,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "folds": "A, D",
+    "agrees": null,
+    "why": "no check fold (the plan has none, or the backtest did not run on its folds)",
+    "main": null,
+    "statistic": null,
+    "counts": null
+  }
+}

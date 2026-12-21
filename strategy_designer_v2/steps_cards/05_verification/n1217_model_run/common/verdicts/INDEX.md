@@ -1,0 +1,7 @@
+134-01_absolute-shock-next-day-premium_1d: confirmed (fit: adapted) [main: 0.000365175; slope t, coin-days of one calendar day summed as one case 2.65875; independent days 3864, top-20% up-day cases 11099, top-20% down-day cases 11050, coin-days in the regression 56144]
+135-01_rising-market-shock-next-rise_1d: confirmed (fit: exact) [main: 0.000477751; t of the slope 3.20362; rising-regime bars with a forecast 16851, top-fifth up-shock bars 2914, top-fifth down-shock bars 3717]
+136-01.d1.b1_choppy-agitated-rebound-more-coins_1d: confirmed (fit: exact) [main: 0.000818775; OLS slope t 2.61758; independent grid cases with forecast above 0 in the regime 760, choppy agitated grid bars 1541]
+136-01.g1.e2_convex-scaled-fall-rebound_1d: confirmed (fit: adapted) [main: 0.0162371; day-clustered t of the mean 2.15179; independent cases (distinct days) with forecast >= 5 132, cases with forecast >= 5 209, cases with 0 < forecast < 5 551]
+138-01.e1.e1_choppy-volume-graded-fall-rebound_1d: confirmed (fit: exact) [main: 0.00143305; OLS t, clustered by day 3.14968; independent cases 3012, distinct days 980, top-third cases 1004]
+138-01.e1.e2_choppy-fall-times-volume-rebound_1d: confirmed (fit: exact) [main: 0.0417536; t by day (cases of a day summed) 2.63116; forecast>0 cases 6225, distinct days 1994, top tercile cases 2075, middle tercile cases 2075, bottom tercile cases 2075]
+138-02_choppy-heavy-volume-fall-rebound_1d: confirmed (fit: adapted) [main: 0.00125959; day-clustered t 3.85572; cases 4819, cases on distinct days 1684]

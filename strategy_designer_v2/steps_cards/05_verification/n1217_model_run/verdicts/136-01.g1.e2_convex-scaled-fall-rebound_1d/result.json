@@ -1,0 +1,47 @@
+{
+  "status": "confirmed",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 2-day return after forecast >= 5 in choppy agitated regime",
+    "value": 0.017704603894064804,
+    "statistic": {
+      "name": "day-clustered t of the mean",
+      "value": 2.1104997841669753
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: mean < 0 with t <= -2; at least 30 distinct days with forecast >= 5"
+  },
+  "supporting_check": {
+    "name": "excess 2-day return, forecast >= 5 minus 0 < forecast < 5 (Welch t 2.329)",
+    "value": 0.018117311117616355,
+    "passed": true
+  },
+  "counts": {
+    "independent cases (distinct days) with forecast >= 5": 98,
+    "cases with forecast >= 5": 132,
+    "cases with 0 < forecast < 5": 341
+  },
+  "decided_by": "The main measure's mean is above 0 with t >= 2 and the supporting check passes (difference above 0).",
+  "reading": "Cases are bars at grid positions 0, 2, 4, ... of each window whose regime_trend is 'choppy' and regime_agitation is 'agitated', with a 2-bar return inside the window, minus the coin's mean 2-bar return on the same grid over all its windows; the main t is the day-clustered t (deviations summed per UTC day, with a G/(G-1) correction), and the supporting check passes when the high-minus-low mean difference is above 0.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 942,
+    "in_regime": 942,
+    "share": 1.0,
+    "passed": true
+  },
+  "direction_check": {
+    "half": "the check half (2022 onward)",
+    "agrees": null,
+    "why": "too few cases on the check half (2022 onward) (69 cases, 69 days)",
+    "main": 0.005405245710224586,
+    "statistic": 0.6634487786253445,
+    "counts": {
+      "independent cases (distinct days) with forecast >= 5": 69,
+      "cases with forecast >= 5": 98,
+      "cases with 0 < forecast < 5": 223
+    }
+  }
+}

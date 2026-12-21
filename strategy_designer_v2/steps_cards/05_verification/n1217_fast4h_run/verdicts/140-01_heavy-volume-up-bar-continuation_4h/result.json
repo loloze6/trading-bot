@@ -1,0 +1,34 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 6-bar return of signal bars over the coin's normal drift (before costs)",
+    "value": 0.0013851845000560036,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": 1.45129321589863
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 (and slope t >= 2); reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 6-bar return on raw log volume ratio (t)",
+    "value": 6.287192301481308,
+    "passed": true
+  },
+  "counts": {
+    "distinct days with cases": 3293,
+    "cases": 12838,
+    "cases with raw volume ratio": 12838
+  },
+  "decided_by": "Neither rule met: the main t is between -2 and 2, or the main t >= 2 with a volume slope t between -2 and 2.",
+  "reading": "Active bars whose situation cannot be computed (no previous close or no 30-bar volume history in the window) are left out of the check; the day of a case is the UTC date of its bar's timestamp; the slope's t is the ordinary OLS t of excess return on the raw log volume ratio; the 100-day minimum count makes the status 'not observable' when not reached; the reject rule is checked before the confirm rule.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.451 (not below 1), 3293 cases (30 needed)",
+    "t_in_idea_direction": 1.45129321589863,
+    "cases": 3293
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean signed 5-day return minus the coin's normal drift (non-overlapping grid, before costs)",
+    "value": -0.002047657703746346,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.4439677692500329
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of signed excess return on |forecast|",
+    "value": 0.0009820043398336895,
+    "passed": true
+  },
+  "counts": {
+    "cases": 889,
+    "distinct days": 430
+  },
+  "decided_by": "The main t lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.444 (below 1), 889 cases (30 needed).",
+  "reading": "The situation is a non-zero recorded raw component value and the expected side is the sign of the close-to-close 3-bar return inside the window (active bars in a window's first 3 bars are left out of the check); the drift is the coin's mean 5-bar return on the same per-window grid over all its windows; the t sums each day's deviations into one piece of evidence; the slope is an OLS slope of the signed excess on |forecast| over the cases; the plan's minimum of 100 cases on 50 days gives 'not observable' when not met.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.444 (below 1), 889 cases (30 needed)",
+    "t_in_idea_direction": -0.4439677692500329,
+    "cases": 889
+  }
+}

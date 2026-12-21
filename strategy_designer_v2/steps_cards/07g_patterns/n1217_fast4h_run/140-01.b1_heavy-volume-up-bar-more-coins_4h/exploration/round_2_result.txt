@@ -1,0 +1,98 @@
+## by grid offset
+    offset             group     n  days  mean_ex_%     t
+0        0   up light vr<0.8  3136  1263     -0.564 -3.20
+1        0  down heavy vr>=2   648   381      0.581  1.59
+2        0    up heavy vr>=2   645   417      0.789  1.75
+3        1   up light vr<0.8  4059  1369     -0.261 -1.47
+4        1  down heavy vr>=2   481   307     -0.609 -1.07
+5        1    up heavy vr>=2   437   334      2.187  1.96
+6        2   up light vr<0.8  3666  1343     -0.450 -2.60
+7        2  down heavy vr>=2   585   325     -0.008 -0.01
+8        2    up heavy vr>=2   569   417      1.120  1.79
+9        3   up light vr<0.8  2663  1170     -0.251 -1.39
+10       3  down heavy vr>=2   895   509      0.376  0.95
+11       3    up heavy vr>=2   956   573      0.665  1.79
+12       4   up light vr<0.8  2692  1185     -0.207 -1.25
+13       4  down heavy vr>=2   869   492      0.449  1.19
+14       4    up heavy vr>=2   908   553      0.547  1.51
+15       5   up light vr<0.8  3459  1338     -0.388 -2.21
+16       5  down heavy vr>=2   642   370      0.844  1.90
+17       5    up heavy vr>=2   641   447      0.479  1.24
+
+## graded slopes by offset
+    offset                         group     n  slope_%_per_logunit     t
+0        0    up all: slope ex on log vr  5567                0.426  2.55
+1        0  down all: slope ex on log vr  6273                0.109  1.13
+2        0             down vr>=1: slope  2027                0.154  0.39
+3        0                up vr<1: slope  3700                0.145  1.23
+4        1    up all: slope ex on log vr  6016                0.714  1.93
+5        1  down all: slope ex on log vr  5823                0.046  0.39
+6        1             down vr>=1: slope  1593               -0.494 -0.86
+7        1                up vr<1: slope  4594                0.156  1.58
+8        2    up all: slope ex on log vr  5843                0.415  2.88
+9        2  down all: slope ex on log vr  5992                0.192  1.45
+10       2             down vr>=1: slope  1801               -0.235 -0.48
+11       2                up vr<1: slope  4208                0.166  1.65
+12       3    up all: slope ex on log vr  5936                0.402  2.94
+13       3  down all: slope ex on log vr  5895                0.189  1.74
+14       3             down vr>=1: slope  2534               -0.013 -0.04
+15       3                up vr<1: slope  3296                0.221  1.88
+16       4    up all: slope ex on log vr  5869                0.187  1.63
+17       4  down all: slope ex on log vr  5960                0.192  1.75
+18       4             down vr>=1: slope  2487               -0.038 -0.11
+19       4                up vr<1: slope  3373                0.046  0.45
+20       5    up all: slope ex on log vr  6281                0.230  2.44
+21       5  down all: slope ex on log vr  5545                0.349  2.84
+22       5             down vr>=1: slope  2075                0.170  0.34
+23       5                up vr<1: slope  4143                0.045  0.43
+
+## all offsets pooled by year and trend
+         group                year     n  days  mean_ex_%  t_overlapping_offsets
+0   down heavy             (2016,)   261   150     -0.083                  -0.25
+1   down heavy             (2017,)   337   153      1.602                   2.11
+2   down heavy             (2018,)   658   200     -0.027                  -0.03
+3   down heavy             (2019,)   777   229     -0.061                  -0.16
+4   down heavy             (2020,)   967   251      0.153                   0.47
+5   down heavy             (2021,)  1120   260      0.666                   1.14
+6   down heavy   trend ('choppy',)  1091   532      0.304                   0.89
+7   down heavy  trend ('falling',)  1193   475      0.254                   0.93
+8   down heavy   trend ('rising',)  1543   623      0.233                   0.56
+9   down heavy  trend ('unknown',)   293   200      1.201                   1.83
+10    up light             (2016,)  1115   334     -0.335                  -2.42
+11    up light             (2017,)  1626   331      0.429                   1.35
+12    up light             (2018,)  2734   337     -0.769                  -2.82
+13    up light             (2019,)  3607   344     -0.270                  -1.51
+14    up light             (2020,)  4513   347     -0.312                  -1.54
+15    up light             (2021,)  6080   343     -0.474                  -1.74
+16    up light   trend ('choppy',)  5297  1211     -0.439                  -2.56
+17    up light  trend ('falling',)  5640   898     -0.123                  -0.90
+18    up light   trend ('rising',)  7464  1433     -0.472                  -2.78
+19    up light  trend ('unknown',)  1274   564     -0.388                  -1.20
+
+## down heavy by coin (all offsets)
+       coin    n  mean_ex_%     t
+0   AAVEUSD   88      0.048  0.06
+1    ADAUSD  360      0.576  1.65
+2   ATOMUSD  321      0.696  1.60
+3    BCHUSD  460     -0.157 -0.39
+4    BTCUSD  633     -0.250 -0.98
+5   DOGEUSD  203      0.339  0.29
+6    DOTUSD   98      1.093  0.92
+7    GRTUSD   96      2.358  2.27
+8    LTCUSD  671      0.283  0.98
+9    XRPUSD  523     -0.216 -0.46
+10   ZECUSD  667      0.994  3.12
+
+## up light by coin (all offsets)
+       coin     n  mean_ex_%     t
+0   AAVEUSD   404     -0.096 -0.21
+1    ADAUSD  1723     -0.316 -1.73
+2   ATOMUSD  1444     -0.068 -0.28
+3    BCHUSD  2177     -0.133 -0.77
+4    BTCUSD  3294     -0.098 -1.05
+5   DOGEUSD  1050     -2.179 -7.10
+6    DOTUSD   560     -0.423 -0.96
+7    GRTUSD   419     -0.528 -1.13
+8    LTCUSD  3303     -0.278 -2.04
+9    XRPUSD  2475     -0.351 -2.02
+10   ZECUSD  2826     -0.431 -2.52

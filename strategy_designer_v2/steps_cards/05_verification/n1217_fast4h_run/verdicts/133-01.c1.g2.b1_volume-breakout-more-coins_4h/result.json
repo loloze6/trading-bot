@@ -1,0 +1,35 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 0.999842627078634,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean 3-bar excess return of breakout bars over the coin's mean 3-bar return",
+    "value": 0.001841500899301098,
+    "statistic": {
+      "name": "t of the mean, deviations summed per day",
+      "value": 1.992898553776452
+    },
+    "threshold": "confirm: mean > 0 with t >= 2; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "heavier-minus-lighter half (median forecast) mean excess return",
+    "value": 0.005523639548986024,
+    "passed": true
+  },
+  "counts": {
+    "cases": 7036,
+    "independent cases (days)": 2184,
+    "heavier half cases": 3518,
+    "lighter half cases": 3518
+  },
+  "decided_by": "Inconclusive: the main t lies between -2 and 2 (or its sign does not match), and no reject rule is met. (Welch t of the difference: 4.147)",
+  "reading": "Independent cases are counted as the distinct UTC days the cases fall on (cases on the same day summed into one piece of evidence); the main t uses deviations summed per day; the heavier half is forecast above the median, the lighter half forecast at or below it; the coin's mean 3-bar return is over its non-overlapping grid of all windows; the plan's 'else inconclusive' minimum is applied as 'not observable'.",
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.993 (not below 1), 2184 cases (30 needed)",
+    "t_in_idea_direction": 1.992898553776452,
+    "cases": 2184
+  }
+}

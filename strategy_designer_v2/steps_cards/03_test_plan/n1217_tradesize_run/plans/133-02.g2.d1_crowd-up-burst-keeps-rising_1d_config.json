@@ -1,0 +1,127 @@
+{
+  "regime_detector": {
+    "mode": "threshold_rules",
+    "components": [
+      {
+        "id": "rise3",
+        "class": "strategies.strategy_components.PriceEvolutionOnPeriodComponent",
+        "params": {
+          "comparison_period": 3
+        }
+      },
+      {
+        "id": "tc",
+        "class": "strategies.strategy_components.TradeCountRatioComponent",
+        "params": {
+          "period": 30
+        }
+      },
+      {
+        "id": "ts",
+        "class": "strategies.strategy_components.AverageTradeSizeComponent",
+        "params": {
+          "period": 3,
+          "base_period": 30
+        }
+      }
+    ],
+    "vetoes": [],
+    "rules": [
+      {
+        "regime": "trending",
+        "any_of": [
+          [
+            {
+              "id": "rise3",
+              "op": "gt",
+              "value": 0.0
+            },
+            {
+              "id": "tc",
+              "op": "gt",
+              "value": 0.0
+            },
+            {
+              "id": "ts",
+              "op": "lt",
+              "value": 0.0
+            }
+          ]
+        ]
+      }
+    ],
+    "default_regime": "unknown"
+  },
+  "strategies": {
+    "regimes": {
+      "trending": {
+        "components": [
+          {
+            "id": "count_excess",
+            "class": "strategies.strategy_components.TradeCountRatioComponent",
+            "params": {
+              "period": 30
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "id": "size_shortfall",
+            "class": "strategies.strategy_components.AverageTradeSizeComponent",
+            "params": {
+              "period": 3,
+              "base_period": 30
+            },
+            "weight": 1.0,
+            "transforms": [
+              {
+                "op": "standardise",
+                "params": {
+                  "window": 60,
+                  "min_periods": 20
+                }
+              },
+              {
+                "op": "negate"
+              },
+              {
+                "op": "clip",
+                "params": {
+                  "min": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_reversion": null,
+      "chop": null,
+      "unknown": null
+    },
+    "sizing": {
+      "kind": "vol_target",
+      "window": 60,
+      "target_annual_vol": 0.382099,
+      "periods_per_year": 365,
+      "max_allocation": 2
+    },
+    "min_holding_bars": 10
+  },
+  "aux_feeds": [
+    "trade_count"
+  ]
+}

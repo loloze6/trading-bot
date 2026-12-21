@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean of (next-day return minus coin mean daily return) x position, in-regime positive-forecast bars",
+    "value": 0.001623429295059444,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": 1.2108442659288512
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 (and top third above bottom third); reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "top-third minus bottom-third mean excess next-day return (by forecast)",
+    "value": 0.0036465681339623913,
+    "passed": true
+  },
+  "counts": {
+    "positive-forecast cases": 936,
+    "distinct days with a case": 625
+  },
+  "decided_by": "The main measure's t lies between -2 and 2, which the plan calls inconclusive.",
+  "reading": "Situation check: a bar is a down day when the recorded raw scaled fall is > 0 (else, where not recorded, when the close-to-close return inside the window is < 0), expected side long; the main measure's t is the mean over a standard error with case deviations summed per UTC day; thirds are the first and last floor(n/3) cases after a stable sort by forecast.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 943,
+    "in_regime": 943,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.211 (not below 1), 625 cases (30 needed)",
+    "t_in_idea_direction": 1.2108442659288512,
+    "cases": 625
+  }
+}

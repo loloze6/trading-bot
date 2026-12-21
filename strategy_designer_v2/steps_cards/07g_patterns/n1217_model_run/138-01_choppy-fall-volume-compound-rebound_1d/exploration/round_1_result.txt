@@ -1,0 +1,91 @@
+## choppy down: fall x volume (ex 2d)
+    fall     vol   n  mean_ex2_pct         t
+0  small   quiet  77     -0.870527 -1.077066
+1  small  normal  55      0.045903  0.052639
+2  small   heavy  26     -1.114705 -0.858382
+3    mid   quiet  53     -0.626378 -0.539908
+4    mid  normal  67      0.375661  0.425948
+5    mid   heavy  38      0.500507  0.164349
+6  large   quiet  28     -3.132045 -1.565791
+7  large  normal  36      3.119773  1.888016
+8  large   heavy  94      3.013025  2.887538
+
+## ex2 by regime, day side, size
+      trend      agit   day   size    n  mean_ex2_pct         t
+0    choppy  agitated  down    big   34      5.618379  2.793280
+1    choppy  agitated  down  small  117     -0.113966 -0.114100
+2    choppy  agitated    up    big   52      0.397521  0.229755
+3    choppy  agitated    up  small  130      0.081985  0.073487
+4    choppy      calm  down    big   38      1.511151  1.346549
+5    choppy      calm  down  small  136      0.139416  0.199577
+6    choppy      calm    up    big   57     -0.357433 -0.395154
+7    choppy      calm    up  small  143     -0.923973 -1.339721
+8    choppy   unknown  down    big   39     -0.222544 -0.166646
+9    choppy   unknown  down  small  110     -0.182317 -0.150394
+10   choppy   unknown    up    big   55     -0.989908 -0.820066
+11   choppy   unknown    up  small   95     -0.717743 -0.761268
+12  falling  agitated  down    big   30      3.059935  1.826883
+13  falling  agitated  down  small   89      0.563534  0.701647
+14  falling  agitated    up    big   42      1.772038  2.090526
+15  falling  agitated    up  small  131      0.423827  0.495136
+16  falling      calm  down    big  103     -0.667456 -0.824851
+17  falling      calm  down  small  257     -0.853716 -1.693731
+18  falling      calm    up    big  102     -0.414436 -0.663351
+19  falling      calm    up  small  197     -1.068303 -1.722476
+20  falling   unknown  down    big   39     -1.242039 -1.100151
+21  falling   unknown  down  small  126     -0.439662 -0.819122
+22  falling   unknown    up    big   52      0.341314  0.247111
+23  falling   unknown    up  small  135      0.539417  0.746068
+24   rising  agitated  down    big  120     -0.478720 -0.404104
+25   rising  agitated  down  small  363      0.210297  0.331269
+26   rising  agitated    up    big  136      1.519469  1.336702
+27   rising  agitated    up  small  296      0.541993  0.922371
+28   rising      calm  down    big   72      0.054552  0.035359
+29   rising      calm  down  small  129      0.596197  0.905053
+30   rising      calm    up    big   79     -1.077054 -1.311813
+31   rising      calm    up  small  154     -0.409298 -0.792352
+32   rising   unknown  down    big   53     11.258783  1.169127
+33   rising   unknown  down  small  188      2.477183  2.310713
+34   rising   unknown    up    big   64     -1.070674 -0.819911
+35   rising   unknown    up  small  190     -1.625836 -2.212834
+
+## choppy: 5d move quintile -> next 5d
+        agit  r5z_quint   n  mean_ex5_pct         t
+0   agitated          0  25      1.271315  0.252587
+1   agitated          1  28      0.802158  0.308608
+2   agitated          2  24      0.193058  0.050566
+3   agitated          3  23      1.202732  0.287556
+4   agitated          4  33     -0.705244 -0.324639
+5       calm          0  26     -3.015590 -1.434571
+6       calm          1  27     -1.346271 -0.731880
+7       calm          2  32     -1.316132 -0.801413
+8       calm          3  38     -0.393337 -0.266089
+9       calm          4  27      0.955221  0.529047
+10   unknown          0  30     -1.062747 -0.208315
+11   unknown          1  25     -1.588834 -0.753159
+12   unknown          2  24      1.522376  0.474217
+13   unknown          3  19     -1.308160 -0.664071
+14   unknown          4  21      0.457657  0.131900
+
+## book in choppy by agitation
+          count      mean       std         t
+ag_prev                                      
+agitated    738  0.001822  0.016606  2.980473
+calm        896  0.001425  0.018584  2.295655
+unknown     730  0.001665  0.021767  2.066378
+
+## book in choppy by year
+      count      mean
+day                  
+2016    193  0.002340
+2017    148  0.001439
+2018    287  0.000566
+2019    203  0.000753
+2020    649  0.002314
+2021    884  0.001533
+
+## reg coefs const,fall,vol,prod
+0   -0.018884
+1    0.019995
+2    0.015634
+3   -0.006246

@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 2-day return of the cases (coin return minus its mean 2-day return over all windows)",
+    "value": 0.008324116987779073,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed (day-clustered)",
+      "value": 1.912465388796166
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over at least 30 independent days and slope check passed; reject: mean < 0 with t <= -2 over at least 30 independent days"
+  },
+  "supporting_check": {
+    "name": "slope of excess 2-day return on forecast at signal bar (day-clustered t >= 1, slope > 0)",
+    "value": 0.0005547983186339244,
+    "passed": false
+  },
+  "counts": {
+    "independent days": 380,
+    "cases": 538
+  },
+  "decided_by": "The main t lies between -2 and 2: neither confirm nor reject.",
+  "reading": "Cases are long bets (forecast rising at least 2 points from its lowest level since the last bet, reset at 0) on bars whose regime_trend is choppy and regime_agitation agitated, the first per 2-bar grid cell from each window's first row, needing the close 2 bars later in the same window; the drift is the coin's mean 2-day return on the non-overlapping grid of all its windows; the day-clustered t's use a D/(D-1) correction; independent days are distinct UTC dates of the signal bars.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 943,
+    "in_regime": 943,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.912 (not below 1), 538 cases (30 needed)",
+    "t_in_idea_direction": 1.912465388796166,
+    "cases": 538
+  }
+}

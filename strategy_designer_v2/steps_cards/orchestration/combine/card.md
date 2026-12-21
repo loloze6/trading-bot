@@ -26,7 +26,7 @@ map portfolio earned on 2026 (Sharpe 0.29 against -0.73), but its choice saw 202
   `boxes.csv` shows it rounded to 5 decimals for a reader; rule 2 reads the value itself (`boxes.table`), never the
   file's (a box earning +0.037 bps a day read 0.0 and failed).
 
-## The rules
+## The rules (the table: the set "brief_order", in force from 2026-12-02 to 2026-12-20; the set in force now: "The rules, by version" below)
 | # | Rule | Why | Number, and what it means |
 |---|---|---|---|
 | 1 | **Place:** a strategy goes in every box holding at least 10 % of its days in a position; its times the market is shown for each | a strategy is used where it really trades, specialist or not (no strategy is put aside for trading in every market or on one side: that would be a choice made from results) | **10 %**: a box where it trades on fewer days is not where it trades |
@@ -53,8 +53,9 @@ agitated").
 
 **The rules, by version** (2026-12-18, night of 2026-12-18 session A; the operator, 2026-12-17: ""keep the largest set
 of really different bets" ok if we define properly and cleany the terms "set" and "bets"", "Ok for change"). The rules
-are named sets (`helper/update.py`, `RULE_SETS` and `PARTS`); **"today" is the set in force** (the table above): step 10
-builds by it, and it rebuilds v24 exactly. **"distinct_bets"** changes three parts, each switchable on its own
+are named sets (`helper/update.py`, `RULE_SETS`, `PARTS` and `IN_FORCE`); **since 2026-12-20 "distinct_bets" is the set
+in force** (the operator's "yes"; `../../runs/A1220_NEXT_VERSION_RUN.md`): step 10 builds by it (v25). The rules of the
+table above (v18 to v24) are the named set **"brief_order"**, which still rebuilds v24 exactly. **"distinct_bets"** changes three parts, each switchable on its own
 (`combine.choose`'s `parts`), each with its business reason; the words are `../../common/distinct_bets.md`'s:
 | Part | Today | distinct_bets | Business reason |
 |---|---|---|---|

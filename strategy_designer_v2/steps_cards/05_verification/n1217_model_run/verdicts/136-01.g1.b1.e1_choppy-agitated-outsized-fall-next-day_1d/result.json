@@ -1,0 +1,40 @@
+{
+  "status": "inconclusive",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual next-day move of the cases (return minus coin's mean daily return)",
+    "value": 0.010251172006603937,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed (read with the number of days)",
+      "value": 1.953288278512307
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2; at least 30 distinct days"
+  },
+  "supporting_check": {
+    "name": "least-squares slope of unusual move on forecast",
+    "value": -1.4136668746666e-05,
+    "passed": false
+  },
+  "counts": {
+    "distinct days with cases": 190,
+    "cases": 262
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan reads as inconclusive.",
+  "reading": "Situation = raw scaled_fall value > 0 (price fall when unrecorded), side long, regime left out of the check; cases are forecast bets of >= 2 points from the lowest long level since the last bet on choppy-agitated bars with a next bar in the window; t uses a day-clustered standard error (case deviations summed per day) with G/(G-1) correction; fewer than 30 days is reported as not observable.",
+  "regime_check": {
+    "regime": "choppy agitated",
+    "active_bars": 941,
+    "in_regime": 941,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": false,
+    "why": "t in the idea's direction +1.953 (not below 1), 190 cases (30 needed)",
+    "t_in_idea_direction": 1.953288278512307,
+    "cases": 190
+  }
+}
