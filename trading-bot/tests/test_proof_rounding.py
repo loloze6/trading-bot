@@ -78,3 +78,25 @@ def test_without_candles_the_residual_is_the_raw_difference(tmp_path):
     assert not res["rounding_measured"]
     assert b["residual"]["max_daily_difference"] == b["max_daily_difference"]
     assert b["residual"]["cumulative_difference"] == pytest.approx(b["cumulative_difference"], abs=1e-15)
+
+
+def test_p2_accepts_a_gap_no_order_could_close_under_the_minimum(tmp_path):
+    """P2 (portfolio_proof.p2): a gap above half a step passes only when the order closing it would be worth less than
+    Kraken's minimum order value (mock applies it, as live; backtest has none: 02_execution.md)."""
+    import json
+    import pandas as pd
+    from live.proof.portfolio_proof import p2
+    for mode in ("mock", "backtest"):
+        s = tmp_path / mode / "session_01"
+        (s / "candles").mkdir(parents=True)
+        (s / "session.json").write_text(json.dumps({"mode": mode, "steps": {"SHIBUSD": 1000.0, "BTCUSD": 0.0001}}))
+        pd.DataFrame({"timestamp": ["2026-12-18 09:00:00", "2026-12-18 09:00:00"], "close": [3.153e-06, 3.153e-06]}) \
+            .iloc[:1].to_csv(s / "candles" / "SHIBUSD.csv", index=False)
+        pd.DataFrame({"timestamp": ["2026-12-18 09:00:00"], "close": [100_000.0]}).to_csv(s / "candles" / "BTCUSD.csv", index=False)
+        pd.DataFrame({"hour": ["2026-12-18 10:00:00"] * 2, "coin": ["SHIBUSD", "BTCUSD"], "target": [-476754, 0.01],
+                      "position_before": [-475000, 0.01], "order": [0.0, 0.0], "price": ["", ""], "fee": ["", ""],
+                      "gap_left": [-1754.0, 0.0]}).to_csv(s / "coins.csv", index=False)
+    mock = p2(tmp_path / "mock", None)
+    assert mock.pop("_held_by_minimum")["gaps"] == 1 and max(mock.values()) == 0.0     # 0.0055 USD: no order could close it
+    back = p2(tmp_path / "backtest", None)
+    assert back.pop("_held_by_minimum")["gaps"] == 0 and max(back.values()) > 0.5    # no minimum in backtest: a P2 failure
