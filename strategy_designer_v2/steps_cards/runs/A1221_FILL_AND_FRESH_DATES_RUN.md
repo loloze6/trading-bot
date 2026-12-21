@@ -130,3 +130,66 @@ one error. Nor can they tell whether the hourly parts' difference is the strateg
 110 days. The same command each month adds the new days; at about a year the error of the gap falls to about 0.4.
 
 Nothing here touched the live file (`trading-bot/portfolios/v8_24coins/portfolio.json`).
+
+## 4. v8, the live portfolio, on the same fresh dates (written before its run)
+The designer, 2026-12-21 20:17 UTC (the operator: "Ok to run v8").
+
+**(a) Purpose:** v8, the portfolio the bot trades, against v24, the better of the two newest versions on these dates
+(section 3), on the same test: the same runner (`a1220_next_version/fresh_dates_test.py v8 --name
+fresh_dates_2026-09-01_filled`), the same 25 coins, the same window by the forward record's rule (2026-09-01 to
+2026-12-19, the last day 12-20 waiting), into `orchestration/combine/final_tests/fresh_dates_2026-09-01_filled/v8/`.
+
+**What is run, against the live file.** The runner freezes the research version v8
+(`orchestration/combine/portfolios/v8/portfolio.json`, built 2026-12-02, commit `9a7343d93dd`). The live file
+(`trading-bot/portfolios/v8_24coins/portfolio.json`, read only, not written) holds the same 15 strategies at the same
+weights (checked strategy by strategy; the weights add to 1.9694 in both). What the live file adds is not in this test:
+its 24 coins (19 of the 25 here, plus XLM, SOL, UNI, LINK, SHIB; without ONDO, PEPE, SUI, TAO, XMR, ZEC), its size
+0.9357, its coin factors (0.77 to 1.43), its stop at a 40 % fall and its leverage cap of 3. The test compares the
+portfolio rules' choices on equal coins; the size is answered by comparing at the same size.
+
+**Measured before writing:** v24 holds all 15 of v8's strategies (v8 is v24 less 3), at nearly the same weights (v8's
+0.1 is v24's 0.0909 on 11 of them; 0.125 against 0.1111; 0.1111 against 0.0909; equal on 3). v24's 3 others: two daily
+(`122-02.d1_concentrated-fall-of-real-size`, 0.1111; `103-02.g1.d1.b1_wide-day-lift-more-coins`, 0.0909) and one
+hourly (`028-04_low-volume-down-fade.b1_quiet-dip-in-uptrend-recovers`, 0.0909). So v8 against v24 reads what these 3
+add. v24's results (section 3) are known as this is written; v8's and the 3 strategies' own are not computed. v27 shares
+9 of v8's 15. The 15 strategies' charts here should equal those of v24's run (same plans, coins and window): checked.
+
+**(c) Which days are fresh to v8.**
+
+| What was chosen | When | From data up to |
+|---|---|---|
+| Its 15 strategies (steps 3 to 6 on the folds, 2018 to 2025; admitted on their common records) | v8 built 2026-12-02 | 2026-08-31 (the common records' windows, `research_2016.json`, last window w32) |
+| Its weights (rule 5: 1 / the number of strategies in the most crowded box; the boxes from the same records) | 2026-12-02 | 2026-08-31 |
+| The 25 coins of this test (the common records' coins) | before v8 | not chosen on prices after 2026-08-31 |
+| The live 24 coins (topic 69: the coins the strategies were tested on, less the exclusions and FET) | 2026-12-08 | the final test on fresh coins (research windows to 2026-08-31) and the venue's list |
+| The live sizing (size, coin factors) | 2026-12-08 | volatilities and a worst fall of past research records |
+
+No rule that built v8 read a day of this window. **But 10 of its 15 strategies were run alone on 2026-01-01 to
+2026-11-17** by the per-strategy unseen-date test (`unseen_2026`, committed 2026-11-23 to 11-26, before v8 was built);
+v8's five rules do not read its verdicts, and `common/unseen_dates.md` forbids choosing by them, but the results were in
+the repository. So: 2026-09-01 to 11-17 are fresh to v8's rules and not to 10 of its strategies read one by one; **days
+fresh to every reading: 2026-11-18 to 12-19 (32 days)**, given apart. The bot has traded v8 since 2026-12-09 (its live
+record, on its 24 coins): not read here.
+
+**(b) Expected outcomes**, v8 against v24, each metric won by one of them:
+
+| Metric | Wins |
+|---|---|
+| M1 Sharpe | the higher |
+| M2 yearly return scaled to a 20 % worst fall | the higher |
+| M3 return at the same size (each version's daily returns ÷ the sum of its weights: 1.9694 for v8, 2.137 for v24) | the higher |
+| M4 worst fall at the same size | the shallower |
+
+| # | Outcome | Reading |
+|---|---|---|
+| G1 | v8 wins M1 to M4 | the 3 strategies v24 adds cost on these dates: on them, the live portfolio was the better choice |
+| G2 | v24 wins M1 to M4 | the 3 strategies paid on these dates: v24 was the better choice |
+| G3 | split: the metrics each wins named | the 3 strategies changed the balance of return and fall, not the result's sign |
+
+Next to each version, against holding the 25 coins on the same days: its return above holding's (yes / no), its Sharpe
+above holding's (yes / no). As a warning beside the result, not an outcome: the error on the Sharpe gap (from the
+correlation of the two versions' days); and the same four metrics on the 32 days fresh to every reading.
+
+**My expectation: G2 by a small gap** (Sharpe within 0.3 of each other): 15 of 18 strategies shared at nearly equal
+weights, so the versions' days will be close to identical (correlation above 0.95); one of the 3 is hourly, and v24's
+hourly part was its best (section 3), which may be that strategy's doing or the 3 others'; I do not know which.
