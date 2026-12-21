@@ -23,6 +23,12 @@ with its two figures and its analysis; the final draw checked: no sound draw (no
 running. Nothing writes the live file.
 
 ## The result in brief (updated 2026-12-21 02:10 UTC, after the designer's review)
+**The fresh-dates test (2026-12-21): run, incomplete.** Its 1-hour and 4-hour strategies did not run (their price
+files end 2026-11-17, the test's window to 2026-11-26): 32 % of v27's weight and 26 % of v24's are missing, so it is not
+the final test of either version. Read on the daily strategies only, 86 days in 2026: v27 +1.2 % (Sharpe 2.53, worst
+fall 0.6 %), v24 +3.3 % (2.22, 2.0 %), holding the coins -12.1 % (fall 39.7 %): outcome F2 (cannot tell them apart),
+the new version's fall shallower, as expected. A rerun with every strategy is the operator's decision (section 6).
+
 **Warnings first:** session 1 tried about 90 rule variants on these years; step 5's verdicts, the ideas and the rules'
 design still read all years; the direction run's strategies were chosen by a run that read every year (2026
 included); 2026 is 2 windows.
