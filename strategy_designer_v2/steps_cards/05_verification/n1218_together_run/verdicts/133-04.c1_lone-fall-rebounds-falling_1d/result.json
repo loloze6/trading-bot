@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean excess 5-day return after forecast > 0 (vs holding), before costs",
+    "value": -0.0010997361726902968,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed",
+      "value": -0.11002111436537375
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of excess 5-day return on forecast > 0",
+    "value": -0.00417591442184259,
+    "passed": false
+  },
+  "counts": {
+    "cases": 217,
+    "distinct days": 118
+  },
+  "decided_by": "The t of the mean excess 5-day return lies between -2 and 2 (neither confirm nor reject). No effect (common/verdicts.md): t in the idea's direction -0.110 (below 1), 217 cases (30 needed).",
+  "reading": "Cases are grid bars (positions 0,5,10,... of each window) with forecast > 0 and a close 5 bars later in the same window, holding is the coin's mean non-overlapping 5-bar return over all its windows, the day-clustered t uses per-day summed deviations with a D/(D-1) correction, the other coins' down share is over those with a valid 3-day return (recorded raw values fill the first 3 bars of a window), and the plan's 30-case/30-day minimum is reported as 'not observable'.",
+  "regime_check": {
+    "regime": "falling",
+    "active_bars": 1121,
+    "in_regime": 1121,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.110 (below 1), 217 cases (30 needed)",
+    "t_in_idea_direction": -0.11002111436537375,
+    "cases": 217
+  }
+}

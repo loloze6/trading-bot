@@ -14,20 +14,28 @@ One row per idea run; every status is read from the step's own result file. Each
 | 133-02.c1_calm-broad-fall-continues | 133-02_broad-rise-coin-pulls-back | plan | no effect (+0.18) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1.c1_falling-calm-broad-fall-continues, 133-02.c1.c2_falling-calm-lone-fall-rebounds; 7.g: 133-02.c1.g1_choppy-broad-rise-gives-back | 1.14 | 6.5 |
 | 133-02.c1.g1_choppy-broad-rise-gives-back | 133-02.c1_calm-broad-fall-continues | plan | no effect (-0.03) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c1.g1.c1_choppy-near-total-rise-gives-back, 133-02.c1.g1.c2_choppy-broad-rally-laggards-fall-back; 7.g: no ideas: Across about 60 cells by regime, agitation, side, share, relative move, market move, year, coin and weekday, nothing stands out beyond what chance gives. The calm-market give-back (t -1.96 on 14 days) is the strongest cell, but it rests on one year and one coin, and the brief's broad-against-lone contrast is absent (F1, F4, F6). | 1.19 | 6.1 |
 | 133-03.c1_broad-rise-fades-in-chop | 133-03_lone-rise-continues | plan | no effect (-0.04) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.c1.c1_near-unanimous-rise-fades-chop, 133-03.c1.c2_market-lift-size-fades-chop, 133-03.c1.c3_laggards-of-broad-rise-fall; 7.g: 133-03.c1.g1_calm-broad-fall-continues | 1.27 | 6.4 |
+| 133-03.c1.g1_calm-broad-fall-continues | 133-03.c1_broad-rise-fades-in-chop | plan | no effect (+0.18) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-03.c1.g1.c1_calm-bear-broad-fall-continues; 7.g: no ideas: Across direction, breadth, size, regime, trend, the idiosyncratic move, weekday and year, no pattern stands out from chance. The few cells near t 2 are isolated among about 60 read, are contradicted by the wider 12-coin panel, or repeat a book already held. | 1.20 | 6.9 |
+| 133-04.c1_lone-fall-rebounds-falling | 133-04_lone-fall-continues | plan | no effect (-0.11) | not profitable enough (failed: Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c1.c1_broad-rise-fades-choppy, 133-04.c1.c2_broad-fall-extends-rising; 7.g: no ideas: I looked at about 80 cuts (breadth, side, size, trend, agitation, year, coin, and the coin's move against the others, on 1- and 5-day horizons with five grid offsets), and no pattern stood clear of chance. The two cells near t 2 (the lone fall in a falling market, and the broad fall continuing) each fade or flip when the 5-day grid is shifted, and the broad fall's continuation is the whole market's move, not the coin's own. | 1.25 | 6.4 |
+| 133-01.c2_calm-broad-week-falls-extend | 133-01_broad-fall-coin-rebounds | plan | no effect (+0.35) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-01.c2.c1_broad-week-rises-extend, 133-01.c2.c2_agitated-relative-moves-revert; 7.g: 133-01.c2.g1_agitated-laggard-catches-up | 1.38 | 7.0 |
+| 133-01.c2.g1_agitated-laggard-catches-up | 133-01.c2_calm-broad-week-falls-extend | missing-components | - | - | - | - | - | 0.07 | 0.2 |
+| 133-02.c2_choppy-broad-rise-pulls-back | 133-02_broad-rise-coin-pulls-back | plan | no effect (-0.04) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-02.c2.c1_calm-choppy-broad-rise-pullback, 133-02.c2.c2_agitated-bull-broad-rise-continues, 133-02.c2.c3_choppy-broad-rise-next-day-giveback; 7.g: no ideas: Across about 60 cuts of the bars and the book, no pattern stood out beyond what chance gives over that many looks. The best was F4 at t 2.68, the brief's contrast did not appear (F2, F3), and the one graded continuation in rising markets (F5) repeats books the map already holds. | 1.20 | 6.0 |
+| 133-04.c2_lone-fall-continues-choppy | 133-04_lone-fall-continues | plan | no effect (-0.54) | not profitable enough (failed: Sharpe, Sharpe minus holding's Sharpe, Lowest Sharpe, one window left out, Calmar) | not judged: the run serves no need | - | 7.c: 133-04.c2.c1_choppy-broad-rise-reverts; 7.g: 133-04.c2.g1_choppy-agitated-broad-move-fades, 133-04.c2.g2_choppy-broad-rally-next-day-giveback | 1.35 | 6.9 |
+| 133-04.c2.g1_choppy-agitated-broad-move-fades | 133-04.c2_lone-fall-continues-choppy | missing-components | - | - | - | - | - | 0.07 | 0.2 |
+| 133-04.c2.g2_choppy-broad-rally-next-day-giveback | 133-04.c2_lone-fall-continues-choppy | missing-components | - | - | - | - | - | 0.07 | 0.2 |
 
 ## Consumption
-10 ideas, 11.37 USD, 64.6 minutes in all.
+18 ideas, 17.96 USD, 98.4 minutes in all.
 
 | Step | USD | Minutes |
 |---|---|---|
-| step3_plan | 2.75 | 6.2 |
-| step4_backtest | 0.00 | 35.0 |
-| step5_verdict | 1.88 | 6.1 |
-| step6_check | 0.00 | 0.4 |
-| chart_files | 0.00 | 0.2 |
-| step7_7.g | 2.68 | 6.1 |
+| step3_plan | 3.65 | 9.9 |
+| step4_backtest | 0.00 | 48.5 |
+| step5_verdict | 2.95 | 9.8 |
+| step6_check | 0.00 | 0.6 |
+| chart_files | 0.00 | 0.3 |
+| step7_7.g | 4.88 | 11.9 |
 | step7_7.a | 0.00 | 0.1 |
 | step7_7.d | 0.00 | 0.1 |
 | step7_7.e | 0.00 | 0.1 |
 | step7_7.b | 0.00 | 0.1 |
-| step7_7.c | 4.06 | 10.4 |
+| step7_7.c | 6.49 | 16.9 |

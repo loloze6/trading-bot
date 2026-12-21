@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean short-signed excess 5-day return over the coin's mean 5-day return",
+    "value": 0.001216978927231753,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": 0.18333826131990794
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and slope < 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "slope of excess 5-day return on other coins' fall share",
+    "value": -0.028843052304273187,
+    "passed": true
+  },
+  "counts": {
+    "cases": 813,
+    "distinct days": 191
+  },
+  "decided_by": "Inconclusive: t is between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.183 (below 1), 813 cases (30 needed).",
+  "reading": "The coin's 3-day return is rebuilt from closes and the other coins' fall share is the recorded broad_fall last_history_value + 0.5 (else rebuilt from other_close_k as the share of available others with a 3-day return below 0), active bars whose 3-day returns cannot be computed inside the window are left out of the agreement; the excess return in the slope is unflipped (r5 minus the coin's mean 5-day grid return over all windows), the t clusters cases by UTC day with a G/(G-1) correction, and the plan's 'fewer than 30 cases over 20 days' is treated as the minimum count (not observable).",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 4268,
+    "in_regime": 4268,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.183 (below 1), 813 cases (30 needed)",
+    "t_in_idea_direction": 0.18333826131990794,
+    "cases": 813
+  }
+}

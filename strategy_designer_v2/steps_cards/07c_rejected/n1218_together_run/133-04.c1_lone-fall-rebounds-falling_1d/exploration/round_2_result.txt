@@ -1,0 +1,77 @@
+## falling h5: forecast>0 cases vs not
+           n   days   mean_ex  strength         t
+fcpos                                            
+False  381.0  171.0 -0.010191 -0.044781 -0.997552
+True    46.0   37.0  0.047499  0.298451  1.875281
+
+## falling h5 valid-others count bins
+vb
+(-1, 0]     27
+(0, 2]     235
+(2, 5]      57
+(5, 11]    108
+
+## falling fall h5: valid x downbin
+                      n  days   mean_ex  strength         t
+vb        bin                                              
+others<3  d<=1/3   10.0  10.0 -0.037967 -0.189493 -0.959555
+          d<=1/2   22.0  14.0  0.078547  0.487584  1.811642
+          d>2/3   102.0  37.0 -0.026296 -0.199175 -0.873584
+others>=3 d<=1/3   10.0  10.0  0.042545  0.232603  1.656499
+          d<=1/2    4.0   3.0  0.102790  0.642706  0.867165
+          d<=2/3    2.0   1.0       NaN       NaN       NaN
+          d>2/3    60.0  24.0 -0.012831 -0.039976 -0.595257
+
+## falling fall h5 others>=3: lone by agit
+                      n  days   mean_ex  strength         t
+lone     agit                                              
+fewfell  agitated   2.0   2.0       NaN       NaN       NaN
+         calm       4.0   4.0  0.025683  0.139195  0.698321
+         unknown    8.0   8.0  0.082451  0.487044  1.285701
+manyfell agitated  28.0  11.0 -0.011140 -0.074843 -0.333179
+         calm      13.0   7.0 -0.035839 -0.121052 -1.816611
+         unknown   21.0  16.0 -0.003202  0.037634 -0.140814
+
+## falling fall h5 others>=3: lone by year
+                  n  days   mean_ex  strength         t
+lone     year                                          
+fewfell  2020   3.0   3.0  0.064461  0.385100  1.920319
+         2021  11.0  10.0  0.058475  0.340142  1.233888
+manyfell 2020  25.0  13.0 -0.015512 -0.090882 -1.168057
+         2021  37.0  12.0 -0.012359 -0.016403 -0.356988
+
+## lone falls others>=3: depth halves
+           n  days   mean_ex  strength         t
+depth                                           
+deep     7.0   7.0  0.099265  0.606406  1.391909
+shallow  7.0   7.0  0.020252  0.093146  0.862690
+
+## lone falls: corr(depth, ex)
+n       14.00000
+corr     0.17089
+
+## falling h5: rel 3d move quartile
+                    n  days   mean_ex  strength         t
+rq                                                       
+q1 under others  42.0  29.0  0.002003  0.038645  0.106887
+q2               41.0  34.0  0.012849  0.089487  0.889239
+q3               41.0  33.0  0.006628  0.146667  0.430765
+q4 over others   41.0  28.0 -0.018035 -0.023662 -0.854119
+
+## falling h10: rel 3d move quartile
+                    n  days   mean_ex  strength         t
+rq                                                       
+q1 under others  20.0  16.0  0.028028  0.180043  0.747470
+q2               19.0  17.0  0.051142  0.315613  1.071359
+q3               19.0  16.0 -0.028840  0.044803 -0.819346
+q4 over others   20.0  13.0  0.007609  0.061235  0.140712
+
+## all trends fall h5 others>=3: trend x lone
+                     n  days   mean_ex  strength         t
+trend   lone                                              
+choppy  fewfell   19.0  15.0 -0.033475 -0.100750 -1.420277
+        manyfell  66.0  28.0  0.000828  0.051023  0.064554
+falling fewfell   14.0  13.0  0.059758  0.349776  1.606313
+        manyfell  62.0  25.0 -0.013630 -0.046435 -0.653643
+rising  fewfell   33.0  26.0 -0.026243 -0.014504 -0.784989
+        manyfell  82.0  35.0 -0.013071 -0.185601 -0.263210

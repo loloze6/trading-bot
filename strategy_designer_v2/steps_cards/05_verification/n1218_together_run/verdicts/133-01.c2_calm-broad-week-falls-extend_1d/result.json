@@ -1,0 +1,41 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean sign-flipped excess 10-bar return after short bets (coin falls further than its drift)",
+    "value": 0.003290663265612652,
+    "statistic": {
+      "name": "t of the mean, cases of one day together",
+      "value": 0.3537150467459657
+    },
+    "threshold": "confirm: mean > 0 with day-clustered t >= 2 and positive slope; reject: t <= -2"
+  },
+  "supporting_check": {
+    "name": "OLS slope of sign-flipped excess 10-bar return on share of other coins that fell",
+    "value": 0.044270713813946524,
+    "passed": true
+  },
+  "counts": {
+    "independent case-days": 272,
+    "cases": 811,
+    "active bars": 4326
+  },
+  "decided_by": "The t of the mean excess fall lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction +0.354 (below 1), 272 cases (30 needed).",
+  "reading": "Situation from the coin's 5-bar close return inside the window and the recorded broad_fall raw value (centred share + 0.5, recomputed from other_close columns where not recorded), bars whose 5-bar return cannot be computed inside the window left out of the agreement; a case is the first short bet (forecast magnitude up >= 2 from its lowest level since the last bet, reset at 0) in each 10-bar grid cell of a window; drift is the coin's mean of non-overlapping 10-bar returns over all its windows; the t clusters deviations summed per UTC day with a D/(D-1) correction; the minimum of 30 is read as distinct case-days and a shortfall gives 'not observable'.",
+  "regime_check": {
+    "regime": "calm",
+    "active_bars": 4326,
+    "in_regime": 4326,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.354 (below 1), 272 cases (30 needed)",
+    "t_in_idea_direction": 0.3537150467459657,
+    "cases": 272
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-day move in the short direction",
+    "value": -0.00021141028632018385,
+    "statistic": {
+      "name": "t of the mean, cases summed per day",
+      "value": -0.03546375246574794
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check passed; reject: t <= -2; otherwise inconclusive"
+  },
+  "supporting_check": {
+    "name": "upper minus lower half by |forecast| at signal, mean unusual move",
+    "value": 0.008477525929189267,
+    "passed": true
+  },
+  "counts": {
+    "cases": 845,
+    "distinct days": 402
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2, which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.035 (below 1), 845 cases (30 needed).",
+  "reading": "Situation recomputed from closes inside each window (coin 3-bar return > 0 and share of other coins with a valid 3-bar return that rose > 0.5), active bars whose 3-bar history is not in the window left out of the agreement; a case is the first short bet (forecast magnitude rising >= 2 points above its lowest level since the last bet, reset to 0 when flat) in each 5-bar grid cell from each window's first row, dropped if the 5-bar return leaves the window; drift is the mean of the coin's non-overlapping 5-bar returns over all its windows; t uses the case deviations summed per UTC day (clustered standard error with G/(G-1) correction); the supporting split puts cases with |forecast| strictly above the median in the upper half and the rest in the lower half.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 2174,
+    "in_regime": 2174,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.035 (below 1), 845 cases (30 needed)",
+    "t_in_idea_direction": -0.03546375246574794,
+    "cases": 845
+  }
+}

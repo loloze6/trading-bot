@@ -1,0 +1,40 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 3-bar move of short cases (signed short)",
+    "value": -0.0026065502206552528,
+    "statistic": {
+      "name": "t of the mean, cases of one day taken together",
+      "value": -0.5355855716815169
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 and supporting check > 0; reject: mean < 0 with t <= -2"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, larger half minus smaller half by |forecast|",
+    "value": -0.01876416926388995,
+    "passed": false
+  },
+  "counts": {
+    "independent case-days": 320,
+    "cases": 399
+  },
+  "decided_by": "The t of the mean unusual move lies between -2 and 2. No effect (common/verdicts.md): t in the idea's direction -0.536 (below 1), 320 cases (30 needed).",
+  "reading": "Cases are short bets (forecast rising in size by at least 2 points from its low on the short side since the last bet), the first per 3-bar grid cell of each window, kept only on bars whose recorded regime_trend is 'choppy'; the day-clustered t sums the cases' deviations from the mean per UTC day; the supporting check splits at the median absolute forecast with the larger half strictly above it; the plan's 30 independent case-days minimum is applied as 'not observable'.",
+  "regime_check": {
+    "regime": "choppy",
+    "active_bars": 641,
+    "in_regime": 641,
+    "share": 1.0,
+    "passed": true
+  },
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.536 (below 1), 320 cases (30 needed)",
+    "t_in_idea_direction": -0.5355855716815169,
+    "cases": 320
+  }
+}
