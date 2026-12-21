@@ -36,6 +36,9 @@ The warm-up before the period is fetched from the same API; an instance whose wa
 not cover, or not ready after it, makes the run refuse to start (`02_warm_up.md`).
 
 ## The proof (on the recorded candles)
+**A rehearsal is reproduced on its recorded candles** (`session_01/candles/`), never on a new fetch of the same past: two
+fetches can differ (Kraken's volume floats, e.g. `346.97` against `346.9699999999999`, on 5 of 24 coins in the stage 5
+rehearsal's period, found 2026-12-18; `06_live.md`); nothing is rounded on fetch to hide it.
 | # | What | Pass |
 |---|---|---|
 | P1 | each instance decides as the backtest: the backtest engine replays the session's recorded candles (from the same warm-up start, same cut-off), its per-bar record compared with the instance's `record.csv` | byte-identical, every instance |

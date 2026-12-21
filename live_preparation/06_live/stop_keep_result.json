@@ -1,0 +1,33 @@
+{
+ "running": {
+  "exit": 0,
+  "calls": [
+   "marked",
+   "stop trading-bot"
+  ],
+  "mark_left": false,
+  "said": [
+   "run r marked: the stop keeps the positions. Stopping trading-bot (up to 5 minutes)...",
+   "Stopped, positions kept (summary.md). Make the change, then: sudo systemctl start trading-bot"
+  ],
+  "pass": true
+ },
+ "not running": {
+  "exit": 1,
+  "calls": [],
+  "mark_left": false,
+  "said": [
+   "the bot (trading-bot) is not running: nothing to stop, nothing done"
+  ],
+  "pass": true
+ },
+ "no run folder": {
+  "exit": 1,
+  "calls": [],
+  "mark_left": false,
+  "said": [
+   "no run folder for RUN_NAME 'r' (/tmp/tmprfd4qpv4/bot/live_runs/r): nothing done"
+  ],
+  "pass": true
+ }
+}
