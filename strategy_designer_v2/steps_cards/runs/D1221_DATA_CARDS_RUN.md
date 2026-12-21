@@ -60,7 +60,7 @@ measured, a heavy scan); **no, because** = no free source, not point in time as 
 | 34 | Korean buyers' premium | market | 2017-09 | yes | D + 1 (the won rate) | not measured | **now** (2017-2021) |
 | 35 | The price of leverage | market | 2016-07 | yes | 00:00 UTC | no (0 of 3,779) | **now** |
 
-**Counts:** usable now 22 (with conditions on #1, #13, #16, #17, #20, #23, #24, #29); not yet 9 (#5 to #10 have no
+**Counts:** usable now 21 (with conditions on #1, #13, #16, #17, #20, #23, #24, #29); not yet 9 (#5 to #10 have no
 choose years on our venue; #27, #31, #32); no 5 (#18, #19, #21 not point in time as served; #28 no live source; #30 no
 free clean source). (#17 counts in "now" for its 5 raw-chain coins.)
 
