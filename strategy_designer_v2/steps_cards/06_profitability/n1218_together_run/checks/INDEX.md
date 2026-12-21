@@ -1,2 +1,5 @@
+133-01_broad-fall-coin-rebounds_1d: not profitable enough [Sharpe 0.1341; Sharpe minus holding's Sharpe -0.7472; Calmar -0.03286]
+133-02_broad-rise-coin-pulls-back_1d: not profitable enough [Sharpe -1.045; Sharpe minus holding's Sharpe -1.926; Calmar -0.3368]
 133-03.c2_lone-rise-in-uptrend_1d: not profitable enough [Sharpe 1.002; Sharpe minus holding's Sharpe -0.03716; Calmar 0.788]
 133-03_lone-rise-continues_1d: not profitable enough [Sharpe 0.7065; Sharpe minus holding's Sharpe -0.1748; Calmar 0.5746]
+133-04_lone-fall-continues_1d: not profitable enough [Sharpe -1.067; Sharpe minus holding's Sharpe -1.948; Calmar -0.1466]

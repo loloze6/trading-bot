@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean drift-adjusted 5-bar short return on grid bars with forecast < 0",
+    "value": 0.0069673958467414854,
+    "statistic": {
+      "name": "t of the mean, cases of one day summed (day-clustered)",
+      "value": 0.9584108226201781
+    },
+    "threshold": "mean > 0 with t >= 2 (and slope > 0) to confirm; mean < 0 with t <= -2 to reject"
+  },
+  "supporting_check": {
+    "name": "OLS slope of drift-adjusted short return on |forecast|",
+    "value": -0.000984476491221085,
+    "passed": false
+  },
+  "counts": {
+    "independent grid cases": 590,
+    "days with cases": 248
+  },
+  "decided_by": "The t lies between -2 and 2, which the plan rules inconclusive. No effect (common/verdicts.md): t in the idea's direction +0.958 (below 1), 248 cases (30 needed).",
+  "reading": "Grid = rows 0,5,10,... of each window with a full 5-bar return inside it; the coin's drift is the mean 5-bar return over all grid bars of all its windows; the t uses a day-clustered standard error (deviations from the mean summed per UTC day, G/(G-1) correction); the plan's 'fewer than 100 is inconclusive' is applied as 'not observable' per the workflow's minimum-count rule.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction +0.958 (below 1), 248 cases (30 needed)",
+    "t_in_idea_direction": 0.9584108226201781,
+    "cases": 248
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "no effect",
+  "situation_check": {
+    "agreement": 1.0,
+    "passed": true
+  },
+  "main_measure": {
+    "name": "mean unusual 5-bar move after long cases (return minus coin's mean non-overlapping 5-bar return)",
+    "value": -0.001984565318911558,
+    "statistic": {
+      "name": "t of the mean, cases of one day pooled (deviations summed per day)",
+      "value": -0.47810919773604155
+    },
+    "threshold": "confirm: mean > 0 with t >= 2 over >= 30 independent days and supporting check passes; reject: mean < 0 with t <= -2 over >= 30 independent days"
+  },
+  "supporting_check": {
+    "name": "mean unusual move, top half by forecast minus bottom half (> 0)",
+    "value": 0.013732405252209406,
+    "passed": true
+  },
+  "counts": {
+    "independent days": 786,
+    "cases": 3549
+  },
+  "decided_by": "The t lies between -2 and 2 (or cannot be computed), which the plan calls inconclusive. No effect (common/verdicts.md): t in the idea's direction -0.478 (below 1), 3549 cases (30 needed).",
+  "reading": "Each grid cell of 5 rows (positions 0,5,10,... per window) counts once, at its first bet bar (a rise of the positive forecast of >= 2 points from its lowest level since the last bet, from 0 after a flat or side change), with the return from that bar's close over 5 bars inside the window; the t uses day-clustered deviations with a D/(D-1) correction; halves are the n//2 highest and n//2 lowest forecasts (middle case dropped when odd); fewer than 30 independent days is reported as 'not observable' per the workflow's minimum-count rule.",
+  "effect_check": {
+    "no_effect": true,
+    "why": "t in the idea's direction -0.478 (below 1), 3549 cases (30 needed)",
+    "t_in_idea_direction": -0.47810919773604155,
+    "cases": 3549
+  }
+}

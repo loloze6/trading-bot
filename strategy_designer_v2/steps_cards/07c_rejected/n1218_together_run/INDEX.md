@@ -1,2 +1,5 @@
+133-01_broad-fall-coin-rebounds_1d: 2 ideas (2 explorations)
+133-02_broad-rise-coin-pulls-back_1d: 2 ideas (2 explorations)
 133-03.c2_lone-rise-in-uptrend_1d: 1 ideas (2 explorations)
 133-03_lone-rise-continues_1d: 2 ideas (2 explorations)
+133-04_lone-fall-continues_1d: 3 ideas (2 explorations)
