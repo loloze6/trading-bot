@@ -219,19 +219,23 @@ def _taker_dm(interval):
     return dm
 
 
-def test_taker_volume_a_day_is_read_by_that_days_daily_bar_and_refused_on_hourly_bars():
-    from data.data_manager import AuxFeedCausalityError
+def test_taker_volume_a_day_is_read_by_that_days_daily_bar_and_on_hourly_bars_from_its_end():
     days = pd.DataFrame({"timestamp": pd.date_range("2024-01-01", periods=10, freq="D"), "close": 1.0})
     enriched = _taker_dm(86400)._premerge_aux_feeds(SYMBOL, days)
     assert list(enriched["taker_buy_volume"]) == [float(i) for i in range(10)]   # the bar D reads the day D, closed
+    # D6 (2026-12-20; before: refused): on hourly bars, day D is read from the bar closing at D + 1 day (its end, its
+    # publication) and by the next day's hours, never by an hour of day D itself
     hours = pd.DataFrame({"timestamp": pd.date_range("2024-01-02", periods=48, freq="h"), "close": 1.0})
-    with pytest.raises(AuxFeedCausalityError):
-        _taker_dm(3600)._premerge_aux_feeds(SYMBOL, hours)
+    got = _taker_dm(3600)._premerge_aux_feeds(SYMBOL, hours).set_index("timestamp")["taker_buy_volume"]
+    assert got[pd.Timestamp("2024-01-02 00:00")] == 0.0          # day 01-01 (0.0; read from its end, 01-02 00:00)
+    assert got[pd.Timestamp("2024-01-02 22:00")] == 0.0
+    assert got[pd.Timestamp("2024-01-02 23:00")] == 1.0          # the bar closing at 01-03 00:00 reads day 01-02
+    assert (got[pd.Timestamp("2024-01-03 00:00"):pd.Timestamp("2024-01-03 22:00")] == 1.0).all()
 
 
-def test_every_daily_feed_is_refused_on_hourly_bars():
-    """The taker volume's and the perpetual's feeds hold one day each: declared with a one-day window, so the causality
-    guard can refuse them on a shorter bar (the test above shows it does)."""
+def test_every_daily_feed_declares_its_day():
+    """The taker volume's and the perpetual's feeds hold one day each: declared with a one-day window, so a shorter bar
+    reads a day only from its end (D6; the test above shows it)."""
     from data.feed_registry import FEED_WINDOW_SECONDS, PERP_FEEDS, TAKER_FEEDS
     assert all(FEED_WINDOW_SECONDS[n] == 86400 for n in (*TAKER_FEEDS, *PERP_FEEDS))
 

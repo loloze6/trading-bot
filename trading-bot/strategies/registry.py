@@ -218,7 +218,7 @@ def _standardise(v: float, h: pd.Series, p: dict[str, Any], d: pd.DataFrame | No
         raise ValueError(f"standardise: {'; '.join(errors)}")
     past = h.iloc[-(p["window"] + 1):-1]
     if len(past) < p["min_periods"]:
-        return 0.0
+        return float("nan")   # topic 77: short of its history, no value (never 0)
     return standardise_block_forecast(float(h.iloc[-1]), float(past.abs().mean()),
                                       p.get("target", STANDARDISE_DEFAULTS["target"]),
                                       p.get("cap", STANDARDISE_DEFAULTS["cap"]))
@@ -363,14 +363,18 @@ def apply_transform_pipeline(
     from `history`; scalar ops operate on the accumulated value from previous ops.
     Data-aware ops may read the current OHLCV bar from `data` (optional).
     """
-    # logger.debug(f"DEBUG // apply_transform_pipeline is called and len(history) is {len(history)}")
+    # Topic 77 (the operator, 2026-12-20: "0 gives wrong decisions silently; no value gives no decision,
+    # visibly"): a history op with fewer values than it needs (transform_min_periods) gives no value (NaN),
+    # never 0 or a value over a shorter history; the strategy then makes no new decision on the bar, and the
+    # bar is counted (core/trading_bot.py, metrics.json "nan_forecast"). An empty history: no value either.
     if not len(history):
-        return 0.0
+        return float("nan")
     value = float(history.iloc[-1])
     for step in transforms:
-        # logger.debug(f"DEBUG // apply_transform_pipeline is now calling step {step["op"]}")
         op     = TRANSFORM_OPS_REGISTRY[step["op"]]
         params = step.get("params", {})
+        if step["op"] in HISTORY_OPS and len(history) < transform_min_periods(step["op"], params):
+            return float("nan")
         value  = op(value, history, params, data)
         # logger.debug(f"DEBUG // apply_transform_pipeline is for step {step["op"]} got a value of {value}")
     return value

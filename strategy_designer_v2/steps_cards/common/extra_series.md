@@ -55,7 +55,7 @@ Counts from `mechanism_checks.json` (BTC, the real local files, the engine's own
 | D3 | the record rounds feed values to 6 decimals | a funding result on hourly bars cannot be audited from `bars.csv` | full precision for feed and component columns | `reporting/run_artifact.py` `write_bars_csv` |
 | D4 | the manifest does not identify the feed data read | two runs on different feed files (the operator's Kraken export replacing the stand-in) look the same | per feed: file, rows' hash, sources | `reporting/run_artifact.py`, `core/backtester.py` |
 | D2, D5 | a rate row's span: "until the next row"; past the last row, the last bar's sum is carried | none in a backtest today (coverage); live, a late fetch carries a wrong sum; the stand-in's last row before a cut counts 1 h, not 8 | a row is in force for its own period (until the next row if earlier); past it, empty | **fixed on this branch (2026-12-18, the designer's assignment)**: `accrue_on_grid`, `FEED_FILL['funding_rate']` 'none'; proof in the run record |
-| D6 | a daily count is refused on hourly bars | the daily derivatives and flow series cannot reach the 1h and 4h strategies | one known-at stamp per row | `_feed_on_grid` and the guard |
+| D6 | a daily count is refused on hourly bars | the daily derivatives and flow series cannot reach the 1h and 4h strategies | a row read from its publication (stamp + window + delay), kept until the next: **built 2026-12-20** (4b) | `_feed_on_grid` (`_coarser_on_grid`); `tests/test_coarser_series.py` |
 | D7 | a count feed after its last row: repeated in a backtest, empty live | masked by the coverage | one rule (empty) | `_attach_aux_columns` |
 Each defect is pinned by a strict xfail in `test_extra_series_review.py` (D6, D7: written in the fix's own test); D2
 and D5 are fixed here and their tests pass. D1, D3, D4, D7: session B's line (the designer, 2026-12-18 00:00); D6:
@@ -91,6 +91,13 @@ series: same files). (ii) On hourly bars, the first bar reading day D's row is t
 for every daily series. (iv) Live: the analytics' closed daily bucket appears after 00:00 UTC (measured last night: a
 closed bucket unchanged across snapshots); the hourly cycle fetches it at step 1 like a candle.
 **Who builds it:** session B's line (the feed mechanism is reworked there tonight); the designer passes this design.
+**Built (2026-12-20, branch `c1220-mechanism`, the operator's "ok" with his caution "some aux data timeframe could be
+different from hourly or daily"):** option 1, for any period against any shorter bar (a week on daily bars as a day on
+hourly bars). A row is published at its stamp + its window (the period it covers) + its declared delay; it is read
+from the first bar that closes at or after that time and kept until the next row (a count: at most one period; a
+level: until a new row). `DataManager._feed_on_grid` (`_coarser_on_grid`), the one transform of a backtest and of a
+live run's pushed rows. Not built: the components' periods counted in the series' own rows (`<feed>_stamp` above):
+the four components of daily series still count bars and stay daily-only. Proof: `runs/C1220_MECHANISM_RUN.md`.
 
 ## 5. Live: how the live bot takes a series (the design, stage b; nothing of it built)
 **Today** (`live/portfolio.py`, `live/instance.py`, `live/portfolio_run.py`): an instance registers every feed its

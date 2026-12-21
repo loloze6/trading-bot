@@ -491,7 +491,7 @@ def test_pipeline_after_standardise_then_signed_power():
 # --- configs without the op are unchanged -------------------------------------------
 
 def test_pipelines_without_the_op_are_unchanged():
-    h = pd.Series([1.0, -2.0, 3.0, 0.5, 4.0])
+    h = pd.Series([1.0, -2.0, 3.0, 0.5, 4.0] * 6)   # 30 values: the op's minimum history (topic 77: fewer, no value)
     assert apply_transform_pipeline(h, [{"op": "ratio_to_mean"}]) == 4.0 / h.abs().mean()
     z = (4.0 - h.mean()) / h.std()
     assert apply_transform_pipeline(h, [{"op": "zscore"}, {"op": "scale", "params": {"factor": 10}}]) \

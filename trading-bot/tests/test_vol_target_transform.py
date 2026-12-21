@@ -325,7 +325,8 @@ def test_engine_without_vol_target_matches_master_bar_for_bar(monkeypatch):
             # so it can be ready before the old engine, never after; forecasts are compared where both are ready.
             if old.is_ready(regime):
                 assert new.is_ready(regime)
-                assert new.forecast(regime) == old.forecast(regime)
+                a, b = new.forecast(regime), old.forecast(regime)   # topic 77: a no value (NaN) equals a no value
+                assert repr(a) == repr(b)
                 both_ready += 1
             n += 1
     assert n == 900

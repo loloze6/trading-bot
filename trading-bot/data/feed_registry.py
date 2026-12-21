@@ -81,6 +81,12 @@ FEED_REGISTRY = {
 #                        convention. Matches WhaleFootprintFetcher's own
 #                        default bar_seconds; the RESERVED_FEED_REGISTRY
 #                        factory below never overrides it.
+# A series' two timing declarations: its window (here: the period one row
+# covers, 0 for a level read at an instant) and its publication delay
+# (FEED_DELAY_SECONDS). A row is published at stamp + window + delay. A window
+# longer than the run's bar (D6, 2026-12-20: a day's volume on hourly bars)
+# is read from the first bar closing at or after that time and kept until the
+# next row (DataManager._feed_on_grid; data/ADDING_A_FEED.md).
 # ---------------------------------------------------------------------------
 FEED_WINDOW_SECONDS = {
     'funding_rate': 0,
@@ -133,10 +139,11 @@ FEED_WINDOW_SECONDS[OTHER_COINS] = BAR
 #   taker_total_volume -- the whole volume traded over the same day
 # on the coin's Binance spot <COIN>USDT pair (data/fetchers/taker_volume_
 # fetcher.py: why Binance). One row per day, stamped at its start, holding
-# [day, day + 1 day): window 86400 (the guard attaches it only to a bar that
-# closes at or after the day's end: daily bars), delay 0, agg 'sum' (a
-# longer bar adds its days), fill 'none' (a per-bar count: a day without a
-# row stays empty, never the last day's). A component divides the two sums.
+# [day, day + 1 day): window 86400 (published at the day's end: on daily bars
+# the day's own bar; on shorter bars, D6, the bar closing at the day's end and
+# the next day's bars), delay 0, agg 'sum' (a longer bar adds its days), fill
+# 'none' (a per-bar count: a day without a row stays empty, never the last
+# day's). A component divides the two sums.
 # ---------------------------------------------------------------------------
 TAKER_FEEDS = _TAKER_COLUMNS
 
@@ -155,8 +162,9 @@ FEED_WINDOW_SECONDS.update({name: 86400 for name in TAKER_FEEDS})
 #   liquidation_volume                -- positions closed by force
 #   open_interest                     -- contracts open at the day's end
 # One row per day stamped at its start, holding [day, day + 1 day): window
-# 86400 (daily bars only), delay 0; volumes: agg 'sum', fill 'none' (per-day
-# counts); open interest: agg 'last', fill 'carry_forward' (a level).
+# 86400 (published at the day's end; shorter bars read it from then on, D6),
+# delay 0; volumes: agg 'sum', fill 'none' (per-day counts); open interest:
+# agg 'last', fill 'carry_forward' (a level).
 # ---------------------------------------------------------------------------
 PERP_FEEDS = _PERP_COLUMNS
 

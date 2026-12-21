@@ -372,9 +372,16 @@ class MainStrategy(ABC):
         """Main method called by TradingBot. Could be used to modify output and standardize values.""" 
         
         # Check if strategy is ready before generating signals // Note: Might be reundant, each sub-strategy readiness is also checked inside generate_forecast
-        if not self.is_ready():
+        ready = self.is_ready()
+        if ready:
+            self._has_been_ready = True
+        if not ready:
+            # Topic 77 (the operator, 2026-12-20): once the strategy has been ready, a bar where it is not (a value it
+            # needs lacks its history again, e.g. after a gap reset its history) is no value, never 0: the bot makes
+            # no new decision on the bar and counts it (core/trading_bot.py, metrics.json "nan_forecast"). Before
+            # it has ever been ready, the warm-up: unchanged (0.0, flat, not counted).
             return StrategyOutput(
-                forecast=0.0,
+                forecast=float("nan") if getattr(self, "_has_been_ready", False) else 0.0,
                 confidence=0.0,
                 regime="NOT_READY",
                 strategy=None,

@@ -355,11 +355,12 @@ def test_real_aux_merge_attaches_each_bars_own_value():
     assert enriched[WHALE_ATTESTED_COLUMN].eq(1.0).all()
 
 
-def test_real_aux_merge_rejects_a_wider_declared_window():
-    """The W9 guard is live on this feed: a value whose declared window would run
-    past the bar's own close is refused rather than attached."""
-    with pytest.raises(AuxFeedCausalityError, match="ends after bar"):
-        _premerge(2 * INTERVAL_SECONDS)
+def test_real_aux_merge_reads_a_wider_declared_window_only_from_its_end():
+    """A value whose declared window runs past the bar's own close (two bars) is never attached to that bar: since D6
+    (2026-12-20; before: refused) it is read from the bar closing at its window's end, the next bar."""
+    enriched = _premerge(2 * INTERVAL_SECONDS).sort_values("timestamp").reset_index(drop=True)
+    got = list(enriched[WHALE_LT_IMBALANCE_COLUMN])
+    assert pd.isna(got[0]) and got[1:] == [0.9, 0.9, 0.9, -0.9, -0.9]   # the row of bar T reaches bar T + 1
 
 
 def test_component_reads_the_merged_columns_end_to_end():

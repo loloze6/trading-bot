@@ -1,6 +1,6 @@
 # Topic 77: a transform without its history gives a value, not a refusal
 
-Status: open  
+Status: closed (2026-12-20: built, branch `c1220-mechanism`; record `runs/C1220_MECHANISM_RUN.md`)  
 Where: the bot's transforms (`trading-bot/strategies/registry.py`); step 4's results  
 Opened: 2026-12-18, by session C of the night (the designer's request), from the lending-rate run's 0 trades
 
@@ -30,7 +30,10 @@ Recommended: "no value" (NaN) with its count, the rule the engine already applie
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
 |---|---|---|---|---|
+| 2026-12-20 | A transform or component that lacks its history gives no value (NaN), never 0: the strategy opens nothing new on that bar (the bot holds, as during the warm-up) and the bar is counted in `metrics.json` "nan_forecast". One rule for every transform and component; the regime detector's readiness includes its vetoes' history, so the warm-up covers it | the operator ("ok"), relayed by the designer | "0 gives wrong decisions silently; no value gives no decision, visibly" | raising (a window that starts early would fail instead of warming up); keeping 0 and marking it (the wrong value stays in the result) |
 
 ## Status and next
-Open, for the operator. Before building: measure how many configs and bars read a transform short of its history
-(warm-up excluded), then the proof that the others give the same files.
+Closed: built on `c1220-mechanism` (where the rule sits: `registry.apply_transform_pipeline`, the strategy engine's
+not-ready component, `MainStrategy.generate_signals` after the strategy has been ready once, the regime detector's
+vetoes, rules and scores). Proof in `runs/C1220_MECHANISM_RUN.md`: the same files for v8's 15 strategies and 10
+sampled plans; the one config whose result was made on silent zeros (night6 031-02.b1.b2.b2) changes.

@@ -136,19 +136,22 @@ def test_past_mean_at_or_below_1e_10_returns_zero():
     assert _op([1e-9, -1e-9, 1e-9, -1e-9, 5.0], P4) == 20.0          # 5e9 -> cap
 
 
-def test_fewer_than_min_periods_past_values_returns_zero():
+def test_fewer_than_min_periods_past_values_returns_no_value():
+    # topic 77 (the operator, 2026-12-20): short of its history, no value (NaN), never 0
     p = {"window": 10, "min_periods": 5}
     cur = 2.0
     for n_past in range(0, 5):
-        assert _op([1.0, -2.0, 3.0, -1.0][:n_past] + [cur], p) == 0.0, n_past
+        v = _op([1.0, -2.0, 3.0, -1.0][:n_past] + [cur], p)
+        assert v != v, n_past
     # exactly min_periods past values: a real, non-zero value
     got = _op([1.0, -2.0, 3.0, -1.0, 2.0] + [cur], p)
     assert got == pytest.approx(10 * 2.0 / np.mean([1, 2, 3, 1, 2]), abs=1e-12)
     assert got != 0.0
 
 
-def test_single_value_history_returns_zero():
-    assert _op([5.0], P4) == 0.0
+def test_single_value_history_returns_no_value():
+    v = _op([5.0], P4)
+    assert v != v          # topic 77: no value, never 0
 
 
 # --- param check --------------------------------------------------------------
@@ -353,7 +356,7 @@ def test_engine_deque_holds_window_plus_one_and_forecast_is_the_op_on_the_histor
     assert checked > 50
 
 
-def test_engine_forecast_is_zero_until_min_periods_past_values_exist_then_nonzero():
+def test_engine_forecast_is_no_value_until_min_periods_past_values_exist_then_nonzero():
     eng = ConfigDrivenStrategyEngine(_engine_cfg([{"op": "standardise", "params": SP}]))
     eng._warmup = 2          # let the engine forecast as soon as the op can
     df = _bars(60, seed=5)
@@ -365,7 +368,7 @@ def test_engine_forecast_is_zero_until_min_periods_past_values_exist_then_nonzer
             continue
         forecast, _ = eng.forecast(MarketRegime.UNKNOWN)
         if len(h) <= 5:                  # min_periods past values need len(h) >= 6
-            assert forecast == 0.0, len(h)
+            assert forecast != forecast, len(h)   # topic 77: no value (NaN), never 0
         elif first_nonzero is None and forecast != 0.0:
             first_nonzero = len(h)
     assert first_nonzero == 6
@@ -446,7 +449,11 @@ def test_engine_without_standardise_matches_master_bar_for_bar():
         old.update(df.iloc[:i])
         for regime in (MarketRegime.UNKNOWN, MarketRegime.TRENDING, MarketRegime.CHOP):
             assert new.is_ready(regime) == old.is_ready(regime)
-            assert new.forecast(regime) == old.forecast(regime)
+            a, b = new.forecast(regime), old.forecast(regime)
+            if not new.is_ready(regime) and b[0] == 0.0:        # the named difference (topic 77): not ready
+                assert a[0] != a[0] and a[1] == b[1]           # is no value now, 0.0 in the old engine
+            else:
+                assert repr(a) == repr(b)                      # a no value (NaN) equals a no value
             n += 1
     assert n == 900
 

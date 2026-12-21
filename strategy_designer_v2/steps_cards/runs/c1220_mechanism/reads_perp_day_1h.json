@@ -1,0 +1,49 @@
+{
+ "regime_detector": {
+  "mode": "threshold_rules",
+  "components": [],
+  "vetoes": [],
+  "rules": [],
+  "default_regime": "unknown"
+ },
+ "strategies": {
+  "regimes": {
+   "unknown": {
+    "components": [
+     {
+      "id": "perp_share",
+      "class": "strategies.strategy_components.PerpBuyShareComponent",
+      "params": {
+       "period": 1
+      },
+      "weight": 1.0,
+      "transforms": [
+       {
+        "op": "standardise",
+        "params": {
+         "window": 240,
+         "min_periods": 48
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "trending": null,
+   "mean_reversion": null,
+   "chop": null
+  },
+  "sizing": {
+   "kind": "vol_target",
+   "window": 240,
+   "target_annual_vol": 0.382099,
+   "periods_per_year": 8760,
+   "max_allocation": 2
+  },
+  "min_holding_bars": 1
+ },
+ "aux_feeds": [
+  "perp_buy_volume",
+  "perp_sell_volume"
+ ]
+}
