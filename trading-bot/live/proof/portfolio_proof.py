@@ -262,14 +262,15 @@ def timing(run_dir):
 
 def p2(run_dir, portfolio_steps):
     """After each hour's orders, every coin's gap to its target is at most half a step, or no order could close it:
-    the order closing it would be worth less than Kraken's minimum order value at the hour's price (`mock`, which
-    applies the minimum as live does; `backtest` has none: live_preparation/02_execution.md). Returns each coin's
-    largest gap in steps among the gaps an order could close, and the gaps left by the minimum (count, largest USD)."""
+    the order closing it would be worth less than Kraken's minimum order value at the hour's price (every mode whose
+    account applies the minimum, i.e. all but `backtest`: live_preparation/02_execution.md). A gap whose hour has no
+    recorded price is not excused (its value is unknown): it counts. Returns each coin's largest gap in steps among
+    the gaps an order could close, and the gaps left by the minimum (count, largest USD)."""
     from live import kraken, portfolio as pf
     worst, held = {}, {"gaps": 0, "largest_usd": 0.0}
     for s, info in sessions(run_dir):
         c = pd.read_csv(s / "coins.csv")
-        minimum = kraken.MIN_ORDER_VALUE if info.get("mode") == "mock" else 0.0
+        minimum = 0.0 if info.get("mode") == "backtest" else kraken.MIN_ORDER_VALUE
         for coin, g in c.groupby("coin"):
             step = info["steps"][coin]
             gaps = g["gap_left"].abs() / step
