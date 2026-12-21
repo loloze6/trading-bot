@@ -1,6 +1,13 @@
 # The next portfolio version by the new rule, and its final test (2026-12-20)
 
 ## State (read first when resumed)
+**2026-12-21 03:55 UTC: the fresh-dates test ran, and it is incomplete** (section 6). Both versions ran on 86 days
+(2026-09-01 to 2026-11-25), but **their 1-hour and 4-hour strategies did not run**: the hourly and 4-hour price files
+end 2026-11-17, the test's window runs to 2026-11-26 (the daily files' last day), and the data-use rule leaves a window
+a file does not cover out. Missing: 11 of v27's 37 strategies (32 % of its weight), 5 of v24's 18 (26 %). **The
+reading below is of each version's daily strategies only; it is not the final test of either version.** A rerun is
+the operator's decision (proposal in section 6). Nothing running.
+
 **2026-12-21 02:52 UTC: the fresh-dates test runs** (the operator's go, 2026-12-21: "go for fresh dates test"). Branch
 `a1221-fresh-dates` from `origin/ccr-6624e33e-aakrpv` (`52bd5e1caa9`). Its expected outcomes and script were committed
 at `e431d550708` (2026-12-21 00:56 UTC), unchanged since (checked), before the first run (started 02:50 UTC):
@@ -152,3 +159,43 @@ that enters runs on 4-hour bars, which v8 already trades (one of its strategies 
   run without the expected outcomes file.
 - **B, liquidity on the futures venue:** `topics/79_the-final-test-when-the-coins-run-out.md` (with A), its 7 eligible
   coins; `topics/NEXT_STEPS.md` A40.
+
+## 6. The fresh-dates test (2026-12-21, the operator's go: "go for fresh dates test")
+**Warnings first:** the reading is **of each version's daily strategies only** (below: why); 86 days are about 3 months,
+so only a very large difference can read; 2026 is the whole span here (every day is in 2026).
+**Made as prepared:** the expected outcomes and the script committed at `e431d550708` (2026-12-21 00:56 UTC), unchanged
+at the run's start (checked: no difference to the branch head); the run started 02:50 UTC
+(`python3 runs/a1220_next_version/fresh_dates_test.py v27 v24 --python VENV`; log `runs/a1220_next_version/fresh_dates_log.txt`).
+Records: `orchestration/combine/final_tests/fresh_dates_2026-09-01/v27/` and `/v24/` (`frozen.json`, `days.csv`,
+`record.md`).
+**What did not run, and why (a defect of the test, found on reading its records):** the forward record takes one
+window, from the start day to the last complete day of the coins' **daily** files (2026-11-26); the coins' **hourly and
+4-hour** files end on **2026-11-17**; the data-use rule leaves out a window its file does not cover, so every 1-hour and
+4-hour strategy had "no window" on all 25 coins. **11 of v27's 37 strategies (32 % of its weight) and 5 of v24's 18
+(26 %) did not run.** Each portfolio was then the mean over the coins of its daily strategies at their weights. The
+engine's records of the run were written under `04_backtest/<run>/forward_v27` and `forward_v24`, the names the
+versions' real forward records would take: moved out of the repository (the scratchpad,
+`/tmp/claude-0/s/609300344799/scratchpad/fresh_dates_engine/`), so a later forward record starts clean.
+**The reading, daily strategies only** (86 days, 2026-09-01 to 2026-11-25; the 25 portfolio coins):
+| | v27 (new rule), 26 of 37 strategies | v24 (today's rules), 13 of 18 | holding the same coins |
+|---|---|---|---|
+| return over the 86 days | +1.2 % | +3.3 % | -12.1 % |
+| Sharpe (daily, a year) | 2.53 | 2.22 | -0.54 |
+| worst fall | 0.6 % | 2.0 % | 39.7 % |
+| by month (Sep / Oct / Nov) | +1.1 / +0.0 / +0.1 % | +3.2 / -0.3 / +0.4 % | |
+| days above the other | 45 of 86 | | |
+**Which expected outcome:** F2 (the two within 1 of Sharpe: 2.53 against 2.22), with the new version's fall the
+shallower (0.6 % against 2.0 %), as written before. Both held their value while the coins fell 12 % (and 40 % at
+worst). **What 86 days can and cannot tell:** a Sharpe over 86 days has a standard error of about 2; a difference of
+0.3 is noise; the windows of the research (4 months) do not divide these days, so no "windows won" is read (it would
+be one window). They can tell that neither version lost money while the market fell: both are close to flat with a
+small fall. **2026 apart:** these days are all 2026; on the research windows the new rule was below today's on 2026
+(-6.1 % against +2.1 %, honest, 8 months to 2026-08); on these 3 later months it is slightly below in return, above in
+Sharpe and in fall: no sign either way.
+**Proposal (for the operator: a rerun is a second reading of the same dates):** end the window on the last day
+**every** file the version reads covers (here 2026-11-17: the general rule, in `forward_record`'s last complete day, over
+the bar sizes the version's strategies use), give the test its own engine folder, and rerun both versions as built into
+new folders (`fresh_dates_2026-09-01_all_bars/`). The daily strategies' days to 2026-11-17 are then read a second time
+(they were read here); the intraday strategies' days are read for the first time. Or: complete the hourly and 4-hour
+files to 2026-11-26 first (`trading-bot/tools/extend_kraken_hourly.py`, `derive_kraken_bars.py`; Kraken's public hourly
+history reaches back 720 hours, so the days from 2026-11-17 may not all be fetchable) and rerun to 2026-11-26.
