@@ -109,6 +109,7 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T78 | [A coin without a candle in the last hour of a period](78_a-coin-without-a-candle-in-the-last-hour.md) | parked 2026-12-20 (the operator: "to note and park") |
 | T80 | [A record column added after a live session started](80_a-record-column-added-after-a-live-session.md) | **PARKED** (the operator, 2026-12-21): option A agreed (each session replayed with the code that ran it), not built. Until then, replay a stopped session by hand on the old code before an update, as on 2026-12-21 |
 | T82 | [The backtest's per-window files fill the repository](82_backtest-records-fill-the-repository.md) | step 4, "records stay small"; open (2026-12-18, the clean-up): 96 % of the tracked files; measure who reads what first |
+| T83 | [An idea's effect is real, what can we do with that?](83_what-a-real-effect-is-worth.md) | step 5, the search; parked 2026-12-22 (the operator): how to use it, and what real ideas have in common |
 | T76 | [Reading the market: what is left](76_reading-the-market-what-is-left.md) | step 5 (a relative-value idea scored on the coin's own return), the bot (another coin's own bars), step 1 (its refusal); opened 2026-12-17, night session 3 |
 | T73 | [How a variant of a held strategy can replace it](73_a-variant-replaces-its-parent.md) | combine's rule 4, the reasoning layer; open (line A37) |
 | T75 | [The why's costs path (fees and slippage)](75_the-costs-path-of-the-why.md) | the reasoning layer's why; open (line A39) |
