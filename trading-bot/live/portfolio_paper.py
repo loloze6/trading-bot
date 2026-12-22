@@ -37,7 +37,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from live import kraken, portfolio as pf, safety
+from live import candles, kraken, portfolio as pf, safety
 from live.portfolio_run import (LIVE_RUNS, RunRefused, Fed, Slot, _commit, _with_end, other_coins_rows,
                                reads_other_coins, warmup_start)
 
@@ -45,6 +45,7 @@ HOUR = datetime.timedelta(hours=1)
 KEEP = "keep_positions"                       # the run folder's mark: the next stop keeps the positions (06_live.md)
 CLOSE_RETRIES, CLOSE_WAIT = 3, 30             # a stop's closing orders sent again while open: times, seconds apart
 OFF_TARGET_SHARE, OFF_TARGET_HOURS = 0.10, 2  # broken: the positions' gap to the targets, share of the account, hours
+LATE_HOURS = 2                                # broken, joined prices: a coin without a complete candle, hours in a row
 FIRST_TRY = datetime.timedelta(seconds=3)     # Kraken publishes an hour's candle within 2 s (live/validation)
 RETRY = 5                                     # seconds before the one retry
 logger = logging.getLogger("trading_bot")
@@ -74,9 +75,10 @@ def prepare_run(portfolio_json, name, root=LIVE_RUNS):
 
 class PaperRun:
     def __init__(self, portfolio_json, name, exchange, read_account, steps, clock=kraken.utc_now,
-                 sleep=None, root=LIVE_RUNS, send=None):
+                 sleep=None, root=LIVE_RUNS, send=None, spot=None):
         """`send(coin, qty)`: None in `paper` (nothing sent); in `live`, sends a market order and returns its fill
-        (kraken.send_market_order: filled quantity, average price, fee, order id, or the refusal's reason)."""
+        (kraken.send_market_order: filled quantity, average price, fee, order id, or the refusal's reason). `spot`:
+        a client of Kraken's spot market, for a portfolio on the joined prices (live/candles.py; None: made there)."""
         import time
         self.ex, self.read_account, self.steps, self.send = exchange, read_account, steps, send
         self.mode = "live" if send is not None else "paper"
@@ -86,7 +88,10 @@ class PaperRun:
         missing = [c for c in self.p.coins if c not in steps]
         if missing:
             raise RunRefused(f"no exchange step for {missing}")
-        n = 1 + len(list(self.run_dir.glob("session_*")))
+        earlier = sorted(self.run_dir.glob("session_*"))
+        n = 1 + len(earlier)
+        self.source = candles.source(self.p, exchange, spot, Path(portfolio_json).parent, earlier)
+        self.late = {}                        # joined prices: per coin, the hours in a row its candle was not complete
         self.dir = self.run_dir / f"session_{n:02d}"
         self.marks, self.mark_time, self.scales = {}, {}, {}
         self.cycles, self.stopped, self.tripped, self.kept, self.left_open = 0, False, None, False, {}
@@ -104,7 +109,7 @@ class PaperRun:
         first_day = min(warmup_start(self.cutoffs[s.name], required[s.name], s.interval) for s in self.p.strategies)
         (self.dir / "candles").mkdir(parents=True)
         reads = {s.name: reads_other_coins(s) for s in self.p.strategies}
-        hourly = {c: self._fetch(c, pd.Timestamp(first_day), now) for c in self.p.coins}
+        hourly = {c: self._recorded(c, self.source.history(c, pd.Timestamp(first_day), now)) for c in self.p.coins}
         # every coin's candles fetched so far (from the earliest warm-up day): the source of the other coins' rows of a
         # strategy that reads them (no other fetch: the run's list is its own coins)
         self.candles = {c: _with_end(hourly[c].copy(), 3600) for c in self.p.coins}
@@ -146,7 +151,9 @@ class PaperRun:
         return new[new["timestamp"] + datetime.timedelta(seconds=interval) <= h].reset_index(drop=True)
 
     def _fetch(self, coin, since, now):
-        rows = kraken.fetch_completed_candles(self.ex, coin, 3600, since, now)
+        return self._recorded(coin, self.source.new(coin, since, now))
+
+    def _recorded(self, coin, rows):
         path = self.dir / "candles" / f"{coin}.csv"
         rows.to_csv(path, mode="a", header=not path.exists(), index=False, date_format="%Y-%m-%d %H:%M:%S")
         return rows
@@ -189,6 +196,8 @@ class PaperRun:
                         u.rows = pd.concat([u.rows, new[new["_end"] > u.rows["_end"].iloc[-1]]], ignore_index=True)
         self._extend_other_coins(h)
         self._feed(h)
+        if self.p.price_series is not None:
+            self.late = {c: 0 if self.mark_time.get(c) == h else self.late.get(c, 0) + 1 for c in self.p.coins}
         account = self.read_account()
         if h.hour == 0:
             self._set_scales(h, account["total"])
@@ -274,6 +283,10 @@ class PaperRun:
         if self.off_target_hours >= OFF_TARGET_HOURS:
             broken.append(f"positions off target for {self.off_target_hours} hours (above {OFF_TARGET_SHARE:.0%} of the "
                           "account)")
+        late = {c: n for c, n in self.late.items() if n >= LATE_HOURS}
+        if late:
+            broken.append("no complete candle (price and spot volume), hours in a row: "
+                          + ", ".join(f"{c} {n}" for c, n in sorted(late.items())))
         if self.cap_factor != 1.0 and not self.stopped:
             exposure.append(f"the cap acted (factor {self.cap_factor:.3f})")
         doc = {"hour": str(h), "broken": broken, "high_exposure": exposure}

@@ -22,7 +22,9 @@ each mode be trusted before the next one adds a real piece?**
   scaling block and `size`, from the research's helper and `--accepted-fall`; `--no-coin-scaling` for none:
   `live_preparation/03_coin_scaling.md`, `03_size.md`).
 - The mode and the run's name, at launch.
-- Prices: the research's files (`backtest`) or Kraken Futures' completed hourly candles (`mock`, `paper`, `live`).
+- Prices: the research's files (`backtest`) or Kraken Futures' completed hourly candles (`mock`, `paper`, `live`); with
+  the portfolio's field `price_series: joined`, Futures' price with Kraken spot's volume in every mode, the backtest's
+  joined series (`02_market_data.md`, "The price series").
 - The account: simulated (`backtest`, `mock`) or the real one, read with a key from the environment (`paper`, `live`).
 
 ## Output
@@ -60,6 +62,8 @@ python live/tools/portfolio_from_research.py VERSION --coins "BTC, ETH" --out po
 | `portfolio_paper.py` | modes `paper` and `live`: the real clock, the real account read; orders computed and recorded (`paper`) or sent and their fills recorded (`live`) | `02_paper_mode.md`, `03_live_mode.md` |
 | `safety.py` | the safety stop (the account's fall from its highest value), one process per run (a lock), `SIGTERM` as Ctrl+C | `03_safety_stop.md`, `03_operations.md` |
 | `kraken.py` | Kraken Futures: completed candles, the account's value and positions, each coin's step; keys from the environment only; `check`, the read-only connectivity check (`python main.py live_check --symbol BTCUSD`) | `02_market_data.md` |
+| `candles.py` | the candles a live run decides on, at its start and each hour: Kraken Futures' own, or the joined series | `02_market_data.md` |
+| `tools/warm_up_history.py` | the history a portfolio on the joined prices warms up on, in its folder | `02_market_data.md` |
 | `tools/portfolio_from_research.py` | a portfolio folder from a research version | `02_portfolio_config.md` |
 | `proof/portfolio_proof.py` | the replay proof: the backtest engine on a session's candles against its records | `02_build.md` |
 | `proof/backtest_fingerprint.py` | the backtest unchanged by shared-code changes: fixed backtests compared file by file | `02_build.md` |

@@ -18,6 +18,9 @@ live_preparation/03_safety_stop.md, 03_bot_parameters.md): `stop_fall`, the safe
 (one decision: the fall the operator accepts is the fall at which the bot stops), and `max_leverage`, the cap (3, the
 operator's, 2026-12-07). `--no-coin-scaling`: none of them, the file as before (no block, size 1 by its absence, no
 stop, no cap).
+The price series: run with the setting PRICE_SERIES=joined (data/price_series.py), it also writes `price_series`, so the
+bot decides on the series the version was tested on (live/candles.py); then `live/tools/warm_up_history.py` writes the
+history it warms up on. Without the setting: no field, Kraken Futures' own candles, the file as before.
 Why this cannot leak: the factors are volatilities and a worst fall of past research records, fixed numbers in the file.
 """
 import argparse
@@ -28,6 +31,7 @@ import sys
 from pathlib import Path
 
 BOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BOT))
 MAX_LEVERAGE = 3  # the cap: positions at most 3 x the account (topic 70; the operator, 2026-12-07)
 STEPS = BOT.parent / "strategy_designer_v2" / "steps_cards"
 
@@ -78,7 +82,9 @@ def build(version, coins, out, accepted_fall=None, coin_scaling=True, max_levera
         shutil.copyfile(cfg, dest)
         strategies.append({"config": f"strategies/{dest.name}", "bar": bar, "weight": b["weight"],
                            "research": {"key": b["key"], "plan": str(plan.relative_to(STEPS))}})
-    doc = {"research_version": version, "research_commit": version_doc.get("commit"), **sized,
+    from data import price_series
+    series = {"price_series": price_series.JOINED} if price_series.name() == price_series.JOINED else {}
+    doc = {"research_version": version, "research_commit": version_doc.get("commit"), **sized, **series,
            "coins": coins, "strategies": strategies}
     (out / "portfolio.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     return out

@@ -33,6 +33,7 @@ import pandas as pd
 BOT = Path(__file__).resolve().parents[2]
 STEPS = BOT.parent / "strategy_designer_v2" / "steps_cards"
 sys.path.insert(0, str(BOT))
+from data import price_series  # noqa: E402
 
 
 def g6(x):
@@ -418,6 +419,8 @@ def show_p3(r3):
 def main(run_dir, kind, max_daily=None, max_cum=None):
     run_dir = Path(run_dir)
     portfolio = json.loads((run_dir / "portfolio.json").read_text(encoding="utf-8"))
+    if portfolio.get("price_series"):        # the engine reads the run's own series (data/price_series.py)
+        price_series.use(portfolio["price_series"])
     p1 = {"research": p1_research, "engine": p1_engine, "replay": p1_replay, "paper": p1_replay}[kind](run_dir, portfolio)
     n_ok = sum(r["identical"] for r in p1)
     print(f"P1 decisions ({kind}): {n_ok} of {len(p1)} records identical")

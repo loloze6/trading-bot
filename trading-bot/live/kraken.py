@@ -1,4 +1,4 @@
-"""Kraken Futures for live runs: completed candles, the account's value and position.
+"""Kraken Futures for live runs: completed candles, the account's value and position; Kraken spot's hourly volume.
 
 Business: live decisions must use the same kind of candles as the backtest, and the real book is read from the
 exchange. Kraken Futures linear perpetuals only (`PF_...`, quoted and settled in USD, 1 contract = 1 coin): the book's
@@ -45,6 +45,26 @@ def make_exchange(target: str = "real", test_host: str | None = None, with_keys:
     if with_keys and keys_present():
         ex.apiKey, ex.secret = os.environ[KEY_VAR], os.environ[SECRET_VAR]
     return ex
+
+
+def make_spot():
+    """A ccxt client of Kraken's spot market, public data only, no key: the joined series' volume (live/candles.py).
+    Kraken limits a pair's public candles to about one call a second; a run asks each pair once an hour, twice at most."""
+    import ccxt
+    import truststore
+    truststore.inject_into_ssl()
+    return ccxt.kraken({"enableRateLimit": True, "rateLimit": 250, "timeout": 5000})
+
+
+def fetch_spot_volume(spot, symbol: str, since: pd.Timestamp, now: pd.Timestamp) -> pd.Series:
+    """Kraken spot's traded volume (in coins) of each hour starting at or after `since` and fully passed at `now`,
+    indexed by the hour's start, naive UTC; an hour without a trade is given with 0. Kraken gives the last 720 hours at
+    most, whatever `since` says."""
+    since_ms, now_ms = _ms(since), _ms(now)
+    rows = [r for r in spot.fetch_ohlcv(f"{symbol[:-3]}/USD", "1h", since=since_ms, limit=720)
+            if r[0] >= since_ms and r[0] + 3_600_000 <= now_ms]
+    return pd.Series([float(r[5]) for r in rows], index=pd.to_datetime([r[0] for r in rows], unit="ms"),
+                     dtype=float).sort_index()
 
 
 def ccxt_symbol(symbol: str) -> str:

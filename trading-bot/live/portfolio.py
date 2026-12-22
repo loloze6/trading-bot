@@ -9,6 +9,7 @@ each coin's money is also multiplied by that coin's scalar (its money moves a se
 correlation factor (the portfolio back to the same target); off or absent, nothing changes. The stop fall (03_safety_stop.md), when given: the account's fall
 from its highest value at which the bot closes everything and the run stops. The cap (topic 70), when `max_leverage` is
 given: the open positions' total value is kept at most max_leverage x the account's total, every coin scaled alike.
+The price series (`price_series`, topic 09), when given: the bars every mode decides on (live/candles.py).
 
 The arithmetic, three pure functions:
   scale  = multiplier(coin) x weight x (total / N) / the record's value   set once a day, at 00:00 UTC
@@ -26,6 +27,8 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+
+from data.price_series import JOINED
 
 BARS = {"1h": 3600, "4h": 14400, "1d": 86400}
 
@@ -78,6 +81,7 @@ class Portfolio:
     stop_fall: float | None = None  # the safety stop (03_safety_stop.md); None when absent: no safety stop
     coin_scaling: CoinScaling | None = None  # 03_coin_scaling.md; None when absent: today's logic
     max_leverage: float | None = None  # the cap (topic 70); None when absent: no cap
+    price_series: str | None = None  # "joined": the bars are the joined series' (live/candles.py); None when absent: Kraken Futures'
 
     @property
     def n_coins(self) -> int:
@@ -101,6 +105,8 @@ class Portfolio:
                      f"{'none' if cs.default_scalar is None else format(cs.default_scalar, 'g')})")
         if self.max_leverage is not None:
             line += f"; max leverage {self.max_leverage:g}"
+        if self.price_series is not None:
+            line += f"; {self.price_series} prices"
         return line
 
     def sizing_record(self) -> dict:
@@ -108,6 +114,8 @@ class Portfolio:
         out = {} if self.coin_scaling is None else {"coin_scaling": self.coin_scaling.record()}
         if self.max_leverage is not None:
             out["max_leverage"] = self.max_leverage
+        if self.price_series is not None:
+            out["price_series"] = self.price_series
         return out
 
 
@@ -115,7 +123,8 @@ def load(path) -> Portfolio:
     """Read portfolio.json; refuse, listing every cause, what cannot run (02_portfolio_config.md, "Refused at start"):
     a coin not named <COIN>USD or given twice, a strategy twice, a bar not 1h/4h/1d, a weight not above 0, a config
     that is missing, does not load, or needs an aux feed other than the run's other coins (not supported live); a size not a number above 0; a stop fall not a number between 0 and 1;
-    a coin_scaling block that is not valid (_coin_scaling); a max_leverage not a number above 0."""
+    a coin_scaling block that is not valid (_coin_scaling); a max_leverage not a number above 0;
+    a price_series other than "joined"."""
     from data.feed_registry import FEED_FAMILIES
     from strategies.main_strategy import AdvancedStrategy
     path = Path(path)
@@ -131,6 +140,9 @@ def load(path) -> Portfolio:
     max_leverage = doc.get("max_leverage")
     if "max_leverage" in doc and not _number_above_0(max_leverage):
         errors.append(f"max_leverage {max_leverage!r} is not a number above 0 (3 = positions at most 3 times the account)")
+    price_series = doc.get("price_series")
+    if "price_series" in doc and price_series != JOINED:
+        errors.append(f"price_series {price_series!r}: {JOINED!r}, or absent (Kraken Futures' own candles)")
     coins = doc.get("coins") or []
     coin_scaling = _coin_scaling(doc["coin_scaling"], coins, errors) if "coin_scaling" in doc else None
     if not coins:
@@ -167,7 +179,7 @@ def load(path) -> Portfolio:
         raise PortfolioError("portfolio refused:\n  " + "\n  ".join(errors))
     return Portfolio(folder=path.parent, coins=tuple(coins), strategies=tuple(strategies), size=float(size),
                      stop_fall=float(stop_fall) if "stop_fall" in doc else None, coin_scaling=coin_scaling,
-                     max_leverage=float(max_leverage) if "max_leverage" in doc else None)
+                     max_leverage=float(max_leverage) if "max_leverage" in doc else None, price_series=price_series)
 
 
 def _number_above_0(x) -> bool:

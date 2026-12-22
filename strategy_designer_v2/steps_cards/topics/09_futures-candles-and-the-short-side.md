@@ -70,6 +70,27 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 | Does the workflow read it? | Yes: one strategy through the workflow's own runner on each series, its closes equal to that series' file on 100 % of the hours |
 | Do the bot and the backtest decide the same on it? | Yes: v28's 36 strategies on 3 coins, September to December 2025: **108 of 108 records identical**, positions within half an order step, PASS |
 
+**As built (2026-12-22, the bot's part; the operator's "Go").** The mechanism: `live_preparation/02_market_data.md`, "The price series".
+| Point | Built |
+|---|---|
+| The setting | one field in the portfolio file, `"price_series": "joined"`; a file without it (v8, live today) reads Kraken Futures alone, as before |
+| Each hour | Futures' price from Kraken Futures, the hour's volume from Kraken's public spot candles (one more request per coin) |
+| Spot late or silent | the coin's hour waits, as a late Futures candle does; from 2 hours in a row the alert *broken* names the coin; the rest of the bot goes on |
+| The warm-up | the joined file's last hours, in the portfolio's folder (`history/`, about 11 MB for 24 coins and 962 days), then what the run itself recorded, then the exchange. Kraken's spot candles reach 30 days back: a run starts within 30 days of its history's end, else it is refused with the command to run |
+| Test 1's history | with the joined setting, counted on the joined file: the youngest live coin has 1,652 days (NEAR) against 1,301 (SHIB, Futures alone). For the next build; v28 was built on 1,301 |
+| Found on the way | the tool that fetches spot's hours stopped at a file already past Kraken's last quarterly archive; it now continues once the file's own last day, rebuilt from the trades, equals it |
+
+**Its proofs (2026-12-22)**
+| Question | Measured |
+|---|---|
+| Does the bot read the backtest's hours? | Yes: its live source on the real Kraken against the joined file, 19 coins, 2026-11-25 to 12-20: **11,856 hours, 0 differ** in price or volume, 0 missing. XLM, SOL, UNI, LINK, SHIB: when their files reach December |
+| Does the extra request slow it? | No: 24 coins in 14 s, with or without it |
+| Late volume, restart, crash as a line is written | tested on a simulated clock (`trading-bot/tests/test_live_candles.py`) |
+| Does v8's live path stay the same? | **running**: old code against new, file by file |
+| Do the bot and the backtest decide the same on it? | **running**: v28 on 3 coins, the last 20 days of Kraken's candles, replayed by the engine |
+| Is an hour's spot volume final 3 s after the hour? | **running** |
+| The full test suites | **running** |
+
 **It also fills the missing hourly prices** of XLM, SOL, UNI, LINK and SHIB after 2025-12-31.
 **Why it cannot leak:** each bar is the market's own at that time.
 **Proof before any merge:** spot chosen, every file of a fixed run is byte-identical; joined, the bars before the join equal spot's and after it Futures'; the bot's rehearsal and the engine decide the same on the joined series.
@@ -77,10 +98,11 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 ## Decisions
 | Date | Decision | By |
 |---|---|---|
-| 2026-12-22 | One series for the backtest and the live bot, spot then Futures, its warm-up included; first for tests 3 to 5 | the operator (the principle); the build of the shared code: waits for the go |
+| 2026-12-22 | One series for the backtest and the live bot, spot then Futures, its warm-up included; first for tests 3 to 5 | the operator (the principle) |
+| 2026-12-22 | "build the series this way, in the backtest first": built; then the bot's part on the working branch, not deployed: built | the operator ("Go", twice) |
 
 ## Status and next
-The operator's go of 2026-12-22 covers the backtest part (built, above). **Next, for the operator's go: the bot's part** (spot's volume read live, the warm-up on the joined file). **Parked idea:** Binance's volume as an information of its own (the widest market); the bot has no live source for it today (Binance's API refuses our machines; its public
+Both parts are built, on the working branch. **Not on the live bot:** it changes there only with a new version, at the operator's switch (test 5). **Parked idea:** Binance's volume as an information of its own (the widest market); the bot has no live source for it today (Binance's API refuses our machines; its public
 archive comes a day late).
 
 ## Links

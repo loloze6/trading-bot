@@ -61,9 +61,31 @@ the backtest mode's records equal the engine's (Test 2); a mock run and a paper 
 coins and replay identically; no row is given before its bar has ended. The live steps for such a portfolio:
 `strategy_designer_v2/steps_cards/runs/NIGHT_20261218_MARKET_RAW_RUN.md`, stage 7.
 
-## The source
-Kraken Futures hourly candles of the linear perpetual (`PF_<COIN>USD`): the price the bot trades. The research used
-Kraken spot: the gap is known and accepted (topic 09: on 321 days, 5 decisions differ, all at the 0.2 band's edge).
+## The price series (2026-12-22, the operator's go; topic 09, `trading-bot/live/candles.py`)
+**Which candles a run decides on is the portfolio's field `price_series`:**
+| `portfolio.json` | Price | Volume | The history it warms up on |
+|---|---|---|---|
+| no field (v8, live today) | Kraken Futures | Kraken Futures | the exchange, as before |
+| `"price_series": "joined"` | Kraken Futures | **Kraken spot** | the backtest's own joined file: spot's price before the coin's first Futures day, Futures' from it, spot's volume throughout |
+
+With the field, the live bot reads the series the version was built and tested on, in its warm-up and at each hour.
+1. **Each hour:** one more request per coin, Kraken's public spot candles (free, no key), for the hour's volume; an
+   hour nobody traded on spot has a volume of 0, as in the file.
+2. **An hour is given once its price and its volume are both there.** Spot late or not answering: the coin's hour waits,
+   as a late Futures candle does, and is decided at the next cycle that has it; from 2 hours in a row, the alert
+   *broken* names the coin. The account, the safety stop and the other coins go on.
+3. **At the start,** each source from the end of the one before: the portfolio's folder (`history/<COIN>.csv.gz`), then
+   what the run's earlier sessions recorded (`candles/<COIN>.csv`), then the exchange. Why a file: Kraken's spot candles
+   reach 30 days back only. A gap longer than that is refused, with the command to run, never filled.
+4. **The files:** `PRICE_SERIES=joined python live/tools/portfolio_from_research.py ...` writes the field;
+   `python live/tools/warm_up_history.py portfolios/<name>` writes the history (as many hours as the longest warm-up) and
+   says until when a run can start on it. On the host: nothing new to install or to type, the folder comes with `git pull`.
+
+**Why this cannot leak:** only hours that have wholly passed on both markets; the history is past hours of the
+backtest's file; nothing is rescaled or estimated.
+
+The gap without the field is known and accepted (topic 09: on 321 days, 5 decisions differ, all at the 0.2 band's edge;
+a volume of Futures is another thing than spot's).
 
 ## Parked
 - Data missing or late for a while (the backtest's gap policy applies meanwhile; `02_portfolio_config.md`, parked).

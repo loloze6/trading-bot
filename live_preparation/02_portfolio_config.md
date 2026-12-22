@@ -47,6 +47,7 @@ portfolios/<name>/
 | `strategies[].bar` | the strategy's bar size: `1h`, `4h` or `1d` (not in a strategy config: in the research it is the plan's `data-bar`, the backtest's `interval_seconds`) | the bars built for that strategy | the strategy would decide on bars it was not tested on |
 | `strategies[].weight` | the strategy's fixed part of each coin's slice (research rule 5, `02_slice.md`) | the target per coin (B.4) | no way to add the strategies into one position per coin |
 | `size`, `stop_fall`, `max_leverage`, `coin_scaling` (added in stage 3) | the size, the safety stop, the cap, coin scaling (`03_size.md`, `03_safety_stop.md`, topic 70, `03_coin_scaling.md`) | `live/portfolio.py` | size 1, no safety stop, no cap, no coin scaling |
+| `price_series` (2026-12-22) | the candles every mode decides on: `joined`, the backtest's joined series (`02_market_data.md`, "The price series") | `live/candles.py`; the `backtest` mode and the proof | Kraken Futures' own candles, as v8 live today |
 
 | Command argument | For | Without it |
 |---|---|---|
@@ -78,7 +79,8 @@ portfolios/<name>/
   refused);
 - a `bar` other than `1h`, `4h`, `1d`; a `weight` not above 0; a coin twice; a strategy twice;
 - a coin with no Kraken Futures perpetual;
-- a `size` not above 0, a `stop_fall` not between 0 and 1, a `max_leverage` not above 0, a `coin_scaling` block not valid;
+- a `size` not above 0, a `stop_fall` not between 0 and 1, a `max_leverage` not above 0, a `coin_scaling` block not valid, a `price_series` other than `joined`;
+- a coin whose joined history is missing from the folder, or ends more than 30 days before the start (`price_series`);
 - a pair whose warm-up the history does not cover, or not ready after it (B.3).
 
 ## From a research portfolio to this folder

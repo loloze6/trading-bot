@@ -7,9 +7,9 @@ Two Kraken sources, in this order, for the hours after the cache's last row:
   2. After the last published quarter: Kraken's public trades (https://api.kraken.com/0/public/Trades, no key), made
      into hourly bars the way the archive makes them (open, high, low, close of the hour's trades, the volume summed,
      the trades counted, each trade id once; an hour without a trade has no row).
-Before the trades are used for a coin, its archive's last day is rebuilt from the trades and must equal the archive
-(every hour: prices equal, volume within 1e-9, trade count equal); otherwise nothing from the trades is written for
-that coin. Rows already in the cache are never changed. Each added range is recorded in local_data/coverage.yaml
+Before the trades are used for a coin, the last day before them is rebuilt from the trades and must equal what is known of
+it (the archive's last day; for a file already past the last published quarter, the file's own last day), every hour:
+prices equal, volume within 1e-9, trade count equal; otherwise nothing from the trades is written for that coin. Rows already in the cache are never changed. Each added range is recorded in local_data/coverage.yaml
 (data/coverage.py), which a backtest checks before reading.
 
   python tools/extend_kraken_hourly.py [--until YYYY-MM-DD] [--coins BTC,ETH,...] [--dry-run]
@@ -167,8 +167,9 @@ def same(a, b):
 
 def extend(path, until, quarters, dry_run, log):
     coin = path.stem.split("_")[1][:-3]
-    last_t = int(dt.datetime.strptime(next(reversed(list(csv.reader(path.open(encoding="utf-8"))))) [0],
-                                      "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp())
+    unix = lambda s: int(dt.datetime.strptime(s, "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp())
+    have = list(csv.reader(path.open(encoding="utf-8")))[-24:]
+    last_t = unix(have[-1][0])
     end_t = int(dt.datetime.combine(until + dt.timedelta(days=1), dt.time(), UTC).timestamp())
     if last_t >= end_t - 3600:
         return f"{coin}: already up to {dt.datetime.fromtimestamp(last_t, UTC):%Y-%m-%d %H:%M}: nothing to add"
@@ -183,21 +184,23 @@ def extend(path, until, quarters, dry_run, log):
     msg = [f"{coin}: archive {len(add)} hours"]
     t_from = dt.datetime.fromtimestamp(last_t, UTC).date() + dt.timedelta(days=1) if last_arch is None else last_arch[0] + dt.timedelta(days=1)
     if t_from <= until:
-        if last_arch is None:
-            return f"{coin}: no archive quarter to check the trades against: nothing written"
+        known = "the archive"
+        if last_arch is None:            # the file is past the last published quarter: its own last day is the reference
+            known, last_arch = "the file", (t_from - dt.timedelta(days=1), {
+                unix(r[0]): (*r[1:6], r[8]) for r in have if r[0][:10] == have[-1][0][:10]})
         check_day = last_arch[0]
         c0 = int(dt.datetime.combine(check_day, dt.time(), UTC).timestamp())
         built, calls = trade_bars(coin, c0, c0 + 86400, log)
         ref = {t: b for t, b in last_arch[1].items() if c0 <= t < c0 + 86400}
         bad = [t for t in set(ref) | set(built) if t not in ref or t not in built or not same(ref[t], built[t])]
         if bad:
-            msg.append(f"trades NOT used: {len(bad)} of {len(ref)} hours of {check_day} differ from the archive "
+            msg.append(f"trades NOT used: {len(bad)} of {len(ref)} hours of {check_day} differ from {known} "
                        f"(first {dt.datetime.fromtimestamp(min(bad), UTC):%H:%M})")
         else:
             tb, more = trade_bars(coin, c0 + 86400, end_t, log); calls += more
             new = [row(t, *tb[t]) for t in sorted(tb) if t > last_t]   # never an hour the file already has
             add += new; ranges.append((t_from, until, "Kraken public trades, made into hourly bars (tools/extend_kraken_hourly.py)"))
-            msg.append(f"trades {len(new)} hours ({calls} calls; {check_day} rebuilt from trades equals the archive, {len(ref)} hours)")
+            msg.append(f"trades {len(new)} hours ({calls} calls; {check_day} rebuilt from trades equals {known}, {len(ref)} hours)")
     if add and not dry_run:
         with path.open("a", encoding="utf-8", newline="") as f:
             csv.writer(f, lineterminator="\n").writerows(add)

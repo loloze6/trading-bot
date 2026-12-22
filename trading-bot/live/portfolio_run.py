@@ -36,6 +36,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from data import price_series
 from data.data_manager import DataManager
 from live import portfolio as pf
 from live.instance import RECORD_START, Instance
@@ -363,6 +364,8 @@ def run_backtest_mode(portfolio_json, name, bars, period, windows, start_value, 
     missing = [c for c in p.coins if c not in steps]
     if missing:
         raise RunRefused(f"no exchange step for {missing}")
+    if p.price_series is not None:              # the portfolio's own series; absent: the setting PRICE_SERIES, spot by default
+        price_series.use(p.price_series)
     account = SimulatedAccount(start_value, p.coins)
     safety = SafetyStop(run_dir, p.stop_fall) if p.stop_fall else None
     summary, tripped = [], None
@@ -402,11 +405,12 @@ def _with_end(rows, fetch_interval):
     return rows
 
 
-def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=None, root=LIVE_RUNS, workers=1):
+def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=None, root=LIVE_RUNS, workers=1,
+                  spot=None):
     """Mode `mock` (02_mock_mode.md): the last `days` completed days before `now`; every coin's completed hourly
-    candles fetched once through the live function (kraken.fetch_completed_candles) from the earliest warm-up start,
+    candles fetched once through the live source (live/candles.py) from the earliest warm-up start,
     recorded in candles/<COIN>.csv, then served hour by hour on a simulated clock; a simulated account."""
-    from live import kraken
+    from live import candles as series, kraken
     from strategies.main_strategy import AdvancedStrategy
     now = pd.Timestamp(now if now is not None else kraken.utc_now())
     end = now.floor("D")
@@ -419,9 +423,9 @@ def run_mock_mode(portfolio_json, name, days, start_value, steps, exchange, now=
     (session / "candles").mkdir(parents=True)
     first_day = min(warmup_start(cutoff, AdvancedStrategy(config_path=str(s.config)).required_bars, s.interval)
                     for s in p.strategies)
-    hourly = {}
+    source, hourly = series.source(p, exchange, spot, Path(portfolio_json).parent), {}
     for c in p.coins:
-        rows = kraken.fetch_completed_candles(exchange, c, 3600, pd.Timestamp(first_day), end)
+        rows = source.history(c, pd.Timestamp(first_day), end)
         rows.to_csv(session / "candles" / f"{c}.csv", index=False, date_format="%Y-%m-%d %H:%M:%S")
         hourly[c] = rows
 

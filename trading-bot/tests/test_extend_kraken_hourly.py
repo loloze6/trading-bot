@@ -1,5 +1,5 @@
 """Checks of tools/extend_kraken_hourly.py on made-up answers (no network)."""
-import json, sys
+import datetime as dt, json, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -77,3 +77,20 @@ def test_a_file_already_extended_is_left_as_it_is(tmp_path):
     import datetime as dt
     msg = e.extend(f, dt.date(2026, 11, 17), [], False, lambda s: None)
     assert "nothing to add" in msg and f.read_text() == before
+
+
+def test_a_file_past_the_last_quarter_continues_only_if_its_own_last_day_is_rebuilt(monkeypatch, tmp_path):
+    """No archive quarter to check against: the file's own last day is the reference."""
+    import csv
+    path, d0 = tmp_path / "kraken_ZZZUSD_1h.csv", int(dt.datetime(2026, 11, 17, tzinfo=dt.timezone.utc).timestamp())
+    bar = lambda k: (str(10 + k), str(11 + k), str(9 + k), str(10 + k), "2.5", 3)
+    monkeypatch.setattr(e, "DATA", tmp_path)
+    monkeypatch.setattr(e, "trade_bars", lambda c, a, b, log: ({t: bar((t - d0) // 3600) for t in range(a, b, 3600)}, 1))
+    for wrong in (True, False):
+        with path.open("w", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(
+                [["timestamp"] + ["x"] * 11] + [e.row(d0 + 3600 * k, *bar(k + (wrong and k == 5))) for k in range(24)])
+        before = path.read_text()
+        said = e.extend(path, dt.date(2026, 11, 19), [], False, print)
+        assert path.read_text().startswith(before)
+        assert ("NOT used: 1 of 24" in said and path.read_text() == before) if wrong else path.read_text().count("\n") == 73

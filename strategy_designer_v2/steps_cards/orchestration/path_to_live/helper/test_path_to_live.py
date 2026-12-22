@@ -75,3 +75,14 @@ def test_a_version_s_unused_days_start_after_what_it_read_and_never_pass_12_mont
     monkeypatch.setattr(P.up, "PORTFOLIOS", tmp_path); (tmp_path / "v1").mkdir(); f = tmp_path / "v1" / "portfolio.json"
     f.write_text("{}"); assert P.unused_from("v1", dt.date(2026, 12, 22)) == "2026-08-31"        # built before the field existed
     f.write_text(json.dumps({"research_to": "2026-12-31"})); assert P.unused_from("v1", dt.date(2028, 2, 1)) == "2027-02-01"
+
+
+def test_on_the_joined_prices_the_history_counts_spots_days_too(tmp_path, monkeypatch):
+    (tmp_path / "joined").mkdir()
+    day = lambda k: (dt.date(2026, 5, 4) - dt.timedelta(days=k)).isoformat()
+    (tmp_path / "krakenfutures_AUSD_analytics_1d.csv").write_text("d\n" + "".join(f"{day(k)}\n" for k in range(100, 0, -1)))
+    (tmp_path / "joined" / "kraken_AUSD_1d.csv").write_text("d\n" + "".join(f"{day(k)} 00:00:00,1\n" for k in range(400, 0, -1)))
+    monkeypatch.delenv("PRICE_SERIES", raising=False)
+    assert T.history(["AUSD"], dt.date(2026, 5, 4), tmp_path) == (100, "AUSD")
+    monkeypatch.setenv("PRICE_SERIES", "joined")
+    assert T.history(["AUSD"], dt.date(2026, 5, 4), tmp_path) == (400, "AUSD")

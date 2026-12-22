@@ -1,10 +1,11 @@
 """Test 1's two checks that need no backtest (common/path_to_live.md): could the live bot trade this strategy?
 - its data: the bot's own rule (trading-bot/live/portfolio.py, `load`): it reads its coin's candles and the other coins of its list, no other feed;
 - its history: the days it loads before its first decision (2 x required_bars of its config, live_preparation/02_warm_up.md) are at most the unbroken history of
-  the youngest live coin on the market the bot reads (Kraken Futures' daily file, trading-bot/local_data/krakenfutures_<COIN>_analytics_1d.csv, dates only).
+  the youngest live coin in the price series the bot reads (dates only): with the setting PRICE_SERIES=joined, the joined daily file (spot, then Kraken
+  Futures: trading-bot/local_data/joined/kraken_<COIN>_1d.csv); without it, Kraken Futures' (krakenfutures_<COIN>_analytics_1d.csv).
 Why this cannot leak: it reads a config and dates, no price and no result.
 """
-import contextlib, csv, datetime as dt, functools, io, json, re, sys
+import contextlib, csv, datetime as dt, functools, io, json, os, re, sys
 from pathlib import Path
 
 STEPS = Path(__file__).resolve().parents[3]
@@ -18,8 +19,10 @@ def live_coins(live=LIVE):
 
 
 def first_day(coin, data=None):
-    """The first day of the coin's unbroken history on the bot's market: the day after its last hole (a missing day), else its first day."""
+    """The first day of the coin's unbroken history in the price series the bot reads: the day after its last hole (a missing day), else its first day."""
     f = Path(data or BOT / "local_data") / f"krakenfutures_{coin}_analytics_1d.csv"
+    if os.environ.get("PRICE_SERIES") == "joined":
+        f = f.parent / "joined" / f"kraken_{coin}_1d.csv"
     with open(f) as h:
         next(h); days = [dt.date.fromisoformat(r[0][:10]) for r in csv.reader(h) if r and r[0][:1].isdigit()]
     return max([b for a, b in zip(days, days[1:]) if (b - a).days > 1], default=days[0])

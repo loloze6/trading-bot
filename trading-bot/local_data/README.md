@@ -274,7 +274,11 @@ days of the longest, else Binance spot `<COIN>USDT`; every file named `kraken_<C
 | `joined/kraken_<SYMBOL>_<1h, 4h, 1d>.csv` (about 480 MB, **not in git**: computed from the files here) | One series: spot's price until the day before the coin's first full day of unbroken history on Kraken Futures, Futures' price from it; spot's volume and trade count throughout | `tools/join_kraken_prices.py`: run it once on a new machine (about 40 s), and after a tool above added days |
 
 A run reads spot unless its setting says `joined` (`data/price_series.py`): the environment variable `PRICE_SERIES`,
-written in a backtest protocol's field `price_series`. The bot's own data is unchanged.
+written in a backtest protocol's field `price_series`. The live bot reads the same series when its portfolio file says
+`"price_series": "joined"` (`live/candles.py`; `live_preparation/02_market_data.md`, "The price series").
+**To bring it up to date:** `python tools/extend_kraken_hourly.py` (spot's hours; a file already past Kraken's last
+quarterly archive continues once its own last day, rebuilt from the trades, equals it), `python
+tools/fetch_kraken_futures_candles.py`, `python tools/derive_kraken_bars.py`, then `python tools/join_kraken_prices.py`.
 Checked on 2026-12-22 on every bar of the files, by a second route: before the join equal to spot's rows, from it equal
 to Futures' prices with spot's volume; no spot bar lost.
 

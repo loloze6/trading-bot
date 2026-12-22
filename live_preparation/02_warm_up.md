@@ -36,6 +36,9 @@ same bar, and does the bot refuse to trade when one cannot be?**
 5. **Refuse to start** if, for any instance, the history does not cover its warm-up or it is not ready after it: the
    message lists every such instance and why; nothing is traded.
 
+**A portfolio on the joined prices** (`"price_series": "joined"`, `02_market_data.md`): the history of point 1 comes from
+the portfolio's folder first, then the run's own sessions, then the exchange; points 2 to 5 unchanged.
+
 **Why this cannot leak:** only completed candles are fetched (the bar forming at launch is not in the history: the
 warm-up of a 1h instance launched at 14:20 ends with the 13:00 bar); warm-up bars never trade.
 
