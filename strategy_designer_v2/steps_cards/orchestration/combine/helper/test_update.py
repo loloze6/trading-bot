@@ -43,6 +43,7 @@ def world(tmp_path, monkeypatch):
     # the tests below were written for the rules of v18 to v24 (brief order, rule 5): pinned to them; the set in force
     # since 2026-12-20 ("distinct_bets") has its own test
     monkeypatch.setattr(up, "IN_FORCE", "brief_order"); monkeypatch.setattr(up, "RULES", up.RULES_BRIEF_ORDER)
+    monkeypatch.setattr(up, "enter", lambda keys, rows: (list(keys), {}))     # hand-made books have no plan: test 1's live checks have their own test
     return {"root": tmp_path, "days": days, "data": data, "close": close, "reg": reg, "func": func}
 
 
@@ -435,17 +436,24 @@ def test_a_candidate_shown_to_lose_in_a_box_it_is_placed_in_is_not_admitted():
     assert cb.LOSING_T == -2.0
 
 
-def test_a_change_of_the_rules_builds_the_next_version(world, monkeypatch):
-    """Step 10 (2026-12-02): the same candidates under other rules give a new version; each version records its rules."""
+def test_a_change_of_the_rules_that_gives_the_same_portfolio_builds_nothing(world, monkeypatch):
+    """The same candidates under other rules: a version only when the strategies held or their weights differ (common/path_to_live.md, 2026-12-22); what was
+    looked at is kept, so the next call does not build again."""
     add_book(world, 1)
     first, _ = up.update(world["data"])
     p = json.loads((world["func"] / "portfolios" / first / "portfolio.json").read_text())
     assert p["rules"] == up.RULES
     assert up.update(world["data"])[0] is None                                  # nothing changed: nothing written
     monkeypatch.setattr(up, "RULES", {**up.RULES, "4 unrelated": "another bar"})
-    second, _ = up.update(world["data"])
-    assert first == "v3" and second == "v4"                                    # after v2b
-    assert json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["rules"]["4 unrelated"] == "another bar"
+    second, said = up.update(world["data"])
+    assert first == "v3" and second is None and "the same strategies and weights as v3" in said           # v3: after v2b
+    seen = json.loads((world["func"] / "portfolios" / up.UNCHANGED).read_text())
+    assert seen["same_as"] == "v3" and seen["rules"]["4 unrelated"] == "another bar"
+    assert "no new version" in up.update(world["data"])[1]                      # looked at once
+    add_book(world, 2)                                                          # a portfolio that differs is built, with the rules in force
+    third, _ = up.update(world["data"])
+    assert third == "v4"
+    assert json.loads((world["func"] / "portfolios" / third / "portfolio.json").read_text())["rules"]["4 unrelated"] == "another bar"
 
 
 def test_a_version_without_rules_was_built_by_the_rules_before(world):
@@ -504,7 +512,7 @@ def test_ready_reads_the_unrounded_sharpes(world, monkeypatch):
 
 def test_a_changed_record_builds_the_next_version_and_a_rerun_with_the_same_content_does_not(world):
     """Step 10 (2026-12-05, the operator's go): the same candidates and rules, but a candidate's common record changed
-    (its daily chart file, or step 5's answer on it): a new version, which says why. A rerun writing the same days and
+    (its daily chart file, or step 5's answer on it): the portfolio is built again, and is a new version, which says why, when what it holds differs. A rerun writing the same days and
     the same answer (a new gzip file, a new time in the result) builds nothing."""
     a, b = add_book(world, 1), add_book(world, 2)
     first, _ = up.update(world["data"])
@@ -521,26 +529,34 @@ def test_a_changed_record_builds_the_next_version_and_a_rerun_with_the_same_cont
     rows = pd.read_csv(f)
     rows.loc[rows.index[-1], "value"] *= 1.01                          # one day's value changed
     rows.to_csv(f, index=False)
-    second, _ = up.update(world["data"])
-    assert second == "v4"
-    why = json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"]
-    assert why == [f"the records of 1 candidates: {a}"]
-    res.write_text(json.dumps({"step5": {"status": "inconclusive"}}))  # step 5's answer changed
+    second, said = up.update(world["data"])
+    assert second is None and said.startswith(f"the records of 1 candidates: {a} changed; the same strategies")
+    res.write_text(json.dumps({"step5": {"status": "inconclusive"}}))  # step 5's answer changed: the strategy leaves
     third, _ = up.update(world["data"])
-    assert third == "v5"
+    assert third == "v4"
+    p = json.loads((world["func"] / "portfolios" / third / "portfolio.json").read_text())
+    assert p["built_because"] == [f"the records of 1 candidates: {a}"] and [x["key"] for x in p["books"]] == [b]
 
 
 def test_a_version_without_record_sha256_counts_as_changed(world):
-    """A version built before 2026-12-05 kept no sha256 of its records: the next update builds a version, once."""
+    """A version built before 2026-12-05 kept no sha256 of its records: the next update builds the portfolio again, once."""
     k = add_book(world, 1)
     first, _ = up.update(world["data"])
     f = world["func"] / "portfolios" / first / "portfolio.json"
     p = json.loads(f.read_text()); del p["records_sha256"]; f.write_text(json.dumps(p))
-    second, _ = up.update(world["data"])
-    assert second == "v4"
-    assert json.loads((world["func"] / "portfolios" / second / "portfolio.json").read_text())["built_because"] == \
-        ["the records (the last version kept none)"]
-    assert up.update(world["data"])[0] is None
+    second, said = up.update(world["data"])
+    assert second is None and said.startswith("the records (the last version kept none) changed; the same strategies")
+    assert "no new version" in up.update(world["data"])[1]
+
+
+def test_a_strategy_the_live_bot_could_not_trade_does_not_enter(world, monkeypatch):
+    """common/path_to_live.md, test 1: refused before the build, named with its reason in the version."""
+    a, b = add_book(world, 1), add_book(world, 2)
+    monkeypatch.setattr(up, "enter", lambda keys, rows: ([k for k in keys if k != a], {a: "needs 1880 days of history, X has 1300"}))
+    name, _ = up.update(world["data"])
+    p = json.loads((world["func"] / "portfolios" / name / "portfolio.json").read_text())
+    assert p["candidates"] == [b] and [x["key"] for x in p["books"]] == [b]
+    assert f"not tradable live (needs 1880 days of history, X has 1300): {a}" in p["left_out"]
 
 
 def test_a_version_writes_its_sizing_factors(world):

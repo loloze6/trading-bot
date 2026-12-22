@@ -79,12 +79,14 @@ an infrastructure (LINK), a meme (DOGE) and an applications coin (BAT), still no
 | Use | Years |
 |---|---|
 | Research, explore half (the analysts, step 8) | 2016-01-01 to 2021-12-31 |
-| Research, check half (step 5's direction) | 2022-01-01 to the end of the last complete window |
+| Research, check half (step 5's direction) | 2022-01-01 to the end of the last window the research may read (2026-08-31; below) |
 | Research backtest, steps 5 and 6 | both halves, cut in 4-month windows |
 | Portfolio and final | the same 32 windows (`04_backtest/windows/research_2016.json`), each coin from its first window after its 91st day: one kind of record for steps 9, 11 and 12 (decided 2026-11-26 during the build) |
 
-**Refreshed:** the data is extended to the last complete day at the start of every batch (or run alone); a window
-that has ended joins the check half at the next run. The explore half never grows.
+**The latest 12 months are kept aside** (the operator, 2026-12-22; `path_to_live.md`): no research and no build reads them, they serve a version's final test only.
+The research's windows stop at 2026-08-31 (w32). A window joins the check half when 12 months have passed since its end (`coins.research_may_read`): the first,
+September to December 2026, on 2028-01-01. The price files are still extended (the final test and the bot read them). The explore half never grows. (Before: a
+window that had ended joined at the next run.)
 
 ## 3. Data quality
 | Case | Rule | Why |

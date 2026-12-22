@@ -19,6 +19,8 @@ version `v<n+1>` is written: `boxes.csv`, `portfolio.json`, `measures.json`, its
 written. Prints one line: what it did.
 `--measure-again`: a version already built, its strategies and weights as stored, measured by the current measures;
 writes `measured_again.json` beside its untouched `measures.json` and its INDEX line.
+Since 2026-12-22 (common/path_to_live.md, the operator): a candidate the live bot could not trade does not enter (`enter`), and a list, rules or records that changed
+but give the same strategies and weights as the last version build nothing (`portfolios/unchanged.json` keeps what was looked at).
 Holding (step 11's bar) is read from the coins' daily data files on the portfolio's coin-days (the card, "Holding is
 one number"). Why this cannot leak: the closes are read after the fact, for a comparison; no decision uses them.
 Why this cannot leak: it reads finished records after the fact; each day's regime uses closes up to that day; no
@@ -34,6 +36,8 @@ sys.path.insert(0, str(HERE))
 import boxes as bx  # noqa: E402
 import sizing as sz  # noqa: E402
 import combine as cb  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1] / "path_to_live" / "helper"))
+from tradable import tradable  # noqa: E402  (test 1's two checks: could the live bot trade it, common/path_to_live.md)
 
 COMMON = "common"                                   # the common record's folder under 04_backtest/<run>/
 PORTFOLIOS = cb.FUNC / "portfolios"
@@ -68,6 +72,8 @@ PARTS = {"brief_order": cb.PARTS_TODAY, "distinct_bets": {"admit": "paying_or_ca
 IN_FORCE = "distinct_bets"     # the operator, 2026-12-20 ("yes" to adopting it; runs/A1220_NEXT_VERSION_RUN.md)
 RULES = RULE_SETS[IN_FORCE]    # the rules in force, as written in each version (read at the call: a test may change them)
 OWN_NAME = re.compile(r"^v\d")                    # the names of the set in force's versions
+RESEARCH_WINDOWS = HERE.parents[2] / "04_backtest" / "windows" / "research_2016.json"     # its last day: where a version's unused days start
+UNCHANGED = "unchanged.json"                        # portfolios/: the last look that gave the same version again
 FALL = 0.20                                         # the worst fall the operator accepts (2026-11-27); informative
 AT_FALL = "at_worst_fall_20pct"
 
@@ -97,6 +103,11 @@ def candidates(books, parts=None):
     the rules in force, IN_FORCE: a tool building a new portfolio reads them, never a rule of its own; 2026-12-21)."""
     wide = (parts or PARTS[IN_FORCE]).get("admit") == "paying_or_calmar_only"
     return sorted(r["key"] for r in books if (r.get("kind") == "paying" or (wide and cb.calmar_only(r))) and has_common_record(r))
+
+
+def enter(keys, rows):
+    """(the candidates the live bot could trade, {key: why} for the others): asked before the build (the operator, 2026-12-22)."""
+    return tradable(keys, rows)
 
 
 def versions():
@@ -354,18 +365,25 @@ def select(keys, rows, data=bx.DATA, c=None, parts=None):
                           alone=alone_on(rows)))
 
 
-def build(name, keys, rows, data=bx.DATA, sha256=None, why=None, rule_set=None):
+def books_of(weights):
+    """The strategies held and their weights as a version writes them: what makes two versions the same."""
+    return {k: round(w, 4) for k, w in weights.items()}
+
+
+def build(name, keys, rows, data=bx.DATA, sha256=None, why=None, rule_set=None, selected=None, not_tradable=None):
     """Step 10's version from the candidates `keys`, then step 11's measures; writes the version's folder and line.
     `sha256`: each candidate's record_sha256; `why`: what changed since the last version; `rule_set`: a name of
-    RULE_SETS (default the set in force)."""
+    RULE_SETS (default the set in force); `selected`: `select`'s answer when already made; `not_tradable`: {key: why} of the
+    candidates the live bot could not trade, listed in the version."""
     rule_set = rule_set or IN_FORCE
     rules = RULES if rule_set == IN_FORCE else RULE_SETS[rule_set]          # the set in force: RULES, read at the call
-    c, weights, boxes, crowd, log = select(keys, rows, data, parts=PARTS[rule_set])
+    c, weights, boxes, crowd, log = selected or select(keys, rows, data, parts=PARTS[rule_set])
+    log = list(log) + [f"not tradable live ({w}): {k}" for k, w in sorted((not_tradable or {}).items())]
     out = PORTFOLIOS / name; out.mkdir(parents=True, exist_ok=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=cb.STEPS).stdout.strip()
     bx.for_file(c).to_csv(out / "boxes.csv", index=False)       # rounded for a reader; the rules read `c`
     cb.write_atomic(out / "portfolio.json", json.dumps({"version": name, "made_utc": cb.utc_now(), "commit": sha,
-        "records": "common", "candidates": list(keys), "rules": rules, **({} if rule_set == "brief_order" else {"rule_set": rule_set}),
+        "records": "common", "research_to": json.loads(RESEARCH_WINDOWS.read_text())[-1]["test"]["end"], "candidates": list(keys), "rules": rules, **({} if rule_set == "brief_order" else {"rule_set": rule_set}),
         "records_sha256": sha256 if sha256 is not None else {k: record_sha256(rows[k]) for k in keys}, "built_because": why or [],
         "books": [{"key": k, "weight": round(w, 4), "boxes": [f"{p} {s}" for p, s in boxes[k]]}
                   for k, w in sorted(weights.items(), key=lambda x: (-x[1], x[0]))],
@@ -387,12 +405,17 @@ def update(data=bx.DATA):
     measures) or (None, why)."""
     books = json.loads((cb.REG / "books.json").read_text())
     rows = {r["key"]: r for r in books}
-    keys = candidates(books, PARTS[IN_FORCE])
+    keys, out = enter(candidates(books, PARTS[IN_FORCE]), rows)
     if not keys:
-        return None, "no candidate has a common record: no version"
+        return None, "no candidate has a common record and can be traded live: no version"
     last, before, rules = last_list()
     sha256 = {k: record_sha256(rows[k]) for k in keys}
-    old = json.loads((PORTFOLIOS / last / "portfolio.json").read_text()).get("records_sha256") if last else None
+    p = json.loads((PORTFOLIOS / last / "portfolio.json").read_text()) if last else {}
+    seen = PORTFOLIOS / UNCHANGED                        # what was last looked at and gave the same version again
+    seen = json.loads(seen.read_text()) if seen.exists() else {}
+    if last and seen.get("same_as") == last:
+        before, rules, p = seen["candidates"], seen["rules"], {**p, "records_sha256": seen["records_sha256"]}
+    old = p.get("records_sha256") if last else None
     why = ([] if before == keys else ["the list of candidates"]) + ([] if rules == RULES else ["the rules"])
     if old is None:
         why.append("the records (the last version kept none)")
@@ -402,8 +425,13 @@ def update(data=bx.DATA):
             why.append(f"the records of {len(changed)} candidates: " + ", ".join(changed))
     if not why:
         return None, f"the list of candidates ({len(keys)}), the rules and the records are those of {last}: no new version"
+    selected = select(keys, rows, data, parts=PARTS[IN_FORCE])
+    if last and books_of(selected[1]) == {b["key"]: b["weight"] for b in p["books"]}:      # the build gives nothing new (path_to_live.md)
+        cb.write_atomic(PORTFOLIOS / UNCHANGED, json.dumps({"same_as": last, "looked_utc": cb.utc_now(), "because": why, "candidates": keys,
+                                                            "rules": RULES, "records_sha256": sha256}, indent=1) + "\n")
+        return None, f"{'; '.join(why)} changed; the same strategies and weights as {last}: nothing new"
     name = next_name()
-    _, m = build(name, keys, rows, data, sha256, why)
+    _, m = build(name, keys, rows, data, sha256, why, selected=selected, not_tradable=out)
     return name, m
 
 
@@ -447,8 +475,8 @@ def main():
             sys.exit("update: --rules needs --name, not starting with 'v' and a number (the set in force's versions)")
         books = json.loads((cb.REG / "books.json").read_text())
         rows = {r["key"]: r for r in books}
-        keys = candidates(books, PARTS[args.rules])
-        weights, m = build(args.name, keys, rows, rule_set=args.rules, why=[f"asked by name: the rules {args.rules!r}"])
+        keys, out = enter(candidates(books, PARTS[args.rules]), rows)
+        weights, m = build(args.name, keys, rows, rule_set=args.rules, why=[f"asked by name: the rules {args.rules!r}"], not_tradable=out)
         v = m["portfolio_coins"]["this version"]
         print(f"update: {args.name} built by the rules {args.rules!r}: {len(keys)} candidates, {len(weights)} books; "
               f"Sharpe {v['sharpe'] if v else '-'}; at a 20 % worst fall {v[AT_FALL] if v else '-'}")

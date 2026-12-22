@@ -11,7 +11,7 @@ folds'; the code reads every file there):
 | Period | Windows | Coins with data | What it is |
 |---|---|---|---|
 | `unseen_2016_2017` | 6 (2016-01 to 2017-09) | BTC, ETH, LTC; XMR, XRP, ZEC from 2017 | a bull market (BTC x32); earlier years too thin to use |
-| `unseen_2026` | 3 (2026-01 to the last finished day added, 2026-11-17) | the 66 Kraken coins with daily files on 2026-12-21 (`trading-bot/local_data/coverage.yaml`) | a falling market for most coins |
+| `unseen_2026` | 2 (2026-01 to 2026-08; until 2026-12-22 a third, to 2026-11-17: the days from 2026-09-01 are now kept aside, `path_to_live.md`) | the 66 Kraken coins with daily files on 2026-12-21 (`trading-bot/local_data/coverage.yaml`) | a falling market for most coins |
 
 - **A later period** is a new file: add the days with `trading-bot/tools/extend_kraken_daily.py`, then write the
   windows (the last one may end before its 4 months).

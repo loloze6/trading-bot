@@ -1,7 +1,7 @@
 # The path from a strategy to live: five tests, one question each
 
 (Shared definition, `../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt, model or variant sections. **Status: agreed with the operator, test
-by test, 2026-12-22; not built.** Asked by the operator: "We need a standard, clear, logical process for testing from portfolio creation to go-live". How it was
+by test, 2026-12-22; built the same day but the price series (last section).** Asked by the operator: "We need a standard, clear, logical process for testing from portfolio creation to go-live". How it was
 settled: `../runs/PATH_TO_LIVE_TEST_RUN.md` (tried on v8, v24, v27), `PATH_TO_LIVE_REVIEW_RUN.md` (another session's review), `PATH_TO_LIVE_STEPBACK_RUN.md` (the step back).)
 
 ## Business objective, one question
@@ -74,8 +74,8 @@ Each check is yes or no. All yes: **CANDIDATE**. One no: **NOT A CANDIDATE**, th
 | It pays | step 6, on the run's coins, after costs: Sharpe; Sharpe minus holding's; lowest Sharpe with one window left out; trades a day | above 0; above 0; above 0; at least 0.01 | one fails | in force |
 | Its gain is worth its falls | the same: yearly gain / worst fall (Calmar) | above 0.75; or 0.75 and under, when it is the only check of step 6 that fails | fails with another | in force |
 | It does not lose where it trades | t of its daily return in each market type (rising, choppy or falling; calm or agitated; long or short) where it holds a position on at least 10 % of its days, research coins | above -2 in every one | -2 or under in one | in force |
-| Its data exists live | each data it reads beyond its coin's prices and volume | the bot's code fetches it live today | it does not, for one | **missing** |
-| Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the unbroken history of the youngest live coin in the price series, that day (Futures alone: SHIB, 1,300 days; spot then Futures: NEAR, 1,650) | more | **missing** |
+| Its data exists live | each data it reads beyond its coin's prices and volume | the bot's code fetches it live today | it does not, for one | in force |
+| Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the unbroken history of the youngest live coin in the price series, that day (Futures alone: SHIB, 1,300 days; spot then Futures: NEAR, 1,650) | more | in force |
 **The last two checks are asked first:** they read no result and cost nothing; a strategy that fails one is not backtested.
 **Sharpe:** the average daily return divided by its daily swing, times the square root of 365. **Holding:** the same coins, equal money, the same days.
 
@@ -91,11 +91,11 @@ before it is compared with another: BETTER than a poor live version is not enoug
 | Check | **CANDIDATE** (all) | **NOT A CANDIDATE** (one is enough) | v8 | v24 | v27 | Today |
 |---|---|---|---|---|---|---|
 | Sharpe | above 0 | 0 or under | 1.99 | 1.94 | 2.51 | in force |
-| Sharpe minus holding the same coins' | above 0 | 0 or under | +0.93 | +0.88 | +1.45 | in force (step 11, "ready") |
-| Lowest Sharpe with one 4-month window left out | above 0 | 0 or under | 1.85 | 1.80 | 2.40 | shown in the final test only |
-| Yearly gain / worst fall (Calmar) | above 0.75 | 0.75 or under | 2.63 | 2.40 | 3.24 | shown in the final test only |
-| Trades a day | at least 0.01 | fewer | met | met | met | shown in the final test only |
-| The bot loads it and warms up on every live coin | all of it | one strategy refused | yes | not tried | **no** (022-04) | **missing** |
+| Sharpe minus holding the same coins' | above 0 | 0 or under | +0.93 | +0.88 | +1.45 | in force |
+| Lowest Sharpe with one 4-month window left out | above 0 | 0 or under | 1.85 | 1.80 | 2.40 | in force |
+| Yearly gain / worst fall (Calmar) | above 0.75 | 0.75 or under | 2.63 | 2.40 | 3.24 | in force |
+| Trades a day | at least 0.01 | fewer | met | met | met | in force |
+| The bot loads it and warms up on every live coin | all of it | one strategy refused | yes | not tried | **no** (022-04) | in force |
 NOT A CANDIDATE: the live version stays; back to the research. A strategy refused by the bot: stage 1 lacked a check; it is added, and the build is made again.
 It is a floor: tests 3 and 4 are the demanding ones.
 Figures: `../runs/path_to_live_test/portfolio_candidate.py` (records of 2026-12-22).
@@ -146,17 +146,15 @@ the first nightly check (100 % identical) are read: a fault is a **REPAIR** (sta
 - **Which building rule is better?** (the walk-forward judge) is asked only when the rules are to change, before stage 2.
 - **Is the live version still earning as expected?** (weekly report, the money review at about 3 months): no written rule today; open.
 
-## What is to build
-| # | What | Where |
+## What is built, what is left (2026-12-22)
+| What | Where | State |
 |---|---|---|
-| 0 | **First, before any research run:** the research's windows stop at 2026-08-31 until 12 months are kept aside | `data_use.md` ("Refreshed"), the windows file |
-| 0b | The one price series, spot then Futures, in the backtest and the bot; the traded volume of the two markets made comparable (6 of v27's 37 strategies read it) | `trading-bot/` (shared code: proof and the operator's go), topic 9 |
-| 1 | Stage 1's two missing checks, for every candidate | `../orchestration/combine/helper/update.py` (`candidates`) |
-| 2 | The build: nothing new when nothing held changed; stage 2: the five measures as a rule (today only Sharpe above holding), and the bot's loading | `update.py`, `final_test.py` (`portfolio_checks`); `trading-bot/live/` read only |
-| 3 | Stage 3's missing backtests (the hourly prices of XLM, SOL, UNI, LINK, SHIB filled first), then the comparison as one tool | `../orchestration/common_record/`; `../runs/v8_against_v27/compare.py` made a tool |
-| 4 | Stage 4's rule, its bar read in the replay without hindsight | `../orchestration/forward_record/` |
-| 5 | One record per version with its answers | the version's folder |
-| 6 | This card in place of the texts that now say something else | `combine/card.md` ("Which version trades", steps 11 and 12), `data_use.md`, `live_preparation/00_plan.md`, `06_live.md` L8 |
+| The latest 12 months kept out of the research | `data_use.md`, section 2; `coins.py` (`research_may_read`) | built |
+| Test 1: could the live bot trade it | `../orchestration/path_to_live/helper/tradable.py`, asked by `../orchestration/combine/helper/update.py` before each build | built |
+| The build: nothing new when what is held is the same | `update.py` | built |
+| Tests 2, 3 and 4, and the version's record of answers | `../orchestration/path_to_live/` | built |
+| Test 5 | `live_preparation/`; to add: the memory's limit in the rehearsal's report | the live session |
+| The one price series, spot then Futures | `trading-bot/` (shared code), [topic 9](../topics/09_futures-candles-and-the-short-side.md) | the design, for the operator's go; until then the bot reads Futures alone, and test 1 counts Futures' history |
 
 ## Done when
 The next version (v28) passes each test once, in order, with its answers written.

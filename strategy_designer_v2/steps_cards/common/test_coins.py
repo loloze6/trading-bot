@@ -40,7 +40,7 @@ def test_a_coins_first_90_days_are_not_usable():
 
 
 def test_a_hole_longer_than_a_day_leaves_the_window_out():
-    import datetime as dt
+    import datetime as dt, json
     days = [dt.date(2022, 1, 1) + dt.timedelta(days=i) for i in range(-120, 120) if i not in (10, 50, 51)]
     assert coins.longest_hole(days, "2022-01-01", "2022-04-30") == 2
     assert coins.longest_hole(days, "2022-01-01", "2022-02-15") == 1            # one missing day: ignored
@@ -62,7 +62,7 @@ YEAR2 = 790 * 86400          # a test's warm-up: the size the regime detector as
 
 
 def test_a_history_shorter_than_the_warm_up_leaves_the_window_out():
-    import datetime as dt
+    import datetime as dt, json
     days = [dt.date(2020, 1, 1) + dt.timedelta(days=i) for i in range(1500)]
     assert coins.warmup_start("2022-03-01", YEAR2) == dt.date(2020, 1, 1)         # 790 days before
     why = "the coin's history is shorter than the plan's warm-up: 790 days asked"
@@ -102,7 +102,7 @@ def test_a_run_s_data_use(monkeypatch):
 def test_the_warm_up_is_counted_in_bars_past_a_hole():
     """Topic 62: the wrapper loads the warm-up's bars, reaching back past a hole; a coin whose file holds fewer days
     before the window than those bars is left out, even when its first day is early enough in calendar days."""
-    import datetime as dt
+    import datetime as dt, json
     days = [dt.date(2020, 1, 1) + dt.timedelta(days=i) for i in range(400) if not 100 <= i < 110]
     start = dt.date(2020, 1, 1) + dt.timedelta(days=300)
     assert coins.left_out("X", start, start, days=days, warmup_seconds=290 * 86400) is None
@@ -112,7 +112,7 @@ def test_the_warm_up_is_counted_in_bars_past_a_hole():
 def test_a_plan_on_hourly_bars_needs_its_hourly_file_to_cover_the_warm_up_and_the_window(tmp_path):
     """Fix 4 (runs/COIN_CHOICE_REPLAY_RUN.md): the daily file covers the window, the hourly file holds too few hours
     before it, or stops inside it: left out, before the engine runs."""
-    import datetime as dt
+    import datetime as dt, json
     days = [dt.date(2020, 1, 1) + dt.timedelta(days=i) for i in range(900)]
     (tmp_path / "kraken_XUSD_1d.csv").write_text("timestamp,close\n" + "".join(f"{d} 00:00:00,1\n" for d in days))
     hours = [dt.datetime(2021, 1, 1) + dt.timedelta(hours=i) for i in range(24 * 400)]     # 2021-01-01 to 2022-02-04
@@ -136,3 +136,13 @@ def test_the_drawable_coins_of_the_portfolio_group_of_2026_12_18():
     wins = json.loads(coins.WINDOWS.read_text())
     counts = coins.testable_counts(475 * 86400, wins)
     assert len(counts) == 35 and sorted(set(counts) - set(coins.drawable(counts, 7))) == ["ONDO", "PEPE", "SUI", "TAO"]
+
+
+def test_the_latest_12_months_are_kept_out_of_every_research_window():
+    import datetime as dt, json
+    day = dt.date.fromisoformat
+    assert coins.research_may_read("2026-08-31", day("2026-12-22"))                  # read before the rule
+    assert not coins.research_may_read("2026-12-31", day("2027-12-31"))
+    assert coins.research_may_read("2026-12-31", day("2028-01-01"))
+    for f in coins.WINDOWS.parent.glob("*.json"):                                    # the files the research reads, today
+        assert all(coins.research_may_read(w["test"]["end"]) for w in json.loads(f.read_text())), f.name

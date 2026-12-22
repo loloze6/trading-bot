@@ -99,7 +99,18 @@ def usable(coin, start, end=None, data=DATA):
 # brief's coins, folds A to D).
 DATA_USE_VERSION = 2
 CHECK_FROM = "2022-01-01"  # data_use.md, section 2: the explore half ends before it, the check half starts on it
+KEPT_MONTHS = 12           # common/path_to_live.md: the latest 12 months are kept for a version's final test, read by no research
+LAST_READ = "2026-08-31"   # the last day the research had read when the rule was agreed (2026-12-22)
 HOLE_DAYS = 1              # data_use.md, section 3: a hole of one day is ignored; a longer one leaves the window out
+
+
+def research_may_read(end, today=None):
+    """Whether a window ending on `end` (YYYY-MM-DD) may be read by the research: already read when the 12 months were set aside, or
+    KEPT_MONTHS whole months have passed since its end (common/path_to_live.md, "The days kept aside")."""
+    today = today or dt.date.today()
+    e = dt.date.fromisoformat(str(end)) + dt.timedelta(days=1)          # the first day after the window
+    y, m = divmod(e.year * 12 + e.month - 1 + KEPT_MONTHS, 12)
+    return str(end) <= LAST_READ or today >= dt.date(y, m + 1, e.day)
 
 
 def data_use_file(run):
