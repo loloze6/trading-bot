@@ -1,0 +1,29 @@
+# Backtest of 011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d2_weekend-fall-after-decline_1d
+
+- Plan: `../../../../../../../strategy_designer_v2/steps_cards/03_test_plan/retest_monday_run/plans/011-01_weekend-rise-reverses-monday.b2_weekend-rise-reversal-more-coins.b2_weekend-fall-rebounds-monday-tuesday.b1_weekend-fall-three-day-rebound.d2_weekend-fall-after-decline_1d.md`
+- Config: `config.json` (a copy of the plan's config)
+- Data: UNI as UNIUSD; 1d bars; windows research_2016; joined prices (the common record: every coin asked, each window the coin is used in by common/data_use.md, section 3)
+- Venue: Kraken spot prices, then Kraken futures' own; funding not modelled
+- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, unchanged; warm-up loaded before each window
+
+- UNIUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
+
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w17 | 2 | 0.50397 | 34.343 |
+| w18 | 7 | -0.104466 | 5.978 |
+| w19 | 11 | 0.026922 | -3.242 |
+| w20 | 6 | -0.041307 | -8.31 |
+| w21 | 13 | -0.003066 | 4.992 |
+| w22 | 7 | -0.04489 | 11.234 |
+| w23 | 7 | -0.025267 | 0.869 |
+| w24 | 7 | -0.07228 | -0.173 |
+| w25 | 11 | 0.03721 | -1.74 |
+| w26 | 9 | -0.004691 | 16.252 |
+| w27 | 6 | 0.022671 | 46.429 |
+| w28 | 14 | 0.034521 | -0.427 |
+| w29 | 4 | 0.115775 | 5.92 |
+| w30 | 6 | -0.098522 | -8.936 |
+| w31 | 18 | 0.133488 | 11.338 |
+| w32 | 2 | -0.042582 | -9.181 |
+
