@@ -12,7 +12,10 @@ stage 3's backtests), so an independent review is asked of the next designer ses
 | **4. Final test** | +0.64 % over 110 days; its worst 10 % starts at -0.2 %: would be CONFIRMED | not reached | read on the 25 research coins |
 | **5. Go-live** | not run. The next designer session's first measures: the file loads; about 1.4 GB of memory estimated | - | - |
 
-## Stage 4's rule, calibrated (`path_to_live_test/stage4_calibration.py`; 2016 to 2026-08-31, 25 coins)
+**Corrected by the review (`PATH_TO_LIVE_REVIEW_RUN.md`):** the "10 %" below is true by construction; measured without hindsight, that rule
+rejects a sound version 1 time in 5. The card now reads its bar in the replay without hindsight. The youngest live coin is SHIB (1,300 days), not INJ.
+
+## Stage 4's rule, first calibration (2016 to 2026-08-31, 25 coins)
 How often each rule would have rejected these versions in their own past, over 110 days:
 | Rule | v8 | v27 |
 |---|---|---|
@@ -33,4 +36,4 @@ Half the edge gone: about 1 in 4 at 110 days.
   passed it because the coins fell. To be replaced by this card if adopted.
 - The missing backtests are 200, not about 140. They come after the build, for the strategies held only, not before.
 
-The scripts are kept as run (they read a scratch folder holding the versions' live files made by `portfolio_from_research.py`).
+Rerun: stage 1, `path_to_live_test/stage1_entry.py`; stages 3 and 4, the review's `path_to_live_review/measure.py`.

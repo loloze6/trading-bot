@@ -1,6 +1,6 @@
 import sys,json,io,re,contextlib,collections,os
 from pathlib import Path
-C=Path.cwd(); T=Path("/home/user/trading-bot/trading-bot")
+C=Path(__file__).resolve().parents[2]; T=C.parents[1]/"trading-bot"  # stage 1 of common/path_to_live.md on every candidate; run with VENV_PYTHON
 for p in(T,C/"orchestration/combine/helper",C/"common",C/"orchestration/common_record/helper",C/"04_backtest/helper"): sys.path.insert(0,str(p))
 import update as u, combine as cb, common_record as cr
 rows={r["key"]:r for r in json.load(open(cb.REG/"books.json"))}
