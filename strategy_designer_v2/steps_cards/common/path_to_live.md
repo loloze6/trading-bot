@@ -82,6 +82,11 @@ Each check is yes or no. All yes: **CANDIDATE**. One no: **NOT A CANDIDATE**, th
 | It does not lose where it trades | t of its daily return in each market type (rising, choppy or falling; calm or agitated; long or short) where it holds a position on at least 10 % of its days, research coins | above -2 in every one | -2 or under in one | in force |
 | Its data exists live | each data it reads beyond its coin's prices and volume | the bot's code fetches it live today | it does not, for one | **missing** |
 | Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the unbroken history on Kraken Futures of the youngest live coin, that day (SHIB: 1,300 on 2026-12-21) | more | **missing** |
+**The last two checks are asked first:** they read no result and cost nothing; a strategy that fails one is not backtested.
+**How a strategy can be real and paying, and still lack history live:** the research reads the coins' long price history (Kraken's spot market: BTC since 2013), the
+bot warms up on the market it trades, Kraken Futures, which is younger. Example: 022-04 needs 1,880 days (its formulas read 940, the bot loads twice that);
+it was confirmed (t 2.01) on 17 of the 25 research coins, 46 of its 147 windows on BTC and LTC alone; 8 coins were too young to test it.
+
 **Sharpe:** the average daily return divided by its daily swing, times the square root of 365. **Holding:** the same coins, equal money, the same days.
 
 ## The build (an action, no test)
