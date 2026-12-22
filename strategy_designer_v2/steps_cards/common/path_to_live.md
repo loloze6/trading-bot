@@ -1,10 +1,12 @@
-# The path from a strategy to live: five stages, one question each
+# The path from a strategy to live: five tests, one question each
 
 (Shared definition, `../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt, model or variant sections. **Status:
-proposal, second draft 2026-12-22, for the operator; nothing built, nothing in force.** Asked by the operator: "We need a
+proposal, third draft 2026-12-22, for the operator; nothing built, nothing in force.** Asked by the operator: "We need a
 standard, clear, logical process for testing from portfolio creation to go-live"; each stage with "a clear business question",
 "clear decision output" and its metrics; then "the testing process (dates sample, coin used, fixed/dynamic?)". Tested on v27, v24
-and v8: `../runs/PATH_TO_LIVE_TEST_RUN.md`; reviewed by another session: `../runs/PATH_TO_LIVE_REVIEW_RUN.md` (its eight points are in this draft).)
+and v8: `../runs/PATH_TO_LIVE_TEST_RUN.md`; reviewed by another session: `../runs/PATH_TO_LIVE_REVIEW_RUN.md` (its eight points are in this draft).
+Third draft, the operator: "You have a test allowing to identify if a strategy can be a candidate and a test allowing to know if the new portfolio is a
+candidate": the build is an action, not a test; the portfolio's own test was missing.)
 
 ## Business objective, one question
 **How does a strategy the research found reach real money, each question asked once, at the moment its answer can still
@@ -28,26 +30,27 @@ The operator sets it. It is an input, not a test: which coins, how much money, w
 change of the coins or the accepted fall starts the path again.
 
 ## The path
-| Stage | The business question | What is judged | The possible answers |
+| | The business question | What is judged | The possible answers |
 |---|---|---|---|
-| **1. Entry** | Is this strategy worth money, and could our bot trade it? | one strategy | **ENTERS** / **STAYS OUT** |
-| **2. Build** | Which of them do we hold, and how much of each? | all that entered | **NEW VERSION** / **NO NEW VERSION** |
+| **1. Strategy candidate** | Is this strategy worth money, and could our bot trade it? | one strategy | **CANDIDATE** / **NOT A CANDIDATE** |
+| *Build (an action)* | *the standard rules make a portfolio from all the candidates* | - | *a new version, or nothing new* |
+| **2. Portfolio candidate** | Is this new portfolio, as a whole, worth money, and can our bot run it? | the new version alone | **CANDIDATE** / **NOT A CANDIDATE** |
 | **3. Choice** | Would it have earned more than what we trade now, for the same risk? | the new version against the live one | **BETTER** / **KEEP LIVE** |
 | **4. Final test** | On days nobody used, does it still behave as its past says? | the new version alone | **CONFIRMED** / **REJECTED** / **TOO EARLY** |
 | **5. Go-live** | Does our bot, on our machine, do what the backtest says? | the bot | **READY** / **REPAIR** |
-| **The switch** | Do we change now? | - | the operator: **SWITCH** / **NOT NOW** |
+| *The switch* | *Do we change now?* | - | *the operator: SWITCH / NOT NOW* |
 
 1. **A stage judges one thing and can change only that thing.** The next stage starts only on the answer that leads to it.
 2. **After stage 4 the version is closed; stage 5 repairs the bot.** One exception, said openly: a fault of a kind never seen before can
    still appear. Then its check is added to stage 1 for every strategy and a new version starts again; no test is added at the end. To
-   make it rare, the bot loads the version right after the build (stage 2), before anyone compares results.
+   make it rare, the bot loads the version in stage 2, before anyone compares it with the live one.
 
 ## The test data of each stage
 | Stage | Dates | Do the dates move? | Coins | Do the coins move? |
 |---|---|---|---|---|
 | 1, real and pays | the research years, in 4-month windows; "real" must also hold from 2022 alone | **grow** by one window when it has ended and a new run starts | the run's **12 coins, drawn at random**, one per category; then "real" and "does not lose" on the **25 research coins** | drawn again for each run, fixed inside it; the 25: fixed until their list is changed |
 | 1, tradable | none (a config and dates) | - | the live coins | fixed by the live setting |
-| 2 | the research years; then the bot loads the version on today's candles | as stage 1 | the 25 research coins; the loading on the live coins | fixed |
+| Build, and 2 | the research years; for 2, the bot also loads the version on today's candles | as stage 1 | the 25 research coins; the loading on the live coins | fixed |
 | 3 | the research years, each coin from its first usable window; the same days for both versions | as stage 1 | the **live coins**, the same for both versions | fixed by the live setting |
 | 4 | the version's **unused days** | the start is **fixed** for a version, the end **moves every day** | the **25 research coins**: the past it is compared with was measured there | fixed |
 | 5, backtest check | four past windows (2024-09 to 2025-12) | fixed | the live coins with hourly prices | fixed |
@@ -55,9 +58,9 @@ change of the coins or the accepted fall starts the path again.
 **When a new window ends (the next on 2026-12-31),** new research may read it. A version built before keeps its own unused days; a version
 built with research that read that window has unused days only from the day after it, so it is TOO EARLY for 60 days.
 
-## Stage 1. Entry
-Each check is yes or no. All yes: **ENTERS**. One no: **STAYS OUT**, the check named; asked again when its cause changes.
-| Check | Metric | ENTERS when | STAYS OUT when | Today |
+## Stage 1. Strategy candidate
+Each check is yes or no. All yes: **CANDIDATE**. One no: **NOT A CANDIDATE**, the check named; asked again when its cause changes.
+| Check | Metric | CANDIDATE when | NOT A CANDIDATE when | Today |
 |---|---|---|---|---|
 | It is real | step 5: the plan's own test (typically t of the effect), on the run's 12 coins and again on the 25 | confirmed (typically t at least 2), the same direction from 2022 | not confirmed on either | in force |
 | It pays | step 6, on the run's 12 coins: Sharpe; Sharpe minus holding's; lowest Sharpe with one window left out; Calmar; trades a day | above 0; above 0; above 0; above 0.75 (the only one it may fail); at least 0.01 | any other fails | in force |
@@ -65,15 +68,26 @@ Each check is yes or no. All yes: **ENTERS**. One no: **STAYS OUT**, the check n
 | Its data exists live | the data it reads beyond its coin's prices | the bot fetches each one | one is not fetched | **missing** |
 | Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the **unbroken** history on Kraken Futures of the youngest live coin (SHIB: 1,300 days on 2026-12-21) | more | **missing** |
 
-## Stage 2. Build
+## The build (an action, no test)
 The standard rules only (`../orchestration/combine/card.md`): two strategies moving together (correlation 0.6 or more over at least 365 shared days) are
-one bet; the largest set of different bets; the same share of risk each; the size from the accepted fall (`sizing.md`). **No return is read to choose.**
-Then the bot loads it and warms up on every live coin (measured: 24 minutes for v27 without 022-04).
-| Answer | When |
-|---|---|
-| **NEW VERSION** | the strategies held or their weights differ from the last version's, and the bot loads and warms up all of it |
-| **NO NEW VERSION** | the same strategies and weights (so were 6 of the last 10 versions) |
-A strategy the bot cannot load: stage 1 lacked a check; it is added, and the version is built again. No strategy is added or removed by hand.
+one bet; the largest set of different bets; the same share of risk each; the size from the accepted fall (`sizing.md`). No return is read to choose;
+no strategy is added or removed by hand. The same strategies and weights as the last version: nothing new, the path stops (so were 6 of the last 10 versions).
+
+## Stage 2. Portfolio candidate
+**Why a test of its own:** good strategies can make a poor whole (they lose together, or hold each other back), and a portfolio must be good in itself
+before it is compared with another: BETTER than a poor live version is not enough. The same five measures as for a strategy, by the same function
+(`06_profitability/card.md`, "On a portfolio"), on every day, after costs, 25 research coins; none may fail.
+| Check | **CANDIDATE** (all) | **NOT A CANDIDATE** (one is enough) | v8 | v24 | v27 | Today |
+|---|---|---|---|---|---|---|
+| Sharpe | above 0 | 0 or under | 1.99 | 1.94 | 2.51 | in force |
+| Sharpe minus holding the same coins' | above 0 | 0 or under | +0.93 | +0.88 | +1.45 | in force (step 11, "ready") |
+| Lowest Sharpe with one 4-month window left out | above 0 | 0 or under | 1.85 | 1.80 | 2.40 | shown in the final test only |
+| Yearly gain / worst fall (Calmar) | above 0.75 | 0.75 or under | 2.63 | 2.40 | 3.24 | shown in the final test only |
+| Trades a day | at least 0.01 | fewer | met | met | met | shown in the final test only |
+| The bot loads it and warms up on every live coin | all of it | one strategy refused | yes | not tried | **no** (022-04) | **missing** |
+NOT A CANDIDATE: the live version stays; back to the research. A strategy refused by the bot: stage 1 lacked a check; it is added, and the build is made again.
+**Its limit:** the strategies were chosen on these years, so the five measures are easily met; the bar is a floor, stages 3 and 4 are the demanding tests.
+Figures: `../runs/path_to_live_test/portfolio_candidate.py` (records of 2026-12-22).
 
 ## Stage 3. Choice
 **Before it answers:** 0 strategy-coin backtests missing for both versions; the size measured on the live coins too. A poor result on a coin removes
@@ -123,7 +137,7 @@ the first nightly check (100 % identical) are read: a fault is a **REPAIR** (sta
 | # | What | Where |
 |---|---|---|
 | 1 | Stage 1's two missing checks, for every candidate | `../orchestration/combine/helper/update.py` (`candidates`) |
-| 2 | Stage 2: no version when nothing held changed; the bot's loading | `update.py`; `trading-bot/live/` read only |
+| 2 | The build: nothing new when nothing held changed; stage 2: the five measures as a rule (today only Sharpe above holding), and the bot's loading | `update.py`, `final_test.py` (`portfolio_checks`); `trading-bot/live/` read only |
 | 3 | Stage 3's missing backtests (the hourly prices of XLM, SOL, UNI, LINK, SHIB filled first), then the comparison as one tool | `../orchestration/common_record/`; `../runs/v8_against_v27/compare.py` made a tool |
 | 4 | Stage 4's rule, its bar read in the replay without hindsight | `../orchestration/forward_record/` |
 | 5 | One record per version with its answers | the version's folder |
