@@ -89,7 +89,7 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 | Does v8's live path stay the same? | Yes: v8's 15 strategies on 8 coins on a simulated clock, orders filled, a stop and a restart, old code against new: **316 files, 0 differ** (left out: the commit's name in `session.json`) |
 | Do the bot and the backtest decide the same on it? | Yes: v28's 36 strategies on BTC, LDO and NEAR, the last 20 days of Kraken's own candles, replayed by the engine: **108 of 108 records identical**, positions within half an order step, PASS |
 | Is an hour's spot volume final 3 s after the hour? | Yes: at 13:00 UTC, the 24 coins' hour was there after 1 s and the same 5 minutes later |
-| The full test suites | **running** |
+| The full test suites | the bot's: every test passed (2,054, and the 4 that failed on the loaded machine or by a setting one new test left on, fixed, rerun). The cards': 211 near the change and 363 others passed; the night merge tool's (they copy the whole repository) after the backtests |
 
 **It also fills the missing hourly prices** of XLM, SOL, UNI, LINK and SHIB after 2025-12-31.
 **Why it cannot leak:** each bar is the market's own at that time.
