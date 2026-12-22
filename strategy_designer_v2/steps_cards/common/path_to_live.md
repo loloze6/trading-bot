@@ -1,12 +1,13 @@
 # The path from a strategy to live: five tests, one question each
 
 (Shared definition, `../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt, model or variant sections. **Status:
-proposal, third draft 2026-12-22, for the operator; nothing built, nothing in force.** Asked by the operator: "We need a
+proposal, fourth draft 2026-12-22, for the operator; nothing built, nothing in force.** Asked by the operator: "We need a
 standard, clear, logical process for testing from portfolio creation to go-live"; each stage with "a clear business question",
 "clear decision output" and its metrics; then "the testing process (dates sample, coin used, fixed/dynamic?)". Tested on v27, v24
 and v8: `../runs/PATH_TO_LIVE_TEST_RUN.md`; reviewed by another session: `../runs/PATH_TO_LIVE_REVIEW_RUN.md` (its eight points are in this draft).
 Third draft, the operator: "You have a test allowing to identify if a strategy can be a candidate and a test allowing to know if the new portfolio is a
-candidate": the build is an action, not a test; the portfolio's own test was missing.)
+candidate": the build is an action, not a test; the portfolio's own test was missing. Fourth: "Consider coins can change so make
+it dynamic. Also some answer criteria are not precised".)
 
 ## Business objective, one question
 **How does a strategy the research found reach real money, each question asked once, at the moment its answer can still
@@ -20,14 +21,27 @@ it good?", so a check of the bot reopened the choice of the portfolio.
 | **Strategy** | one idea's tested settings, a candidate of the register (`data_use.md`) |
 | **Version** | a set of strategies with their weights and size, built by the rules; frozen once built |
 | **Live version** | the version the bot trades today (v8) |
-| **The live setting** | the coins traded, the account's money, the accepted fall: today 24 coins, 538 USD, 40 % (sized for 20 %) |
+| **The live setting** | the live coins, the account's money, the accepted fall: on 2026-12-22, 24 coins, 538 USD, 40 % (sized for 20 %) |
 | **The research years** | 2016-01-01 to the end of the last 4-month window the research read (today 32 windows, to 2026-08-31) |
 | **The unused days** | a version's own: from the day after the last day read by any of its strategies' research or by its build, to yesterday (v27: from 2026-09-01) |
 | **The replay without hindsight** | the version's rule played over 2018 to 2026, each 4 months by a portfolio built only from the results before them (`../orchestration/portfolio_rule_judge/`, `honest.daily.csv.gz`) |
 
-## Before stage 1: the live setting
-The operator sets it. It is an input, not a test: which coins, how much money, which fall. **It does not change between stage 1 and stage 5**; a
-change of the coins or the accepted fall starts the path again.
+## Before stage 1: the live setting and the coin lists
+The operator sets the live setting: an input, not a test. **No number of coins is written in a rule: each test reads the lists as they are, and the version's
+record keeps the lists and dates it was tested on.** No list is ever chosen by what a coin earned.
+| List | On 2026-12-22 | Who is in it | It changes |
+|---|---|---|---|
+| **The run's coins** | 12 | drawn at random among the research coins with enough data, one per category first | at every research run |
+| **The research coins** | 25 (10 more wait for their backtests) | on Kraken against USD, at least 3 years of daily prices, at least 100,000 USD traded a day (median of 12 months) | when the universe is reviewed (`coins.md`); a new coin counts once every candidate has its backtest on it |
+| **The live coins** | 24 | tradeable on Kraken Futures; an unbroken history there of at least the longest need of the live version's strategies (962 days); own prices for that need plus a year (1,327 days); not excluded by the operator for its risk | on the operator's decision, or when Kraken stops a coin |
+
+| What happens | What is done again |
+|---|---|
+| A list changes while no version is on the path | nothing; the next version reads the new list |
+| The research coins change while a version is on the path | that version finishes on the lists of its record; the next one reads the new list |
+| A live coin is **added** | for the live version and any version on the path: the history check (1), the loading (2), the missing backtests and the size, then the comparison (3) if one is under way, and the go-live checks (5). The final test (4) stays: it reads the research coins |
+| A live coin is **removed** (stopped by Kraken, a hole in its prices, the operator) | at once: its position is closed; the size is measured again on the coins left; the go-live checks (5). A comparison under way is read again without it |
+| The accepted fall or the money changes | the size, then 3 and 5 |
 
 ## The path
 | | The business question | What is judged | The possible answers |
@@ -48,13 +62,13 @@ change of the coins or the accepted fall starts the path again.
 ## The test data of each stage
 | Stage | Dates | Do the dates move? | Coins | Do the coins move? |
 |---|---|---|---|---|
-| 1, real and pays | the research years, in 4-month windows; "real" must also hold from 2022 alone | **grow** by one window when it has ended and a new run starts | the run's **12 coins, drawn at random**, one per category; then "real" and "does not lose" on the **25 research coins** | drawn again for each run, fixed inside it; the 25: fixed until their list is changed |
-| 1, tradable | none (a config and dates) | - | the live coins | fixed by the live setting |
-| Build, and 2 | the research years; for 2, the bot also loads the version on today's candles | as stage 1 | the 25 research coins; the loading on the live coins | fixed |
-| 3 | the research years, each coin from its first usable window; the same days for both versions | as stage 1 | the **live coins**, the same for both versions | fixed by the live setting |
-| 4 | the version's **unused days** | the start is **fixed** for a version, the end **moves every day** | the **25 research coins**: the past it is compared with was measured there | fixed |
-| 5, backtest check | four past windows (2024-09 to 2025-12) | fixed | the live coins with hourly prices | fixed |
-| 5, rehearsal | from 2026-09-01 to the day before the run, on Kraken's own candles | the end moves with the day of the run | the live coins | fixed |
+| 1, real and pays | the research years, in 4-month windows; "real" must also hold from 2022 alone | **move**: one window is added when it has ended and a new run starts | the run's coins; then "real" and "does not lose" on the research coins | **move**: drawn at each run; the research list as it is |
+| 1, tradable | none (a config and dates) | - | the live coins | **move** with the live setting |
+| Build, and 2 | the research years; for 2, the bot also loads the version on today's candles | as 1 | the research coins; the loading on the live coins | **move**, as in the lists |
+| 3 | the research years, each coin from its first usable window; the same days for both versions | as 1 | the live coins, the same for both versions | **move** with the live setting |
+| 4 | the version's **unused days** | the start is fixed for a version, the end **moves every day** | the research coins of the version's record: the past it is compared with was measured there | fixed for a version |
+| 5, backtest check | the last four ended windows that hourly prices cover (today 2024-09 to 2025-12) | **move** with the windows | the live coins | **move** with the live setting |
+| 5, rehearsal | from the version's first unused day to the day before the run, on Kraken's own candles | the end **moves** with the day of the run | the live coins | **move** with the live setting |
 **When a new window ends (the next on 2026-12-31),** new research may read it. A version built before keeps its own unused days; a version
 built with research that read that window has unused days only from the day after it, so it is TOO EARLY for 60 days.
 
@@ -62,11 +76,13 @@ built with research that read that window has unused days only from the day afte
 Each check is yes or no. All yes: **CANDIDATE**. One no: **NOT A CANDIDATE**, the check named; asked again when its cause changes.
 | Check | Metric | CANDIDATE when | NOT A CANDIDATE when | Today |
 |---|---|---|---|---|
-| It is real | step 5: the plan's own test (typically t of the effect), on the run's 12 coins and again on the 25 | confirmed (typically t at least 2), the same direction from 2022 | not confirmed on either | in force |
-| It pays | step 6, on the run's 12 coins: Sharpe; Sharpe minus holding's; lowest Sharpe with one window left out; Calmar; trades a day | above 0; above 0; above 0; above 0.75 (the only one it may fail); at least 0.01 | any other fails | in force |
-| It does not lose where it trades | t of its return in each market type it trades, 25 coins | above -2 in every one | -2 or below in one | in force |
-| Its data exists live | the data it reads beyond its coin's prices | the bot fetches each one | one is not fetched | **missing** |
-| Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the **unbroken** history on Kraken Futures of the youngest live coin (SHIB: 1,300 days on 2026-12-21) | more | **missing** |
+| It is real | step 5: t, the effect's average divided by its uncertainty, on at least 30 cases; the plan's supporting check | t at least 2 on the run's coins **and** on the research coins, the check passed, and the same direction from 2022 alone | one of these missing | in force (all 290 candidates' plans ask t at least 2) |
+| It pays | step 6, on the run's coins, after costs: Sharpe; Sharpe minus holding's; lowest Sharpe with one window left out; trades a day | above 0; above 0; above 0; at least 0.01 | one fails | in force |
+| Its gain is worth its falls | the same: yearly gain / worst fall (Calmar) | above 0.75; or 0.75 and under, when it is the only check of step 6 that fails | fails with another | in force |
+| It does not lose where it trades | t of its daily return in each market type (rising, choppy or falling; calm or agitated; long or short) where it holds a position on at least 10 % of its days, research coins | above -2 in every one | -2 or under in one | in force |
+| Its data exists live | each data it reads beyond its coin's prices and volume | the bot's code fetches it live today | it does not, for one | **missing** |
+| Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the unbroken history on Kraken Futures of the youngest live coin, that day (SHIB: 1,300 on 2026-12-21) | more | **missing** |
+**Sharpe:** the average daily return divided by its daily swing, times the square root of 365. **Holding:** the same coins, equal money, the same days.
 
 ## The build (an action, no test)
 The standard rules only (`../orchestration/combine/card.md`): two strategies moving together (correlation 0.6 or more over at least 365 shared days) are
@@ -76,7 +92,7 @@ no strategy is added or removed by hand. The same strategies and weights as the 
 ## Stage 2. Portfolio candidate
 **Why a test of its own:** good strategies can make a poor whole (they lose together, or hold each other back), and a portfolio must be good in itself
 before it is compared with another: BETTER than a poor live version is not enough. The same five measures as for a strategy, by the same function
-(`06_profitability/card.md`, "On a portfolio"), on every day, after costs, 25 research coins; none may fail.
+(`06_profitability/card.md`, "On a portfolio"), on every day, after costs, on the research coins; none may fail.
 | Check | **CANDIDATE** (all) | **NOT A CANDIDATE** (one is enough) | v8 | v24 | v27 | Today |
 |---|---|---|---|---|---|---|
 | Sharpe | above 0 | 0 or under | 1.99 | 1.94 | 2.51 | in force |
@@ -91,7 +107,8 @@ Figures: `../runs/path_to_live_test/portfolio_candidate.py` (records of 2026-12-
 
 ## Stage 3. Choice
 **Before it answers:** 0 strategy-coin backtests missing for both versions; the size measured on the live coins too. A poor result on a coin removes
-nothing. Both versions as traded live: whole units, measured costs, each sized for the same accepted fall.
+nothing. Both versions as traded live: whole units, measured costs, the same coins and days, and the same risk: each one's size is the accepted fall ÷ (2 x its
+own worst fall). "Higher" is strict, on the unrounded figures.
 | Metric | **BETTER** | **KEEP LIVE** |
 |---|---|---|
 | Return a year, all research years | higher than the live version's | equal or lower |
@@ -104,7 +121,7 @@ research that read these years, the newer from more of it: the comparison flatte
 | Metric | **TOO EARLY** | **CONFIRMED** | **REJECTED** |
 |---|---|---|---|
 | Number of unused days | under 60 | 60 or more | 60 or more |
-| Return over them, against the worst 10 % of all stretches of the same length in the replay without hindsight, at the version's own daily swing | - | at or above | below |
+| Return over them, against the 10th percentile of all stretches of the same length in the replay without hindsight, at the version's own daily swing (v27, 110 days: -0.71 %) | - | at or above it | below it |
 Shown, deciding nothing: holding the coins, the live version.
 - **Why the replay and not the version's own past:** its strategies were chosen on that past, which looks too good: a bar read there rejects sound versions 1 time in 5.
 - **What it can see, measured at 110 days:** it rejects a sound version 1 time in 10, and catches one whose edge is gone about 1 time in 3 (36 %). An alarm, not a proof.
@@ -118,7 +135,7 @@ Shown, deciding nothing: holding the coins, the live version.
 | Check | Metric | **READY** | **REPAIR** | Where |
 |---|---|---|---|---|
 | The same decisions | records identical to the backtest engine's, every strategy on every coin | 100 % | one differs | P1, `live_preparation/02_backtest_mode.md`, `05_mock_paper_trading.md` |
-| The right positions | largest gap between position and target | half a unit; more only where the order would be under Kraken's minimum | more | P2 |
+| The right positions | largest gap between position and target | half a unit; more only where the order would be under Kraken's minimum (0.01 USD) | more | P2 |
 | The same money | the account's return against the backtest's on the same days | within 0.01 % a day and 0.5 point in total | outside | P3, `02_mock_mode.md` |
 | On time | from the hour to the decision; hours missing | at most 60 s; 0 | more | `04_hosting.md` |
 | The machine holds | the highest memory, the bot and the nightly check together | at most 3 GB of the host's 4 | more | proposed; measured off the host: the bot 1.46 GB for 36 strategies on 24 coins, v8's nightly check 0.92 |
