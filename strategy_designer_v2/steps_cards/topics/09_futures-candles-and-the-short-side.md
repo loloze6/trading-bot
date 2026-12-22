@@ -83,7 +83,7 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 **Its proofs (2026-12-22)**
 | Question | Measured |
 |---|---|
-| Does the bot read the backtest's hours? | Yes: its live source on the real Kraken against the joined file, 23 coins, 2026-11-25 to 12-21: **14,904 hours, 0 differ** in price or volume, 0 missing (SOL: when its file reaches December) |
+| Does the bot read the backtest's hours? | Yes: its live source on the real Kraken against the joined file, 24 coins, 2026-11-25 to 12-21: **15,552 hours, 0 differ** in price or volume, 0 missing |
 | Does the extra request slow it? | No: 24 coins in 14 s, with or without it |
 | Late volume, restart, crash as a line is written | tested on a simulated clock (`trading-bot/tests/test_live_candles.py`) |
 | Does v8's live path stay the same? | Yes: v8's 15 strategies on 8 coins on a simulated clock, orders filled, a stop and a restart, old code against new: **316 files, 0 differ** (left out: the commit's name in `session.json`) |

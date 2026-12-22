@@ -171,7 +171,8 @@ def futures(coin):
 
 @needs_data
 @pytest.mark.timeout(900)
-def test_a_paper_run_decides_on_the_backtests_joined_file_restarts_on_it_and_replays_identically(tmp_path, joined):
+def test_a_paper_run_decides_on_the_backtests_joined_file_restarts_on_it_and_replays_identically(tmp_path, joined, monkeypatch):
+    monkeypatch.setenv("PRICE_SERIES", "spot")        # the proof sets the run's series for its process: given back at the end
     from live.proof.portfolio_proof import main as proof
     make, clock, fut, spot = paper(tmp_path, joined, "2025-05-20 14:20:07", "2025-05-01")
     spot.behind = lambda t: t < pd.Timestamp("2025-05-21 03:59:00") and t > pd.Timestamp("2025-05-21 01:00:00")
