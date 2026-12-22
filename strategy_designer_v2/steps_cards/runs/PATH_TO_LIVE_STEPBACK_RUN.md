@@ -52,3 +52,9 @@ the live fills), and the positions a restart loses are invisible to it (134 of 1
 - The unused days were already read once, for v8, v24 and v27.
 - **Prices:** the research reads spot (Kraken's mostly), the bot trades futures. Kraken Futures prices start on 2022-03-23: alone, with 962 days of warm-up, they leave nothing to test before
   2024-11. The two differ by 0.002 to 0.05 % (topic 9).
+
+## What came of it (2026-12-22, with the operator)
+- **Test 1: unchanged.** A minimum certainty of the profit, tried in the replay without hindsight (222 strategies, the building rule in force, 2018 to 2026, at a 20 % fall): none
+  +54.5 % a year with 29 strategies held; t of 2, +21.6 % (21 held); t of 3, +42.5 % (11 held). Strategies chosen that way last better one by one, the portfolio loses the variety.
+- **The idea verdict does not sort what will go on paying** (163 strategies recomputed exactly on the years to 2023): rank correlation of its t with the Sharpe from 2024, 0.02; of the profit's t, 0.61.
+- **Test 3:** the lead must be larger than what luck explains, computed at each comparison. **Test 4:** once, final, on 12 months kept aside. Tests 2 and 5: unchanged. One price series, spot then Futures.

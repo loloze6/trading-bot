@@ -174,23 +174,8 @@ operator's go), written in `coins.md` and `coins.py` (`FINAL`); the final test n
 not restart by itself:** the final test starts no run and never starts the research loop (`../research_loop/`); the
 operator restarts it.
 
-## Which version trades: three questions, three tests (the operator, 2026-12-21)
-**The question:** a new version exists; does it replace the one that trades? Each test answers one question, in this
-order, and nothing after the third reopens the choice.
-| # | Question | Test | What it can do |
-|---|---|---|---|
-| 1 | Which way of building is better? | the replay of the past without hindsight (`../portfolio_rule_judge/`), all its years | decides the rule in force |
-| 2 | Is the new version better than the live one? | both as they would trade live (the live coins and account, the same accepted fall, measured costs and whole units), over all the years, the days since the last research window read with them | decides, only if 1 agrees |
-| 3 | Does it still behave normally on data nobody used? | the final test: unused coins (step 12), or the days since the last research window (`../forward_record/`'s rule) when no coin is left | **can only stop it**: it must beat holding the same coins, and stay above the worst 10 % of its own past stretches of that length |
-
-- **Never:** a choice between two versions on one short period (on 2026-12-21, 110 days were read as a choice; v8 leads v27 in 26 %
-  of all such periods though v27 is the better over ten years); returns compared at different sizes.
-- **The error is shown beside each result; it blocks nothing.** Question 2 is read on years the research saw: said each time.
-- **The live preparation** (`live_preparation/00_plan.md`) comes after and does not judge the version: it asks whether
-  the bot trades it as the backtest does, on the host. A failure there is a fault of the bot or the host to repair.
-- **The switch itself** is the operator's go.
-- **First use (v27, 2026-12-21): to be taken again.** v27 was chosen before it was asked whether each strategy can be
-  traded live on every live coin; two gaps were found after (`../../runs/V8_AGAINST_V27_RUN.md`, "Correction").
+## Which version trades
+`../../common/path_to_live.md`: the five tests from a strategy to live (agreed with the operator, 2026-12-22; not built).
 
 ## What a run adds to the portfolio (next steps A8, 2026-11-27; `helper/addition.py`)
 **The question:** did this run, or this batch (a list of runs), make the portfolio better? A run is judged by the
@@ -228,7 +213,7 @@ result beyond step 6's answer.
 | 2026-12-04 | **No admission by the Sharpe condition** ("a candidate enters only when its Sharpe on its common record exceeds its correlation with the portfolio of the others times that portfolio's Sharpe"); **nor the direction read on the recent half of the windows** | the operator (the builder's recommendation; `../../runs/NIGHT_TEST_ADMISSION_SHARPE_DIRECTION_RUN.md`, proposed by `NIGHT_LOOP_AIM_RUN.md`) | **out of sample it is worse than the rules**: read on windows 1-18, judged on windows 19-32, v8's candidates +35.7 % a year at a 20 % fall against +38.3 % (Sharpe 1.424 against 1.458), better in 5 of 14 windows (luck 91 %); v11's +35.7 % against +39.5 % (1.424 against 1.473), 3 of 14 (99 %); in sample it trades return at equal risk for Sharpe (v8: Sharpe 2.171 against 2.161, +77.4 % against +80.1 %). The recent-half direction predicts a box's help no better than every window (box level, rolling cuts: rho +0.16 against +0.12, both noise) | both options (built on branch `night-test-admission-sharpe-direction`, commit 7080e434551, measured, not brought: unused code is not kept) |
 | 2026-12-05 | **Step 10 also builds when a candidate's common record changes** (its daily chart file or step 5's answer on it); each version keeps one sha256 per candidate's record and says what changed (`built_because`) | the operator ("Go for 1", on the designer's recommendation) | a version must match the records it is built from. Seen: the stable-bars rerun (topic 62, 2026-12-04) changed 17 records, one of them losing step 5 (047-01.b1), and no version was built because the list and the rules were the same: v15's stored numbers (Sharpe 2.173) stayed those of the earlier records (2.122 measured again) | a version only when the list or the rules change (the rule until then: a stale version stands); a hash of the whole result file (its time and seconds change on any rerun: identical versions) |
 | 2026-12-06 | **Rule 2 on evidence** (topic 63): a book is not admitted when, in a box it is placed in, its return is shown negative (t ≤ -2, step 5's level), no longer when its mean is ≤ 0 | the operator ("Go for 1") | the intent of 2026-12-02 kept (a losing box costs the portfolio); "losing" claimed on evidence, as everywhere in the workflow; v16 had dropped 3 books on means within their noise (t -0.00, -0.02, -0.62). Measured, not chosen by it: 17 books, Sharpe 1.996 against 14 and 2.006 (`../../runs/topic63_rule2_evidence/`) | a band in bp (a number by hand); the sign (noise); "improves the portfolio's Sharpe" (chosen on the data it is judged on); no box condition (the intent lost) |
-| 2026-12-21 | **Which version trades: three tests, one question each** ("Which version trades" above); **v27 replaces v8 live** once its live preparation is done | the operator ("We need a fair logic on which decision should be taken by which test"; "Yes") | two versions had been compared on 110 days while ten years were available | the live preparation as a fourth test: it judges the bot, not the version |
+| 2026-12-21 | **Which version trades: three tests, one question each**; replaced on 2026-12-22 by the five tests of `../../common/path_to_live.md` | the operator ("We need a fair logic on which decision should be taken by which test"; "Yes") | two versions had been compared on 110 days while ten years were available | the live preparation as a fourth test: it judges the bot, not the version |
 
 Built 2026-12-01 (`../../runs/COMBINE_RULES_BUILD_RUN.md`); versions v1 to v6 were built by the earlier rules and are
 not rebuilt. Rule 2's two additions and step 10's rules trigger built 2026-12-02

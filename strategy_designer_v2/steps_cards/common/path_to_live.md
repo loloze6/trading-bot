@@ -1,13 +1,8 @@
 # The path from a strategy to live: five tests, one question each
 
-(Shared definition, `../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt, model or variant sections. **Status:
-proposal, fourth draft 2026-12-22, for the operator; nothing built, nothing in force.** Asked by the operator: "We need a
-standard, clear, logical process for testing from portfolio creation to go-live"; each stage with "a clear business question",
-"clear decision output" and its metrics; then "the testing process (dates sample, coin used, fixed/dynamic?)". Tested on v27, v24
-and v8: `../runs/PATH_TO_LIVE_TEST_RUN.md`; reviewed by another session: `../runs/PATH_TO_LIVE_REVIEW_RUN.md` (its eight points are in this draft).
-Third draft, the operator: "You have a test allowing to identify if a strategy can be a candidate and a test allowing to know if the new portfolio is a
-candidate": the build is an action, not a test; the portfolio's own test was missing. Fourth: "Consider coins can change so make
-it dynamic. Also some answer criteria are not precised".)
+(Shared definition, `../HOW_WE_DESIGN_A_CARD.md`; no model call, so no prompt, model or variant sections. **Status: agreed with the operator, test
+by test, 2026-12-22; not built.** Asked by the operator: "We need a standard, clear, logical process for testing from portfolio creation to go-live". How it was
+settled: `../runs/PATH_TO_LIVE_TEST_RUN.md` (tried on v8, v24, v27), `PATH_TO_LIVE_REVIEW_RUN.md` (another session's review), `PATH_TO_LIVE_STEPBACK_RUN.md` (the step back).)
 
 ## Business objective, one question
 **How does a strategy the research found reach real money, each question asked once, at the moment its answer can still
@@ -22,8 +17,10 @@ it good?", so a check of the bot reopened the choice of the portfolio.
 | **Version** | a set of strategies with their weights and size, built by the rules; frozen once built |
 | **Live version** | the version the bot trades today (v8) |
 | **The live setting** | the live coins, the account's money, the accepted fall: on 2026-12-22, 24 coins, 538 USD, 40 % (sized for 20 %) |
-| **The research years** | 2016-01-01 to the end of the last 4-month window the research read (today 32 windows, to 2026-08-31) |
-| **The unused days** | a version's own: from the day after the last day read by any of its strategies' research or by its build, to yesterday (v27: from 2026-09-01) |
+| **The research years** | 2016-01-01 to the end of the last 4-month window the research may read (today 32 windows, to 2026-08-31) |
+| **The days kept aside** | the latest 12 months, which no research and no build reads: they serve the final test only. They fill up from 2026-09-01; the research's next window opens when 12 months stay kept after it (the first: 2026-09 to 2026-12, on 2028-01-01) |
+| **The price series** | one series for the backtest and the live bot: the coin's spot price, then Kraken Futures' own price from its first day (2022-03 for the oldest); the bot warms up on it too |
+| **The unused days** | a version's own: from the day after the last day read by any of its strategies' research or by its build, to yesterday, at most the 12 months kept aside (v27: from 2026-09-01) |
 | **The replay without hindsight** | the version's rule played over 2018 to 2026, each 4 months by a portfolio built only from the results before them (`../orchestration/portfolio_rule_judge/`, `honest.daily.csv.gz`) |
 
 ## Before stage 1: the live setting and the coin lists
@@ -62,16 +59,13 @@ record keeps the lists and dates it was tested on.** No list is ever chosen by w
 ## The test data of each stage
 | Stage | Dates | Do the dates move? | Coins | Do the coins move? |
 |---|---|---|---|---|
-| 1, real and pays | the research years, in 4-month windows; "real" must also hold from 2022 alone | **move**: one window is added when it has ended and a new run starts | the run's coins; then "real" and "does not lose" on the research coins | **move**: drawn at each run; the research list as it is |
+| 1, real and pays | the research years, in 4-month windows; "real" must also hold from 2022 alone | **move**: one window is added when 12 months stay kept aside after it | the run's coins; then "real" and "does not lose" on the research coins | **move**: drawn at each run; the research list as it is |
 | 1, tradable | none (a config and dates) | - | the live coins | **move** with the live setting |
 | Build, and 2 | the research years; for 2, the bot also loads the version on today's candles | as 1 | the research coins; the loading on the live coins | **move**, as in the lists |
 | 3 | the research years, each coin from its first usable window; the same days for both versions | as 1 | the live coins, the same for both versions | **move** with the live setting |
 | 4 | the version's **unused days** | the start is fixed for a version, the end **moves every day** | the research coins of the version's record: the past it is compared with was measured there | fixed for a version |
 | 5, backtest check | the last four ended windows that hourly prices cover (today 2024-09 to 2025-12) | **move** with the windows | the live coins | **move** with the live setting |
 | 5, rehearsal | from the version's first unused day to the day before the run, on Kraken's own candles | the end **moves** with the day of the run | the live coins | **move** with the live setting |
-**When a new window ends (the next on 2026-12-31),** new research may read it. A version built before keeps its own unused days; a version
-built with research that read that window has unused days only from the day after it, so it is TOO EARLY for 60 days.
-
 ## Stage 1. Strategy candidate
 Each check is yes or no. All yes: **CANDIDATE**. One no: **NOT A CANDIDATE**, the check named; asked again when its cause changes.
 | Check | Metric | CANDIDATE when | NOT A CANDIDATE when | Today |
@@ -81,12 +75,8 @@ Each check is yes or no. All yes: **CANDIDATE**. One no: **NOT A CANDIDATE**, th
 | Its gain is worth its falls | the same: yearly gain / worst fall (Calmar) | above 0.75; or 0.75 and under, when it is the only check of step 6 that fails | fails with another | in force |
 | It does not lose where it trades | t of its daily return in each market type (rising, choppy or falling; calm or agitated; long or short) where it holds a position on at least 10 % of its days, research coins | above -2 in every one | -2 or under in one | in force |
 | Its data exists live | each data it reads beyond its coin's prices and volume | the bot's code fetches it live today | it does not, for one | **missing** |
-| Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the unbroken history on Kraken Futures of the youngest live coin, that day (SHIB: 1,300 on 2026-12-21) | more | **missing** |
+| Its history exists live | the days needed before its first decision (2 x `required_bars`) | at most the unbroken history of the youngest live coin in the price series, that day (Futures alone: SHIB, 1,300 days; spot then Futures: NEAR, 1,650) | more | **missing** |
 **The last two checks are asked first:** they read no result and cost nothing; a strategy that fails one is not backtested.
-**How a strategy can be real and paying, and still lack history live:** the research reads the coins' long price history (Kraken's spot market: BTC since 2013), the
-bot warms up on the market it trades, Kraken Futures, which is younger. Example: 022-04 needs 1,880 days (its formulas read 940, the bot loads twice that);
-it was confirmed (t 2.01) on 17 of the 25 research coins, 46 of its 147 windows on BTC and LTC alone; 8 coins were too young to test it.
-
 **Sharpe:** the average daily return divided by its daily swing, times the square root of 365. **Holding:** the same coins, equal money, the same days.
 
 ## The build (an action, no test)
@@ -107,34 +97,35 @@ before it is compared with another: BETTER than a poor live version is not enoug
 | Trades a day | at least 0.01 | fewer | met | met | met | shown in the final test only |
 | The bot loads it and warms up on every live coin | all of it | one strategy refused | yes | not tried | **no** (022-04) | **missing** |
 NOT A CANDIDATE: the live version stays; back to the research. A strategy refused by the bot: stage 1 lacked a check; it is added, and the build is made again.
-**Its limit:** the strategies were chosen on these years, so the five measures are easily met; the bar is a floor, stages 3 and 4 are the demanding tests.
+It is a floor: tests 3 and 4 are the demanding ones.
 Figures: `../runs/path_to_live_test/portfolio_candidate.py` (records of 2026-12-22).
 
 ## Stage 3. Choice
 **Before it answers:** 0 strategy-coin backtests missing for both versions; the size measured on the live coins too. A poor result on a coin removes
 nothing. Both versions as traded live: whole units, measured costs, the same coins and days, and the same risk: each one's size is the accepted fall ÷ (2 x its
 own worst fall). "Higher" is strict, on the unrounded figures.
-| Metric | **BETTER** | **KEEP LIVE** |
+| Metric | **BETTER** (both) | **KEEP LIVE** (one is enough) |
 |---|---|---|
-| Return a year, all research years | higher than the live version's | equal or lower |
-| Return a year, from 2022 | higher too | equal or lower |
-BETTER needs both. Shown, deciding nothing: worst fall, Sharpe with its error, each year, the unused days.
-**Its limits, said each time:** two versions truly equal are answered BETTER 35 % of the time (a wrong switch between equals costs little); both were built from
-research that read these years, the newer from more of it: the comparison flatters the newer.
+| **The lead**, all research years: the new version's yearly return minus the live version's | larger than **what luck explains** | equal or smaller |
+| The lead from 2022 | above 0 | 0 or under |
+**What luck explains is computed at each comparison, never a fixed number,** in % a year, from the two versions compared: the daily difference between their returns; its
+swing divided by the square root of the number of days; times 365. Two versions that behave alike need a small lead, two very different ones a large lead; more days make it smaller.
+Example, v27 against v8: lead 9.1 % a year, luck 2.8 %: larger. (Returns as logarithms, so that years add up.)
+It takes two equal versions for better 14 % of the time (33 % without the luck condition), and keeps a lead like v27's 89 % of the time.
+Shown, deciding nothing: worst fall, Sharpe, each year.
 
 ## Stage 4. Final test
 | Metric | **TOO EARLY** | **CONFIRMED** | **REJECTED** |
 |---|---|---|---|
 | Number of unused days | under 60 | 60 or more | 60 or more |
 | Return over them, against the 10th percentile of all stretches of the same length in the replay without hindsight, at the version's own daily swing (v27, 110 days: -0.71 %) | - | at or above it | below it |
+**Once, and final.** Each version takes it one time, on all the unused days it has that day (v28: about 4 months; 12 months once they are kept). CONFIRMED closes the version;
+REJECTED ends it, and it is not adjusted and tried again. A version built again for another reason than its result on these days is a new version and takes its own test.
 Shown, deciding nothing: holding the coins, the live version.
-- **Why the replay and not the version's own past:** its strategies were chosen on that past, which looks too good: a bar read there rejects sound versions 1 time in 5.
-- **What it can see, measured at 110 days:** it rejects a sound version 1 time in 10, and catches one whose edge is gone about 1 time in 3 (36 %). An alarm, not a proof.
-- **Why not "above holding the coins":** v8 and v27 were each below holding in about half of their own past 110-day stretches.
-- **Why not "above the live version":** that is stage 3's question.
-- **The same days twice:** a version rebuilt for another reason than its result on these days is read on them again, and its answer says so. A REJECTED version is
-  not adjusted and tried again. The days from 2026-09-01 are not blind for the next version: v8, v24 and v27 were compared on them on 2026-12-21.
-- **Unused coins:** none left today (topic 79).
+| Length | Catches a version that stopped working | Rejects a sound one |
+|---|---|---|
+| 110 days | 36 to 39 % | 10 % |
+| 12 months | 50 to 72 % | 10 % |
 
 ## Stage 5. Go-live
 | Check | Metric | **READY** | **REPAIR** | Where |
@@ -155,9 +146,11 @@ the first nightly check (100 % identical) are read: a fault is a **REPAIR** (sta
 - **Which building rule is better?** (the walk-forward judge) is asked only when the rules are to change, before stage 2.
 - **Is the live version still earning as expected?** (weekly report, the money review at about 3 months): no written rule today; open.
 
-## What is to build, if adopted
+## What is to build
 | # | What | Where |
 |---|---|---|
+| 0 | **First, before any research run:** the research's windows stop at 2026-08-31 until 12 months are kept aside | `data_use.md` ("Refreshed"), the windows file |
+| 0b | The one price series, spot then Futures, in the backtest and the bot; the traded volume of the two markets made comparable (6 of v27's 37 strategies read it) | `trading-bot/` (shared code: proof and the operator's go), topic 9 |
 | 1 | Stage 1's two missing checks, for every candidate | `../orchestration/combine/helper/update.py` (`candidates`) |
 | 2 | The build: nothing new when nothing held changed; stage 2: the five measures as a rule (today only Sharpe above holding), and the bot's loading | `update.py`, `final_test.py` (`portfolio_checks`); `trading-bot/live/` read only |
 | 3 | Stage 3's missing backtests (the hourly prices of XLM, SOL, UNI, LINK, SHIB filled first), then the comparison as one tool | `../orchestration/common_record/`; `../runs/v8_against_v27/compare.py` made a tool |
@@ -166,4 +159,4 @@ the first nightly check (100 % identical) are read: a fault is a **REPAIR** (sta
 | 6 | This card in place of the texts that now say something else | `combine/card.md` ("Which version trades", steps 11 and 12), `data_use.md`, `live_preparation/00_plan.md`, `06_live.md` L8 |
 
 ## Done when
-The operator adopts it; the next version passes each stage once, in order, with its answers written.
+The next version (v28) passes each test once, in order, with its answers written.
