@@ -154,7 +154,7 @@ the first nightly check (100 % identical) are read: a fault is a **REPAIR** (sta
 | The build: nothing new when what is held is the same | `update.py` | built |
 | Tests 2, 3 and 4, and the version's record of answers | `../orchestration/path_to_live/` | built |
 | Test 5 | `live_preparation/`; to add: the memory's limit in the rehearsal's report | the live session |
-| The one price series, spot then Futures | `trading-bot/` (shared code), [topic 9](../topics/09_futures-candles-and-the-short-side.md) | the design, for the operator's go; until then the bot reads Futures alone, and test 1 counts Futures' history |
+| The one price series, spot then Futures | `trading-bot/` (shared code), [topic 9](../topics/09_futures-candles-and-the-short-side.md) | the backtest part built and proven 2026-12-22 (`PRICE_SERIES=joined`: tests 3 to 5 are run with it); the bot's part waits for the operator's go: until then the bot reads Futures alone, and test 1 counts Futures' history |
 
 ## Done when
 The next version (v28) passes each test once, in order, with its answers written.

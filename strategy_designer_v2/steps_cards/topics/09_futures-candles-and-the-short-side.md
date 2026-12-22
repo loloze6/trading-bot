@@ -62,6 +62,14 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 | The setting | `PRICE_SERIES=joined` in front of a command; spot when absent. The run's record says "joined prices" on its data line; the live-coin records on the joined prices are kept apart (`live_preparation/coin_choice/records/joined/`), and tests 3 to 5 then read those only |
 | Found on the way | 19 of the 66 daily files write a day with its midnight: matched as text, their volume was read as 0 after the join. Caught by the check below, fixed, tested |
 
+**Its proofs (2026-12-22)**
+| Question | Measured |
+|---|---|
+| Does anything change for a run on spot? | No: 6 strategies x 2 coins x 3 windows on the old code and the new, **300 files, 0 differ** (left out: a run's name, its time, the code's commit) |
+| Does each bar hold what it should? | Yes: every bar of the files against both markets' files, by a second calculation: spot's rows before the join, Futures' prices and spot's volume from it, no spot bar lost |
+| Does the workflow read it? | Yes: one strategy through the workflow's own runner on each series, its closes equal to that series' file on 100 % of the hours |
+| Do the bot and the backtest decide the same on it? | Yes: v28's 36 strategies on 3 coins, September to December 2025: **108 of 108 records identical**, positions within half an order step, PASS |
+
 **It also fills the missing hourly prices** of XLM, SOL, UNI, LINK and SHIB after 2025-12-31.
 **Why it cannot leak:** each bar is the market's own at that time.
 **Proof before any merge:** spot chosen, every file of a fixed run is byte-identical; joined, the bars before the join equal spot's and after it Futures'; the bot's rehearsal and the engine decide the same on the joined series.
