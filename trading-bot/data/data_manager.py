@@ -55,6 +55,7 @@ from pathlib import Path
 from data.fetchers.ccxt_fetcher import CcxtFetcher as HistoricalDataFetcher
 from data.fetchers.base_fetcher import BaseFetcher
 from data.coverage import DataNotFetched
+from data import price_series
 
 logger = logging.getLogger("trading_bot")
 
@@ -1506,7 +1507,7 @@ class DataManager:
             candle_interval_seconds=self.fetch_interval_seconds,
             exchange=exchange,
             localStorage=True,   # read the local file; a backtest never writes it (remote is off, below)
-            data_dir = data_storage_dir
+            data_dir = price_series.folder(data_storage_dir)   # spot's files, or the joined ones (data/price_series.py)
         )
         # Operator 2026-11-18: a backtest reads the local file only, never the exchange; its days must be inside the
         # file's coverage (data/coverage.py), else DataNotFetched. Fetching is the data tools' job.

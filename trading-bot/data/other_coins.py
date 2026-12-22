@@ -41,7 +41,7 @@ from typing import Callable, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from data import coverage
+from data import coverage, price_series
 from data.data_manager import CandleBuilder, DataManager
 from data.fetchers.base_fetcher import BaseFetcher
 from data.fetchers.ccxt_fetcher import CcxtFetcher
@@ -93,11 +93,12 @@ def _first_row_day(path: Path) -> Optional[pd.Timestamp]:
 def first_day(symbol: str, exchange: str, data_dir=DATA_DIR) -> Optional[pd.Timestamp]:
     """The coin's first day of trading: the first row of its daily file; without one (a venue with hourly files only),
     the earliest first row of its 4h and 1h files; None without any file. Reads past dates only."""
-    daily = Path(data_dir) / file_name(symbol, exchange, 86400)
+    data_dir = price_series.folder(Path(data_dir))
+    daily = data_dir / file_name(symbol, exchange, 86400)
     if daily.exists():
         return _first_row_day(daily)
-    days = [_first_row_day(Path(data_dir) / file_name(symbol, exchange, b)) for b in (14400, 3600)
-            if (Path(data_dir) / file_name(symbol, exchange, b)).exists()]
+    days = [_first_row_day(data_dir / file_name(symbol, exchange, b)) for b in (14400, 3600)
+            if (data_dir / file_name(symbol, exchange, b)).exists()]
     days = [d for d in days if d is not None]
     return min(days) if days else None
 
@@ -132,6 +133,7 @@ def coin_bars(symbol: str, start, end, bar_seconds: int, exchange: str, data_dir
     the traded coin's own bars are (see the module's docstring): from the files of `file_bar_seconds` (the traded
     coin's own in the run), else of the largest file bar dividing the run's bar (data/coverage.data_bar). Days outside
     its file's coverage are left out; an empty frame when nothing is covered."""
+    data_dir = price_series.folder(data_dir)   # the traded coin's own series (data/price_series.py)
     file_bar = file_bar_seconds or coverage.data_bar(
         str(data_dir), ("" if exchange == "binance" else f"{exchange}_") + symbol, bar_seconds) or bar_seconds
     name = file_name(symbol, exchange, file_bar)

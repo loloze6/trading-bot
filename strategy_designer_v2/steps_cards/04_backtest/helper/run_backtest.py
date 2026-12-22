@@ -142,6 +142,9 @@ def protocol(python, symbol, bar, folds, windows=None, coin_list=None):
     p = json.loads(r.stdout)
     if coin_list is not None:
         p["coin_list"] = list(coin_list)
+    if coin_rules.PRICE_SERIES != "spot":      # the run's setting (common/coins.py): named, as the wrapper reads it from here
+        p["price_series"] = coin_rules.PRICE_SERIES
+        p["venue"]["label"] = p["venue"]["label"].replace("Kraken spot prices as a proxy for Kraken futures", "Kraken spot prices, then Kraken futures' own")
     return p
 
 
@@ -301,6 +304,7 @@ def main():
     if args.windows and not du:   # other dates than the plan's folds: the record names the windows file in place of the folds
         windows = json.loads(args.windows.read_text(encoding="utf-8"))
         period = f"windows {args.windows.stem}"
+    period += coin_rules.SERIES_SAID   # nothing for spot: a record says so when it read the joined prices
     out_root = args.out_root.resolve()
     out_root.mkdir(parents=True, exist_ok=True)
     index_path = out_root / "INDEX.md"

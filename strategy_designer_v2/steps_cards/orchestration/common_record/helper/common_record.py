@@ -142,7 +142,7 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
     instruments = ", ".join(coin_list)
     write_atomic(dest / "run.md", f"# Backtest of {plan_id}\n\n"
                  f"- Plan: `{os.path.relpath(plan, dest)}`\n- Config: `config.json` (a copy of the plan's config)\n"
-                 f"- Data: {instruments} as {', '.join(syms[c] for c in coin_list)}; {bar} bars; windows {WINDOWS.stem}"
+                 f"- Data: {instruments} as {', '.join(syms[c] for c in coin_list)}; {bar} bars; windows {WINDOWS.stem}{coins.SERIES_SAID}"
                  f" (the common record: every coin asked, each window the coin is used in by common/data_use.md, section 3)\n"
                  f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, "
                  f"unchanged; warm-up loaded before each window\n\n" + "\n".join(report) + "\n")

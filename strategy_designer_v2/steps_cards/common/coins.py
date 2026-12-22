@@ -3,11 +3,15 @@
 Why this cannot leak: it reads each coin's daily file only for its dates (its first day, its holes); no price enters a
 decision here, and a window is left out or kept before the engine reads any of its bars.
 """
-import bisect, csv, datetime as dt, json, math, random, subprocess, sys, tempfile
+import bisect, csv, datetime as dt, importlib.util, json, math, random, subprocess, sys, tempfile
 from pathlib import Path
 
 STEPS = Path(__file__).resolve().parents[1]
-DATA = STEPS.parents[1] / "trading-bot" / "local_data"
+_spec = importlib.util.spec_from_file_location("price_series", STEPS.parents[1] / "trading-bot" / "data" / "price_series.py")
+_series = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_series)
+PRICE_SERIES = _series.name()      # the run's price series: "spot" (default) or "joined", from the environment (that file's text)
+SERIES_SAID = "" if PRICE_SERIES == _series.SPOT else f"; {PRICE_SERIES} prices"       # how a record's data line names it
+DATA = _series.folder(STEPS.parents[1] / "trading-bot" / "local_data")
 WINDOWS = STEPS / "04_backtest" / "windows" / "research_2016.json"
 BT = STEPS.parents[1] / "trading-bot" / "backtest"   # the backtest wrapper (read only: its warm-up is asked, never changed)
 

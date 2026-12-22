@@ -53,6 +53,15 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 | Bot | the volume from Kraken's spot candles in place of Futures'; the warm-up reads the joined file up to the fetch, then the exchange: a coin's history becomes 1,650 days for the youngest (NEAR), against 1,301 (SHIB) |
 | The records | from 2022 on only (before, the series is today's): v28's strategies and v8's on the live coins, for tests 3 to 5; the other candidates when they are next read |
 
+**As built (2026-12-22, the backtest part).** Where the data is and how it is made: `trading-bot/local_data/README.md`, 3.2b.
+| Point | Built |
+|---|---|
+| The join | the first full day of the coin's **unbroken** history on Futures, the path to live's own count (FET has a hole of 116 days: its join is after it) |
+| An hour nobody traded on spot | a bar with the Futures price and a volume of 0 |
+| The end of a file | the first of the two markets' files to end: never a price without its volume |
+| The setting | `PRICE_SERIES=joined` in front of a command; spot when absent. The run's record says "joined prices" on its data line; the live-coin records on the joined prices are kept apart (`live_preparation/coin_choice/records/joined/`), and tests 3 to 5 then read those only |
+| Found on the way | 19 of the 66 daily files write a day with its midnight: matched as text, their volume was read as 0 after the join. Caught by the check below, fixed, tested |
+
 **It also fills the missing hourly prices** of XLM, SOL, UNI, LINK and SHIB after 2025-12-31.
 **Why it cannot leak:** each bar is the market's own at that time.
 **Proof before any merge:** spot chosen, every file of a fixed run is byte-identical; joined, the bars before the join equal spot's and after it Futures'; the bot's rehearsal and the engine decide the same on the joined series.
@@ -63,7 +72,7 @@ Kraken spot's throughout**, in the backtest and in the bot. No join in the volum
 | 2026-12-22 | One series for the backtest and the live bot, spot then Futures, its warm-up included; first for tests 3 to 5 | the operator (the principle); the build of the shared code: waits for the go |
 
 ## Status and next
-The build waits for the operator's go. **Parked idea:** Binance's volume as an information of its own (the widest market); the bot has no live source for it today (Binance's API refuses our machines; its public
+The operator's go of 2026-12-22 covers the backtest part (built, above). **Next, for the operator's go: the bot's part** (spot's volume read live, the warm-up on the joined file). **Parked idea:** Binance's volume as an information of its own (the widest market); the bot has no live source for it today (Binance's API refuses our machines; its public
 archive comes a day late).
 
 ## Links

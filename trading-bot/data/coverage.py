@@ -143,6 +143,20 @@ def record(data_dir, file_name: str, start, end, source: str) -> None:
     files.setdefault(file_name, []).append({"start": None if start is None else str(_day(start)),
                                             "end": str(_day(end)), "source": source,
                                             "recorded": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")})
+    _write(data_dir, files)
+
+
+def replace(data_dir, entries: dict) -> None:
+    """The coverage of files written whole by a tool (tools/join_kraken_prices.py): {file name: (start or None, end,
+    source)}, each in place of what the file had; the other files' entries stay. Written atomically."""
+    files, today = load(data_dir), dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    for name, (start, end, source) in entries.items():
+        files[name] = [{"start": None if start is None else str(_day(start)), "end": str(_day(end)),
+                        "source": source, "recorded": today}]
+    _write(data_dir, files)
+
+
+def _write(data_dir, files: dict) -> None:
     p = path_for(data_dir)
     text = ("# Which dates each local OHLCV file was fetched for: see trading-bot/data/coverage.py. Written by the "
             "data tools only.\n" + yaml.safe_dump({"files": dict(sorted(files.items()))}, sort_keys=False, width=120))

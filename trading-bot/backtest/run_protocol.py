@@ -2579,6 +2579,10 @@ def main():
         exchange = protocol.get("exchange")
     if exchange is None:
         exchange = "binance"
+    # Topic 09 (2026-12-22): the price series, from the protocol only (absent: spot). Set for this process and those it
+    # starts (data/price_series.py); named in the summary when it is not spot.
+    from data import price_series as _price_series
+    price_series = _price_series.use(protocol.get("price_series"))
     # fix/feed-dependency-safety Step 2: --drop-feeds -> protocol field -> None
     # ("drop nothing", the pre-existing default). Unlike exchange above, a
     # genuinely absent source stays None rather than coalescing to a forced
@@ -2912,6 +2916,7 @@ def main():
         # O-12: what this run modelled (only when the brief declared a venue)
         **({"venue": {**protocol["venue"], "exchange": exchange, "fee_bps": commission_bps}}
            if market_type is not None else {}),
+        **({"price_series": price_series} if price_series != _price_series.SPOT else {}),
         **({"cost_model_override": {"file": args.cost_model_override, **cost_override}}
            if cost_override is not None else {}),
         "results":                results,

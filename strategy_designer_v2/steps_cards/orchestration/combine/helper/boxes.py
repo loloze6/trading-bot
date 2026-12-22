@@ -18,12 +18,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
-DATA = STEPS.parents[1] / "trading-bot" / "local_data"
 REGISTER = STEPS / "orchestration" / "ideas_similarities_check" / "register"
 sys.path.insert(0, str(STEPS / "common"))
 import regime as R  # noqa: E402
 from regime import REGIMES  # noqa: E402
 from lib import coin_days  # noqa: E402
+from coins import DATA  # noqa: E402  (the price files of the run's series)
 
 PLACE = 0.10                           # the card's rule 1: a box holding at least 10 % of its days in a position
 DIGITS = 5                             # a box's numbers in a file (boxes.csv), rounded for a reader: display only

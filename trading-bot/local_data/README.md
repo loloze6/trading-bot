@@ -266,6 +266,18 @@ days of the longest, else Binance spot `<COIN>USDT`; every file named `kraken_<C
   XTZ, YFI): Kraken's archive to 2025-12-31, then its quarterly archives to 2026-11-26; 14 files, 56 MB
   (`strategy_designer_v2/steps_cards/runs/night_20261218/coins_rules/hourly_7.py`); their daily files unchanged.
 
+### 3.2b Kraken Futures' prices and the joined series (2026-12-22; topic 09 of the cards)
+
+| Files | What they hold | Written by |
+|---|---|---|
+| `krakenfutures_<SYMBOL>_price_1h.csv` (66 coins, 127 MB, in git) | The hourly candles of the perpetual the bot trades (`PF_<COIN>USD`), from its first day (2022-03-23 for the oldest); an hour without a trade is a flat candle with a volume of 0. No hour is missing on 65 coins; FET has a hole of 116 days | `tools/fetch_kraken_futures_candles.py` (public, no key; append-only; every finished day until yesterday) |
+| `joined/kraken_<SYMBOL>_<1h, 4h, 1d>.csv` (about 480 MB, **not in git**: computed from the files here) | One series: spot's price until the day before the coin's first full day of unbroken history on Kraken Futures, Futures' price from it; spot's volume and trade count throughout | `tools/join_kraken_prices.py`: run it once on a new machine (about 40 s), and after a tool above added days |
+
+A run reads spot unless its setting says `joined` (`data/price_series.py`): the environment variable `PRICE_SERIES`,
+written in a backtest protocol's field `price_series`. The bot's own data is unchanged.
+Checked on 2026-12-22 on every bar of the files, by a second route: before the join equal to spot's rows, from it equal
+to Futures' prices with spot's volume; no spot bar lost.
+
 ### 3.3 Funding rates — `FundingRateFetcher` (**Binance convention**)
 
 `AVAXUSDT_funding_8h.csv`, `BTCUSDT_funding_8h.csv`, `ETHUSDT_funding_8h.csv`,

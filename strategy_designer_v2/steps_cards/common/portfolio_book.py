@@ -25,7 +25,7 @@ for _p in (REPO / "live_preparation/coin_choice/helper", COMMON, STEPS / "orches
         sys.path.insert(0, str(_p))
 
 LIVE = REPO / "trading-bot/portfolios/v8_24coins/portfolio.json"
-DATA = REPO / "trading-bot/local_data"
+from coins import DATA  # noqa: E402  (the price files of the run's series, common/coins.py)
 DAILY = STEPS / "runs/stage5_mock/expected_range.daily.csv.gz"   # the live file's daily return, the reference
 SPLIT = pd.Timestamp("2022-01-01")                                # the check half's first day (`data_use.md`)
 ACCEPTED = 0.40                                                   # the accepted fall (`leverage.md`)

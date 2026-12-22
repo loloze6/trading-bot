@@ -22,6 +22,7 @@ import os
 
 import pandas as pd
 
+from data import price_series
 from data.fetchers.base_fetcher import BaseFetcher
 
 _UNITS = ((86400, "d"), (3600, "h"), (60, "m"))
@@ -46,6 +47,7 @@ class TradeCountFetcher(BaseFetcher):
         super().__init__(start_date=start_date, end_date=end_date, symbols=symbols,
                          interval_seconds=bar_seconds or 0, localStorage=localStorage, data_dir=data_dir)
         self.exchange_id = exchange
+        self.data_dir = price_series.folder(self.data_dir)   # the price path's own files (data/price_series.py)
         self.bar_seconds = None if bar_seconds is None else int(bar_seconds)
 
     def _key(self, symbol: str) -> str:

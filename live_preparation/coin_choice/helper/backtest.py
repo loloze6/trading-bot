@@ -29,13 +29,15 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 STEPS = REPO / "strategy_designer_v2" / "steps_cards"
-DATA = REPO / "trading-bot" / "local_data"
-RECORDS = HERE.parent / "records"
 for p in ("orchestration/combine/helper", "orchestration/common_record/helper", "common"):
     sys.path.insert(0, str(STEPS / p))
 import combine as cb  # noqa: E402
 import sizing as sz  # noqa: E402
 import coins as coin_rules  # noqa: E402
+
+DATA = coin_rules.DATA                                     # the price files of the run's series (common/coins.py)
+JOINED = coin_rules.PRICE_SERIES != "spot"
+RECORDS = HERE.parent / "records" / (coin_rules.PRICE_SERIES if JOINED else "")   # joined prices: records of their own
 
 ENGINE = json.loads((REPO / "trading-bot/config/cost_model.json").read_text())["kraken"]["futures"]
 FINAL_TESTS = STEPS / "orchestration" / "combine" / "final_tests"   # one record per final test made (group, coins)
@@ -94,12 +96,18 @@ def version_books(version):
 
 
 def record_sources(row):
-    """[(record folder, its coins)] for one book: common, final test, this tool's records."""
+    """[(record folder, its coins)] for one book: common, final test, this tool's records. On the joined prices: this
+    tool's records only (the others were made on spot's)."""
+    if JOINED:
+        return own_records(row)
     out = [(STEPS / "04_backtest" / row["run"] / "common/backtests" / row["id"], set(coin_rules.common_record_coins()))]
     out += [(STEPS / "04_backtest" / row["run"] / g / "backtests" / row["id"], cs) for g, cs in final_groups()]
-    for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/")) if (RECORDS / row["run"] / row["id"]).exists() else []:
-        out.append((d, {p.name[:-3] for p in d.iterdir() if p.is_dir() and p.name.endswith("USD")}))
-    return out
+    return out + own_records(row)
+
+
+def own_records(row):
+    return [(d, {p.name[:-3] for p in d.iterdir() if p.is_dir() and p.name.endswith("USD")})
+            for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/"))]
 
 
 def has_record(row, coin):
