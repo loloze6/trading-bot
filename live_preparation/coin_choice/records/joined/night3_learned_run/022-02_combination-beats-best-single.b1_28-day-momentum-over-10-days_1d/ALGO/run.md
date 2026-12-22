@@ -1,0 +1,32 @@
+# Backtest of 022-02_combination-beats-best-single.b1_28-day-momentum-over-10-days_1d
+
+- Plan: `../../../../../../../strategy_designer_v2/steps_cards/03_test_plan/night3_learned_run/plans/022-02_combination-beats-best-single.b1_28-day-momentum-over-10-days_1d.md`
+- Config: `config.json` (a copy of the plan's config)
+- Data: ALGO as ALGOUSD; 1d bars; windows research_2016; joined prices (the common record: every coin asked, each window the coin is used in by common/data_use.md, section 3)
+- Venue: Kraken spot prices, then Kraken futures' own; funding not modelled
+- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, unchanged; warm-up loaded before each window
+
+- ALGOUSD: 19 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
+
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w14 | 37 | -0.005285 | 41.449 |
+| w15 | 39 | -0.111713 | -17.609 |
+| w16 | 35 | 0.018374 | 66.71 |
+| w17 | 33 | -0.101536 | 9.152 |
+| w18 | 31 | 0.052042 | 34.414 |
+| w19 | 31 | -0.055934 | 1.245 |
+| w20 | 33 | -0.047707 | 23.673 |
+| w21 | 43 | -0.0929 | -41.69 |
+| w22 | 41 | -0.01731 | -20.049 |
+| w23 | 40 | -0.086703 | 15.569 |
+| w24 | 56 | 0.021094 | -0.502 |
+| w25 | 31 | 0.088115 | 22.081 |
+| w26 | 35 | -0.161997 | -23.75 |
+| w27 | 32 | 0.134954 | 70.002 |
+| w28 | 31 | -0.056546 | 0.677 |
+| w29 | 37 | 0.004558 | -31.656 |
+| w30 | 49 | -0.106467 | 19.92 |
+| w31 | 51 | -0.023171 | -34.235 |
+| w32 | 43 | -0.094232 | -28.04 |
+
