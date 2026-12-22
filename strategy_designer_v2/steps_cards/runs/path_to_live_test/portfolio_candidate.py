@@ -6,13 +6,15 @@ import pandas as pd
 C = Path(__file__).resolve().parents[2]
 for p in ("orchestration/combine/helper", "common"):
     sys.path.insert(0, str(C / p))
-import combine as cb, update as up  # noqa: E402,E401
+import combine as cb  # noqa: E402
+import update as up  # noqa: E402
 rows = {r["key"]: r for r in json.loads((cb.REG / "books.json").read_text())}
 W = json.loads((C / "04_backtest/windows/research_2016.json").read_text())
 for v in sys.argv[1:]:
     w = {b["key"]: b["weight"] for b in json.loads((up.PORTFOLIOS / v / "portfolio.json").read_text())["books"]}
     d = cb.portfolio(w, rows, up.COMMON)[0]
     h = up.holding(w, rows) if "holding" in dir(up) else None
+    h = up.holding(w, rows)
     h = h[0] if isinstance(h, tuple) else h
     same = d.index.intersection(h.dropna().index); d, h = d[same], h[same]
     idx = pd.Series(0, index=d.index)
