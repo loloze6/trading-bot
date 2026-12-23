@@ -3,12 +3,13 @@
 THE TRADES: the 768 step 4 records that keep their positions (748 distinct ideas; one tried in several runs counts once, its last run by name), days to 2021-12-31, on their own research coins that
 Binance listed, repriced on minutes from 2017-08 (sim.py); equal money a coin, 9.5 bps each way, funding. NOT a complete list: 1,458 older records kept no positions.
 Two groups by step 5's verdict: `confirmed` (chosen knowing all years, so its own exits are favoured) and `not confirmed` (the group that answers). An idea needs 100 days with a position.
-RULES, written before any result of this file (2026-12-24, about 00:32 Paris; the commit says when):
+RULES, written before any result of this file (2026-12-24, 00:25 Paris: commit 726331dcca0):
 - In each group: of 100 ideas, how many have a better Sharpe with the exit; the middle change; and the pooled difference: each idea's daily return with the exit less the same as it is, each divided
   by its own swing, averaged over the ideas of a family (the number before the dash), then over the families.
 - An exit HELPS IDEAS IN GENERAL if, in `not confirmed`: t of the pooled difference at least 3.3, more than 60 ideas of 100 better, and the difference above 0 in 3 of the 4 years 2018 to 2021.
 - DID SOME FAIL BY THEIR EXIT ONLY: for each idea the best of the 11 (and as it is) is chosen on days to 2019-12-31, then read on 2020 and 2021 against as it is. It is so if the pooled difference there
   has t at least 2.5 in `not confirmed`. Shown beside: how many not-confirmed ideas reach t 3.3 with one of the 11, against how many as they are.
+- ADDED at the study session's request (after the first run): the AVERAGE change of the Sharpe and of the gain a year over all the ideas of a group, failures included; no idea is picked.
 - Count: 11 exits on other trades + 1 way of choosing = 12 more: 63 in the direction, bar 3.3.
 - Expected: stops and trails still lower the middle idea but less than for the bot (their trades follow no edge, so a cut costs little more than its slip); no exit passes; the exit chosen on the past
   gives about 0 later. If stops help the not-confirmed ideas, the bot's result was partly the choice of its strategies.
@@ -31,7 +32,7 @@ def one(a):
     F = dict(zip(S, sim.funds(S).T)); live = np.zeros(sim.DAYS)
     for m, p in S.values(): live[np.unique(np.minimum(m, mi.N - 1) // 1440)] += 1
     k = live > 0; out = {}
-    for v, r in be.VARIANTS.items(): D = [sim.account(sim.trades(m, p, c, r), c)[0] for c, (m, p) in S.items()]; out[v] = (sum(d[:, 0] - d[:, 1] * fast.COST - d[:, 2] * F[c] for c, d in zip(S, D)) / np.maximum(live, 1)).astype("float32")
+    for v, r in be.VARIANTS.items(): D = [sim.account(sim.trades(m, p, c, r), c)[0] for c, (m, p) in S.items()]; out[v] = (sum(d[:, 0] - d[:, 1] * fast.COST - sim.paid(d[:, 2], F[c]) for c, d in zip(S, D)) / np.maximum(live, 1)).astype("float32")
     act = (sum(np.abs(d[:, 2]) for d in [sim.account(sim.trades(m, p, c, {}), c)[0] for c, (m, p) in S.items()]) > 0).sum(); return a, (k, out, int(act))
 def run():
     import sim
@@ -49,7 +50,7 @@ def run():
         for v in be.VARIANTS:
             s = np.array([sh(X[a][1][v][X[a][0]]) for a in L]); t3 = int(sum(T(X[a][1][v][X[a][0]]) >= 3.3 for a in L)); r[v] = {"middle sharpe": round(float(np.nanmedian(s)), 2), "ideas with t 3.3": t3}
             if v == base: s0 = s; continue
-            z = pool({a: diff(a, v, np.ones(sim.DAYS, bool)) for a in L}); y = {int(q): round(float(z[yr[z.index] == q].mean() * 365 ** .5), 2) for q in range(2018, 2022)}; r[v] |= {"better, of 100": round(100 * float(np.nanmean(s > s0))), "middle change": round(float(np.nanmedian(s - s0)), 2), "pooled difference: t": round(float(T(z)), 2), "by year": y}; r[v]["helps in general"] = bool(T(z) >= 3.3 and np.nanmean(s > s0) > .6 and sum(q > 0 for q in y.values()) >= 3)
+            z = pool({a: diff(a, v, np.ones(sim.DAYS, bool)) for a in L}); y = {int(q): round(float(z[yr[z.index] == q].mean() * 365 ** .5), 2) for q in range(2018, 2022)}; r[v] |= {"better, of 100": round(100 * float(np.nanmean(s > s0))), "middle change": round(float(np.nanmedian(s - s0)), 2), "average change": round(float(np.nanmean(s - s0)), 3), "average gain a year, points": round(36500 * float(np.mean([(X[a][1][v] - X[a][1][base])[X[a][0]].mean() for a in L])), 2), "pooled difference: t": round(float(T(z)), 2), "by year": y}; r[v]["helps in general"] = bool(T(z) >= 3.3 and np.nanmean(s > s0) > .6 and sum(q > 0 for q in y.values()) >= 3)
         C = {}; n = {}
         for a in L:
             k = X[a][0] & early

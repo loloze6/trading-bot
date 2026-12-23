@@ -46,7 +46,7 @@ def strategy(name):
     for k, r in VARIANTS.items():
         for late in (0, 60):
             D = {}; T = []
-            for c, (m, p) in S.items(): d, tr = sim.account(sim.trades(m, p, c, r), c, late); D[c] = np.c_[d, d[:, 2] * F[c]]; T.append(tr)
+            for c, (m, p) in S.items(): d, tr = sim.account(sim.trades(m, p, c, r), c, late); D[c] = np.c_[d, sim.paid(d[:, 2], F[c])]; T.append(tr)
             out[k, late] = (sum(D.values()), np.concatenate(T))
     return name, out, {c: (int(m[0]), int(m[-1])) for c, (m, p) in S.items()}
 def profile_of(name):
@@ -109,6 +109,6 @@ def proof():
         if A is not None: x = pd.Series(np.array(A[59::60, 3]), pd.date_range(mi.START, periods=mi.N // 60, freq="h")); px["close"][c] = x[x.first_valid_index() + pd.Timedelta("90D"):]
     C = pd.DataFrame(px["close"]); pos = np.sign(C / C.shift(48) - 1); d = fast.run(pos, {"close": C, "bar": "1h", "from": None}); h, r, g, c, f, t, n = d; day = lambda x: x.sum(axis=1).div(n).fillna(0).resample("D").sum(); a = day(g) - day(c) - day(f)
     F = sim.funds(C.columns); tot = 0
-    for i, c in enumerate(C.columns): q = pos[c].dropna(); m = ((q.index - mi.START) // pd.Timedelta("1min")).to_numpy() + 60; D, _ = sim.account(sim.trades(m, q.to_numpy(), c), c); tot = tot + D[:, 0] - D[:, 1] * fast.COST - D[:, 2] * F[:, i]
+    for i, c in enumerate(C.columns): q = pos[c].dropna(); m = ((q.index - mi.START) // pd.Timedelta("1min")).to_numpy() + 60; D, _ = sim.account(sim.trades(m, q.to_numpy(), c), c); tot = tot + D[:, 0] - D[:, 1] * fast.COST - sim.paid(D[:, 2], F[:, i])
     b = pd.Series(tot, sim.DAY) / n.resample("D").mean().reindex(sim.DAY); z = pd.concat([a, b], axis=1).dropna()["2018":]; print("proof against fast.py: correlation", round(z.corr().iloc[0, 1], 4), "sharpe", [round(z[k].mean() / z[k].std() * 365 ** .5, 2) for k in z])
 if __name__ == "__main__": {"weights": weights, "profile": profile, "run": run, "proof": proof}[sys.argv[1]]()
