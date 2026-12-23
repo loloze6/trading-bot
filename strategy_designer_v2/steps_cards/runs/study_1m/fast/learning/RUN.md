@@ -1,6 +1,6 @@
 # Direction 2, learning: state
 
-**2026-12-24, 00:35 Paris. `learning_trees_4h` passes the bar to 2021, also at prices one could have had. Nothing after 2021 has been read. Waits for the checker's rebuild (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
+**2026-12-24, 00:45 Paris. `learning_trees_4h` passes the bar to 2021, at prices one could have had, on the coins most traded at the time and on coins it never saw; 17 of 17 neighbours pass. No result after 2021 has been read; the data for it is fetched, counts only. Waits for the checker (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
 
 ## What it is
 Every hour, for each coin, a model taught on the past only weighs 40 signals made from prices and volumes, and says how large the move of the next 4 hours will be and which way. The bot enters when the expected gain passes the 19 bps of going in and out, and leaves when the expected way changes. Rules and settings: `walk.py`'s header, committed before the results. No number was tuned.
@@ -66,6 +66,21 @@ Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot 
 
 ## Trading less (`less.py`, variant 22, for after the final read)
 Stay in until the expected gain the other way passes 19 bps: 39 of 100 dollars traded less; at 15 bps Sharpe 3.11 against 2.30, at 20 bps 2.41 against 1.02 (Binance, minute 1). Money always at work.
+
+## Ready for the reading
+`final.py fetch` has been run (2026-12-24, about 00:40 Paris; allowed by the study session): Binance's hours and Kraken Futures' mark price to 2026-08-31 are on this container's disk, outside git. Only dates and counts were printed, no price was shown or used. If the container restarts: about 3 minutes to fetch again. Known from the dates alone: the mark starts between 2022-03-22 and 2024-06-27, by coin; XMR has no signal after 2024-02-20 (it left Binance), ONDO none before mid-2025: those coins are then out of the market, their part of the money idle.
+
+## What the bot would need to run it (in words; no build)
+| Need | Measured or known (`live_needs.py`, on data to 2021) |
+|---|---|
+| Inputs | each coin's last 760 closed hours: open, high, low, close, value traded, number of trades, value bought by takers. Signals made from these equal the whole history's exactly. BTC is needed even when it is not traded |
+| Work each hour | 0.05 s for the signals of 20 coins, 0.002 s for the sayings. The wait is for the closed candle, not for the computer |
+| The model | two files of about 330 KB |
+| Teaching, every 3 months | 23 s on one core for 415,000 hours x coins; needs the whole history kept (about 9 years, 25 coins). Taught outside the bot, checked, then given to it |
+| Orders | one a coin and hour at most, as today, where the position changes: 22 to 26 trades a day, 3.6 to 4.4 times this strategy's money traded a day. In quickly: Sharpe 3.7 in the first minute, 3.0 in the fifth (to 2021) |
+| Shorts | needed: 26 hours of 100, against 31 long |
+
+Not known, in order of weight: the price really had on Kraken Futures in the first minute, and the cost there at this pace (at 20 bps little is left); whether the host can read Binance's hours, and how fast they close there. If it cannot: the same trees without volumes on Kraken's own hours did as well to 2021, on Kraken SPOT's hours; Kraken Futures' last trades were stale in 2022, so its mark price or spot would be the input, not tested. What to do when an input is missing: the rule says out, which pays a cost.
 
 ## Variants: 22
 8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 4 with the others' signals (crossing 11, `together.py`, running); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.

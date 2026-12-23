@@ -47,7 +47,9 @@ if __name__ == "__main__":
         for c in ("BTC", "ADA", "SUI"): m = mark(c, "2026-04-01", pd.Timestamp("2026-08-31")); print(c, len(m), "candles of", 24 * 152); sys.exit() if c == "SUI" else None
     MK = S.CACHE / "hours_final" / "mark.pkl.gz"
     if what == "fetch":
-        fetch(); m = {c: mark(c) for c in fast.COINS}; pd.DataFrame(m).asfreq("h").to_pickle(MK); print("\nmark price: hours, first, last"); [print(c, len(v), v.index[0] if len(v) else "", v.index[-1] if len(v) else "") for c, v in m.items()]; sys.exit()
+        if not all((S.CACHE / "hours_final" / f"{c}.pkl").exists() for c in fast.COINS): fetch()
+        with ThreadPoolExecutor(6) as ex: m = dict(zip(fast.COINS, ex.map(mark, fast.COINS)))
+        pd.DataFrame(m).asfreq("h").to_pickle(MK); print("\nmark price: hours, first, last"); [print(c, len(v), v.index[0] if len(v) else "", v.index[-1] if len(v) else "") for c, v in m.items()]; sys.exit()
     if not dry: assert MK.exists(), "final.py fetch first"; M = pd.read_pickle(MK)
     X, base = S.build(fast.COINS) if dry else S.build(fast.COINS, LAST, S.load(fast.COINS, LAST, "hours_final")); Q = W.Q if dry else pd.date_range("2022-01-01", "2026-10-01", freq="QS"); ix = base["close"].index
     px = fast.panel("1h", final=None if dry else NAME); Xk, bk = kraken_signals(px); same = [k for k in X if k not in ("volume1", "takers1", "volume24", "takers24", "trade size")]; join = lambda x, y: pd.concat([x, y.reindex(ix).add_prefix("k.")], axis=1); bb = {k: join(base[k], bk[k]) for k in base}; teach = bb["close"].notna(); teach[[c for c in teach if c.startswith("k.")]] = False
