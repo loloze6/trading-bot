@@ -1,7 +1,7 @@
 # Direction 8, size (started 2026-12-23, 23:58 Paris)
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
-## State (2026-12-24, 00:32 Paris)
+## State (2026-12-24, 00:57 Paris)
 **The finding of this direction, corrected 2026-12-24 00:46 Paris: the state (calm or agitated) says what follows a FALL, nothing after a rise.**
 
 **Variants tried: 116. FALLS IN AGITATION (`falls.py`) passes the bar on our 25 coins (t 4.40) and misses it on the 25 most traded at the time (t 3.08 with a quantity bought once, 3.6 asked).** Not found: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
@@ -194,5 +194,36 @@ In the headers written before 00:10 Paris I had put guessed clock times; replace
 ## Not looked at
 Kraken's own spread and depth in a panic; entries at a resting order (direction 5); the holding time by size; the size expected as a filter for other directions' signals.
 
+## How the survivors are combined (`mix.py`; asked by the study session, fixed before any reading of 2022 on was known here)
+**The rule.** Each bet gets an equal part of the risk by its own past swing (the larger of 90 days and all its past, known the day before); the bot counts as 2 parts. Together 1.3 % of the account a day. The bets may never ask for more than 1 x the account, counted on the most money each ever needed, cut alike BEFORE any fill.
+| Choice | Figure | Why |
+|---|---|---|
+| The bot's parts | 2 | written before: 2 unless 1 is better by 0.1; 2 gives 2.97 on average, 1 gives 2.81 (days to 2021, new bets at half gain) |
+| Cap | 1 x the account | in the worst hour to 2021 the purchases lost 18 % of the money used: an hour like it stays inside a 20 % fall. No borrowing |
+| Swing | 1.3 % a day | the largest with a 20 % worst fall for all four, half gains, learning at 15 bps, without the cap |
+| Most money at size 1 | bot 0.18, learning 1, limits 0.67, twins 10 bets | measured to 2021 |
+
+**To 2021, 2018-11 to 2021-12** (whole gains are a ceiling; HALF = each new bet keeps half of its gain; learning at 15 bps; every subset at 9.5, 15 and 20 in `mix.json`):
+| | Sharpe whole, HALF | A day at a 20 % worst fall: whole, HALF | HALF, share of 2 % | HALF: worst day; money it may ask for | **As the rule runs, HALF**: a day, worst fall |
+|---|---|---|---|---|---|
+| the bot | 2.62 | 0.205 % | 10 % | -12 %; 4.3 x | **0.144 %**, 9.9 % |
+| learning | 2.85, 1.44 | 0.214, 0.074 | 4 % | -6; 0.4 | 0.086, 23 |
+| limits | 2.91, 1.47 | 0.152, 0.069 | 3 % | -19; 2.5 | 0.035, 8 |
+| twins | 2.47, 1.21 | 0.144, 0.065 | 3 % | -10; 1.9 | 0.041, 15 |
+| **bot + learning** | 3.42, **2.84** | 0.366, 0.238 | 12 % | -12; 4.2 | **0.158**, 11.8 |
+| bot + limits | 3.30, 2.77 | 0.239, 0.189 | 9 % | -12; 4.2 | 0.095, 8.1 |
+| bot + twins | 3.51, 2.93 | 0.300, 0.217 | 11 % | -8; 4.8 | 0.105, 8.9 |
+| bot + learning + limits | 3.96, 2.98 | 0.336, 0.227 | 11 % | -10; 4.3 | 0.105, 7.6 |
+| bot + learning + twins | 4.13, 3.09 | 0.463, 0.220 | 11 % | -7; 4.2 | 0.116, 9.5 |
+| bot + limits + twins | 3.98, 3.00 | 0.308, 0.209 | 10 % | -13; 4.8 | 0.081, 6.5 |
+| all four | 4.52, **3.17** | 0.397, 0.233 | 12 % | -10; 4.7 | 0.089, 7.0 |
+
+- **At half gains no subset passes 12 % of the way to 2 % a day at learning's 15 bps** (15 % at 9.5 bps); with whole gains, a ceiling, the best is 28 %.
+- **Money is the limit, not risk.** The column "at a 20 % fall" needs 4 to 5 times the account ready. Without borrowing, adding limits or twins to the bot raises the Sharpe and LOWERS the gain a day (0.144 to about 0.1), because the money they may need is taken from the bot. Only bot + learning earns more than the bot alone (0.158; at 20 bps equal, 0.143).
+- limits uses 0.4 % of the account on average and must keep 67 %; twins needs 10 bets in one hour out of 35,000, 3 in 999 of 1,000. How that money is reserved is worth more than another bet.
+- Not in these figures: falls inside the day (limits: 11 to 13 % at size 1 where midnights say 5), the cost of changing sizes, the netting of two bets on one coin.
+
+**After the readings:** `VENV_PYTHON size/mix.py final learning=FILE limits=FILE twins=FILE`, only the bets that passed. No choice is left. Kept if Sharpe is 0.2 over the bot alone AND it earns at least as much a day (the second condition added after seeing this table, before any reading). `dry` proves the path on 2021.
+
 ## Next
-FALLS: closed for now, its reading of 2022 on unspent (the study session: one bet, direction 5's version goes first). The state stays a shared signal. Nothing of this direction is running.
+The readings of the candidates (the study session), then `mix.py final`. FALLS keeps its reading unspent. Nothing of this direction is running.

@@ -14,6 +14,7 @@ CHOICES, made by `choose` on days to 2021, criteria written before:
 SHOWN for the 15 subsets, learning at 9.5, 15 and 20 bps, with whole and with HALF gains of the new bets (half of each one's average day taken off every day; the bot keeps its own): Sharpe; a day at a 20 % worst fall, its worst day, the money it may ask for;
 and the rule as it would run (SWING, CAP): a day, worst fall, worst day. Same days for all.
 PROPOSED PASS MARK for the final mix (the study session decides): Sharpe at least 0.2 over the bot alone on the same days. If nothing survives, there is no mix.
+  Made STRICTER after `choose` was read and before any reading of 2022 on: the mix must ALSO earn at least as much a day as the bot alone, both under this same rule. To 2021 a higher Sharpe came with a smaller gain a day, the cap taking the bot's room.
 EXPECTED: Sharpe of all four about 4 whole and 2.8 half; the cap binds often, because twins and learning use much money; 0.1 to 0.2 % a day half, under 10 % of the way to 2 %.
 LIMITS: every new bet was chosen on these days: whole gains are a ceiling. Days are valued at midnight: direction 5 fell 11 to 13 % inside days where midnights say 5. Changes of size are not charged. Orders of two bets on one coin are not netted. 2018 to 2021 were rich years for the bot.
 Why this can't leak: sizes use days before; MOST, CAP, SWING, BOT_PARTS are fixed here on days to 2021; `choose` cuts every file at 2021-12-31 (the bot's file goes further: cut on reading)."""
@@ -63,7 +64,7 @@ def apply(after, a, stop):
     out = {}; D = {}
     for n, X in {"the bot alone": {"bot": S["bot"]}, "the mix": S}.items():
         d, m = mix(X, c["BOT_PARTS"], c["SWING"], c["MOST"]); d, m = d[a:], m[a:]; D[n] = d; out[n] = {"bets": list(X), "days": [str(d.index[0].date()), str(d.index[-1].date())], "sharpe": fast.sh(d), "t": round(float(d.mean() / d.std() * len(d) ** .5), 2), "a day %": round(100 * float(np.expm1(np.log1p(d).mean())), 4), "worst fall %": round(100 * fall(d), 1), "worst day %": round(100 * float(d.min()), 1), "days the cap cuts, of 100": round(100 * float((m > c["CAP"]).mean())), "by year": {int(y): fast.sh(v) for y, v in d.groupby(d.index.year)}}
-    out["PASSES the mark proposed (0.2 of Sharpe over the bot alone)"] = bool(len(S) > 1 and out["the mix"]["sharpe"] - out["the bot alone"]["sharpe"] >= .2); return out, D
+    more = len(S) > 1; x, y = out["the mix"], out["the bot alone"]; out["PASSES the mark proposed"] = {"sharpe 0.2 over the bot alone": bool(more and x["sharpe"] - y["sharpe"] >= .2), "earns at least as much a day": bool(more and x["a day %"] >= y["a day %"])}; out["KEEP THE MIX"] = all(out["PASSES the mark proposed"].values()); return out, D
 if __name__ == "__main__":
     w = sys.argv[1]
     if w == "choose": choose()
