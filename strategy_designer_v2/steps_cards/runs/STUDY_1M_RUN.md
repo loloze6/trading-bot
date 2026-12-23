@@ -102,6 +102,15 @@ It would help if it is real (`momentum_adds.py`, days to 2021): correlation with
 
 Expected before: 33 to 38 %. It is better, and three things hold it down: **from 2025 it gives about +14 % a year** (Sharpe 0.5 to 0.7 ± 0.78); the size is chosen knowing the worst fall; the ideas were written by a model that knows these years.
 
+**Checked by the independent checker (2026-12-24, `study_1m/fast/checker/CHECKS.md`): HOLDS on what was rebuilt.** Five of the most held daily strategies from raw prices: 12,324 coin-days held, none differs, none uses a later price; the weights use only past windows; the table comes back to the point. To say beside the figure:
+| Each at its own 20 % worst fall | A year | Sharpe | From 2025 |
+|---|---|---|---|
+| as published | +55 % | 1.77 | +14 % |
+| without its 10 best days of 1,690 (worst days kept) | +25 % | 1.24 | -4 % |
+| without its 2 best coins (ZEC, ETH) | +36 % | 1.65 | +3.5 % |
+
+November 2024 alone gave 40 of the 220 points won. Not checked: the 71 other strategies' signals (the sixteen 4-hour and hourly ones included); who may be held is not free of hindsight (step 5 reads all years). **On Kraken's mark price** (from 2022-03, daily strategies, positions unchanged): +40.4 % a year becomes +40.7 %, Sharpe 1.50 and 1.49: stale last trades do not explain the figure (the decisions themselves were still taken on last trades). The sixteen 4-hour and hourly strategies: being rerun.
+
 **12. The cost of a trade is what the result hangs on** (traded prices, trades sent):
 | Cost | 4 bps | 6 | 8 | **9.5 (paid)** | 12 | 16 (the engine) |
 |---|---|---|---|---|---|---|
@@ -212,21 +221,49 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
 ## Running
-- The second wave, eight directions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
+- The second wave, ten directions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
 - The order books are sampled every 30 minutes (`sample_depth.py`).
+
+## The second wave, what is known (kept up to date; each direction's `RUN.md` on its branch has the detail; all to 2021)
+| Direction | Variants | Found so far | Not looked at, next |
+|---|---|---|---|
+| 1. scales | 182 | No candidate (bar t 3.6). A price is NOT alike at every scale (1 cell of 9; 7 asked): moves under about 4 hours partly come back, moves of 16 hours and more go on. Held patterns scaled down: nothing pays at 15 min; at 1 h only falls bought back, a bounce of thin trades; 4 h and 1 d prove nothing (confirmed on all years). Nearest miss: a coin's own 16-hour move followed 16 hours (t 4.2 on ours, 0.2 on 50 others, 4.0 on the 25 most traded at the time; failed 1 of its 4 checks). Large moves can be forecast (45 of the 100 largest at 4 h, chance 20). **Our 25 coins flatter the years to 2021** (rule 17) | choosing which of the bot's own trades to take, by the size expected |
+| 2. learning | 17 | **Candidate, the strongest; with checker B:** boosted trees, 40 price and volume signals, all coins together, the next 4 hours, decided every hour. To 2021, after costs, filled at the average price of Binance's first minute: Sharpe 3.68 (t 7.1); at Kraken's first trade AFTER the signal 3.25 (t 6.3); one hour late 2.65 to 2.81. Checker B's own rebuild on closes: 3.39. Signals from Kraken's own hours do as well: no other data source needed. Weak point: the cost (15 bps a side 2.00 to 2.30, 20 bps 0.85 to 1.02; filled in minute 5 at 20 bps 0.26); much of it is one bet on all coins. Linear models and 24 hours fail. 2022 on NOT read | neighbouring settings; the coins most traded at the time (rule 17); checker B; then its one reading |
+| 3. crowd | 30 | **The panic rule is withdrawn by its author: it fails rule 17.** On our 25 coins t 3.33, Sharpe 1.67; on the 25 most traded at the time Sharpe 1.20, and -0.13 when 15 minutes late (above 0 asked): the return after a panic exists, but is gone within 15 minutes on coins one could have picked. Its reading of 2022 on is not spent. A coin has no habit after a shock (3,925 cases, correlation 0) Forced closures and open positions, to 2024: 4 rules, none passes (best t 1.13, bar 2.9). **Its report on them (branch study-1m-crowd-20261223, commit 56f53005e32) describes prices of 2022 to 2024: NOT merged here, and directions 5 and 8 do not read it before their own final readings** | its signals as a condition for the bot's bets (3 written beforehand); news, a small trial first |
+| 5. limits | 24 | Fill simulator built, 11 tests. Binance's minutes fill more than Kraken's (59 to 70 % of the same orders in 2022): every idea must also pass when the price goes 20 bps beyond the order. **The hourly reversal at a limit: rejected** (t 4.3 on a tick beyond, -2.6 on 20 bps). **Buying a fast fall at a level 4 usual hourly moves under the price:** t 3.96 / 2.97, 59 right of 100, bot 2.65 to 2.95; but 10 days hold 53 to 70 % of the gain and the coins are survivors: not called a candidate. Falls come back, rises do not | the same rule on every other coin Binance listed, dead ones included; purchases only, the ladder, a limit exit; crossing 1 (panic) |
+| 4. patterns | 165 | No candidate (bar t 3.6). 34 beliefs at 1 h, 4 h, 1 d, both ways, whole table in `patterns/TABLE.md`. Moon, weekend gaps of the bitcoin futures, Fibonacci, double tops, head and shoulders: nothing at the bar. RSI, Bollinger, supports: lose at 4 h and 1 day. Golden cross, breakout with volume, squeeze at 4 h: t 2.9 to 3.2, but it is the bot's own trend (under 0.1 beside it). Passed on Kraken and failed their checks: shapes found by the machine at 1 h (t 4.65; 2.27 on Binance), the turn of the month (3.63; 2.35 for the date's own part). Too few cases: halving, May, autumn, Christmas, Friday 13th | shapes traded only when the gain expected passes the cost; shapes learned on many more coins |
+| 6. events | 25 | No candidate accepted (bar t 2.9). Long from Friday 08:00 UTC for 24 h: t 3.72, but a third is the rising market, the reason written is not supported (non-expiry Fridays do the same), and some day looks as good in 200 of 2,000 shuffles. **Real on spot, not tradable to 2021 (no perpetual to sell):** Binance's delisting notice, the coin falls 29 % in 24 h, slowly (-1.5 % two minutes after); a new listing falls 11 % in 72 h; Upbit's openings 6 % in 24 h. Nothing: listing notices bought, central bank, inflation, jobs, upgrades | the three short bets where a perpetual exists: 2022 to 2024 choose, 2025 on once (rule 6); venue maintenance |
+| 7. premium | 87 | **Candidate, waiting:** bitcoin and ether unusually dear on Coinbase against five references, buy every coin for 24 h: t 3.69 (bar 3.3), Sharpe 1.67, late t 3.11; but 2018 -0.48, 2019 0.16, t 2.4 on 2018 to 2021 alone; adds little to the bot (2.65 to 2.77). Its author: as likely to fail as to pass. "An extreme gap closes and the crowd loses": not confirmed. The gap or funding as a condition for the bot's own bets: 8 tries, its Sharpe falls in 6 and does not move in 2 | the coins most traded at the time; the checker; does the gap say how LARGE the next move is |
+| 8. size | 101 | No candidate (bar t 3.6). Size alone brings nothing: two stop orders around the price, 76 variants, best t 2.44; the fill takes 7 to 26 bps more. **The size says the WAY: after a calm a move goes on, in agitation it comes back.** Lead: every 4 h, with the last 24 h's move in calm, against it in agitation, 24 h: t 2.6 to 2.7 on our 25, 3.55 on 124 other coins, dead ones in; correlation with the bot -0.16, adds almost nothing beside it (2.65 to 2.66 or 2.72). Most of the money: buying falls in agitation | the same on the coins most traded at the time; its link with direction 2's candidate and direction 5's orders |
+| 9. twins | 77 | **The published pairs rule fails** (22 variants, t -1.7 to 0.6; 396 coins, dead ones in): it wins 57 to 62 times in 100 and loses big, on the coin sold that is multiplied without its twin. A coin 3 usual gaps from its twins in 24 h, bet against: t 4.6 on the 50 most traded, NOT proposed by its author: gone by 2021, on small coins, most shorts could not be had; on the bot's 25 coins it loses (-10 bps a dollar at once, -21 one hour late) | the first hour, minute by minute; the opposite way on the bot's coins |
+| the others | - | no message yet | - |
+
+**The distance to 2 % a day** (the operator's compass; compounded gain a day, sizes chosen knowing these days: flattering). Only what survives the checker enters.
+| | At a 20 % worst fall | Share of 2 % | At the size that grows most (its worst fall) |
+|---|---|---|---|
+| Today's bot, 2022 to 2026-08 | +0.12 % | 6 % | +0.44 % (89 %) |
+| Today's bot, from 2025 | +0.04 % | 2 % | +0.06 % (50 %) |
+| Survivors of the checker | none yet | | |
+
+Crossings of the directions, written before being measured: `study_1m/fast/CROSSINGS.md`.
+
+Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
 
 ## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Direction | Session | Branch | State |
 |---|---|---|---|
 | 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 | opened |
 | 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 | opened |
-| 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
-| 4. patterns | session_012maTgXwogxDCpgUbaZrKJc | study-1m-patterns-20261223 | opened 23:45 |
+| 3. crowd | 26 | **The panic rule is withdrawn by its author: it fails rule 17.** On our 25 coins t 3.33, Sharpe 1.67; on the 25 most traded at the time Sharpe 1.20, and -0.13 when 15 minutes late (above 0 asked): the return after a panic exists, but is gone within 15 minutes on coins one could have picked. Its reading of 2022 on is not spent. A coin has no habit after a shock (3,925 cases, correlation 0) | what the price does after forced closures (to 2024 choose, rule 6) |
+| 4. patterns | 165 | No candidate (bar t 3.6). 34 beliefs at 1 h, 4 h, 1 d, both ways, whole table in `patterns/TABLE.md`. Moon, weekend gaps of the bitcoin futures, Fibonacci, double tops, head and shoulders: nothing at the bar. RSI, Bollinger, supports: lose at 4 h and 1 day. Golden cross, breakout with volume, squeeze at 4 h: t 2.9 to 3.2, but it is the bot's own trend (under 0.1 beside it). Passed on Kraken and failed their checks: shapes found by the machine at 1 h (t 4.65; 2.27 on Binance), the turn of the month (3.63; 2.35 for the date's own part). Too few cases: halving, May, autumn, Christmas, Friday 13th | shapes traded only when the gain expected passes the cost; shapes learned on many more coins |
 | 5. limits | session_012maTgY9WQUhCFSEbXPjDXq | study-1m-limits-20261223 | opened 23:47 |
 | 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 | opened 23:55 |
 | 7. premium | session_012maTgUivTTZEsnnDDSvRT9 | study-1m-premium-20261223 | opened 23:55 |
 | 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 | opened 23:55 |
-| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | opened 23:55; first jobs: `fast.py`, finding 11 |
+| 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 | opened 2026-12-24 00:00 |
+| 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 | opened 2026-12-24 00:00 |
+| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | `fast.py` HOLDS for daily returns, Sharpe, t, one bar late (own judge, 9 signals x 3 bars, gaps under 1e-16); 15-minute panel wrong: now refused; finding 11 HOLDS on what was rebuilt; next: panic_worst15, the mark price |
+| checker B, for direction 2 | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 | opened 2026-12-24 00:20 |
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |

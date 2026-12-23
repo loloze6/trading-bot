@@ -1,0 +1,58 @@
+# Direction 2, learning: state
+
+**2026-12-24, 00:35 Paris. `learning_trees_4h` passes the bar to 2021, also at prices one could have had. Nothing after 2021 has been read. Waits for the checker's rebuild (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
+
+## What it is
+Every hour, for each coin, a model taught on the past only weighs 40 signals made from prices and volumes, and says how large the move of the next 4 hours will be and which way. The bot enters when the expected gain passes the 19 bps of going in and out, and leaves when the expected way changes. Rules and settings: `walk.py`'s header, committed before the results. No number was tuned.
+
+## First table (2018-04 to 2021-12, 9.5 bps a side and funding, fast.py of 2026-12-24; all in `tables/table.md`)
+| Model, hours ahead | Sharpe on Binance's closes | On Kraken's last trades | Passes |
+|---|---|---|---|
+| linear 1 / 4 / 8 / 24 | 2.30 / 2.12 / 1.28 / -1.22 | 0.72 / 0.93 / 0.59 / -0.94 | none |
+| trees 1 | 3.32 | 1.72 | yes |
+| **trees 4** | **3.80 (t 7.4)** | **3.01 (t 5.8)** | **yes: the candidate** |
+| trees 8 | 2.27 | 1.80 | yes |
+| trees 24 | -0.15 | -0.19 | no |
+
+**Size** is well said (rank correlation 0.36 to 0.47; the largest fifth caught 41 to 48 times in 100, chance 20), but the last 24 hours' swing alone does nearly as well (39 to 46). **Way** is hardly said (4 hours: right 53.6 of 100, 58.2 on the tenth it expects most of), and that is enough.
+
+## Could its prices be had? (`had.py`, `tables/had.md`)
+| Filled at | 9.5 bps (t) | 15 bps | 20 bps | One hour late |
+|---|---|---|---|---|
+| Binance, average of the 1st minute after the signal | 3.68 (7.1) | 2.30 | 1.02 | 2.81 |
+| of the 5th minute | 2.96 (5.7) | 1.55 | 0.26 | 2.40 |
+| Kraken, first trade after the signal | 3.25 (6.3) | 2.00 | 0.85 | 2.65 |
+
+Signals from Kraken's own hours, without volumes, the trees taught on Binance: 3.68 and 3.78 on the first and last of these lines. The bot would not need Binance's prices.
+
+## Other attempts to break it (`doubt.py`, `doubt2.py`, `seeds.py`, `minutes_late.py`: checks, nothing chosen on them)
+| Doubt | Answer |
+|---|---|
+| A leak | everything rebuilt from data ending 2021-02-10: 56,091 sayings, difference 0 |
+| Clocks of the two venues | same hour (correlation 0.95 to 0.99, neighbours about -0.03) |
+| The judge | recomputed another way, without funding: 3.84 against 3.80 |
+| Random signs | the trees lose at the four horizons (Sharpe -1.2 to -2.9), and so do the linear ones |
+| Only coins that survived | longs 3.23, shorts 1.84, holding all 0.94; all 20 coins earn |
+| A few days | without the best 20: 3.11; every half-year above 1.1 |
+| Luck of the seed (older fast.py) | three others: 4.00, 3.99, 3.92 |
+| One family of signals (older fast.py) | without the calendar 3.93, the market 3.15, volumes 3.88, the coin's own moves 2.94 |
+| Neighbouring settings | `tables/neighbours.md`, running |
+
+## Distance to 2 % a day
+Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot with a quarter of the risk in it: 0.23 -> about 0.32 % (Kraken). Closer: other bets not linked to this one; a lower cost.
+
+## What is weak
+- **Cost**: at 20 bps a side about 1 is left, less if filled later than the first minute.
+- **Speed**: Sharpe 2.9 one hour late, 0.9 two hours late, 0 at three (Binance).
+- Much of it is one bet on all coins at once (that bet alone: 2.57); its worst fall at full size is 45 %.
+- 2018 on Kraken: 0.92.
+- The 25 coins are those we know lived on. To 2021 the prices are spot's, not the perpetual's.
+
+## Variants: 17
+8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours. Bar for up to 30: t 2.9. Neighbouring settings (rule 11) are not variants and may not replace the candidate.
+
+## Shared (`share/signals/`, fast.share_signal's format)
+`learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. Can't leak: known at the hour's close, from a model taught on hours before its quarter.
+
+## Not looked at
+Other coins as teachers (308 fetched), several horizons together, the other directions' signals (crossing 11), 15 minutes.
