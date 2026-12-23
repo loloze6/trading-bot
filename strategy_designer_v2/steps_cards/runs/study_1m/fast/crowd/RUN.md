@@ -166,3 +166,17 @@ excited was not made by the choice of the coins (net per dollar traded: ours 87 
 ## Forced closures, on the coins listed at each date (2022 to 2024)
 The 25 most traded on Kraken Futures at each date, removed contracts included (339 names had candles, 81 were ever in the list), mark price. Sharpe: forced -0.09, forced_market 0.54, emptied 0.38, piling -0.25 (t -0.34 to 0.85). Nothing, as on our 25.
 Kraken's servers do not all list the removed contracts, and none lists LUNA: every name was asked for one by one. Opened 90 days before at the earliest, the list starts on 2022-06-20: LUNA's fall is not in it.
+
+## The crowd's state as a condition for the bot's own bets, days to 2021 (variants 31 to 33, bar t 3.3; `bot_bets.py`): no
+The bot rebuilt bet by bet: 29,089 bets of its daily, 4-hour and hourly strategies, 2018-09 to 2021 (correlation 0.9997 with `bot_daily.csv.gz`, Sharpe 2.95 for both).
+
+| Bets left out | How many | Won, of 100 (all bets of the same kinds) | Bot's Sharpe | t of the difference | Random removals as good, of 100 |
+|---|---|---|---|---|---|
+| 31: new shorts in the 24 h after a market panic | 600 | 53.0 (51.7) | 2.95 to 2.73 | -1.60 | 100 |
+| 32: new shorts on a coin that just moved 3 swings on 3 x its dollars | 484 | 56.2 (51.7) | 2.95 to 2.83 | -1.61 | 99.9 |
+| 33: new bets in the way of a move made by small trades | 442 | 50.5 (53.2) | 2.95 to 2.93 | -0.41 | 59 |
+
+**The bot's shorts just after a panic, or on a coin everybody looks at, are better than its other shorts.** Its own strategies already choose there; the crowd's state takes away good bets. The opposite use (more money on them) was not written before and is not tried.
+
+## News: a trial running (measures 34 to 39; `news.py`)
+GDELT's 15-minute files, 8 whole months (January and July, 2018 to 2021), only counts kept. Its ready timelines refuse this host; the raw files answer (8 seconds for a day of news: about 35 minutes for the trial, 3 hours for the four years).
