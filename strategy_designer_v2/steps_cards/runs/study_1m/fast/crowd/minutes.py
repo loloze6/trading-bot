@@ -11,11 +11,21 @@ import json, os, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 import crowd as K; fast = K.fast
-def worst(px, H):
+def worst(px, H, hold=True):
     """H bars an hour"""
     C = px["close"].ffill(limit=24 * H); lr = np.log(C).diff(); mn = 480 * H; s = lr.rolling(720 * H, min_periods=mn).std(); N = 4 * H; m = lr.mean(axis=1)
     e = m.rolling(N).sum() / (m.rolling(720 * H, min_periods=mn).std() * N ** .5) <= -3; k = -(np.log(C / C.shift(N)) / (s * N ** .5)).where(e, np.nan).where(C.notna())
-    n = k.notna().sum(axis=1); w = k.rank(axis=1); w = w.sub(w.mean(axis=1), axis=0); w = w.div(w.abs().max(axis=1).replace(0, np.nan), axis=0); return w.where(n >= 4, np.nan).ffill(limit=24 * H - 1).fillna(0)
+    n = k.notna().sum(axis=1); w = k.rank(axis=1); w = w.sub(w.mean(axis=1), axis=0); w = w.div(w.abs().max(axis=1).replace(0, np.nan), axis=0); w = w.where(n >= 4, np.nan); return w.ffill(limit=24 * H - 1).fillna(0) if hold else w.fillna(0)
+def first(px, H):
+    """variant 22: the ranks of the FIRST bar of a panic, kept 24 h without a change; a panic still on after that starts a new 24 h"""
+    w = worst(px, H, hold=False); on = w.abs().sum(axis=1).to_numpy() > 0; keep = np.full(len(w), -1); i, n = 0, len(w)
+    while i < n:
+        if on[i]: keep[i:i + 24 * H] = i; i += 24 * H
+        else: i += 1
+    a = w.to_numpy()[np.maximum(keep, 0)]; a[keep < 0] = 0; return pd.DataFrame(a, w.index, w.columns)
+def ends(px, H):
+    """variant 23: only the quarter of the coins that fell most (LONG) and the quarter that fell least (SHORT), full size, new ranks at each bar of panic as in worst"""
+    w = worst(px, H, hold=False); w = w.where(w.abs().sum(axis=1) > 0); r = w.rank(axis=1, pct=True); return ((r > .75) * 1.0 - (r <= .25) * 1.0).where(w.notna().any(axis=1)).ffill(limit=24 * H - 1).fillna(0)
 def turned(pos, px):
     h, r, g, c, f, t, n = fast.run(pos, px); R = r.div(n, axis=0).fillna(0).to_numpy(); P = h.to_numpy(); y = h.index.year.to_numpy(); rng = np.random.default_rng(1); d = np.zeros(1000)
     for a in np.unique(y):
