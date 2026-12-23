@@ -1,21 +1,22 @@
 """HOW THE SURVIVORS ARE COMBINED: one rule, written and committed before the first reading of 2022 on is known (asked by the study session, 2026-12-24).
   VENV_PYTHON size/mix.py choose                       days to 2021-12-31 only: makes the two choices below, tests every subset -> size/mix.json
   VENV_PYTHON size/mix.py dry                          the final path, 2021 playing the part of "2022 on": must give `choose`'s own days back
-  VENV_PYTHON size/mix.py final learning=F limits=F twins=F      only the bets that PASSED their reading, F = the daily series of that reading (date, gain after costs, same unit as to 2021) -> size/mix_final.json, .csv.   No choice is left.
+  VENV_PYTHON size/mix.py final learning=F limits=F      only the bets that PASSED their reading, F = the daily series of that reading (date, gain after costs, same unit as to 2021) -> size/mix_final.json, .csv.   No choice is left.
 THE RULE
 - Each bet's size on a day = SWING x part / root(sum of the parts squared) / its own usual daily swing (the larger of its last 90 days', 60 needed, and all its past's), known the day before. Parts are equal; the bot counts as BOT_PARTS.
 - MONEY: size x the most money that bet ever had at work at size 1 (MOST) is what it may ask for. If the bets together may ask for more than CAP times the account, all are cut alike, that day, BEFORE any fill (direction 10: a cap that acts after the fill is too late;
   direction 5's orders fill together, so the money is reserved, not hoped free).
 - CAP = 1 x the account. Why: in the worst hour to 2021 direction 5's purchases lost 11.8 % with 0.67 of the account at work: 18 % of the money used. With no more than the account at work, an hour like it costs at most about 18 %, inside a 20 % worst fall. No borrowing either.
-- MOST: bot 0.18 (largest at a midnight, bot_positions_to_2021), learning 1.0 (all coins at once), limits 0.67 (its RUN.md), twins: the most bets ever open at once x one bet (its series is a gain per bet), read from its signals.
+- MOST: bot 0.18 (largest at a midnight, bot_positions_to_2021), learning 1.0 (all coins at once), limits 0.67 (its RUN.md).
 CHOICES, made by `choose` on days to 2021, criteria written before:
-- BOT_PARTS: 2, unless 1 gives a Sharpe higher by 0.1 or more on the average of the 7 subsets holding the bot, with each new bet keeping HALF its gain and learning at 15 bps. Why 2 by default: the bot runs live and was tested most; the others were picked this night.
-- SWING: the largest multiple of 0.1 % a day whose worst fall is 20 % or less for all four together, half gains, learning at 15 bps, WITHOUT the cap. It then holds for every subset.
-SHOWN for the 15 subsets, learning at 9.5, 15 and 20 bps, with whole and with HALF gains of the new bets (half of each one's average day taken off every day; the bot keeps its own): Sharpe; a day at a 20 % worst fall, its worst day, the money it may ask for;
+- BOT_PARTS: 2, unless 1 gives a Sharpe higher by 0.1 or more on the average of the subsets holding the bot, with each new bet keeping HALF its gain and learning at 15 bps. Why 2 by default: the bot runs live and was tested most; the others were picked this night.
+- SWING: the largest multiple of 0.1 % a day whose worst fall is 20 % or less for all of them together, half gains, learning at 15 bps, WITHOUT the cap. It then holds for every subset.
+SHOWN for every subset, learning at 9.5, 15 and 20 bps, with whole and with HALF gains of the new bets (half of each one's average day taken off every day; the bot keeps its own): Sharpe; a day at a 20 % worst fall, its worst day, the money it may ask for;
 and the rule as it would run (SWING, CAP): a day, worst fall, worst day. Same days for all.
 PROPOSED PASS MARK for the final mix (the study session decides): Sharpe at least 0.2 over the bot alone on the same days. If nothing survives, there is no mix.
   Made STRICTER after `choose` was read and before any reading of 2022 on: the mix must ALSO earn at least as much a day as the bot alone, both under this same rule. To 2021 a higher Sharpe came with a smaller gain a day, the cap taking the bot's room.
 EXPECTED: Sharpe of all four about 4 whole and 2.8 half; the cap binds often, because twins and learning use much money; 0.1 to 0.2 % a day half, under 10 % of the way to 2 %.
+TWINS TAKEN OUT on 2026-12-24 at 00:57 Paris (a checker broke it on coins that had a perpetual; the study session): the two choices are made again on what is left, by the criteria above unchanged, before any reading of 2022 on was known here.
 LIMITS: every new bet was chosen on these days: whole gains are a ceiling. Days are valued at midnight: direction 5 fell 11 to 13 % inside days where midnights say 5. Changes of size are not charged. Orders of two bets on one coin are not netted. 2018 to 2021 were rich years for the bot.
 Why this can't leak: sizes use days before; MOST, CAP, SWING, BOT_PARTS are fixed here on days to 2021; `choose` cuts every file at 2021-12-31 (the bot's file goes further: cut on reading)."""
 import itertools, json, sys
@@ -23,9 +24,9 @@ from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; F = HERE.parent; sys.path[:0] = [str(HERE), str(F)]
 import fast
-NEW, CAP, A = ("learning", "limits", "twins"), 1.0, "2018-09-02"; CH = HERE / "mix_choices.json"; LC = HERE / "learning_costs_to_2021.csv.gz"
+NEW, CAP, A = ("learning", "limits"), 1.0, "2018-09-02"; CH = HERE / "mix_choices.json"; LC = HERE / "learning_costs_to_2021.csv.gz"
 def rd(f, col=0, stop="2021-12-31"): d = pd.read_csv(f, index_col=0, parse_dates=True); return d.iloc[:, col].astype(float).groupby(level=0).sum()[:stop]
-def past(cost="9.5"): L = pd.read_csv(LC, index_col=0, parse_dates=True)[cost]; return {"bot": rd(F / "bot_daily.csv.gz"), "learning": L, "limits": rd(F / "limits/daily/C k4 half.csv.gz"), "twins": rd(F / "twins/opening_daily.csv.gz")}
+def past(cost="9.5"): L = pd.read_csv(LC, index_col=0, parse_dates=True)[cost]; return {"bot": rd(F / "bot_daily.csv.gz"), "learning": L, "limits": rd(F / "limits/daily/C k4 half.csv.gz")}
 def swing(d): return np.maximum(d.rolling(90, min_periods=60).std(), d.expanding(60).std()).shift(1)
 def mix(S, parts, sw, most, cap=CAP, live=None):
     """S: name -> daily gains at size 1 -> daily gain of the mix, money it may ask for. A bet with no usual swing yet is out, its part idle."""
@@ -43,10 +44,9 @@ def costs():
     C = candles.panel("1h")["close"]; m = hold.raw("move"); m.index = m.index - pd.Timedelta("1h"); p = hold.base_rule(m.reindex(index=C.index, columns=C.columns)[hold.A:]); px = fast.panel_from(C[hold.A:], "1h"); out = {}
     for c in (9.5, 15, 20): h, r, g, k, f, t, n = fast.run(p, px, 0, c * 1e-4); out[str(c)] = (g - k - f).sum(axis=1).div(n).fillna(0).resample("D").sum()
     d = pd.DataFrame(out); q = rd(F / "learning/tables/trees_4h_binance_daily_to_2021.csv.gz"); print("learning rebuilt: link with its published days", round(d["9.5"].corr(q), 4), "sharpe", {c: fast.sh(d[c]) for c in d}); d.to_csv(LC, float_format="%.6g")
-MOST_TWINS = 10.      # counted on 2026-12-24 in twins/share/signals/opening_top50.csv.gz (twins' branch): most coins with a bet in one hour to 2021: 10 (2019-10-26 02:00); in 999 hours of 1,000 at most 3
-def subsets(): return [s for k in range(1, 5) for s in itertools.combinations(("bot", *NEW), k)]
+def subsets(): return [s for k in range(1, len(NEW) + 2) for s in itertools.combinations(("bot", *NEW), k)]
 def choose():
-    costs(); most = {"bot": .18, "learning": 1., "limits": .67, "twins": MOST_TWINS}; T0 = past("15"); st = max(swing(d[A:] if k == "bot" else d).first_valid_index() for k, d in T0.items()); H15 = halve(T0); B = [s for s in subsets() if "bot" in s and len(s) > 1]; av = {}
+    costs(); most = {"bot": .18, "learning": 1., "limits": .67}; T0 = past("15"); st = max(swing(d[A:] if k == "bot" else d).first_valid_index() for k, d in T0.items()); H15 = halve(T0); B = [s for s in subsets() if "bot" in s and len(s) > 1]; av = {}
     for p in (1, 2): av[p] = round(float(np.mean([fast.sh(mix({k: H15[k] for k in s}, p, .01, most, None)[0][st:]) for s in B])), 3)
     parts = 1 if av[1] - av[2] >= .1 else 2; grid = [round(.001 * i, 4) for i in range(1, 60)]; ok = [g for g in grid if fall(mix(H15, parts, g, most, None)[0][st:]) <= .2]; sw = max(ok); out = {"first day judged": str(st.date()), "average sharpe, bot as 1 and 2 parts": av, "BOT_PARTS": parts, "SWING": sw, "CAP": CAP, "MOST": most}; CH.write_text(json.dumps(out, indent=1) + "\n"); print(out); R = {"choices": out}
     print("subset | learning's cost | gains | sharpe | at a 20 % fall: % a day, share of 2 %, worst day %, money it may ask for | the rule as it runs: % a day, worst fall %, worst day %, days the cap cuts of 100")
