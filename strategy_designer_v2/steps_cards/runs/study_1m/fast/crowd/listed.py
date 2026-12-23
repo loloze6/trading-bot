@@ -4,7 +4,7 @@ Written before the results (2026-12-24). BRIEFS rule 17, and the study session's
  spot     all_panic and excited (crowd.py), days to 2021, on the 25 coins most traded at the time on Binance spot, dead ones in (the list of then.py), hourly closes and dollars.
  futures  the four rules of forced.py, days to 2024-12-31, on the 25 most traded AT THE TIME among every perpetual Kraken Futures listed at each date, the ones since removed included (its charts still
           serve them): each day the 25 with the most dollars over the 30 days before, listed 90 days; without the 4 final coins (never fetched), dollars, currencies, metals, stocks, wrapped tokens.
-          On the MARK price. A contract that is removed ends at its last mark price (kinder than life).
+          On the MARK price. A removed contract stays at its last mark price (kinder than life); it is no member when that price has not moved for 24 h.
 The average coin, the ranks and new positions are the members' only; a coin that leaves the list keeps its position to the end of its 24 h; money is shared over the members.
 A rule STANDS if Sharpe is at least 0.5 after 9.5 bps and funding, and above 0 one hour late. Expected: excited and all_panic lose a third to a half of their Sharpe; forced ones stay under the bar.
 Whatever comes out, the bar for a candidate stays t 2.9 to 3.3 (30 variants done): standing here only says the figure on our 25 was not made by the choice of the coins.
@@ -28,6 +28,8 @@ def candles(a):
     c, kind, res = a; step = {"1h": 3600, "1d": 86400}[res]; t, end, out = int(pd.Timestamp("2022-03-01").timestamp()), int(END.timestamp()), {}
     while t <= end:
         p = get(f"https://futures.kraken.com/api/charts/v1/{kind}/PF_{'XBT' if c == 'BTC' else c}USD/{res}?from={t}&to={end}"); g = p.get("candles") or []
+        if not g and not out:                            # its servers disagree on dead contracts: an empty answer is asked again
+            for _ in range(3): g = (p := get(f"https://futures.kraken.com/api/charts/v1/{kind}/PF_{'XBT' if c == 'BTC' else c}USD/{res}?from={t}&to={end}")).get("candles") or []
         for x in g:
             if x["time"] // 1000 <= end: out[x["time"] // 1000] = float(x["close"]) if kind == "mark" else float(x.get("volume") or 0)
         if not g or not p.get("more_candles") or g[-1]["time"] // 1000 + step <= t: break
@@ -55,16 +57,18 @@ if __name__ == "__main__":
     if w == "spot":
         A = N.daily_members(); ever = [c for c in A if A[c].any()]; N.table([c + "USDT" for c in ever], "1h", {4: "close", 7: "value"}).to_pickle(CACHE / "then_hours.pkl"); print(len(ever), "coins")
     if w == "futures":
-        a = get("https://futures.kraken.com/api/charts/v1/mark"); C = sorted({x[3:-3].replace("XBT", "BTC") for x in a if x.startswith("PF_") and x.endswith("USD")}); C = [c for c in C if c not in NOT | N.FINAL and wide.ok(c + "USDT") and not (c.endswith("X") and len(c) > 4 and c not in ("DYDX", "BLAST"))]; print(len(C), "perpetuals kept of", len(a))
+        a = {x for k in ("mark", "trade", "spot") * 5 for x in get(f"https://futures.kraken.com/api/charts/v1/{k}")}; C = {x[3:-3].replace("XBT", "BTC") for x in a if x.startswith("PF_") and x.endswith("USD")}; k0 = len(C)     # the list changes from one of its servers to the next: all of 15 calls
+        C |= {p.split("/")[-2][:-4] for p in N.B.ls("data/spot/monthly/klines/", "/") if p.split("/")[-2].endswith("USDT") and p.isascii()}      # and every name Binance ever listed: LUNA's candles are served though no list names it
+        C = sorted(c for c in C if c not in NOT | N.FINAL and wide.ok(c + "USDT") and not (c.endswith("X") and len(c) > 4 and c not in ("DYDX",))); print(k0, "names in Kraken's lists;", len(C), "names asked")
         with ThreadPoolExecutor(10) as ex:
-            Dm, Dv = frame(ex.map(candles, [(c, "mark", "1d") for c in C])), frame(ex.map(candles, [(c, "trade", "1d") for c in C])); T = top((Dm * Dv).where(Dm.notna())); ever = [c for c in T if T[c].any()]; T.to_pickle(CACHE / "listed_top.pkl"); print(Dm.shape[1], "had a candle to 2024;", len(ever), "were ever in the 25:", " ".join(ever), flush=True); assert not N.FINAL & set(Dm)
+            Dm, Dv = frame(ex.map(candles, [(c, "mark", "1d") for c in C])), frame(ex.map(candles, [(c, "trade", "1d") for c in C])); T = top((Dm * Dv).where(Dm.notna())); ever = [c for c in T if T[c].any()]; T.to_pickle(CACHE / "listed_top.pkl"); last = Dm.apply(lambda x: x.last_valid_index()); print("ended before 2024-12-31:", int((last < END.normalize()).sum()), "| last dollars traded over 30 days before the end, none:", int(((Dm * Dv)[-30:].sum() == 0).sum()), "| LUNA days", int(Dm["LUNA"].notna().sum()) if "LUNA" in Dm else None); print(Dm.shape[1], "had a candle to 2024;", len(ever), "were ever in the 25:", " ".join(ever), flush=True); assert not N.FINAL & set(Dm)
             H = frame(ex.map(candles, [(c, "mark", "1h") for c in ever])); H.to_pickle(CACHE / "listed_mark.pkl"); G = list(ex.map(Fo.series, [(c, k) for c in ever for k in ("liquidation-volume", "open-interest")])); pd.concat({(k, c): s for k, c, s in G if len(s)}, axis=1).sort_index().to_pickle(CACHE / "listed_forced.pkl"); print(H.shape, H.index[-1], "coins with closures", sum(1 for k, c, s in G if k.startswith("liq") and len(s)))
     if w == "judge":
         out = {}; X = K.extra(); c = X["close"].reindex(columns=fast.COINS).dropna(axis=1, how="all").asfreq("h"); V = X["value"].reindex(index=c.index, columns=c.columns); on = c.ffill(limit=24).notna()
         for n in ("all_panic", "excited"): assert np.allclose(spot_rule(n, c, V, on), K.signal(n, {"close": c}, {"value": V}), atol=1e-9), n
         q = pd.read_pickle(CACHE / "then_hours.pkl").asfreq("h"); C, V = q["close"], q["value"]; Mb = mask(N.daily_members(), C)
         for n in ("all_panic", "excited"): out[n] = show(n, spot_rule(n, C, V, Mb), C, Mb)
-        C = pd.read_pickle(CACHE / "listed_mark.pkl").asfreq("h"); D = pd.read_pickle(CACHE / "listed_forced.pkl"); Mb = mask(pd.read_pickle(CACHE / "listed_top.pkl"), C); c = Fo.mark().asfreq("h"); d = Fo.data()
+        C = pd.read_pickle(CACHE / "listed_mark.pkl").asfreq("h"); D = pd.read_pickle(CACHE / "listed_forced.pkl"); Mb = mask(pd.read_pickle(CACHE / "listed_top.pkl"), C) & (C.diff().abs().rolling(24, min_periods=1).sum() > 0); c = Fo.mark().asfreq("h"); d = Fo.data()
         for n in Fo.NAMES: assert np.allclose(forced_rule(n, c, d, c.ffill(limit=24).notna() & (d["liquidation-volume"].reindex(index=c.index, columns=c.columns).notna() if n == "forced_market" else True)), Fo.signal(n, {"close": c}, d), atol=1e-9), n
         print("the same positions as before on our coins; members a day on Kraken Futures", {int(y): round(float(v.mean()), 1) for y, v in Mb.sum(axis=1).groupby(Mb.index.year)})
         for n in Fo.NAMES: out[n] = show(n, forced_rule(n, C, D, Mb), C, Mb)

@@ -20,7 +20,7 @@ def raw(k, cols):
 def table(pairs, size, cols):
     with ThreadPoolExecutor(32) as ex:
         keys = [k for ks in ex.map(lambda p: B.ls(f"data/spot/monthly/klines/{p}/{size}/"), pairs) for k in ks if k.endswith(".zip") and k[-11:-4] <= "2021-12"]; d = pd.concat(ex.map(lambda k: raw(k, cols), keys))
-    d["t"] = d.t.dt.floor({"1d": "D", "15m": "15min"}[size]); return d.drop_duplicates(["t", "coin"], keep="last").pivot(index="t", columns="coin").sort_index()
+    d["t"] = d.t.dt.floor({"1d": "D", "1h": "h", "15m": "15min"}[size]); return d.drop_duplicates(["t", "coin"], keep="last").pivot(index="t", columns="coin").sort_index()
 def daily_members():
     v = pd.read_pickle(CACHE / "then_days.pkl")["value"].asfreq("D"); old = v.notna().cumsum() > 90; return v.rolling(30, min_periods=20).mean().shift(1).where(old).rank(axis=1, ascending=False) <= 25
 def worst_in(C, Mb, H=4):
