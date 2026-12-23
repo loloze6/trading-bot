@@ -1,7 +1,7 @@
 """Size, third question: is "after a calm, breaks go on" (states.py) true where it was not found? Same rule, unchanged, on other coins and on earlier years.
   VENV_PYTHON elsewhere.py fetch        the other coins' minutes (~/binance_1m/other/, outside git) and who was among the most traded (universe.json)
   VENV_PYTHON elsewhere.py coins|years  -> elsewhere.json
-RULES AND BAR, written and committed before any result (2026-12-24, 01:25 Paris).
+RULES AND BAR, written and committed before any result (the time is the commit's).
 - The rule, CALM BREAK: the four A variants of states.py in calm (levels one usual day's move away, or the last 24 hours' extremes; held 24 or 72 hours), a quarter of the money each: no choice between them. On the 25 coins, 2018 to 2021: Sharpe 1.23, t 2.46.
 - coins: at each quarter from 2018-01 to 2021-10, the 40 USDT pairs of Binance most traded in the month before, delisted ones included; without our 25, the 4 final coins (never read), dollars and other currencies, and tokens
   with leverage. A coin is bet only in its quarters. The limits of calm stay those of the 25 coins. Beside it the same in agitation and at all times (the 25 showed calm > all > agitated).
@@ -11,7 +11,7 @@ RULES AND BAR, written and committed before any result (2026-12-24, 01:25 Paris)
   with doubt. None: it was the best of 76 tries, dropped.
 - Expected: other coins t about 1.5 to 2.5 (the days are the same, so they repeat part of the luck); earlier years positive, a wide error (3 years: +/- 0.6).
 Why this can't leak: the most traded are read in the month before the quarter; the rest as in states.py."""
-import json, re, sys
+import json, re, sys, time, urllib.error
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np, pandas as pd
 import io, urllib.request, zipfile
@@ -19,7 +19,15 @@ import minutes, orders, states, fast
 from breaks import limits, HERE, DAYS
 OUT = {"ICP", "CVX", "QNT", "MANA", *fast.COINS}; MONEY = set("USDC TUSD PAX USDS USDSB BUSD DAI SUSD UST USDP EUR GBP AUD TRY RUB BRL BIDR BKRW UAH NGN ZAR IDRT PAXG WBTC BTCST USD BTTC".split()); QS = pd.period_range("2018Q1", "2021Q4", freq="Q"); UNI = HERE / "universe.json"; WAYS3 = ("calm", "all", "agitated")
 JOBS = {f"{lv} {hold} {s}": states.J[f"{lv} hold {hold}h follow {s}"] for lv in ("swing", "range") for hold in (24, 72) for s in WAYS3}
-def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=60).read()
+def get(u):
+    for i in range(5):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=60).read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404: raise
+            err = e
+        except Exception as e: err = e
+        time.sleep(2 ** i)
+    raise err
 def value(a):
     p, m = a
     try: z = zipfile.ZipFile(io.BytesIO(get(f"https://data.binance.vision/data/spot/monthly/klines/{p}/1d/{p}-1d-{m}.zip")))

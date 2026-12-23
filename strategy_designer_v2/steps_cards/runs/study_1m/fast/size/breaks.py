@@ -1,6 +1,6 @@
 """Size, first question: when the price leaves its place by a set distance, does it go on or come back, and does the size expected beforehand change the answer?
   VENV_PYTHON breaks.py [flip]     -> breaks.json (breaks_flip.json: the same on minutes whose way is drawn at random)
-RULES AND BAR, written and committed before any result (2026-12-24, 00:40 Paris). Days 2018-01-01 to 2021-12-31, Binance spot minutes, 20 coins of the 25 (the others were listed later).
+RULES AND BAR, written and committed before any result (the time is the commit's). Days 2018-01-01 to 2021-12-31, Binance spot minutes, 20 coins of the 25 (the others were listed later).
 - Every H = 1, 4 or 24 hours (from 00:00 UTC), at each coin without a position: S = expected |move| over the next H hours (scales/share/large_moves.py, `all`, on hours closed before).
 - Two levels, the last minute's close +/- k x S, k = 0.5, 1, 2, waiting H hours. The one touched is the entry; then held H hours. Protection: the opposite level (following), or the same distance again beyond the level (against).
 - Both ways: follow the break; or bet it comes back. Three sets of moments: all; only when S is in the largest fifth of the last year's; only in the smallest fifth.

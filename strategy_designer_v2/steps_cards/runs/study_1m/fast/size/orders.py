@@ -6,6 +6,7 @@ FILLS       - a touched level is a MARKET order sent then: filled at the WORSE, 
             - both levels touched in one minute: the worst order of events. Following: in at one, out at the other, at once. Against: the side that closes the minute worse.
             - in the entry's own minute the protection counts as touched whenever that minute went that far.
             - protection: following, the opposite level; against, `far` times the level's distance from the centre. Then out at the open, `hold` minutes after the entry, or at the minute `until` if it comes first (0: none).
+            - rest=X (against only): the entry is an order resting at the level, filled AT it, and only if the price goes beyond by X (0.0002 = 2 bps). The caller charges its own fee.
             - late=N: the entry and every exit are done N minutes after their moment, at that minute's open; nothing protects meanwhile.
             - a missing minute trades nothing: the next one that exists is used.
 judge(...)  the measures of fast.py on these trades: equal money a coin over the coins open that day, 9.5 bps on every dollar traded, funding by the hour held. The position keeps its entry size.
@@ -30,7 +31,7 @@ def _fill(o, m, level, buy, late, stop):
     g = o[m] if stop else level                          # a stop order jumped over by the minute's open
     p = max(level, g, o[j]) if buy else min(level, g, o[j]); return p, m
 @nb.njit(cache=True)
-def sim(o, h, l, c, at, up, dn, centre, valid, hold, way, far, late, day0, days, cost, until):
+def sim(o, h, l, c, at, up, dn, centre, valid, hold, way, far, late, day0, days, cost, until, rest=0.):
     """trades: entry minute, exit minute, side, entry, exit, level, how it ended (0 time, 1 protection, 2 both in one minute); and gain before costs, costs by day"""
     n = len(o); T = np.empty((len(at), 7)); k = 0; free = 0; G = np.zeros(days); K = np.zeros(days)
     for q in range(len(at)):
@@ -39,14 +40,14 @@ def sim(o, h, l, c, at, up, dn, centre, valid, hold, way, far, late, day0, days,
         side = 0; both = False; m = i
         while m < min(i + valid, n):
             if not np.isnan(o[m]):
-                a, b = h[m] >= up[q], l[m] <= dn[q]
+                a, b = h[m] >= up[q] * (1 + rest), l[m] <= dn[q] * (1 - rest)
                 if a and b:
                     both = True; side = way if way > 0 else (-1 if c[m] > centre[q] else 1); level = up[q] if side * way > 0 else dn[q]; break
                 if a: side = way; level = up[q]; break
                 if b: side = -way; level = dn[q]; break
             m += 1
         if side == 0: continue
-        e, em = _fill(o, m, level, side > 0, late, way > 0)
+        e, em = (level, m) if rest > 0 else _fill(o, m, level, side > 0, late, way > 0)
         if np.isnan(e): continue
         if way > 0: stop = dn[q] if level == up[q] else up[q]
         else: stop = centre[q] + far * (level - centre[q])
@@ -100,6 +101,7 @@ def test():
     t = one(B, 101., 99., -1, far=9.); assert t[0, 2:5].tolist() == [-1, 101, 105], t                 # against: sold at the level, the next price was better, not granted
     t = one(B, 101., 99., -1, far=3.); assert t[0, 6] == 1 and t[0, 4] == 103, t                      # protection at 103 touched in the entry's minute counts
     t = one(B, 101., 99., 1, late=2); assert t[0, 3] == 103 and t[0, 0] == 4, t
+    r = sim(*B, np.array([1]), np.array([102.99]), np.array([99.]), np.array([101.]), 1 + 1, 3, -1, 99., 0, 0, 1, 0., np.array([0]), 2e-4)[0]; assert len(r) == 0, r; r = sim(*B, np.array([1]), np.array([102.9]), np.array([99.]), np.array([101.]), 2, 3, -1, 99., 0, 0, 1, 0., np.array([0]), 2e-4)[0]; assert r[0, 2:5].tolist() == [-1, 102.9, 105], r   # resting: 103 is not 2 bps beyond 102.99; it is beyond 102.9
     X = f(q, q, (100, 102, 98, 101), (99, 99, 99, 99), q, q, q); t = one(X, 101., 99., 1); assert t[0, 6] == 2 and t[0, 3] == 101 and t[0, 4] == 99, t   # both in one minute: in and out, the full loss
     Y = f(q, (90, 90, 90, 90), q, q, q, q, q); t = one(Y, 101., 99., 1); assert t[0, 3] == 90 and t[0, 2] == -1, t     # already beyond when placed
     N = f(q, q, (100, 101, 100, 101), (np.nan,) * 4, (108, 108, 108, 108), (108, 108, 108, 108), (108, 108, 108, 108)); t = one(N, 101., 99., 1); assert t[0, 3] == 108, t   # a missing minute: the next one that exists

@@ -1,6 +1,6 @@
 """Size, second question: after a calm, does the break go on enough to pay? (the first test, breaks.py: at all 9 lengths and distances breaks out of small expected moves did better than breaks out of large ones)
   VENV_PYTHON states.py [flip]     -> states.json (states_flip.json: minutes whose way is drawn at random)
-RULES AND BAR, written and committed before any result (2026-12-24, 01:05 Paris). Days 2018-01-01 to 2021-12-31, Binance spot minutes, 20 coins, fills and costs of orders.py.
+RULES AND BAR, written and committed before any result (the time is the commit's). Days 2018-01-01 to 2021-12-31, Binance spot minutes, 20 coins, fills and costs of orders.py.
 - State, known at each hour: the coin's average hourly |move| over the last 24 hours, divided by its own over the last 30 days. Calm: in the lowest fifth of that ratio over the year before (all coins); agitated: in the highest.
 - A. Every 4 hours, two stop orders for 4 hours: at the last close +/- one usual day's move (24-hour swing x root 24) [`swing`], or at the highest and lowest of the last 24 hours [`range`].
   Followed, held 24 or 72 hours, protection at the opposite level; in calm, at all times, in agitation: 12 variants. In agitation also bet against (protection as far again beyond): 4 variants.
@@ -40,7 +40,7 @@ def coin(a):
         at = H.index[(H.index >= A) & (H.index <= Z + pd.Timedelta("23h")) & (H.index.hour.isin(j["at"]))]; up, dn, ce = levels(j["levels"], H, S, at); q = S.ratio.shift(1).reindex(at); lim = LIM.reindex(at - pd.Timedelta("1h"))
         ok = {"all": q.notna(), "calm": q < lim.lo.to_numpy(), "agitated": q > lim.hi.to_numpy()}[j["set"]].to_numpy() & np.isfinite(up) & (up > dn); up = np.where(ok, up, np.nan); i = ((at - t0) / pd.Timedelta("1min")).astype(int).to_numpy()
         until = i - at.hour.to_numpy() * 60 + 1440 if j.get("day end") else i * 0
-        T, G, K = orders.sim(o, h, l, cl, i, up, dn, ce, j["valid"] * 60, j["hold"] * 60, j["way"], 2., j.get("late", 0), day0, days, fast.COST, until); out[name] = (t0, T, G, K, d0)
+        T, G, K = orders.sim(o, h, l, cl, i, up, dn, ce, j["valid"] * 60, j["hold"] * 60, j["way"], j.get("far", 2.), j.get("late", 0), day0, days, j.get("cost", fast.COST), until, j.get("rest", 0.)); out[name] = (t0, T, G, K, d0)
     return c, out, S.ratio.notna().resample("D").max()
 def limit():
     f = minutes.DIR / "ratio_limits.pkl"
