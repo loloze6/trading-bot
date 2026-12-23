@@ -241,7 +241,7 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 
 **One thing seen from four sides (2026-12-24, 00:30 Paris; days to 2021): sharp falls in agitated markets come back in part, rises do not.** Directions 3 (panic), 5 (orders waiting under the price), 8 (falls in agitation), and 10 (why stops hurt). They are ONE bet, not four: only the best version goes to a final reading, and they are never added up. Its danger is the same everywhere: the coins that never came back, the cost in a panic.
 
-**Are the candidates different bets?** (`fast/together.py`, 2018-09 to 2021; every one was chosen on these days: a CEILING, not a result.)
+**Are the candidates different bets?** (`fast/candidates_beside.py`, 2018-09 to 2021; every one was chosen on these days: a CEILING, not a result.)
 | | Link with the bot (days) | On the bot's 20 worst days | Sharpe, half the risk to it (the bot alone 2.62) | A day at a 20 % fall (the bot alone 0.205 %) |
 |---|---|---|---|---|
 | 2. learning | 0.14 | 0.0 usual days | 4.59 | 0.52 % |

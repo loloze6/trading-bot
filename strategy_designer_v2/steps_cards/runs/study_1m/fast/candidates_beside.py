@@ -1,5 +1,5 @@
 """Are the candidates different bets, and what are they worth together? Days to 2021-12-31 only; nothing is chosen here.
-  VENV_PYTHON together.py      -> together.json
+  VENV_PYTHON candidates_beside.py      -> candidates_beside.json
 Daily series published by each direction, after its own costs. Correlations on sums of 1 and 7 days, 2018-09 to 2021 (the bot's replay starts there); and on the bot's 20 worst days.
 TOGETHER: each series divided by its own past swing (the larger of 90 days and all its past, known the day before), equal parts, beside the bot (half the risk to the bot, half shared by the others).
 Every candidate was CHOSEN on these days, so what they give together here is a ceiling, not a result. Before 2022 is read for them, this table says only which ones are the same bet.
@@ -17,4 +17,4 @@ out["on the bot's 20 worst days, in usual days"] = {c: round(float(u[c].reindex(
 C = [c for c in X if c != "bot"]; groups = {"the bot": ["bot"], **{f"bot + {c}": ["bot", c] for c in C}, "bot + the five": ["bot", *C], "the five alone": C}
 for n, g in groups.items():
     o = [c for c in g if c != "bot"]; z = (.5 * u.bot if "bot" in g and o else u.bot * ("bot" in g)) + (.5 if "bot" in g else 1) * (u[o].mean(axis=1) * len(o) ** .5 if o else 0); out[n] = {"sharpe": sh(z), "distance": fast.distance(z / 100)}; print(n, sh(z), out[n]["distance"])
-(H / "together.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+(H / "candidates_beside.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
