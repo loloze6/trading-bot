@@ -93,7 +93,7 @@ The falls of direction 8's candidate (`size/falls.py`, unchanged), days to 2021.
 | File | What |
 |---|---|
 | `signals/*.csv.gz` | 8 signals in the common format: `us_buyers` and 7 that failed |
-| `gap_z_1h.csv.gz`, `funding_z_1h.csv.gz` | each coin's gap and funding, as z of 30 days, hourly and every 8 hours, from 2020: used by crossing 8 |
+| `gap_z_1h.csv.gz`, `funding_z_1h.csv.gz` | each coin's gap and funding, as z of 30 days, hourly and every 8 hours, from 2020. Crossing 8 used the raw gap (its sign), not this z: `crossing8.py` makes it |
 | `us_gap_1h.csv.gz` | the US gap, one number for the market, hourly from 2017 |
 
 ## Not looked at
