@@ -61,6 +61,6 @@ def more():
     for v, px in (("Kraken", fast.panel("1h")), ("Binance", candles.panel("1h"))):
         C = px["close"]; n = (C.ffill().notna() & C[::-1].ffill()[::-1].notna()).sum(axis=1).resample("D").mean()
         for h in (4, 24):
-            for l in (0, 1): d, T = held(bs.hourly(px, 2, h), C, fast.COST, 1, l); d = (d / n)[lambda x: (x != 0).idxmax():]; out["E a quantity bought once"][f"{h} h, {v}" + (", an hour late" if l else "")] = {"t": t(d), "sharpe": round(float(d.mean() / d.std() * 365 ** .5), 2), "by year": {int(y): round(float(q.mean() / q.std() * 365 ** .5), 2) for y, q in d.groupby(d.index.year)}, "a trade before costs, bps": round(1e4 * float(T.mean()), 1)}
+            for l in (0, 1): d, T = held(bs.hourly(px, 2, h), C, fast.COST, 1, l); d = d / n; d = d[(d != 0).idxmax():]; out["E a quantity bought once"][f"{h} h, {v}" + (", an hour late" if l else "")] = {"t": t(d), "sharpe": round(float(d.mean() / d.std() * 365 ** .5), 2), "by year": {int(y): round(float(q.mean() / q.std() * 365 ** .5), 2) for y, q in d.groupby(d.index.year)}, "a trade before costs, bps": round(1e4 * float(T.mean()), 1)}
     (HERE / "robust_more.json").write_text(json.dumps(out, indent=1) + "\n"); print(json.dumps(out, indent=1)); print(json.dumps(others(24)["a quantity bought once"]))
 if __name__ == "__main__": {"fetch": fetch, "run": run, "more": more}[sys.argv[1]]()
