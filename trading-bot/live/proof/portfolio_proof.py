@@ -151,7 +151,8 @@ def _register_other_coins(dm, strategy, candles_dir, coin, coin_list, interval, 
     def recorded(symbol, cache={}):
         if (candles_dir, symbol) not in cache:
             f = Path(candles_dir) / f"{symbol}.csv"
-            cache[(candles_dir, symbol)] = pd.read_csv(f, parse_dates=["timestamp"]) if f.exists() else None
+            cache[(candles_dir, symbol)] = (pd.read_csv(f, parse_dates=["timestamp"], float_precision="round_trip")
+                                                if f.exists() else None)
         return cache[(candles_dir, symbol)]
 
     rows_of = lambda m: data if m == coin else recorded(m)
@@ -191,7 +192,9 @@ def p1_replay(run_dir, portfolio):
             name, coin = rec.parent.parent.name, rec.parent.name
             path, bar = cfg[name]
             cutoff = pd.Timestamp(info["cutoffs"][bar] if "cutoffs" in info else info["cutoff"])   # paper: per bar size
-            candles = pd.read_csv(s / "candles" / f"{coin}.csv", parse_dates=["timestamp"])
+            # read exactly (round_trip): the default reading moves the last digit of a long number (a volume), and a
+            # record would differ from the engine's by it (found 2026-12-23: v28's rehearsal, 405 of 864 records)
+            candles = pd.read_csv(s / "candles" / f"{coin}.csv", parse_dates=["timestamp"], float_precision="round_trip")
             # the backtest closes the last bar of its data; a run never closes an unfinished one: its candles left out
             start = candles["timestamp"].dt.floor(f"{iv[bar]}s")
             if candles["timestamp"].iloc[-1] + datetime.timedelta(hours=1) < start.iloc[-1] + datetime.timedelta(seconds=iv[bar]):
@@ -356,6 +359,12 @@ def p3(run_dir, portfolio):
             traded = d["succcess_execute_portfolio_rebalance"] == True  # noqa: E712
             q = ((d["postRebalance_current_allocation"] * d["postRebalance_total_value"]
                   - d["previous_allocation"] * d["total_portfolio_value"]).abs() / d["close"]).where(traded, 0.0).fillna(0.0)
+            # a stop closes the position on the last bar's row (PortfolioStateTracker, replace_if_same_bar): that row shows the
+            # closing only; what the bar itself traded before is the change from the coins held after the bar before
+            held = (d["postRebalance_current_allocation"] * d["postRebalance_total_value"] / d["close"]).shift(1)
+            last = d.index[-1]
+            if traded[last] and len(d) > 1:
+                q[last] += abs(d["previous_allocation"][last] * d["total_portfolio_value"][last] / d["close"][last] - held[last])
             px = d["debug_execute_portfolio_rebalance.price"].fillna(d["close"])
             d["cost"] = q * px * fee + q * (px - d["close"]).abs()
             v = d.groupby("day")["postRebalance_total_value"].last()
