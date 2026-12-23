@@ -32,10 +32,10 @@ def coin(a):
     A = [np.concatenate(x) for x in zip(*got)]; i = np.unique(A[0], return_index=True)[1]; A = [x[i] for x in A]
     assert A[0][-1] < pd.Timestamp(last).timestamp() / 60, (c, "rows after", last)
     f.parent.mkdir(parents=True, exist_ok=True); np.savez(f, **dict(zip(("t", "o", "h", "l", "c", "v", "tick"), A))); return c, len(A[0])
-def kraken(c, kind="trade"):
-    f = CACHE / ("fills_kraken" if kind == "trade" else "fills_kraken_mark") / f"{c}.npz"; f.parent.mkdir(parents=True, exist_ok=True)
+def kraken(c, kind="trade", folder=None, last="2023-01-01"):
+    f = CACHE / (folder or ("fills_kraken" if kind == "trade" else "fills_kraken_mark")) / f"{c}.npz"; f.parent.mkdir(parents=True, exist_ok=True)
     if f.exists(): return c, "have"
-    s = "XBT" if c == "BTC" else c; a, z = (int(pd.Timestamp(x).timestamp()) for x in ("2022-03-24", "2023-01-01")); W = 1900 * 60
+    s = "XBT" if c == "BTC" else c; a, z = (int(pd.Timestamp(x).timestamp()) for x in ("2022-03-24", last)); W = 1900 * 60
     def part(x):
         b = get(f"https://futures.kraken.com/api/charts/v1/{kind}/PF_{s}USD/1m?from={x}&to={min(x + W, z) - 60}"); return json.loads(b)["candles"] if b else []
     with ThreadPoolExecutor(3) as ex: k = [q for p in ex.map(part, range(a, z, W)) for q in p]
