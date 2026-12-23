@@ -47,3 +47,21 @@ Batch 2 was written after reading batch 1, so on the same days: its figures are 
 
 ## Shown to be wrong or not looked at yet
 Not looked at: how soon after the signal panic_worst must act (15-minute candles), open positions and forced closures (rule 6), news (400,000 files), social posts.
+
+## The panic, read every 15 minutes (variants 21 to 23; Binance's 15-minute closes, 20 coins)
+When the average coin fell 3 of its swings over 4 hours: LONG the coins that fell most against their own swing, SHORT those that fell least, 24 hours. The error: in fear people sell what falls fastest, whatever it is worth.
+
+**How long the gain lasts** (the hourly rule, entered late): Sharpe 1.10 at once, 0.68 after 15 minutes, 0.33 after 30, 0.05 after 45, -0.11 after 60.
+
+| Variant | t (bar 2.9) | Sharpe | 15 min late | 2018, 19, 20, 21 | Filled in the 1st minute: at 9.5 / 15 / 20 bps | Bot's 2.65 becomes | |
+|---|---|---|---|---|---|---|---|
+| **21 worst**: new ranks at each bar of panic | **3.38** | 1.69 | 0.59 | 0.6, 1.8, 2.4, 2.0 | 1.52 (t 3.02) / 0.70 / -0.08 | **3.01** | **final candidate** |
+| 22 first: ranks of the first bar kept | 2.67 | 1.34 | 0.63 | 1.2, 1.4, 1.1, 1.7 | 1.27 / 0.84 / 0.45 | 2.86 | fails the bar |
+| 23 ends: only the two extreme quarters | 3.05 | 1.53 | 0.64 | -0.1, 1.3, 2.4, 2.3 | 1.36 (t 2.70) / 0.46 / -0.39 | 2.95 | fails the fill checks |
+
+Random times as good: 0 of 100 for the three. Correlation with the bot 0.07. Without any one coin t stays between 2.95 and 3.77; without its 5 best days 2.25 (filled in the 1st minute). In position on 349 days.
+
+**What speaks against it:** the cost. It is gone at 20 bps, and a panic is when books are thin; the cost of those minutes on Kraken Futures is not measured. 5 minutes late t is 2.07. It is the best of 23 tries, a refinement of a rule already seen on the same days.
+2 % of the trades found no price in the minute and were counted without a cost of waiting.
+
+**State: `final.py` is written and proven on 2021, not run on 2022 on. Waits for the study session's answer.**
