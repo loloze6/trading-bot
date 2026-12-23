@@ -2,7 +2,7 @@
 Rules, bar and variants: in each script's header, committed before its result. All to 2021-12-31; 2022 on not read. Prices: `fetch_hourly.py`
 (Binance spot, hourly, 396 coins listed to 2021-12, dead ones in; 7 exchanged coins cut in two; no file after 2021-12 downloaded).
 
-## State (2026-12-24, 01:00 Paris): one candidate, not checked by anyone else. 101 variants, so the bar is t 3.6
+## State (2026-12-24, 00:45 Paris): one candidate, not checked by anyone else. 101 variants, so the bar is t 3.6
 **The candidate (`opening.py`, h): in the hour a coin leaves its 5 twins by 3 usual gaps (24-hour gap), bet against it for 60 minutes.** Decided at the hour's close, Binance prices,
 after 9.5 bps a side and funding, on 15-minute bars (figures of the corrected `fast.py`, below):
 | Coins | Bets a day | Won, of 100 | A bet after costs, at once / 15 min late | Sharpe | t | 15 min late: Sharpe, t | Double cost | 2018, 19, 20, 21 |
@@ -54,7 +54,7 @@ Counted day by day the bot's coins do not go on either (-37 bps, t -1.9): the "g
 
 ## Corrected on the way
 - `fast.py` (study session): a short is no longer paid a funding rate nobody recorded. All scripts rerun; no conclusion moved (tables below: before it; the .json files: after).
-- `opening.py`: 5 bets opened in a month's last hour had no later price to end on. The month after is now fetched: h t 6.42 to 6.78, j 5.48 to 5.59, k and m unchanged.
+- `opening.py`: a few bets opened in a month's last hour had no later price to end on (ALGO, BAND, GXS in h). The month after is now fetched: h t 6.42 to 6.78, j 5.48 to 5.59, k and m unchanged. In j, bets on APPC, DOCK, ICN still end late (712 bars of 12,883, 0.008 of its 13.5 bets of gain).
 
 ## The way there
 | Step | Variants | Answer |
