@@ -18,7 +18,7 @@ def one(j):
     F = cs.funding(ix, [c])[c]; h = float(spread().get(c, 5e-4)); out = {}; live = pd.Series((np.arange(D) * 1440 >= born) * 1.0, index=ix)
     for r in readings:
         k = sim.walk(a, O.assign(i=O.i + bar, x=O.x + bar)[lambda q: q.i < len(a["c"]) - 1] if r == "late" else O, 2e-4 if r == "2 bps beyond" else 0.0); out[r] = sim.days(a, k, F, 5e-4 + h if r == "5 bps + spread" else sim.MARKET)
-        if r == "as decided": T = k.assign(coin=c, day=ix[np.minimum(k.i // 1440, D - 1)])
+        if r == "as decided": T = k.assign(coin=c, day=ix[np.minimum(k.i // 1440, D - 1)], first=np.where(k.em >= 0, k.side * (a["c"][np.maximum(k.em, 0)] / k.ep - 1), 0))
     return c, out, T, live
 def daily(P, L, col=None):
     x = {c: (v[col] if col else v.gross - v.fee - v.fund) for c, v in P.items()}; return pd.DataFrame(x).fillna(0).sum(axis=1).div(L.sum(axis=1).replace(0, np.nan)).dropna()
@@ -29,7 +29,7 @@ def result(rule, name, args=(), bar=60, readings=("as decided", "late", "2 bps b
     d = daily(P["as decided"], L); d = d[(d != 0).idxmax():] if (d != 0).any() else d; e = (1 + d).cumprod(); g = daily(P["as decided"], L, "gross")[d.index]; M = T[T.em < 0]; av = lambda x, q: float((x * q).sum() / q.sum()) if q.sum() else 0.0
     o = {"name": name, "minutes": FOLDER, "days": len(d), "from": str(d.index[0].date()), "to": str(d.index[-1].date())} | st(d) | {"sharpe before costs": fast.sh(g), "a day, % of the account": round(100 * float(d.mean()), 4), "worst fall %": round(100 * float(1 - (e / e.cummax()).min()), 1),
          "sharpe by year": {int(y): fast.sh(v) for y, v in d.groupby(d.index.year) if len(v) > 30}, "orders filled %": round(100 * len(k) / len(T), 1), "filled, trades a day": round(len(k) / len(d), 1), "right, of 100": round(100 * float((k.g > 0).mean()), 1),
-         "right on the 20 % largest": round(100 * float((k.g > 0)[k.g.abs() >= k.g.abs().quantile(.8)].mean()), 1), "gain a filled trade, bps": bps(av(k.g, w)), "its error": bps(((k.g - av(k.g, w)) * w).groupby(k.day).sum().pow(2).sum() ** .5 / W), "costs": bps(av(k.fee, w)), "after costs": bps(av(k.g - k.fee, w)),
+         "right on the 20 % largest": round(100 * float((k.g > 0)[k.g.abs() >= k.g.abs().quantile(.8)].mean()), 1), "gain a filled trade, bps": bps(av(k.g, w)), "its error": bps(((k.g - av(k.g, w)) * w).groupby(k.day).sum().pow(2).sum() ** .5 / W), "inside the minute of the fill": bps(av(k["first"], w)), "costs": bps(av(k.fee, w)), "after costs": bps(av(k.g - k.fee, w)),
          "the filled, from the decision's price": bps(av(k.paper, w)), "missed, would have made": bps(av(M.paper, M["size"])), "all, if every order were filled there": bps(av(T.paper, T["size"])), "exits %: target, protection, due limit, due market": [round(100 * float((k.why == q).mean()), 1) for q in (1, 2, 3, 4)], "entries at market %": round(100 * float((k.ek == 0).mean()), 1),
          "money at work %": round(100 * float(daily(P["as decided"], L, "work").mean()), 1), "purchases, sales: after costs": [bps(av((k.g - k.fee)[m], w[m])) for m in (k.side > 0, k.side < 0)]}
     for r in readings[1:]: o[r] = st(daily(P[r], L))
