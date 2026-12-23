@@ -117,11 +117,17 @@ def test_both_versions_are_compared_at_the_same_risk_with_one_cost_set_for_the_r
 
 def test_the_fills_name_the_cost_set_they_are_near_or_none():
     import fills_cost as F
-    rng = np.random.default_rng(3); n = 400; side = rng.choice([-1, 1], n)
-    f = lambda swing: F.cost_of_fills(pd.DataFrame({"hour": np.arange(n) // 2, "coin": "AUSD", "order": side, "filled": 1.0, "close": 100.0,
-                                                    "price": 100 * (1 + side * .0004 + rng.normal(0, swing, n))}), .0005)
-    x = F.compare(f(.0005), {"AUSD": .0016}, {"AUSD": .0009})
-    assert x["real"] == pytest.approx(.0009, abs=.0001) and x["costs"] == "measured" and x["hours"] == 200           # a sale below the close costs, like a purchase above
-    assert F.compare(f(.02), {"AUSD": .0016}, {"AUSD": .0009})["costs"] is None                                      # too noisy to tell
-    g = pd.DataFrame({"hour": [1, 1], "coin": "AUSD", "order": [1, 1], "filled": [0.0, 1.0], "close": 100.0, "price": [np.nan, 100.0]})
+    rng = np.random.default_rng(3); n = 400; side = rng.choice([-1, 1], n); sets = {"AUSD": .0016}, {"AUSD": .0009}
+
+    def f(swing, first_hour=0.0):
+        d = pd.DataFrame({"hour": np.arange(n) // 2, "coin": "AUSD", "order": side, "filled": 1.0, "mark": 100.0, "price": 100 * (1 + side * .0004 + rng.normal(0, swing, n))})
+        if first_hour:
+            d.loc[d.hour == 0, ["filled", "order", "price"]] = [150.0, 1, 100 * (1 + first_hour)]
+        return F.cost_of_fills(d, .0005)
+    x = F.answer(f(.0005), *sets)
+    assert x["real"] == pytest.approx(.0009, abs=.0001) and x["answer"] == "measured" and x["hours"] == 200          # a sale below the price costs, like a purchase above
+    assert F.answer(f(.02), *sets)["answer"] is None                                                                # too noisy to tell
+    y = F.answer(f(.0001, first_hour=.0030), *sets)
+    assert y["without_each_largest_hour"]["0"] == "measured" and y["answer"] is None                               # one hour alone decides: cannot tell
+    g = pd.DataFrame({"hour": [1, 1], "coin": "AUSD", "order": [1, 1], "filled": [0.0, 1.0], "mark": 100.0, "price": [np.nan, 100.0]})
     assert len(F.cost_of_fills(g, 0)) == 1                                                                           # a refused order paid nothing

@@ -15,4 +15,6 @@ Read after the answer, so it decides nothing; both versions at a 20 % worst fall
 **v28's worst fall at the factors** goes from 19.6 % (spot, 19 coins) to 29.5 % (joined, the same 19) and 29.3 % (24 coins); v8's from 21.7 to 22.9 and 22.8 %. The price series does it, not the coins. Its 8 hourly strategies earn half as much from 2022 on the joined prices (0.53 against 1.03 % a year of the coins' money, before the size); the 25 daily ones 2.53 against 2.68.
 Not the cause: a bounce of spot's hourly prices (an hour's return against the one before: -0.012 on spot, -0.015 joined).
 
-**Open:** which costs are true. The live bot's fills since 2026-12-09 against the hour's close can say it.
+**Which costs are true: settled by the live bot's own trades** (the operator, 2026-12-23: "Go, check the real fees then rerun test 3"). The rule, written before any trade was read, is in `orchestration/path_to_live/helper/fills_cost.py`:
+each trade's price against Kraken's mark price one second before it, plus the fee, averaged by money; the closer cost set is used for the return and the fall, if it is at least 2 standard errors from the other and still named without each of the 3 largest hours. Else the trades cannot tell and KEEP LIVE stands.
+Test 3 is then run once more; that answer is final.

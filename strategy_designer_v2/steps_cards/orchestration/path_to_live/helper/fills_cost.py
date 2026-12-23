@@ -1,13 +1,18 @@
 """Which cost set is true: what the live bot really paid a trade, against the backtest engine's costs and those measured on Kraken's order book (asked by test 3, path_to_live.py).
 
-  VENV_PYTHON orchestration/path_to_live/helper/fills_cost.py FILLS.csv --fee 0.0005     (columns: hour, coin, order, filled, price, close)
+  VENV_PYTHON orchestration/path_to_live/helper/fills_cost.py FILLS.csv --fee 0.0005     (columns: hour, sent_utc, coin, order, filled, price, close)
 
-The rule, written 2026-12-23 before any fill was read: a fill's cost = (its price - the close of the hour decided on) ÷ that close, signed so that paying more is
-positive, plus the fee; averaged over all fills, weighted by the money traded; the same average with each set, on the same fills. The closer set is used, provided the real
-average is at least 2 standard errors from the other one (whole hours drawn again, 10,000 times). Else the fills cannot tell: no answer.
+The rule, written 2026-12-23 before any fill was read (its first form, agreed with the operator, measured from the hour's close; the live session showed that the market's own
+move in the 25 seconds before the order would hide the answer, so the reference is now Kraken's price at the order's own second, and a second condition is added):
+- a fill's cost = (its price - Kraken's mark price one second before it) ÷ that mark price, signed so that paying more is positive, plus the fee;
+- averaged over all fills, weighted by the money traded; the same average with each cost set, on the same fills;
+- the closer set is named, if the real average is at least 2 standard errors from the other one (whole hours drawn again, 10,000 times), and if the same set is still named
+  when each of the 3 hours that traded the most is left out in turn. Else the fills cannot tell.
+Shown, deciding nothing: the same cost from the hour's close (it holds the market's move in the delay, which neither set claims to hold).
 Why this cannot leak: it reads past fills and chooses a cost, never a strategy; no backtest is read.
 """
-import argparse, json, sys
+import argparse, json, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -15,14 +20,24 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 STEPS = HERE.parents[2]
-DRAWS, APART = 10_000, 2.0
+DRAWS, APART, LARGEST = 10_000, 2.0, 3
+MARKS = "https://futures.kraken.com/api/history/v3/market/{}/price?since={}&before={}&sort=desc"        # public, no key
 
 
-def cost_of_fills(f, fee):
-    """Each fill's money and its real cost, a share of the price."""
-    f = f[(f.filled.astype(float).abs() > 0) & f.price.notna() & f.close.notna()].copy()
+def mark(coin, at):
+    """Kraken Futures' mark price in force one second before `at` (the bot writes the time of Kraken's reply): the last of its one-a-second values, else None."""
+    end = int(pd.Timestamp(at, tz="UTC").timestamp() * 1000) - 1000
+    url = MARKS.format(f"PF_{'XBT' if coin == 'BTCUSD' else coin[:-3]}USD", end - 60_000, end)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "python"}), timeout=30) as r:
+        e = json.load(r)["elements"]
+    return float(e[0]["event"]["MarkPriceChanged"]["price"]) if e else None
+
+
+def cost_of_fills(f, fee, reference="mark"):
+    """Each fill's money and its real cost, a share of the price, from the reference price's column. A refused order (nothing filled) paid nothing: left out."""
+    f = f[(f.filled.astype(float).abs() > 0) & f.price.notna() & f[reference].notna()].copy()
     f["money"] = f.filled.astype(float).abs() * f.price.astype(float)
-    f["real"] = np.sign(f.order.astype(float)) * (f.price.astype(float) / f.close.astype(float) - 1) + fee
+    f["real"] = np.sign(f.order.astype(float)) * (f.price.astype(float) / f[reference].astype(float) - 1) + fee
     return f
 
 
@@ -39,6 +54,13 @@ def compare(f, engine, measured, seed=0):
             "costs": near if abs(real - sets[far]) >= APART * err else None}
 
 
+def answer(f, engine, measured):
+    """The rule: the set named on all fills, still named without each of the hours that traded the most."""
+    x = compare(f, engine, measured)
+    x["without_each_largest_hour"] = {str(h): compare(f[f.hour != h], engine, measured)["costs"] for h in f.groupby("hour").money.sum().nlargest(LARGEST).index}
+    return {**x, "answer": x["costs"] if set(x["without_each_largest_hour"].values()) == {x["costs"]} else None}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("fills", type=Path); a.add_argument("--fee", type=float, required=True)
@@ -47,9 +69,13 @@ def main():
     import backtest as bt
     import coin_choice
     venue = coin_choice.venue_table(STEPS / "runs/coin_choice_replay")
-    f = cost_of_fills(pd.read_csv(x.fills), x.fee)
-    coins = {c: c[:-3] for c in f.coin.unique()}
-    print(json.dumps(compare(f, {k: bt.engine_cost(c) for k, c in coins.items()}, {k: venue[c]["fee"] + .5 * venue[c]["spread"] + venue[c]["slip25"] for k, c in coins.items()}), indent=1))
+    f = pd.read_csv(x.fills)
+    f = f[f.filled.astype(float).abs() > 0].copy()
+    with ThreadPoolExecutor(6) as ex:
+        f["mark"] = list(ex.map(mark, f.coin, f.sent_utc))
+    sets = [{k: bt.engine_cost(k[:-3]) for k in f.coin.unique()}, {k: venue[k[:-3]]["fee"] + .5 * venue[k[:-3]]["spread"] + venue[k[:-3]]["slip25"] for k in f.coin.unique()}]
+    f.to_csv(x.fills.with_name(x.fills.stem + ".marks.csv"), index=False)
+    print(json.dumps({"without_a_mark": int(f.mark.isna().sum()), **answer(cost_of_fills(f, x.fee), *sets), "shown, from the hour's close": compare(cost_of_fills(f, x.fee, "close"), *sets)["real"]}, indent=1))
 
 
 if __name__ == "__main__":
