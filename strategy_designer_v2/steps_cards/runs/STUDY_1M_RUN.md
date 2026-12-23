@@ -7,7 +7,7 @@ Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file,
 |---|---|
 | The arithmetic | done, below |
 | 1. Capacity | first figures (one sample of the books; a sample every 30 min is running) |
-| 2. One coin against another | failed on 35 coins; a second test on every pair Binance ever listed is loading |
+| 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); 2022 on left unread |
 | 3. Outside information | nothing found in 14 variants |
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
 | 5. When to add money | after the replay on traded prices |
@@ -73,6 +73,17 @@ The account's size is not the limit up to about 100,000 USD.
 
 **8. Outside information** (`outside.py`): 14 variants on days to 2021; 1 passed (the US 2-year rate on the portfolio, t -3.3) and changed sign from 2022 (+0.5).
 
+**9. One coin against another, the 50 most traded pairs of the day, dead coins included** (`cross_section_wide.py`, days to 2021, 15 bps a trade): **fails the bar written before (t 2.5), by a little.**
+| Long the coins that rose most over | Sharpe | t |
+|---|---|---|
+| 7 days | 0.64 | 1.25 |
+| 14 days | 1.07 | 2.09 |
+| 28 days | 1.16 | 2.26 |
+| 56 days | 0.70 | 1.37 |
+| 112 days | 0.17 | 0.33 |
+
+The four others (last days' fall bought back, 1 and 3 days; calm coins; rising volume): Sharpe -3.56 to 0.19. 28 days earned in each year 2018 to 2021 (+18 to +50 points), as did 14 days. It is the best of 18 tries, so luck is not excluded. The bar is not lowered after the result, and **2022 to 2026 was not read**: those years stay clean for one test of this idea, if the operator wants it. Funding is not charged; whether Kraken Futures lists these coins was not checked.
+
 ## Child sessions
 None.
 
@@ -80,7 +91,7 @@ None.
 | Lead | Variants | Looked at from 2022 |
 |---|---|---|
 | 2, 35 coins | 9 | 0 |
-| 2, every Binance pair | 9 | only if one passes |
+| 2, every Binance pair | 9 | 0 (none passed) |
 | 3, outside information | 14 | 1 |
 | 4, maker orders | 6 (3 of hours, 3 of minutes) | an execution measure, no choice of days |
 | 4, small trades left out | 3 | 3 (figures shown together) |
