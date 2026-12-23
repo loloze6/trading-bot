@@ -207,10 +207,10 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 **28. The main figures reproduce** (2026-12-23): `traded.py` from an empty cache and `traded_costs.py 15` give byte-identical files.
 
 ## What these findings cover, and what they do not
-They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
+They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
 ## Running
-- The second wave, three sessions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
+- The second wave, four sessions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
 - The order books are sampled every 30 minutes (`sample_depth.py`).
 
 ## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
@@ -219,7 +219,6 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 | opened |
 | 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 | opened |
 | 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
-None.
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |

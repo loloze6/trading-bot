@@ -1,4 +1,4 @@
-# Second wave: three directions for faster bets (2026-12-23)
+# Second wave: four directions for faster bets (2026-12-23; the fourth added the same evening)
 
 Asked by the operator (2026-12-23, 23:30 Paris): "because it is the strategy found so far. What i am convinced: pattern and prices follows a fractal approach. If we increase the trading frequency we could increase our profit gain possibility. [...] There are several strategies theories that we have not exploited at all: machine learning, sentiment and crowd emotions/cognitive shortcuts. So no dead end here only a step back and a larger vision."
 Each direction is worked by its own session, conducted by the study session (`../../STUDY_1M_RUN.md`), which checks and merges.
@@ -11,7 +11,7 @@ Known at the start (finding 27; the design session's table):
 - A coin's last hour partly reverses: 10 bps a dollar traded, against 9.5 paid, 4.6 one hour late (to 2021).
 - Our hourly strategies earn 15.6 bps a dollar traded; the daily ones 37.8.
 
-## Rules, the same for the three
+## Rules, the same for the four
 1. **Judge everything with `fast.py`** (read its header first; `test` proves it). Coins, costs (9.5 bps each way), funding, one-bar delay and the measures asked are in it.
 2. **Years to 2021-12-31 choose.** Never load, print or plot a price, return or signal's result after it. `panel()` stops there.
 3. **Write the rules and the bar before each result**, in the script's header, committed before the run. **Count every variant** (a parameter, a threshold, a coin list, a way: each is one).
@@ -60,7 +60,25 @@ Question: **does a model that weighs many small signals at once, on all coins to
 
 ## Direction 3: `crowd`, emotions and mental shortcuts
 Question: **do people's known errors leave a trace we can read live and be paid for?**
-- Start from the theory, one line each: the error, who makes it, who pays, what it leaves in the data, over which time. Then rank them by what our data can show to 2021, and test the first ones: overreaction and panic, herding, anchoring on past highs and round numbers, selling winners too early, lottery-like coins, attention peaks, days and hours (weekends, nights, pay days), forced closures.
+- Start from the theory, one line each: the error, who makes it, who pays, what it leaves in the data, over which time. Then rank them by what our data can show to 2021, and test the first ones: overreaction and panic, herding, anchoring on past highs, selling winners too early, lottery-like coins, attention peaks, days and hours (weekends, nights, pay days), forced closures.
 - Each error gives a prediction with its direction **written before** (not read from the data).
-- Data: the cards of `common/data/` (crowd_mood, public_attention, news_coverage, funding, trade_count_and_size, takers_buying_against_selling, forced_closures, open_positions: rule 6 for the last two), their files or their free source. Many traces are in prices alone (round numbers, past highs, extreme days).
+- Data: the cards of `common/data/` (crowd_mood, public_attention, news_coverage, funding, trade_count_and_size, takers_buying_against_selling, forced_closures, open_positions: rule 6 for the last two), their files or their free source. Many traces are in prices alone (past highs, extreme days).
 - `../outside.py` (14 signals over 20 days, nothing) does not close the subject: here the horizon is hours to days and the mechanism is named.
+
+## Direction 4: `patterns`, pattern recognition and popular trading beliefs
+The operator: "It is going also on pattern recognition, popular trading myths etc.."
+- **First, what was already tested** (`runs/INDEX.md`, `common/idea_category.md`, `04_backtest/`, `strategy-research/`): not redone, except at a scale never tried.
+- **A. Beliefs many traders act on**, each turned into ONE exact rule before it is measured: double top and bottom, head and shoulders, triangles, flags, breakouts; hammer, engulfing, doji; support and resistance; Fibonacci levels; golden and death cross; RSI above 70 or below 30; round numbers; the weekend gaps of the regulated bitcoin futures; "buy the rumour, sell the news"; months and days said good or bad; the halving cycle; alt season; full moon. Three possible answers: it works, the opposite works, nothing. **Read both ways, each way a variant.**
+- **The full list, its rules, its scales and the bar for that number of tries are committed before any result is read. The whole table is published, failures included.** A belief with too few cases to tell (the halving: 2 or 3) is said so, not judged.
+- **A figure is known only when it is confirmed, from closed bars**: a double top at the break that confirms it, never at its second top. Each figure's code has a test that adding later bars changes nothing before them.
+- **B. Patterns found by the machine**: the current price shape against past ones (nearest neighbours, groups of shapes), scaled by the coin's own swing so that one shape is recognised at 15 min, 1 h, 4 h and 1 d. Compared with past shapes only, whose outcome was already over. Test on random outcomes: it must give nothing.
+
+## Who does what, where directions meet
+| Subject | Direction | The others |
+|---|---|---|
+| Follow-through or reversal after a move, by scale; which moves will be large; 15-minute candles | 1 scales | read its table and code |
+| Round numbers, chart figures, RSI, gaps, months, days, moon | 4 patterns | 3 leaves them out |
+| Past highs as an anchor, panic, herding, lottery coins, attention, nights and weekends as moments of thin crowds | 3 crowd | 4 leaves them out |
+| Any signal that shows something to 2021 | the one that found it | 2 learning may add it, counted as a variant |
+
+**Sharing code and signals:** a piece useful to another direction goes in your folder's `share/`, with a line in your `RUN.md` (what it gives, its unit, why it can't leak); tell the study session, which checks it and merges it into `study-1m-20261223`, from where the others take it: `git fetch origin study-1m-20261223 && git merge --no-edit FETCH_HEAD`. Sessions do not write to each other.
