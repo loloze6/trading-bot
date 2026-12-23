@@ -91,3 +91,25 @@ def test_the_accepted_fall_moves_only_the_size(tmp_path):
 def test_the_cap_is_written_as_given(tmp_path):
     doc = json.loads((_build(tmp_path / "pf", max_leverage=2.5) / "portfolio.json").read_text())
     assert doc["max_leverage"] == 2.5 and doc["stop_fall"] == 0.40
+
+
+def test_the_tested_size_is_copied_from_test_3_and_refused_without_it(tmp_path, monkeypatch):
+    from live.tools import portfolio_from_research as tool
+    monkeypatch.setattr(tool, "STEPS", tmp_path)
+    f = tmp_path / "orchestration" / "combine" / "portfolios" / "v1" / "path_to_live.json"
+    f.parent.mkdir(parents=True)
+    size = {"coin_factor": {"BUSD": 2.0, "AUSD": 3.0}, "default_coin_factor": 2.5, "correlation_factor": 1.6, "max_drawdown_factor": 0.99,
+            "worst_fall_at_the_factors": 0.2016, "accepted_fall": 0.4, "reference_daily_vol": 0.01, "measured_on": "active days", "costs": "measured"}
+    say = lambda answer: f.write_text(json.dumps({"3": {"answer": answer, "commit": "c1", "shown": {"new": {"size": size}}}}))
+    with pytest.raises(SystemExit, match="nothing yet"):
+        tool.tested_fields("v1", ["AUSD", "BUSD"], 0.4)
+    say("KEEP LIVE")
+    with pytest.raises(SystemExit, match="test 3 says KEEP LIVE"):
+        tool.tested_fields("v1", ["AUSD", "BUSD"], 0.4)
+    say("BETTER")
+    d = tool.tested_fields("v1", ["AUSD", "BUSD"], 0.4)
+    assert d["size"] == 0.99 and d["coin_scaling"]["correlation_factor"] == 1.6 and list(d["coin_scaling"]["coin_scalar"].items()) == [("AUSD", 3.0), ("BUSD", 2.0)]
+    assert d["stop_fall"] == 0.4 and d["max_leverage"] == 3 and d["sizing_source"]["commit"] == "c1"
+    for coins, fall in ((["AUSD"], 0.4), (["AUSD", "BUSD"], 0.3)):
+        with pytest.raises(SystemExit, match="other coins or another accepted fall"):
+            tool.tested_fields("v1", coins, fall)

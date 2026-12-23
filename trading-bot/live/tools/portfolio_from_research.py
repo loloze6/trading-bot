@@ -1,7 +1,7 @@
 """Write a portfolio folder from a research portfolio version (live_preparation/02_portfolio_config.md).
 
     python live/tools/portfolio_from_research.py VERSION --coins "BTC, ETH, ..." --out portfolios/<name>
-        [--accepted-fall 0.40] [--max-leverage 3] [--no-coin-scaling]
+        [--accepted-fall 0.40] [--max-leverage 3] [--no-coin-scaling] [--tested-size]
 
 Reads the research version (strategy_designer_v2/steps_cards/orchestration/combine/portfolios/<VERSION>/portfolio.json:
 its strategies and weights), finds each strategy's plan as the research finds it (common_record.find_plan) and copies
@@ -18,6 +18,10 @@ live_preparation/03_safety_stop.md, 03_bot_parameters.md): `stop_fall`, the safe
 (one decision: the fall the operator accepts is the fall at which the bot stops), and `max_leverage`, the cap (3, the
 operator's, 2026-12-07). `--no-coin-scaling`: none of them, the file as before (no block, size 1 by its absence, no
 stop, no cap).
+`--tested-size` (2026-12-23): the factors are not measured again but copied from the version's test 3 (its record
+path_to_live.json; strategy_designer_v2/steps_cards/common/path_to_live.md): measured on the live coins' own backtests, at the
+costs the live bot really pays, so what trades is what was compared. Refused unless test 3 answered BETTER on the same coins and
+the same accepted fall. The file for a go-live is written with it; test 3 itself, which measures them, without.
 The price series: run with the setting PRICE_SERIES=joined (data/price_series.py), it also writes `price_series`, so the
 bot decides on the series the version was tested on (live/candles.py); then `live/tools/warm_up_history.py` writes the
 history it warms up on. Without the setting: no field, Kraken Futures' own candles, the file as before.
@@ -50,7 +54,24 @@ def sizing_fields(version, coins, accepted_fall, max_leverage=MAX_LEVERAGE):
                              "default_scalar": f["default_coin_factor"]}}
 
 
-def build(version, coins, out, accepted_fall=None, coin_scaling=True, max_leverage=MAX_LEVERAGE):
+def tested_fields(version, coins, accepted_fall, max_leverage=MAX_LEVERAGE):
+    """The same fields, copied from the version's test 3 (the size it was compared at)."""
+    f = STEPS / "orchestration" / "combine" / "portfolios" / version / "path_to_live.json"
+    test = (json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}).get("3") or {}
+    if test.get("answer") != "BETTER":
+        sys.exit(f"{version}: no tested size: test 3 says {test.get('answer') or 'nothing yet'}")
+    size = test["shown"]["new"]["size"]
+    if set(size["coin_factor"]) != set(coins) or size["accepted_fall"] != accepted_fall:
+        sys.exit(f"{version}: test 3 was made on other coins or another accepted fall ({size['accepted_fall']}): asked again first")
+    return {"sizing_source": {"version": version, "commit": test["commit"], "accepted_fall": accepted_fall,
+                              "worst_fall_at_the_factors": size["worst_fall_at_the_factors"], "measured_by": "test 3", "costs": size["costs"]},
+            "size": size["max_drawdown_factor"], "stop_fall": accepted_fall, "max_leverage": max_leverage,
+            "coin_scaling": {"on": True, "measured_on": size["measured_on"], "daily_target": size["reference_daily_vol"],
+                             "correlation_factor": size["correlation_factor"], "coin_scalar": {c: size["coin_factor"][c] for c in coins},
+                             "default_scalar": size["default_coin_factor"]}}
+
+
+def build(version, coins, out, accepted_fall=None, coin_scaling=True, max_leverage=MAX_LEVERAGE, tested_size=False):
     """`accepted_fall`: None = the research's default (sizing.ACCEPTED_FALL); it is also the safety stop.
     `coin_scaling` False: no sizing fields, no stop, no cap (the file as before)."""
     sys.path[:0] = [str(STEPS / "orchestration" / "common_record" / "helper"), str(STEPS / "common"),
@@ -70,7 +91,7 @@ def build(version, coins, out, accepted_fall=None, coin_scaling=True, max_levera
             sys.path.insert(0, str(STEPS / "orchestration" / "combine" / "helper"))
             import sizing
             accepted_fall = sizing.ACCEPTED_FALL
-        sized = sizing_fields(version, coins, accepted_fall, max_leverage)
+        sized = (tested_fields if tested_size else sizing_fields)(version, coins, accepted_fall, max_leverage)
     (out / "strategies").mkdir(parents=True)
     strategies = []
     for b in version_doc["books"]:
@@ -101,7 +122,10 @@ if __name__ == "__main__":
                    help="the cap: positions at most this many times the account (default 3, topic 70)")
     a.add_argument("--no-coin-scaling", action="store_true",
                    help="write no sizing factors: no coin_scaling block, no size (1), no sizing_source, no stop, no cap")
+    a.add_argument("--tested-size", action="store_true", help="copy the size and the factors from the version's test 3 (for a go-live)")
     args = a.parse_args()
+    if args.tested_size and args.no_coin_scaling:
+        a.error("--tested-size and --no-coin-scaling exclude each other")
     cap = int(args.max_leverage) if float(args.max_leverage).is_integer() else args.max_leverage
     print(build(args.version, [c.strip().upper() for c in args.coins.split(",") if c.strip()], args.out,
-                args.accepted_fall, not args.no_coin_scaling, cap))
+                args.accepted_fall, not args.no_coin_scaling, cap, args.tested_size))
