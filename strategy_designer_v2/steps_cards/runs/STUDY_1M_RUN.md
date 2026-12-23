@@ -212,8 +212,17 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
 ## Running
-- The second wave, eight directions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
+- The second wave, ten directions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
 - The order books are sampled every 30 minutes (`sample_depth.py`).
+
+## The second wave, what is known (kept up to date; each direction's `RUN.md` on its branch has the detail; all to 2021)
+| Direction | Variants | Found so far | Not looked at, next |
+|---|---|---|---|
+| 1. scales | 0 | A price is NOT alike at every scale (1 cell of 9; 7 asked): moves under about 4 hours partly come back, moves of 16 hours and more go on. Large moves can be forecast: 45 of the 100 largest found at 4 h (chance 20). Shared code merged | the daily patterns, lengths kept in bars and in hours; after a large 4-hour bar up |
+| 3. crowd | 20 | No candidate. Buying a general panic: t 3.3, but fails its own written check (gain mostly 2016 and 2017). Buying an excited coin: t 3.0, 0.5 against the other coins. In a panic, long the most fallen: t 2.5, lifts the bot from 2.65 to 3.20, gone one hour late | the same at 15 minutes and 1 minute; a coin's own habit after a shock; forced closures |
+| the others | - | no message yet | - |
+
+Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
 
 ## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Direction | Session | Branch | State |
@@ -226,6 +235,8 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 | opened 23:55 |
 | 7. premium | session_012maTgUivTTZEsnnDDSvRT9 | study-1m-premium-20261223 | opened 23:55 |
 | 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 | opened 23:55 |
+| 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 | opened 2026-12-24 00:00 |
+| 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 | opened 2026-12-24 00:00 |
 | the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | opened 23:55; first jobs: `fast.py`, finding 11 |
 
 ## Variants tried (every one is counted)
