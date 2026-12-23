@@ -13,7 +13,7 @@ At each day's end, with the hour that ends then:
 Why this can't leak: the position of day D+1 is decided at D's end on signals complete then; replay days after 2021-12-31 are cut as soon as they are read."""
 import json, sys, numpy as np, pandas as pd, wave1 as w, wave2 as w2
 fast = w.fast; sys.argv = sys.argv[:1]; import replay_days as rd
-d = rd.load().reset_index(); d["day"] = pd.to_datetime(d["day"]); d = d[d.day <= fast.CHOOSE]; print("columns", list(d.columns))
+d = rd.load().reset_index(); d["day"] = pd.to_datetime(d["day"]); d = d[d.day <= fast.CHOOSE]; d["coin"] = d.coin.str.removesuffix("USD"); print("columns", list(d.columns))
 px = fast.panel("1d"); C = px["close"]; p = d.pivot(index="day", columns="coin", values="p").reindex(index=C.index, columns=C.columns).fillna(0); p = p / p.abs().max().max(); pos = p.shift(-1).fillna(0)     # p = the position held during its day: decided at the close before
 def days(pos, k=0): h, r, g, c, f, t, n = fast.run(pos, px, k); return ((g - c - f).sum(axis=1) / n).fillna(0)["2018-09-03":]
 plain = days(pos); bot = pd.read_csv(w.HERE.parent / "bot_daily.csv.gz", index_col=0, parse_dates=True).bot[:fast.CHOOSE]; cc = plain.corr(bot.reindex(plain.index)); print("the bot played here: Sharpe", fast.sh(plain), "| the committed one", fast.sh(bot), "| correlation", round(cc, 3)); assert cc > .9
