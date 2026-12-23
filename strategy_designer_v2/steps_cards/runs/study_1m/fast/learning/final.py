@@ -1,6 +1,7 @@
 """The ONE final candidate of direction 2, learning_trees_4h: trees, 4 hours, set A, 25 research coins, exactly walk.py's (its header holds every setting and the trading rule). Nothing is chosen here.
   VENV_PYTHON final.py dry     the same code on the years to 2021: must give the figures already known (this proves the script; it reads nothing after 2021 and fetches nothing)
   VENV_PYTHON final.py probe   the mark price's fetch, tested by COUNTING candles on 3 coins: no price is shown, kept or used
+  VENV_PYTHON final.py fetch   what the reading needs, put on disk beforehand: Binance hours and the mark price to 2026-08-31; prints dates and COUNTS only, no price is shown or used (allowed by the study session, 2026-12-24)
   VENV_PYTHON final.py read    ONCE, only after the checker has rebuilt it to 2021 AND the study session has said yes: 2022-01-01 to 2026-08-31 -> fast/final_reads/learning_trees_4h.json, tables/final.json
 Signals from Binance spot's hours (as to 2021; a coin Binance no longer lists has no signal, so no position); a new model every 3 months goes on, taught on all the hours before it.
 JUDGED ON TWO, in the one run (rule 16): Kraken Futures' MARK price (made from quotes; from 2022-03, each coin from its first mark hour) and Binance's closes (the source it was chosen on).
@@ -41,10 +42,13 @@ def kraken_signals(p):     # as had.py's: Kraken's own hours, the 35 signals wit
 def part(a):
     who, q = a; k, X, b, t = JOBS[who]; s, w, *_ = W.walk("trees", 4, X, b, b["close"], teach=t, quarters=q); z = slice(q[0], q[-1] - pd.Timedelta("1h")); return who, s[z], w[z]
 if __name__ == "__main__":
-    what = sys.argv[1]; assert what in ("dry", "probe", "read"); dry = what == "dry"
+    what = sys.argv[1]; assert what in ("dry", "probe", "fetch", "read"); dry = what == "dry"
     if what == "probe":
         for c in ("BTC", "ADA", "SUI"): m = mark(c, "2026-04-01", pd.Timestamp("2026-08-31")); print(c, len(m), "candles of", 24 * 152); sys.exit() if c == "SUI" else None
-    if not dry: fetch(); M = pd.DataFrame({c: mark(c) for c in fast.COINS}).asfreq("h")      # fetched before anything is judged: a failure here has read nothing
+    MK = S.CACHE / "hours_final" / "mark.pkl.gz"
+    if what == "fetch":
+        fetch(); m = {c: mark(c) for c in fast.COINS}; pd.DataFrame(m).asfreq("h").to_pickle(MK); print("\nmark price: hours, first, last"); [print(c, len(v), v.index[0] if len(v) else "", v.index[-1] if len(v) else "") for c, v in m.items()]; sys.exit()
+    if not dry: assert MK.exists(), "final.py fetch first"; M = pd.read_pickle(MK)
     X, base = S.build(fast.COINS) if dry else S.build(fast.COINS, LAST, S.load(fast.COINS, LAST, "hours_final")); Q = W.Q if dry else pd.date_range("2022-01-01", "2026-10-01", freq="QS"); ix = base["close"].index
     px = fast.panel("1h", final=None if dry else NAME); Xk, bk = kraken_signals(px); same = [k for k in X if k not in ("volume1", "takers1", "volume24", "takers24", "trade size")]; join = lambda x, y: pd.concat([x, y.reindex(ix).add_prefix("k.")], axis=1); bb = {k: join(base[k], bk[k]) for k in base}; teach = bb["close"].notna(); teach[[c for c in teach if c.startswith("k.")]] = False
     JOBS = {"candidate": ("", X, base, None), "Kraken's own hours": ("", {k: join(X[k], Xk[k]) for k in same}, bb, teach)}; jobs = [(w, Q[i:i + 2]) for w in JOBS for i in range(len(Q) - 1)]
