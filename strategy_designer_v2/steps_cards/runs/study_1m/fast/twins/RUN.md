@@ -2,31 +2,59 @@
 Rules, bar and variants: in each script's header, committed before its result. All to 2021-12-31; 2022 on not read. Prices: `fetch_hourly.py`
 (Binance spot, hourly, 396 coins listed to 2021-12, dead ones in; 7 exchanged coins cut in two; no file after 2021-12 downloaded).
 
-## State (2026-12-24, 00:30 Paris): one candidate, not checked by anyone else. 99 variants, bar t 3.3
+## State (2026-12-24, 00:45 Paris): one candidate, not checked by anyone else. 101 variants, so the bar is t 3.6
 **The candidate (`opening.py`, h): in the hour a coin leaves its 5 twins by 3 usual gaps (24-hour gap), bet against it for 60 minutes.** Decided at the hour's close, Binance prices,
-after 9.5 bps a side and funding, on 15-minute bars:
+after 9.5 bps a side and funding, on 15-minute bars (figures of the corrected `fast.py`, below):
 | Coins | Bets a day | Won, of 100 | A bet after costs, at once / 15 min late | Sharpe | t | 15 min late: Sharpe, t | Double cost | 2018, 19, 20, 21 |
 |---|---|---|---|---|---|---|---|---|
-| **h) 50 most traded, price step 5 bps or less** | 2.9 | 56 | 34 / 17 bps | 3.19 | 6.44 | 1.83, 3.70 | 1.58 | 5.6, 3.0, 3.3, 1.4 |
-| i) h with its twins the other way | 16.1 (sides) | 45 | 12 / 2 | 2.52 | 5.09 | 0.77, 1.56 | -1.02 | 5.4, 1.8, 1.8, 0.8 |
-| j) ranks 51 to 100, not used to form the idea | 2.1 | 56 | 39 / 16 | 2.80 | 5.49 | 1.30, 2.55 | 1.61 | 5.2, 2.8, 2.2, 2.1 |
-| k) the 25 coins the bot trades | 0.8 | 53 | 21 / 24 | 0.98 | 1.92 | 1.21, 2.37 | -0.10 | -0.1, 1.0, 1.0, 1.6 |
+| **h) 50 most traded, price step 5 bps or less** | 2.9 | 56 | 35 / 18 bps | 3.36 | 6.78 | 1.97, 3.98 | 1.71 | 5.6, 3.6, 3.3, 1.4 |
+| i) h with its twins the other way | 16 (sides) | 45 | 12 / 3 | 2.70 | 5.46 | 0.91, 1.84 | -0.94 | 5.4, 2.4, 1.8, 0.8 |
+| j) ranks 51 to 100, not used to form the idea | 2.1 | 56 | 39 / 17 | 2.85 | 5.59 | 1.35, 2.64 | 1.65 | 5.2, 3.1, 2.2, 2.1 |
+| m) the 25 most traded at the time (rule 17: met) | 1.3 | 56 | 21 / 18 | 1.94 | 3.91 | 1.46, 2.94 | 0.37 | 2.5, 2.5, 1.4, 1.3 |
+| k) the 25 coins the bot trades | 0.8 | 53 | 21 / 24 | 0.98 | 1.92 | 1.20, 2.35 | -0.10 | -0.1, 1.0, 1.0, 1.6 |
 
-In money, each bet 10 % of a fixed account: h +40 % a year (15 min late +21 %), by year 67, 39, 32, 20, worst fall 13 %; j +33 %; **k +4.6 % a year**. Daily series: `opening_daily.csv.gz`.
-Beside the bot (2.65), a quarter of the risk: h 3.29, j 3.13, k 2.83.
+In money, each bet 10 % of a fixed account, a year: h +41 % (15 min late +23), by year 67, 45, 32, 20; j +34; m +11; **k +4.6**. Daily series: `opening_daily.csv.gz`.
+**Distance to 2 % a day,** at a 20 % worst fall (size chosen knowing these days): h 0.29 % alone; the bot 0.23, with a quarter of the risk in h 0.28, j 0.32, m 0.26, k 0.25.
+Closer would come first from the cost (19 of the 54 bps a bet), then from more coins (h and j are different coins); a lower threshold brings more bets but nothing 15 minutes late.
 
-**What it is.** The gap to other coins matters, twins less: the coin's own 24-hour move without other coins gives t 2.4; five coins at random as twins (one draw) 5.6; the last hour's gap 5.8, but nothing 15 minutes late.
+**What it is.** The gap to other coins matters, twins less: the coin's own 24-hour move without other coins gives t 2.4; five coins at random as twins (one draw) 5.6; the last hour's gap 5.9, but nothing 15 minutes late.
 Not a bounce of the last trade (`first_hour.py`, 4,339 cases): 0 bps come back in the first minute, 11 in 5 minutes, 27 in 15, 57 in 60, above 0 each year. The 23 hours after add nothing on average.
-**Neighbours of h:** usual gaps 2 and 4: t 4.3 and 6.4; held 30 and 90 minutes: 3.9 and 7.7. 15 minutes late, 2 usual gaps leaves t 0.2 and 30 minutes 1.3. None replaces the rule.
+**Neighbours of h:** usual gaps 2 and 4: t 4.3 and 6.4; held 30 and 90 minutes: 4.2 and 8.1. 15 minutes late, 2 usual gaps leaves t 0.2 and 30 minutes 1.7. None replaces the rule.
 
 **What speaks against it**
 - The idea was formed on h's own coins and years (`first_hour.py`): h's t is too high for that. j holds other coins, but the same years and the same market.
-- It shrinks: 67, 39, 32, 20 % a year.
+- It shrinks: 67, 45, 32, 20 % a year.
 - k is weak: t 1.92; without its 5 best coins, or its 10 best days, Sharpe 0; with 2 usual gaps it loses.
 - "One bar late" is 15 minutes here. One hour late nothing is left.
-- 9.5 bps is what the bot pays on its own coins, not on small coins in a violent hour. The true spread then was not measured. Double cost leaves h 1.58.
+- 9.5 bps is what the bot pays on its own coins, not on small coins in a violent hour. The true spread then was not measured. Double cost leaves h 1.71, m 0.37.
 - Many of these coins had no perpetual to 2021: half of the gain is shorts. How many Kraken lists was not checked for this list.
-- The 1st of the month counts an open case as new (seen on reading the code): without that day, t 6.37 instead of 6.44.
+- The 1st of the month counts an open case as new (seen on reading the code): without that day, t 6.73 instead of 6.78.
+
+## Following the coin that left (`follow.py`, asked by the study session): fails
+The other side of step 4 below: with the coin, its twins the other way, one hour late, 24 hours. Thought of after the table, on the same coins, so its t is already too high.
+| Coins | Sharpe | t (3.6 asked) | One more hour late | bps a dollar (cost 9.5) | 2018, 19, 20, 21 |
+|---|---|---|---|---|---|
+| the bot's 25, Kraken | 0.46 | 0.94 | 0.71 | 21 | 1.1, 0.1, -0.3, 0.7 |
+| the bot's 25, Binance | 0.44 | 0.87 | 0.74 | 21 | -0.6, 0.1, 0.4, 0.9 |
+| the 25 most traded at the time | -0.91 | -1.84 | -0.32 | -1 | -1.6, -1.1, -2.0, -0.4 |
+
+Keeping the sides equal would cost 0.17 of the cost already charged. Distance to 2 % a day: 0.014 %.
+**Same bet as the others?** (`overlap.py`) Of its coin-hours, 32 in 100 are in crowd's "excited" the same way, 51 in 100 in direction 1's lead; weekly gains go together at 0.30 and 0.46 (coin alone). In part, yes.
+**Large coins or coins known to have survived?** (`follow_table.csv`) What the coin does against its twins in the 24 hours from one hour after the gap, + = goes on, bps, average of coin-hours:
+| Rank by value at the time | All | The bot's coins | The others |
+|---|---|---|---|
+| 1 to 10 | +39 | +19 | +68 |
+| 11 to 25 | -78 | -4 | -102 |
+| 26 to 50 | -164 | +68 | -193 |
+| 51 to 100 | -167 | +16 | -172 |
+
+At the same rank, from the 11th on, the bot's coins do not come back and the others do: having been picked as alive in 2026 explains it more than size. Size counts too, for the ten largest.
+Counted day by day the bot's coins do not go on either (-37 bps, t -1.9): the "going on" is a few long episodes. Hours of one episode are counted several times: these t are too high.
+**A lead, not tried:** outside the ten largest, coins that ROSE away come back by 90 to 200 bps in the 24 hours starting an hour later (fallen ones 9 to 49). It needs shorts on small coins, which the bot could not have then.
+
+## Corrected on the way
+- `fast.py` (study session): a short is no longer paid a funding rate nobody recorded. All scripts rerun; no conclusion moved (tables below: before it; the .json files: after).
+- `opening.py`: a few bets opened in a month's last hour had no later price to end on (ALGO, BAND, GXS in h). The month after is now fetched: h t 6.42 to 6.78, j 5.48 to 5.59, k and m unchanged. In j, bets on APPC, DOCK, ICN still end late (712 bars of 12,883, 0.008 of its 13.5 bets of gain).
 
 ## The way there
 | Step | Variants | Answer |
@@ -38,6 +66,7 @@ Not a bounce of the last trade (`first_hour.py`, 4,339 cases): 0 bps come back i
 | 5. The gap against its own moving average (`moving_gap.py`) | 6 | wide, 10 days: t 3.69, one hour late 0.49; the bot's 25 coins below 0 at 5, 10 and 30 days: fails its written condition |
 | 6. The first hour, minute by minute (`first_hour.py`) | 6 | a steady return over the hour, not a bounce |
 | 7. That hour alone (`opening.py`) | 4 + 6 controls | the candidate above |
+| 8. Following the coin that left (`follow.py`) | 2 | fails |
 
 **1. Most gaps never close.** Wide list (50 most traded, dead coins in), acting every 4 hours, for one pair trade, bps of one side's money, 38 of cost taken:
 | Learning / trading | Trades | Came back: share, gain | Never back: share, gain | Average | Sharpe | One bar late |
@@ -69,5 +98,8 @@ The wide list starts with 10 to 12 finely priced coins in 2018. 12 months of lea
 ## Not looked at
 The true spread in those hours; Kraken Futures' own prices; which of these coins Kraken lists; other minutes of decision than the full hour; limit orders to enter; pairs chosen by how often their gap closed.
 
+## Shared
+`share/signals/` (common format, to 2021): `opening_top50`, `opening_51_100`, `opening_top25`, `opening_ours` (against the coin, 1 hour, known at the hour's close), `gap_ours` (the coin's side, 24 hours; failed). Can't leak: closed bars, lists from past months.
+
 ## Next
-The checker rebuilds h, j and k from raw prices. Then, only on the study session's yes, the one read of 2022-01-01 to 2026-08-31 (its script is not written; no price after 2021 was downloaded).
+The checker rebuilds h, j, m and k from raw prices. Then, only on the study session's yes, the one read of 2022-01-01 to 2026-08-31 (its script is not written; no price after 2021 was downloaded).
