@@ -218,8 +218,9 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 ## The second wave, what is known (kept up to date; each direction's `RUN.md` on its branch has the detail; all to 2021)
 | Direction | Variants | Found so far | Not looked at, next |
 |---|---|---|---|
-| 1. scales | 0 | A price is NOT alike at every scale (1 cell of 9; 7 asked): moves under about 4 hours partly come back, moves of 16 hours and more go on. Large moves can be forecast: 45 of the 100 largest found at 4 h (chance 20). Shared code merged | the daily patterns, lengths kept in bars and in hours; after a large 4-hour bar up |
+| 1. scales | 0 | Found a fault in the shared judge (per-trade figures left out the way out; fixed 2026-12-24 00:05; Sharpe, t and years were right). A price is NOT alike at every scale (1 cell of 9; 7 asked): moves under about 4 hours partly come back, moves of 16 hours and more go on. Large moves can be forecast: 45 of the 100 largest found at 4 h (chance 20). Shared code merged | the daily patterns, lengths kept in bars and in hours; after a large 4-hour bar up |
 | 3. crowd | 20 | No candidate. Buying a general panic: t 3.3, but fails its own written check (gain mostly 2016 and 2017). Buying an excited coin: t 3.0, 0.5 against the other coins. In a panic, long the most fallen: t 2.5, lifts the bot from 2.65 to 3.20, gone one hour late | the same at 15 minutes and 1 minute; a coin's own habit after a shock; forced closures |
+| 4. patterns | 0 | On daily bars the campaign already tested support and resistance, RSI, crosses, squeezes, doji, weekends; about 35 beliefs left, at 1 h, 4 h, 1 d, both ways; bar t 3.6 | the whole table |
 | the others | - | no message yet | - |
 
 Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
