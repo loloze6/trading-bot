@@ -1,5 +1,5 @@
 """The minute a coin first traded against dollars on Coinbase (USD) and against won on Upbit (KRW), to 2021-12-31. Free public candles, no key.
-  /root/venv/bin/python events/fetch_openings.py coinbase|upbit   -> events/share/openings_<venue>.csv (coin, first_minute_utc)
+  /root/venv/bin/python events/fetch_openings.py coinbase|upbit [late]   -> events/share/openings_<venue>.csv (coin, first_minute_utc); `late`: to 2024-12-31, file openings_<venue>_late.csv (fifth rule of RUN.md)
 Only the TIME of the first candle is kept, no price. Pairs already open when the venue's record starts are dropped by the caller (first day = the venue's first day).
 What is missing: pairs the venue removed since and no longer lists (Upbit gives only today's markets; Coinbase keeps the removed ones in its list).
 Why this can't leak: a first trade is public the minute it happens; the notice that came before it is not used."""
@@ -7,7 +7,7 @@ import csv, json, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; (HERE / "share").mkdir(exist_ok=True); U = timezone.utc; END = datetime(2022, 1, 1, tzinfo=U)
+HERE = Path(__file__).resolve().parent; (HERE / "share").mkdir(exist_ok=True); U = timezone.utc; LATE = sys.argv[2:] == ["late"]; END = datetime(2025 if LATE else 2022, 1, 1, tzinfo=U)
 def get(u):
     for k in range(8):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client", "Accept": "application/json"}), timeout=30))
@@ -43,5 +43,5 @@ v = sys.argv[1]
 L = [p["id"] for p in get("https://api.exchange.coinbase.com/products") if p["quote_currency"] == "USD"] if v == "coinbase" else [m["market"] for m in get("https://api.upbit.com/v1/market/all") if m["market"].startswith("KRW-")]
 with ThreadPoolExecutor(4 if v == "coinbase" else 2) as ex: R = list(zip(L, ex.map(coinbase if v == "coinbase" else upbit, L)))
 R = sorted((t, p.replace("KRW-", "").replace("-USD", "")) for p, t in R if t and t < END)
-with open(HERE / f"share/openings_{v}.csv", "w", newline="") as f: w = csv.writer(f); w.writerow(["coin", "first_minute_utc"]); [w.writerow([p, t.strftime("%Y-%m-%d %H:%M")]) for t, p in R]
-print(v, "pairs", len(L), "opened to 2021", len(R))
+with open(HERE / f"share/openings_{v}{'_late' if LATE else ''}.csv", "w", newline="") as f: w = csv.writer(f); w.writerow(["coin", "first_minute_utc"]); [w.writerow([p, t.strftime("%Y-%m-%d %H:%M")]) for t, p in R]
+print(v, "pairs", len(L), "opened to", END.year - 1, len(R))

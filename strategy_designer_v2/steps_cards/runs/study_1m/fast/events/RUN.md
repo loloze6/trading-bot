@@ -121,3 +121,11 @@ for 7 days, short from 1 h after, 24 h. 3 variants. Beside, not judged: B on coi
 **Bar:** t at least 2.5 on days of notice (cases of one day averaged) after 20 bps a side and funding; still earning an hour late; a gain in at least 2 of the 3 years. Judged only with 20 cases and 10 days or more.
 **Shown:** the worst case, the worst rise during a bet, the loss it makes with a tenth of the account; on how many cases Kraken Futures had the coin at the time; how fast we would see a notice (`watch_notices.py`).
 **Expected:** A keeps a gain but most of it is gone within minutes, faster each year, and funding takes part of it; B weaker than on spot to 2021; C too few cases.
+
+### Added before any result of the fifth rule was read (2026-12-24): counts show A and B will be too few
+Counted from dates alone: a perpetual was open an hour before entry in 13 cases of A (8 days of notice) and 9 of B (6 with a price elsewhere). Most perpetuals of B opened with the spot pair or after it. By the rule they will be **shown, not judged**. The rule is not loosened.
+The reason of A (holders told that a coin leaves must sell) has two other kinds of notice, where the perpetual exists by nature. Same entry, length, costs, bar and years:
+- **D. Binance puts its warning tag ("Monitoring Tag") on a coin**: short 24 h. The tag was created on 2023-07-26, so there is no earlier data. 6 days of notice: expected too few alone.
+- **E. Binance announces the end of a coin's dollar perpetual**: short 24 h.
+- **F. A, D and E together**, a coin named again within 3 days counted once: **the main one**, since it asks the reason itself with the most cases.
+Variants of this rule: 6 (A to F), bar t 2.5 (up to 7). Counted for the whole direction: 26 + 6 = 32.
