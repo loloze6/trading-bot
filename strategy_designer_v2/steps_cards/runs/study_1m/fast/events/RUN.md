@@ -1,8 +1,8 @@
-# Direction 6: dated events (started 2026-12-24 00:00 Paris)
+# Direction 6: dated events (started 2026-12-23 23:59 Paris)
 
 Question: does the price move in a predictable way around events known in advance, or published at a known second, and does it pay after costs?
 
-## Rules, written before any price was read (2026-12-24, 00:30 Paris)
+## Rules, written before any price was read (2026-12-24, committed 00:05 Paris)
 **When an event counts.** A notice: the millisecond of its `publishDate`. A coin's opening on another exchange: the minute of its first trade there (what was announced before it is not used).
 A scheduled date (central bank, inflation, jobs, options expiry): known a year ahead; its result, only from its hour on.
 
@@ -43,12 +43,12 @@ The scheduled dates (11 to 20) are measured on the 25 research coins together, e
 
 **Known in advance to be weak:** a market that rose most of 2020 and 2021 pays every long (hence the measure less BTC and the random dates); shorting these coins was often impossible to 2021; Kraken Futures lists some 300 coins today, not each of these.
 
-## Second rule, written after the first tables, before its own result (2026-12-24, about 00:50 Paris): could it be sold short?
+## Second rule, written after the first tables, before its own result (2026-12-24, committed 00:12 Paris): could it be sold short?
 The first tables sell coins short at spot prices, as if anyone could. Most could not be sold short. So the short bets 2, 4, 6, 10 are made again **only on coins whose dollar perpetual was already
 trading on Binance at the time of entry (for one hour at least), at the perpetual's own prices, with the funding it paid** (Binance futures archive). Same entry, same length, same costs.
 This version is the one that counts for money; the spot version only says whether the effect exists. 4 more variants (24 in all, bar t 2.9 for up to 30). Under 20 cases: said, not judged.
 
-## Results to 2021 (2026-12-24, 01:20 Paris). Variants counted: 25 (20 written, the 4 "could it be sold short", and bet 2 on coins with no earlier price), bar t 2.9
+## Results to 2021 (2026-12-24, 00:19 Paris). Variants counted: 25 (20 written, the 4 "could it be sold short", and bet 2 on coins with no earlier price), bar t 2.9
 2,326 listing and 458 delisting notices, 4,575 news, 685 others, each with its publication time. Gains in bps of the bet, before the 19 bps of an entry and exit; t after costs, one day = one case.
 
 | # | Bet | Cases (days) | Gain | t | Right, of 100 | Reading |
@@ -75,7 +75,7 @@ This version is the one that counts for money; the spot version only says whethe
 worst fall 41 %; correlation with the bot 0.12, a quarter of the risk in it 2.65 to 2.92. It passes (a), (b) and (c).
 
 **What speaks against bet 20** (`friday_checks.py`), and it is serious:
-- Every day of these years rose: any other day gave +35 bps against Friday's +98 (2016 to 2021). About a third of the gain is only being in a rising market.
+- These years rose: any other day gave +35 bps against Friday's +98 (2016 to 2021). About a third of the gain is only being in a rising market.
 - Days shuffled inside each week, 2,000 times: some day of the week looks as good as Friday in **200 of 2,000**. The bet was written before, not picked among 7 days, but this is no proof.
 - The reason written (options expiry) is not supported: monthly expiries, much larger, give +101, the other Fridays +97. It may be a Friday, not an expiry.
 - It weakens: 2020 and 2021 about +100 bps, 2018 and 2019 about +155.
