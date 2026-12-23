@@ -22,5 +22,10 @@ if __name__ == "__main__":
         for k, t in ((1, 30), (3, 91), (6, 182), (9, 273), (12, 365)):
             v = e[:, t - 1] - 1; line.setdefault(k, float(np.quantile(v, .2))); r[f"passes at {k} months %"] = round(100 * float(((v >= line[k]) & (m[:, t - 1] < .2)).mean()))
         out[w] = r
+    # 10,000 planned for the year: all on day 1, or 1,000 first and the other 9,000 only if the test passes at month 1, 3 or 6 (else the 1,000 goes on alone). No plan is chosen by its best result: the three worlds are shown side by side.
+    for w, x in X.items():
+        f, e = falls(x); m = np.maximum.accumulate(f, axis=1); q = lambda z: [round(float(np.quantile(z, .1))), round(float(np.median(z))), round(float(z.mean()))]; pl = {"all on day 1": q(10000 * (e[:, -1] - 1))}
+        for k, t in ((1, 30), (3, 91), (6, 182)): ok = (e[:, t - 1] - 1 >= line[k]) & (m[:, t - 1] < .2); pl[f"1,000 first, the rest at month {k} if it passes"] = q(1000 * (e[:, -1] - 1) + 9000 * ok * (e[:, -1] / e[:, t - 1] - 1))
+        out[w]["10,000 USD planned: won in the year, USD (1 in 10 below, middle, average)"] = pl
     out["the line, % won since the start"] = {k: round(100 * v, 1) for k, v in line.items()}; print(json.dumps(out, indent=1))
     if "spot" not in sys.argv: (HERE / "adding_money.json").write_text(json.dumps(out, indent=1) + "\n")
