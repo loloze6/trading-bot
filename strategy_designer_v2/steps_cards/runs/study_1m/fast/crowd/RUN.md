@@ -1,3 +1,5 @@
+**READ THIS FIRST (other directions): the sections "Forced closures and open positions", "Step back (30 variants)" and "Forced closures, on the coins listed at each date" show how prices behaved in 2022 to 2024. Whoever will read a rule once from 2022 must not read them, nor `forced.json`, `listed.json`. Everything else stops at 2021.**
+
 # Crowd: do people's known errors pay? (direction 3, started 2026-12-24)
 
 Branch `study-1m-crowd-20261223`. Rules, bar and boundaries: `../BRIEFS.md`. Nothing after 2021-12-31 is read.
@@ -152,3 +154,15 @@ Kraken Futures' own hourly counts, 25 coins, days to 2024-12-31 (forced closures
 - **What is common:** after a large move, up or down, prices rose over the next day. Only the part between coins (panic_worst15) was unlike the bot, and it lasts under 15 minutes on the coins of the time.
 - **Not measured:** the rules other than panic_worst15 on the coins of the time; news and social posts; the first minutes after a forced closure (each execution is public, from 2022-03); these signals as a CONDITION for the bot's own bets (all are in `share/signals/`).
 - **Proposed next, in this order:** 1. the signals as a condition for the bot's bets (cheap, the files exist); 2. forced closures by the minute, for direction 5's limit orders; 3. news, a day of downloads, last.
+
+## `all_panic` and `excited` on the coins of the time, days to 2021 (`listed.py`; no new variant)
+| Rule | On our 25: Sharpe / t | On the 25 of the time: Sharpe / t | One hour late | 2018, 19, 20, 21 | At 15 bps |
+|---|---|---|---|---|---|
+| all_panic | 1.38 / 3.32 (from 2016) | 0.81 / 1.62 | 0.60 | 0.5, 0.0, 0.5, 1.9 | 0.74 |
+| excited | 1.46 / 3.02 | 1.45 / 2.95 | 1.13 | -0.3, 0.3, 1.5, 3.5 | 1.37 |
+
+excited was not made by the choice of the coins (net per dollar traded: ours 87 bps, the others 87). What was said against it stays: thought of after reading the same days, long only, t 0.43 against the other coins.
+
+## Forced closures, on the coins listed at each date (2022 to 2024)
+The 25 most traded on Kraken Futures at each date, removed contracts included (339 names had candles, 81 were ever in the list), mark price. Sharpe: forced -0.09, forced_market 0.54, emptied 0.38, piling -0.25 (t -0.34 to 0.85). Nothing, as on our 25.
+Kraken's servers do not all list the removed contracts, and none lists LUNA: every name was asked for one by one. Opened 90 days before at the earliest, the list starts on 2022-06-20: LUNA's fall is not in it.
