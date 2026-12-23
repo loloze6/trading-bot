@@ -248,7 +248,7 @@ Set aside: a pre-trained price model (Kronos): its training years very likely co
 | 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 | opened 23:55 |
 | 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 | opened 2026-12-24 00:00 |
 | 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 | opened 2026-12-24 00:00 |
-| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | opened 23:55; first jobs: `fast.py`, finding 11 |
+| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | `fast.py` HOLDS for daily returns, Sharpe, t, one bar late (own judge, 9 signals x 3 bars, gaps under 1e-16); 15-minute panel wrong: now refused; finding 11 under way |
 | checker B, for direction 2 | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 | opened 2026-12-24 00:20 |
 
 ## Variants tried (every one is counted)
