@@ -6,6 +6,7 @@
 | 3 | crowd's panic_worst15, to 2021 | withdrawn by its author; no choice of coins, but too fast and too dear, below | `panic.py`, `panic_check.py`, `panic_fills.py`, `panic_others.py` |
 | 4 | Finding 11 on Kraken's mark price | daily strategies: HOLDS (+40.4 to +40.7 % a year); 4h and 1h: running | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
+| 7 | size's falls in agitation, to 2021 | HOLDS to 2021 on every condition written before | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -79,3 +80,15 @@ Conditions written before the result in `us_buyers.py`. Beyond the market = the 
 The two versions differ on 53 days of 1,786. One day, 2021-02-23, is worth 22.8 points: one version had just gone out, the other had not. Theirs without its 5 best days: beyond the market 1.93; without 10, 1.24.
 Passed: the placebo (2,000 shifts, 2018 to 2021, beyond the market: 2.9 of 100 as good, 1.5 for their version; 5 allowed); rule 17, the 25 pairs most traded at the time, 2018 to 2021: Sharpe 0.81, one hour late 0.74, beyond the market t 1.21. It is not merely "long after a rise": that rule gives t 1.27 and 18 % of its hours.
 201 buying stretches, 60 of 100 won; 2017 alone is 157 of the 320 points, 2018 and 2019 together 4.
+
+## 7. Falls in agitation (to 2021 only)
+Conditions written before the result in `falls.py`; all passed. "Our 25" holds 18 coins to 2021.
+| | t | Sharpe | 4 h late, Sharpe | Beyond the market, t | A quantity bought once, Sharpe | Without the 10, 20 best days, t |
+|---|---|---|---|---|---|---|
+| Theirs, our 25 on Kraken | 4.40 | 1.85 | 1.71 | 2.93 | - | 3.21, - |
+| Mine, the same (daily correlation 0.9994) | 4.37 | 1.83 | 1.73 | 2.90 | 1.76 | 3.18, 2.10 |
+| Mine, the 25 pairs most traded at the time, dead ones in, Binance from 2017-10 | 4.30 | 2.11 | 1.94 | 3.89 | 1.95 | 3.08, 2.03 |
+| Mine, the 50 most traded without our 25 | 3.51 | 1.77 | 1.60 | 3.50 | 1.65 | 2.07, 0.99 |
+
+By episode (246 on Kraken, 78 of 100 won) t 5.79, without the 5 best 6.21. Without March 2020 and May 2021 4.71. At 30 bps a side Sharpe 1.50. The 7 stopped coins of the time list were mostly renamed ones; without them t 4.20. The choice "5th of 5 parts" cannot be undone; t 4.37 is above the bar for 106 variants (3.6), but the other coins live the same days and are no independent years.
+`falls_dead.json`: the gain by the market's days before.
