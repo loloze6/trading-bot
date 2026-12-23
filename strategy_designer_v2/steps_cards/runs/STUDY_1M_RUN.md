@@ -70,7 +70,7 @@ All on the replay without hindsight unless said; 25 research coins, **spot price
 
 The account's size is not the limit up to about 100,000 USD.
 
-**5. Maker orders (F12) cost more, not less** (`maker.py`, `maker_minutes.py`; Kraken Futures' own candles): paying at once 8.4 bps; resting 2, 5, 15 minutes then paying: 11.2, 12.6, 14.4; resting 1, 2, 4 hours: 16.8, 18.9, 19.7. After a decision the price goes on in the trade's direction (6 bps in the first hour, 25 in a day), so the orders not filled cost more than the fee saved. Speed is worth money; a resting order is not.
+**5. Maker orders (F12) cost more, not less** (`maker.py`, `maker_minutes.py`; Kraken Futures' own candles): paying at once 8.4 bps; resting 2, 5, 15 minutes then paying: 11.2, 12.6, 14.4; resting 1, 2, 4 hours: 16.8, 18.9, 19.7. After a decision the price goes on in the trade's direction (6 bps in the first hour, 25 in a day), so the orders not filled cost more than the fee saved. Speed is worth money; a resting order is not. **This covers signals that follow the move, as most of ours do; a strategy that waits for the price to come back was not tested** (direction 5 of the second wave).
 
 **6. No gain:** leaving small trades out (`buffer.py`, Sharpe from 2022 1.58 to 1.60 against 1.59); sizing by the recent swing (`sizing_coins.py`, 1.59 and 1.68 against 1.74); more coins (12 coins 1.64, 18 coins 1.72, 25 coins 1.74).
 
@@ -207,10 +207,10 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 **28. The main figures reproduce** (2026-12-23): `traded.py` from an empty cache and `traded_costs.py 15` give byte-identical files.
 
 ## What these findings cover, and what they do not
-They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
+They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
 ## Running
-- The second wave, four sessions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
+- The second wave, five sessions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
 - The order books are sampled every 30 minutes (`sample_depth.py`).
 
 ## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)

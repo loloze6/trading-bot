@@ -8,6 +8,8 @@ What it does
 - judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
   A coin with no bar keeps its position. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
   there is mostly the bounce of the last trade between buyers' and sellers' price, not a bet.
+- "at the maker cost, ONLY IF FILLED": the same trades at 2 bps a side. Not a result: it supposes every resting order is filled at the close, which a market does not grant. It says
+  which ideas fail on the fee alone, to hand to direction 5 (limit orders), which tests the fills.
 - A TRADE = a stretch with a position of one sign on one coin. RIGHT = the stretch gained before costs. CAPTURED = gain before costs / sum of |position| x |move|.
 - beside the bot: a quarter of the risk to the idea, three quarters to the bot's replay (bot_daily.csv.gz: spot to 2021, traded prices from 2022, 9.5 bps x 0.82, funding).
 Why this can't leak: the position is shifted one bar before it earns; no date after 2026-08-31 is read; the signal itself is the caller's duty: at a bar's close, only
@@ -18,7 +20,7 @@ os.environ["PRICE_SERIES"] = "joined"
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
 import cross_section as cs
-COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01-01", "2026-08-31"; COST = 9.5e-4; H = {"15min": .25, "1h": 1, "2h": 2, "4h": 4, "8h": 8, "1d": 24}
+COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01-01", "2026-08-31"; COST, MAKER = 9.5e-4, 2e-4; H = {"15min": .25, "1h": 1, "2h": 2, "4h": 4, "8h": 8, "1d": 24}
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
 def panel(bar, final=None, coins=None):
     z = CHOOSE
@@ -56,6 +58,7 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
         o = {"days": len(d), "sharpe": sh(d), "t": round(float(d.mean() / d.std() * len(d) ** .5), 2) if d.std() > 0 else None, "sharpe before costs": sh(day(g)[d.index]), "a day, % of the account": round(100 * float(d.mean()), 4), "worst fall %": round(100 * float(1 - (e / e.cummax()).min()), 1),
              "trades a day": round(len(T) / len(d), 2), "right, of 100": round(100 * float((T.g > 0).mean()), 1), "right on the 20 % largest": round(100 * float((T.g > 0)[big].mean()), 1), "gain a trade before costs, bps of its size": round(1e4 * float(T.g.sum() / T["size"].sum()), 1), "after costs": round(1e4 * float(T.net.sum() / T["size"].sum()), 1),
              "captured %": round(100 * float(g.sum().sum() / (h.abs() * r.abs()).sum().sum()), 1), "earned per dollar traded, bps (cost 9.5)": round(1e4 * float(g.sum().sum() / t.sum().sum()), 1), "money at work %": round(100 * float((h.abs().sum(axis=1) / n).mean()), 1), "sharpe by year": {int(y): sh(v) for y, v in d.groupby(d.index.year) if len(v) > 30}}
+        dm = d + day(c)[d.index] * (1 - MAKER / COST); o["at the maker cost, ONLY IF FILLED"] = {"sharpe": sh(dm), "t": round(float(dm.mean() / dm.std() * len(dm) ** .5), 2) if dm.std() > 0 else None}
         if k == 0:
             w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
             bot = pd.read_csv(HERE / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()

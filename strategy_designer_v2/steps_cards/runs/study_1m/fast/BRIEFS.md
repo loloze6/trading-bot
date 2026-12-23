@@ -1,4 +1,4 @@
-# Second wave: four directions for faster bets (2026-12-23; the fourth added the same evening)
+# Second wave: five directions for faster bets (2026-12-23; the fourth and fifth added the same evening)
 
 Asked by the operator (2026-12-23, 23:30 Paris): "because it is the strategy found so far. What i am convinced: pattern and prices follows a fractal approach. If we increase the trading frequency we could increase our profit gain possibility. [...] There are several strategies theories that we have not exploited at all: machine learning, sentiment and crowd emotions/cognitive shortcuts. So no dead end here only a step back and a larger vision."
 Each direction is worked by its own session, conducted by the study session (`../../STUDY_1M_RUN.md`), which checks and merges.
@@ -11,7 +11,7 @@ Known at the start (finding 27; the design session's table):
 - A coin's last hour partly reverses: 10 bps a dollar traded, against 9.5 paid, 4.6 one hour late (to 2021).
 - Our hourly strategies earn 15.6 bps a dollar traded; the daily ones 37.8.
 
-## Rules, the same for the four
+## Rules, the same for the five
 1. **Judge everything with `fast.py`** (read its header first; `test` proves it). Coins, costs (9.5 bps each way), funding, one-bar delay and the measures asked are in it.
 2. **Years to 2021-12-31 choose.** Never load, print or plot a price, return or signal's result after it. `panel()` stops there.
 3. **Write the rules and the bar before each result**, in the script's header, committed before the run. **Count every variant** (a parameter, a threshold, a coin list, a way: each is one).
@@ -79,6 +79,28 @@ The operator: "It is going also on pattern recognition, popular trading myths et
 | Follow-through or reversal after a move, by scale; which moves will be large; 15-minute candles | 1 scales | read its table and code |
 | Round numbers, chart figures, RSI, gaps, months, days, moon | 4 patterns | 3 leaves them out |
 | Past highs as an anchor, panic, herding, lottery coins, attention, nights and weekends as moments of thin crowds | 3 crowd | 4 leaves them out |
+| Entries and exits as limit orders, one-minute candles, fills | 5 limits | the others show "at the maker cost, only if filled" (`fast.py` prints it) and tell the study session which ideas fail on the fee alone |
 | Any signal that shows something to 2021 | the one that found it | 2 learning may add it, counted as a variant |
 
+**Results at the maker cost** (all directions): `fast.py` prints them, marked ONLY IF FILLED. They pass no bar: an idea that needs them goes to direction 5.
+
 **Sharing code and signals:** a piece useful to another direction goes in your folder's `share/`, with a line in your `RUN.md` (what it gives, its unit, why it can't leak); tell the study session, which checks it and merges it into `study-1m-20261223`, from where the others take it: `git fetch origin study-1m-20261223 && git merge --no-edit FETCH_HEAD`. Sessions do not write to each other.
+
+## Direction 5: `limits`, strategies made of limit orders
+The operator: "Consider also if the fees are eating the profit we could lower it by taking maker order. Btw, the possibility to have strategies on limit orders instead of market order is also something unexploited".
+Question: **does a strategy whose entry is an order waiting for the price to come to it pay, counted on the orders really filled?**
+- Known: resting an order to execute signals that FOLLOW the move costs more (finding 5: 11 to 20 bps against 8.4), because the price leaves. A signal that expects a RETURN wants the price to come: not tested.
+- Why it matters: 2 bps a side instead of 9.5. On hourly moves (0.63 % on average) one must be right 53 % of the time to pay the cost, not 65 %.
+- **First, the fills, before any strategy.** A simulator on one-minute candles, in your folder (`fast.py` does not simulate fills), with its tests:
+  1. a limit order is filled only when the market trades THROUGH it (beyond by at least one tick; show also beyond by 2 bps), never on a touch;
+  2. an order placed at a bar's close can be filled from the next minute only;
+  3. inside a minute, the worst order of events: entry, then the protection before the target;
+  4. an order is a promise at the price known when it was placed; if the price is already beyond it at that time, it is a market order at the market cost;
+  5. random entries with the same distances must lose about the cost: if they earn, the simulator is wrong.
+- Which market's minutes stand in to 2021 (Binance, public archive): say it, and check that the fills agree with Kraken's. **One exception to rule 2, for this check only**: Kraken Futures' one-minute candles of 2022-03 to 2022-12 beside the stand-in's, to compare WHICH ORDERS ARE FILLED; no gain is computed or shown on them.
+- Costs: maker 2 bps; every market entry or exit 9.5 bps (what the live bot really pays, all included), and beside it 5 bps plus half the coin's spread (`../depth.jsonl`); funding.
+- Always beside a result: the share of orders filled, the gain of the filled ones, and what the missed ones would have made.
+- To try, in this order: the last hour's partial reversal (finding 27) entered at a limit; a fast fall bought or rise sold at a level set beforehand (distance in recent swings, past low or high); the ladder (a few small orders at growing distances); the exit at a limit target, with a market order for the time limit or the protection; our own reversal strategies apart from the trend ones in `../maker.py`; quoting both sides of thin coins, a first estimate only from `../depth.jsonl`. Levels of forced closures: rule 6.
+- The other directions' ideas that fail on the fee alone come to you through the study session.
+- At the end, in words only: what the bot would need to run it (today it sends one market order an hour per coin). No build.
+- A rule's bar, years and count are the same as for the others: the result judged is the daily return on all the money, filled orders only; write its daily series so the study session can put it beside the bot.
