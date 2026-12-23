@@ -1,14 +1,14 @@
 # Direction 8, size (started 2026-12-23, 23:58 Paris)
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
-## State (2026-12-24, 00:35 Paris)
+## State (2026-12-24, 00:26 Paris)
 **Variants tried: 106. One passes the bar to 2021: FALLS IN AGITATION (`falls.py`).** Not found yet: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
 
 ## The candidate
 Every 4 hours, for each coin: if its last 24 hours moved much more than its usual (the highest fifth of the year before) AND it fell, buy a piece sized by the fall; each piece is held 24 hours. Never sells short. Market orders.
 | To 2021, after 9.5 bps a side and funding | bps per dollar traded | Sharpe | t (asked 3.6) | 4 h late | Double cost | Years up |
 |---|---|---|---|---|---|---|
-| **25 coins, Kraken, 2016 to 2021** | 125.7 | **1.85** | **4.40** | 1.69 | 1.69 | 6 of 6 |
+| **25 coins, Kraken, 2016 to 2021** | 125.7 | **1.85** | **4.40** | 1.71 | 1.69 | 6 of 6 |
 | 25 coins, Binance, from 2018 | 112.6 | 1.82 | 3.61 | 1.58 | 1.63 | 4 of 4 |
 | 124 other coins, Binance | 105.2 | 1.69 | 3.38 | 1.51 | 1.53 | 4 of 4 |
 
