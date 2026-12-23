@@ -1,5 +1,5 @@
 """The short bets on coins that had a perpetual at entry: second rule of RUN.md.
-  /root/venv/bin/python -W ignore events/shortable.py    -> events/results/shortable.json, trades_shortable.csv.gz
+  /root/venv/bin/python -W ignore events/shortable.py    -> events/judged/shortable.json, trades_shortable.csv.gz
 Prices: 5-minute opens of the Binance dollar perpetual (first bar starting at or after the time); funding: Binance's own rates paid between entry and exit (a short receives a positive one).
 Why this can't leak: the perpetual must have traded for an hour before the entry; prices are the first at or after each time; nothing after 2021-12-31 is asked for."""
 import io, json, sys, zipfile

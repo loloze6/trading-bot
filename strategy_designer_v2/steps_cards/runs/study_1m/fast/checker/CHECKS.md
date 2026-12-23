@@ -6,7 +6,8 @@
 | 3 | crowd's panic_worst15, to 2021 | withdrawn by its author; no choice of coins, but too fast and too dear, below | `panic.py`, `panic_check.py`, `panic_fills.py`, `panic_others.py` |
 | 4 | Finding 11 on Kraken's mark price | daily strategies: HOLDS (+40.4 to +40.7 % a year); 4h and 1h: running | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
-| 7 | size's falls in agitation, to 2021 | HOLDS to 2021 on every condition written before | `falls.py`, `falls_dead.py`, `falls_*.json` |
+| 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
+| 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -92,3 +93,17 @@ Conditions written before the result in `falls.py`; all passed. "Our 25" holds 1
 
 By episode (246 on Kraken, 78 of 100 won) t 5.79, without the 5 best 6.21. Without March 2020 and May 2021 4.71. At 30 bps a side Sharpe 1.50. The 7 stopped coins of the time list were mostly renamed ones; without them t 4.20. The choice "5th of 5 parts" cannot be undone; t 4.37 is above the bar for 106 variants (3.6), but the other coins live the same days and are no independent years.
 `falls_dead.json`: the gain by the market's days before.
+
+**Correction (2026-12-24).** The time list's t 4.30 counts 2017-10 to 2018-08, when few pairs had the history needed. On its author's days (from 2018-08-26) I find t 3.23, he finds 3.17, daily correlation 0.993: we agree, and the bar of 3.6 is missed (`falls_gap.py`).
+
+## 8. `together.py` (2018-09 to 2021)
+All correlations within rounding (0.005), all Sharpes equal: bot 2.62, half in learning 4.59, half in twins 3.68.
+| Half the risk in | Sharpe |
+|---|---|
+| learning, as published (Binance's closes) | 4.59 |
+| learning, Kraken's closes; and one hour late | 3.97; 4.11 |
+| learning, Kraken's closes, 15 bps; 20 bps | 3.07; 2.25 (under the bot alone) |
+| twins h, as published; 15 minutes late | 3.68; 2.96 |
+| twins on the 25 coins the bot trades; 15 minutes late | 2.52 (under the bot alone); 2.78 |
+
+By week the bot alone is 2.22, with learning 3.93, with twins 3.35. The bot's 2.62 to 2021 is 1.77 from 2022: at that level, learning at half of its Sharpe gives 2.44, twins at half 2.45 (correlations kept).
