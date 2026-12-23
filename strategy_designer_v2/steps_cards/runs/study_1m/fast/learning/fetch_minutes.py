@@ -4,7 +4,7 @@ A minute without a trade has no price. Why this can't leak: used only as the pri
 import io, sys, time, urllib.error, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
-import fetch_hours as F, signals as S, fast
+import walk, fast, signals as S, fetch_hours as F     # fast before fetch_hours, which puts the folder above on the path
 D = S.CACHE / "minutes"; T0 = time.time(); STOP = float(sys.argv[1]) if len(sys.argv) > 1 else 100
 def one(a):
     c, m = a; f = D / f"{c}-{m}.pkl"
