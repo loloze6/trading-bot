@@ -15,11 +15,12 @@
 
 | To find again, 2018-04 to 2021-12 | Kraken spot's closes | Binance's closes |
 |---|---|---|
-| Sharpe, t | 3.03, 5.87 | 3.82, 7.41 |
-| One hour late | 2.80 | 2.91 |
-| At double cost | 0.87 | 1.41 |
+| Sharpe, t | 3.01, 5.84 | 3.80, 7.36 |
+| One hour late | 2.82 | 2.88 |
+| At double cost | 0.86 | 1.39 |
 | Trades a day | 21.8 | 26.5 |
+| Filled at a price one could have: Sharpe, t | first trade after the signal: 3.25, 6.29 | average of minute 1: 3.68, 7.14 |
 
-Daily gains: `results/trees_4h_daily_to_2021.csv.gz` (Kraken), `results/trees_4h_binance_daily_to_2021.csv.gz`. My commands: `fetch_hours.py`, then `walk.py run trees 4 real`; `final.py dry` gives both columns.
+Daily gains: `results/trees_4h_kraken_daily_to_2021.csv.gz`, `results/trees_4h_binance_daily_to_2021.csv.gz` (written by `final.py dry`). My commands: `fetch_hours.py`, then `walk.py run trees 4 real`; `final.py dry` gives both columns.
 
-**Where I would attack first:** outcomes that overlap the start of a quarter; hours missing on one venue (a position is kept through them); the share of the gain made in the first minutes after the hour (the bot acts 16 to 28 seconds after it; I only measured 0 and 60 minutes); the 25 coins chosen knowing they lived; spot's prices standing for the perpetual's.
+**Where I would attack first:** outcomes that overlap the start of a quarter; hours missing on one venue (a position is kept through them); the cost (20 bps a side leaves little: `results/had.md`); the 25 coins chosen knowing they lived; spot's prices standing for the perpetual's.
