@@ -73,3 +73,12 @@ def test_measures():
     m = B.measures(day)
     eq = (1 + day).cumprod()
     assert m["days"] == 4 and math.isclose(m["worst_fall"], round(float((1 - eq / eq.cummax()).max()), 4))
+
+
+def test_a_record_cut_before_its_last_file_is_not_a_record(tmp_path, monkeypatch):
+    monkeypatch.setattr(B, "RECORDS", tmp_path); monkeypatch.setattr(B, "JOINED", True)
+    row = {"run": "r", "id": "i"}
+    for c in ("BTC", "SOL"):
+        (tmp_path / "r" / "i" / c / f"{c}USD" / "w1").mkdir(parents=True)
+    (tmp_path / "r" / "i" / "BTC" / "chart_bars.csv.gz").touch()
+    assert B.has_record(row, "BTC") and not B.has_record(row, "SOL")

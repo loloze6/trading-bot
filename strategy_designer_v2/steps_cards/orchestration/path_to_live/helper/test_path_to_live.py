@@ -86,3 +86,19 @@ def test_on_the_joined_prices_the_history_counts_spots_days_too(tmp_path, monkey
     assert T.history(["AUSD"], dt.date(2026, 5, 4), tmp_path) == (100, "AUSD")
     monkeypatch.setenv("PRICE_SERIES", "joined")
     assert T.history(["AUSD"], dt.date(2026, 5, 4), tmp_path) == (400, "AUSD")
+
+
+def test_both_versions_are_compared_at_the_same_risk_measured_on_the_live_coins():
+    """A version and the same one with every position three times larger get the same daily risk; the size is the accepted fall ÷ (2 x the worst fall), on every coin with a record."""
+    from types import SimpleNamespace
+    import sizing as sz
+    rng = np.random.default_rng(2); days = DAY[:600]
+    ix = pd.MultiIndex.from_product([days, ["AUSD", "BUSD"]], names=["day", "coin"])
+    r = pd.DataFrame({"s": rng.normal(.0005, .01, len(ix))}, ix); r.iloc[1::2] *= 2
+    book = lambda k: SimpleNamespace(R=r * k, P=pd.DataFrame(1.0, ix, ["s"]) * k, weights={"s": .5}, coins=["A", "B"], coin=np.array([c[:-3] for c in ix.get_level_values("coin")]),
+                                     file={"sizing_source": {"accepted_fall": .40}}, m=None)
+    (one, f), (three, g) = P.at_same_risk(book(1)), P.at_same_risk(book(3))
+    day = lambda b: (b.R.s * .5 * b.m).groupby(level="day").mean()
+    assert np.allclose(day(one), day(three), atol=1e-5) and not f["coins_without_record"]
+    assert f["max_drawdown_factor"] == pytest.approx(.40 / (2 * f["worst_fall_at_the_factors"]), rel=1e-3)
+    assert f["coin_factor"]["AUSD"] == pytest.approx(2 * f["coin_factor"]["BUSD"], rel=.1)

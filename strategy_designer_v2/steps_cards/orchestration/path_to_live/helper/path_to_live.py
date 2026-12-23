@@ -148,6 +148,19 @@ def candidate(name, workers=4):
 
 
 # ---- test 3 --------------------------------------------------------------------------------------------------------
+def at_same_risk(book):
+    """The book sized as the rule says, on the live coins' own records: the three factors of common/sizing.md, the last one the accepted fall ÷ (2 x the book's
+    worst fall there). The file's own factors come from the research coins' records, which five live coins do not have. Returns (the book, its factors)."""
+    import copy
+    import sizing as sz
+    coins = [c + "USD" for c in book.coins]
+    cols = [c for c in book.R.columns if book.weights.get(c, 0) > 0]
+    f = sz.factors(book.R[cols], book.P[cols], pd.Series(book.weights)[cols], coins, book.file["sizing_source"]["accepted_fall"])
+    new = copy.copy(book)
+    new.m = np.array([f["max_drawdown_factor"] * f["correlation_factor"] * f["coin_factor"][c + "USD"] for c in book.coin])
+    return new, f
+
+
 def choice(name, workers=None):
     import portfolio_book as pb
     with tempfile.TemporaryDirectory() as tmp:
@@ -161,9 +174,10 @@ def choice(name, workers=None):
     if missing:
         n = sum(map(len, missing.values()))
         return {"answer": None, "why": f"{n} strategy-coin backtests missing: they are run first", "missing": missing}
-    new, live = books["new"].daily(), books["live"].daily()
+    sized = {k: at_same_risk(b) for k, b in books.items()}
+    new, live = sized["new"][0].daily(), sized["live"][0].daily()
     x = lead(new, live)
-    show = {k: {**pb.measures(d), "by_year": {int(y): round(float((1 + g).prod() - 1), 4) for y, g in d.groupby(d.index.year)}} for k, d in (("new", new), ("live", live))}
+    show = {k: {**pb.measures(d), "by_year": {int(y): round(float((1 + g).prod() - 1), 4) for y, g in d.groupby(d.index.year)}, "size": sized[k][1]} for k, d in (("new", new), ("live", live))}
     return {"answer": choice_answer(x), **x, "shown": show, "live_version": books["live"].file["research_version"], "coins": books["new"].coins,
             "from": str(new.index.min().date()), "to": str(new.index.max().date())}
 

@@ -21,7 +21,7 @@ Why this cannot leak: the strategies, weights and sizing rule are fixed before t
 engine's, on data to that bar's close; the factors read volatilities and a worst fall of the records, never choose a
 strategy or a coin by its result; the unit uses the previous close.
 """
-import json, math, subprocess, sys
+import json, math, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -106,8 +106,10 @@ def record_sources(row):
 
 
 def own_records(row):
+    """This tool's finished records: `chart_bars.csv.gz` is the last file `run_records` writes, so a record cut by a stop
+    (2026-12-23: the container restarted in the middle of one) is not one, and is made again."""
     return [(d, {p.name[:-3] for p in d.iterdir() if p.is_dir() and p.name.endswith("USD")})
-            for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/"))]
+            for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/")) if (d / "chart_bars.csv.gz").exists()]
 
 
 def has_record(row, coin):
@@ -129,6 +131,8 @@ def run_records(version, coin_list, python):
             if has_record(r, c):
                 continue
             dest = RECORDS / r["run"] / r["id"] / c
+            if dest.exists():                                # cut before its last file: made again from nothing
+                shutil.rmtree(dest)
             plan = plan or cr.find_plan(r["run"], r["id"])[0]
             print(cr.backtest(plan, python, dest, windows, [c]), flush=True)
             subprocess.run([str(python), str(STEPS / "04_backtest/helper/chart_files.py"), str(dest)], check=True,
