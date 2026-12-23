@@ -34,6 +34,8 @@ Binance's closes, settings unchanged. The first minute was not checked for these
 
 Per dollar traded on `list`: our coins 26.1 bps, the others 27.7. Our 25 do not flatter this one. 5 of the 100 coins had left Binance by 2021-12.
 
+**Only coins with a Binance perpetual open at that hour** (`perpetual.py`, from 2020-01, where the archive starts): 5.14 on the list of the day (one hour late 2.18), 5.08 on coins never seen (3.28), against 5.06 and 4.71 with no condition on the same days. Of the list, 60 of 100 had one in early 2020, 86 in the spring, 94 to 99 after. 2018 and 2019 cannot be judged this way.
+
 ## Two oddities, explained (`lags.py`)
 - `unseen` does not repeat the candidate's sayings exactly on our coins (correlation 0.97): the signals are equal, the order of the coins changes which rows the trees draw.
 - The gain comes mostly in the first two hours, the second as large as the first: the prices do it without any model (an hour's move is partly undone in the 1st and the 2nd hour after, links -0.031 and -0.026, then -0.002). The model's link fades smoothly (0.060, 0.051, 0.033, 0.024), alike on Kraken.
