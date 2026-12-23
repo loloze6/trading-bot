@@ -94,7 +94,8 @@ def account(ev, c, late=0):
     O = (c if isinstance(c, tuple) else coin(c))[0]; d, R = _account(*ev, O, late, DAYS, fast.COST); return d, np.array(R, dtype=float).reshape(-1, 5)     # a trade: gross, after costs, largest size (signed), first and last minute
 def funds(coins):
     import fast
-    return fast.cs.funding(DAY, list(coins)).fillna(.000237).to_numpy()
+    return fast.cs.funding(DAY, list(coins)).to_numpy()
+def paid(x, f): return np.where(np.isnan(f), np.maximum(x, 0) * .000237, x * np.nan_to_num(f))     # x: position x day. No rate on file: a long pays the usual one, a short receives nothing (as fast.py since 2026-12-24)
 @nb.njit(cache=True)
 def _forget(O, H, L, C, seed):
     """the same minutes, each turned up or down by a coin's toss: same sizes, same calm and agitated hours, no memory and no drift. Give it NaN before the coin's first possible
