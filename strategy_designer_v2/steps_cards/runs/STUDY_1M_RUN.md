@@ -213,7 +213,12 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 - The second wave, three sessions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
 - The order books are sampled every 30 minutes (`sample_depth.py`).
 
-## Child sessions
+## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
+| Direction | Session | Branch | State |
+|---|---|---|---|
+| 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 | opened |
+| 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 | opened |
+| 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
 None.
 
 ## Variants tried (every one is counted)
