@@ -2,7 +2,7 @@
 
 Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file, no order, nothing merged. Days after 2026-08-31 choose and tune nothing.
 
-## State (2026-12-23 21:30 Paris)
+## State (2026-12-23 21:45 Paris)
 | Lead | State |
 |---|---|
 | The arithmetic | done, below |
@@ -12,7 +12,7 @@ Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file,
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
 | Daily strategies on another hour of the day | done: they hold at noon (finding 18) |
 | Other markets (gold, oil, indices) | failed (finding 21) |
-| Would more ideas pay | running (`more_ideas.py`) |
+| Would more ideas pay | done: different ones, not more of the same (finding 24) |
 | 5. When to add money | done: findings 17 and 23 |
 | The honest figure on the prices the bot trades | done: +42 to +55 % a year from 2022, about +14 % from 2025 (finding 11) |
 
@@ -125,7 +125,7 @@ Expected before: 33 to 38 %. It is better, and three things hold it down: **from
 **17. When to add money, first reading** (`adding_money.py`, 20,000 years drawn from finding 11's days, trades sent):
 | If the edge is | 1 year in 10 below | The middle year | 1 in 10 above | Years lost | A fall over 20 % |
 |---|---|---|---|---|---|
-| as measured | +9 % | +53 % | +127 % | 4 % | 16 % |
+| as measured | +9 % | +53 % | +127 % | 5 % | 16 % |
 | half of it | -14 % | +20 % | +79 % | 24 % | 50 % |
 | none | -32 % | -5 % | +41 % | 57 % | 81 % |
 
@@ -165,8 +165,22 @@ Asked before: noon at least 60 % of midnight; it gives 84 %. This is the best si
 
 A change of version starts the count again for the edge, not for the machine.
 
+**24. What more research brings** (`more_ideas.py`; the replay's rule on a part of the 229 ideas; spot, paid costs, from 2018-09):
+| Pool | Ideas | Sharpe | From 2022 | From 2025 (± 0.78) |
+|---|---|---|---|---|
+| a random quarter of the families (middle of 6 draws) | 59 | 1.45 | 1.27 | 0.97 |
+| a random half (6 draws) | 112 | 1.79 | 1.39 | 0.92 |
+| found by 2026-11-25 | 140 | 2.13 | 1.91 | 0.58 |
+| found by 2026-11-30 | 171 | 2.24 | 1.86 | 0.54 |
+| found by 2026-12-10 | 200 | 2.19 | 1.80 | 0.63 |
+| all (2026-12-19) | 229 | 2.38 | 1.89 | 1.05 |
+
+Asked before: over +0.2 for the last doubling. The random halves say yes (+0.59); by date, the 38 families found since 11-30 brought +0.14 (1 draw in 10: under +0.04, over +0.36), and +0.03 from 2022. The number of different bets made the portfolio; the research as it ran in December mostly repeats them (NEXT_STEPS A31: 5 of a night's 6 paying ideas repeat a held bet). The dates were tried after reading the halves. More of the same is not the lever; a bet of another kind is.
+
+**25. The coin-against-coin book, completed without reading 2022 on** (`momentum_case.py`): funding does not hurt it (2020 and 2021: Sharpe 1.39 with, 1.35 without; 72 % of the money has its own rate). But Kraken Futures lists **30 of the 50** coins most traded on Binance in August 2026, under the 35 asked before: this exact book cannot be traded; a smaller one on Kraken's own coins must be written and tested. Spread there: 4.6 bps in the middle. So: first one test that says if the effect is real (2022 to 2026-08, rule already written in `cross_section_wide.py check mom28`: Sharpe over 0.5; a true Sharpe of 0.8 passes 3 times in 4, no effect 1 time in 7), then, only if it passes, the version Kraken can trade. **Waits for the operator: it uses these years once.**
+
 ## Running
-- `more_ideas.py`: the replay on a quarter and on half of the ideas: what does more research bring? Rules in the file.
+Nothing long; the order books are sampled every 30 minutes (`sample_depth.py`).
 
 ## Child sessions
 None.
@@ -182,6 +196,7 @@ None.
 | Choosing at the paid cost | 1 | 1 |
 | Daily strategies at noon, and half and half | 2 | 2 |
 | Other markets | 2 (trend; holding all) | 2 |
+| Pool cut at random, and by date | 2 sizes x 6 draws, 3 dates (no choice made) | shown |
 | 4, maker orders | 6 (3 of hours, 3 of minutes) | an execution measure, no choice of days |
 | 4, small trades left out | 3 | 3 (figures shown together) |
 | 4, sizing by swing | 2 | 2 |

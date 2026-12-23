@@ -7,6 +7,9 @@ RULES, written before any result (2026-12-23):
 - Read: the middle Sharpe of the draws at a quarter, half, all. From half to all = what the last doubling of ideas brought: over 0.2 from 2018-09:
   research is still the way to earn more; under 0.1: the portfolio is near what this kind of idea can give, and the next hour goes elsewhere.
 - Expected: quarter 1.5, half 1.9, all 2.2: each doubling brings less. It chooses no idea and no rule; 2022 on is shown, not used to decide.
+- ADDED 2026-12-23 after reading the draws (1.45, 1.79, 2.38), before this result: `dates`, the pool as it stood on 3 dates (11-25: 140 books, 11-30: 171,
+  12-10: 200; all: 229). A random half takes away found bets of every age; this says whether RECENT research still brings. Read: from 11-30 to today
+  (59 to 97 families) over +0.2 Sharpe: research as it runs still pays; under +0.1: more of the same repeats what we hold, and research must look elsewhere.
 Why this can't leak: as the replay: step k reads windows 1 to k; the draws are random."""
 import json, os, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -33,6 +36,15 @@ if __name__ == "__main__":
                 if f.exists(): continue
                 pick = set(np.random.default_rng(seed).permutation(F)[:round(q * len(F))]); ks = [k for k in keys if fam[k] in pick]; r = jr.judge(["distinct_bets"], ks, workers=3); r = r[0] if isinstance(r, tuple) else r
                 f.write_text(json.dumps({"books": len(ks), "seconds": r["seconds"], "sharpe": r["rules"]["distinct_bets"]["figures"]["2018-2026"]["sharpe"], "held": r["rules"]["distinct_bets"]["held_by_step"]}, default=str)); print(q, seed, len(ks), r["seconds"], flush=True)
+    elif sys.argv[1] == "dates":
+        for d in ("2026-11-25", "2026-11-30", "2026-12-10"):
+            ks = jr.universe(d); r = jr.judge(["distinct_bets"], ks, workers=3); r = r[0] if isinstance(r, tuple) else r; (OUT / f"date_{d}.json").write_text(json.dumps({"books": len(ks), "held": r["rules"]["distinct_bets"]["held_by_step"]}, default=str)); print(d, len(ks), r["seconds"], flush=True)
+        R = {d: json.loads((OUT / f"date_{d}.json").read_text()) for d in ("2026-11-25", "2026-11-30", "2026-12-10")}; names = sorted({h for r in R.values() for v in r["held"].values() for h in v})
+        with ProcessPoolExecutor(3) as ex: B = dict(ex.map(rd.one, names, chunksize=2))
+        days = {d: T.priced(held_days(r["held"], B).assign(bar="x").set_index("bar", append=True)) for d, r in R.items()} | {"today": T.priced(rd.load().assign(bar="x").set_index("bar", append=True))}; a = max(d.index.min() for d in days.values()); sh = lambda z: round(float(z.mean() / z.std() * 365 ** .5), 2)
+        out = {n: {"books": R.get(n, {}).get("books", len(keys)), "sharpe": sh(d[a:]), "to 2021": sh(d[a:"2021"]), "from 2022": sh(d["2022":]), "from 2025": sh(d["2025":]), "a year from 2022": float(cp.show(d["2022":] * cp.at20(lambda s: d["2022":] * s))["yearly"])} for n, d in days.items()}
+        i = np.random.default_rng(1).integers(0, 200, (4000, 200)); X = pd.concat(days, axis=1)[a:].fillna(0); wk = X.resample("14D").sum(); i = np.random.default_rng(1).integers(0, len(wk), (4000, len(wk))); f = lambda c: (lambda v: v.mean(1) / v.std(1) * (365 / 14) ** .5)(wk[c].to_numpy()[i])
+        out["today minus 11-30: 1 draw in 10 below, above"] = [round(float(np.quantile(f("today") - f("2026-11-30"), q)), 2) for q in (.1, .9)]; print("from", a, json.dumps(out, indent=1)); (HERE / "more_ideas_dates.json").write_text(json.dumps(out, indent=1) + "\n")
     else:
         R = {f.stem: json.loads(f.read_text()) for f in sorted(OUT.glob("*_*.json"))}; names = sorted({h for r in R.values() for v in r["held"].values() for h in v})
         with ProcessPoolExecutor(3) as ex: B = dict(ex.map(rd.one, names, chunksize=2))
