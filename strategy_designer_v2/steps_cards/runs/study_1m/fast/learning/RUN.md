@@ -52,7 +52,7 @@ Per dollar traded on `list`: our coins 26.1 bps, the others 27.7. Our 25 do not 
 | A few days | without the best 20: 3.11; every half-year above 1.1 |
 | Luck of the seed (older fast.py) | three others: 4.00, 3.99, 3.92 |
 | One family of signals (older fast.py) | without the calendar 3.93, the market 3.15, volumes 3.88, the coin's own moves 2.94 |
-| Neighbouring settings | `tables/neighbours.md`, running |
+| Neighbouring settings, a third lower and higher, and taught on 2 years only | 17 of 17 pass (Binance minute 1: Sharpe 3.22 to 3.86; Kraken, first trade after: 2.78 to 3.49; `tables/neighbours.md`) |
 
 ## Distance to 2 % a day
 Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot with a quarter of the risk in it: 0.23 -> about 0.32 % (Kraken). Closer: other bets not linked to this one; a lower cost.
@@ -64,11 +64,14 @@ Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot 
 - 2018 on Kraken: 0.92.
 - To 2021 the prices are spot's, not the perpetual's.
 
-## Variants: 17
-8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours. Bar for up to 30: t 2.9. Neighbouring settings (rule 11) are not variants and may not replace the candidate.
+## Trading less (`less.py`, variant 22, for after the final read)
+Stay in until the expected gain the other way passes 19 bps: 39 of 100 dollars traded less; at 15 bps Sharpe 3.11 against 2.30, at 20 bps 2.41 against 1.02 (Binance, minute 1). Money always at work.
+
+## Variants: 22
+8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 4 with the others' signals (crossing 11, `together.py`, running); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.
 
 ## Shared (`share/signals/`, fast.share_signal's format)
 `learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. `share/raw/learning_trees_<1|4|8|24>h_<move|size>.csv.gz` (`raw.py`): the raw expected move and size, every hour and coin, basis points. Can't leak: known at the hour's close, from a model taught on hours before its quarter.
 
 ## Not looked at
-Other coins as teachers (308 fetched), several horizons together, the other directions' signals (crossing 11), 15 minutes.
+Other coins as teachers (308 fetched), several horizons together, 15 minutes.
