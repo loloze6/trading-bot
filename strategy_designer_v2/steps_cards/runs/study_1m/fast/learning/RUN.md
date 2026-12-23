@@ -25,6 +25,22 @@ Every hour, for each coin, a model taught on the past only weighs 40 signals mad
 
 Signals from Kraken's own hours, without volumes, the trees taught on Binance: 3.68 and 3.78 on the first and last of these lines. The bot would not need Binance's prices.
 
+## On coins picked without hindsight (rule 17: `at_the_time.py`, `tables/at_the_time_*.json`)
+Binance's closes, settings unchanged. The first minute was not checked for these coins.
+| | Sharpe (t) | One hour late | 15 bps | 20 bps | Coins traded, of them earning before costs |
+|---|---|---|---|---|---|
+| `list`: taught and traded on the 25 most traded of each day, removed ones in | 4.82 (9.4) | 2.79 | 3.27 | 1.84 | 100, 94 |
+| `unseen`: the candidate's teaching, traded only on coins it never saw | 4.48 (8.7) | 3.08 | 3.04 | 1.73 | 82, 77 |
+
+Per dollar traded on `list`: our coins 26.1 bps, the others 27.7. Our 25 do not flatter this one. 5 of the 100 coins had left Binance by 2021-12.
+
+## Two oddities, explained (`lags.py`)
+- `unseen` does not repeat the candidate's sayings exactly on our coins (correlation 0.97): the signals are equal, the order of the coins changes which rows the trees draw.
+- The gain comes mostly in the first two hours, the second as large as the first: the prices do it without any model (an hour's move is partly undone in the 1st and the 2nd hour after, links -0.031 and -0.026, then -0.002). The model's link fades smoothly (0.060, 0.051, 0.033, 0.024), alike on Kraken.
+
+## Back or on (`tables/back_or_on.md`, for direction 5)
+64 trades of 100 go against the coin's last 4 hours (55.9 bps a trade before costs), 35 go with them (45.5). After entry both kinds move their way at once (10 and 7 bps in the 1st hour on average): a resting order would miss a part of it.
+
 ## Other attempts to break it (`doubt.py`, `doubt2.py`, `seeds.py`, `minutes_late.py`: checks, nothing chosen on them)
 | Doubt | Answer |
 |---|---|
@@ -46,13 +62,13 @@ Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot 
 - **Speed**: Sharpe 2.9 one hour late, 0.9 two hours late, 0 at three (Binance).
 - Much of it is one bet on all coins at once (that bet alone: 2.57); its worst fall at full size is 45 %.
 - 2018 on Kraken: 0.92.
-- The 25 coins are those we know lived on. To 2021 the prices are spot's, not the perpetual's.
+- To 2021 the prices are spot's, not the perpetual's.
 
 ## Variants: 17
 8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours. Bar for up to 30: t 2.9. Neighbouring settings (rule 11) are not variants and may not replace the candidate.
 
 ## Shared (`share/signals/`, fast.share_signal's format)
-`learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. Can't leak: known at the hour's close, from a model taught on hours before its quarter.
+`learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. `share/raw/learning_trees_<1|4|8|24>h_<move|size>.csv.gz` (`raw.py`): the raw expected move and size, every hour and coin, basis points. Can't leak: known at the hour's close, from a model taught on hours before its quarter.
 
 ## Not looked at
 Other coins as teachers (308 fetched), several horizons together, the other directions' signals (crossing 11), 15 minutes.
