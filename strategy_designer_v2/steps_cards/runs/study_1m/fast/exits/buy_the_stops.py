@@ -39,10 +39,10 @@ def one(c):
     if A is None: return None
     O, H, L, V = sim.coin(c); C = np.array(A[:, 3]); first = int(np.flatnonzero(~np.isnan(O))[0]) + 90 * 1440
     return c, first // 1440, {(x, h): {l: sim.account(buys(O, L, C, level(H, V, x), h * 60, first), c, l) for l in (0, 60)} for x, h in CASES}, O[::1440]
-def hourly(px, x, h):
+def hourly(px, x, h, look=24, days=20):
     """the position in fast.py's form: 1 from the hourly close that shows the fall, for h hours"""
     H, L, C = px["high"], px["low"], px["close"]; d = pd.DataFrame({"h": 0}, index=C.index); hi, lo, cl = H.resample("D").max(), L.resample("D").min(), C.resample("D").last(); p = cl.shift(1)
-    tr = (np.maximum(hi, p) - np.minimum(lo, p)) / p; V = tr.rolling(20, min_periods=20).mean().shift(1).reindex(C.index.normalize()).set_axis(C.index); lev = H.rolling(24, min_periods=20).max() * (1 - x * V); under = (C <= lev) & lev.notna(); go = (under & ~under.shift(1, fill_value=False)).to_numpy()
+    tr = (np.maximum(hi, p) - np.minimum(lo, p)) / p; V = tr.rolling(days, min_periods=days).mean().shift(1).reindex(C.index.normalize()).set_axis(C.index); lev = H.rolling(look, min_periods=look * 5 // 6).max() * (1 - x * V); under = (C <= lev) & lev.notna(); go = (under & ~under.shift(1, fill_value=False)).to_numpy()
     pos = np.zeros(go.shape)
     for j in range(go.shape[1]):
         end = -1
