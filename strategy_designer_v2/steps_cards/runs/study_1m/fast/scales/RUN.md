@@ -1,7 +1,7 @@
 # Direction 1, scales (started 2026-12-23, 23:50 Paris)
 Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes, their lengths kept in bars, and do they pay there? Everything below stops at 2021-12-31.
 
-## State (2026-12-24, 00:30 Paris)
+## State (2026-12-24, 00:15 Paris)
 **No final candidate. 2022 on was not read.** The nearest: a coin's own 16-hour move goes on (section 5), t 3.0 to 4.0 for 3.6 asked, closed by its own checks.
 | Piece | Answer |
 |---|---|
