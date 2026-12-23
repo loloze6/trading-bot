@@ -37,6 +37,7 @@ from data.feed_registry import (BAR, FEED_AGG, FEED_DELAY_SECONDS, FEED_FAMILIES
 from data.other_coins import columns as other_columns, others
 from execution.execution_handler import MockExecutionHandler
 from execution.portfolio_info import MockPortfolioInfo, PortfolioStateTracker
+from live.compact_states import CompactStates
 from performance.metrics import EnhancedPerformanceTracker
 from strategies.main_strategy import AdvancedStrategy
 
@@ -86,6 +87,7 @@ class Instance:
         self.out_dir.mkdir(parents=True, exist_ok=True)
         self.parts = build_book(strategy.config, coin, strategy.interval, fetch_interval, RECORD_START,
                                 self.out_dir, mode="live")
+        self.parts["portfolio_state_tracker"].states = CompactStates()     # the same rows, packed in memory
         self.data_manager = self.parts["data_manager"]
         self.bot = TradingBot(
             data_manager=self.data_manager, logger=logger, candle_interval_seconds=strategy.interval,
