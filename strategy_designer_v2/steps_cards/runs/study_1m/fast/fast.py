@@ -53,7 +53,8 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
     for k in delays:
         h, r, g, c, f, t, n = run(pos, px, k); day = lambda x: x.sum(axis=1).div(n).fillna(0).resample("D").sum(); d = day(g) - day(c) - day(f); on = h.abs().sum(axis=1).resample("D").sum() > 0
         if not on.any(): out["no trade"] = True; break
-        d = d[on.idxmax():]; b = d - 0; net = g - c - f; s = np.sign(h); T = []
+        d = d[on.idxmax():]; b = d - 0; s = np.sign(h); T = []
+        first, last = s != s.shift(), (s != s.shift(-1)) & s.shift(-1).notna(); net = g - f - (h.abs() * COST).where(first, c) - (h.abs() * COST).where(last, 0)     # a trade pays its own way in AND out (fixed 2026-12-24: the way out was left out)
         for x in h.columns:
             q = s[x]; m = q != 0
             if m.any(): i = (q != q.shift()).cumsum()[m]; T.append(pd.DataFrame({"g": g[x][m].groupby(i).sum(), "net": net[x][m].groupby(i).sum(), "size": h[x][m].abs().groupby(i).mean(), "bars": h[x][m].groupby(i).size(), "way": q[m].groupby(i).first()}))
@@ -78,5 +79,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "test":
         px = panel("1h"); C = px["close"]; assert C.index[-1] <= pd.Timestamp("2021-12-31 23:00"); r = C.pct_change(fill_method=None); up = np.sign(C.shift(-1) / C - 1)
         x = judge(up, px, "always right", save=False, verbose=False); assert x["as decided"]["captured %"] > 99.9 and x["as decided"]["right, of 100"] > 99, x; print("always right: captured", x["as decided"]["captured %"], "| one bar late", x["1 bar late"]["captured %"])
+        k = pd.DataFrame({"BTC": 100.0, "ETH": 100.0}, index=pd.date_range("2020-01-01", periods=240, freq="h")); k.iloc[100:, 0] *= 1.01; q = k * 0; q.iloc[99, 0] = 1; q.iloc[50, 1] = 1; q.iloc[51, 1] = -1; F0 = cs.funding; cs.funding = lambda i, c: F0(i, c) * 0
+        y = judge(q, panel_from(k, "1h"), "one trade", save=False, verbose=False, delays=(0,))["as decided"]; cs.funding = F0; w = y["longs, shorts: after costs, bps"]; assert abs(w[0] - (100 - 3 * 0 - 19 * 2) / 2) < .06 and abs(w[1] + 19) < .06, y; print("a +100 bps trade in and out counts 81, a flat one -19, a turn pays each side once: ok")
         one = judge(C.notna() * 1.0, px, "hold", save=False, verbose=False)["as decided"]; h, r2, g, c, f, t, n = run(C.notna() * 1.0, px); print("holding: trades", one["trades a day"], "captured", one["captured %"], "| BTC gross equals its own moves", bool(abs(g.BTC.sum() - (r2.BTC * (h.BTC > 0)).sum()) < 1e-9))
         s = ((C / C.shift(1) - 1) / r.rolling(720, min_periods=600).std()).clip(-2, 2) / 2; judge((-s).rolling(4, min_periods=1).mean(), px, "last hour reverses, held 4 (finding 27: 10 bps a dollar traded, Sharpe 3.8 before costs, 0.2 after)", save=False)
