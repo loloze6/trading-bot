@@ -138,8 +138,11 @@ def test_the_candle_tool_pages_adds_and_refuses_a_changed_day(tmp_path, monkeypa
     assert len(rows(path)) == 48 and done == (path.name, None, dt.date(2024, 1, 2))
     fetch.fetch("XUSD", dt.date(2024, 1, 4), tmp_path)
     assert len(rows(path)) == 96 and len({r[0] for r in rows(path)}) == 96
+    price["p"] = "1"                                                     # the same price written another way: added, the old rows as they were
+    was = path.read_bytes(); fetch.fetch("XUSD", dt.date(2024, 1, 5), tmp_path)
+    assert len(rows(path)) == 120 and path.read_bytes().startswith(was)
     before, price["p"] = path.read_bytes(), "1.5"
-    said, done = fetch.fetch("XUSD", dt.date(2024, 1, 5), tmp_path)
+    said, done = fetch.fetch("XUSD", dt.date(2024, 1, 6), tmp_path)
     assert "NOT written" in said and done is None and path.read_bytes() == before
 
 

@@ -63,6 +63,13 @@ def candles(symbol, start, until):
     return [out[k] for k in sorted(out)]
 
 
+def same(new, old):
+    """The same candles, read as numbers: Kraken writes one candle now as 45170, now as 45170.0, and a volume's last binary digit varies between two calls
+    (2026-12-23). The hours and the prices equal, the volumes within 1e-9."""
+    return len(new) == len(old) and all(n[0] == o[0] and [float(x) for x in n[1:5]] == [float(x) for x in o[1:5]]
+                                        and abs(float(n[5]) - float(o[5])) <= 1e-9 * max(1.0, abs(float(o[5]))) for n, o in zip(new, old))
+
+
 def fetch(symbol, until, data=None):
     """Writes or extends the coin's file; a summary line."""
     path = (data or DATA) / f"krakenfutures_{symbol}_price_1h.csv"
@@ -71,7 +78,7 @@ def fetch(symbol, until, data=None):
     new = candles(symbol, start, until)
     if old:
         again = [r for r in old if r[0][:10] == str(start)]
-        if new[:len(again)] != again:
+        if not same(new[:len(again)], again):
             return f"{symbol}: NOT written: the candles of {start} differ from the file's", None
         new = new[len(again):]
     if not new:
