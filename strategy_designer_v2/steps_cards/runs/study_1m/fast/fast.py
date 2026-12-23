@@ -16,7 +16,7 @@ What it does
   which ideas fail on the fee alone, to hand to direction 5 (limit orders), which tests the fills.
 - A TRADE = a stretch with a position of one sign on one coin. RIGHT = the stretch gained before costs. CAPTURED = gain before costs / sum of |position| x |move|.
 - "average win / average loss": a rule seldom right pays if its wins are large enough: with R times larger wins, being right more than 1 time in 1 + R is enough.
-- beside the bot: a quarter of the risk to the idea, three quarters to the bot's replay (bot_daily.csv.gz: spot to 2021, traded prices from 2022, 9.5 bps x 0.82, funding).
+- beside the bot: each side over its past swing (90 days; for the idea the larger of 90 days and its whole past, so a rule that slept is not made huge when it wakes); a quarter of the risk to the idea, three quarters to the bot's replay (bot_daily.csv.gz: spot to 2021, traded prices from 2022, 9.5 bps x 0.82, funding).
 Why this can't leak: the position is shifted one bar before it earns; no date after 2026-08-31 is read; the signal itself is the caller's duty: at a bar's close, only
 what was known then, an outside feed at the time it was published."""
 import json, os, sys, time
@@ -84,12 +84,13 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
         if k == 0:
             w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
             bot = pd.read_csv(HERE / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()
-            if len(z) > 200: v = z.rolling(90, min_periods=60).std(); v["x"] = np.maximum(v.x, z.x.expanding(60).std()); u = (z / v.shift(1).replace(0, np.nan)).dropna()     # a rule that slept for weeks is not made huge when it wakes: its swing is at least its whole past's; o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
+            if len(z) > 200: v = z.rolling(90, min_periods=60).std(); v["x"] = np.maximum(v.x, z.x.expanding(60).std()); u = (z / v.shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 1 day": round(float(z.corr().iloc[0, 1]), 2), "correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
             o["distance to 2 % a day"] = {"alone": distance(d)}
             if len(z) > 200: o["distance to 2 % a day"] |= {"the bot, same days": distance(u.bot / 100), "the bot with a quarter of the risk in it": distance((.75 * u.bot + .25 * u.x) / 100)}
         out["as decided" if k == 0 else f"{k} bar late"] = o
     if verbose: print(json.dumps(out, indent=1))
-    if save: p = HERE / "judged"; p.mkdir(exist_ok=True)     # not "results": git ignores every folder of that name; (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
+    # saved in judged/, not results/: git ignores every folder of that name
+    if save: p = HERE / "judged"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "bot":     # made once by the study: STUDY_CACHE=DIR python fast.py bot
@@ -102,4 +103,5 @@ if __name__ == "__main__":
         y = judge(q, panel_from(k, "1h"), "one trade", save=False, verbose=False, delays=(0,))["as decided"]; cs.funding = F0; w = y["longs, shorts: after costs, bps"]; assert abs(w[0] - (100 - 3 * 0 - 19 * 2) / 2) < .06 and abs(w[1] + 19) < .06, y; print("a +100 bps trade in and out counts 81, a flat one -19, a turn pays each side once: ok")
         k.iloc[120, 0] = np.nan; q = (k * 0 + 1).where(k.notna()); tl = [run(q, panel_from(k, "1h"), i)[6 - 1].BTC.sum() for i in (0, 1)]; assert abs(tl[0] - tl[1]) < 1e-9, tl; print("a missing bar costs nothing, on time or late: ok")
         one = judge(C.notna() * 1.0, px, "hold", save=False, verbose=False)["as decided"]; h, r2, g, c, f, t, n = run(C.notna() * 1.0, px); print("holding: trades", one["trades a day"], "captured", one["captured %"], "| BTC gross equals its own moves", bool(abs(g.BTC.sum() - (r2.BTC * (h.BTC > 0)).sum()) < 1e-9))
+        judge(C.notna() * 1.0, px, "self_test", verbose=False); q = json.loads((HERE / "judged/self_test.json").read_text())["as decided"]; assert {"beside the bot", "distance to 2 % a day", "at the maker cost, ONLY IF FILLED"} <= set(q); (HERE / "judged/self_test.json").unlink(); print("a result is saved, with every line: ok")
         s = ((C / C.shift(1) - 1) / r.rolling(720, min_periods=600).std()).clip(-2, 2) / 2; judge((-s).rolling(4, min_periods=1).mean(), px, "last hour reverses, held 4 (finding 27: 10 bps a dollar traded, Sharpe 3.8 before costs, 0.2 after)", save=False)

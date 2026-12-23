@@ -26,7 +26,7 @@ def load(c, folder="choose"):
     for n in "ohlc": a[n] = np.where(real, a[n], cl)
     a["v"] = np.where(real, a["v"], 0.0); tick = np.zeros(len(g)); tick[pos] = z["tick"] if "tick" in z.files else 0; a["tick"] = pd.Series(np.where(tick > 0, tick, nan)).ffill().bfill().fillna(0).to_numpy()
     n = len(g); nx = np.where(real, np.arange(n), n); a["nxt"] = np.minimum.accumulate(nx[::-1])[::-1]; a["t0"] = int(g[0]); a["first"] = int(np.argmax(real)); a["coin"] = c
-    if not folder.startswith("fills"): assert g[-1] < pd.Timestamp("2022-01-01").timestamp() / 60
+    if not folder.startswith("fills"): assert g[-1] < pd.Timestamp("2026-09-01" if folder.startswith("final") else "2022-01-01").timestamp() / 60      # `final`: final.py only, after the study session's yes
     return a
 def bars(a, m=60):
     """Closed bars of m minutes: index i of the last minute, and o h l c v. A bar is known at the close of minute i."""
@@ -88,7 +88,8 @@ def walk(a, O, through=0.0, lag=1):
     O = O.copy()
     for k, v in zip(("em", "ep", "ek", "xm", "xp", "xk", "why"), r): O[k] = v
     O["g"] = O.side * (O.xp / O.ep - 1); O["fee"] = np.where(O.ek > 0, MAKER, MARKET) + np.where(O.xk > 0, MAKER, MARKET) * O.xp / O.ep
-    O["mkt"] = (O.ek == 0) * 1.0 + (O.xk == 0) * 1.0; O["paper"] = O.side * (a["o"][np.minimum(a["nxt"][np.minimum(O.x + 1, len(a["c"]) - 1)], len(a["c"]) - 1)] / a["c"][O.i] - 1)   # entered at the decision's price, out when due: what a missed order would have made, before costs
+    O["mkt"] = (O.ek == 0) * 1.0 + (O.xk == 0) * 1.0; O["paper"] = O.side * (a["o"][np.minimum(a["nxt"][np.minimum(O.x + 1, len(a["c"]) - 1)], len(a["c"]) - 1)] / a["c"][O.i] - 1); jump = O.paper.abs() > 3; O.loc[jump, "paper"] = 0.0   # a coin exchanged for a new one, 1 for 1,000: not a gain (none was ever in a filled order)
+    # paper: entered at the decision's price, out when due: what a missed order would have made, before costs
     return O
 @njit(cache=True)
 def _days(c, em, ep, xm, xp, side, size, fe, fx, F, D):
