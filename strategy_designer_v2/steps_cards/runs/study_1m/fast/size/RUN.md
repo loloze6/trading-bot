@@ -1,7 +1,7 @@
 # Direction 8, size (started 2026-12-23, 23:58 Paris)
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
-## State (2026-12-24, 00:35 Paris)
+## State (2026-12-24, 00:22 Paris)
 **Variants tried: 101. None passes the bar** (t 3.6 for that number, on the 25 coins). One lead, below, holds on coins it was not found on.
 | Test | Variants | Asked | Best t (25 coins) | Answer |
 |---|---|---|---|---|
