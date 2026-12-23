@@ -38,11 +38,11 @@ def fetch():
     for c, d in got: D.setdefault(c, []).append(d)
     for f in ("close", "value"): pd.DataFrame({c: (lambda x: x[~x.index.duplicated()])(pd.concat(v).sort_index())[f] for c, v in D.items()}).asfreq("h")[:"2021-12-31 23:00"].to_pickle(DIR / f"{f}.pkl")
     print(len(D), "coins")
-def own16(C, member=None, mix=None):
-    r = C.pct_change(fill_method=None); u = r.rolling(100, min_periods=80).std(); u = u.where(u > 0); z = (C / C.shift(16) - 1) / (u * 4)
+def own16(C, member=None, mix=None, L=16, K=16):
+    r = C.pct_change(fill_method=None); u = r.rolling(100, min_periods=80).std(); u = u.where(u > 0); z = (C / C.shift(L) - 1) / (u * L ** .5)
     if member is not None: z = z.where(member)
     if mix is not None: z = mix(z)
-    z = T.rows(z.sub(z.mean(axis=1), axis=0), z.count(axis=1).ge(5)); q = (z.clip(-2, 2) / 2).where(z.abs() > 1, 0).fillna(0).rolling(16, min_periods=1).mean(); return T.neutral(q, C) if member is None else T.neutral(q.where(member), C.where(member)).where(C.notna()).fillna(0).where(C.notna())
+    z = T.rows(z.sub(z.mean(axis=1), axis=0), z.count(axis=1).ge(5)); q = (z.clip(-2, 2) / 2).where(z.abs() > 1, 0).fillna(0).rolling(K, min_periods=1).mean(); return T.neutral(q, C) if member is None else T.neutral(q.where(member), C.where(member)).where(C.notna()).fillna(0).where(C.notna())
 def member(C, V):
     v = V.resample("D").sum().rolling(30, min_periods=25).mean().shift(1); old = C.notna().cumsum() > 2160; v = v.reindex(C.index.normalize()).set_axis(C.index).where(old & C.notna()); return v.rank(axis=1, ascending=False) <= 50
 def days(p, C, n=None, late=0, cost=fast.COST, parts=False):
