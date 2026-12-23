@@ -70,6 +70,9 @@ class Joined:
                 rows = pd.concat([rows, own], ignore_index=True) if len(own) else rows
         fresh = self._join(coin, rows["timestamp"].iloc[-1] + HOUR, now)
         rows = pd.concat([rows, fresh], ignore_index=True) if len(fresh) else rows
+        if rows["timestamp"].iloc[0] > pd.Timestamp(first_day):          # said, not refused: a strategy not ready refuses the start itself
+            logger.warning(f"{coin}: its history begins at {rows['timestamp'].iloc[0]}, after the {first_day} asked "
+                           "(longer files: live/tools/warm_up_history.py)")
         return rows[(rows["timestamp"] >= first_day) & (rows["timestamp"] + HOUR <= now)].reset_index(drop=True)
 
     def new(self, coin, since, now):

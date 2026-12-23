@@ -68,6 +68,14 @@ def test_history_is_the_file_then_the_exchange_with_spots_volume(tmp_path):
     pd.testing.assert_frame_equal(rows, want, check_dtype=False)         # no hour missing, none twice, the forming one out
 
 
+def test_a_history_that_begins_after_the_day_asked_is_said(tmp_path, monkeypatch):
+    said = []; monkeypatch.setattr(candles.logger, "warning", said.append)
+    fut, spot, clock = small(tmp_path, 100, T0 + datetime.timedelta(hours=300, minutes=5))
+    j = candles.Joined(fut, spot, tmp_path)
+    full = j.history("BTCUSD", T0, clock()); assert not said
+    assert len(j.history("BTCUSD", T0 - datetime.timedelta(days=9), clock())) == len(full) and "begins at" in said[0]      # the same rows, and said
+
+
 def test_a_restart_continues_from_what_the_run_recorded(tmp_path):
     fut, spot, clock = small(tmp_path, 100, T0 + datetime.timedelta(hours=1500))
     source = candles.Joined(fut, spot, tmp_path)
