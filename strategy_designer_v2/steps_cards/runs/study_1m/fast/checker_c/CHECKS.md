@@ -34,5 +34,6 @@ The words said USDT pairs. The code also takes coins that had no USDT pair yet, 
 See `tables/twins_*.txt` for the other doubts.
 
 ## Notes
-- A first run of the fetch, stopped at once, had downloaded minutes of ICP (a final coin): the file was deleted unread and the four final coins are now excluded in `c_fetch.py`. The funding file is Binance's whole list.
+- My mistake: the first run of the fetch did not leave out the four final coins and downloaded the minutes to 2021 of CVX, ICP, MANA. The files were deleted before any script opened them; `c_fetch.py` now leaves the four out. The funding file still holds their rates to 2021 (875 rows), used by no result.
+- "Perpetual then" = Binance's first funding rate on file; that archive starts 2020-01, so the last months of 2019 count as having none.
 - `twins`: mine has a higher t than the claim on the same list; the remaining difference was not traced.
