@@ -18,7 +18,15 @@ Hourly rules hold 24 hours after the last signal, full size, on the coin concern
  lottery    love of long shots: rank by the mean of the 3 best days of the last 28 -> SHORT the highest, LONG the lowest (daily)
  crowded    longs pay to stay in: rank by funding of the last 3 days -> SHORT the most paid, LONG the least (daily, from 2020)
  fear       the crowd's mood index at 20 or less -> BUY every coin; at 80 or more -> SELL every coin (daily, from 2018-02)
-THE BAR (BRIEFS.md rule 4), after costs, to 2021: 15 variants, so t at least 2.9; still earns one bar late; Sharpe above 0 in 3 of the 4 years 2018 to 2021. Hourly ones that pass are
+SECOND BATCH, 5 rules, written after reading the first (so chosen on the same days: 20 variants now, t at least 2.9). What the first showed: after a panic prices came back up, and after a rush of
+buyers they went ON up; attention, whatever the way of the move, was followed by a rise. Known in theory: a coin that catches the eye is bought, since most people can buy and few can sell short.
+ excited      the coin moved 3 swings in 4 h EITHER way on 3 x its usual dollars -> BUY, 24 h
+ excited_rel  the same, and SELL the average of all coins for the same money: is it more than a rising market?
+ seen         trades over 24 h at 3 x usual, whatever the price did -> BUY, 24 h
+ panic_over   fear ends: a market panic (all_panic) in the last 24 h, then the first hour the average coin rises by 1 of its hourly swings -> BUY every coin, 24 h
+ panic_worst  fear is blind: in a market panic, LONG the coins that fell most against their own swing, SHORT those that fell least, 24 h (ranked, no direction of the market)
+A rule that passes must also beat its own trades at random times (timing.py) and hold on Binance's closes on the same days.
+THE BAR (BRIEFS.md rule 4), after costs, to 2021: 15 variants in the first batch, so t at least 2.9; still earns one bar late; Sharpe above 0 in 3 of the 4 years 2018 to 2021. Hourly ones that pass are
 read again on Binance's own closes. A rule that fails is not tried the other way round (that would be a new variant, and is counted if ever done).
 Why this can't leak: every rule reads bars closed by the decision; fast.judge earns from the next bar. Views of day D come out 2 to 4 h after D: read at the close of D + 1. The mood dated D comes
 out about 00:00 of D: read at the close of D. Funding of day D is settled by its close. `test` recomputes every rule on data cut at 3 dates: positions before the cut must not change."""
@@ -28,7 +36,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
 import fast
-HOURLY = ["panic", "euphoria", "all_panic", "laggard", "thin", "weekend", "small", "hurry", "noticed"]; DAILY = ["looked_up", "anchor", "winners", "lottery", "crowded", "fear"]
+HOURLY = ["panic", "euphoria", "all_panic", "laggard", "thin", "weekend", "small", "hurry", "noticed", "excited", "excited_rel", "seen", "panic_over", "panic_worst"]; DAILY = ["looked_up", "anchor", "winners", "lottery", "crowded", "fear"]
 def extra(end=None):
     h = pd.read_pickle(Path(os.environ["STUDY_CACHE"]) / "hours.pkl"); return h[:end] if end is not None else h
 def hold(e, n): return e.replace(0, np.nan).ffill(limit=n - 1).fillna(0)
@@ -43,6 +51,18 @@ def signal(name, px, X=None):
     if name == "euphoria": return hold(((z(4) >= 3) & (v4 >= 3)) * -1.0, 24)
     if name == "all_panic":
         m = lr.mean(axis=1); e = (m.rolling(4).sum() / (m.rolling(720, min_periods=480).std() * 2) <= -3) * 1.0; return hold(pd.DataFrame({c: e for c in C}).where(C.notna(), 0), 24)
+    if name in ("excited", "excited_rel"):
+        e = hold(((z(4).abs() >= 3) & (v4 >= 3)) * 1.0, 24)
+        if name == "excited": return e
+        on = C.notna(); return (e - on.mul(e.sum(axis=1) / on.sum(axis=1).replace(0, np.nan), axis=0)).fillna(0).clip(-1, 1)
+    if name == "seen": T = g("trades"); return hold((T.rolling(24).mean() / usual(T) >= 3) * 1.0, 24)
+    if name in ("panic_over", "panic_worst"):
+        m = lr.mean(axis=1); sd = m.rolling(720, min_periods=480).std(); e = m.rolling(4).sum() / (sd * 2) <= -3
+        if name == "panic_worst":
+            k = -z(4).where(e, np.nan).where(C.notna()); n = k.notna().sum(axis=1); w = k.rank(axis=1); w = w.sub(w.mean(axis=1), axis=0); w = w.div(w.abs().max(axis=1).replace(0, np.nan), axis=0)
+            return w.where((n >= 4), np.nan).ffill(limit=23).fillna(0)
+        near = e.astype(float).rolling(24, min_periods=1).max() > 0; up = m >= sd; go = near & up; go = go & ~(up & near).shift(1).rolling(23, min_periods=1).max().fillna(0).astype(bool)
+        e2 = hold(pd.DataFrame({c: go * 1.0 for c in C}).where(C.notna(), 0), 24); return e2
     if name == "laggard":
         d = lr.sub(lr["BTC"], axis=0); k = d.rolling(4).sum() / (d.rolling(720, min_periods=480).std() * 2); return hold((k.abs() >= 3) * -np.sign(k.fillna(0)), 24)
     if name == "thin": return hold(((z(4).abs() >= 2) & (v4 < .7)) * -np.sign(z(4).fillna(0)), 24)
