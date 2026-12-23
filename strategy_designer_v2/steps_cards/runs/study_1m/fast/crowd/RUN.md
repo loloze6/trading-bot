@@ -67,18 +67,33 @@ Random times as good: 0 of 100 for the three. Correlation with the bot 0.07. Wit
 **State: `final.py` is written and proven on 2021, not run on 2022 on. Waits for the study session's answer.**
 
 ## Shared with the other directions
-`share/panic.py`: `worst` (position in [-1, 1], 15 minutes or hours) and `hourly` (excited, all_panic, panic, seen; position in [0, 1]). Closed bars only; the header says what it needs. Beside the bot in 2021 alone the candidate added nothing (2.37 to 2.36); its help is from 2018 to 2020.
+`share/panic.py`: `worst` (position in [-1, 1], 15 minutes or hours) and `hourly` (excited, all_panic, panic, seen; position in [0, 1]). Closed bars only; the header says what it needs. `share/signals/`: all 26 signals, failed ones too, in the common format (`write_signals.py`). Beside the bot in 2021 alone the candidate added nothing (2.37 to 2.36); its help is from 2018 to 2020.
 
-## Is the candidate a lucky setting? (`more.py near`, BRIEFS rule 11; not variants, none may replace it)
-| Setting | t | Sharpe | 15 min late | At double cost |
+## The candidate restated on the corrected judge (2026-12-24; the tables above are from before)
+The judge now gives a short nothing where no funding rate is on file, and counts the way out in a trade's net.
+
+| panic_worst15 | Before | Now |
+|---|---|---|
+| t / Sharpe | 3.38 / 1.69 | **3.33 / 1.67** |
+| 15 minutes late, Sharpe | 0.59 | 0.56 |
+| 2018, 19, 20, 21 | 0.61, 1.82, 2.36, 2.02 | 0.57, 1.76, 2.35, 2.02 |
+| At 15 bps / at double cost (19) | 0.93 / 0.33 | 0.90 / 0.30 |
+| Filled in the 1st minute: t; Sharpe at 15 bps; at 20 | 3.02; 0.70; -0.08 | 2.98; 0.68; -0.11 |
+| Filled 5 minutes late, t | 2.07 | 2.02 |
+| Net a trade, bps | 45 | 38 |
+
+**Neighbouring settings** (`more.py near`, BRIEFS rule 11; not variants, none may replace it), corrected judge:
+| Setting | Sharpe | t | 15 min late | At 15 bps |
 |---|---|---|---|---|
-| **as proposed** | 3.38 | 1.69 | 0.59 | 0.33 |
-| fall over 2.75 h / 5.25 h (4) | 4.83 / 3.55 | 2.42 / 1.78 | 1.09 / 0.50 | 0.95 / 0.49 |
-| depth 2 / 4 swings (3) | **1.40** / 3.86 | 0.70 / 1.94 | **-0.84** / 1.27 | **-2.15** / 1.29 |
-| held 16 h / 32 h (24) | 3.75 / 3.15 | 1.88 / 1.58 | 0.73 / 0.50 | 0.40 / 0.29 |
-| usual swing over 20 / 40 days (30) | 2.83 / 3.78 | 1.42 / 1.90 | 0.03 / 0.89 | **-0.06** / 0.53 |
+| **as proposed** | 1.67 | 3.33 | 0.56 | 0.90 |
+| fall over 2.75 h / 5.25 h (4) | 2.39 / 1.76 | 4.78 / 3.51 | 1.06 / 0.48 | 1.56 / 1.04 |
+| depth 2 / 4 swings (3) | 0.66 / 1.92 | 1.32 / 3.83 | **-0.88** / 1.26 | **-0.99** / 1.56 |
+| held 16 h / 32 h (24) | 1.86 / 1.55 | 3.71 / 3.09 | 0.70 / 0.46 | 1.03 / 0.82 |
+| usual swing over 20 / 40 days (30) | 1.39 / 1.87 | 2.78 / 3.74 | **-0.01** / 0.86 | 0.56 / 1.11 |
 
-Asked: 6 of 8 with t above 1.5, and above 0 at double cost. Found: 7 of 8, and 0.33. It passes. A small fall is not a panic: at 2 swings the gain is gone. Net a trade 38.7 bps (45 said before the judge's fix), average win 1.03 x the average loss, won after costs 54 of 100. Daily series for the checker: `daily.csv.gz`.
+Sharpe above 0.5: 8 of 8 (6 asked by the study session). My own limit (t above 1.5): 7 of 8. A small fall is not a panic: at 2 swings nothing is left 15 minutes late.
+
+**Distance to 2 % a day:** alone 0.096 % a day at a 20 % worst fall, borrowing 3.1 times the money: 4.8 % of the way. Beside the bot the Sharpe rises from 2.65 to 3.01, **but the gain a day at a 20 % fall drops, 0.229 to 0.183 %**: the worst fall of the pair is not smaller. Daily series for the checker: `daily.csv.gz`.
 
 **Panics by cause** (`more.py cause`, 155 panics, no choice made): gain on the account, in bps, ± its error: start 0 to 8 h UTC 45 ± 18, 8 to 16 h 17 ± 16, 16 to 24 h 36 ± 18; weekend 44 ± 15, other days 28 ± 12; BTC in panic too 22 ± 18, not 36 ± 12. All in the way expected for thin hours, none of the gaps larger than its error.
 
@@ -90,5 +105,7 @@ Asked: 6 of 8 with t above 1.5, and above 0 at double cost. Found: 7 of 8, and 0
 | 26 habit_hour: after an hour of 4 swings, 3,290 cases | -0.05 | 0.01; shuffled coins 9 times in 100 |
 
 **A coin's habit after a very large move does not predict its next case.**
+
+**The final read** (`final.py`, not run): Binance spot from 2022-01 and Kraken Futures' MARK price from 2022-03 in one run; both must hold; Kraken's last trades shown beside (up to 55 % of a coin's candles hold no trade). Both venues are fetched, counts only seen: 25 coins, no candle absent on Kraken.
 
 **Waits:** the study session's answer on the single read of 2022 on; the operator's own agreement on the split for data starting after 2021 (forced closures, open positions), not read until then.
