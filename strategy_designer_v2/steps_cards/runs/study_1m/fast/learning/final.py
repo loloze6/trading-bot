@@ -35,4 +35,5 @@ if __name__ == "__main__":
     pb = {"close": base["close"].where(base["age"] >= 2160)["2018-04-01":], "bar": "1h", "from": px["from"], "read": px["read"]}
     if dry: px["close"] = px["close"]["2018-04-01":]
     for p, n in ((px, NAME), (pb, NAME + "_binance")): fast.judge(pos, p, n, save=not dry)
-    if dry: h, r, g, c, f, t, n = fast.run(pos, px); (g - c - f).sum(axis=1).div(n).fillna(0).resample("D").sum().rename("after_costs").to_csv(W.RES / "trees_4h_daily_to_2021.csv.gz", float_format="%.6g")
+    if dry:
+        for p, n in ((px, "trees_4h"), (pb, "trees_4h_binance")): h, r, g, c, f, t, n_ = fast.run(pos, p); (g - c - f).sum(axis=1).div(n_).fillna(0).resample("D").sum()["2018-04-01":].rename("after_costs").to_csv(W.RES / f"{n}_daily_to_2021.csv.gz", float_format="%.6g")
