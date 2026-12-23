@@ -22,7 +22,7 @@ def coinbase(p):
     a = datetime(2015, 1, 1, tzinfo=U); d = []
     while a < END and not d: d = c(a, min(a + timedelta(299), END), 86400); a += timedelta(299)
     if not d: return None
-    t = datetime.fromtimestamp(d[0], U); h = c(t, t + timedelta(hours=26), 300); h = [x for x in h if x >= d[0]]
+    t = datetime.fromtimestamp(d[0], U); h = c(t, t + timedelta(hours=24), 300); h = [x for x in h if x >= d[0]]
     if not h: return None
     t = datetime.fromtimestamp(h[0], U); m = c(t, t + timedelta(minutes=6), 60); return datetime.fromtimestamp(m[0] if m else h[0], U)
 def upbit(m):
