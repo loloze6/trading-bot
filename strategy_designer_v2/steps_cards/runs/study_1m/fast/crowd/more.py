@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 import crowd as K, minutes as M; fast = K.fast
 def quarters(): q = pd.read_pickle(Path(os.environ["STUDY_CACHE"]) / "quarters.pkl")["close"].reindex(columns=fast.COINS).dropna(axis=1, how="all"); return fast.panel_from(q, "15min")
-def daily(pos, px): h, r, g, c, f, t, n = fast.run(pos, px); return (g - c - f).sum(axis=1).div(n).fillna(0).resample("D").sum(), h
+def daily(pos, px, cost=fast.COST): h, r, g, c, f, t, n = fast.run(pos, px, cost=cost); return (g - c - f).sum(axis=1).div(n).fillna(0).resample("D").sum(), h
 def alone(px):
     C = px["close"].ffill(limit=24); lr = np.log(C).diff(); m = lr.mean(axis=1); mz = m.rolling(4).sum() / (m.rolling(720, min_periods=480).std() * 2); d = lr.sub(m, axis=0); k = d.rolling(4).sum() / (d.rolling(720, min_periods=480).std() * 2)
     return K.hold((k <= -3).mul(mz.abs() < 1, axis=0) * -1.0, 24)
@@ -37,8 +37,8 @@ if __name__ == "__main__":
     if w == "near":
         px = quarters(); f = K.HERE / "near.json"; O = {}
         for nm, k in {"as is": {}, "fall 2.67h": {"fell": 2.75}, "fall 5.33h": {"fell": 5.25}, "depth 2": {"deep": 2}, "depth 4": {"deep": 4}, "held 16": {"keep": 16}, "held 32": {"keep": 32}, "usual 20 d": {"usual": 480}, "usual 40 d": {"usual": 960}}.items():
-            p = M.worst(px, 4, **k); j = fast.judge(p, px, nm, save=False, verbose=False); a, b = j["as decided"], j["1 bar late"]; O[nm] = {"t": a["t"], "sharpe": a["sharpe"], "15 min late": b["sharpe"], "double cost": a["at double cost, sharpe"], "years": a["sharpe by year"], "net a trade": a["after costs"], "win/loss": a["average win / average loss, after costs"], "won after costs": a["won after costs, of 100"]}; print(nm, O[nm], flush=True)
-            if not k: d, _ = daily(p, px); d.rename("panic_worst15").to_csv(K.HERE / "daily.csv.gz", float_format="%.8g")
+            p = M.worst(px, 4, **k); j = fast.judge(p, px, nm, save=False, verbose=False); a, b = j["as decided"], j["1 bar late"]; c15 = daily(p, px, 15e-4)[0]; O[nm] = {"at 15 bps": fast.sh(c15[c15.ne(0).idxmax():]), "t": a["t"], "sharpe": a["sharpe"], "15 min late": b["sharpe"], "double cost": a["at double cost, sharpe"], "years": a["sharpe by year"], "net a trade": a["after costs"], "win/loss": a["average win / average loss, after costs"], "won after costs": a["won after costs, of 100"]}; print(nm, O[nm], flush=True)
+            if not k: d = daily(p, px)[0]; d.rename("panic_worst15").to_csv(K.HERE / "daily.csv.gz", float_format="%.8g")
         f.write_text(json.dumps(O, indent=1) + "\n")
     if w == "cause":
         px = quarters(); C = px["close"]; p = M.worst(px, 4); h, r, g, c, f, t, n = fast.run(p, px); x = (g - c - f).sum(axis=1).div(n).fillna(0); now = M.worst(px, 4, hold=False).abs().sum(axis=1) > 0; T = pd.Series(now.index[now]); ev = T.diff() > pd.Timedelta("24h"); st = pd.DatetimeIndex(T[ev | (T.index == 0)])
