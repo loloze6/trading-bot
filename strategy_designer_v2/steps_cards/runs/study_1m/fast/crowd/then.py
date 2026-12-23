@@ -26,7 +26,7 @@ def daily_members():
 def worst_in(C, Mb, H=4):
     C = C.ffill(limit=24 * H); lr = np.log(C).diff(); mn = 480 * H; s = lr.rolling(720 * H, min_periods=mn).std(); N = 4 * H; m = lr.where(Mb).mean(axis=1); e = m.rolling(N).sum() / (m.rolling(720 * H, min_periods=mn).std() * N ** .5) <= -3
     k = -(np.log(C / C.shift(N)) / (s * N ** .5)).where(e, np.nan).where(C.notna() & Mb); n = k.notna().sum(axis=1); w = k.rank(axis=1); w = w.sub(w.mean(axis=1), axis=0); w = w.div(w.abs().max(axis=1).replace(0, np.nan), axis=0)
-    w = w.where(n >= 4, np.nan); some = w.notna().any(axis=1); return w.where(w.notna() | ~some, 0).ffill(limit=24 * H - 1).fillna(0)      # at a new bar of panic, a coin not ranked goes to 0
+    return w.where(n >= 4, np.nan).ffill(limit=24 * H - 1).fillna(0)
 if __name__ == "__main__":
     if sys.argv[1] == "fetch":
         pairs = [p.split("/")[-2] for p in B.ls("data/spot/monthly/klines/", "/")]; pairs = [p for p in pairs if p.endswith("USDT") and p.isascii() and wide.ok(p) and p[:-4] not in FINAL]
