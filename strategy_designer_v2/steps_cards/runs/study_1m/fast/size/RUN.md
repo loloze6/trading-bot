@@ -205,8 +205,8 @@ I had proposed it as "60 bps against 19 of costs": wrong, the 60 was beside an a
 **It goes against the bot**: link -0.22 by day, and on the bot's 20 worst days it gains 1.0 of its usual days (1.6 with a perpetual). Seen after the result, and 0.011 % a day: a trait, not a reason to keep it.
 
 ## How the survivors are combined (`mix.py`; asked by the study session, fixed before any reading of 2022 on was known here)
-**The rule.** Each bet gets an equal part of the risk by its own past swing (the larger of 90 days and all its past, known the day before); the bot counts as 2 parts. Together 1.4 % of the account a day. The bets may never ask for more than 1 x the account, counted on the most money each ever needed, cut alike BEFORE any fill.
-Twins was in the first version (0a49a39778d); taken out at 00:57 Paris, a checker having broken it. The choices were made again by the same criteria: 2 parts still, swing 1.3 to 1.4 %.
+**The rule.** Each bet gets an equal part of the risk by its own past swing (the larger of 90 days and all its past, known the day before); the bot counts as 2 parts. Together 1.3 % of the account a day. The bets may never ask for more than 1 x the account, counted on the most money each ever needed, cut alike BEFORE any fill.
+**The version that runs is the one the study session accepted, commit 0a49a39778d, before any reading: swing 1.3 % a day.** Twins has since been broken by a checker: it is simply not named in `final`. I had remade the choices without it (swing 1.4 %, the table below, `mix_without_twins.json`); that version is NOT used, and `mix.py`, `mix_choices.json`, `mix.json` are back to the accepted ones. The figures differ by 0.002 % a day at most.
 | Choice | Figure | Why |
 |---|---|---|
 | The bot's parts | 2 | written before: 2 unless 1 is better by 0.1; 2 gives 2.86 on average, 1 gives 2.75 (days to 2021, new bets at half gain) |
@@ -214,7 +214,7 @@ Twins was in the first version (0a49a39778d); taken out at 00:57 Paris, a checke
 | Swing | 1.4 % a day | the largest with a 20 % worst fall for all together, half gains, learning at 15 bps, without the cap |
 | Most money at size 1 | bot 0.18, learning 1, limits 0.67 | measured to 2021 |
 
-**To 2021, 2018-11 to 2021-12** (whole gains are a ceiling; HALF = each new bet keeps half of its gain; learning at 15 bps; 9.5 and 20 in `mix.json`):
+**To 2021, 2018-11 to 2021-12** (whole gains are a ceiling; HALF = each new bet keeps half of its gain; learning at 15 bps; 9.5 and 20 in `mix_without_twins.json`):
 | | Sharpe whole, HALF | A day at a 20 % worst fall: whole, HALF | HALF, share of 2 % | HALF: worst day; money it may ask for | **As the rule runs, HALF**: a day, worst fall |
 |---|---|---|---|---|---|
 | the bot | 2.62 | 0.205 % | 10 % | -12 %; 4.3 x | **0.145 %**, 9.9 % |
@@ -230,7 +230,25 @@ Twins was in the first version (0a49a39778d); taken out at 00:57 Paris, a checke
 - limits uses 0.4 % of the account on average and must keep 67 %. How that money is reserved is worth more than another bet.
 - Not in these figures: falls inside the day (limits: 11 to 13 % at size 1 where midnights say 5), the cost of changing sizes, the netting of two bets on one coin.
 
-**After the readings:** `VENV_PYTHON size/mix.py final learning=FILE limits=FILE`, only the bets that passed. No choice is left. Kept if Sharpe is 0.2 over the bot alone AND it earns at least as much a day (the second condition added after seeing the first table, before any reading). `dry` proves the path on 2021.
+**After the readings:** `VENV_PYTHON size/mix.py final learning=FILE limits=FILE`, only the bets that passed. No choice is left. Kept if Sharpe is 0.2 over the bot alone AND it earns at least as much a day (accepted by the study session as written, before any reading; I had added the second condition after seeing the first table). `dry` proves the path on 2021.
+
+## The money kept for waiting purchases (`reserve.py`: arithmetic to 2021, no variant; it changes nothing in the final run)
+**Kraken's margin is not the limit** (1 to 10 % of an order for the smallest sizes on our coins, public list of 2026-12-24). What must be kept is room for the LOSS if they fill together: in the worst hour 18 % of the filled money was lost on our coins, 22 % on the coins of the time.
+**The condition for 20 % in an hour: the bot's longs + the purchases filled stay under 1.14 x the account on our coins, 0.89 on the coins of the time.** So the cap of 1 holds the 20 % on our coins, not on the others (22 %).
+| Most money filled together | Size | If ALL orders fill | Worst hour: our coins, coins of the time | The same if all fill | A day alone, whole, half |
+|---|---|---|---|---|---|
+| 67 % | 1.0 | 100 % | -11.8, -13.0 % | -17.6, -22.4 % | 0.048, 0.024 % |
+| 40 % | 0.6 | 60 % | -7.0, -7.8 | -10.5, -13.4 | 0.029, 0.014 |
+| 25 % | 0.37 | 37 % | -4.4, -4.9 | -6.6, -8.4 | 0.018, 0.009 |
+
+A smaller reserve is only a smaller bet: gain and loss shrink alike. **What costs is keeping that room apart from the bot's**, whose money at work is 0.16 of the account on average (0.62 on 1 day in 100, 0.98 at most), and its longs 0.13 on average, 0.44 at most, on the purchases' 20 largest days:
+| Half gains, a day (the bot alone 0.144 %, Sharpe 2.97) | Kept apart: the bot's room is always 1 - R | **Shared: the purchases get what the bot leaves free that day** | Purchases cut, of 100 days |
+|---|---|---|---|
+| R 67 % | 0.073, Sharpe 2.90 | **0.165**, 3.09, worst fall 14 % | 8 |
+| R 40 % | 0.103, 3.11 | 0.158, 3.07, 12 % | 1 |
+| R 25 % | 0.119, 3.08 | 0.153, 3.04, 11 % | 0 |
+
+Every hour, before placing: orders = the smaller of R and what the bot's positions leave of the account. Then a reserve costs the bot nothing. Limits: positions read at midnights; the bot could buy in the same hour the purchases fill, so its own new orders must look at the same room.
 
 ## Next
 The readings of the candidates (the study session), then `mix.py final`. FALLS keeps its reading unspent. No variant of this direction is left to try.
