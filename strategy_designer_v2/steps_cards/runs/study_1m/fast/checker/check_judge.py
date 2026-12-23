@@ -16,7 +16,5 @@ for n, (s, c) in S.items():
     for k, key in ((0, "as decided"), (1, "1 bar late")):
         h, _, g, co, f, t, live = fast.run(s, x, k); d = (g - co - f).sum(axis=1).div(live).fillna(0).resample("D").sum(); m, T = M.judge(s, c, bar, k); jj = j[key]; mm = m[m.index[-1] - pd.Timedelta(days=jj["days"] - 1):]
         o = {"largest daily gap": float((d - m).abs().max()), "sharpe": [jj["sharpe"], round(sh(mm), 2)], "trades": [round(jj["trades a day"] * jj["days"]), T["trades"]], "right": [jj["right, of 100"], round(T["right"], 1)], "gain before costs": [jj["gain a trade before costs, bps of its size"], round(T["gain"], 1)], "gain after costs": [jj["after costs"], round(T["net"], 1)]}
-        if k: o["sharpe, filled only at a price that exists"] = round(sh(M.judge(s, c, bar, k, wait_for_a_price=True)[0][mm.index]), 2)
-        else: o["sharpe, no funding before a rate exists"] = round(sh(M.judge(s, c, bar, k, default=0.)[0][mm.index]), 2)
         out[n][key] = o; print(n, "|", key, o, flush=True)
 (M.Path(__file__).parent / f"judge_{bar}.json").write_text(json.dumps(out, indent=1) + "\n")
