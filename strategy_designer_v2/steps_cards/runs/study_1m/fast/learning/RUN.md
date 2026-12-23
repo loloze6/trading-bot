@@ -67,6 +67,11 @@ Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot 
 ## Trading less (`less.py`, variant 22, for after the final read)
 Stay in until the expected gain the other way passes 19 bps: 39 of 100 dollars traded less; at 15 bps Sharpe 3.11 against 2.30, at 20 bps 2.41 against 1.02 (Binance, minute 1). Money always at work.
 
+On the coins most traded at the time (rule 17, closes): 5.27 against 4.82, at 20 bps 3.51 against 1.84; on coins never seen 4.78 against 4.48, at 20 bps 3.17 against 1.73. All after the candidate's results, on the same days.
+
+## The others' signals added (crossing 11, `together.py`, `tables/together.md`): no set adds
+Asked before: +0.3 on both venues. Sharpe on Binance's minute 1 / Kraken's first trade after: candidate 3.68 / 3.25; Coinbase gap 3.37 / 3.08; 26 crowd signals 3.63 / 3.27; 87 patterns 3.83 / 3.46; all 3.58 / 3.23. Differences of the size another seed makes. What limits this bet to 2021 is not more signals of this kind; trading less moved it more than all of them.
+
 ## Ready for the reading
 `final.py fetch` has been run (2026-12-24, about 00:40 Paris; allowed by the study session): Binance's hours and Kraken Futures' mark price to 2026-08-31 are on this container's disk, outside git. Only dates and counts were printed, no price was shown or used. If the container restarts: about 3 minutes to fetch again. Known from the dates alone: the mark starts between 2022-03-22 and 2024-06-27, by coin; XMR has no signal after 2024-02-20 (it left Binance), ONDO none before mid-2025: those coins are then out of the market, their part of the money idle.
 
@@ -83,7 +88,7 @@ Stay in until the expected gain the other way passes 19 bps: 39 of 100 dollars t
 Not known, in order of weight: the price really had on Kraken Futures in the first minute, and the cost there at this pace (at 20 bps little is left); whether the host can read Binance's hours, and how fast they close there. If it cannot: the same trees without volumes on Kraken's own hours did as well to 2021, on Kraken SPOT's hours; Kraken Futures' last trades were stale in 2022, so its mark price or spot would be the input, not tested. What to do when an input is missing: the rule says out, which pays a cost.
 
 ## Variants: 22
-8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 4 with the others' signals (crossing 11, `together.py`, running); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.
+8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 4 with the others' signals (crossing 11, `together.py`); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.
 
 ## Shared (`share/signals/`, fast.share_signal's format)
 `learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. `share/raw/learning_trees_<1|4|8|24>h_<move|size>.csv.gz` (`raw.py`): the raw expected move and size, every hour and coin, basis points. Can't leak: known at the hour's close, from a model taught on hours before its quarter.
