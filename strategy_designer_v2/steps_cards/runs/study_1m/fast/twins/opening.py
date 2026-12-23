@@ -1,4 +1,4 @@
-"""Twins, step back 4: only the first hour of the gap, on 15-minute bars.   VENV_PYTHON -W ignore twins/opening.py fetch | run
+"""Twins, step back 4: only the first hour of the gap, on 15-minute bars.   VENV_PYTHON -W ignore twins/opening.py fetch | run | what | series
 Where it comes from: first_hour.py. When a bet of break_it.py (d) opens, the coin gives back 0 bps in the first minute, 11 in 5, 27 in 15, 57 in 60 (t 9.1, each year above 0);
 the 23 hours after add nothing. THE IDEA WAS FORMED ON THOSE FIGURES: on the same coins (h, i) the result is not a proof, only the money it makes. The proof is j and k,
 coins those figures did not hold (j) or that the bot can trade (k).
@@ -54,6 +54,12 @@ def fetch():
     for c in {c for c, _ in S}:
         u = S.get((c, "USDT")); b = S.get((c, "BTC")); b = b * btc.reindex(b.index, method="ffill") if b is not None else None; x = u if b is None else b if u is None else pd.concat([b[b.index < u.index[0]], u]); out[c] = x
     pd.DataFrame(out).sort_index().asfreq("15min").to_pickle(hu); print("coins", len(out))
+def series(j):
+    """The candidate's daily gain after costs and funding, as a share of ONE bet's size (0.01 = 1 % of a bet), and the bets open at once."""
+    g = j; C, G = setup(); Q = pd.read_pickle(CACHE / "quarter.pkl"); p = openings(C, G[g]); used = list(p); X = pd.DataFrame({c: Q[c.split("_")[0]].where((Q.index >= C[c].first_valid_index()) & (Q.index <= C[c].last_valid_index() + pd.Timedelta("45min"))) for c in used})["2017-12":].astype("float64"); p = p.reindex(X.index).fillna(0)
+    px = fast.panel_from(X, "15min"); out = {}
+    for late in (0, 1): h, _, gg, c, f, _, _ = fast.run(p, px, late); out[f"{g}{' late' if late else ''}"] = (gg - c - f).sum(axis=1).resample("D").sum(); n = h.abs().sum(axis=1)
+    d = pd.DataFrame(out)["2018":]; e = 1 + .1 * d[g].cumsum(); print(g, "| each bet 10 % of a fixed account: a year %", {k: round(1000 * d[k].mean() * 3.65, 1) for k in d}, "by year", {int(y): round(10 * v.sum(), 1) for y, v in d[g].groupby(d.index.year)}, "| worst fall, % of the starting account", round(100 * float((e.cummax() - e).max()), 1), "worst day", round(10 * d[g].min(), 1), "| most bets at once", int(n.max()), "hours with a bet, of 100", round(100 * float((n > 0).mean()), 1), flush=True); return d
 _S = []
 def go1(j):
     if not _S: C, G = setup(); _S.extend([C, G, pd.read_pickle(CACHE / "quarter.pkl")])
@@ -67,6 +73,7 @@ def go1(j):
     print(json.dumps(r), flush=True); return r
 if __name__ == "__main__":
     if sys.argv[1] == "fetch": fetch()
+    elif sys.argv[1] == "series": pd.concat([series(g) for g in "hjk"], axis=1).to_csv(HERE / "opening_daily.csv.gz", float_format="%.6g")
     else:
         from concurrent.futures import ProcessPoolExecutor
         J = [("h) 50 most traded, alone", "h", {}), ("i) with twins", "h", {"hedge": 1}), ("j) ranks 51 to 100", "j", {}), ("k) the bot's 25", "k", {})] + [(f"near {g}: {k} {v}", g, {k: v}) for g in "hk" for k, v in (("Z", 2.), ("Z", 4.), ("hold", 2), ("hold", 6))]
