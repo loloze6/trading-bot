@@ -1,6 +1,6 @@
 """Tests 2, 3 and 4 of a portfolio version on its way to live (card: ../card.md; the definitions and the rules: common/path_to_live.md).
 
-  VENV_PYTHON orchestration/path_to_live/helper/path_to_live.py VERSION --test 2|3|4 [--workers N]
+  PRICE_SERIES=joined VENV_PYTHON orchestration/path_to_live/helper/path_to_live.py VERSION --test 2|3|4 [--workers N]
 
 Test 1 is asked of each strategy before the build (tradable.py, called by combine/helper/update.py); test 5 is the bot's (live_preparation/). Each answer is written in
 orchestration/combine/portfolios/<VERSION>/path_to_live.json with its figures, its dates, its coins and the commit. A test is asked only after the answer that leads to it.
@@ -26,6 +26,7 @@ import tradable as tr  # noqa: E402
 import update as up  # noqa: E402
 
 FROM = "2022-01-01"          # test 3's second line
+COSTS = None                 # test 3: the one cost set of the return and the fall, "measured" or "engine"; settled by the live bot's own fills (fills_cost.py)
 MIN_DAYS = 60                # test 4: under it, too early
 WORST = 0.10                 # test 4: the share of the past stretches a version must not fall among
 LEADS_TO = {3: ("2", "CANDIDATE"), 4: ("3", "BETTER")}
@@ -148,17 +149,31 @@ def candidate(name, workers=4):
 
 
 # ---- test 3 --------------------------------------------------------------------------------------------------------
-def at_same_risk(book):
-    """The book sized as the rule says, on the live coins' own records: the three factors of common/sizing.md, the last one the accepted fall ÷ (2 x the book's
-    worst fall there). The file's own factors come from the research coins' records, which five live coins do not have. Returns (the book, its factors)."""
+def costs_of(book, which):
+    """The venue table the book's trades are charged with: "measured" (Kraken's order book, as the book holds it) or "engine" (the backtest's own costs, every order size)."""
+    if which == "measured":
+        return book.venue
+    import backtest as bt
+    return {c: {**v, "fee": bt.engine_cost(c), "spread": 0.0, "slip25": 0.0, "slip250": 0.0} for c, v in book.venue.items()}
+
+
+def at_same_risk(book, costs):
+    """The book sized as the rule says, as traded live on the live coins: the coin and correlation factors of common/sizing.md, then the accepted fall ÷ (2 x its own
+    worst fall), that fall read on the same daily returns the test compares (whole units, one cost set for the return and the fall). The file's own factors come from
+    the research coins' records, which five live coins do not have. Returns (the book, its factors)."""
     import copy
+    import portfolio_book as pb
     import sizing as sz
-    coins = [c + "USD" for c in book.coins]
     cols = [c for c in book.R.columns if book.weights.get(c, 0) > 0]
-    f = sz.factors(book.R[cols], book.P[cols], pd.Series(book.weights)[cols], coins, book.file["sizing_source"]["accepted_fall"])
+    accepted = book.file["sizing_source"]["accepted_fall"]
+    f = sz.factors(book.R[cols], book.P[cols], pd.Series(book.weights)[cols], [c + "USD" for c in book.coins], accepted)
     new = copy.copy(book)
-    new.m = np.array([f["max_drawdown_factor"] * f["correlation_factor"] * f["coin_factor"][c + "USD"] for c in book.coin])
-    return new, f
+    new.venue = costs_of(book, costs)
+    new.m = np.array([f["correlation_factor"] * f["coin_factor"][c + "USD"] for c in book.coin])
+    fall = pb.measures(new.daily())["worst_fall"]
+    size = accepted / (sz.PLANNING * fall)
+    new.m = new.m * size
+    return new, {**f, "worst_fall_at_the_factors": fall, "max_drawdown_factor": round(size, 4), "costs": costs}
 
 
 def choice(name, workers=None):
@@ -174,7 +189,9 @@ def choice(name, workers=None):
     if missing:
         n = sum(map(len, missing.values()))
         return {"answer": None, "why": f"{n} strategy-coin backtests missing: they are run first", "missing": missing}
-    sized = {k: at_same_risk(b) for k, b in books.items()}
+    if COSTS is None:
+        raise SystemExit("test 3 waits for its costs: the live bot's fills say which set is true (fills_cost.py)")
+    sized = {k: at_same_risk(b, COSTS) for k, b in books.items()}
     new, live = sized["new"][0].daily(), sized["live"][0].daily()
     x = lead(new, live)
     show = {k: {**pb.measures(d), "by_year": {int(y): round(float((1 + g).prod() - 1), 4) for y, g in d.groupby(d.index.year)}, "size": sized[k][1]} for k, d in (("new", new), ("live", live))}
@@ -233,6 +250,8 @@ def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("version"); a.add_argument("--test", type=int, choices=(2, 3, 4), required=True); a.add_argument("--workers", type=int, default=4)
     x = a.parse_args()
+    if os.environ.get("PRICE_SERIES") != "joined":
+        raise SystemExit("tests 2 to 4 are run on the joined prices: PRICE_SERIES=joined (common/path_to_live.md)")
     r = ask(x.version, x.test, x.workers)
     print(f"{x.version}, test {x.test} ({r['test']}): {r['answer'] or 'no answer: ' + r['why']}")
 

@@ -88,17 +88,40 @@ def test_on_the_joined_prices_the_history_counts_spots_days_too(tmp_path, monkey
     assert T.history(["AUSD"], dt.date(2026, 5, 4), tmp_path) == (400, "AUSD")
 
 
-def test_both_versions_are_compared_at_the_same_risk_measured_on_the_live_coins():
-    """A version and the same one with every position three times larger get the same daily risk; the size is the accepted fall ÷ (2 x the worst fall), on every coin with a record."""
-    from types import SimpleNamespace
-    import sizing as sz
-    rng = np.random.default_rng(2); days = DAY[:600]
-    ix = pd.MultiIndex.from_product([days, ["AUSD", "BUSD"]], names=["day", "coin"])
-    r = pd.DataFrame({"s": rng.normal(.0005, .01, len(ix))}, ix); r.iloc[1::2] *= 2
-    book = lambda k: SimpleNamespace(R=r * k, P=pd.DataFrame(1.0, ix, ["s"]) * k, weights={"s": .5}, coins=["A", "B"], coin=np.array([c[:-3] for c in ix.get_level_values("coin")]),
-                                     file={"sizing_source": {"accepted_fall": .40}}, m=None)
-    (one, f), (three, g) = P.at_same_risk(book(1)), P.at_same_risk(book(3))
-    day = lambda b: (b.R.s * .5 * b.m).groupby(level="day").mean()
-    assert np.allclose(day(one), day(three), atol=1e-5) and not f["coins_without_record"]
-    assert f["max_drawdown_factor"] == pytest.approx(.40 / (2 * f["worst_fall_at_the_factors"]), rel=1e-3)
-    assert f["coin_factor"]["AUSD"] == pytest.approx(2 * f["coin_factor"]["BUSD"], rel=.1)
+class _Book:
+    """A book of one strategy on two coins, charged like `portfolio_book.Book`: the return minus the share traded x the venue's cost."""
+    def __init__(self, k):
+        rng = np.random.default_rng(2); ix = pd.MultiIndex.from_product([DAY[:600], ["AUSD", "BUSD"]], names=["day", "coin"])
+        r = pd.DataFrame({"s": rng.normal(.0005, .01, len(ix))}, ix); r.iloc[1::2] *= 2
+        self.R, self.P, self.weights, self.coins = r * k, pd.DataFrame(1.0, ix, ["s"]) * k, {"s": .5}, ["A", "B"]
+        self.k, self.coin, self.file = k, np.array([c[:-3] for c in ix.get_level_values("coin")]), {"sizing_source": {"accepted_fall": .40}}
+        self.venue = {c: {"fee": .0005, "spread": .0002, "slip25": .0001, "slip250": .0002, "step": 1} for c in self.coins}
+
+    def daily(self):
+        cost = np.array([self.venue[c]["fee"] + .5 * self.venue[c]["spread"] + self.venue[c]["slip25"] for c in self.coin])
+        return ((self.R.s * .5 - .1 * self.k * cost) * self.m).groupby(level="day").mean()
+
+
+def test_both_versions_are_compared_at_the_same_risk_with_one_cost_set_for_the_return_and_the_fall(monkeypatch):
+    import portfolio_book as pb                                                                                     # it finds backtest
+    import backtest as bt
+    monkeypatch.setattr(bt, "engine_cost", lambda c: .0040)
+    fall = lambda b: pb.measures(b.daily())["worst_fall"]
+    for costs in ("measured", "engine"):
+        (one, f), (three, g) = P.at_same_risk(_Book(1), costs), P.at_same_risk(_Book(3), costs)      # the same strategy, positions three times larger
+        assert np.allclose(one.daily(), three.daily(), atol=1e-4) and not f["coins_without_record"]
+        assert fall(one) == pytest.approx(.20, abs=.03) and fall(three) == pytest.approx(fall(one), abs=.001)            # about half the accepted fall, as traded
+    dear, cheap = P.at_same_risk(_Book(1), "engine")[1], P.at_same_risk(_Book(1), "measured")[1]
+    assert dear["max_drawdown_factor"] < cheap["max_drawdown_factor"]                                              # dearer trades, a deeper fall, a smaller size
+
+
+def test_the_fills_name_the_cost_set_they_are_near_or_none():
+    import fills_cost as F
+    rng = np.random.default_rng(3); n = 400; side = rng.choice([-1, 1], n)
+    f = lambda swing: F.cost_of_fills(pd.DataFrame({"hour": np.arange(n) // 2, "coin": "AUSD", "order": side, "filled": 1.0, "close": 100.0,
+                                                    "price": 100 * (1 + side * .0004 + rng.normal(0, swing, n))}), .0005)
+    x = F.compare(f(.0005), {"AUSD": .0016}, {"AUSD": .0009})
+    assert x["real"] == pytest.approx(.0009, abs=.0001) and x["costs"] == "measured" and x["hours"] == 200           # a sale below the close costs, like a purchase above
+    assert F.compare(f(.02), {"AUSD": .0016}, {"AUSD": .0009})["costs"] is None                                      # too noisy to tell
+    g = pd.DataFrame({"hour": [1, 1], "coin": "AUSD", "order": [1, 1], "filled": [0.0, 1.0], "close": 100.0, "price": [np.nan, 100.0]})
+    assert len(F.cost_of_fills(g, 0)) == 1                                                                           # a refused order paid nothing
