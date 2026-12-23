@@ -102,3 +102,22 @@ Bet 21: nothing (38 cases, +218 bps, t 1.40; middle case +21).
 The bet unchanged, to 2021: (1) again on the corrected judge (the gains a trade printed before were up to 9.5 bps too high; Sharpe and t were right); (2) neighbours: held 16 and 32 h, started 4 h earlier and later; at double cost;
 (3) **on the 25 coins most traded at the time**, dead ones in, ours included: it goes on only if its Sharpe there is 0.5 or more and it still earns an hour late. Expected: it stands, lower.
 (4) The same coins held all week, and held all week except on Friday's 24 hours: what Friday adds to being in the market. Shown.
+
+**Result.** (1) The judge after its correction: Sharpe 1.52, t 3.72 as before; after costs +97 bps a trade (printed +106 before); **an hour late 1.12, t 2.74** (1.30, t 3.18 before), +66 bps; double cost 1.20.
+Won 58 of 100 after costs, average win 1.17 losses. Distance to 2 % a day: alone 0.054 % a day at a 20 % worst fall (2.7 % of the way). To come closer: it is one bet a week on coins that move together, so more coins would hardly help.
+(2) Neighbours, Sharpe: 16 h 1.26, 32 h 1.79, 4 h earlier 1.37, 4 h later 1.34; at double cost 0.89 to 1.51: all work.
+(3) The 25 most traded at the time, from 2017-12: **1.82** (t 3.68), an hour late 1.80, double cost 1.51; 2018 to 2021: 2.06, 2.98, 1.91, 0.68. The coins that are not ours: 1.54.
+(4) Our coins from 2017-12: Friday's 24 h 2.15; all week 0.90; all week without them 0.00.
+**What this does not answer:** these other coins moved on the same Fridays as ours, so they are no second proof against luck; the 200 shuffles in 2,000 stand.
+**Decision of the study session (2026-12-24):** no reading from 2022, not a candidate; the direction keeps its reading; offered to direction 2 as a signal.
+
+## Fifth rule, written before any price after 2021 (2026-12-24): the short bets where a perpetual exists, 2022 to 2024
+The study session said yes to rule 6 for these bets: **2022-01-01 to 2024-12-31 choose; 2025-01-01 to 2026-08-31 is read once, after its yes.** Known before writing: titles and dates only (20 delisting notices, 73 coins in listing notices).
+**The bets, unchanged:** A. delisting notice, short 24 h. B. coin newly open on Binance and already traded elsewhere (a Gate.io price a day before its notice), short from 1 h after the opening, 72 h. C. opening on Upbit of a coin on Binance
+for 7 days, short from 1 h after, 24 h. 3 variants. Beside, not judged: B on coins without a price elsewhere.
+**Taken:** every coin whose Binance dollar perpetual had been trading for an hour at entry (A: at the notice). One that closes before the exit is KEPT, out at the average of its last hour of trades (how Binance settles), and counted.
+**Price:** the average price (value over volume) of the first whole minute starting at least 60 seconds after the event (B, C: 60 minutes later); the exit the same way. Beside: 5 and 15 minutes later than that event; one hour late.
+**Paid:** 20 bps each way, 40 beside; every funding payment between entry and exit, on its own line.
+**Bar:** t at least 2.5 on days of notice (cases of one day averaged) after 20 bps a side and funding; still earning an hour late; a gain in at least 2 of the 3 years. Judged only with 20 cases and 10 days or more.
+**Shown:** the worst case, the worst rise during a bet, the loss it makes with a tenth of the account; on how many cases Kraken Futures had the coin at the time; how fast we would see a notice (`watch_notices.py`).
+**Expected:** A keeps a gain but most of it is gone within minutes, faster each year, and funding takes part of it; B weaker than on spot to 2021; C too few cases.
