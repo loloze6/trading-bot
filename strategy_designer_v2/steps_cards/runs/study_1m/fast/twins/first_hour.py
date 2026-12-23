@@ -9,7 +9,7 @@ Why this can't leak: the case is known at the hour's close (last minute); the en
 import io, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from break_it import *
-from fetch_binance_daily import get
+os.environ.setdefault("STUDY_CACHE", str(CACHE)); from fetch_binance_daily import get
 def day(c, q, d):
     f = CACHE / "min" / f"{c}{q}_{d}.npy"
     if f.exists(): return np.load(f)
@@ -18,7 +18,7 @@ def day(c, q, d):
     try:
         z = zipfile.ZipFile(io.BytesIO(get(f"https://data.binance.vision/data/spot/daily/klines/{c}{q}/1m/{c}{q}-1m-{d}.zip"))); x = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 4]); x = x[pd.to_numeric(x[0], errors="coerce").notna()].astype(float); m = ((x[0] // 60000) % 1440).astype(int); o[m] = x[4]
     except Exception as e: return None
-    np.save(f, o); return o
+    import threading; h = f.with_name(f"{f.stem}.{threading.get_ident()}.tmp.npy"); np.save(h, o); h.rename(f); return o      # whole or not at all: several threads want BTC
 if __name__ == "__main__":
 
     (CACHE / "min").mkdir(exist_ok=True); C, V = data("wide"); R = renewals(C, 3, 1); st = steps(R); ls = restricted(C, V, R, {T: {c for c, s in d.items() if s <= 5e-4} for T, d in st.items()}); P = positions(C, ls, hedge=None)

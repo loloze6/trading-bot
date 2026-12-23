@@ -1,0 +1,68 @@
+"""Twins, step back 4: only the first hour of the gap, on 15-minute bars.   VENV_PYTHON -W ignore twins/opening.py fetch | run
+Where it comes from: first_hour.py. When a bet of break_it.py (d) opens, the coin gives back 0 bps in the first minute, 11 in 5, 27 in 15, 57 in 60 (t 9.1, each year above 0);
+the 23 hours after add nothing. THE IDEA WAS FORMED ON THOSE FIGURES: on the same coins (h, i) the result is not a proof, only the money it makes. The proof is j and k,
+coins those figures did not hold (j) or that the bot can trade (k).
+THE RULE, written before its result (2026-12-24): decided at each hour's close. OPENING = the coin's 24-hour gap to its 5 twins is 3 usual gaps or more, and it was not, the same way,
+in any of the 24 hours before. Bet against it, one size, 60 minutes (4 bars of 15 minutes), out. Nothing else.
+VARIANTS, 4 (89 + 4 = 93, bar t 3.3): h) the 50 most traded with a price step of 5 bps or less, the coin alone; i) the same with its 5 twins the other way; j) ranks 51 to 100, alone;
+k) the bot's 25 coins on Binance's prices, alone.
+THE BAR: t 3.3 after costs, one bar late (15 minutes) above 0, 3 years of 4 above 0. A CANDIDATE only if h or i passes it AND j AND k are above 0 after costs at once and one bar late.
+"One bar late" is here 15 minutes, not the hour of the earlier scripts: the study session must say whether it accepts it. An hour late there is nothing left, by construction.
+Beside, not variants: double cost; usual gaps 2 and 4; holding 30 and 90 minutes; longs and shorts; without its 5 best coins and 10 best days; the bot's 25 coin by coin.
+EXPECTED: h passes; j about the same; k weaker, perhaps nothing (over 24 hours the same bet lost there).
+Why this can't leak: lists, twins and price steps from before the month; the gap from closes to the hour; the position earns from the next quarter of an hour."""
+from break_it import *
+import io, zipfile
+from concurrent.futures import ThreadPoolExecutor
+os.environ.setdefault("STUDY_CACHE", str(CACHE)); from fetch_binance_daily import get
+def setup():
+    C, V = data("wide"); R = renewals(C, 3, 1); st = steps(R); D, Vd = C.resample("D").last(), V.resample("D").sum(); G = {"h": {}, "j": {}, "k": {}}
+    for T in R:
+        fine = [c for c in C if st[T].get(c.split("_")[0], 9) <= 5e-4]; top = twin_lists(D[fine], Vd[fine], [T]) if len(fine) >= 6 else {}; G["h"].update(top)
+        if top: rest = [c for c in fine if c not in top[T][0]]; G["j"].update(twin_lists(D[rest], Vd[rest], [T]) if len(rest) >= 6 else {})
+        own = [c for c in C if c in fast.COINS]; G["k"].update(twin_lists(D[own], Vd[own], [T]))
+    return C, G
+def openings(C, ls, Z=3., hold=4, hedge=None):
+    """Positions on 15-minute bars. A bar is stamped at its start: the close of hour h is the close of the bar h:45, where the position is decided."""
+    p = positions(C, ls, Z=Z, hedge=None).to_numpy(); prev = np.vstack([np.zeros(p.shape[1]), p[:-1]]); new = np.where((p != prev) & (p != 0), p, 0.); q = pd.DataFrame(new, C.index, C.columns)
+    if hedge:
+        for T, T1 in zip(list(ls), list(ls)[1:] + [C.index[-1] + pd.Timedelta("1h")]):
+            c, tw = ls[T]; M = np.eye(len(c)); M[np.arange(len(c))[:, None], tw] -= .2; m = (q.index >= T) & (q.index < T1); q.loc[m, c] = q.loc[m, c].to_numpy() @ M
+    q.index = q.index + pd.Timedelta("45min"); f = pd.date_range(C.index[0], C.index[-1] + pd.Timedelta("45min"), freq="15min"); return q.reindex(f).fillna(0).rolling(hold, min_periods=1).sum()
+def fetch():
+    C, G = setup(); hu, U, out = CACHE / "quarter.pkl", pd.read_pickle(CACHE / "hourly_USDT.pkl")["close"], {}; need = {("BTC", "USDT", str(d)[:7]) for d in pd.date_range("2017-08", "2021-12-31", freq="MS")}
+    for ls in G.values():
+        for T, (c, tw) in ls.items():
+            for x in c:
+                b = x.split("_")[0]; s = U[b].first_valid_index() if b in U else None; need |= ({(b, "USDT", str(T)[:7])} if s is not None and s < T + pd.Timedelta("32D") else set()) | ({(b, "BTC", str(T)[:7])} if s is None or s > T else set())
+    need = sorted(need); assert max(m for *_, m in need) <= "2021-12"
+    def one(k):
+        c, q, m = k
+        try: z = zipfile.ZipFile(io.BytesIO(get(f"https://data.binance.vision/data/spot/monthly/klines/{c}{q}/15m/{c}{q}-15m-{m}.zip")))
+        except Exception as e: return str(e)
+        x = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 4]); x = x[pd.to_numeric(x[0], errors="coerce").notna()].astype(float); return pd.Series(x[4].to_numpy(), pd.to_datetime(x[0].to_numpy(), unit="ms").floor("15min"))
+    with ThreadPoolExecutor(40) as ex: got = list(ex.map(one, need))
+    bad = [(k, g) for k, g in zip(need, got) if isinstance(g, str)]; print(len(need), "months asked,", len(bad), "missing", bad[:5], flush=True); S = {}
+    for (c, q, _), g in zip(need, got):
+        if not isinstance(g, str): S.setdefault((c, q), []).append(g)
+    S = {k: pd.concat(v) for k, v in S.items()}; S = {k: v[~v.index.duplicated()].sort_index() for k, v in S.items()}; btc = S["BTC", "USDT"].ffill()
+    for c in {c for c, _ in S}:
+        u = S.get((c, "USDT")); b = S.get((c, "BTC")); b = b * btc.reindex(b.index, method="ffill") if b is not None else None; x = u if b is None else b if u is None else pd.concat([b[b.index < u.index[0]], u]); out[c] = x
+    pd.DataFrame(out).sort_index().asfreq("15min").to_pickle(hu); print("coins", len(out))
+_S = []
+def go1(j):
+    if not _S: C, G = setup(); _S.extend([C, G, pd.read_pickle(CACHE / "quarter.pkl")])
+    C, G, Q = _S; name, g, k = j; p = openings(C, G[g], **{x: y for x, y in k.items() if x != "way"})
+    if "way" in k: p = p.where(np.sign(p) == k["way"], 0)
+    used = [c for c in p if p[c].abs().sum() > 0]; X = pd.DataFrame({c: Q[c.split("_")[0]].where((Q.index >= C[c].first_valid_index()) & (Q.index <= C[c].last_valid_index() + pd.Timedelta("45min"))) for c in used})["2017-12":].astype("float64"); p = p[used].reindex(X.index).fillna(0) * .2
+    live = X.ffill().notna() & X[::-1].ffill()[::-1].notna(); p = p.mul(live.sum(axis=1) / len(used), axis=0); px = fast.panel_from(X, "15min"); o = fast.judge(p, px, name, save=False, verbose=False); d, l = o["as decided"], o["1 bar late"]
+    r = {"name": name, "sharpe": d["sharpe"], "t": d["t"], "15 min late": [l["sharpe"], l["t"]], "gross": d["sharpe before costs"], "x2 cost": d["at double cost, sharpe"], "trades a day": d["trades a day"], "gain a trade, bps, before / after costs / late after": [d["gain a trade before costs, bps of its size"], d["after costs"], l["after costs"]], "won": d["won after costs, of 100"], "win/loss": d["average win / average loss, after costs"], "longs, shorts": d["longs, shorts: after costs, bps"], "by year": d["sharpe by year"], "bot": d.get("beside the bot"), "over size": float((p.abs() > 1).to_numpy().mean())}
+    if name[1:2] == ")":
+        h, _, gg, c, f, _, n = fast.run(p, px, 0); w = gg - c - f; by = w.sum().sort_values(ascending=False); day = lambda x: x.sum(axis=1).div(n).resample("D").sum(); q = day(w); r["without its 5 best coins"] = {"coins": list(by.index[:5]), "sharpe": fast.sh(day(w.drop(columns=by.index[:5])))}; r["without its 10 best days"] = fast.sh(q.drop(q.nlargest(10).index)); r["coins above 0"] = f"{int((by > 0).sum())} of {len(by)}"
+    print(json.dumps(r), flush=True); return r
+if __name__ == "__main__":
+    if sys.argv[1] == "fetch": fetch()
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        J = [("h) 50 most traded, alone", "h", {}), ("i) with twins", "h", {"hedge": 1}), ("j) ranks 51 to 100", "j", {}), ("k) the bot's 25", "k", {})] + [(f"near {g}: {k} {v}", g, {k: v}) for g in "hk" for k, v in (("Z", 2.), ("Z", 4.), ("hold", 2), ("hold", 6))]
+        with ProcessPoolExecutor(3) as ex: (HERE / "opening.json").write_text(json.dumps(list(ex.map(go1, J)), indent=1) + "\n")
