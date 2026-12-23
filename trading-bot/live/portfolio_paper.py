@@ -166,6 +166,7 @@ class PaperRun:
                 self.fed.append(u)
             if last is not None and (self.mark_time.get(u.coin) is None or last["_end"] > self.mark_time[u.coin]):
                 self.mark_time[u.coin], self.marks[u.coin] = last["_end"], float(last["close"])
+            u.drop_fed()
 
     def _write_records(self):
         """Each record that decided a bar this cycle, written whole (06_live.md, case 5): the replay proof runs during the

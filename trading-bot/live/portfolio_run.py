@@ -147,6 +147,12 @@ class Fed:
         self.k = n
         return part.iloc[-1]
 
+    def drop_fed(self):
+        """Forget the candles already fed but the last (paper and live: a run's candles are on disk, and every instance
+        holds its own copy). Not for a strategy reading the other coins: its rows' first day is read again."""
+        if self.feeds is None and self.k > 1:
+            self.rows, self.k = self.rows.iloc[self.k - 1:].reset_index(drop=True), 1
+
     def not_ready(self):
         strategy = self.inst.parts["strategy"]
         if copy.deepcopy(strategy).is_ready():
