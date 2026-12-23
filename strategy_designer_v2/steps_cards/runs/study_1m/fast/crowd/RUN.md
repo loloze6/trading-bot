@@ -65,3 +65,6 @@ Random times as good: 0 of 100 for the three. Correlation with the bot 0.07. Wit
 2 % of the trades found no price in the minute and were counted without a cost of waiting.
 
 **State: `final.py` is written and proven on 2021, not run on 2022 on. Waits for the study session's answer.**
+
+## Shared with the other directions
+`share/panic.py`: `worst` (position in [-1, 1], 15 minutes or hours) and `hourly` (excited, all_panic, panic, seen; position in [0, 1]). Closed bars only; the header says what it needs. Beside the bot in 2021 alone the candidate added nothing (2.37 to 2.36); its help is from 2018 to 2020.
