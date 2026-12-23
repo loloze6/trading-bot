@@ -29,7 +29,7 @@ class Ridge:
 def model(kind):
     if kind == "linear": return Ridge()
     import lightgbm as lgb
-    return lgb.LGBMRegressor(n_estimators=200, learning_rate=.03, num_leaves=15, min_child_samples=1000, colsample_bytree=.5, subsample=.7, subsample_freq=1, random_state=1, n_jobs=int(os.environ.get("JOBS", "1")), verbose=-1, deterministic=True, force_col_wise=True)
+    return lgb.LGBMRegressor(n_estimators=200, learning_rate=.03, num_leaves=15, min_child_samples=1000, colsample_bytree=.5, subsample=.7, subsample_freq=1, random_state=int(os.environ.get("SEED", "1")), n_jobs=int(os.environ.get("JOBS", "1")), verbose=-1, deterministic=True, force_col_wise=True)
 def random_prices(C):
     r = np.log(C).diff(); e = np.random.default_rng(7).choice([-1.0, 1.0], len(C)); return np.exp(r.mul(e, axis=0).fillna(0).cumsum()).where(C.notna())
 def walk(kind, h, X, base, P, teach=None, quarters=Q):

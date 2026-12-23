@@ -7,8 +7,8 @@ import os
 from pathlib import Path
 import numpy as np, pandas as pd
 CACHE = Path(os.environ.get("LEARN_CACHE", "/root/cache/learning")); END = pd.Timestamp("2021-12-31 23:00")
-def load(coins, end=END):
-    d = {c: pd.read_pickle(CACHE / "hours" / f"{c}.pkl") for c in coins if (CACHE / "hours" / f"{c}.pkl").exists()}; assert max(x.index[-1] for x in d.values()) <= END
+def load(coins, end=END, folder="hours"):     # another folder only for final.py, after the study's yes
+    d = {c: pd.read_pickle(CACHE / folder / f"{c}.pkl") for c in coins if (CACHE / folder / f"{c}.pkl").exists()}; assert folder != "hours" or max(x.index[-1] for x in d.values()) <= END
     ix = pd.date_range("2017-08-17 04:00", end, freq="h"); return {k: pd.DataFrame({c: x[k] for c, x in d.items()}).reindex(ix) for k in ("open", "high", "low", "close", "value", "trades", "taker")}
 def build(coins, end=END, p=None):
     p = p or load(coins, end); C = p["close"].ffill(limit=6); L = np.log(C); r = L.diff(); s = r.rolling(720, min_periods=480).std().clip(lower=1e-4); X = {}
