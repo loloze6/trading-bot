@@ -10,8 +10,8 @@ CACHE = Path(os.environ.get("LEARN_CACHE", "/root/cache/learning")); END = pd.Ti
 def load(coins, end=END, folder="hours"):     # another folder only for final.py, after the study's yes
     d = {c: pd.read_pickle(CACHE / folder / f"{c}.pkl") for c in coins if (CACHE / folder / f"{c}.pkl").exists()}; assert folder != "hours" or max(x.index[-1] for x in d.values()) <= END
     ix = pd.date_range("2017-08-17 04:00", end, freq="h"); return {k: pd.DataFrame({c: x[k] for c, x in d.items()}).reindex(ix) for k in ("open", "high", "low", "close", "value", "trades", "taker")}
-def build(coins, end=END, p=None):
-    p = p or load(coins, end); C = p["close"].ffill(limit=6); L = np.log(C); r = L.diff(); s = r.rolling(720, min_periods=480).std().clip(lower=1e-4); X = {}
+def build(coins, end=END, p=None, usual=720):     # usual: hours of the usual move; another value only in neighbours.py
+    p = p or load(coins, end); C = p["close"].ffill(limit=6); L = np.log(C); r = L.diff(); s = r.rolling(usual, min_periods=usual * 2 // 3).std().clip(lower=1e-4); X = {}
     roll = lambda x, n: x.rolling(n, min_periods=max(1, int(n * .7)))
     mv = {n: ((L - L.shift(n)) / (s * n ** .5)).clip(-5, 5) for n in (1, 2, 4, 8, 24, 72, 168, 720)}
     for n, m in mv.items(): X[f"move{n}"] = m
