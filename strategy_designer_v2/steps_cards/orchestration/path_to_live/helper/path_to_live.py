@@ -26,7 +26,7 @@ import tradable as tr  # noqa: E402
 import update as up  # noqa: E402
 
 FROM = "2022-01-01"          # test 3's second line
-COSTS = None                 # test 3: the one cost set of the return and the fall, "measured" or "engine"; settled by the live bot's own fills (fills_cost.py)
+COSTS = "measured"           # test 3: the one cost set of the return and the fall, "measured" or "engine"; named by the live bot's 336 fills of 2026-12-09 to 23 (fills_cost.py)
 MIN_DAYS = 60                # test 4: under it, too early
 WORST = 0.10                 # test 4: the share of the past stretches a version must not fall among
 LEADS_TO = {3: ("2", "CANDIDATE"), 4: ("3", "BETTER")}
