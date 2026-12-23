@@ -1,8 +1,125 @@
 # Direction 8, size (started 2026-12-23, 23:58 Paris)
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
-## State (2026-12-24, 00:22 Paris)
-**Variants tried: 101. None passes the bar** (t 3.6 for that number, on the 25 coins). One lead, below, holds on coins it was not found on.
+## State (2026-12-24, 00:32 Paris)
+**Variants tried: 112. FALLS IN AGITATION (`falls.py`) passes the bar on our 25 coins (t 4.40) and misses it on the 25 most traded at the time (t 3.08 with a quantity bought once, 3.6 asked).** Not found: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
+
+## The candidate
+Every 4 hours, for each coin: if its last 24 hours moved much more than its usual (the highest fifth of the year before) AND it fell, buy a piece sized by the fall; each piece is held 24 hours. Never sells short. Market orders. On our 25 coins:
+| To 2021, after 9.5 bps a side and funding | bps per dollar traded | Sharpe | t (asked 3.6) | 4 h late | Double cost | Years up |
+|---|---|---|---|---|---|---|
+| **25 coins, Kraken, 2016 to 2021** | 125.7 | **1.85** | **4.40** | 1.71 | 1.69 | 6 of 6 |
+| 25 coins, Binance, from 2018 | 112.6 | 1.82 | 3.61 | 1.58 | 1.63 | 4 of 4 |
+| 124 other coins, Binance | 105.2 | 1.69 | 3.38 | 1.51 | 1.53 | 4 of 4 |
+
+Kraken: 0.83 trade a day, right 75 times in 100, 423 bps a trade after costs (the exit's cost missing, about 10), win 1.8 times the loss; 0.12 % of the account a day with 6.5 % of the money at work; worst fall 21 %; correlation with the bot -0.01 by 7 days, 0.38 by day; a quarter of the risk in it: 2.65 becomes 2.69 (Binance 2.75).
+| Attack (Kraken / Binance) | Result |
+|---|---|
+| A fall without agitation (control) | t -0.36 / -0.09: nothing |
+| Agitation after a rise, bought (control) | t 1.41 / 0.17: little |
+| The same positions at random days | gain 284 % against 47 % on average, 0 of 1,000 draws above / 182 against 12, 0 |
+| The market's own return taken out | t 2.93 / 3.14 (it carries 0.13 of the market) |
+| Without the 10 best days; the 5 best coins | t 3.21, 3.34 / 2.21, 2.96 |
+| 20, 30 bps a side | t 3.99, 3.59 / 3.18, 2.77 |
+| Coins up | 17 of 17 / 20 of 20 |
+| 8 neighbours | Sharpe 1.59 to 2.00 / 1.35 to 2.01 |
+
+**What it pays in a panic** (`paid.py`; the rule asked for a Sharpe over 1 at the worst price of the first minute): on top of 9.5 bps a side
+| | Spot, from 2018 | Perpetual, from 2020-04 |
+|---|---|---|
+| As judged | 1.80 | 2.35 |
+| 1, 5 minutes later | 1.76, 1.73 | 2.31, 2.30 |
+| Every order at the worst price of 1 minute; of 5 | 1.45; 0.93 | 1.94; 1.39 |
+
+**Years never used before** (`before2016.py`, rule written before: Sharpe over 0.5 and more than 90 of 100 random draws; Bitfinex, BTC and LTC, 2013-11 to 2015): **supports it.** Sharpe 0.89 (t 1.30, two coins only), 0.91 one bar late, 73.7 bps a dollar, 32 random draws of 1,000 above. In 2014, when the two coins lost, it won 26 %. Controls: a fall without agitation -1.34, a rise in agitation 0.14.
+
+**Against it:** it buys, and these were mostly rising years: part of the t is the market (2.9 to 3.1 without it). The big days are few (March 2020, May 2021). It was the 5th of 5 parts of a lead, looked at after the lead was read; the 124 other coins had been used by that lead too. Kraken Futures' own spread and depth in a panic were not measured (Binance's minutes stand in).
+The final reading waits; its script (Kraken's mark price beside Binance, rule 16) is written after the study session's decision.
+
+## On the 25 coins most traded AT THE TIME: it stands, and misses the bar (`top25.py`, now the main figure; 2018-08-26 to 2021)
+| | Got | Asked |
+|---|---|---|
+| Sharpe, t after costs | 1.73, **t 3.17** | t 3.6 (107 variants): **missed**; Sharpe 0.5 (rule 17): held |
+| One bar late; double cost; 20 bps a side | 1.55; 1.56; 1.54 | above 0 |
+| Per dollar traded: ours, the others | 95, **115** bps | no flattery from our choice of coins |
+| Coins up | 78 of 92 | |
+| Years 2018 (4 months) to 2021 | -0.19, 2.31, 1.50, 2.48 | |
+| Falls without agitation (control) | 0.29, t 0.54 | |
+| Market taken out | t 2.57 | |
+| **Without the 10, 20 best days of 1,224** | **t 1.65, 0.5** | |
+| Distance to 2 % a day | 0.12 % at a 20 % worst fall: 6 % of the way | |
+
+**It is a bet on a few days**: the 20 best carry it. More of them only come with more coins that fall on different days, and coins fall together.
+
+## Is it the same bet as the others'? (`top25.py same`; daily gains to 2021, FALLS on that list)
+| Beside | Correlation 1 day, 7 days | FALLS once the other is taken out, t | The other alone, then with a quarter of the risk in FALLS |
+|---|---|---|---|
+| learning_trees_4h | 0.06, 0.32 | 2.73 | 4.14, **4.40** |
+| scales own16 | -0.04, 0.07 | 3.34 | 2.19, 2.66 |
+| premium avg24 long | 0.31, 0.05 | 2.46 | 1.46, 1.78 |
+| the bot | **0.37**, 0.01 | 1.22 | 2.95, 3.02 |
+
+- The model: neither the same nor quite separate by the marks written before (same: over 0.6; separate: under 0.3). Where FALLS holds, the model is long 38 times in 100, short 29, out 33.
+- **Corrected: "correlation with the bot about 0" was the 7-day figure only.** By 1, 2, 3 and 30 days it is 0.37, 0.39, 0.34, 0.33: both gain on the days after a crash. Little of FALLS is new beside the bot.
+
+## With a quantity bought once (`once.py`): these figures replace the ones above
+fast.py keeps a position's size constant, so it buys all the way down in a fall for free. Counted as an account would live it:
+| | Sharpe | t | One bar late | Double cost | Without the 10, 20 best days, t | Bot, then with a quarter of the risk in it |
+|---|---|---|---|---|---|---|
+| **25 most traded at the time** | **1.68** (1.73) | **3.08** (3.17) | 1.49 | 1.50 | 1.54, 0.40 | 2.65, 2.69 |
+| 25, Kraken, from 2016 | 1.80 (1.85) | 4.30 | 1.68 | 1.64 | 3.09, 1.99 | 2.65, 2.59 |
+| 25, Binance | 1.76 (1.82) | 3.49 | 1.53 | 1.56 | 2.06, 0.97 | 2.65, 2.67 |
+
+## Crossing 4: the state as a condition on patterns' signals (`crossing.py`; families fixed before by direction 4's own definitions)
+Gain before costs, bps a day held, less the coin's average (Kraken to 2021):
+| | Calm | Between | Agitated | Signals in the order predicted |
+|---|---|---|---|---|
+| Rules that follow, 4 h; 1 h | 53; 77 | 49; 34 | **-27; -111** | 8 of 10; 9 of 10 |
+| Rules that expect a return, 4 h; 1 h | -51; -75 | -52; -60 | **21; 56** | 6 of 8; 6 of 8 |
+
+Asked before: 14 of 18 at both; found 14 and 15. **The finding holds on rules written by another direction.**
+| 4 h, after costs | Sharpe | t (3.6 asked) | One bar late | 2016 to 2021 |
+|---|---|---|---|---|
+| Follow, always | 0.76 | 1.86 | 1.05 | 0.42, 2.35, 1.08, -0.39, 0.67, -0.29 |
+| **Follow, out of agitation** | **1.64** | **3.90** | 1.63 | 2.99, 3.41, 2.27, **-0.23**, 1.26, **-0.03** |
+| Return, always | -1.46 | -3.58 | -1.44 | |
+| Return, in agitation | -0.06 | -0.15 | 0.10 | |
+
+Follow out of agitation **fails** the bar by its years (2 of 4 above 0, 3 asked). I then supposed the bot would also gain by standing aside in agitation: measured below, false.
+
+## Coins that died, on the list of the time (`dead.py`)
+| | Coins | Up | Gain, % of the account | bps a dollar |
+|---|---|---|---|---|
+| Removed from Binance by 2021-12 | 5 | 4 | 2.6 | 92 |
+| Still listed, under a tenth of their highest | 2 | 1 | 2.0 | 51 |
+| The others | 85 | 72 | 136.5 | 100 |
+
+Worst coin: TFUEL, -1.45 % of the account; worst single piece: -52 % in its day (MATIC, 2020-03-11). No coin was held when removed. Only 7 dead coins: few to judge by, and 2022 had many more.
+
+## Leaving sooner, on the model's trades (`hold.py`, 3 variants): NO
+| Sharpe (Binance; Kraken) | | Against the base | t of the difference |
+|---|---|---|---|
+| Base, learning_trees_4h rebuilt | 3.77; 2.98 | | |
+| Trades my finding calls wrong leave after 2 h | 3.52; 2.68 | -0.25; -0.30 | -1.8; -2.3 |
+| Trades with a large size expected leave after 2 h | 2.25; 1.65 | -1.52; -1.33 | -6.1; -5.6 |
+| The others leave after 2 h | 2.39; 1.67 | -1.38; -1.31 | -5.3; -5.2 |
+
+Its gain does not stop after two hours: 9, 14, 8, 9 and 7 bps an hour at hours 1, 2, 3-4, 5-8, 9 and more. Trades my finding calls right earn more an hour than those it calls wrong (11 to 21 against 3 to 11), but the wrong ones still earn: no reason to cut them.
+
+## The bot by state (`bot_by_state.py`, a table): the REVERSE of what I expected
+v28's replay to 2021, equal weights over its strategies, engine's costs. Link with the bot's own days 0.88, a little under the 0.9 I had asked: it speaks for the strategies, nearly for the bot.
+| bps, net, +/- error | Calm | Between | Agitated |
+|---|---|---|---|
+| A day held | -7 +/- 16 | 29 +/- 11 | **103 +/- 26** |
+| of which against the last 24 h move | -12 +/- 23 | 43 +/- 17 | **149 +/- 39** |
+| of which with it | 1 +/- 18 | 14 +/- 14 | 53 +/- 33 |
+| A trade, by the state at its entry | 17 +/- 9 | 40 +/- 8 | 126 +/- 20 |
+| Share of the days held | 11 % | 57 % | 31 % |
+
+**The bot must NOT stand aside in agitation: it earns most there**, mostly against the day's move. It already holds the bet of FALLS, which explains their link (0.38) and why FALLS adds nothing beside it. In calm it earns nothing, on 11 % of its days. The strategies were confirmed on all years, these included.
+
+Signals shared (`share_all.py`, `share/signals/`): `falls`, `state_sign`, and `state` (1 calm, -1 agitated: a condition for others' signals).
+
 | Test | Variants | Asked | Best t (25 coins) | Answer |
 |---|---|---|---|---|
 | 1. Two stop orders around the price, 1, 4, 24 h, followed or faded, by size expected (`breaks.py`) | 54 | 3.3 | 0.25 | failed; 2019 to 2021 only (the shared forecast has no value on Binance in 2018) |
@@ -11,13 +128,15 @@ Question: the size of a move is easier to forecast than its way: can it be turne
 | 4. Fading breaks in agitation without protection (`sign.py A`) | 8 | 3.3 | 1.52 (2.29 with a resting order) | failed; a trade lost up to 246 % |
 | 5. No order at a level: the state gives the WAY (`sign.py B`) | 12 | 3.3 | 2.59 Kraken, 2.69 Binance | failed; the lead |
 | 6. The lead on 124 other coins; its smooth version (`sign2.py`) | 2 | 2 on the others; 3.6 | 2.34 (smooth) | **others held: t 3.55** |
+| 7. Whose move comes back: the market's, the coin's own, falls only (`parts.py`) | 5 | 3.6 | **4.39** (falls); market 3.35; own -3.08 | **falls passes**; the coin's own part does NOT come back, so it cannot be hedged |
+| 8. The candidate on 2013 to 2015 (`before2016.py`) | 1 | Sharpe 0.5 | - | held: Sharpe 0.89 |
 
 ## What was learnt
 1. **A size alone brings nothing.** On minutes whose way is drawn at random (same sizes) stop orders lose their costs: 75 of the 76 variants of tests 1 and 2 have a Sharpe under 0.25, none a t over 0.8. The money can only come from a tie between one move and the next.
 2. **The size decides that tie.** After a calm (the last day's swing in the lowest fifth beside the coin's usual one) a move goes on; in agitation (highest fifth) it comes back. Calm > all > agitated in all three samples of test 3. It is the reverse of the first idea ("follow the break when a large move is expected").
 3. **Stop orders lose 7 to 26 bps a trade to the fill** (the worse of the level and the next minute), beside 19 of fees. A protection in agitation loses more: the price crosses both ways.
 
-## The lead: STATE SIGN (`sign2.py`, `signal(C, "ends")`)
+## The first lead, replaced by the candidate: STATE SIGN (`sign2.py`, `signal(C, "ends")`)
 Every 4 hours, for each coin: the move of the last 24 hours in its usual moves (30 days), cut at 1; bet WITH it in calm, AGAINST it in agitation, nothing between; held 24 hours (mean of 6 signals). Market orders.
 | Days to 2021 | Earned per dollar traded (paid 9.5) | Sharpe | t | One bar (4 h) late | Double cost | Years up |
 |---|---|---|---|---|---|---|
@@ -38,7 +157,7 @@ Beside the bot: correlation -0.16 (Kraken); a quarter of the risk in it: 2.65 be
 In the headers written before 00:10 Paris I had put guessed clock times; replaced by "the commit's".
 
 ## Not looked at
-Buying falls in agitation as a bet of its own (shared with direction 3, panic); one list of the most traded coins, ours included; entries at a resting order (direction 5); the holding time by size; the size expected as a filter for other directions' signals.
+Kraken's own spread and depth in a panic; entries at a resting order (direction 5); the holding time by size; the size expected as a filter for other directions' signals.
 
 ## Next
-One precise candidate on the coins that could be traded, its rule written before; then the question of its single reading of 2022 on.
+FALLS: closed for now, its reading of 2022 on unspent (the study session: one bet, direction 5's version goes first). The state stays a shared signal. Nothing of this direction is running.

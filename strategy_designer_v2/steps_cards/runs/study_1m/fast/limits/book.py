@@ -16,15 +16,16 @@ sys.path.insert(0, str(HERE.parents[1]))
 FOLDER = os.environ.get("MINUTES", "choose"); COINS = [c for c in fast.COINS if (sim.CACHE / FOLDER / f"{c}.npz").exists()] if FOLDER != "others" else sorted(f.stem for f in (sim.CACHE / FOLDER).glob("*.npz")); bps = lambda x: round(1e4 * float(x), 1)
 def spread():
     d = pd.DataFrame([json.loads(l) for l in (HERE.parents[1] / "depth.jsonl").open()]); d = d[d.bps.notna()] if "bps" in d else d; return d.assign(h=d.bps.str[0].astype(float)).groupby("coin").h.median() / 1e4
+LOAD, FROM = sim.load, None      # final.py sets them: the days counted start at FROM, the earlier ones only warm the signal up
 def one(j):
-    c, rule, args, bar, readings = j; a = sim.load(c, FOLDER); born = a["first"] + 90 * 1440; O = rule(a, *args); O = O[O.i >= born].reset_index(drop=True); D = len(a["c"]) // 1440 + 1; ix = pd.to_datetime(a["t0"] * 60, unit="s") + pd.to_timedelta(np.arange(D), unit="D")
+    c, rule, args, bar, readings = j; a = LOAD(c, FOLDER); born = a["first"] + 90 * 1440; O = rule(a, *args); O = O[O.i >= born].reset_index(drop=True); D = len(a["c"]) // 1440 + 1; ix = pd.to_datetime(a["t0"] * 60, unit="s") + pd.to_timedelta(np.arange(D), unit="D")
     F = cs.funding(ix, [c])[c]; h = float(spread().get(c, 5e-4)); out = {}; live = pd.Series((np.arange(D) * 1440 >= born) * 1.0, index=ix)
     for r in readings:
         k = sim.walk(a, O.assign(i=O.i + bar, x=O.x + bar)[lambda q: q.i < len(a["c"]) - 1] if "late" in r else O, 2e-4 if r == "2 bps beyond" else 20e-4 if "20" in r else "kraken" if "Kraken" in r else 0.0); out[r] = sim.days(a, k, F, 5e-4 + h if r == "5 bps + spread" else sim.MARKET)
         if r == "as decided": T = k.assign(coin=c, day=ix[np.minimum(k.i // 1440, D - 1)], first=np.where(k.em >= 0, k.side * (a["c"][np.maximum(k.em, 0)] / k.ep - 1), 0))
     m = pd.Series(a['c'][np.minimum(np.arange(D) * 1440 + 1439, len(a['c']) - 1)], index=ix).pct_change(); return c, out, T, live, m
 def daily(P, L, col=None):
-    x = {c: (v[col] if col else v.gross - v.fee - v.fund) for c, v in P.items()}; return pd.DataFrame(x).fillna(0).sum(axis=1).div(L.sum(axis=1).replace(0, np.nan)).dropna()
+    x = {c: (v[col] if col else v.gross - v.fee - v.fund) for c, v in P.items()}; d = pd.DataFrame(x).fillna(0).sum(axis=1).div(L.sum(axis=1).replace(0, np.nan)).dropna(); return d[FROM:] if FROM else d
 def st(d): d = d[(d != 0).idxmax():]; return {"sharpe": fast.sh(d), "t": round(float(d.mean() / d.std() * len(d) ** .5), 2) if d.std() > 0 else None}
 def alone(d, m):
     d = d[(d != 0).idxmax():]; z = pd.concat([d, m], axis=1).dropna(); y, x = z.iloc[:, 0], z.iloc[:, 1]; b = y.cov(x) / x.var(); e = y - b * x; return {"share of the market held": round(float(b), 3), "sharpe": fast.sh(e), "t": round(float(e.mean() / e.std() * len(e) ** .5), 2)}
