@@ -25,6 +25,7 @@ def test_worst_order_protection_before_target():
 def test_limit_exit_when_due():
     up = [F, [100, 100, 98.5, 100], F, F, F, F]; r = go(up + [[100, 100.5, 100, 100], *[F] * 5], rest=3); assert (r.xm, r.xp, r.xk, r.why) == (6, 100, 1, 3)
     r = go(up + [F, F, F, [99.5, 100, 99, 99], F, F], rest=3); assert (r.xm, r.xp, r.xk, r.why) == (9, 99.5, 0, 4)
+def test_a_coin_that_ends_is_closed_at_its_last_price(): r = go([F, [100, 100, 98.5, 100], [90, 90, 40, 50]]); assert (r.em, r.xm, r.xp, r.xk) == (1, 2, 50, 0)
 def mirror(rows): return [[200 - o, 200 - l, 200 - h, 200 - c] for o, h, l, c in rows]
 def test_a_sale_mirrors_a_buy():
     R = np.random.default_rng(1); 

@@ -13,7 +13,7 @@ import numpy as np, pandas as pd, sim
 from sim import HERE
 import fast, cross_section as cs
 sys.path.insert(0, str(HERE.parents[1]))
-FOLDER = os.environ.get("MINUTES", "choose"); COINS = [c for c in fast.COINS if (sim.CACHE / FOLDER / f"{c}.npz").exists()]; bps = lambda x: round(1e4 * float(x), 1)
+FOLDER = os.environ.get("MINUTES", "choose"); COINS = [c for c in fast.COINS if (sim.CACHE / FOLDER / f"{c}.npz").exists()] if FOLDER != "others" else sorted(f.stem for f in (sim.CACHE / FOLDER).glob("*.npz")); bps = lambda x: round(1e4 * float(x), 1)
 def spread():
     d = pd.DataFrame([json.loads(l) for l in (HERE.parents[1] / "depth.jsonl").open()]); d = d[d.bps.notna()] if "bps" in d else d; return d.assign(h=d.bps.str[0].astype(float)).groupby("coin").h.median() / 1e4
 def one(j):
@@ -40,7 +40,7 @@ def result(rule, name, args=(), bar=60, readings=("as decided", "20 bps beyond",
     o["without the market"] = alone(d, mk)
     for r in readings[1:]:
         x = daily(P[r], L); o[r] = st(x)
-        if r == "20 bps beyond": o[r] |= {"by year": {int(y): fast.sh(v) for y, v in x.groupby(x.index.year) if len(v) > 30}, "without the market": alone(x, mk)["t"], "a day, %": round(100 * float(x.mean()), 4)}
+        if r == "20 bps beyond": o[r] |= {"without its 10 best days": st(x.drop(x.nlargest(10).index))["t"], "by year": {int(y): fast.sh(v) for y, v in x.groupby(x.index.year) if len(v) > 30}, "without the market": alone(x, mk)["t"], "a day, %": round(100 * float(x.mean()), 4)}
     bot = pd.read_csv(HERE.parent / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()
     if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": fast.sh(u.bot), "with a quarter of the risk in it": fast.sh(.75 * u.bot + .25 * u.x), "days": len(u)}
     if save:
@@ -52,4 +52,4 @@ def swing(c): return pd.Series(np.log(c)).diff().rolling(720, min_periods=600).s
 def table(R):
     """t of each reading, the years on both fills, and the trade's account."""
     f = lambda y: " ".join(str(y.get(k, "-")) for k in (2018, 2019, 2020, 2021))
-    print(pd.DataFrame([{"name": o["name"], "sharpe": o["sharpe"], "t": o["t"], "t late": o["late"]["t"], "t 20bps": o["20 bps beyond"]["t"], "t Kraken": o["as Kraken filled"]["t"], "t 20bps late": o["20 bps beyond, late"]["t"], "t no market": o["without the market"]["t"], "t 20bps no market": o["20 bps beyond"]["without the market"], "years 18-21": f(o["sharpe by year"]), "20bps": f(o["20 bps beyond"]["by year"]), "filled %": o["orders filled %"], "a day": o["filled, trades a day"], "gain": o["gain a filled trade, bps"], "cost": o["costs"], "buys sells after": o["purchases, sales: after costs"], "missed": o["missed, would have made"], "right": o["right, of 100"], "with bot": o.get("beside the bot", {}).get("with a quarter of the risk in it")} for o in R]).to_string(index=False), flush=True)
+    print(pd.DataFrame([{"name": o["name"], "sharpe": o["sharpe"], "t": o["t"], "t late": o["late"]["t"], "t 20bps": o["20 bps beyond"]["t"], "t Kraken": o["as Kraken filled"]["t"], "t 20bps late": o["20 bps beyond, late"]["t"], "t 20bps no 10 best": o["20 bps beyond"]["without its 10 best days"], "t no market": o["without the market"]["t"], "t 20bps no market": o["20 bps beyond"]["without the market"], "years 18-21": f(o["sharpe by year"]), "20bps": f(o["20 bps beyond"]["by year"]), "filled %": o["orders filled %"], "a day": o["filled, trades a day"], "gain": o["gain a filled trade, bps"], "cost": o["costs"], "buys sells after": o["purchases, sales: after costs"], "missed": o["missed, would have made"], "right": o["right, of 100"], "with bot": o.get("beside the bot", {}).get("with a quarter of the risk in it")} for o in R]).to_string(index=False), flush=True)

@@ -8,7 +8,7 @@ RULES (the brief's five)
 4. If the price is already beyond the limit when the order goes live (the open of that minute), it is a market order: at that open, market cost. The same for a limit exit.
 5. Random entries lose about the cost (test_sim.py: on made-up prices that cannot be predicted, and on the real minutes).
 - "The best price on our side" (near()): no quotes to 2021, so the last minute's low for a buy, its high for a sale. The last trade itself may be the other side's price: resting there would count the bounce as a fill.
-- Minutes without a candle (the exchange stopped): no fill; a market order waits for the next candle's open.
+- Minutes without a candle (the exchange stopped): no fill; a market order waits for the next candle's open. A position still held when the coin's candles end (removed from the exchange, or the last day read) is closed at the last price, at market cost.
 COSTS: a filled limit 2 bps, any market entry or exit 9.5 bps (all included, what the live bot pays); beside: market at 5 bps + half the coin's spread (depth.jsonl). Funding: fast.py's rates, by the minute.
 MONEY: equal money a coin over the coins listed since 90 days that day; the day's return on all the money, positions valued at each midnight (UTC). No borrowing as long as a coin's sizes add to 1 at most.
 Why this can't leak: the loop walks forward from the decision; every price an order uses is its caller's, known at minute i."""
@@ -26,7 +26,7 @@ def load(c, folder="choose"):
     for n in "ohlc": a[n] = np.where(real, a[n], cl)
     a["v"] = np.where(real, a["v"], 0.0); tick = np.zeros(len(g)); tick[pos] = z["tick"] if "tick" in z.files else 0; a["tick"] = pd.Series(np.where(tick > 0, tick, nan)).ffill().bfill().fillna(0).to_numpy()
     n = len(g); nx = np.where(real, np.arange(n), n); a["nxt"] = np.minimum.accumulate(nx[::-1])[::-1]; a["t0"] = int(g[0]); a["first"] = int(np.argmax(real)); a["coin"] = c
-    if folder.startswith("choose"): assert g[-1] < pd.Timestamp("2022-01-01").timestamp() / 60
+    if not folder.startswith("fills"): assert g[-1] < pd.Timestamp("2022-01-01").timestamp() / 60
     return a
 def bars(a, m=60):
     """Closed bars of m minutes: index i of the last minute, and o h l c v. A bar is known at the close of minute i."""
@@ -60,10 +60,8 @@ def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, tin, t
                 if (h[j] - T if s > 0 else T - l[j]) >= (g + T * tout[q]) * (1 - 1e-6): xm[q], xp[q], xk[q], why[q] = j, T, 1.0, 1; done = True; break
             j += 1
         if not done:
-            y = X[q]
-            if y >= N - 1: continue
-            z = y + 1
-            if rest[q] > 0:
+            y = min(X[q], N - 1); z = y + 1
+            if rest[q] > 0 and z < N:
                 E = max(h[y], c[y]) if s > 0 else min(l[y], c[y]); u = nxt[z]
                 if u < N and u <= y + rest[q]:
                     if s * (o[u] - E) >= max(tick[u], 1e-12): xm[q], xp[q], xk[q], why[q] = u, o[u], 0.0, 3; done = True
@@ -73,10 +71,8 @@ def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, tin, t
                             if (h[j] - E if s > 0 else E - l[j]) >= (max(tick[j], E * 1e-9) + E * tout[q]) * (1 - 1e-6): xm[q], xp[q], xk[q], why[q] = j, E, 1.0, 3; done = True; break
                 z = y + rest[q] + 1
             if not done:
-                if z >= N: continue
-                z = nxt[z]
-                if z >= N: continue
-                xm[q], xp[q], xk[q], why[q] = z, o[z], 0.0, 4
+                z = nxt[z] if z < N else N
+                xm[q], xk[q], why[q] = min(z, N - 1), 0.0, 4; xp[q] = o[z] if z < N else c[N - 1]
         em[q], ep[q], ek[q] = m, p, k
     return em, ep, ek, xm, xp, xk, why
 def orders(i, side, size, lim, valid, x, tgt=None, stop=None, rest=0):
