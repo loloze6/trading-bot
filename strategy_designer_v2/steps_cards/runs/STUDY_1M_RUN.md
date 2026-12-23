@@ -223,6 +223,10 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
 | 4. patterns | session_012maTgXwogxDCpgUbaZrKJc | study-1m-patterns-20261223 | opened 23:45 |
 | 5. limits | session_012maTgY9WQUhCFSEbXPjDXq | study-1m-limits-20261223 | opened 23:47 |
+| 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 | opened 23:55 |
+| 7. premium | session_012maTgUivTTZEsnnDDSvRT9 | study-1m-premium-20261223 | opened 23:55 |
+| 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 | opened 23:55 |
+| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | opened 23:55; first jobs: `fast.py`, finding 11 |
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |
