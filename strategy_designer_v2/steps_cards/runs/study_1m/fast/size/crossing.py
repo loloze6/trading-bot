@@ -27,5 +27,5 @@ for bar in ("4h", "1h"):
     c = {f: sum(order[n] for n in ns) for f, ns in FAM.items()}; R[f"{bar}, as predicted"] = {**c, "of": {f: len(n) for f, n in FAM.items()}, "TRUE": sum(c.values()) >= 14}; print(R[f"{bar}, as predicted"])
     if bar == "4h":
         for n, p in {"follow, always": W["follow"], "follow, out of agitation": W["follow"].where(s > -1, 0).where(s.notna(), 0), "return, always": W["return"], "return, in agitation": W["return"].where(s == -1, 0)}.items():
-            j = fast.judge(p, px, n, save=False, verbose=False); a, b = j["as decided"], j["1 bar late"]; R[n] = o = {"sharpe before costs": a["sharpe before costs"], "sharpe": a["sharpe"], "t": a["t"], "one bar late": b["sharpe"], "bps a dollar": a["earned per dollar traded, bps (cost 9.5)"], "years": list(a["sharpe by year"].values()), "bot": a["beside the bot"]}; print(n, o)
+            j = fast.judge(p, px, n, save=False, verbose=False); a, b = j["as decided"], j["1 bar late"]; R[n] = o = {"sharpe before costs": a["sharpe before costs"], "sharpe": a["sharpe"], "t": a["t"], "one bar late": b["sharpe"], "bps a dollar": a["earned per dollar traded, bps (cost 9.5)"], "years": list(a["sharpe by year"].values()), "bot": a.get("beside the bot")}; print(n, o)
 (HERE / "crossing.json").write_text(json.dumps(R, indent=1, default=float) + "\n")
