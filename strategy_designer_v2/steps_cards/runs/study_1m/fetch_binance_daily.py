@@ -22,8 +22,8 @@ def ls(prefix, delim=""):
         m = re.search(r"<NextMarker>([^<]+)", t); mark = m[1] if m else k[-1]
 def month(k):
     z = zipfile.ZipFile(io.BytesIO(get(f"https://data.binance.vision/{k}"))); d = pd.read_csv(z.open(z.namelist()[0]), header=None)
-    d = d[pd.to_numeric(d[0], errors="coerce").notna()].astype({0: "int64", 4: float, 7: float}); u = "us" if d[0].iloc[0] > 1e14 else "ms"
-    return pd.DataFrame({"day": pd.to_datetime(d[0], unit=u).dt.normalize(), "pair": k.split("/")[4], "close": d[4], "value": d[7]})
+    d = d[pd.to_numeric(d[0], errors="coerce").notna()].astype({0: "int64", 4: float, 7: float}); ms = d[0].where(d[0] < 1e14, d[0] // 1000)   # some files change from milliseconds to microseconds inside
+    return pd.DataFrame({"day": pd.to_datetime(ms, unit="ms").dt.normalize(), "pair": k.split("/")[4], "close": d[4], "value": d[7]})
 if __name__ == "__main__":
     pairs = [p.split("/")[-2] for p in ls("data/spot/monthly/klines/", "/")]; pairs = [p for p in pairs if p.endswith("USDT") and p.isascii()]
     with ThreadPoolExecutor(24) as ex:
