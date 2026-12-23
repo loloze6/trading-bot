@@ -1,0 +1,92 @@
+# Direction 6: dated events (started 2026-12-23 23:59 Paris)
+
+Question: does the price move in a predictable way around events known in advance, or published at a known second, and does it pay after costs?
+
+## Rules, written before any price was read (2026-12-24, committed 00:05 Paris)
+**When an event counts.** A notice: the millisecond of its `publishDate`. A coin's opening on another exchange: the minute of its first trade there (what was announced before it is not used).
+A scheduled date (central bank, inflation, jobs, options expiry): known a year ahead; its result, only from its hour on.
+
+**Prices.** Binance spot, public archive, removed pairs included (`fetch_bars.py`, 15 minutes; one-minute bars around each event). A coin with no USDT pair: its BTC pair times BTC. The first 24 hours after a coin's own opening are left out, except where the event is that opening.
+**Entry.** "One minute after": the opening price of the first minute that starts at least 60 seconds after the event. "One hour after": the same, 60 minutes later (this is the "one bar late" of the bar).
+**Costs.** 9.5 bps each way; beside it 20 bps each way, since most of these coins are thinner than ours.
+**Measure for each kind:** number of cases, by year; the move in the 24 h and 1 h before; in the first minute; then 1, 4, 24, 72 h from each entry; the same less BTC's move (what is the event's, not the market's); the share right; and a comparison with the same coins at random dates (7 to 60 days away, 20 draws a case).
+**t.** Cases of one day are averaged first, so that ten coins in one notice count once.
+**Under 20 cases: said so, not judged.**
+**Judge.** The kinds whose main bet reaches t 2 in the event table go to `fast.py` (`panel_from`, all coins of the kind) for the bar of the brief.
+
+**The main bet of each kind, its way written before.** One each: these are the variants.
+| # | Kind | Bet | Why |
+|---|---|---|---|
+| 1 | Binance will list a coin already traded elsewhere: the notice | long 4 h | new buyers, not all there in the first minute |
+| 2 | that coin once open on Binance | short from 1 h after the opening, 72 h | the buyers of the news have bought; early holders sell |
+| 3 | Binance futures contract on a coin already on its spot: the notice | long 4 h | attention |
+| 4 | the same contract | short from 24 h after the notice, 72 h | selling short becomes possible |
+| 5 | margin or isolated margin opened on a coin | long 4 h | buying with borrowed money becomes possible |
+| 6 | Binance will delist a coin: the notice | short 24 h | holders must leave |
+| 7 | a sale or farming of a new coin paid in BNB (Launchpad, Launchpool): the notice | long BNB 24 h | BNB must be held to take part |
+| 8 | Binance will support a coin's upgrade, fork, swap or airdrop: the notice | long 72 h | "buy the rumour"; holding gives the right |
+| 9 | opening on Coinbase of a coin already on Binance | short from 1 h after, 72 h | the run came before |
+| 10 | opening on Upbit (won) of a coin already on Binance | short from 1 h after, 24 h | Korean rush, then return |
+| 11 | central bank's scheduled decision | long the 24 h before, out 15 minutes before | the drift known on stocks |
+| 12 | the same, after | follow the first hour's move, 24 h | news is digested slowly |
+| 13 | US inflation | long the 24 h before | as 11 |
+| 14 | US inflation, after | follow the first hour, 24 h | as 12 |
+| 15 | US jobs | long the 24 h before | as 11 |
+| 16 | US jobs, after | follow the first hour, 24 h | as 12 |
+| 17 | monthly options expiry (last Friday, 08:00 UTC) | short the 24 h before | price held down until then |
+| 18 | the same, after | long 24 h | released |
+| 19 | weekly expiry | short the 24 h before | as 17 |
+| 20 | weekly expiry, after | long 24 h | as 18 |
+
+The scheduled dates (11 to 20) are measured on the 25 research coins together, equal money, those open on the day.
+**20 variants: bar t 2.9.** Everything else in the tables (other lengths, the opposite way, the other entry) is shown to understand. If one of those cells is taken up, all the cells count: about 20 kinds x 4 lengths x 2 entries x 2 ways = 320, bar t 3.9.
+
+**Known in advance to be weak:** a market that rose most of 2020 and 2021 pays every long (hence the measure less BTC and the random dates); shorting these coins was often impossible to 2021; Kraken Futures lists some 300 coins today, not each of these.
+
+## Second rule, written after the first tables, before its own result (2026-12-24, committed 00:12 Paris): could it be sold short?
+The first tables sell coins short at spot prices, as if anyone could. Most could not be sold short. So the short bets 2, 4, 6, 10 are made again **only on coins whose dollar perpetual was already
+trading on Binance at the time of entry (for one hour at least), at the perpetual's own prices, with the funding it paid** (Binance futures archive). Same entry, same length, same costs.
+This version is the one that counts for money; the spot version only says whether the effect exists. 4 more variants (24 in all, bar t 2.9 for up to 30). Under 20 cases: said, not judged.
+
+## Results to 2021 (2026-12-24, 00:19 Paris). Variants counted: 25 (20 written, the 4 "could it be sold short", and bet 2 on coins with no earlier price), bar t 2.9
+2,326 listing and 458 delisting notices, 4,575 news, 685 others, each with its publication time. Gains in bps of the bet, before the 19 bps of an entry and exit; t after costs, one day = one case.
+
+| # | Bet | Cases (days) | Gain | t | Right, of 100 | Reading |
+|---|---|---|---|---|---|---|
+| 1 | listing notice, long 4 h | 88 (83) | +445 | 1.05 | 47 | the price is up 25 % on average within the first minute; nothing sure after |
+| 2 | open on Binance, short 72 h | 88 (83) | +1,127 | 4.38 | 75 | real on spot; **0 of 88 had a perpetual to sell an hour after opening** |
+| 2b | the same, no earlier price elsewhere | 192 (171) | +724 | 1.55 | 74 | 0 of 194 with a perpetual |
+| 3 | futures notice, long 4 h | 77 (60) | +128 | 0.96 | 53 | nothing |
+| 4 | futures, a day after, short 72 h | 76 (59) | +578 | 1.59 | 71 | on its perpetual: 33 cases, +681, t 1.36, one lost 81 % |
+| 5 | margin opened, long 4 h | 333 (115) | +35 | 0.98 | 48 | nothing |
+| 6 | delisting notice, short 24 h | 31 (13) | +2,905 | 9.86 | 100 | real on spot: -1.5 % after 2 minutes, -25 % after an hour (middle case); **0 of 36 with a perpetual** |
+| 7 | sale paid in BNB, long BNB 24 h | 49 (49) | +243 | 2.15 | 67 | under the bar; less BTC's move t 0.96 |
+| 8 | support of an upgrade, long 72 h | 228 (171) | -259 | -2.15 | 39 | the opposite of what was written |
+| 9 | open on Coinbase, short 72 h | 74 (43) | -270 | -0.48 | 62 | nothing |
+| 10 | open on Upbit, short 24 h | 29 (26) | +605 | 3.09 | 90 | with a perpetual: **11 cases, too few to judge** (+434, t 2.06) |
+| 11, 12 | central bank: 24 h before; follow 24 h | 32; 35 | +109; -29 | 1.16; -0.50 | 72; 46 | nothing |
+| 13, 14 | inflation: the same | 50; 50 | +80; -26 | 0.89; -0.44 | 58; 44 | nothing |
+| 15, 16 | jobs: the same | 49; 49 | -32; +46 | -0.75; 0.37 | 57; 47 | nothing |
+| 17, 18 | monthly expiry: short 24 h before; long 24 h after | 50; 49 | -17; +140 | -0.52; 1.86 | 48; 82 | under the bar |
+| 19 | weekly expiry, short 24 h before | 215 | +39 | 0.52 | 46 | nothing |
+| **20** | **weekly expiry, long 24 h after** (Friday 08:00 to Saturday 08:00 UTC) | 215 | +153 | 4.15 | 73 | **passes; see below** |
+
+**Bet 20 on the judge** (`judge_calendar.py`: 25 coins, Kraken, funding, 2016 to 2021): Sharpe 1.52, t 3.72; an hour late 1.30, t 3.18; 2018 to 2021: 2.20, 2.96, 2.02, 1.06; +106 bps a trade after costs, right 61 of 100;
+worst fall 41 %; correlation with the bot 0.12, a quarter of the risk in it 2.65 to 2.92. It passes (a), (b) and (c).
+
+**What speaks against bet 20** (`friday_checks.py`), and it is serious:
+- These years rose: any other day gave +35 bps against Friday's +98 (2016 to 2021). About a third of the gain is only being in a rising market.
+- Days shuffled inside each week, 2,000 times: some day of the week looks as good as Friday in **200 of 2,000**. The bet was written before, not picked among 7 days, but this is no proof.
+- The reason written (options expiry) is not supported: monthly expiries, much larger, give +101, the other Fridays +97. It may be a Friday, not an expiry.
+- It weakens: 2020 and 2021 about +100 bps, 2018 and 2019 about +155.
+For it: 14 of 17 coins have a gain with t 1 or more, the middle week is +89, and without its 10 best weeks it still gives +52.
+
+**Two faults of mine, fixed before these figures were kept.** A download failure was read as "this coin did not trade"; now only the archive's own "not found" is (all empty files asked again: the same 156 are really absent). A run
+stopped midway left a broken file; files are now written whole or not at all. The perpetuals were fetched again from zero; the 11 main bets on notices, run again, are the same but bet 9 (-262 to -270 bps), whose one-minute prices were missing.
+
+**Not looked at:** scheduled supply releases (no clean free history, its card), venue maintenance and our venue's network notices, the surprise in a published figure (only the price's own first hour), Binance notices of the "news" kind other than support,
+KuCoin's notices, notices dated by their text's planned hour, coins that Gate.io did not have. Upbit's list holds only coins it still trades; its notices refuse this host (403) and were left alone.
+
+## Next
+1. Bet 20: the final candidate, if the study session says yes. Command to write: `judge_calendar.py` with `fast.panel("1h", final="events_friday")`.
+2. Bets 2, 6 and 10 need coins with a perpetual on the day, which hardly existed before 2022: rule 6 (choose on 2022 to 2024, one reading of 2025 on) if the study session agrees that the idea needs that data. Nothing after 2021 has been read.
