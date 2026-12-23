@@ -95,3 +95,10 @@ KuCoin's notices, notices dated by their text's planned hour, coins that Gate.io
 Kraken's scheduled notices on our coins, dated by their `created_at` (`runs/night_20261218/data_mechanism/kraken_events.json`): 49 to 2021, of which 7 on a network's upgrade (under 20: shown, not judged).
 **Bet 21, one variant (26 in all, bar t 2.9):** maintenance of a coin's deposits and withdrawals: long the coin 24 h from one minute after the notice, because coins cannot be brought in to be sold. Prices of Binance spot, as above.
 Expected: little, since the coin can be sold everywhere else. The planned hour is not used: it is often a later revision.
+
+Bet 21: nothing (38 cases, +218 bps, t 1.40; middle case +21).
+
+## Fourth rule, written before its result: does the Friday bet stand on its own? (BRIEFS.md rules 11, 16, 17; no new variant, none of these may replace it)
+The bet unchanged, to 2021: (1) again on the corrected judge (the gains a trade printed before were up to 9.5 bps too high; Sharpe and t were right); (2) neighbours: held 16 and 32 h, started 4 h earlier and later; at double cost;
+(3) **on the 25 coins most traded at the time**, dead ones in, ours included: it goes on only if its Sharpe there is 0.5 or more and it still earns an hour late. Expected: it stands, lower.
+(4) The same coins held all week, and held all week except on Friday's 24 hours: what Friday adds to being in the market. Shown.
