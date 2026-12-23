@@ -22,3 +22,28 @@ Branch `study-1m-crowd-20261223`. Rules, bar and boundaries: `../BRIEFS.md`. Not
 Hourly trades, dollars and hurried buying are Binance spot's (`fetch_hours.py`, 20 coins, from 2017-08): another crowd than Kraken's, larger.
 
 **Expected before the first run:** panic and all_panic the most likely to earn before costs; most of the others nothing. If none passes, the reading says which error leaves a trace before costs, and that decides the next batch.
+
+## Results, days to 2021 (2026-12-24). 20 variants so far, bar t 2.9
+Batch 2 was written after reading batch 1, so on the same days: its figures are flattered.
+
+| Rule (batch) | t | Sharpe | One hour late | Sharpe 2018, 19, 20, 21 | Net a trade, bps | Random times as good, of 100 | Bot's 2.65 with a quarter of the risk in it |
+|---|---|---|---|---|---|---|---|
+| all_panic (1) | **3.32** | 1.38 | 1.00 | 1.1, -0.8, 0.2, 1.7 | 208 | 0.0 | 2.26 |
+| excited (2) | **3.02** | 1.46 | 1.41 | 0.6, 0.2, 1.4, 2.9 | 217 | 0.3 | 2.51 |
+| panic_worst (2) | 2.54 | 1.15 | **-0.13** | 1.2, 1.7, 2.7, 2.4 | 84 | 0.0 | **3.20** |
+| panic (1) | 2.13 | 1.02 | 0.67 | -0.1, -0.1, 0.7, 2.7 | 243 | 0.3 | 2.37 |
+| seen (2) | 2.08 | 1.03 | 1.06 | 1.8, -0.4, 1.0, 1.8 | 301 | 1.2 | 2.48 |
+| laggard (1) | 1.83 | 0.75 | -0.32 | -0.4, -0.2, -0.1, 0.4 | 38 | 0.0 | 2.67 |
+| crowded (1; 2020 and 2021 only) | 1.36 | 0.96 | 0.96 | -, -, -1.0, 1.9 | 276 | 7.3 | 3.05 against 3.07 |
+| small, anchor, panic_over, thin, excited_rel, winners | 0.3 to 1.3 | | | | | 0.2 to 59 | |
+| fear, lottery, weekend, hurry | -0.4 to -1.9 | | | | | 48 to 88 | |
+| looked_up, noticed, euphoria | -2.4 to -3.1 | | | | | 94 to 99 | |
+
+- **all_panic is above the bar on paper and is not proposed.** It failed the check written before (Binance's closes, t 2.5 asked: 1.28). The venue is not the reason: on the same coins and hours Kraken gives 1.57 and Binance 1.63. The years are: most of its gain is 2016 and 2017 (Sharpe 1.7 and 3.5).
+- **excited is above the bar** and holds on Binance (t 2.71), but it was thought of after batch 1, it only buys, hedged against the other coins it falls to t 0.47 (a good part is the whole market rising with the coin), and it adds nothing beside the bot.
+- **panic_worst is the only one that adds to the bot**, positive every year, and its gain sits in the first hour after the signal: it fails the bar twice (t, delay).
+- **Fees decide none of these**: gains a trade are 80 to 300 bps against 19 paid.
+- The predictions that were wrong: a rush of buyers is not followed by a fall, nor is a peak of attention. The rise goes on.
+
+## Shown to be wrong or not looked at yet
+Not looked at: how soon after the signal panic_worst must act (15-minute candles), open positions and forced closures (rule 6), news (400,000 files), social posts.
