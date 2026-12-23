@@ -65,6 +65,8 @@ The 10 most held that can be scaled (weekend and weekday ones cannot). **They we
 
 On the 25 of the time it holds without its 10 best days (2.6), without any of its 10 best coins (3.6 at least), and adds 0.34 to the bot's Sharpe. It failed one check of four: 3 of its 6 neighbours reach t 2.5 (4.0, 2.7, 2.6, 2.4, 2.2, 1.7), 4 were asked. **The honest figure is the average, Sharpe about 1.6, not the 2.2 of the peak.** All its gain comes from the coins over the average; those under it earn nothing. In 2019 it earns nothing (0.05).
 
+**It lives on agitated days** (measured by direction 8, not rebuilt here): standing aside in agitation takes it from Sharpe 2.16 to 0.26 on the coins of the time. The bot does the same, so OWN16 is less unlike it than its correlation of 0.22 says.
+
 ## 6. Our 25 coins flatter the results to 2021
 They were picked as coins still alive and traded in 2026. Per dollar traded, bps, Binance, 2018-08 to 2021:
 | Rule | On the 25 most traded of the time: t | Our coins there | The others there | Difference, 5 to 95 of 100 |
