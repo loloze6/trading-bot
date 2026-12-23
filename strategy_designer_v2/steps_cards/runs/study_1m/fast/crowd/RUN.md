@@ -126,3 +126,29 @@ A return of the price after a panic exists on both lists, but on the coins one c
 **Why the gain at a 20 % fall dropped beside the bot** (`then.py beside`): not because the worst days are shared (on the bot's 20 worst days the rule was in position on 19 and won on 12, +23 bps on average). The judge gives each an equal risk over the past 90 days, so a rule that slept for weeks is very large when it wakes: on 7 and 8 September 2021 it lost 8.0 and 9.6 of its usual days, inside the bot's own worst fall. With its risk taken over all its past: 0.220 % a day, against 0.229 for the bot alone.
 
 **Data that starts after 2021 (BRIEFS rule 6):** the split (2022 to 2024 to choose, 2025-01 to 2026-08 once) was decided by the design session on the operator's autonomy, not by the operator in their own words; the study session confirmed it on 2026-12-24.
+
+## Forced closures and open positions (variants 27 to 30, bar t 2.9; `forced.py`): nothing passes
+Kraken Futures' own hourly counts, 25 coins, days to 2024-12-31 (forced closures from 2022-03, open positions from 2023-03). All bet AGAINST the move for 24 hours.
+
+| Rule | t | Sharpe | One hour late | 2022, 23, 24 | On the mark price, t | Net a trade, bps |
+|---|---|---|---|---|---|---|
+| 27 forced: a coin's forced closures at 10 x usual | 0.56 | 0.34 | 0.18 | -0.6, -0.2, 1.2 | 0.31 | 12 |
+| 28 forced_market: the same, all coins together | 1.13 | 0.68 | 1.00 | -1.3, 1.5, 1.3 | 1.23 | 33 |
+| 29 emptied: open positions leave during a large move | 1.12 | 0.85 | 0.60 | -, 1.7, 0.6 | 1.01 | 50 |
+| 30 piling: open positions pile in during a large move | -0.77 | -0.58 | -0.68 | -, 1.0, -1.7 | -0.88 | -37 |
+
+**Does being forced add anything to the size of the move?** After an hour's move of 2 swings, gain of betting against it over the next 24 hours, mark price, bps:
+| | Falls | Rises |
+|---|---|---|
+| with forced closures (3,271 cases) | 93 ± 37 | -80 ± 35 |
+| without (22,598 cases) | 76 ± 30 | -49 ± 24 |
+
+**No: the gaps between the two lines are inside their errors.** Falls come back and rises go on, forced or not. Nothing is seen in the first hour (8 ± 11 at most): a burst shorter than an hour is not visible in these hourly counts.
+
+**A consequence to respect:** this table shows how prices behave after large moves in 2022 to 2024. Those years are no longer unseen for `excited` (buy after a large move either way): if it were ever a final candidate, only 2025-01 to 2026-08 would be a clean reading.
+
+## Step back (30 variants; the next one asks t 3.3)
+- **Measured:** panic, euphoria, slow attention, thin crowds, small traders, hurry, attention, past highs, winners sold early, long shots, funding, mood, lone falls, habits, forced closures, open positions.
+- **What is common:** after a large move, up or down, prices rose over the next day. Only the part between coins (panic_worst15) was unlike the bot, and it lasts under 15 minutes on the coins of the time.
+- **Not measured:** the rules other than panic_worst15 on the coins of the time; news and social posts; the first minutes after a forced closure (each execution is public, from 2022-03); these signals as a CONDITION for the bot's own bets (all are in `share/signals/`).
+- **Proposed next, in this order:** 1. the signals as a condition for the bot's bets (cheap, the files exist); 2. forced closures by the minute, for direction 5's limit orders; 3. news, a day of downloads, last.
