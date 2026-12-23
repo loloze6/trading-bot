@@ -1,8 +1,8 @@
 # Direction 10, exits: win big and lose small (started 2026-12-24, 00:05 Paris)
 Question: the same entry can win or lose by its exit: which exits pay, measured for themselves? Everything stops at 2021-12-31; nothing from 2022 was read.
 
-## State (2026-12-24, 00:24 Paris)
-**No candidate.** No exit improves the bot, stops hurt it, and the Turtle rule does not reach its bar. Buying where stops sell passes the bar on our 25 coins but fails its check on 178 other coins.
+## State (2026-12-24, 00:40 Paris)
+**No candidate.** No exit improves the bot nor 720 other ideas, stops hurt them, and the Turtle rule does not reach its bar. Buying where stops sell passes the bar on our 25 coins but fails its check on 178 other coins.
 
 | Script | What | Result |
 |---|---|---|
@@ -12,8 +12,10 @@ Question: the same entry can win or lose by its exit: which exits pay, measured 
 | `after_a_stop.py` | what the price does after a stop | after a fall it comes back within hours |
 | `buy_the_stops.py` | buying there, 8 variants | 3 pass t 3.3 |
 | `robust.py` | the checks of those | fails on other coins |
+| `all_ideas.py` | the 11 exits on 720 ideas tried, 149 of them not confirmed | none helps; no idea failed only by its exit |
+| `beside.py` | what buying after a fall adds beside the bot | a little at 4 h, nothing at 24 h |
 
-**Variants: 27 strategies (11 + 8 + 8), and 24 cells looked at to pick the last 8: counted as 51, bar t 3.3** (2.9 for the first 19). The 16 neighbours of `robust.py` replace nothing and are not counted.
+**Variants: 27 strategies (11 + 8 + 8), 24 cells looked at to pick the last 8, and 12 on the other ideas: 63, bar t 3.3** (2.9 for the first 19). The 16 neighbours of `robust.py` replace nothing and are not counted.
 
 ## 1. The bot's own exits are better than the 11 tried (`bot_exits.json`, `profile.json`)
 Our strategies have no stop, target or trail: a trade ends when its signal does. Rebuilt on minutes, 2018-09 to 2021 (correlation 0.975 with the replay):
@@ -30,7 +32,7 @@ Our strategies have no stop, target or trail: a trade ends when its signal does.
 
 - After our exits the price does nothing more in our favour (daily trades: -0.07 % at 24 h, t -0.3): they end at about the right time.
 - **Topic 48's one helpful rule (stop to the entry once +1 % is reached) was made by its assumed fills.** Followed on minutes it takes the gain a trade from 98 to 26 bps.
-- **Limit:** these strategies were confirmed on all years WITH these exits, which favours them. Exits on ideas not chosen for their result are not measured.
+- These strategies were confirmed on all years WITH these exits, which favours them. Section 5 removes that doubt.
 
 ## 2. The Turtle rule (`turtle.json`)
 | One unit | Sharpe | t (asked 2.9) | Won, of 100 | Win / loss | One bar late | Beside the bot (2.65) |
@@ -67,14 +69,46 @@ Buy at the first hourly close 2 ATR under the highest price of 24 hours, sell af
 - 24 h: 16 of 16 neighbours above 0, 15 with t above 2; double cost 1.65; without its 10 best days t 3.4 (Kraken), 1.5 (Binance); with a quantity bought once (`fast.py` keeps the size constant for free) t 4.07.
 - **Why it is not a candidate:** our 25 coins are those alive in 2026, which flatters buying falls. On the 178 other pairs, dead ones included, it earns but is not sure: every coin falls the same day, so
   1,015 trades are 226 days, and 12 March 2020 alone, 50 purchases, costs 32 % of the money. It hardly adds beside the bot, which already buys falls.
+- Beside the bot, each side scaled once by its whole swing (`beside.json`; known only afterwards, a description): 4 h takes 2.95 to 3.11 on Kraken (t 1.0) and 3.31 on Binance (t 2.1); 24 h adds
+  nothing (2.92, 2.98). `fast.py`'s own measure is lower because it scales a rarely trading rule up just before a fall.
 - It is a cousin of direction 3's general panic (t 3.3 there), found by another road.
+
+## 5. Did some ideas fail only by their exit? No (`all_ideas.json`)
+Every record that kept its positions (748 ideas; 1,458 older records kept none), to 2021. "Not confirmed" = 149 ideas step 5 did not confirm:
+| Exit | Not confirmed: better, of 100 | t of the pooled difference | Confirmed (571): better | t |
+|---|---|---|---|---|
+| stop 1 ATR | 25 | -2.9 | 29 | -2.3 |
+| trail 2 ATR | 9 | -2.9 | 17 | -3.0 |
+| stop to the entry after +1 % | 9 | -3.3 | 16 | -4.6 |
+| target 2 ATR | 9 | -2.7 | 27 | -2.7 |
+| losers out after 24 h | 32 | -2.4 | 32 | -2.9 |
+| 24 h more | 58 | 0.4 | 48 | -1.4 |
+| winners run | 62 | 0.0 | 50 | -0.9 |
+
+- Every exit that cuts a trade lowers these ideas too, the not-confirmed ones included; the ones that lengthen it change nothing. Our exits do not win because the strategies were chosen with them.
+- The best exit of each idea to 2019, used in 2020 and 2021: worse than no change (t -2.0 not confirmed, -1.4 confirmed). Choosing an exit on the past does not work.
 
 ## Notes
 - The first version of the random-entry test failed on targets: two listings (CRV, GRT) more than doubled in one minute, and turned downward gave prices below 0. The test was at fault, not the simulator.
 - Minutes are Binance's, not Kraken's: spikes differ (19 May 2021).
 - Why it can't leak: a line in each script; `test` in `sim.py`, `turtle.py`, `buy_the_stops.py`.
 
-## Not looked at, next
-1. The same 11 exits on every idea ever tried, failures included: is there an idea that failed by its exit?
-2. Buying falls with the money of one day limited: the loss is one day with every coin in.
-3. Exits for the fast ideas the other directions find.
+## Step back: what this direction measured
+| Aspect | Measured | Answer |
+|---|---|---|
+| Stops, trails, targets, time limits on our trades | yes | none helps; cutting hurts |
+| The same on ideas not chosen for their result | yes, 720 ideas | the same |
+| "Win big, lose small" with an entry made for it (Turtle) | yes, 4 scales | wins 2.5 to 3.6 x the losses, right 1 time in 3, t 2.6: likely real at 4 h and 1 day, already close to what we hold |
+| The other side of the stop | yes | pays on our coins, not sure on the others |
+| Money limited on a day when every coin falls | no | would answer 12 March 2020, seen already: weak evidence. Belongs with direction 3's panics |
+| Exits of fast ideas | no | none has passed yet |
+
+**In one line: for our kind of trade the exit is not where the money is; a stop is an insurance that costs Sharpe, it does not earn.** (Not measured: what a stop saves an account that borrows.)
+
+## For the other directions
+| File | Gives | Why it can't leak |
+|---|---|---|
+| `minutes.py`, `sim.py` | any positions + an exit rule -> gains by day and by trade, on Binance's minutes to 2021 | only levels set in earlier minutes act; its `test` |
+| `robust.py fetch`, `others` | hourly candles of 308 pairs ever on Binance to 2021, dead ones included, final coins left out | nothing after 2021-12 fetched |
+
+Next: nothing worth a variant until another direction has a fast idea that passes; then its exits, here.
