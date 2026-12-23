@@ -5,7 +5,7 @@ RULES, written before any result (2026-12-24):
   An order is sent only on a member of that day; the money is shared equally among that day's members. Days 2018-08-26 to 2021-12-31, as scales' file.
 - `k4 half` (the candidate) and `market k4 half` (strategy D's version of it) are read. IT STANDS if on the 20 bps fill: Sharpe at least 0.5 after costs, and one hour late above 0. If not, there is no candidate.
 - Shown: ours against the others inside the members, gain a fill; t by separate fall (fills less than 24 hours apart, all coins together, are one fall); the longest time without a new high; double cost; the distance to 2 % a day.
-- `neighbours` (rule 11; no variants, none may replace the candidate), on the members too: each setting a third shorter and longer, alone: k 2.67, 5.33; the way back 1/3, 2/3; out after 3, 5 hours; the wait 40, 80 minutes; the usual move over 20, 40 days. Asked: most have Sharpe above 0.5 on the 20 bps fill.
+- `neighbours` (rule 11; no variants, none may replace the candidate), on the members too: each setting a third shorter and longer, alone: k 2.67, 3.3, 4.7, 5.33 (the middle two asked by the study session); the way back 1/3, 2/3; out after 3, 5 hours; the wait 40, 80 minutes; the usual move over 20, 40 days. Asked: most have Sharpe above 0.5 on the 20 bps fill.
 - Expected: weaker than on our coins, above 0.5.
 Why this can't leak: members come from the days before; the rest is the candidate's."""
 import json, os, sys
@@ -35,6 +35,6 @@ if __name__ == "__main__":
         book.table(S); (sim.HERE / "at_the_time.json").write_text(json.dumps(out, indent=1) + "\n")
     else:
         base = (4, .5, 4, 60, 30); assert near_rule.__defaults__ is None
-        for j, vs in ((None, [0]), (0, (2.67, 5.33)), (1, (1 / 3, 2 / 3)), (2, (3, 5)), (3, (40, 80)), (4, (20, 40))):
+        for j, vs in ((None, [0]), (0, (2.67, 3.3, 4.7, 5.33)), (1, (1 / 3, 2 / 3)), (2, (3, 5)), (3, (40, 80)), (4, (20, 40))):
             for v in vs: p = list(base); p[j or 0] = v if j is not None else p[0]; S.append(book.result(near_rule, " ".join(f"{x:.3g}" for x in p), tuple(p), readings=("as decided", "20 bps beyond", "as Kraken filled", "late", "20 bps beyond, late", "20 bps beyond, double cost"), save=False, verbose=False)[0])
         print("k, way back, hours, wait, days of the usual move"); book.table(S); (sim.HERE / "neighbours.json").write_text(json.dumps([{"k, way back, hours, wait, days": o["name"], "sharpe": o["sharpe"], "20 bps": o["20 bps beyond"]["sharpe"], "20 bps late": o["20 bps beyond, late"]["sharpe"], "20 bps double cost": o["20 bps beyond, double cost"]["sharpe"]} for o in S], indent=0) + "\n")
