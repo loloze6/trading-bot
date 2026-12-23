@@ -21,6 +21,6 @@
 | Trades a day | 21.8 | 26.5 |
 | Filled at a price one could have: Sharpe, t | first trade after the signal: 3.25, 6.29 | average of minute 1: 3.68, 7.14 |
 
-Daily gains: `results/trees_4h_kraken_daily_to_2021.csv.gz`, `results/trees_4h_binance_daily_to_2021.csv.gz` (written by `final.py dry`). My commands: `fetch_hours.py`, then `walk.py run trees 4 real`; `final.py dry` gives both columns.
+Daily gains: `tables/trees_4h_kraken_daily_to_2021.csv.gz`, `tables/trees_4h_binance_daily_to_2021.csv.gz` (written by `final.py dry`). My commands: `fetch_hours.py`, then `walk.py run trees 4 real`; `final.py dry` gives both columns.
 
-**Where I would attack first:** outcomes that overlap the start of a quarter; hours missing on one venue (a position is kept through them); the cost (20 bps a side leaves little: `results/had.md`); the 25 coins chosen knowing they lived; spot's prices standing for the perpetual's.
+**Where I would attack first:** outcomes that overlap the start of a quarter; hours missing on one venue (a position is kept through them); the cost (20 bps a side leaves little: `tables/had.md`); the 25 coins chosen knowing they lived; spot's prices standing for the perpetual's.

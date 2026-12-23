@@ -1,7 +1,7 @@
 """The ONE final candidate of direction 2, learning_trees_4h: trees, 4 hours, set A, 25 research coins, exactly walk.py's (its header holds every setting and the trading rule). Nothing is chosen here.
   VENV_PYTHON final.py dry     the same code on the years to 2021: must give the figures already known (this proves the script; it reads nothing after 2021 and fetches nothing)
   VENV_PYTHON final.py probe   the mark price's fetch, tested by COUNTING candles on 3 coins: no price is shown, kept or used
-  VENV_PYTHON final.py read    ONCE, only after the checker has rebuilt it to 2021 AND the study session has said yes: 2022-01-01 to 2026-08-31 -> fast/final_reads/learning_trees_4h.json, results/final.json
+  VENV_PYTHON final.py read    ONCE, only after the checker has rebuilt it to 2021 AND the study session has said yes: 2022-01-01 to 2026-08-31 -> fast/final_reads/learning_trees_4h.json, tables/final.json
 Signals from Binance spot's hours (as to 2021; a coin Binance no longer lists has no signal, so no position); a new model every 3 months goes on, taught on all the hours before it.
 JUDGED ON TWO, in the one run (rule 16): Kraken Futures' MARK price (made from quotes; from 2022-03, each coin from its first mark hour) and Binance's closes (the source it was chosen on).
 WRITTEN BEFORE: it holds only if BOTH give a Sharpe of at least 0.5 at 9.5 bps a side with funding, and BOTH still earn (Sharpe above 0) one hour late.

@@ -1,5 +1,5 @@
 """Second round against the 4-hour trees. Checks, not variants. Written before they are read.
-  VENV_PYTHON doubt2.py cut | clock | reads A|B|C|D      -> results/doubt2_<...>.json
+  VENV_PYTHON doubt2.py cut | clock | reads A|B|C|D      -> tables/doubt2_<...>.json
  cut    everything (candles, signals, models) rebuilt from data that ENDS on 2021-02-10: what is said before that date must be the same number for number. If not: a leak.
  clock  hourly moves on Binance against Kraken spot's, the same hour and one hour either side: the same hour must be the strongest by far. If not: one of the clocks is shifted.
  reads  the same walk with one family of signals taken out (A calendar, B BTC and the mean of the coins, C volumes and takers, D the coin's own moves and places): what it lives on.

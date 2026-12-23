@@ -1,5 +1,5 @@
 """Rule 11: does learning_trees_4h stand alone? Each of its settings a third lower and a third higher, one at a time, the rest unchanged. NONE may replace the candidate; not variants.
-  VENV_PYTHON neighbours.py list | teach SETTING VALUE | table      -> LEARN_CACHE/neighbours/<...>.pkl (what was said), results/neighbours.json, .md
+  VENV_PYTHON neighbours.py list | teach SETTING VALUE | table      -> LEARN_CACHE/neighbours/<...>.pkl (what was said), tables/neighbours.json, .md
 Settings: hours ahead 3, 5 (4) | enter past 12.7, 25.3 bps (19) | trees 133, 267 (200) | step 0.02, 0.04 (0.03) | leaves 10, 20 (15) | rows a leaf 667, 1333 (1000) | usual move over 480, 960 hours (720) |
 a new model every 2, 4 months (3; first quarter unchanged) | taught on the last 2 years only (all; the study's request).
 WRITTEN BEFORE: it does not stand alone if at least 14 of the 17 pass t 2.9 on Binance's first minute AND on Kraken's first trade after the signal, and still earn one hour late on both.

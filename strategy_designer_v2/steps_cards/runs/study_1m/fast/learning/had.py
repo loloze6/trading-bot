@@ -1,5 +1,5 @@
 """The study's checks 1 and 2 on learning_trees_4h: could its prices be had, and does it need Binance's prices? Written 2026-12-24 before any of these results.
-  VENV_PYTHON had.py teach fed|own     -> LEARN_CACHE/said_kraken_<...>.pkl          VENV_PYTHON had.py table     -> results/had.json, results/had.md
+  VENV_PYTHON had.py teach fed|own     -> LEARN_CACHE/said_kraken_<...>.pkl          VENV_PYTHON had.py table     -> tables/had.json, tables/had.md
 Signals from: binance = the candidate as it is; fed = the same trees taught on Binance's hours WITHOUT the 5 volume signals (Kraken's volumes are another crowd's), then given signals made from
 KRAKEN's own hours; own = taught on Kraken's hours too, from 2016, same 35 signals. fed and own are 2 more variants (17 in all; the bar stays t 2.9).
 Filled at: Binance's close; the average price of its 1st, 2nd, 5th, 15th minute after the close; Kraken's last trade (fast.panel, as before); Kraken's FIRST TRADE AFTER the signal (none in the hour: wait).

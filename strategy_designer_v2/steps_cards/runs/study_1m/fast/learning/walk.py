@@ -1,6 +1,6 @@
 """Direction 2, learning: a model trained on the past only, on all coins together, says for each hour and coin how LARGE the next move will be and which WAY.
-  VENV_PYTHON walk.py run linear|trees HORIZON real|random      -> LEARN_CACHE/said_<...>.pkl (what was said), results/<...>.json (the measures)
-  VENV_PYTHON walk.py table                                     -> results/table.md
+  VENV_PYTHON walk.py run linear|trees HORIZON real|random      -> LEARN_CACHE/said_<...>.pkl (what was said), tables/<...>.json (the measures)
+  VENV_PYTHON walk.py table                                     -> tables/table.md
 RULES, written 2026-12-24 before any result
 - Prices: Binance spot, hours, 2017-08 to 2021-12 (Kraken spot's hours are thin); the 25 research coins that existed (a coin teaches after 30 days, is traded after 90).
 - Walk: a new model every 3 months, first on 2018-04-01, trained on ALL the hours before, those whose outcome ends less than one horizon before the first day tested left out.
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent)]
 import signals as S
-RES = HERE / "results"; Q = pd.date_range("2018-04-01", "2022-01-01", freq="QS"); COST = 9.5e-4
+RES = HERE / "tables"; Q = pd.date_range("2018-04-01", "2022-01-01", freq="QS"); COST = 9.5e-4
 class Ridge:
     def fit(s, X, y):
         s.m, s.d = np.nanmean(X, 0), np.nanstd(X, 0) + 1e-6; Z = s.z(X); s.b0 = float(y.mean()); A = Z.T @ Z; s.b = np.linalg.solve(A.astype("float64") + 1e-3 * len(y) * np.eye(A.shape[0]), (Z.T @ (y - s.b0)).astype("float64")); return s

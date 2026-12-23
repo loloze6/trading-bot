@@ -5,7 +5,7 @@
 ## What it is
 Every hour, for each coin, a model taught on the past only weighs 40 signals made from prices and volumes, and says how large the move of the next 4 hours will be and which way. The bot enters when the expected gain passes the 19 bps of going in and out, and leaves when the expected way changes. Rules and settings: `walk.py`'s header, committed before the results. No number was tuned.
 
-## First table (2018-04 to 2021-12, 9.5 bps a side and funding, fast.py of 2026-12-24; all in `results/table.md`)
+## First table (2018-04 to 2021-12, 9.5 bps a side and funding, fast.py of 2026-12-24; all in `tables/table.md`)
 | Model, hours ahead | Sharpe on Binance's closes | On Kraken's last trades | Passes |
 |---|---|---|---|
 | linear 1 / 4 / 8 / 24 | 2.30 / 2.12 / 1.28 / -1.22 | 0.72 / 0.93 / 0.59 / -0.94 | none |
@@ -16,7 +16,7 @@ Every hour, for each coin, a model taught on the past only weighs 40 signals mad
 
 **Size** is well said (rank correlation 0.36 to 0.47; the largest fifth caught 41 to 48 times in 100, chance 20), but the last 24 hours' swing alone does nearly as well (39 to 46). **Way** is hardly said (4 hours: right 53.6 of 100, 58.2 on the tenth it expects most of), and that is enough.
 
-## Could its prices be had? (`had.py`, `results/had.md`)
+## Could its prices be had? (`had.py`, `tables/had.md`)
 | Filled at | 9.5 bps (t) | 15 bps | 20 bps | One hour late |
 |---|---|---|---|---|
 | Binance, average of the 1st minute after the signal | 3.68 (7.1) | 2.30 | 1.02 | 2.81 |
@@ -36,7 +36,7 @@ Signals from Kraken's own hours, without volumes, the trees taught on Binance: 3
 | A few days | without the best 20: 3.11; every half-year above 1.1 |
 | Luck of the seed (older fast.py) | three others: 4.00, 3.99, 3.92 |
 | One family of signals (older fast.py) | without the calendar 3.93, the market 3.15, volumes 3.88, the coin's own moves 2.94 |
-| Neighbouring settings | `results/neighbours.md`, running |
+| Neighbouring settings | `tables/neighbours.md`, running |
 
 ## Distance to 2 % a day
 Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot with a quarter of the risk in it: 0.23 -> about 0.32 % (Kraken). Closer: other bets not linked to this one; a lower cost.

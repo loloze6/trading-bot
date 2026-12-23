@@ -1,5 +1,5 @@
 """Check on the candidate, not a variant: its positions acted on 0, 15, 30, 45, 60 minutes after the hour, on Binance's 15-minute closes. The bot acts within 30 seconds; a gain that needs the exact
-close would show a cliff between 0 and 15 minutes.  WRITTEN BEFORE: a cliff = more than a third of the Sharpe after costs gone at 15 minutes.   VENV_PYTHON minutes_late.py -> results/minutes_late.json
+close would show a cliff between 0 and 15 minutes.  WRITTEN BEFORE: a cliff = more than a third of the Sharpe after costs gone at 15 minutes.   VENV_PYTHON minutes_late.py -> tables/minutes_late.json
 Why this can't leak: the hour's position is put on its LAST quarter of an hour, so it earns from the next one; prices to 2021-12-31."""
 import json, sys
 import numpy as np, pandas as pd

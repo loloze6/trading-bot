@@ -1,5 +1,5 @@
 """After fast.py's correction of the per-trade cost (2026-12-24): every saved saying judged again, no model taught again; and the signals shared (rule 15).
-  VENV_PYTHON again.py      -> results/<...>_real.json ("binance", "kraken" replaced), results/table.md by walk.py table, share/signals/learning_<...>.csv.gz
+  VENV_PYTHON again.py      -> tables/<...>_real.json ("binance", "kraken" replaced), tables/table.md by walk.py table, share/signals/learning_<...>.csv.gz
 Shared: way = the way of the trading rule's position (0 = out), size = the move's size said over the hours ahead (a fraction). Signals on the hours after a coin's first 90 days, 2018-04 to 2021-12.
 Why this can't leak: known_at is the close of the hour whose signals were read; every saying comes from a model taught on hours before its quarter."""
 import json, sys
