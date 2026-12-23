@@ -10,7 +10,7 @@ CACHE = Path(os.environ.get("LEARN_CACHE", "/root/cache/learning")); END = pd.Ti
 def load(coins, end=END, folder="hours"):     # another folder only for final.py, after the study's yes
     d = {c: pd.read_pickle(CACHE / folder / f"{c}.pkl") for c in coins if (CACHE / folder / f"{c}.pkl").exists()}; assert folder != "hours" or max(x.index[-1] for x in d.values()) <= END
     ix = pd.date_range("2017-08-17 04:00", end, freq="h"); return {k: pd.DataFrame({c: x[k] for c, x in d.items()}).reindex(ix) for k in ("open", "high", "low", "close", "value", "trades", "taker")}
-def build(coins, end=END, p=None, usual=720):     # usual: hours of the usual move; another value only in neighbours.py
+def build(coins, end=END, p=None, usual=720, among=None):     # usual: hours of the usual move; another value only in neighbours.py; among: which coins make "the others" at each hour (all; the list of the day in at_the_time.py)
     p = p or load(coins, end); C = p["close"].ffill(limit=6); L = np.log(C); r = L.diff(); s = r.rolling(usual, min_periods=usual * 2 // 3).std().clip(lower=1e-4); X = {}
     roll = lambda x, n: x.rolling(n, min_periods=max(1, int(n * .7)))
     mv = {n: ((L - L.shift(n)) / (s * n ** .5)).clip(-5, 5) for n in (1, 2, 4, 8, 24, 72, 168, 720)}
@@ -24,8 +24,9 @@ def build(coins, end=END, p=None, usual=720):     # usual: hours of the usual mo
     X["trade size"] = np.log(((V / N.replace(0, np.nan)) / (mV / roll(N, 720).mean())).clip(.05, 20))
     h = (p["high"] - p["low"]) / C; X["bar range"] = np.log((h / s).clip(.02, 50)); X["bar close"] = ((C - p["low"]) / (p["high"] - p["low"]).replace(0, np.nan) - .5).fillna(0).where(C.notna())
     one = lambda x: pd.DataFrame(np.repeat(np.asarray(x, "float32")[:, None], C.shape[1], 1), C.index, C.columns)
-    for n in (1, 4, 24): X[f"BTC{n}"] = one(mv[n]["BTC"]); m = mv[n].mean(axis=1); X[f"all{n}"] = one(m)
-    for n in (4, 24, 168): X[f"against the others{n}"] = mv[n].sub(mv[n].mean(axis=1), axis=0)
+    mean = lambda n: (mv[n] if among is None else mv[n].where(among)).mean(axis=1)
+    for n in (1, 4, 24): X[f"BTC{n}"] = one(mv[n]["BTC"]); m = mean(n); X[f"all{n}"] = one(m)
+    for n in (4, 24, 168): X[f"against the others{n}"] = mv[n].sub(mean(n), axis=0)
     a = 2 * np.pi * C.index.hour / 24; w = 2 * np.pi * (C.index.dayofweek + C.index.hour / 24) / 7
     for k, v in {"hour a": np.sin(a), "hour b": np.cos(a), "half day a": np.sin(2 * a), "half day b": np.cos(2 * a), "week a": np.sin(w), "week b": np.cos(w), "weekend": (C.index.dayofweek >= 5) * 1.0}.items(): X[k] = one(v)
     return {k: v.astype("float32") for k, v in X.items()}, {"close": C, "s": s, "age": p["close"].notna().cumsum()}
