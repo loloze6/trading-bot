@@ -26,6 +26,10 @@ def test_limit_exit_when_due():
     up = [F, [100, 100, 98.5, 100], F, F, F, F]; r = go(up + [[100, 100.5, 100, 100], *[F] * 5], rest=3); assert (r.xm, r.xp, r.xk, r.why) == (6, 100, 1, 3)
     r = go(up + [F, F, F, [99.5, 100, 99, 99], F, F], rest=3); assert (r.xm, r.xp, r.xk, r.why) == (9, 99.5, 0, 4)
 def test_a_coin_that_ends_is_closed_at_its_last_price(): r = go([F, [100, 100, 98.5, 100], [90, 90, 40, 50]]); assert (r.em, r.xm, r.xp, r.xk) == (1, 2, 50, 0)
+def test_kraken_minutes_a_fill_needs_a_trade():
+    import final
+    m, t = mk([F, F, [100, 100, 98, 99], [99, 99, 98.8, 99], *[F] * 5]), mk([F, F, [100, 100, 98.5, 100], [100, 100, 98.9, 99], *[F] * 5]); t["v"][2] = 0; m["v"][:] = 0
+    r = sim.walk(final.merge(m, t), sim.orders([0], 1, 1, 99., 5, 6)).iloc[0]; assert (r.em, r.ep, r.ek, r.xm, r.xp, r.xk) == (3, 99, 1, 7, 100, 0)      # minute 2: only the mark price fell; minute 3: a trade under the limit
 def mirror(rows): return [[200 - o, 200 - l, 200 - h, 200 - c] for o, h, l, c in rows]
 def test_a_sale_mirrors_a_buy():
     R = np.random.default_rng(1); 

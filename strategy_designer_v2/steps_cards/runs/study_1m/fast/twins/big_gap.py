@@ -9,11 +9,11 @@ Shown beside, not variants, and none may replace the rule: lengths and threshold
 Not counted against it but true: many of these coins had no perpetual to 2021, so the shorts could not all be had.
 Why this can't leak: as fast_gaps.py; the position earns from the next hour."""
 from fast_gaps import *
-def positions(C, lists, L=24, Z=3., H=24, hedge="twins", way=0):
+def positions(C, lists, L=24, Z=3., H=24, hedge="twins", way=0, raw=False):
     F = np.log(C.ffill(limit=3)); idx, cols = C.index, list(C); pos = np.zeros(C.shape); at = {c: k for k, c in enumerate(cols)}; R = list(lists)
     for T, T1 in zip(R, R[1:] + [idx[-1] + pd.Timedelta("1h")]):
         c, tw = lists[T]; s = max(idx.searchsorted(T) - 24 * 32, 0); e = idx.searchsorted(T1); x = F[c].to_numpy()[s:e]; n = len(c); o = idx.searchsorted(T) - s
-        r = np.full_like(x, np.nan); r[L:] = x[L:] - x[:-L]; g = r - r[:, tw].mean(axis=2); z = g / pd.DataFrame(g).rolling(720, min_periods=600).std().shift(1).to_numpy()
+        r = np.full_like(x, np.nan); r[L:] = x[L:] - x[:-L]; g = r if raw else r - r[:, tw].mean(axis=2); z = g / pd.DataFrame(g).rolling(720, min_periods=600).std().shift(1).to_numpy()
         ev = np.where(np.abs(z) >= Z, -np.sign(z), np.nan); ev[:o] = np.nan; b = pd.DataFrame(ev).ffill(limit=H - 1).fillna(0).to_numpy()[o:]
         if way: b = np.where(b == way, b, 0)
         M = np.eye(n)

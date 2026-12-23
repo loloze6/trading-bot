@@ -14,11 +14,11 @@ Why this can't leak: twins and list from days before the 1st; the usual gap ends
 import json, os, sys
 import numpy as np, pandas as pd
 from twins import *
-def twin_lists(D, V, R, rng=None):
+def twin_lists(D, V, R, rng=None, top=50):
     out = {}
     for T in R:
         a = T - pd.DateOffset(months=3); L = D[(D.index >= a) & (D.index < T)]; L = L.loc[:, (L.notna().mean() >= .95) & L.iloc[0].notna() & L.iloc[-1].notna()]
-        v = V[(V.index >= T - pd.Timedelta("30D")) & (V.index < T)][list(L)].sum(); L = L[v.nlargest(50).index]; X = np.log(L.ffill()).to_numpy(); X = X - X[0]; c = list(L)
+        v = V[(V.index >= T - pd.Timedelta("30D")) & (V.index < T)][list(L)].sum(); L = L[v.nlargest(top).index]; X = np.log(L.ffill()).to_numpy(); X = X - X[0]; c = list(L)
         if len(c) < 6: continue
         d = ((X[:, :, None] - X[:, None, :]) ** 2).mean(axis=0); np.fill_diagonal(d, np.inf)
         out[T] = (c, np.argsort(d, axis=1)[:, :5] if rng is None else np.array([rng.choice([k for k in range(len(c)) if k != i], 5, replace=False) for i in range(len(c))]))
