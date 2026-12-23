@@ -2,13 +2,16 @@
 
 Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file, no order, nothing merged. Days after 2026-08-31 choose and tune nothing.
 
-## State
+## State (2026-12-23 14:00 Paris)
 | Lead | State |
 |---|---|
 | The arithmetic | done, below |
-| 1. Capacity | records being made again (git-ignored); order books sampled |
-| 2. One coin against another | rules written, measure next |
-| 3 to 5 | not started |
+| 1. Capacity | first figures (one sample of the books; a sample every 30 min is running) |
+| 2. One coin against another | failed on 35 coins; a second test on every pair Binance ever listed is loading |
+| 3. Outside information | nothing found in 14 variants |
+| 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
+| 5. When to add money | after the replay on traded prices |
+| The honest figure on the prices the bot trades | running (`joined_replay.py`, 76 strategies, about 4 hours) |
 
 ## The arithmetic
 Goal: 1,000,000 USD won between now and 2027-12-31.
@@ -36,9 +39,50 @@ It is not free of hindsight: its rules and its pool of ideas were written by peo
 On the replay's own days from 2022, the size that grows fastest gave x 2.9 a year, with an 80 % worst fall; over all days x 11, with a 93 % fall. **No size reaches x 101.**
 **Capital that would win 1,000,000 USD in a year,** if the market could take it (lead 1): 1.6 M at +64 %, 2.9 M at +35 %, 11 M at +9 %.
 
+## Findings
+All on the replay without hindsight unless said; 25 research coins, **spot prices** (test 3 found v28 falls deeper on the traded prices: these returns are too high until `joined_replay.py` ends), each line sized to a 20 % worst fall.
+
+**1. The replay's pool hides little hindsight** (`pool_hindsight.py`). Its pool was confirmed on all years. The same simple rule played on every idea ever tried (2,006, failures included) gives Sharpe 1.29, on the kept pool 1.27 (error 0.39); per idea taken, 84 % of the kept pool's result. Above the 80 % written before: the replay stands. Not measured: the ideas were written in 2026 by a model that knows these years.
+
+**2. Costs decide a large part of the return** (`capacity.py`, 1 book sample):
+| Cost of a trade | A year | From 2022 | From 2025 |
+|---|---|---|---|
+| the engine's (about 16 bps) | +67.6 % | +35.1 % | +8.8 % |
+| paid by the live bot (9.5 bps), and funding | +96.0 % | +56.0 % | +20.7 % |
+
+**3. The bot sends 82 % of the trades we charge** (`netting.py`): it sends one order a coin where our calculations, test 3 included, charge each strategy's own (v28 81.7 %, v8 82.8 %: the choice between them does not move).
+
+**4. Capacity** (`capacity.py`; from 2022, a year):
+| Account | One order at a time | In 6 parts, the book refilling between them (assumed) |
+|---|---|---|
+| 1,000 | +62 % | +62 % |
+| 10,000 | +61 % | +62 % |
+| 100,000 | +54 % | +61 % |
+| 300,000 | +40 % | +58 % |
+| 1,000,000 | +22 % | +48 % |
+| 3,000,000 | +8 % | +32 % |
+| 10,000,000 | -3 % | +15 % |
+
+The account's size is not the limit up to about 100,000 USD.
+
+**5. Maker orders (F12) cost more, not less** (`maker.py`, `maker_minutes.py`; Kraken Futures' own candles): paying at once 8.4 bps; resting 2, 5, 15 minutes then paying: 11.2, 12.6, 14.4; resting 1, 2, 4 hours: 16.8, 18.9, 19.7. After a decision the price goes on in the trade's direction (6 bps in the first hour, 25 in a day), so the orders not filled cost more than the fee saved. Speed is worth money; a resting order is not.
+
+**6. No gain:** leaving small trades out (`buffer.py`, Sharpe from 2022 1.62 to 1.64 against 1.64); sizing by the recent swing (`sizing_coins.py`, 1.64 and 1.73 against 1.78); more coins (12 coins 1.68, 18 coins 1.77, 25 coins 1.78).
+
+**7. One coin against another, 35 coins** (`cross_section.py`, days to 2021): the best of 9 variants has t 0.94; asked 2.5. Not read from 2022. The test was weak: with 6 to 22 coins a true Sharpe of 1 gives t 2.2.
+
+**8. Outside information** (`outside.py`): 14 variants on days to 2021; 1 passed (the US 2-year rate on the portfolio, t -3.3) and changed sign from 2022 (+0.5).
+
 ## Child sessions
 None.
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |
 |---|---|---|
+| 2, 35 coins | 9 | 0 |
+| 2, every Binance pair | 9 | only if one passes |
+| 3, outside information | 14 | 1 |
+| 4, maker orders | 6 (3 of hours, 3 of minutes) | an execution measure, no choice of days |
+| 4, small trades left out | 3 | 3 (figures shown together) |
+| 4, sizing by swing | 2 | 2 |
+| Pool hindsight | 1 rule, 1 other bar shown | - |
