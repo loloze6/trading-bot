@@ -89,6 +89,18 @@ Asked before: 14 of 18 at both; found 14 and 15. It seemed to hold on rules writ
 
 Follow out of agitation **fails** the bar by its years (2 of 4 above 0, 3 asked). I then supposed the bot would also gain by standing aside in agitation: measured below, false.
 
+### The same on the bot's TRUE positions (`bot_true.py`; link with bot_daily 1.0): confirmed, and the two variants proposed were NOT run
+| bps a day held, net, 2018-09 to 2021 | Calm | Between | Agitated |
+|---|---|---|---|
+| All bets | -2 +/- 23 | 38 +/- 12 | **149 +/- 31** |
+| With the last 24 h move | 6 +/- 23 | 15 +/- 14 | **94 +/- 36** |
+| Against it | -10 +/- 33 | 55 +/- 18 | **193 +/- 45** |
+| Daily; 4-hour; hourly strategies | 6; 195 (+/- 193); -33 | 50; 48; 19 | 158; 79; 151 |
+| Share of the bot's gain (7 % on days of unknown state) | 2 % | 31 % | **59 %** |
+| Share of the money held (7 % unknown) | 13 % | 52 % | 28 % |
+
+Gate written before: a variant runs only if the bets it drops lost money. Neither did (94 and 149): nothing to drop, 0 variants spent. The strategies were confirmed on all years; day by day only.
+
 ## Coins that died, on the list of the time (`dead.py`)
 | | Coins | Up | Gain, % of the account | bps a dollar |
 |---|---|---|---|---|
