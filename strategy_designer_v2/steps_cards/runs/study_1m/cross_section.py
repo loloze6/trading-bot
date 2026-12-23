@@ -55,7 +55,10 @@ def read_rate(f):
     d = pd.read_csv(f); t = next(x for x in d.columns if "time" in x.lower() or x == "day")
     r = next(x for x in d.columns if "relative" in x.lower()) if any("relative" in x.lower() for x in d.columns) else next(x for x in d.columns if "rate" in x.lower())
     ts = pd.to_datetime(d[t], unit="ms", utc=True) if np.issubdtype(d[t].dtype, np.number) else pd.to_datetime(d[t], utc=True, format="ISO8601")
-    return d[r].astype(float).groupby(ts.dt.tz_localize(None).dt.normalize()).sum()
+    x = d[r].astype(float)
+    if "_funding_1h" in str(f):     # a rate PER HOUR, one row every 8, 4 or 1 hours: it runs until the next row (local_data/README.md 3.3b). Fixed 2026-12-23: it was summed as is.
+        x = x * (-ts.diff(-1).dt.total_seconds() / 3600).fillna(1).clip(1, 8)
+    return x.groupby(ts.dt.tz_localize(None).dt.normalize()).sum()
 
 def books(C, V, old):
     r = C.pct_change(fill_method=None)
