@@ -1,5 +1,5 @@
 """The held patterns with their length in HOURS kept, decided every hour; and the large 4-hour rise, followed 16 hours.
-  VENV_PYTHON clocks.py test | run      -> clocks.json, clocks.md
+  VENV_PYTHON clocks.py test | run | show      -> clocks.json, clocks.md
 RULES, written before any result of this file (2026-12-24 Paris), days to 2021-12-31.
  A. The 10 patterns of patterns.py unchanged, same hours (1d for 1 to 8, 4h for 9 and 10), but on every clock: the day (or the 4 hours) ending at each hour is a bar like another.
     One part of the money on each clock (24 parts for a day, 4 for 4 hours; at 15min 16, patterns 9 and 10 only). 12 variants. fractal.py says the hours decide, not the bars:
@@ -32,7 +32,7 @@ def part_a(a):
     venue, bar, hours = a; px = (candles.panel if venue == "Binance" else fast.panel)(bar); out = {}
     for n, p in every_clock(px, hours, NAMES[:8] if hours == 24 else NAMES[8:]).items():
         o = fast.judge(p, px, n, save=False, verbose=False); z, l = o["as decided"], o["1 bar late"]; b = z["beside the bot"]
-        out[f"{n}, every {bar}|{venue}"] = {"t": z["t"], "late t": l["t"], "sharpe": z["sharpe"], "double cost": z["at double cost, sharpe"], "per dollar": z["earned per dollar traded, bps (cost 9.5)"], "years": z["sharpe by year"], "beyond": P.beyond(p, px), "corr": b["correlation, 7 days"], "adds": round(b["with a quarter of the risk in it"] - b["bot"], 2), "of 2 % a day": z["distance to 2 % a day"]["alone"].get("share of 2 %"), "usual clock": f"{n} {'1d' if hours == 24 else '4h'}"}
+        out[f"{n}, every {bar}|{venue}"] = {"t": z["t"], "late t": l["t"], "sharpe": z["sharpe"], "double cost": z["at double cost, sharpe"], "per dollar": z["earned per dollar traded, bps (cost 9.5)"], "years": z["sharpe by year"], "beyond": P.beyond(p, px), "corr": b["correlation, 7 days"], "adds": round(b["with a quarter of the risk in it"] - b["bot"], 2), "of 2 % a day": z["distance to 2 % a day"]["alone"].get("share of 2 %"), "usual clock": f"{'1d' if hours == 24 else '4h'} {n}"}
     return out
 def part_b(_):
     out = {}
@@ -51,11 +51,14 @@ if __name__ == "__main__":
         A, B = every_clock(px, 24, NAMES[:8]), every_clock(q, 24, NAMES[:8])
         for n in A: assert np.allclose(A[n][:z].fillna(9), B[n][:z].fillna(9)) and not A[n][z:].equals(B[n][z:]), n
         assert (lift(px["close"])[0][:z] == lift(q["close"])[0][:z]).all().all(); print("the future changes nothing before it"); sys.exit()
-    jobs = [("Kraken", "1h", 24), ("Binance", "1h", 24), ("Kraken", "1h", 4), ("Binance", "1h", 4), ("Binance", "15min", 4)]
-    with ProcessPoolExecutor(4) as ex: b = ex.submit(part_b, 0); A = {k: v for o in ex.map(part_a, jobs) for k, v in o.items()}; B = b.result()
-    (HERE / "clocks.json").write_text(json.dumps({"A": A, "B": B}, indent=1) + "\n"); old = json.loads((HERE / "patterns.json").read_text())
+    if sys.argv[1] == "show": d = json.loads((HERE / "clocks.json").read_text()); A, B = d["A"], d["B"]
+    else:
+      jobs = [("Kraken", "1h", 24), ("Binance", "1h", 24), ("Kraken", "1h", 4), ("Binance", "1h", 4), ("Binance", "15min", 4)]
+      with ProcessPoolExecutor(4) as ex: b = ex.submit(part_b, 0); A = {k: v for o in ex.map(part_a, jobs) for k, v in o.items()}; B = b.result()
+      (HERE / "clocks.json").write_text(json.dumps({"A": A, "B": B}, indent=1) + "\n")
+    old = json.loads((HERE / "patterns.json").read_text())
     L = ["# Hours kept, every clock (`clocks.py`), days to 2021", "", "**A. Kraken / Binance** (15min: Binance)", "", "| Pattern | t, usual clock | t, every clock | One bar late | Per dollar, bps | Sharpe at double cost | t beyond holding | Added to the bot's Sharpe | Of 2 % a day |", "|" + "---|" * 9]
     for n in dict.fromkeys(k.split("|")[0] for k in A):
         o = [(v, A[f"{n}|{v}"]) for v in ("Kraken", "Binance") if f"{n}|{v}" in A]; j = lambda f: " / ".join(str(x[f]) for _, x in o); L.append(f"| {n} | {' / '.join(str(old[x['usual clock'] + '|' + v]['t']) for v, x in o)} | " + " | ".join(j(f) for f in ("t", "late t", "per dollar", "double cost", "beyond", "adds", "of 2 % a day")) + " |")
-    L += ["", "**B. Lift: a 4h bar up by 2 usual moves, followed 16 h**", "", "| Reading | Coins | t | One bar late | Per dollar, bps | Sharpe at double cost | 2018, 19, 20, 21 | Of 2 % a day |", "|" + "---|" * 8] + [f"| {k.split('|')[0]} | {k.split('|')[1]} | {o['t']} | {o['late t']} | {o['per dollar']} | {o['double cost']} | {', '.join(str(o['years'].get(y)) for y in range(2018, 2022))} | {o['of 2 % a day']} |" for k, o in B.items()]
+    L += ["", "**B. Lift: a 4h bar up by 2 usual moves, followed 16 h**", "", "| Reading | Coins | t | One bar late | Per dollar, bps | Sharpe at double cost | 2018, 19, 20, 21 | Of 2 % a day |", "|" + "---|" * 8] + [f"| {k.split('|')[0]} | {k.split('|')[1]} | {o['t']} | {o['late t']} | {o['per dollar']} | {o['double cost']} | {', '.join(str(o['years'].get(y, o['years'].get(str(y)))) for y in range(2018, 2022))} | {o['of 2 % a day']} |" for k, o in B.items()]
     (HERE / "clocks.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
