@@ -15,6 +15,8 @@ EXPECTED: near passes on neither fill at 20 bps: the missed orders are those tha
 hurts most. half trades little and holds an old position. If a variant holds, it goes to the checker; if none does, rel24 is closed at this cost.
 READ WITH CARE: the 20 bps fill is severe by construction: on prices nobody can predict it costs about 20 bps a fill (test), since it only counts orders the price has left 20 bps behind.
 KNOWN AND NOT COUNTED: orders are small (a day's trades spread over 24 hours), under what the exchange accepts for a small account; it would only make the result worse.
+ADDED AFTER THE RESULTS (for information, it passes no bar and is no variant): `rel24_fills.py kraken`, the same three with each order needing the price to go beyond it by an amount drawn from what Kraken
+filled in 2022 (sim.KRAKEN), 1 draw an order: between the two fills.
 Why this can't leak: the position wanted uses closed hours; the price of an order is the last closed minute's; fills are read forward (test: later minutes cut, nothing before changes)."""
 import json, os, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -43,7 +45,7 @@ def walk(o, h, l, c, tick, nxt, last, W, S, F, away, after, through, paper):
                 if age >= after or s * (L - o[a]) >= max(tick[a], 1e-12): p, fee = o[a], 9.5e-4
                 elif L == L:
                     for j in range(a, T + 60):
-                        if (L - l[j] if s > 0 else h[j] - L) >= (max(tick[j], L * 1e-9) + L * through) * (1 - 1e-6): p, fee = L, 2e-4; break
+                        if (L - l[j] if s > 0 else h[j] - L) >= (max(tick[j], L * 1e-9) + L * through[k]) * (1 - 1e-6): p, fee = L, 2e-4; break
             if p > 0: R[0, k] += D * (c1 / p - 1); R[1, k] = abs(D) * fee; R[3, k] = abs(D); R[5, k] = 1; held += D; age = 0
             else: age += 1
         else: age = 0
@@ -51,7 +53,7 @@ def walk(o, h, l, c, tick, nxt, last, W, S, F, away, after, through, paper):
     return R
 def coin(a, W, F, away, after, through=0.0, late=0, paper=False):
     """a: the coin's minutes (sim.load); W: hour -> position wanted, stamped by the hour's start; F: funding an hour"""
-    n = len(a["c"]) // 60; ix = pd.to_datetime(a["t0"] * 60, unit="s") + pd.to_timedelta(np.arange(n), unit="h"); w = W.reindex(ix).fillna(0).shift(late).fillna(0).to_numpy(); real = np.flatnonzero(a["nxt"] == np.arange(len(a["nxt"])))
+    n = len(a["c"]) // 60; through = np.interp(np.random.default_rng([ord(x) for x in a["coin"]]).random(n), sim.KRAKEN[1], sim.KRAKEN[0]) * 1e-4 if through == "kraken" else np.full(n, float(through)); ix = pd.to_datetime(a["t0"] * 60, unit="s") + pd.to_timedelta(np.arange(n), unit="h"); w = W.reindex(ix).fillna(0).shift(late).fillna(0).to_numpy(); real = np.flatnonzero(a["nxt"] == np.arange(len(a["nxt"])))
     C = a["c"][59:n * 60:60]; S = pd.Series(np.log(C)).diff().rolling(720, min_periods=600).std().to_numpy(); R = walk(a["o"], a["h"], a["l"], a["c"], a["tick"], a["nxt"], int(real[-1]), w, S, F.reindex(ix).to_numpy(), away, after, through, paper)
     d = pd.DataFrame(R.T, ix, ["gain", "fee", "fund", "traded", "order", "filled", "way", "held"]); fwd = pd.Series(C).shift(-24).to_numpy() / C - 1; d["after 24h"] = np.r_[np.nan, fwd[:-1]] * d.way; d["move"] = np.r_[np.nan, C[1:] / C[:-1] - 1]; return d
 TARGET = None
@@ -96,3 +98,5 @@ if __name__ == "__main__":
                 o["passes"] = bool(o["t"] >= 3.6 and o["late, t"] > 0 and sum(o["years"].get(y, 0) > 0 for y in range(2018, 2022)) >= 3); O[f"{n}, {f}"] = o; d.rename("x").to_csv(HERE / f"tables/rel24 {n} {f}.csv.gz", float_format="%.6g")
         for k, o in O.items(): o["traded, share of the market book's"] = round(o["traded, share of the market book's"] / base, 2); print(k, json.dumps(o))
         (HERE / "tables/rel24_fills.json").write_text(json.dumps(O, indent=0) + "\n")
+    if sys.argv[1] == "kraken":
+        px, M, W, F = wanted(); TARGET = (W, F); O = {n: (lambda r: {**r[1], "late, t": tt(book(M, w, k, "kraken", 1)[0])})(book(M, w, k, "kraken")) for n, (w, k) in V.items()}; [print(n, json.dumps(o)) for n, o in O.items()]; (HERE / "tables/rel24_fills_kraken.json").write_text(json.dumps(O, indent=0) + "\n")
