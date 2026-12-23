@@ -14,5 +14,5 @@ def go(j):
     x.to_pickle(f); shutil.rmtree(jo.RAW / n); return n, j[2]["bar"], len(d) == len(ref) == len(m), gap, round(sec), bad
 if __name__ == "__main__":
     J = [j for j in jo.jobs() if j[2]["bar"] != "1d"]; t = time.time()
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for r in ex.map(go, J): print(*r, round(time.time() - t), flush=True)
