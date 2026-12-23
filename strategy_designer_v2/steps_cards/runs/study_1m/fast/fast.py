@@ -1,0 +1,75 @@
+"""One way to judge any fast idea (15 minutes to 1 day), the same for the three directions of the second wave (scales, learning, crowd).
+  import fast;  px = fast.panel("4h");  fast.judge(pos, px, "name")       pos: a frame (bar's start x coin) of positions in [-1, 1]
+What it does
+- panel(bar): the 25 research coins on the prices the bot trades (joined: Kraken spot, then Kraken Futures from 2022-03), each after its first 90 days, with
+  open, high, low, close, volume. Bars of 2h and 8h are built from the hours. **It stops at 2021-12-31.** Other frames of closes can be judged too: panel_from(close).
+- panel(bar, final="name"): 2022-01-01 to 2026-08-31, for the one final candidate of a direction: it writes final_reads/<name>.json and refuses a second time. Earlier
+  bars are given for the warm-up of a signal; judge() counts only the days from 2022.
+- judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
+  A coin with no bar keeps its position. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
+  there is mostly the bounce of the last trade between buyers' and sellers' price, not a bet.
+- A TRADE = a stretch with a position of one sign on one coin. RIGHT = the stretch gained before costs. CAPTURED = gain before costs / sum of |position| x |move|.
+- beside the bot: a quarter of the risk to the idea, three quarters to the bot's replay (bot_daily.csv.gz: spot to 2021, traded prices from 2022, 9.5 bps x 0.82, funding).
+Why this can't leak: the position is shifted one bar before it earns; no date after 2026-08-31 is read; the signal itself is the caller's duty: at a bar's close, only
+what was known then, an outside feed at the time it was published."""
+import json, os, sys, time
+from pathlib import Path
+os.environ["PRICE_SERIES"] = "joined"
+import numpy as np, pandas as pd
+HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
+import cross_section as cs
+COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01-01", "2026-08-31"; COST = 9.5e-4; H = {"15min": .25, "1h": 1, "2h": 2, "4h": 4, "8h": 8, "1d": 24}
+AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
+def panel(bar, final=None, coins=None):
+    z = CHOOSE
+    if final:
+        f = HERE / "final_reads" / f"{final}.json"; f.parent.mkdir(exist_ok=True); assert not f.exists(), f"{final}: 2022 on was already read ({f})"
+        f.write_text(json.dumps({"name": final, "bar": bar, "read_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n"); z = END
+    out = {k: {} for k in AGG}
+    for c in coins or COINS:
+        src = bar if bar in ("1h", "4h", "1d") else "1h"; f = cs.LOCAL / f"joined/kraken_{c}USD_{src}.csv"
+        if not f.exists(): continue
+        d = pd.read_csv(f, usecols=["timestamp", *AGG]); d.index = pd.to_datetime(d.timestamp); d = d[~d.index.duplicated()][list(AGG)]
+        if src != bar: d = d.resample(bar).agg(AGG).dropna(subset=["close"])
+        d = d[d.index[0] + pd.Timedelta("90D"):z + " 23:59"]
+        for k in AGG: out[k][c] = d[k]
+    p = {k: pd.DataFrame(v).asfreq(bar) for k, v in out.items()}; p = {k: v["2016":] for k, v in p.items()}; p["bar"], p["from"] = bar, FIRST if final else None; return p
+def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfreq(bar), "bar": bar, "from": None}
+sh = lambda d: round(float(d.mean() / d.std() * 365 ** .5), 2) if d.std() > 0 else None
+def run(pos, px, delay=0, cost=COST):
+    C = px["close"]; pos = pos.reindex(index=C.index, columns=C.columns); seen = C.notna(); live = C.ffill().notna() & (C[::-1].ffill()[::-1].notna()); r = C.ffill().pct_change(fill_method=None).where(live).fillna(0)
+    w = pos.clip(-1, 1).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1 + delay).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
+    F = cs.funding(pd.date_range(C.index[0].normalize(), C.index[-1].normalize()), list(C.columns)).fillna(.000237); F.index.name = None; F = F.reindex(C.index.normalize()).set_axis(C.index) * H[px["bar"]] / 24
+    g, c, f = h * r, t * cost, h * F; a = px["from"]
+    if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
+    return h, r, g, c, f, t, n
+def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
+    out = {"name": name, "bar": px["bar"], "read": "2022 on, once" if px["from"] else "to 2021"}
+    for k in delays:
+        h, r, g, c, f, t, n = run(pos, px, k); day = lambda x: x.sum(axis=1).div(n).fillna(0).resample("D").sum(); d = day(g) - day(c) - day(f); on = h.abs().sum(axis=1).resample("D").sum() > 0
+        if not on.any(): out["no trade"] = True; break
+        d = d[on.idxmax():]; b = d - 0; net = g - c - f; s = np.sign(h); T = []
+        for x in h.columns:
+            q = s[x]; m = q != 0
+            if m.any(): i = (q != q.shift()).cumsum()[m]; T.append(pd.DataFrame({"g": g[x][m].groupby(i).sum(), "net": net[x][m].groupby(i).sum(), "size": h[x][m].abs().groupby(i).mean(), "bars": h[x][m].groupby(i).size(), "way": q[m].groupby(i).first()}))
+        T = pd.concat(T); T = T[T["size"] > 1e-6]; e = (1 + d).cumprod(); yrs = len(d) / 365; big = T.g.abs() / T["size"]; big = big >= big.quantile(.8)
+        o = {"days": len(d), "sharpe": sh(d), "t": round(float(d.mean() / d.std() * len(d) ** .5), 2) if d.std() > 0 else None, "sharpe before costs": sh(day(g)[d.index]), "a day, % of the account": round(100 * float(d.mean()), 4), "worst fall %": round(100 * float(1 - (e / e.cummax()).min()), 1),
+             "trades a day": round(len(T) / len(d), 2), "right, of 100": round(100 * float((T.g > 0).mean()), 1), "right on the 20 % largest": round(100 * float((T.g > 0)[big].mean()), 1), "gain a trade before costs, bps of its size": round(1e4 * float(T.g.sum() / T["size"].sum()), 1), "after costs": round(1e4 * float(T.net.sum() / T["size"].sum()), 1),
+             "captured %": round(100 * float(g.sum().sum() / (h.abs() * r.abs()).sum().sum()), 1), "earned per dollar traded, bps (cost 9.5)": round(1e4 * float(g.sum().sum() / t.sum().sum()), 1), "money at work %": round(100 * float((h.abs().sum(axis=1) / n).mean()), 1), "sharpe by year": {int(y): sh(v) for y, v in d.groupby(d.index.year) if len(v) > 30}}
+        if k == 0:
+            w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
+            bot = pd.read_csv(HERE / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()
+            if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
+        out["as decided" if k == 0 else f"{k} bar late"] = o
+    if verbose: print(json.dumps(out, indent=1))
+    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if px['from'] else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
+if __name__ == "__main__":
+    if sys.argv[1] == "bot":     # made once by the study: STUDY_CACHE=DIR python fast.py bot
+        import replay_days as rd, traded as T
+        a = T.priced(rd.load().assign(bar="x").set_index("bar", append=True))[:CHOOSE]; b = T.priced(T.parts()["joined"]); pd.concat([a, b]).rename("bot").to_csv(HERE / "bot_daily.csv.gz", float_format="%.8g"); print(len(a), len(b))
+    if sys.argv[1] == "test":
+        px = panel("1h"); C = px["close"]; assert C.index[-1] <= pd.Timestamp("2021-12-31 23:00"); r = C.pct_change(fill_method=None); up = np.sign(C.shift(-1) / C - 1)
+        x = judge(up, px, "always right", save=False, verbose=False); assert x["as decided"]["captured %"] > 99.9 and x["as decided"]["right, of 100"] > 99, x; print("always right: captured", x["as decided"]["captured %"], "| one bar late", x["1 bar late"]["captured %"])
+        one = judge(C.notna() * 1.0, px, "hold", save=False, verbose=False)["as decided"]; h, r2, g, c, f, t, n = run(C.notna() * 1.0, px); print("holding: trades", one["trades a day"], "captured", one["captured %"], "| BTC gross equals its own moves", bool(abs(g.BTC.sum() - (r2.BTC * (h.BTC > 0)).sum()) < 1e-9))
+        s = ((C / C.shift(1) - 1) / r.rolling(720, min_periods=600).std()).clip(-2, 2) / 2; judge((-s).rolling(4, min_periods=1).mean(), px, "last hour reverses, held 4 (finding 27: 10 bps a dollar traded, Sharpe 3.8 before costs, 0.2 after)", save=False)
