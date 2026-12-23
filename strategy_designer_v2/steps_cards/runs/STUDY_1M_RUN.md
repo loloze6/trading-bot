@@ -7,7 +7,7 @@ Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file,
 |---|---|
 | The arithmetic | done, below |
 | 1. Capacity | done on 15 samples of the books (finding 13); sampling goes on |
-| 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); 2022 on left unread |
+| 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); read once on 2022 on: failed (finding 29) |
 | 3. Outside information | nothing found in 14 variants |
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
 | Daily strategies on another hour of the day | done: they hold at noon (finding 18) |
@@ -206,12 +206,23 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 **28. The main figures reproduce** (2026-12-23): `traded.py` from an empty cache and `traded_costs.py 15` give byte-identical files.
 
+**29. The coin-against-coin book fails on 2022 to 2026-08** (`mom28_final.py`; read once, rule and pass mark committed before, commit d7b8d2200ab; decided by the design session on the operator's autonomy for the night). Asked: Sharpe over 0.5 after costs and funding. **It gives -0.16** (t -0.34), worst fall 41 %; one day late -0.27; 2022 -38 %, 2023 +19, 2024 0, 2025 +22, 2026 -19. Beside the bot: 1.62 becomes 1.56. On only the coins Kraken lists today, which flatters it: 0.27. Its 1.16 to 2021 was the best of 18 tries, and luck is the likely reason. Closed: this rule; not looked at: other horizons (hours), or coins against others inside a model (direction 2).
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
 ## Running
-- The second wave, five sessions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
+- The second wave, ten directions: rules, bar and boundaries in `study_1m/fast/BRIEFS.md`; judged by one tool, `study_1m/fast/fast.py`.
 - The order books are sampled every 30 minutes (`sample_depth.py`).
+
+## The second wave, what is known (kept up to date; each direction's `RUN.md` on its branch has the detail; all to 2021)
+| Direction | Variants | Found so far | Not looked at, next |
+|---|---|---|---|
+| 1. scales | 0 | A price is NOT alike at every scale (1 cell of 9; 7 asked): moves under about 4 hours partly come back, moves of 16 hours and more go on. Large moves can be forecast: 45 of the 100 largest found at 4 h (chance 20). Shared code merged | the daily patterns, lengths kept in bars and in hours; after a large 4-hour bar up |
+| 3. crowd | 20 | No candidate. Buying a general panic: t 3.3, but fails its own written check (gain mostly 2016 and 2017). Buying an excited coin: t 3.0, 0.5 against the other coins. In a panic, long the most fallen: t 2.5, lifts the bot from 2.65 to 3.20, gone one hour late | the same at 15 minutes and 1 minute; a coin's own habit after a shock; forced closures |
+| the others | - | no message yet | - |
+
+Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
 
 ## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Direction | Session | Branch | State |
@@ -221,13 +232,19 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
 | 4. patterns | session_012maTgXwogxDCpgUbaZrKJc | study-1m-patterns-20261223 | opened 23:45 |
 | 5. limits | session_012maTgY9WQUhCFSEbXPjDXq | study-1m-limits-20261223 | opened 23:47 |
+| 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 | opened 23:55 |
+| 7. premium | session_012maTgUivTTZEsnnDDSvRT9 | study-1m-premium-20261223 | opened 23:55 |
+| 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 | opened 23:55 |
+| 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 | opened 2026-12-24 00:00 |
+| 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 | opened 2026-12-24 00:00 |
+| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | opened 23:55; first jobs: `fast.py`, finding 11 |
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |
 |---|---|---|
 | 2, 35 coins | 9 | 0 |
 | 2, 28-day momentum beside the portfolio | 1 | 0 |
-| 2, every Binance pair | 9 | 0 (none passed) |
+| 2, every Binance pair | 9 | 1 (mom28, once: failed, finding 29) |
 | 3, outside information | 14 | 1 |
 | Only the coins with a record | 1 (thought of after a result) | 1 |
 | Choosing at the paid cost | 1 | 1 |
