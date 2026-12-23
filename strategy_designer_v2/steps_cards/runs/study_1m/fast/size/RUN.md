@@ -2,7 +2,7 @@
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
 ## State (2026-12-24, 00:26 Paris)
-**Variants tried: 106. One passes the bar to 2021: FALLS IN AGITATION (`falls.py`).** Not found yet: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
+**Variants tried: 107. One passes the bar to 2021: FALLS IN AGITATION (`falls.py`).** Not found yet: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
 
 ## The candidate
 Every 4 hours, for each coin: if its last 24 hours moved much more than its usual (the highest fifth of the year before) AND it fell, buy a piece sized by the fall; each piece is held 24 hours. Never sells short. Market orders.
@@ -24,7 +24,16 @@ Kraken: 0.83 trade a day, right 75 times in 100, 423 bps a trade after costs (th
 | Coins up | 17 of 17 / 20 of 20 |
 | 8 neighbours | Sharpe 1.59 to 2.00 / 1.35 to 2.01 |
 
-**Against it:** it buys, and these were mostly rising years: part of the t is the market (2.9 to 3.1 without it). The big days are few (March 2020, May 2021). It was the 5th of 5 parts of a lead, looked at after the lead was read; the 124 other coins had been used by that lead too. The real spread in a panic was not measured: 9.5 bps is an average.
+**What it pays in a panic** (`paid.py`; the rule asked for a Sharpe over 1 at the worst price of the first minute): on top of 9.5 bps a side
+| | Spot, from 2018 | Perpetual, from 2020-04 |
+|---|---|---|
+| As judged | 1.80 | 2.35 |
+| 1, 5 minutes later | 1.76, 1.73 | 2.31, 2.30 |
+| Every order at the worst price of 1 minute; of 5 | 1.45; 0.93 | 1.94; 1.39 |
+
+**Years never used before** (`before2016.py`, rule written before: Sharpe over 0.5 and more than 90 of 100 random draws; Bitfinex, BTC and LTC, 2013-11 to 2015): **supports it.** Sharpe 0.89 (t 1.30, two coins only), 0.91 one bar late, 73.7 bps a dollar, 32 random draws of 1,000 above. In 2014, when the two coins lost, it won 26 %. Controls: a fall without agitation -1.34, a rise in agitation 0.14.
+
+**Against it:** it buys, and these were mostly rising years: part of the t is the market (2.9 to 3.1 without it). The big days are few (March 2020, May 2021). It was the 5th of 5 parts of a lead, looked at after the lead was read; the 124 other coins had been used by that lead too. Kraken Futures' own spread and depth in a panic were not measured (Binance's minutes stand in).
 The final command: `VENV_PYTHON falls.py final` (one read, `fast.panel("1h", final="size_falls_in_agitation")`; its path was tried on 2021 alone). Pass mark: Sharpe at least 0.5, still earning one bar late.
 
 | Test | Variants | Asked | Best t (25 coins) | Answer |
@@ -36,6 +45,7 @@ The final command: `VENV_PYTHON falls.py final` (one read, `fast.panel("1h", fin
 | 5. No order at a level: the state gives the WAY (`sign.py B`) | 12 | 3.3 | 2.59 Kraken, 2.69 Binance | failed; the lead |
 | 6. The lead on 124 other coins; its smooth version (`sign2.py`) | 2 | 2 on the others; 3.6 | 2.34 (smooth) | **others held: t 3.55** |
 | 7. Whose move comes back: the market's, the coin's own, falls only (`parts.py`) | 5 | 3.6 | **4.39** (falls); market 3.35; own -3.08 | **falls passes**; the coin's own part does NOT come back, so it cannot be hedged |
+| 8. The candidate on 2013 to 2015 (`before2016.py`) | 1 | Sharpe 0.5 | - | held: Sharpe 0.89 |
 
 ## What was learnt
 1. **A size alone brings nothing.** On minutes whose way is drawn at random (same sizes) stop orders lose their costs: 75 of the 76 variants of tests 1 and 2 have a Sharpe under 0.25, none a t over 0.8. The money can only come from a tie between one move and the next.
@@ -63,7 +73,7 @@ Beside the bot: correlation -0.16 (Kraken); a quarter of the risk in it: 2.65 be
 In the headers written before 00:10 Paris I had put guessed clock times; replaced by "the commit's".
 
 ## Not looked at
-The spread and the depth in a panic; entries at a resting order (direction 5); the holding time by size; the size expected as a filter for other directions' signals.
+Kraken's own spread and depth in a panic; entries at a resting order (direction 5); the holding time by size; the size expected as a filter for other directions' signals.
 
 ## Next
 The checker's rebuild, then the single reading of 2022 on if the study session says yes. Meanwhile: the holding time by size, without touching the candidate.

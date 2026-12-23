@@ -19,7 +19,7 @@ def bitfinex(c):
         a = d[-1][0] + 1
     s = pd.Series({pd.Timestamp(x[0], unit="ms"): float(x[2]) for x in out}).sort_index(); s = s[~s.index.duplicated()]; s.to_pickle(f); return s
 if __name__ == "__main__":
-    C = pd.DataFrame({c: bitfinex(c) for c in ("BTC", "LTC")}); C = pd.DataFrame({c: C[c].dropna()[lambda s: s.index[0] + pd.Timedelta("90D"):] for c in C}).asfreq("h")[:"2015-12-31 23:00"]; print({c: (str(C[c].first_valid_index()), int(C[c].notna().sum())) for c in C}, C.index[-1]); R = {}; rng = np.random.default_rng(0)
+    C = pd.DataFrame({c: bitfinex(c) for c in ("BTC", "LTC")}); C = pd.DataFrame({c: C[c].dropna()[C[c].first_valid_index() + pd.Timedelta("90D"):] for c in C}).asfreq("h")[:"2015-12-31 23:00"]; print({c: (str(C[c].first_valid_index()), int(C[c].notna().sum())) for c in C}, C.index[-1]); R = {}; rng = np.random.default_rng(0)
     px = {"close": C.resample("4h").last(), "bar": "4h", "from": None}
     for w in ("falls", "falls, no agitation", "agitation, rises"):
         x = falls.signal(C, when=w); o = R[w] = {}
