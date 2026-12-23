@@ -24,7 +24,7 @@ RULES, written before any result of this file (2026-12-24 Paris):
   out (a straight line on the days of holding), because these years rose.
 - Expected: at 1d and 4h some earn, as already known; at 1h and 15min gains of 1 to 15 bps a trade before costs, none after 19: the falls bought back (2 to 6) with the right
   sign, the breakouts (9, 10) with the wrong one.
-- CORRECTED after the first run (the figures "after" and "late, after" were 9.5 bps too high, see EXIT); Sharpe and t were right and did not change. Rules unchanged.
+- Rerun 2026-12-24 on the corrected fast.py (a trade pays its way out; a short receives nothing where no funding rate is on file). Rules unchanged.
 Why this can't leak: every quantity uses bars closed at the decision; the position earns from the next bar; `test` changes the future and checks no position before moves."""
 import json, sys, warnings; warnings.filterwarnings("ignore")
 from concurrent.futures import ProcessPoolExecutor
@@ -48,7 +48,6 @@ def big(h1, idx, bar, n):
 def beyond(pos, px):
     day = lambda p: (lambda h, r, g, c, f, t, n: (g - c - f).sum(axis=1).div(n).fillna(0).resample("D").sum())(*fast.run(p, px)); y, x = day(pos), day(px["close"].notna() * 1.0); y, x = y["2017-06":], x["2017-06":]
     X = np.column_stack([np.ones(len(x)), x]); b, *_ = np.linalg.lstsq(X, y, rcond=None); e = y - X @ b; s = (e.var() * np.linalg.inv(X.T @ X)[0, 0]) ** .5; return round(float(b[0] / s), 2)
-EXIT = 9.5   # fast.judge's "after costs" of a trade leaves out the cost of the exit when the position ends flat (one round trip on +100 bps reads 90.4, its days are charged 19); all trades here end flat
 def one(a):
     venue, bar = a; src = candles.panel if venue == "Binance" else fast.panel; px = src(bar); S = positions(px); h1 = src("1h") if bar != "1d" else None; F = {}; out = {}
     for n, (s, k, way) in S.items():
@@ -58,7 +57,7 @@ def one(a):
                 s = s & F[k]
             p = hold(s, k, way); o = fast.judge(p, px, n, save=False, verbose=False)
             if "as decided" not in o: continue
-            z, l = o["as decided"], o.get("1 bar late", {}); out[f"{bar} {n}{' large' if only else ''}|{venue}"] = {"trades a day": z["trades a day"], "right": z["right, of 100"], "right on largest": z["right on the 20 % largest"], "before": z["gain a trade before costs, bps of its size"], "after": round(z["after costs"] - EXIT, 1), "sharpe": z["sharpe"], "t": z["t"], "late, after": round(l["after costs"] - EXIT, 1), "late t": l.get("t"), "years": z["sharpe by year"], "t beyond holding": beyond(p, px), "maker t": z["at the maker cost, ONLY IF FILLED"]["t"], "bot": z.get("beside the bot")}
+            z, l = o["as decided"], o.get("1 bar late", {}); out[f"{bar} {n}{' large' if only else ''}|{venue}"] = {"trades a day": z["trades a day"], "right": z["right, of 100"], "right on largest": z["right on the 20 % largest"], "before": z["gain a trade before costs, bps of its size"], "after": z["after costs"], "sharpe": z["sharpe"], "t": z["t"], "late, after": l.get("after costs"), "late t": l.get("t"), "years": z["sharpe by year"], "t beyond holding": beyond(p, px), "maker t": z["at the maker cost, ONLY IF FILLED"]["t"], "bot": z.get("beside the bot")}
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "test":
