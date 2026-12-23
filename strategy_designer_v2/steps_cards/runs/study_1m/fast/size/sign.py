@@ -11,7 +11,7 @@ after costs from 2019 (t 0.96); in every sample calm > all > agitated; in agitat
 Why this can't leak: the state uses the hours closed by the bar's end, its limits the year before the month; fast.py shifts the position one bar."""
 import json, sys
 import numpy as np, pandas as pd
-import fast, states, candles
+import minutes, fast, states, candles
 from breaks import limits, HERE, line
 def keep(r): f = HERE / "sign.json"; o = json.loads(f.read_text()) if f.exists() else {}; o.update(r); f.write_text(json.dumps(o, indent=1, default=float) + "\n")
 JA = {f"{lv} hold {h}h against agitated, no protection, {e}": {"at": states.F4, "levels": lv, "valid": 4, "hold": h, "way": -1, "set": "agitated", "far": 1e6, **({"rest": 2e-4, "cost": (fast.COST + fast.MAKER) / 2} if e == "resting" else {})} for lv in ("swing", "range") for h in (24, 72) for e in ("market", "resting")}
