@@ -1,7 +1,7 @@
 # Direction 10, exits: win big and lose small (started 2026-12-24, 00:05 Paris)
 Question: the same entry can win or lose by its exit: which exits pay, measured for themselves? Everything stops at 2021-12-31; nothing from 2022 was read.
 
-## State (2026-12-24, 00:36 Paris)
+## State (2026-12-24, 00:41 Paris)
 **No candidate.** No exit improves the bot nor 720 other ideas, stops hurt them, and the Turtle rule does not reach its bar. Buying where stops sell passes the bar on our 25 coins but fails its check on 178 other coins.
 
 | Script | What | Result |
@@ -14,6 +14,7 @@ Question: the same entry can win or lose by its exit: which exits pay, measured 
 | `robust.py` | the checks of those | fails on other coins |
 | `all_ideas.py` | the 11 exits on 720 ideas tried, 149 of them not confirmed | none helps; no idea failed only by its exit |
 | `when_to_enter.py` | crossing 5: wait for the fast return before entering or leaving, 4 variants | none passes |
+| `check_waiting.py` | direction 5's candidate in another simulator; crash days and a cap | it agrees; a cap works only if it acts before the fill |
 | `beside.py` | what buying after a fall adds beside the bot | a little at 4 h, nothing at 24 h |
 
 **Variants: 27 strategies (11 + 8 + 8), 24 cells looked at to pick the last 8, 12 on the other ideas, 4 on when to enter: 67, bar t 3.3** (2.9 for the first 19). The 16 neighbours of `robust.py` replace nothing and are not counted.
@@ -117,6 +118,43 @@ ones (+37 bps in 4 h, t 2.8; +129 in 24 h, t 4.1), and they already enter at onc
 
 **Distance to 2 % a day:** as they are, this rebuilt book gives 0.245 % a day at a 20 % worst fall: 12 % of the way (2018-09 to 2021, the size chosen knowing these days, strategies confirmed on all years:
 flattering). No exit nor entry delay moves it by more than 0.03 point. To come closer: more unlinked bets; not better exits.
+
+## 7. Direction 5's candidate, checked with another simulator (`check_waiting.py`, `check_waiting.json`; measures, no variant)
+Asked by the study session. The rule (`k4 half`: each hour a purchase waits 4 usual hourly moves under the price) was rebuilt from its description, with my own code and my own copy of the minutes.
+**The figures agree** (asked before: t within 0.3, 5 bps a fill, correlation 0.98):
+| | t, a tick / 20 bps | Sharpe | One hour late, Sharpe | Fills a day | Right, of 100 | After costs, bps a fill |
+|---|---|---|---|---|---|---|
+| published | 6.69 / 4.63 | 3.29 / 2.28 | | 2.6 | 76 | +92 |
+| here | 6.65 / 4.59 | 3.27 / 2.26 | 2.94 / 1.97 | 2.61 | 75.8 | +91.5 |
+
+The daily series correlate at 0.9999. Largest gaps: 12 and 13 March 2020 (-522 against -509 bps, +405 against +395); their cause was not looked for. This checks the simulator, not the idea: both use Binance's candles.
+
+**The fills come together, and those gain least** (a tick / 20 bps beyond):
+| Other coins filled within the hour | Of 100 fills | Days | After costs, bps a fill |
+|---|---|---|---|
+| none | 15 / 16 | 416 / 396 | +155 / +143 |
+| 1 to 4 | 29 / 26 | 285 / 236 | +112 / +88 |
+| 5 to 9 | 24 / 25 | 98 / 96 | +63 / +42 |
+| 10 or more | 32 / 33 | 59 / 57 | +63 / +36 |
+
+**A cap on the total money at work** (20 bps beyond, the harsher fill; no cap is chosen; the tick's table is in the json). `exact`: nothing passes the cap. `a minute late`: the waiting orders are cancelled in the minute after it is reached.
+| Size | Cap | Worst hour % | Worst day % | Worst fall % | A year % | Sharpe | Most at work |
+|---|---|---|---|---|---|---|---|
+| 1 | none | -11.8 | -12.4 | 12.5 | 15 | 2.29 | 0.67 |
+| 5 | none | -59 | -62 | 54 | 82 | 2.29 | 3.33 |
+| 5 | 25 %: exact / a minute late | -9 / -16 | -11 / -28 | 11 / 25 | 29 / 46 | 2.77 / 2.27 | 0.25 / 1.25 |
+| 5 | 50 % | -17 / -25 | -21 / -30 | 20 / 33 | 43 / 46 | 2.43 / 1.96 | 0.50 / 1.46 |
+| 5 | 100 % | -32 / -31 | -42 / -44 | 47 / 50 | 58 / 63 | 1.97 / 1.97 | 1.00 / 1.75 |
+| 10 | none | **-118** | **-124** | the account is gone | - | - | 6.67 |
+| 10 | 25 % | -10 / -31 | -14 / -44 | 13 / 38 | 43 / 96 | 2.89 / 2.40 | 0.25 / 2.50 |
+| 10 | 50 % | -18 / -31 | -23 / -55 | 22 / 45 | 64 / 103 | 2.77 / 2.27 | 0.50 / 2.50 |
+| 10 | 100 % | -34 / -50 | -42 / -60 | 37 / 59 | 96 / 97 | 2.43 / 1.96 | 1.00 / 2.92 |
+
+- **What counts is who enforces the cap.** Cancelling a minute later is too late: at size 10 one minute's fills take the money at work to 2.5 times the account under a cap of 25 %. Only a limit that acts
+  before the fill (orders placed for no more than the cap in total, or an exchange that refuses the rest) keeps the loss at the `exact` figures.
+- At size 1 a cap of 50 % or more changes almost nothing; 25 % costs a little gain and does not lower the worst fall.
+- Not in the table: funding, an exchange that closes the account first (at 5 and 10 without a cap it may), the 25 coins most traded at the time, the price our own larger orders would move. The best cells are
+  read knowing March 2020 and May 2021: a description, not a choice.
 
 ## Notes
 - Funding corrected on 2026-12-24 as in `fast.py`: a short receives nothing where no rate is on file. Sections 1, 2 and 5 were rerun: Sharpe moves by 0.02 at most, no verdict changes. Section 4 is longs only. The first messages to the study session carry the figures before it.
