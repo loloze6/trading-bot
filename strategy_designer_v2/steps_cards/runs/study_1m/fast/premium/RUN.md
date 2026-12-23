@@ -1,5 +1,5 @@
 # Direction 7, premium: the perpetual against spot, and funding (started 2026-12-23)
-**State (2026-12-24, 00:30 Paris):** one candidate, `us_buyers`, reached the bar to 2021 and passed rule 17. Its single reading (`final_us.py read`) waits for the checker, then the study session's yes. Nothing after 2021 was fetched or read.
+**State (2026-12-24, 00:40 Paris):** one candidate, `us_buyers`, reached the bar to 2021 and passed rule 17. Its single reading (`final_us.py read`) waits for the checker, then the study session's yes. Nothing after 2021 was fetched or read.
 **Variants: 87** (wave 1: 44; the look: 6; wave 2: 13; the attack's neighbours: 6; wave 3: 8; wave 4: 10). Bar at 31 to 100 variants: t 3.3. All days to 2021, after 9.5 bps a side and funding.
 **Everything was rerun on the corrected `fast.py`:** no t of a result moved by more than 0.08; the gains a trade "after costs" fell by about 9 bps (the exit's cost was missing). The figures below are the corrected ones where they concern the candidate; in the table of signals t can differ by 0.04.
 
@@ -74,18 +74,30 @@ Past swings hold it already. Gap and funding judged on 2020-10 to 2021 only (the
 US buyers coin by coin: Sharpe 1.4 to 1.7 BEFORE costs, in the expected way, without betting on the market (2019 to 2021). The effect seems to exist coin by coin; the cost takes it.
 Not checked: how much of it is Kraken's old last price catching up (the gap is measured on Kraken).
 
+## Crossing 8, a measure (`crossing8.py`, `crossing8_weeks.py`): the falls with a cheap perpetual come back about twice as much
+The falls of direction 8's candidate (`size/falls.py`, unchanged), days to 2021. Gain of a dollar bought and held 24 hours, before the 19 bps in and out, Kraken's prices.
+| Split | Cheap perpetual: gain, one bar late | Not cheap: gain, one bar late | Difference, 5 to 95 of 100 | By year, 2020 and 2021 | Large? (asked before: 40 bps, both years, both prices) |
+|---|---|---|---|---|---|
+| **Gap under 0** (4 hours' average, 2020 on) | **323, 230** (1,817 pieces, 72 weeks) | 140, 128 (3,355, 89 weeks) | **182** (53 to 310) | 177, 160 | **yes**; Binance's prices 184 |
+| Funding under its usual | 233, 173 | 167, 160 | 66 (-42 to 184) | 40, 43 | no |
+| Deribit's gap, BTC and ETH only, 2019-05 on | 150, 101 | 123, 132 | 27 (-56 to 110) | 2019: -12; 81, 15 | no |
+
+- It is not only deeper falls: with depth and agitation taken out, 147 bps are left.
+- **It tells the day, not the coin:** between coins bought at the same moment, the gap makes 11 bps (369 moments).
+- It leans on the crash of May 2021 (30 % of the cheap half's gain in one week) but does not hang on it: without the 5 best weeks of each half, 189 against 94.
+- **The falls that are not cheap still pay** (140 bps): leaving them out would throw gains away.
+- Weak point: Deribit's BTC and ETH, the only look before 2020, show nothing in 2019.
+**The one variant proposed, NOT judged** (sent to the study session first): `falls.py` unchanged, a piece counted in full when the coin's gap (4 hours) is under 0, at half when it is not or is unknown.
+
 ## Shared (`share/`, to 2021; what each is and why it can't leak: the header of `share_signals.py`)
 | File | What |
 |---|---|
 | `signals/*.csv.gz` | 8 signals in the common format: `us_buyers` and 7 that failed |
-| `gap_z_1h.csv.gz`, `funding_z_1h.csv.gz` | each coin's gap and funding, as z of 30 days, hourly and every 8 hours, from 2020: the matter for crossing 8 (a fall forced by borrowed money, or wanted) |
+| `gap_z_1h.csv.gz`, `funding_z_1h.csv.gz` | each coin's gap and funding, as z of 30 days, hourly and every 8 hours, from 2020: used by crossing 8 |
 | `us_gap_1h.csv.gz` | the US gap, one number for the market, hourly from 2017 |
 
-## A fault found in `fast.py` (told to the study session)
-A position left empty (NaN) at a missing bar is sold and bought back in the "one bar late" figures: 4 dollars traded in place of 2 on a made case. It only makes "late" look worse (`us_buyers`: t 2.83 for 3.09). "As decided" is right.
-
 ## Not looked at
-Crossing 8; forced closures entered by a limit order (direction 5); the US gap by hour of the day (left until the reading); Korea and lending at other lengths; the bot's hourly bets under condition; BitMEX (refuses us).
+Forced closures entered by a limit order (direction 5); the US gap by hour of the day (left until the reading); Korea and lending at other lengths; the bot's hourly bets under condition; BitMEX (refuses us).
 
 ## Next
-The checker rebuilds `us_buyers`; then the single reading, on Binance's closes and Kraken Futures' mark price in one run. The mark price's fetch could not be tried: all its days are after 2021. The run counts every price before it writes the reading down, so a failed fetch spends nothing.
+The checker rebuilds `us_buyers`; then the single reading, on Binance's closes and Kraken Futures' mark price in one run. The mark price's fetch works (`mark_dates.py`, counts and dates only): 25 coins, 0 holes, to 2026-08-31 23:00.
