@@ -32,14 +32,15 @@ def model(kind):
     return lgb.LGBMRegressor(n_estimators=200, learning_rate=.03, num_leaves=15, min_child_samples=1000, colsample_bytree=.5, subsample=.7, subsample_freq=1, random_state=int(os.environ.get("SEED", "1")), n_jobs=int(os.environ.get("JOBS", "1")), verbose=-1, deterministic=True, force_col_wise=True)
 def random_prices(C):
     r = np.log(C).diff(); e = np.random.default_rng(7).choice([-1.0, 1.0], len(C)); return np.exp(r.mul(e, axis=0).fillna(0).cumsum()).where(C.notna())
-def walk(kind, h, X, base, P, teach=None, quarters=Q):
+def walk(kind, h, X, base, P, teach=None, quarters=Q, last=None):
     """P: the closes whose moves are to be said. Returns size and way said, frames hour x coin (from the first quarter tested)."""
+    # teach: which hours and coins may teach; last: only the last hours before the gap teach (both for the checks; the candidate uses all)
     names = list(X); C = base["close"]; T, n = C.shape; scale = (base["s"] * h ** .5).to_numpy("float32"); L = np.log(P); y = (L.shift(-h) - L).to_numpy("float32") / scale
     ok = np.isfinite(scale) & (base["age"].to_numpy() >= 720) & C.notna().to_numpy(); can = ok & np.isfinite(y) & ((np.arange(T) % max(1, h // 4)) == 0)[:, None]
     if teach is not None: can &= teach.to_numpy()
     A = np.stack([X[k].to_numpy() for k in names], -1); size, way = (np.full((T, n), np.nan, "float32") for _ in "ab"); ix = C.index
     for a, b in zip(quarters[:-1], quarters[1:]):
-        tr = can & (ix < a - pd.Timedelta(hours=2 * h))[:, None]; te = ok & ((ix >= a) & (ix < b))[:, None]
+        tr = can & (ix < a - pd.Timedelta(hours=2 * h))[:, None]; tr &= (ix >= a - pd.Timedelta(hours=last))[:, None] if last else True; te = ok & ((ix >= a) & (ix < b))[:, None]
         if not te.any(): continue
         Xt, yt = A[tr], y[tr]; m = model(kind).fit(Xt, np.minimum(np.abs(yt), 5)); q = np.maximum(m.predict(Xt), .1); w = model(kind).fit(Xt, np.clip(yt / q, -4, 4)); size[te] = np.maximum(m.predict(A[te]), .1); way[te] = w.predict(A[te])
     f = lambda z: pd.DataFrame(z, ix, C.columns); return f(size), f(way), w, names
