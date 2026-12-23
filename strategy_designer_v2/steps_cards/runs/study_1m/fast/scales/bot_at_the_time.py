@@ -73,4 +73,33 @@ def run(limit):
         for i, j in enumerate(todo, 1):
             try: n, asked, bad, s = one(j, cr, bt, pool, W); print(i, len(todo), j["bar"], j["k"][:60], f"{n} of {asked} coin-windows, {s:.0f} s, not run {len(bad)}", [b[:3] for b in bad[:2]], bad[0][3][-300:] if bad else "", f"| {(time.time() - t0) / 60:.0f} min", flush=True)
             except Exception as e: print(i, "FAILED", j["k"][:60], type(e).__name__, str(e)[:300], flush=True)
-if __name__ == "__main__": {"data": data, "jobs": jobs, "run": lambda: run(int(sys.argv[2]) if len(sys.argv) > 2 else None)}[sys.argv[1]]()
+def judge():
+    import gzip, choose_trades as K, unseen_coins as U; fast, jr = K.fast, K.jr; J = {j["k"]: j for j in json.loads(JOBS.read_text())}; lost = [k for k in J if not (OUT / f"{name(k)}.csv.gz").exists()]
+    held = json.load(gzip.open(K.STEPS / "orchestration/combine/portfolios/v28/honest.held.json.gz"))["distinct_bets"]; W = json.loads((RS / "04_backtest/windows/research_2016.json").read_text()); jr._dw = pd.Series({d: i + 1 for i, w in enumerate(W) for d in pd.date_range(w["test"]["start"], w["test"]["end"])}); alls = sorted(k for k, r in jr.ROWS.items() if jr.up.has_common_record(r)); P = []
+    M = pd.read_pickle(Path(os.environ["STUDY_CACHE"]) / "members.pkl"); m = M.stack(); before = M.shift(1).fillna(False).astype(bool).stack(); R = {k: pd.read_csv(OUT / f"{name(k)}.csv.gz", parse_dates=["day"]) for k in J if k not in lost}
+    for s, hs in held.items():
+        s = int(s); a, z = W[s]["test"]["start"], W[s]["test"]["end"]
+        if a > "2021-12-31": continue
+        for k, w in jr.weights(hs, None, "erc", frozenset(range(1, s + 1)), alls).items():
+            if k in lost: continue
+            d = R[k]; d = d[(d.day >= a) & (d.day <= z) & (d.window == f"w{s + 1}")].fillna(0).copy(); d[["ret", "prev_pos", "turn"]] *= w; P.append(d.assign(k=k, step=s, family=k.split("__")[1].split("-")[0], bar=J[k]["bar"]))
+    x = pd.concat(P, ignore_index=True); x["coin"] = x.coin.str.removesuffix("USD"); at = pd.MultiIndex.from_frame(x[["day", "coin"]]); now, was = (y.reindex(at).fillna(False).to_numpy(bool) for y in (m, before)); cost = x.coin.map({c: K.bt.engine_cost(c) for c in x.coin.unique()}).to_numpy()
+    x["g"] = (x.ret + x.turn * cost) * now; x["t"] = x.turn * now + x.prev_pos.abs() * (now != was); x["in"] = now; F = fast.cs.funding(pd.date_range(x.day.min(), x.day.max()), sorted(x.coin.unique())); F.index.name = F.columns.name = None; f = F.stack().reindex(at).fillna(.000237).to_numpy(); x["net"] = x.g - x.t * K.BPS - x.prev_pos * f * now
+    ours = x.coin.isin(fast.COINS).to_numpy(); days = pd.date_range("2018-09-02", "2021-12-31"); bot = pd.read_csv(HERE.parent / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]["2018-09-02":"2021-12-31"]; out = {"strategies not run": lost, "days": len(days)}; rng = np.random.default_rng(0)
+    def book(q): y = x[q & x["in"]]; n = y.groupby("day").coin.nunique(); return (x[q].groupby("day").net.sum() / n).reindex(days).fillna(0), n.reindex(days).fillna(0)
+    show = lambda d: {"sharpe": fast.sh(d), "t": U.tt(d), "by year": {int(y): fast.sh(v) for y, v in d.groupby(d.index.year)}, "a day at a 20 % fall, %": fast.distance(d).get("a day at a 20 % fall, %")}
+    for n, q in (("M all members", ours | True), ("O ours among them", ours), ("X the others", ~ours)): d, c = book(q); out[n] = show(d) | {"coins a day": {int(y): round(float(v.mean()), 1) for y, v in c.groupby(c.index.year)}, "correlation with the replay": round(float(d.corr(bot.reindex(days).fillna(0))), 2)}; print(n, out[n])
+    out["R the replay as it is"] = show(bot); print("R", out["R the replay as it is"]); out["lines"] = {}
+    def line(q):
+        e = lambda a: (1e4 * a[0] / a[1], 1e4 * a[2] / a[3]); S = pd.DataFrame({"a": x.g.where(q & ours, 0), "b": x.t.where(q & ours, 0), "c": x.g.where(q & ~ours, 0), "d": x.t.where(q & ~ours, 0), "day": x.day}).groupby(pd.Grouper(key="day", freq="30D")).sum().to_numpy(); o, h = e(S.sum(0)); B = [np.subtract(*e(S[rng.integers(0, len(S), len(S))].sum(0))) for _ in range(1000)]; lo, hi = np.nanpercentile(B, [5, 95])
+        word = "earns nothing on ours" if o <= 0 else "flattered" if h < .5 * o else "not flattered" if h >= .75 * o else "in part"; return {"strategy-windows": int(x[q].groupby(["k", "step"]).ngroups), "ours, bps a dollar traded": round(o, 1), "the others": round(h, 1), "ours minus others, 5 to 95 of 100": [round(lo, 1), round(hi, 1)], "reading": word + (", uncertain" if lo < 0 < hi else "")}
+    out["lines"]["the bot"] = line(np.ones(len(x), bool))
+    for b in ("1d", "4h", "1h"): out["lines"][f"bar {b}"] = line((x.bar == b).to_numpy())
+    n = x.groupby("family").apply(lambda y: y.groupby(["k", "step"]).ngroups); big = n[n >= 3].sort_values(ascending=False).index
+    for f_ in big: ids = sorted({k.split("__")[1].rsplit("_", 1)[0].split("_")[-1].split(".")[0] for k in x[x.family == f_].k}); out["lines"][f"brief {f_} ({ids[0]})"] = line((x.family == f_).to_numpy())
+    if len(n) > len(big): out["lines"]["the smaller briefs"] = line(~x.family.isin(big).to_numpy())
+    asked = sum(len(w) for j in J.values() for w in j["coins"].values()); out["coin-windows run, of those asked"] = [int(sum(d.groupby(["coin", "window"]).ngroups for d in R.values())), asked]
+    L = ["# The bot's replay on the coins of the time, to 2021 (`bot_at_the_time.py`)", "", "| Book | Sharpe | t | By year, 2018 to 2021 | A day at a 20 % fall, % | Coins a day |", "|" + "---|" * 6] + [f"| {n} | {out[n]['sharpe']} | {out[n]['t']} | {', '.join(str(v) for v in out[n]['by year'].values())} | {out[n]['a day at a 20 % fall, %']} | {', '.join(str(v) for v in out[n].get('coins a day', {}).values())} |" for n in ("R the replay as it is", "M all members", "O ours among them", "X the others")]
+    L += ["", "Earned per dollar traded before costs, bps (cost 9.5):", "", "| | Strategy-windows | Our coins | The others | Difference, 5 to 95 of 100 | Reading |", "|" + "---|" * 6] + [f"| {n} | " + " | ".join(str(v) for v in o.values()) + " |" for n, o in out["lines"].items()] + ["", f"Coin-windows run, of those asked: {out['coin-windows run, of those asked']}. Strategies not run: {len(lost)}."]
+    (HERE / "bot_at_the_time.json").write_text(json.dumps(out, indent=1, default=float) + "\n"); (HERE / "bot_at_the_time.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
+if __name__ == "__main__": {"data": data, "jobs": jobs, "judge": judge, "run": lambda: run(int(sys.argv[2]) if len(sys.argv) > 2 else None)}[sys.argv[1]]()
