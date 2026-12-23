@@ -100,3 +100,16 @@ def test_p2_accepts_a_gap_no_order_could_close_under_the_minimum(tmp_path):
     assert mock.pop("_held_by_minimum")["gaps"] == 1 and max(mock.values()) == 0.0     # 0.0055 USD: no order could close it
     back = p2(tmp_path / "backtest", None)
     assert back.pop("_held_by_minimum")["gaps"] == 0 and max(back.values()) > 0.5    # no minimum in backtest: a P2 failure
+
+
+def test_the_replay_reads_the_candles_exactly(tmp_path):
+    """A volume with 17 digits comes back as the run used it (2026-12-23: the default reading moved its last digit)."""
+    import inspect
+
+    from live.proof import portfolio_proof
+    values = [346.9699999999999, 11446.643412209998, 10955187.250620915, 1652646.7367015798, 0.1 + 0.2]
+    pd.DataFrame({"timestamp": pd.date_range("2026-01-01", periods=5, freq="h"), "volume": values}).to_csv(tmp_path / "c.csv", index=False)
+    assert list(pd.read_csv(tmp_path / "c.csv", float_precision="round_trip").volume) == values
+    reads = [x for x in inspect.getsource(portfolio_proof.p1_replay).split("\n") if "read_csv" in x and "candles" in x]
+    reads += [x for x in inspect.getsource(portfolio_proof._register_other_coins).split("\n") if "read_csv" in x]
+    assert reads and all("round_trip" in x for x in reads)
