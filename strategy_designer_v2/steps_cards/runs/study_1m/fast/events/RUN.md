@@ -42,3 +42,8 @@ The scheduled dates (11 to 20) are measured on the 25 research coins together, e
 **20 variants: bar t 2.9.** Everything else in the tables (other lengths, the opposite way, the other entry) is shown to understand. If one of those cells is taken up, all the cells count: about 20 kinds x 4 lengths x 2 entries x 2 ways = 320, bar t 3.9.
 
 **Known in advance to be weak:** a market that rose most of 2020 and 2021 pays every long (hence the measure less BTC and the random dates); shorting these coins was often impossible to 2021; Kraken Futures lists some 300 coins today, not each of these.
+
+## Second rule, written after the first tables, before its own result (2026-12-24, about 00:50 Paris): could it be sold short?
+The first tables sell coins short at spot prices, as if anyone could. Most could not be sold short. So the short bets 2, 4, 6, 10 are made again **only on coins whose dollar perpetual was already
+trading on Binance at the time of entry (for one hour at least), at the perpetual's own prices, with the funding it paid** (Binance futures archive). Same entry, same length, same costs.
+This version is the one that counts for money; the spot version only says whether the effect exists. 4 more variants (24 in all, bar t 2.9 for up to 30). Under 20 cases: said, not judged.
