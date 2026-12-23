@@ -1,6 +1,6 @@
 # Direction 7, premium: the perpetual against spot, and funding (started 2026-12-23)
 **State:** one candidate reached the bar to 2021 and survived its author's attack; its single reading (2022 to 2026-08) waits for the study session's yes. Nothing after 2021 was fetched or read.
-**Variants: 69** (wave 1: 44; the look: 6; wave 2: 13; the attack's neighbours: 6). Bar at 31 to 100 variants: t 3.3. All days to 2021, after 9.5 bps a side and funding.
+**Variants: 87** (wave 1: 44; the look: 6; wave 2: 13; the attack's neighbours: 6; wave 3: 8; wave 4: 10). Bar at 31 to 100 variants: t 3.3. All days to 2021, after 9.5 bps a side and funding.
 
 ## What was found
 | Signal | Best way, length | t | One hour late | A dollar traded, before costs | Verdict |
@@ -32,5 +32,27 @@ Beside the bot: correlation 0.25, Sharpe 2.65 to 2.77 with a quarter of the risk
 
 **Against it:** buying only was chosen after a look at the same days; 2019's 0.16 is what passes point (c), and on the coins Binance also lists 2019 is -0.02; 2018 to 2021 alone t is 2.4; it is a bet on the whole market's way, not on a coin.
 
+## The gap as a condition for the bot's own bets (`wave3.py`, 8 variants): no gain
+Leaving out the bets on the crowd's side (gap, funding, Deribit's funding) or on the other side: the bot's Sharpe falls in all 6 (2.78 to 2.19 at worst): each keeps fewer good bets.
+No short while US buyers are on: 2.34 to 2.34. Longs x 1.5 as well: 2.31 to 2.38, t of the difference 0.55 (asked 3.3).
+The bot is replayed here on its positions at each day's end, 9.5 bps: correlation 0.91 with its committed days, Sharpe 2.31 against 2.95 (the hourly bets' moves within the day are missing).
+
+## What was left open (`wave4.py`, 10 variants): nothing passes
+| | t | A dollar traded, before costs |
+|---|---|---|
+| US buyers coin by coin, long where they pay up most, 24 h / 72 h | -0.4 / 0.96 | 8.8 / 16.3 bps |
+| Funding of 7 days between coins, kept a week | 0.18 | 15.5 |
+| The average coin's funding of the week, 72 h, WITH the crowd | 1.26 | 453 (few trades) |
+| The hour before and after the funding payment | -1.6 | 0.9 |
+
+US buyers coin by coin: Sharpe 1.4 to 1.7 BEFORE costs, in the expected way, without betting on the market (2019 to 2021). The effect seems to exist coin by coin; the cost takes it.
+Not checked: how much of it is Kraken's old last price catching up (the gap is measured on Kraken).
+
+## Shared (`share/`)
+`us_gap_1h.csv.gz`: the US gap, one z for the market, hourly to 2021 (unit, use and "why this can't leak" in `share/make_us_gap.py`). For direction 2 (learning).
+
 ## Not looked at
-The gap as a condition for the bot's own bets; funding held for weeks; the hours of the payment; forced closures entered by a limit order (direction 5).
+Forced closures entered by a limit order (direction 5); the US gap by hour of the day; the size of the next move given the gap (direction 8); Korea and lending at other lengths; the hourly bets of the bot under condition; BitMEX (refuses us).
+
+## Next
+The single reading of `us_buyers` (`final_us.py read`), only on the study session's yes. If it fails, the direction has no other candidate.

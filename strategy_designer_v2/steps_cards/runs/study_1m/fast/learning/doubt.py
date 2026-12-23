@@ -1,5 +1,5 @@
 """Trying to break the 4-hour trees (first table: Sharpe 3.8 after costs, t 7.4, against about 0 expected). Checks, not variants: nothing is chosen on them. Written before they are read.
-  VENV_PYTHON doubt.py          -> results/doubt.json
+  VENV_PYTHON doubt.py          -> tables/doubt.json
 What would make it false, and what would show it:
  1 the judge or my alignment is wrong      -> gain recomputed here from the closes only, in another way, must equal fast.py's
  2 it only holds coins that we know survived -> the longs earn, the shorts do not; it is no better than holding; it dies against the coins' mean
