@@ -90,3 +90,8 @@ KuCoin's notices, notices dated by their text's planned hour, coins that Gate.io
 ## Next
 1. Bet 20: the final candidate, if the study session says yes. Command to write: `judge_calendar.py` with `fast.panel("1h", final="events_friday")`.
 2. Bets 2, 6 and 10 need coins with a perpetual on the day, which hardly existed before 2022: rule 6 (choose on 2022 to 2024, one reading of 2025 on) if the study session agrees that the idea needs that data. Nothing after 2021 has been read.
+
+## Third rule, written before its result (committed with its code): our venue's notices
+Kraken's scheduled notices on our coins, dated by their `created_at` (`runs/night_20261218/data_mechanism/kraken_events.json`): 49 to 2021, of which 7 on a network's upgrade (under 20: shown, not judged).
+**Bet 21, one variant (26 in all, bar t 2.9):** maintenance of a coin's deposits and withdrawals: long the coin 24 h from one minute after the notice, because coins cannot be brought in to be sold. Prices of Binance spot, as above.
+Expected: little, since the coin can be sold everywhere else. The planned hour is not used: it is often a later revision.
