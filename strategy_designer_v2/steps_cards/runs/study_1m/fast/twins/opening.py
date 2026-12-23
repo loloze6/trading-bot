@@ -10,6 +10,9 @@ THE BAR: t 3.3 after costs, one bar late (15 minutes) above 0, 3 years of 4 abov
 "One bar late" is here 15 minutes, not the hour of the earlier scripts: the study session must say whether it accepts it. An hour late there is nothing left, by construction.
 Beside, not variants: double cost; usual gaps 2 and 4; holding 30 and 90 minutes; longs and shorts; without its 5 best coins and 10 best days; the bot's 25 coin by coin.
 EXPECTED: h passes; j about the same; k weaker, perhaps nothing (over 24 hours the same bet lost there).
+WHAT IT IS (`what`; written after h to k were read, before these; 3 x h and k = 6 more variants, 99 in all; NONE MAY REPLACE THE RULE): the coin's own 24-hour move without any
+twin; five coins at random as twins; the last hour's gap instead of 24 hours. If the first two do as well, "twins" is only a name for "a coin's own large move".
+A departure from the rule, found on reading the code: on the 1st of a month a case already open is counted as new. Measured by leaving out that day.
 Why this can't leak: lists, twins and price steps from before the month; the gap from closes to the hour; the position earns from the next quarter of an hour."""
 from break_it import *
 import io, zipfile
@@ -22,13 +25,15 @@ def setup():
         if top: rest = [c for c in fine if c not in top[T][0]]; G["j"].update(twin_lists(D[rest], Vd[rest], [T]) if len(rest) >= 6 else {})
         own = [c for c in C if c in fast.COINS]; G["k"].update(twin_lists(D[own], Vd[own], [T]))
     return C, G
-def openings(C, ls, Z=3., hold=4, hedge=None):
+def openings(C, ls, Z=3., hold=4, hedge=None, L=24, raw=False, rand=False, first_day=True):
     """Positions on 15-minute bars. A bar is stamped at its start: the close of hour h is the close of the bar h:45, where the position is decided."""
-    p = positions(C, ls, Z=Z, hedge=None).to_numpy(); prev = np.vstack([np.zeros(p.shape[1]), p[:-1]]); new = np.where((p != prev) & (p != 0), p, 0.); q = pd.DataFrame(new, C.index, C.columns)
+    if rand: rng = np.random.default_rng(9); ls = {T: (c, np.array([rng.choice([k for k in range(len(c)) if k != i], 5, replace=False) for i in range(len(c))])) for T, (c, _) in ls.items()}
+    p = positions(C, ls, Z=Z, L=L, raw=raw, hedge=None).to_numpy(); prev = np.vstack([np.zeros(p.shape[1]), p[:-1]]); new = np.where((p != prev) & (p != 0), p, 0.); q = pd.DataFrame(new, C.index, C.columns)
+    if not first_day: q[q.index.day == 1] = 0.
     if hedge:
         for T, T1 in zip(list(ls), list(ls)[1:] + [C.index[-1] + pd.Timedelta("1h")]):
             c, tw = ls[T]; M = np.eye(len(c)); M[np.arange(len(c))[:, None], tw] -= .2; m = (q.index >= T) & (q.index < T1); q.loc[m, c] = q.loc[m, c].to_numpy() @ M
-    q.index = q.index + pd.Timedelta("45min"); f = pd.date_range(C.index[0], C.index[-1] + pd.Timedelta("45min"), freq="15min"); return q.reindex(f).fillna(0).rolling(hold, min_periods=1).sum()
+    q = q.loc[:, (q != 0).any()]; q.index = q.index + pd.Timedelta("45min"); f = pd.date_range(C.index[0], C.index[-1] + pd.Timedelta("45min"), freq="15min"); return q.reindex(f).fillna(0).rolling(hold, min_periods=1).sum()
 def fetch():
     C, G = setup(); hu, U, out = CACHE / "quarter.pkl", pd.read_pickle(CACHE / "hourly_USDT.pkl")["close"], {}; need = {("BTC", "USDT", str(d)[:7]) for d in pd.date_range("2017-08", "2021-12-31", freq="MS")}
     for ls in G.values():
@@ -65,4 +70,5 @@ if __name__ == "__main__":
     else:
         from concurrent.futures import ProcessPoolExecutor
         J = [("h) 50 most traded, alone", "h", {}), ("i) with twins", "h", {"hedge": 1}), ("j) ranks 51 to 100", "j", {}), ("k) the bot's 25", "k", {})] + [(f"near {g}: {k} {v}", g, {k: v}) for g in "hk" for k, v in (("Z", 2.), ("Z", 4.), ("hold", 2), ("hold", 6))]
-        with ProcessPoolExecutor(3) as ex: (HERE / "opening.json").write_text(json.dumps(list(ex.map(go1, J)), indent=1) + "\n")
+        if sys.argv[1] == "what": J = [(f"{g}: {n}", g, k) for g in "hk" for n, k in (("own move, no twin", {"raw": True}), ("twins at random", {"rand": True}), ("last hour's gap", {"L": 1}), ("without the 1st of the month", {"first_day": False}))]
+        with ProcessPoolExecutor(2) as ex: (HERE / f"opening{'_what' if sys.argv[1] == 'what' else ''}.json").write_text(json.dumps(list(ex.map(go1, J)), indent=1) + "\n")
