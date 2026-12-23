@@ -1,4 +1,4 @@
-# Second wave: five directions for faster bets (2026-12-23; the fourth and fifth added the same evening)
+# Second wave: the directions for faster bets (2026-12-23, added to the same night)
 
 Asked by the operator (2026-12-23, 23:30 Paris): "because it is the strategy found so far. What i am convinced: pattern and prices follows a fractal approach. If we increase the trading frequency we could increase our profit gain possibility. [...] There are several strategies theories that we have not exploited at all: machine learning, sentiment and crowd emotions/cognitive shortcuts. So no dead end here only a step back and a larger vision."
 Each direction is worked by its own session, conducted by the study session (`../../STUDY_1M_RUN.md`), which checks and merges.
@@ -11,16 +11,17 @@ Known at the start (finding 27; the design session's table):
 - A coin's last hour partly reverses: 10 bps a dollar traded, against 9.5 paid, 4.6 one hour late (to 2021).
 - Our hourly strategies earn 15.6 bps a dollar traded; the daily ones 37.8.
 
-## Rules, the same for the five
+## Rules, the same for all
 1. **Judge everything with `fast.py`** (read its header first; `test` proves it). Coins, costs (9.5 bps each way), funding, one-bar delay and the measures asked are in it.
 2. **Years to 2021-12-31 choose.** Never load, print or plot a price, return or signal's result after it. `panel()` stops there.
 3. **Write the rules and the bar before each result**, in the script's header, committed before the run. **Count every variant** (a parameter, a threshold, a coin list, a way: each is one).
 4. **The bar to 2021**, after costs, all of these: (a) t at least 2.5 for up to 7 variants tried in the direction, 2.9 for up to 30, 3.3 for up to 100, 3.6 for up to 300, 3.9 for up to 1,000; (b) one bar late it still earns after costs; (c) Sharpe above 0 in at least 3 of the 4 years 2018 to 2021. The bar is never lowered after a result.
 5. **2022-01-01 to 2026-08-31 is read once, for ONE final candidate of the direction, only after it passes the bar, and only after the study session answers yes** (send it the candidate, its figures, its variants count, the exact command). Then `panel(bar, final=NAME)`. It holds if Sharpe after costs is at least 0.5 and it still earns one bar late. Days after 2026-08-31 are never read.
-6. **Data that starts after 2021** (forced closures 2022-03, open positions 2023-03): not read before the operator agrees a split. Proposed: to 2024-12-31 choose, 2025-01-01 to 2026-08-31 once.
+6. **Data that starts after 2021** (forced closures 2022-03, open positions 2023-03, and the like). Decided by the design session, 2026-12-23, on the operator's autonomy: days to 2024-12-31 choose (`panel(bar, late=True)`), 2025-01-01 to 2026-08-31 is read once, for the final candidate, after the study session's yes (`panel(bar, late=True, final=NAME)`). Only for ideas that NEED this data: an idea that can be measured to 2021 is judged there. Bar (c) becomes: Sharpe above 0 in at least 2 of the years 2022, 2023, 2024 that have data. Everything else is the same.
 7. **No lookahead**: a short "why this can't leak" note in each script; an outside feed is read at the time it was published, plus the time to fetch it (its card in `common/data/`).
 8. **Prices of 2016 to 2021 are Kraken spot's: thin.** Before believing a gain at 1 hour or less, check it on Binance's own spot candles (public archive data.binance.vision, from 2017-08; `../fetch_binance_daily.py` shows how); a gain on Kraken spot alone is the bounce of thin trades. `panel_from(close, bar)` judges other closes.
-9. A dead end is a step back, never a conclusion: say what was looked at, what was not, what comes next.
+9. A dead end is a step back, never a conclusion: name which aspect was measured and which was not (the data, the horizon, the kind of move, the entry, the exit, how signals are combined, the coins, the cost), and open the next one. The budget is free: more ideas tested properly, never a softer bar.
+10. **Nothing is "found" before the checker** (a session that did not produce it) has rebuilt it from raw prices with its own code. Publish what it needs: the exact rule, the command, the daily series.
 
 ## Boundaries (the operator's, through the design session)
 - Work only on your branch, named in your launch message. Commit and push often: containers restart. Nothing goes into the working branch or master. No pull request.
@@ -81,6 +82,9 @@ The operator: "It is going also on pattern recognition, popular trading myths et
 | Past highs as an anchor, panic, herding, lottery coins, attention, nights and weekends as moments of thin crowds | 3 crowd | 4 leaves them out |
 | Entries and exits as limit orders, one-minute candles, fills | 5 limits | the others show "at the maker cost, only if filled" (`fast.py` prints it) and tell the study session which ideas fail on the fee alone |
 | Any signal that shows something to 2021 | the one that found it | 2 learning may add it, counted as a variant |
+| Listings, delistings, scheduled announcements, unlocks | 6 events | - |
+| Gaps between the perpetual's price and spot, funding as a signal | 7 premium | 3 leaves funding out |
+| Earning from the size of a move, whatever its way | 8 size | 1 forecasts which moves will be large, 8 trades them |
 
 **Results at the maker cost** (all directions): `fast.py` prints them, marked ONLY IF FILLED. They pass no bar: an idea that needs them goes to direction 5.
 
@@ -104,3 +108,25 @@ Question: **does a strategy whose entry is an order waiting for the price to com
 - The other directions' ideas that fail on the fee alone come to you through the study session.
 - At the end, in words only: what the bot would need to run it (today it sends one market order an hour per coin). No build.
 - A rule's bar, years and count are the same as for the others: the result judged is the daily return on all the money, filled orders only; write its daily series so the study session can put it beside the bot.
+
+## Direction 6: `events`, dated events
+Question: **does the price move in a predictable way around events known in advance or published at a known second?**
+- Listings and delistings on large exchanges, large scheduled announcements (US inflation, central bank), scheduled supply releases, network upgrades, maintenance: the cards `listings_and_delistings`, `macro_announcement_dates`, `us_inflation_as_published`, `scheduled_supply_release`, `network_upgrades`, `venue_maintenance`, `dates_fixed_by_rule` of `common/data/`.
+- For each kind: the time it was PUBLISHED, how many cases to 2021, the move before, at once, and in the 1, 4, 24, 72 hours after; what is left for a bot that acts one minute, then one hour, after publication. Few cases: say so, do not judge.
+- "Buy the rumour, sell the news" is direction 4's; share your dates with it.
+
+## Direction 7: `premium`, the perpetual against spot
+Question: **does the gap between a perpetual's price and spot, or its funding, say where the price goes in the next hours, or pay by itself?**
+- A gap says who is in a hurry, buyers or sellers, with borrowed money. Prediction written before: an extreme gap closes, and the crowd's side loses (its opposite is a variant too).
+- Data to 2021: Binance's perpetual and spot candles and its premium index (public archive, from 2019-09 / 2020), Bitfinex or BitMEX if reachable; the cards `perpetual_premium`, `funding`, `us_buyers_premium`, `korean_buyers_premium`, `price_of_leverage`. The bot trades Kraken Futures: a Binance gap is a signal, not a price it can have.
+- Three uses: the gap as a signal of direction; as a condition for the bot's own bets; between coins (long the cheap, short the dear).
+
+## Direction 8: `size`, the size of a move, whatever its way
+Question: **size is easier to forecast than direction: can it be turned into money without knowing the way?**
+- The bot trades futures only, no options. So: two stop orders around the price before an expected large move, the one hit is the entry; following the break only when a large move is expected; holding a bet longer or shorter with the size expected; and the reverse: fading moves when a small one is expected.
+- An entry on a break pays the market cost and slips: 9.5 bps, and the fill at the worse of the level and the next minute's price. One-minute candles (Binance, public archive).
+- Known: sizing the whole bot by its recent swing gained nothing (finding 6).
+- Take direction 1's forecast when it is shared; until then the coin's swing of the last day and the hour of the day.
+
+## The checker
+A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.

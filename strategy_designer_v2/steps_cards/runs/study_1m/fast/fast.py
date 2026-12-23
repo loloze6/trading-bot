@@ -5,6 +5,8 @@ What it does
   open, high, low, close, volume. Bars of 2h and 8h are built from the hours. **It stops at 2021-12-31.** Other frames of closes can be judged too: panel_from(close).
 - panel(bar, final="name"): 2022-01-01 to 2026-08-31, for the one final candidate of a direction: it writes final_reads/<name>.json and refuses a second time. Earlier
   bars are given for the warm-up of a signal; judge() counts only the days from 2022.
+- panel(bar, late=True): ONLY for ideas that need data starting after 2021 (forced closures, open positions): judged on 2022-01-01 to 2024-12-31;
+  with final="name" too: 2025-01-01 to 2026-08-31, once. An idea that can be measured to 2021 never uses it.
 - judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
   A coin with no bar keeps its position. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
   there is mostly the bounce of the last trade between buyers' and sellers' price, not a bet.
@@ -20,13 +22,13 @@ os.environ["PRICE_SERIES"] = "joined"
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
 import cross_section as cs
-COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01-01", "2026-08-31"; COST, MAKER = 9.5e-4, 2e-4; H = {"15min": .25, "1h": 1, "2h": 2, "4h": 4, "8h": 8, "1d": 24}
+COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01-01", "2026-08-31"; LATE, LATE_FIRST = "2024-12-31", "2025-01-01"; COST, MAKER = 9.5e-4, 2e-4; H = {"15min": .25, "1h": 1, "2h": 2, "4h": 4, "8h": 8, "1d": 24}
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
-def panel(bar, final=None, coins=None):
-    z = CHOOSE
+def panel(bar, final=None, coins=None, late=False):
+    z, a = (LATE, FIRST) if late else (CHOOSE, None)
     if final:
         f = HERE / "final_reads" / f"{final}.json"; f.parent.mkdir(exist_ok=True); assert not f.exists(), f"{final}: 2022 on was already read ({f})"
-        f.write_text(json.dumps({"name": final, "bar": bar, "read_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n"); z = END
+        f.write_text(json.dumps({"name": final, "bar": bar, "read_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n"); z, a = END, (LATE_FIRST if late else FIRST)
     out = {k: {} for k in AGG}
     for c in coins or COINS:
         src = bar if bar in ("1h", "4h", "1d") else "1h"; f = cs.LOCAL / f"joined/kraken_{c}USD_{src}.csv"
@@ -35,8 +37,8 @@ def panel(bar, final=None, coins=None):
         if src != bar: d = d.resample(bar).agg(AGG).dropna(subset=["close"])
         d = d[d.index[0] + pd.Timedelta("90D"):z + " 23:59"]
         for k in AGG: out[k][c] = d[k]
-    p = {k: pd.DataFrame(v).asfreq(bar) for k, v in out.items()}; p = {k: v["2016":] for k, v in p.items()}; p["bar"], p["from"] = bar, FIRST if final else None; return p
-def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfreq(bar), "bar": bar, "from": None}
+    p = {k: pd.DataFrame(v).asfreq(bar) for k, v in out.items()}; p = {k: v["2016":] for k, v in p.items()}; p["bar"], p["from"], p["read"] = bar, a, (f"{a[:4]} on, once" if final else "2022 to 2024 (late data)" if late else "to 2021"); return p
+def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfreq(bar), "bar": bar, "from": None, "read": "to 2021"}
 sh = lambda d: round(float(d.mean() / d.std() * 365 ** .5), 2) if d.std() > 0 else None
 def run(pos, px, delay=0, cost=COST):
     C = px["close"]; pos = pos.reindex(index=C.index, columns=C.columns); seen = C.notna(); live = C.ffill().notna() & (C[::-1].ffill()[::-1].notna()); r = C.ffill().pct_change(fill_method=None).where(live).fillna(0)
@@ -46,7 +48,7 @@ def run(pos, px, delay=0, cost=COST):
     if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
     return h, r, g, c, f, t, n
 def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
-    out = {"name": name, "bar": px["bar"], "read": "2022 on, once" if px["from"] else "to 2021"}
+    out = {"name": name, "bar": px["bar"], "read": px["read"]}
     for k in delays:
         h, r, g, c, f, t, n = run(pos, px, k); day = lambda x: x.sum(axis=1).div(n).fillna(0).resample("D").sum(); d = day(g) - day(c) - day(f); on = h.abs().sum(axis=1).resample("D").sum() > 0
         if not on.any(): out["no trade"] = True; break
@@ -65,7 +67,7 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
             if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
         out["as decided" if k == 0 else f"{k} bar late"] = o
     if verbose: print(json.dumps(out, indent=1))
-    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if px['from'] else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
+    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px['read'] else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "bot":     # made once by the study: STUDY_CACHE=DIR python fast.py bot
