@@ -1,5 +1,7 @@
 # Direction 6: dated events (started 2026-12-23 23:59 Paris)
 
+**State: nothing found. 32 variants; one passed its bar (long from Friday 08:00 to Saturday 08:00 UTC) and was refused as a candidate by the study session. See "State and count" at the end.**
+
 Question: does the price move in a predictable way around events known in advance, or published at a known second, and does it pay after costs?
 
 ## Rules, written before any price was read (2026-12-24, committed 00:05 Paris)
@@ -87,9 +89,6 @@ stopped midway left a broken file; files are now written whole or not at all. Th
 **Not looked at:** scheduled supply releases (no clean free history, its card), venue maintenance and our venue's network notices, the surprise in a published figure (only the price's own first hour), Binance notices of the "news" kind other than support,
 KuCoin's notices, notices dated by their text's planned hour, coins that Gate.io did not have. Upbit's list holds only coins it still trades; its notices refuse this host (403) and were left alone.
 
-## Next
-1. Bet 20: the final candidate, if the study session says yes. Command to write: `judge_calendar.py` with `fast.panel("1h", final="events_friday")`.
-2. Bets 2, 6 and 10 need coins with a perpetual on the day, which hardly existed before 2022: rule 6 (choose on 2022 to 2024, one reading of 2025 on) if the study session agrees that the idea needs that data. Nothing after 2021 has been read.
 
 ## Third rule, written before its result (committed with its code): our venue's notices
 Kraken's scheduled notices on our coins, dated by their `created_at` (`runs/night_20261218/data_mechanism/kraken_events.json`): 49 to 2021, of which 7 on a network's upgrade (under 20: shown, not judged).
@@ -129,3 +128,41 @@ The reason of A (holders told that a coin leaves must sell) has two other kinds 
 - **E. Binance announces the end of a coin's dollar perpetual**: short 24 h.
 - **F. A, D and E together**, a coin named again within 3 days counted once: **the main one**, since it asks the reason itself with the most cases.
 Variants of this rule: 6 (A to F), bar t 2.5 (up to 7). Counted for the whole direction: 26 + 6 = 32.
+
+## Results of the fifth rule (2022 to 2024; `late.py`, `late_speed.py`): nothing passes; 2025 on not read
+Gains after 20 bps a side and funding; t by day of notice.
+| Bet | Cases (days) | Price | Funding | After costs | t | Won, of 100 | An hour late | Worst case | Kraken had the coin then | Answer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A. delisting notice | 13 (8) | +882 | -152 | +690 | 1.13 | 62 | +238 | LOOM -19.5 % | 9 | too few |
+| B. new on Binance | 6 (6) | +1,510 | +39 | +1,509 | 0.94 | 67 | +190 (8 cases) | WIF -53 % | 3 | too few |
+| C. new on Upbit | 24 (24) | +399 | -95 | +264 | 1.42 | 62 | +316 | ID -19 % | 15 | **fails** |
+| D. warning tag | 16 (6) | +236 | -5 | +191 | 1.30 | 44 | +194 | BLZ -10 % | 10 | too few |
+| E. perpetual removed | 34 (17) | -357 | -51 | -449 | -1.34 | 50 | -221 | SRM -71 % | 9 | **fails** |
+| **F. A, D, E together (the main one)** | 63 (31) | +49 | -60 | **-51** | -0.36 | 51 | -18 | SRM -71 % | - | **fails** |
+
+At 40 bps a side each is 40 bps lower. C holds one case of USDC, a dollar coin the rule let in; without it +277, t 1.43. A coin with a tenth of the account in it cost at worst 7.1 % of the account (SRM). 5 perpetuals of E closed during the bet and are kept, at their last hour.
+- **The delisting fall is now gone before we can act.** With a perpetual (2022 to 2024), the middle case has lost 15 % one minute after the notice, 22 % after 24 h. Without one (to 2021) it took an hour to lose 25 %.
+- **It can kill:** UNFI, sold on 2024-10-23, traded at 3.9 times the entry price 15 hours later on real volume, then closed the bet at -6.5 %. A stop or a margin call there turns a small loss into a very large one; none is simulated.
+- **A perpetual's own end is no reason to sell:** the short loses, and SRM and ANC jumped by 50 to 60 % while closing.
+- Kraken Futures had 9 of A's 13 coins then; today it lists 1 of the 13. "No" can also be "removed since and no longer known".
+- C is the only one whose sign holds everywhere (spot to 2021, perpetuals 2022 to 2024, an hour late, on Kraken's coins +405, t 2.08 with 15 cases), but it is under its bar, and Upbit's list holds only coins it still trades.
+
+**How fast would the bot see a notice?** By asking Binance's public list (`watch_notices.py`, every 15 seconds; running, no new notice yet). Upbit's notices refuse this host (403); its openings can be read from its public list of markets.
+Even at 15 seconds the first-minute fall of A is mostly taken by others.
+
+**Do scheduled events bring LARGE moves, whichever way?** (`share/scheduled_size.json`, to 2021; rank of the move among comparable days, 50 = nothing special.) Hardly: central bank 57 in the first hour (t 1.5), inflation 50, jobs 49; monthly expiry 62 over 4 hours
+(t 3.0, the best of 15 figures, and compared with days that include weekends). My first version compared with the average move and was wrong: lopsided moves put any normal day below the average. Crossing 9 (dated event x size) starts weak.
+
+## State and count
+**32 variants** (26 to 2021, 6 on 2022 to 2024). One bet passed its bar (Friday) and was refused as a candidate; no other passes. The direction's reading of 2022 on, and of 2025 on for the late bets, is unused.
+| Aspect | Measured | Not measured |
+|---|---|---|
+| Kind of event | listings, delistings, futures, margin, tags, upgrades, venue notices, central bank, inflation, jobs, expiries | supply releases (no clean free history); the surprise in a figure against what was expected; other exchanges' notices (KuCoin's can be read); court and regulator dates |
+| Time of entry | 1, 5, 15 minutes, 1 hour | seconds (others are there first); before a notice (nothing public says it) |
+| Way | the one written, the opposite seen in the tables | - |
+| Tool | long and short, market orders | a limit order far below or above, waiting for a squeeze like UNFI's (direction 5) |
+
+## Next
+1. The poll of the notices page runs until about 20:00 Paris on 2026-12-24: the delay it measures goes here.
+2. Upbit openings (C): the one sign that repeats. More cases could come only from other exchanges' openings (KuCoin, Bithumb); each is a new variant, so the bar goes to 3.3.
+3. `share/`: every event with its publication time (signals/, common format), the calendar, the size ranks.
