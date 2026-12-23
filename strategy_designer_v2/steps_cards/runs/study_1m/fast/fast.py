@@ -83,12 +83,12 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
         if k == 0:
             w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
             bot = pd.read_csv(HERE / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()
-            if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
+            if len(z) > 200: v = z.rolling(90, min_periods=60).std(); v["x"] = np.maximum(v.x, z.x.expanding(60).std()); u = (z / v.shift(1).replace(0, np.nan)).dropna()     # a rule that slept for weeks is not made huge when it wakes: its swing is at least its whole past's; o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
             o["distance to 2 % a day"] = {"alone": distance(d)}
             if len(z) > 200: o["distance to 2 % a day"] |= {"the bot, same days": distance(u.bot / 100), "the bot with a quarter of the risk in it": distance((.75 * u.bot + .25 * u.x) / 100)}
         out["as decided" if k == 0 else f"{k} bar late"] = o
     if verbose: print(json.dumps(out, indent=1))
-    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
+    if save: p = HERE / "judged"; p.mkdir(exist_ok=True)     # not "results": git ignores every folder of that name; (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "bot":     # made once by the study: STUDY_CACHE=DIR python fast.py bot
