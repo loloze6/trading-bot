@@ -28,7 +28,7 @@ def habit(px, big, ahead, usual):
         for a, (t, way) in enumerate(zip(i, w)):
             old = y[:a][i[:a] + ahead <= t]; old = old[np.isfinite(old)]
             if len(old) >= 5: sc = old.mean(); p[t] = way * np.sign(sc); rows.append((c, C.index[t], sc, y[a]))
-        pos[c] = pd.Series(p, C.index).ffill(limit=ahead - 1).fillna(0)
+        q = pd.Series(p, C.index); pos[c] = (q.ffill(limit=ahead - 1) if ahead > 1 else q).fillna(0)
     return pos, pd.DataFrame(rows, columns=["coin", "t", "score", "next"]).dropna(), z, nx
 def show(name, pos, px):
     j = fast.judge(pos, px, name, save=False, verbose=False); print(K.line(name, j), "| random", M.turned(pos, px)); f = K.HERE / "more.json"; o = json.loads(f.read_text()) if f.exists() else {}; o[name] = j; f.write_text(json.dumps(o, indent=1) + "\n")
