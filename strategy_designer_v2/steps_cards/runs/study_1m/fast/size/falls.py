@@ -26,7 +26,7 @@ def four(p1): p = {k: p1[k].resample("4h").agg(f) for k, f in fast.AGG.items() i
 def short(r):
     o, l = r["as decided"], r["1 bar late"]; b = o["beside the bot"]; return {"bps a dollar": o["earned per dollar traded, bps (cost 9.5)"], "sharpe before costs": o["sharpe before costs"], "sharpe": o["sharpe"], "t": o["t"], "one bar late": l["sharpe"], "double cost": o["at double cost, sharpe"], "years": list(o["sharpe by year"].values()), "a day %": o["a day, % of the account"], "worst fall %": o["worst fall %"], "at work %": o["money at work %"], "bot": [b["correlation, 7 days"], b["bot"], b["with a quarter of the risk in it"]] if b else None}
 if __name__ == "__main__":
-    if sys.argv[1:] == ["final"]: p1 = fast.panel("1h", final="size_falls_in_agitation"); fast.HERE = HERE; r = fast.judge(signal(p1["close"]), four(p1), "size_falls_in_agitation"); sys.exit()
+    if sys.argv[1:] == ["final"]: p1 = fast.panel("1h", final="size_falls_in_agitation"); r = fast.judge(signal(p1["close"]), four(p1), "size_falls_in_agitation"); sys.exit()
     R = {}; rng = np.random.default_rng(0)
     for v, p1 in (("Kraken", fast.panel("1h")), ("Binance", candles.panel("1h"))):
         C, p4 = p1["close"], four(p1); x = signal(C); j = fast.judge(x, p4, "falls", save=False, verbose=False); R[v] = short(j); print(v, json.dumps(j["as decided"]) if v == "Kraken" else R[v], flush=True)
