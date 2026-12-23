@@ -5,9 +5,9 @@
 | Round | Variants | Rules (written before) | Results |
 |---|---|---|---|
 | 1. 34 beliefs, 78 with their scales, both ways | 156 | `beliefs.py` | the whole table: `TABLE.md` |
-| 1. Shapes found by the machine | 9 | `shapes.py` | `results/shapes.json` |
-| Checks of the 2 that passed | 0 (no choice made) | `checks.py` | `results/checks.json` |
-| 2. Shapes, only the trades worth their cost | 4 | `shapes2.py` | `results/shapes2.json` |
+| 1. Shapes found by the machine | 9 | `shapes.py` | `tables/shapes.json` |
+| Checks of the 2 that passed | 0 (no choice made) | `checks.py` | `tables/checks.json` |
+| 2. Shapes, only the trades worth their cost | 4 | `shapes2.py` | `tables/shapes2.json` |
 | 3. Shapes, the past of about 300 coins | 1 | `shapes3.py` | running |
 
 Bar: t 3.6 (up to 300 variants). Tests on made-up prices: cutting later bars changes no earlier signal; random prices give the machine nothing, a planted pattern is found.

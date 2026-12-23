@@ -49,4 +49,4 @@ if __name__ == "__main__":
         import at_the_time as A; px = A.merged("1h"); M = A.members(px, "1h"); assert not {"ICP", "CVX", "QNT", "MANA"} & set(px["close"]) and px["close"].index[-1] <= pd.Timestamp("2021-12-31 23:00"); O = {}
         for n in ("all", "ours"):
             E, U, i = expected(px, M, n == "ours"); p = S.position("pay1", E, U, px).where(M, 0).where(px["close"].notna()); O[n] = {**i, **A.judge(p, px["close"], M, "1h", set(px["ours"]))}; print(n, O[n], flush=True)
-        (HERE / "results/shapes3.json").write_text(json.dumps(O, indent=0, default=str) + "\n")
+        (HERE / "tables/shapes3.json").write_text(json.dumps(O, indent=0, default=str) + "\n")

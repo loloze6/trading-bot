@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import beliefs as B; from beliefs import fast
-OUT = HERE / "results"
+OUT = HERE / "tables"
 def cut(px, n): return {k: (v.iloc[:n] if isinstance(v, pd.DataFrame) else v) for k, v in px.items()}
 def made_up(bar, n=3000, coins=("BTC", "ETH", "LTC", "XRP", "BCH", "ADA", "ZEC"), seed=1):
     """prices drawn at random: the tests read no market result"""

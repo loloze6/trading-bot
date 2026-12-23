@@ -1,4 +1,4 @@
-"""The plain table for the operator, made from results/*.json (no new result): VENV_PYTHON patterns/plain_table.py -> FOR_THE_OPERATOR.md"""
+"""The plain table for the operator, made from tables/*.json (no new result): VENV_PYTHON patterns/plain_table.py -> FOR_THE_OPERATOR.md"""
 import json
 from pathlib import Path
 import beliefs as B, run_beliefs as R
@@ -12,7 +12,7 @@ T = [("Chart figures", [("double", "Double top: sell. Double bottom: buy", N), (
      ("Calendar and cycles", [("turn_month", "Buy the turn of the month", "passed, then failed its checks: not kept"), ("tuesday", "After a falling Monday, Tuesday rises", N), ("moon", "Full moon: sell. New moon: buy", N), ("months", "September falls, October rises", O), ("may", "Sell in May, come back in November", O),
       ("christmas", "Christmas rally", O), ("friday13", "Friday 13th brings bad luck", O), ("halving", "Buy after a halving, sell 18 months later", O), ("news", "Buy the rumour, sell the news (planned network changes)", N), ("alt_season", "Alt season: the small coins keep beating bitcoin", N), ("rotation", "Bitcoin rises first, the others follow", N)])]
 def line(k, words, answer):
-    r = [json.loads((HERE / f"results/{k}_{b}.json").read_text()) for b in B.SCALES[k]]; a = [o["believed"]["as decided"] for o in r]; j = lambda f: "<br>".join(f"{o['bar']}: {f(o, x)}" for o, x in zip(r, a)); pc = lambda v: f"{v / 100:+.2f}"
+    r = [json.loads((HERE / f"tables/{k}_{b}.json").read_text()) for b in B.SCALES[k]]; a = [o["believed"]["as decided"] for o in r]; j = lambda f: "<br>".join(f"{o['bar']}: {f(o, x)}" for o, x in zip(r, a)); pc = lambda v: f"{v / 100:+.2f}"
     A = [R.answer(o) for o in r]; assert (answer == O) == all(x.startswith("too few") for x in A) and (("cost eats" in answer) == any("fee eats" in x for x in A)) and (("passed" in answer) == ("works" in A)), (k, A)
     return f"| {words} | **{answer}** | {j(lambda o, x: o['moments'])} | {j(lambda o, x: x['right, of 100'])} | {j(lambda o, x: pc(x['gain a trade before costs, bps of its size']) + ' → ' + pc(x['after costs']))} | {j(lambda o, x: x['t'])} | {j(lambda o, x: o['opposite']['as decided']['t'])} |"
 if __name__ == "__main__":
