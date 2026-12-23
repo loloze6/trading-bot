@@ -1,6 +1,21 @@
 # Test 3 of v28 against v8 (2026-12-23)
 
-**Answer recorded: KEEP LIVE** (`orchestration/combine/portfolios/v28/path_to_live.json`): lead -0.7 % a year, luck 2.7 %, lead from 2022 +0.7 %. 24 live coins, joined prices, 2016-01-02 to 2026-08-31, 1,008 backtests, 0 missing.
+**Final answer: BETTER** (`orchestration/combine/portfolios/v28/path_to_live.json`, 24 live coins, joined prices, 2016-01-02 to 2026-08-31, 0 backtests missing, both versions at a 20 % worst fall as traded):
+| | v28 | v8 |
+|---|---|---|
+| A year, all years | +63.6 % | +48.7 % |
+| Sharpe | 2.62 | 2.14 |
+| 2022 / 2023 / 2024 | +32.9 / +49.2 / +99.6 % | +3.1 / +69.7 / +81.0 % |
+| 2025 / 2026 to August | +17.3 / -7.9 % | -1.8 / -1.1 % |
+
+Lead 9.5 % a year, luck 3.2 %; lead from 2022 7.1 %.
+
+**The costs, named by the live bot's trades** (`v28_choice/live_fills.csv`, 336 fills, 1,120 USD, 44 hours, 2026-12-09 to 23; `v28_choice/fills_cost.json`): paid 9.5 bps a trade, error 0.4; measured on the book 10.0; the engine 16.3, 16 errors away. The same set without each of the 3 largest hours.
+Read on orders of about 3 USD on average: a larger account pays more on the thin coins, not measured.
+**Before test 5:** the bot's file must carry the size of this test (max drawdown factor 0.99 on the live coins, measured costs); the bot's tool still measures it on the research coins (1.02, a 24 % worst fall on the live coins).
+
+## The first answer and why it was not final
+**First answer: KEEP LIVE** (git, `5a64a3af440`): lead -0.7 % a year, luck 2.7 %, lead from 2022 +0.7 %. 24 live coins, joined prices, 2016-01-02 to 2026-08-31, 1,008 backtests, 0 missing.
 
 **Corrected before any answer was read** (`c2b9964c9c8`): each version's size is measured on the 24 live coins' own backtests, as the rule says; the code read the file's factors (19 research coins, spot prices, a median for the 5 others).
 With the uncorrected size the answer would have been BETTER (lead +17.4 %), at unequal risk (worst falls as traded 24.2 % against 18.9 %).

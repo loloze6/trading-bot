@@ -103,7 +103,7 @@ Figures: `../runs/path_to_live_test/portfolio_candidate.py` (records of 2026-12-
 ## Stage 3. Choice
 **Before it answers:** 0 strategy-coin backtests missing for both versions; the size measured on the live coins too. A poor result on a coin removes
 nothing. Both versions as traded live: whole units, measured costs, the same coins and days, and the same risk: each one's size is the accepted fall ÷ (2 x its
-own worst fall). "Higher" is strict, on the unrounded figures.
+own worst fall), read on the same returns, with one cost set for the return and the fall: the one the live bot's trades name, `fills_cost.py`). "Higher" is strict, on the unrounded figures.
 | Metric | **BETTER** (both) | **KEEP LIVE** (one is enough) |
 |---|---|---|
 | **The lead**, all research years: the new version's yearly return minus the live version's | larger than **what luck explains** | equal or smaller |
