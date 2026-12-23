@@ -46,19 +46,19 @@ def signals(P):
     ok = P["c"].notna() & usual.notna() & (P["n"] > 0)
     return X, usual, ok, lc
 QS = [q for q in pd.date_range(TEST, "2021-10-01", freq="QS")]
-def _quarter(q, X, y, u, t, h, kw):
+def _quarter(q, X, y, u, t, h, kw, Z=None):
     tr = (t <= q - pd.Timedelta(hours=h)) & np.isfinite(y); te = (t >= q) & (t < q + pd.offsets.QuarterBegin(startingMonth=1))
     par = dict(objective="l2", learning_rate=0.03, num_leaves=15, min_data_in_leaf=1000, feature_fraction=0.5, bagging_fraction=0.7, bagging_freq=1, verbose=-1, num_threads=1, seed=1) | kw
     s = lgb.train(par, lgb.Dataset(X[tr], np.abs(y[tr]) / u[tr]), 200); sz = np.maximum(s.predict(X), 0.05) * u if False else None
     f = lambda m: np.maximum(s.predict(X[m]), 0.05) * u[m]
     w = lgb.train(par, lgb.Dataset(X[tr], np.clip(y[tr] / f(tr), -5, 5)), 200); S = f(te)
     return np.flatnonzero(te), S, w.predict(X[te])
-def teach(X, usual, ok, lc, h=4, y=None, **kw):
+def teach(X, usual, ok, lc, h=4, y=None, wait=0, **kw):
     """Two tables, size said and way said, from walk-forward pairs of models. y: other outcomes to teach on (shuffles)."""
     y = (lc.shift(-h) - lc) if y is None else y; m = ok.to_numpy(); it, ic = np.nonzero(m); t = IDX[it]
     A = np.column_stack([v.to_numpy()[m] for v in X.values()]).astype("float32"); Y = y.to_numpy()[m]; U = usual.to_numpy()[m]
     size = pd.DataFrame(np.nan, IDX, COINS); way = size.copy(); a, b = size.to_numpy().copy(), way.to_numpy().copy()
-    for k, S, W in Parallel(4, mmap_mode="r")(delayed(_quarter)(q, A, Y, U, t, h, kw) for q in QS): a[it[k], ic[k]] = S; b[it[k], ic[k]] = W
+    for k, S, W in Parallel(4, mmap_mode="r")(delayed(_quarter)(q, A, Y, U, t, h + wait, kw) for q in QS): a[it[k], ic[k]] = S; b[it[k], ic[k]] = W
     return pd.DataFrame(a, IDX, COINS), pd.DataFrame(b, IDX, COINS)
 def hold(e, enter=0.0019):
     """Position after each close: in past `enter`, out when the sign turns. A missing expected keeps the position."""
