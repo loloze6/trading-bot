@@ -9,7 +9,8 @@ What it does
   with final="name" too: 2025-01-01 to 2026-08-31, once. An idea that can be measured to 2021 never uses it.
 - judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
   A coin with no bar keeps its position (also when one bar late: it waits for a price). Not charged: the small trades that keep positions equal (always long: 4.8 % of the account a year at 1h,
-  2.1 at 4h, 0.9 at 1d; measured by the checker): name them for any idea that holds for days. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
+  2.1 at 4h, 0.9 at 1d; measured by the checker): name them for any idea that holds for days. In the same way a position kept at constant size buys all the way
+  down in a fall, for free: a rule that buys falls also shows its result with a quantity bought once. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
   there is mostly the bounce of the last trade between buyers' and sellers' price, not a bet.
 - "at the maker cost, ONLY IF FILLED": the same trades at 2 bps a side. Not a result: it supposes every resting order is filled at the close, which a market does not grant. It says
   which ideas fail on the fee alone, to hand to direction 5 (limit orders), which tests the fills.
@@ -45,7 +46,7 @@ def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfre
 sh = lambda d: round(float(d.mean() / d.std() * 365 ** .5), 2) if d.std() > 0 else None
 def run(pos, px, delay=0, cost=COST):
     C = px["close"]; pos = pos.reindex(index=C.index, columns=C.columns); seen = C.notna(); live = C.ffill().notna() & (C[::-1].ffill()[::-1].notna()); r = C.ffill().pct_change(fill_method=None).where(live).fillna(0)
-    w = pos.clip(-1, 1).fillna(0).shift(delay).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
+    w = pos.clip(-1, 1).fillna(0).where(seen).ffill().fillna(0).shift(delay).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
     F = cs.funding(pd.date_range(C.index[0].normalize(), C.index[-1].normalize()), list(C.columns)); F.index.name = None; F = F.reindex(C.index.normalize()).set_axis(C.index); F = F.fillna((h > 0) * .000237) * H[px["bar"]] / 24     # no rate on file: a long pays the usual one, a short receives nothing
     g, c, f = h * r, t * cost, h * F; a = px["from"]
     if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
@@ -99,5 +100,6 @@ if __name__ == "__main__":
         x = judge(up, px, "always right", save=False, verbose=False); assert x["as decided"]["captured %"] > 99.9 and x["as decided"]["right, of 100"] > 99, x; print("always right: captured", x["as decided"]["captured %"], "| one bar late", x["1 bar late"]["captured %"])
         k = pd.DataFrame({"BTC": 100.0, "ETH": 100.0}, index=pd.date_range("2020-01-01", periods=240, freq="h")); k.iloc[100:, 0] *= 1.01; q = k * 0; q.iloc[99, 0] = 1; q.iloc[50, 1] = 1; q.iloc[51, 1] = -1; F0 = cs.funding; cs.funding = lambda i, c: F0(i, c) * 0
         y = judge(q, panel_from(k, "1h"), "one trade", save=False, verbose=False, delays=(0,))["as decided"]; cs.funding = F0; w = y["longs, shorts: after costs, bps"]; assert abs(w[0] - (100 - 3 * 0 - 19 * 2) / 2) < .06 and abs(w[1] + 19) < .06, y; print("a +100 bps trade in and out counts 81, a flat one -19, a turn pays each side once: ok")
+        k.iloc[120, 0] = np.nan; q = (k * 0 + 1).where(k.notna()); tl = [run(q, panel_from(k, "1h"), i)[6 - 1].BTC.sum() for i in (0, 1)]; assert abs(tl[0] - tl[1]) < 1e-9, tl; print("a missing bar costs nothing, on time or late: ok")
         one = judge(C.notna() * 1.0, px, "hold", save=False, verbose=False)["as decided"]; h, r2, g, c, f, t, n = run(C.notna() * 1.0, px); print("holding: trades", one["trades a day"], "captured", one["captured %"], "| BTC gross equals its own moves", bool(abs(g.BTC.sum() - (r2.BTC * (h.BTC > 0)).sum()) < 1e-9))
         s = ((C / C.shift(1) - 1) / r.rolling(720, min_periods=600).std()).clip(-2, 2) / 2; judge((-s).rolling(4, min_periods=1).mean(), px, "last hour reverses, held 4 (finding 27: 10 bps a dollar traded, Sharpe 3.8 before costs, 0.2 after)", save=False)
