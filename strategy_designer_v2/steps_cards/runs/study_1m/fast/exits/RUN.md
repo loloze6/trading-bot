@@ -1,7 +1,7 @@
 # Direction 10, exits: win big and lose small (started 2026-12-24, 00:05 Paris)
 Question: the same entry can win or lose by its exit: which exits pay, measured for themselves? Everything stops at 2021-12-31; nothing from 2022 was read.
 
-## State (2026-12-24, 00:40 Paris)
+## State (2026-12-24, 00:30 Paris)
 **No candidate.** No exit improves the bot nor 720 other ideas, stops hurt them, and the Turtle rule does not reach its bar. Buying where stops sell passes the bar on our 25 coins but fails its check on 178 other coins.
 
 | Script | What | Result |
@@ -98,7 +98,7 @@ Every record that kept its positions (748 ideas; 1,458 older records kept none),
 |---|---|---|
 | Stops, trails, targets, time limits on our trades | yes | none helps; cutting hurts |
 | The same on ideas not chosen for their result | yes, 720 ideas | the same |
-| "Win big, lose small" with an entry made for it (Turtle) | yes, 4 scales | wins 2.5 to 3.6 x the losses, right 1 time in 3, t 2.6: likely real at 4 h and 1 day, already close to what we hold |
+| "Win big, lose small" with an entry made for it (Turtle) | yes, 4 scales | wins 2.5 to 3.6 x the losses, right 1 time in 3, t 2.6 at 4 h and 1 day: not proven, and it adds nothing beside the bot |
 | The other side of the stop | yes | pays on our coins, not sure on the others |
 | Money limited on a day when every coin falls | no | would answer 12 March 2020, seen already: weak evidence. Belongs with direction 3's panics |
 | Exits of fast ideas | no | none has passed yet |

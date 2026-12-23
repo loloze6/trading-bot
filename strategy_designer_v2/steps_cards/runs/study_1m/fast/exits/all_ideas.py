@@ -3,7 +3,7 @@
 THE TRADES: the 768 step 4 records that keep their positions (748 distinct ideas; one tried in several runs counts once, its last run by name), days to 2021-12-31, on their own research coins that
 Binance listed, repriced on minutes from 2017-08 (sim.py); equal money a coin, 9.5 bps each way, funding. NOT a complete list: 1,458 older records kept no positions.
 Two groups by step 5's verdict: `confirmed` (chosen knowing all years, so its own exits are favoured) and `not confirmed` (the group that answers). An idea needs 100 days with a position.
-RULES, written before any result of this file (2026-12-24, about 00:32 Paris; the commit says when):
+RULES, written before any result of this file (2026-12-24, 00:25 Paris: commit 726331dcca0):
 - In each group: of 100 ideas, how many have a better Sharpe with the exit; the middle change; and the pooled difference: each idea's daily return with the exit less the same as it is, each divided
   by its own swing, averaged over the ideas of a family (the number before the dash), then over the families.
 - An exit HELPS IDEAS IN GENERAL if, in `not confirmed`: t of the pooled difference at least 3.3, more than 60 ideas of 100 better, and the difference above 0 in 3 of the 4 years 2018 to 2021.
