@@ -2,7 +2,7 @@
   VENV_PYTHON buy_the_stops.py test | run      -> buy_the_stops.json, buy_the_stops_daily.csv.gz
 WHY: after_a_stop.py measured that a stop sells just before the price comes back: after a fall of 1 ATR below a random entry the next hour gives +74 bps, the next 4 hours +94; after 2 ATR +190 and
 +288 (days 2018-09 to 2021; a rise does not come back). Who pays: holders whose stops or borrowed positions are closed at any price, all at once.
-RULES, written before any result of this file (2026-12-24, 01:00 Paris):
+RULES, written before any result of this file (2026-12-24, 00:17 Paris: commit 6033c9f4b1f):
 - LEVEL: the highest price of the last 24 finished hours, less X ATR (average true range of the 20 days finished before). X = 1 or 2.
 - IN: `minutes`: the price touches the level; the order is seen at that minute's end and filled one full minute later (the open of the second minute after). `hours`: the first hourly close at or
   under the level, filled at that close by fast.py, the 24 hours counted to that close. A new entry needs the price to have come back above the level first. Longs only.

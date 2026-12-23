@@ -1,6 +1,6 @@
 """The Turtle rule as written (Dennis and Eckhardt, 1983; the long system, 55 bars), at 15 minutes, 1 hour, 4 hours and 1 day, 2017-08 to 2021-12, on Binance spot's minutes.
   VENV_PYTHON turtle.py test | run      -> turtle.json, turtle_daily.csv.gz
-RULES, written before any result (2026-12-24, 00:40 Paris):
+RULES, written before any result (2026-12-24, 00:13 Paris: commit c98252d3b96):
 - IN: a stop order at the highest high of the last 55 finished bars (long), at the lowest low (short); filled in the minute it is touched, at the worst of the level, that minute's open and
   the next minute's open. N = the average true range of the last 20 finished bars (Wilder's), fixed at the entry.
 - STOP: 2 N against the last fill. OUT: the lowest low of the last 20 finished bars for a long, the highest high for a short, same fills.

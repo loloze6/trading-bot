@@ -5,7 +5,7 @@
 THE TRADES: the 77 strategies the replay without hindsight held in its windows to 2021 (62 daily, 4 of 4 hours, 11 hourly), their recorded positions x the replay's weights, on the 20 coins
 Binance listed by then, repriced on Binance's minutes (sim.py). Today no strategy has a stop, a target or a trail: a trade ends when its signal does. THESE STRATEGIES WERE CONFIRMED ON ALL
 YEARS, 2022 ON INCLUDED, so their own level proves nothing here: only the difference an exit makes is read.
-RULES, written before any result (2026-12-24, 00:40 Paris). ATR = the coin's average daily range of 20 days, fixed at the entry.
+RULES, written before any result (2026-12-24, 00:13 Paris: commit c98252d3b96). ATR = the coin's average daily range of 20 days, fixed at the entry.
    1 stop 1 ATR      2 stop 2 ATR      3 trail 2 ATR     4 trail 3 ATR     5 stop moved to the entry once 1 ATR ahead     6 the same once 1 % ahead (topic 48 found +0.24 % a trade on
    daily bars, fills at the entry price assumed)       7 target 2 ATR      8 out after 24 h if losing      9 24 h more for every trade      10 winners run: a trade winning at its own exit
    stays with a trail of 2 ATR       11 lose small, win big: stop 1 ATR and winners run (1 and 10 together)

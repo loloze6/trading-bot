@@ -2,14 +2,14 @@
   VENV_PYTHON robust.py fetch       hourly candles of every USDT pair Binance spot listed to 2021-12, those removed since included, into ~/binance_1h_all/ (outside git); resumes
   VENV_PYTHON robust.py run         -> robust.json
 THE RULE CHECKED: an hourly close at or under (the highest price of the last 24 hours less 2 ATR of 20 days) buys at that close, sells 24 hours later; one entry until the price is back above.
-WRITTEN BEFORE ITS RESULTS (2026-12-24, 01:20 Paris). It stands if all four hold:
+WRITTEN BEFORE ITS RESULTS (2026-12-24, 00:19 Paris: commit aff9c22f01f). It stands if all four hold:
   A. OTHER COINS, DEAD ONES INCLUDED: our 25 coins are those still alive in 2026, and buying falls flatters survivors. The rule unchanged on the 50 most traded pairs of the day (last 30 days'
      value, listed 90 days at least; no currency, wrapped or leveraged token; WITHOUT our 25 coins, and without the 4 final coins, never read), 15 bps each way, funding, 1/50 of the money a coin;
      a pair whose bars stop is sold at its last close. Asked: t at least 2, and above 0 one hour late.
   B. NEIGHBOURS (BRIEFS rule 11): 1.33 and 2.67 ATR; held 16 and 32 h; the high of 16 and 32 h; ATR of 13 and 27 days. On Kraken (fast.py) and Binance. Asked: at least 12 of the 16 with t above 2, all above 0.
   C. NOT A FEW DAYS: without its 10 best days still above 0, on both venues; without March 2020 and May 2021, t above 2 on both.
   D. NOT JUST HOLDING COINS THAT ROSE: t above 2 once the days of holding are taken out (a straight line), on both.
-ADDED after A to D were read (A failed: t 1.26), before these results:
+ADDED after A to D were read (A failed: t 1.26), before these results (00:22 Paris: commit 491075155aa):
   E. A QUANTITY BOUGHT ONCE: fast.py keeps a position at constant size, so it buys all the way down and sells all the way up, for free. Here one quantity is bought and held to its exit, for both rules
      that passed on hours. Asked, the same bars as before: t 3.3 on Kraken for the rule itself.
   F. The other rule that passed on hours (2 ATR, held 4 h) through check A: asked t 2.5, not 2, because it is a second try at A.
