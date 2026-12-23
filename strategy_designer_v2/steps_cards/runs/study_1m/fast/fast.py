@@ -8,7 +8,9 @@ What it does
 - panel(bar, late=True): ONLY for ideas that need data starting after 2021 (forced closures, open positions): judged on 2022-01-01 to 2024-12-31;
   with final="name" too: 2025-01-01 to 2026-08-31, once. An idea that can be measured to 2021 never uses it.
 - judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
-  A coin with no bar keeps its position. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
+  A coin with no bar keeps its position (also when one bar late: it waits for a price). Not charged: the small trades that keep positions equal (always long: 4.8 % of the account a year at 1h,
+  2.1 at 4h, 0.9 at 1d; measured by the checker): name them for any idea that holds for days. In the same way a position kept at constant size buys all the way
+  down in a fall, for free: a rule that buys falls also shows its result with a quantity bought once. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
   there is mostly the bounce of the last trade between buyers' and sellers' price, not a bet.
 - "at the maker cost, ONLY IF FILLED": the same trades at 2 bps a side. Not a result: it supposes every resting order is filled at the close, which a market does not grant. It says
   which ideas fail on the fee alone, to hand to direction 5 (limit orders), which tests the fills.
@@ -27,6 +29,7 @@ COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
 def panel(bar, final=None, coins=None, late=False):
     z, a = (LATE, FIRST) if late else (CHOOSE, None)
+    assert bar in ("1h", "2h", "4h", "8h", "1d"), "no 15-minute prices here: scales/share/candles.py, or panel_from with true 15-minute closes"
     if final:
         f = HERE / "final_reads" / f"{final}.json"; f.parent.mkdir(exist_ok=True); assert not f.exists(), f"{final}: 2022 on was already read ({f})"
         f.write_text(json.dumps({"name": final, "bar": bar, "read_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n"); z, a = END, (LATE_FIRST if late else FIRST)
@@ -43,11 +46,25 @@ def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfre
 sh = lambda d: round(float(d.mean() / d.std() * 365 ** .5), 2) if d.std() > 0 else None
 def run(pos, px, delay=0, cost=COST):
     C = px["close"]; pos = pos.reindex(index=C.index, columns=C.columns); seen = C.notna(); live = C.ffill().notna() & (C[::-1].ffill()[::-1].notna()); r = C.ffill().pct_change(fill_method=None).where(live).fillna(0)
-    w = pos.clip(-1, 1).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1 + delay).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
-    F = cs.funding(pd.date_range(C.index[0].normalize(), C.index[-1].normalize()), list(C.columns)).fillna(.000237); F.index.name = None; F = F.reindex(C.index.normalize()).set_axis(C.index) * H[px["bar"]] / 24
+    w = pos.clip(-1, 1).fillna(0).where(seen).ffill().fillna(0).shift(delay).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
+    F = cs.funding(pd.date_range(C.index[0].normalize(), C.index[-1].normalize()), list(C.columns)); F.index.name = None; F = F.reindex(C.index.normalize()).set_axis(C.index); F = F.fillna((h > 0) * .000237) * H[px["bar"]] / 24     # no rate on file: a long pays the usual one, a short receives nothing
     g, c, f = h * r, t * cost, h * F; a = px["from"]
     if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
     return h, r, g, c, f, t, n
+def fall(d, m): e = np.cumsum(np.log(np.maximum(1 + d * m, 1e-6))); return float(1 - np.exp((e - np.maximum(np.maximum.accumulate(e), 0)).min()))
+def distance(d):
+    """How far from the operator's 2 % a day (a compass, no bar): the compounded gain a day at a 20 % worst fall, and at the size that grows most, with the fall that size had. The size is chosen knowing these days: flattering."""
+    a = d.dropna().to_numpy(float); grow = lambda m: float(np.log(np.maximum(1 + a * m, 1e-6)).mean()); lo, hi = 0.0, 1e4
+    if a.mean() <= 0: return {"no gain": True}
+    for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if fall(a, m) < .2 else (lo, m)
+    G = np.geomspace(1e-3, 1e4, 1500); k = G[int(np.argmax([grow(m) for m in G]))]; r = lambda m: round(100 * float(np.expm1(grow(m))), 3)
+    return {"a day at a 20 % fall, %": r(lo), "share of 2 %": f"{50 * r(lo):.1f} %", "size there": round(lo, 2), "a day at the size that grows most, %": r(k), "its worst fall, %": round(100 * fall(a, k))}
+def share_signal(name, way, px, hours, size=None, folder="."):
+    """The common format, for crossings: <folder>/signals/<name>.csv.gz, one row a change: known_at (when it can be used: the bar's CLOSE, UTC), coin, way (-1 to 1, 0 = the signal ends),
+    hours (how long it is meant to hold), size (expected |move| over them, a fraction, if known). `way` is stamped by the bar's start, as in judge(). Days to 2021 only (late data: to 2024)."""
+    w = way.fillna(0); ch = w.ne(w.shift().fillna(0)); x = w.where(ch).stack().rename("way").reset_index(); x.columns = ["known_at", "coin", "way"]
+    if size is not None: x["size"] = size.stack().reindex(pd.MultiIndex.from_arrays([x.known_at, x.coin])).to_numpy()
+    x["known_at"] += pd.Timedelta(hours=H[px["bar"]]); x["hours"] = hours; f = Path(folder) / "signals"; f.mkdir(parents=True, exist_ok=True); x.to_csv(f / f"{name}.csv.gz", index=False, float_format="%.5g"); return len(x)
 def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
     out = {"name": name, "bar": px["bar"], "read": px.get("read", "to 2021")}
     for k in delays:
@@ -67,10 +84,12 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
         if k == 0:
             w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
             bot = pd.read_csv(HERE / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()
-            if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
+            if len(z) > 200: v = z.rolling(90, min_periods=60).std(); v["x"] = np.maximum(v.x, z.x.expanding(60).std()); u = (z / v.shift(1).replace(0, np.nan)).dropna()     # a rule that slept for weeks is not made huge when it wakes: its swing is at least its whole past's; o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
+            o["distance to 2 % a day"] = {"alone": distance(d)}
+            if len(z) > 200: o["distance to 2 % a day"] |= {"the bot, same days": distance(u.bot / 100), "the bot with a quarter of the risk in it": distance((.75 * u.bot + .25 * u.x) / 100)}
         out["as decided" if k == 0 else f"{k} bar late"] = o
     if verbose: print(json.dumps(out, indent=1))
-    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
+    if save: p = HERE / "judged"; p.mkdir(exist_ok=True)     # not "results": git ignores every folder of that name; (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "bot":     # made once by the study: STUDY_CACHE=DIR python fast.py bot
@@ -81,5 +100,6 @@ if __name__ == "__main__":
         x = judge(up, px, "always right", save=False, verbose=False); assert x["as decided"]["captured %"] > 99.9 and x["as decided"]["right, of 100"] > 99, x; print("always right: captured", x["as decided"]["captured %"], "| one bar late", x["1 bar late"]["captured %"])
         k = pd.DataFrame({"BTC": 100.0, "ETH": 100.0}, index=pd.date_range("2020-01-01", periods=240, freq="h")); k.iloc[100:, 0] *= 1.01; q = k * 0; q.iloc[99, 0] = 1; q.iloc[50, 1] = 1; q.iloc[51, 1] = -1; F0 = cs.funding; cs.funding = lambda i, c: F0(i, c) * 0
         y = judge(q, panel_from(k, "1h"), "one trade", save=False, verbose=False, delays=(0,))["as decided"]; cs.funding = F0; w = y["longs, shorts: after costs, bps"]; assert abs(w[0] - (100 - 3 * 0 - 19 * 2) / 2) < .06 and abs(w[1] + 19) < .06, y; print("a +100 bps trade in and out counts 81, a flat one -19, a turn pays each side once: ok")
+        k.iloc[120, 0] = np.nan; q = (k * 0 + 1).where(k.notna()); tl = [run(q, panel_from(k, "1h"), i)[6 - 1].BTC.sum() for i in (0, 1)]; assert abs(tl[0] - tl[1]) < 1e-9, tl; print("a missing bar costs nothing, on time or late: ok")
         one = judge(C.notna() * 1.0, px, "hold", save=False, verbose=False)["as decided"]; h, r2, g, c, f, t, n = run(C.notna() * 1.0, px); print("holding: trades", one["trades a day"], "captured", one["captured %"], "| BTC gross equals its own moves", bool(abs(g.BTC.sum() - (r2.BTC * (h.BTC > 0)).sum()) < 1e-9))
         s = ((C / C.shift(1) - 1) / r.rolling(720, min_periods=600).std()).clip(-2, 2) / 2; judge((-s).rolling(4, min_periods=1).mean(), px, "last hour reverses, held 4 (finding 27: 10 bps a dollar traded, Sharpe 3.8 before costs, 0.2 after)", save=False)
