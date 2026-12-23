@@ -2,17 +2,17 @@
 
 Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file, no order, nothing merged. Days after 2026-08-31 choose and tune nothing.
 
-## State (2026-12-23 16:00 Paris)
+## State (2026-12-23 19:00 Paris)
 | Lead | State |
 |---|---|
 | The arithmetic | done, below |
-| 1. Capacity | first figures (one sample of the books; a sample every 30 min is running) |
+| 1. Capacity | done on 11 samples of the books (finding 13); sampling goes on |
 | 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); 2022 on left unread |
 | 3. Outside information | nothing found in 14 variants |
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
 | Daily strategies on another hour of the day | queued (`noon.py`) |
-| 5. When to add money | after the replay on traded prices |
-| The honest figure on the prices the bot trades | running (`joined_replay.py`, 76 strategies; 26 done at 16:00) |
+| 5. When to add money | first reading (finding 17); the conditions to write |
+| The honest figure on the prices the bot trades | done: +44 to +57 % a year from 2022, about +14 % from 2025 (finding 11) |
 
 ## The arithmetic
 Goal: 1,000,000 USD won between now and 2027-12-31.
@@ -89,10 +89,47 @@ It would help if it is real (`momentum_adds.py`, days to 2021): correlation with
 
 **10. The bot is already fast enough.** The price goes on 6 bps in the hour after a decision, but the live bot's orders leave 16 to 28 seconds after the hour (`live_preparation/02_clock.md`, `06_live.md`): nothing to win there.
 
+**11. The honest figure, on the prices the bot trades** (`joined_replay.py`: 76 strategies, 0 failed; `traded.py`, `traded_costs.py`). Replay without hindsight, 2022 to 2026-08, 25 research coins, funding, 9.5 bps a trade, one size giving a 20 % worst fall:
+| | A year | Sharpe (± 0.46) | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|---|---|
+| Every strategy's trade paid | +44 % | 1.65 | +45 | +53 | +119 | +18 | -5 |
+| Only the trades the bot sends (82 %, finding 3) | +57 % | 1.82 | +56 | +68 | +149 | +26 | 0 |
+| The same, on spot | +64 % | 1.93 | +68 | +71 | +137 | +27 | +25 |
+
+Expected before: 33 to 38 %. It is better, and three things hold it down: **from 2025 it gives about +14 % a year** (Sharpe 0.5 to 0.7 ± 0.78); the size is chosen knowing the worst fall; the ideas were written by a model that knows these years.
+
+**12. The cost of a trade is what the result hangs on** (traded prices, trades sent):
+| Cost | 4 bps | 6 | 8 | **9.5 (paid)** | 12 | 16 (the engine) |
+|---|---|---|---|---|---|---|
+| A year | +78 % | +70 % | +62 % | **+57 %** | +42 % | +22 % |
+
+**13. Capacity on the traded prices** (11 book samples, small orders raised to the 9.5 bps paid; a year, from 2022):
+| Account | One order | In 6 parts (the book refilling: assumed) |
+|---|---|---|
+| 1,000 to 10,000 | +57 % | +57 % |
+| 100,000 | +49 % | +56 % |
+| 300,000 | +36 % | +54 % |
+| 1,000,000 | +21 % | +44 % |
+| 3,000,000 | +9 % | +30 % |
+
+**14. The hourly strategies were chosen without 9 of the coins they trade.** Their records hold no day of ALGO, ATOM, BCH, CRV, DOT, FIL, GRT, LDO, PEPE and part of XRP (from 2022: about 40 % of their coin-days): Kraken spot's hours for them were completed on 2026-12-22 and 23, after the records were made. v8 (3 hourly strategies) and v28 (8) trade most of these coins. It is no loss at the paid cost: those coins gave them Sharpe 0.84, the recorded ones 0.97. Trading only the recorded coins (`record_coins.py`) gives 1.75 against 1.82: not proposed. To do by the operator's go: remake these records, so the next version is chosen on them.
+
+**15. Hourly strategies pay on the traded prices at the paid cost** (alone: Sharpe 0.96, spot 0.93), not at the engine's. In 2026 they lost (-18 %).
+
+**16. The research's cost turns few ideas away** (`paid_choice.py count`): at the paid cost, 9 of the 165 confirmed ideas turned away as not paying would enter; 84 ideas have no chart file and were not read.
+
+**17. When to add money, first reading** (`adding_money.py`, 20,000 years drawn from finding 11's days, trades sent):
+| If the edge is | 1 year in 10 below | The middle year | 1 in 10 above | Years lost | A fall over 20 % |
+|---|---|---|---|---|---|
+| as measured | +10 % | +54 % | +130 % | 4 % | 16 % |
+| half of it | -14 % | +21 % | +81 % | 24 % | 50 % |
+| none | -32 % | -5 % | +42 % | 57 % | 81 % |
+
+Three months of results tell almost nothing: a bot with no edge passes the test 41 times in 100 (a true edge 79). After 6 months 27, after 12 months 10.
+
 ## Running
-- `joined_replay.py`, then `traded.py`: the honest figure on the traded prices. Sped up at 15:55 Paris: half of each run was a `git status` of the 1.87 million files of the repository, written on records that are thrown away; answered without the scan for this run only. A strategy rerun that way gives the same file, byte for byte.
-- `noon.py`, after it: do the 60 daily strategies also earn on days closing at 12:00 UTC? Rules and expected outcomes are in the file.
-- `adding_money.py`, after both: the conditions for adding money.
+- `noon.py`: do the 60 daily strategies also earn on days closing at 12:00 UTC? Rules and expected outcomes are in the file.
+- `paid_choice.py replay`, after it: the replay choosing at the paid cost.
 
 ## Child sessions
 None.
@@ -104,6 +141,9 @@ None.
 | 2, 28-day momentum beside the portfolio | 1 | 0 |
 | 2, every Binance pair | 9 | 0 (none passed) |
 | 3, outside information | 14 | 1 |
+| Only the coins with a record | 1 (thought of after a result) | 1 |
+| Choosing at the paid cost | 1 | 1 (running) |
+| Daily strategies at noon | 1 | 1 (running) |
 | 4, maker orders | 6 (3 of hours, 3 of minutes) | an execution measure, no choice of days |
 | 4, small trades left out | 3 | 3 (figures shown together) |
 | 4, sizing by swing | 2 | 2 |
