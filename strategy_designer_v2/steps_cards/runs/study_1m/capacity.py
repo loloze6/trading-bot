@@ -19,8 +19,9 @@ import v28_days, replay_days, cross_section as cs
 ACC = [1000, 3000, 10000, 100000, 300000, 1000000, 3000000, 10000000]; FEE = 5.0
 SIZES = np.array([25, 100, 250, 1000, 2500, 10000, 25000, 100000, 250000, 1000000.])
 
-def depth():
-    d = [json.loads(l) for l in (HERE / "depth.jsonl").open()]; d = [r for r in d if "bps" in r]
+def depth(first=None):
+    """`first`: only the first N rounds of samples (the file grows; a published table names its N)."""
+    d = [json.loads(l) for l in (HERE / "depth.jsonl").open()]; keep = sorted({r["t"][:16] for r in d if "bps" in r})[:first]; d = [r for r in d if r["t"][:16] in keep]; d = [r for r in d if "bps" in r]
     x = pd.DataFrame([r["bps"] for r in d], index=[r["coin"] for r in d], dtype=float)
     return x.groupby(level=0).apply(lambda g: g.median().where(g.notna().mean() >= .5)), len({r["t"][:16] for r in d})
 

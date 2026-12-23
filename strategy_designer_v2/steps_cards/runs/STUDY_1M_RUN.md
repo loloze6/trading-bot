@@ -179,6 +179,33 @@ Asked before: over +0.2 for the last doubling. The random halves say yes (+0.59)
 
 **25. The coin-against-coin book, completed without reading 2022 on** (`momentum_case.py`): funding does not hurt it (2020 and 2021: Sharpe 1.39 with, 1.35 without; 72 % of the money has its own rate). But Kraken Futures lists **30 of the 50** coins most traded on Binance in August 2026, under the 35 asked before: this exact book cannot be traded; a smaller one on Kraken's own coins must be written and tested. Spread there: 4.6 bps in the middle. So: first one test that says if the effect is real (2022 to 2026-08, rule already written in `cross_section_wide.py check mom28`: Sharpe over 0.5; a true Sharpe of 0.8 passes 3 times in 4, no effect 1 time in 7), then, only if it passes, the version Kraken can trade. **Waits for the operator: it uses these years once.**
 
+**26. Aiming at 2 % a day** (the operator's question; `per_day.py`; 2022 to 2026-08, 25 coins, traded prices). An average coin moves 3.3 % a day, BTC 1.8 %.
+| | 2022 to 2026-08 | From 2025 |
+|---|---|---|
+| The bot earns on an average day | +0.13 % | +0.045 % |
+| Its usual daily swing | 1.4 % | 1.3 % |
+| Days up, of 100 | 51 | 51 |
+| Days at +2 % or more / -2 % or less, of 100 | 5.3 / 3.0 | 4.1 / 4.5 |
+
+In position, the 60 daily strategies capture **8 %** of the coins' moves (100 % = always right): right on 50 coin-days of 100, on somewhat larger moves; counted by the size of the moves, right 54 times in 100. The best three of 28 (picked after the fact): 21, 23 and 38 %.
+
+To grow 2 % a day with one up-or-down bet a day, in and out at 9.5 bps:
+| Bet | Right, of 100 days | Middle worst fall in the year |
+|---|---|---|
+| one average coin, all the money | 85 | 19 % |
+| the same, borrowed x2 | 72 | 55 % |
+| the same, borrowed x3 | 69 | 79 % |
+| BTC, all the money | impossible even always right | - |
+| BTC x3 | 76 | 44 % |
+| only to pay the costs (average coin, x1) | 55 | - |
+
+In Sharpe: 9.6 with a middle worst fall of 20 %, 5.7 with 40 %, 4.4 with 60 %; the bot has 1.77. At any size it grows at most about 0.4 % a day, with falls of 60 to 80 %.
+
+**27. Deciding several times a day** (`faster.py`). Our strategies, earned per dollar traded before costs, traded prices from 2022: daily 37.8 bps, 4-hour 21.3, **hourly 15.6**; the cost is 9.5. The hourly ones are a different bet (correlation with the daily ones -0.02) and lift the whole book's Sharpe from 1.51 to 1.77; in 2026 they earn -4.3 bps before costs.
+Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017 to 2021, the way read on the same days (18 tries): **none passes** (asked t 2.5 after costs; the best 0.46). The best: a coin's last hour partly reverses, 10 bps a dollar traded against 9.5 paid (Sharpe 3.8 before costs, 0.2 after), and 4.6 if one acts an hour late. Not read from 2022. The bets exist; the cost takes them.
+
+**28. The main figures reproduce** (2026-12-23): `traded.py` from an empty cache and `traded_costs.py 15` give byte-identical files.
+
 ## Running
 Nothing long; the order books are sampled every 30 minutes (`sample_depth.py`).
 
@@ -197,6 +224,7 @@ None.
 | Daily strategies at noon, and half and half | 2 | 2 |
 | Other markets | 2 (trend; holding all) | 2 |
 | Pool cut at random, and by date | 2 sizes x 6 draws, 3 dates (no choice made) | shown |
+| Simple hourly rules | 18 (9 rules, 2 ways) | 0 (none passed) |
 | 4, maker orders | 6 (3 of hours, 3 of minutes) | an execution measure, no choice of days |
 | 4, small trades left out | 3 | 3 (figures shown together) |
 | 4, sizing by swing | 2 | 2 |
