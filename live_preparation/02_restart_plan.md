@@ -44,7 +44,14 @@ The restart of 2026-12-21, v8's 15 strategies on 24 coins (360 books), Kraken's 
 - "Same" at 14 and 30 days: within 0.000004 of a book. At 7 days, 2 books have another size.
 - **Start-up time:** +6 % for 30 days here, inside the noise of a shared machine (the 14 days took longer than the 30). Loading the
   past prices is nearly all of it. The host's own time: to be measured.
-- v28: the same trial is running (30 and 60 days); its result decides whether 30 is enough for it.
+- **v28** (36 strategies, 864 books, launch 2026-12-23 00:00): 30 days before and 60 days before give the **same position on 864 of 864**.
+  30 is enough for it too.
+- **Starting v28 empty instead,** on average over 15 start dates from 2026-09-20 to 11-29 (the bot's own holding rule replayed on the rehearsal's
+  recorded forecasts; checked: 99.9 % of 636,456 bars equal the records):
+
+  | Days after an empty start | 1 | 2 | 3 | 7 | 14 | 16 |
+  |---|---|---|---|---|---|---|
+  | Share of the coins' positions missing | 46 % | 20 % | 16 % | 7 % | 6 % | 2 % |
 - Scripts and figures: `06_live/restart_replay_try.py`, `restart_replay_try.json`.
 
 ## What would change
