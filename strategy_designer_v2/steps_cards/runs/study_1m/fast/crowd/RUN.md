@@ -108,4 +108,21 @@ Sharpe above 0.5: 8 of 8 (6 asked by the study session). My own limit (t above 1
 
 **The final read** (`final.py`, not run): Binance spot from 2022-01 and Kraken Futures' MARK price from 2022-03 in one run; both must hold; Kraken's last trades shown beside (up to 55 % of a coin's candles hold no trade). Both venues are fetched, counts only seen: 25 coins, no candle absent on Kraken.
 
-**Waits:** the study session's answer on the single read of 2022 on; the operator's own agreement on the split for data starting after 2021 (forced closures, open positions), not read until then.
+(Both points answered below.)
+
+## panic_worst15 is WITHDRAWN (2026-12-24): it fails on the coins of the time
+The rule unchanged, on the 25 coins most traded over the 30 days before, dead ones in (`then.py`; 102 coins were in the list at some date; BRIEFS rule 17). Asked: Sharpe 0.5 and above 0 when 15 minutes late.
+
+| | Our 25 coins | The 25 of the time |
+|---|---|---|
+| Sharpe / t | 1.67 / 3.33 | 1.20 / 2.35 |
+| **15 minutes late, Sharpe** | 0.56 | **-0.13** |
+| At 15 bps / at double cost | 0.90 / 0.30 | 0.34 / -0.31 |
+| 2018, 19, 20, 21 | 0.57, 1.76, 2.35, 2.02 | 0.44, 1.24, 2.03, 1.09 |
+| Net per dollar traded, bps | | ours 14.4, the others 5.1 |
+
+A return of the price after a panic exists on both lists, but on the coins one could have picked it lasts under 15 minutes. `final.py` is not run: **2022 on stays unread, and the direction still has its one final reading.** Every other figure of this file on our 25 coins is flattered in the same way.
+
+**Why the gain at a 20 % fall dropped beside the bot** (`then.py beside`): not because the worst days are shared (on the bot's 20 worst days the rule was in position on 19 and won on 12, +23 bps on average). The judge gives each an equal risk over the past 90 days, so a rule that slept for weeks is very large when it wakes: on 7 and 8 September 2021 it lost 8.0 and 9.6 of its usual days, inside the bot's own worst fall. With its risk taken over all its past: 0.220 % a day, against 0.229 for the bot alone.
+
+**Data that starts after 2021 (BRIEFS rule 6):** the split (2022 to 2024 to choose, 2025-01 to 2026-08 once) was decided by the design session on the operator's autonomy, not by the operator in their own words; the study session confirmed it on 2026-12-24.
