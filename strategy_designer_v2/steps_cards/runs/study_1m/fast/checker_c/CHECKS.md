@@ -37,3 +37,14 @@ See `tables/twins_*.txt` for the other doubts.
 - My mistake: the first run of the fetch did not leave out the four final coins and downloaded the minutes to 2021 of CVX, ICP, MANA. The files were deleted before any script opened them; `c_fetch.py` now leaves the four out. The funding file still holds their rates to 2021 (875 rows), used by no result.
 - "Perpetual then" = Binance's first funding rate on file; that archive starts 2020-01, so the last months of 2019 count as having none.
 - `twins`: mine has a higher t than the claim on the same list; the remaining difference was not traced.
+
+## 3. `twins_opening`, what the coins really cost (asked by the study session after the verdict; `c_cost.py`)
+A side = 5 bps of fee + half the coin's own spread (from its minutes around its signals) + the push of our order (the swing of the next 15 minutes x root(order / USD traded in them)); a BTC pair pays a second leg.
+"Strict": the larger of two spread measures, all hours pooled, full push. "Kind", added after the first reading because a few violent hours set some coins' spread (BNB 20 bps): the spread of the usual hour, half the push.
+| t after costs (Sharpe) | 9.5 for all | Kind, 500 USD | Kind, 2,000 | Strict, 500 | Strict, 2,000 | A side at 2,000, median: kind / strict |
+|---|---|---|---|---|---|---|
+| 50 most traded | 7.57 (3.74) | 3.71 (1.84) | 1.32 (0.65) | 0.45 (0.22) | -4.12 (-2.04) | 18 / 26 bps |
+| Ranks 51 to 100 | 4.91 (2.43) | -1.22 (-0.61) | -4.17 (-2.06) | -4.94 (-2.44) | -9.09 (-4.49) | 37 / 56 |
+| 25 most traded at the time | 3.44 (1.70) | 2.48 (1.23) | 1.62 (0.80) | 1.19 (0.59) | -0.52 (-0.26) | 11 / 16 |
+| Our 20 | 1.96 (0.97) | 2.01 (1.00) | 1.65 (0.81) | 1.51 (0.75) | 0.77 (0.38) | 9 / 11 |
+Coin by coin: `tables/cost_*.csv` (many coins have few bets). My list is the first version of the rule, before the author's correction of the last hour of a month. No order book of those years exists here: the spread and the push are estimates.
