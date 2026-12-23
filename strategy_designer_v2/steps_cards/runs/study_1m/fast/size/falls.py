@@ -1,6 +1,5 @@
 """THE CANDIDATE of direction 8: FALLS IN AGITATION (found by parts.py: 5 variants, 106 in all; bar t 3.6; t 4.39 on the 25 coins, Kraken 2016 to 2021).
   VENV_PYTHON falls.py             the rule judged by fast.py to 2021, its neighbours, and the attacks -> falls.json, falls_daily.csv
-  VENV_PYTHON falls.py final       2022-01-01 to 2026-08-31, ONCE, only after the study session's yes (fast.panel(final=...) refuses a second time)
 THE RULE. Every 4 hours (00, 04 ... 20 UTC), for each coin, on closed hours:
   usual = the average hourly |move| of the last 720 hours (600 needed); swing = the same over the last 24 (20 needed); ratio = swing / usual
   agitated = ratio above the 80th percentile of all coins' hourly ratios in the 365 days before the month
@@ -26,7 +25,7 @@ def four(p1): p = {k: p1[k].resample("4h").agg(f) for k, f in fast.AGG.items() i
 def short(r):
     o, l = r["as decided"], r["1 bar late"]; b = o["beside the bot"]; return {"bps a dollar": o["earned per dollar traded, bps (cost 9.5)"], "sharpe before costs": o["sharpe before costs"], "sharpe": o["sharpe"], "t": o["t"], "one bar late": l["sharpe"], "double cost": o["at double cost, sharpe"], "years": list(o["sharpe by year"].values()), "a day %": o["a day, % of the account"], "worst fall %": o["worst fall %"], "at work %": o["money at work %"], "bot": [b["correlation, 7 days"], b["bot"], b["with a quarter of the risk in it"]] if b else None}
 if __name__ == "__main__":
-    if sys.argv[1:] == ["final"]: p1 = fast.panel("1h", final="size_falls_in_agitation"); r = fast.judge(signal(p1["close"]), four(p1), "size_falls_in_agitation"); sys.exit()
+    if sys.argv[1:] == ["final"]: sys.exit("closed: rule 16 asks for one run on Kraken's MARK price and the source it was chosen on; that script is written after the study session's decision")
     R = {}; rng = np.random.default_rng(0)
     for v, p1 in (("Kraken", fast.panel("1h")), ("Binance", candles.panel("1h"))):
         C, p4 = p1["close"], four(p1); x = signal(C); j = fast.judge(x, p4, "falls", save=False, verbose=False); R[v] = short(j); print(v, json.dumps(j["as decided"]) if v == "Kraken" else R[v], flush=True)
