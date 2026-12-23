@@ -1,6 +1,6 @@
 # Direction 4: patterns and popular trading beliefs (started 2026-12-24)
 **Purpose:** find whether a figure or a belief many traders act on (or its opposite) pays after costs, and is unlike what the bot holds.
-**State (2026-12-24, 00:30 Paris):** rounds one and two done: 169 variants. **No candidate; nothing after 2021 read.** Round three (a longer past for the shapes) is running. The table for the operator: `FOR_THE_OPERATOR.md`.
+**State (2026-12-24, 00:40 Paris):** four rounds done: 172 variants. **No candidate; nothing after 2021 read.** The table for the operator: `FOR_THE_OPERATOR.md`.
 
 | Round | Variants | Rules (written before) | Results |
 |---|---|---|---|
@@ -8,7 +8,8 @@
 | 1. Shapes found by the machine | 9 | `shapes.py` | `tables/shapes.json` |
 | Checks of the 2 that passed | 0 (no choice made) | `checks.py` | `tables/checks.json` |
 | 2. Shapes, only the trades worth their cost | 4 | `shapes2.py` | `tables/shapes2.json` |
-| 3. Shapes, the past of about 300 coins | 1 | `shapes3.py` | running |
+| 3. Shapes, the past of about 300 coins | 1 | `shapes3.py` | `tables/shapes3.json` |
+| 4. Shapes, coin against coin, traded slowly | 2 | `shapes4.py` | `tables/shapes4.json` |
 
 Bar: t 3.6 (up to 300 variants). Tests on made-up prices: cutting later bars changes no earlier signal; random prices give the machine nothing, a planted pattern is found.
 
@@ -45,10 +46,36 @@ Bar: t 3.6 (up to 300 variants). Tests on made-up prices: cutting later bars cha
 - Expected: t about 3 on Binance, the hourly look helping most. Wrong: looking every hour trades nearly three times more for a smaller gain.
 - Waiting for large moves does what was hoped for the gain a trade (22 to 42 bps before costs), on 8 trades a day instead of 22: too few to be sure.
 
+## Round three: does a longer past help? No (`shapes3.py`; 25 coins most traded at the time, 2018-08 to 2021, Binance)
+| Past to compare with | Ranks what follows (0 = chance) | A dollar traded, before 9.5 bps | t | One bar late |
+|---|---|---|---|---|
+| 313 coins, dead ones in (585,424 shapes) | 0.054 | 12.0 bps | 2.10 | 1.50 |
+| our coins only (63,476 shapes) | 0.040 | 13.0 bps | 2.34 | 2.37 |
+
+Written before: it helps if it ranks better AND earns more. It ranks a little better and earns no more: **more past is not what is missing**. And our 25 coins do not flatter the shapes: the other coins earn as much (12.7 against 10.9 bps).
+
+## Round four: coin against coin, traded slowly (`shapes4.py`; asked: t 3.6 on both venues)
+| Variant | Binance: before costs, after (t), a dollar traded | Kraken: the same | Passes |
+|---|---|---|---|
+| rel6 | 2.94, -4.39 (-8.1), 4.7 bps | 4.26, -0.16 (-0.3), 8.3 bps | no |
+| **rel24** | **3.04, -0.48 (-0.9), 9.1 bps** | 2.93, 1.15 (2.5), 15.7 bps | no |
+
+rel24 is worth 9.1 bps a dollar traded where 9.5 is paid. It keeps its strength an hour late (timing t 5.6, then 5.4), so it can wait for its price: at the maker cost, if every order were filled, Sharpe 2.25 on Binance. **For direction 5.** Unlike the bot (correlation 0.11).
+
+## Step back
+| Aspect | Measured? |
+|---|---|
+| The way the beliefs say, and the opposite, at 1 h, 4 h, 1 day | yes |
+| Shapes: which are taken, how often, how much past, alone or against the others | yes: real, 9 to 13 bps a dollar traded, the cost takes it |
+| The cost: limit orders on rel24 | no: direction 5 |
+| Shapes beside the other signals | no: direction 2 (`share/shape_gain.py`) |
+| Figures inside a larger-scale state (crossing 10); figures of volume alone; 15 minutes | no |
+
 ## Shared (`share/signals/`, `share_all.py`)
 The 87 signals, failed ones too, in `fast.share_signal`'s format, to 2021. `hours` is empty when a belief lasts as long as its condition. They can't leak: `beliefs.py`, `shapes.py` headers.
 
 - `share/shape_gain.py`: the gain the shapes expect over the next 6 hours, each hour and coin, for direction 2 (a fraction; its header says why it can't leak).
+- `share/signals/rel24.csv.gz`: round four's rel24 on Binance's candles (position by hour and coin, rounded to 0.1).
 
 ## Not looked at
 Elliott waves, cup and handle, wedges, harmonic figures (no agreed rule); 15 minutes; figures inside a larger-scale state; figures as a condition for another idea.
