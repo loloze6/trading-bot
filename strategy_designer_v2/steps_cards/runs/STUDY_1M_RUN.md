@@ -2,7 +2,7 @@
 
 Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file, no order, nothing merged. Days after 2026-08-31 choose and tune nothing.
 
-## State (2026-12-23 14:00 Paris)
+## State (2026-12-23 16:00 Paris)
 | Lead | State |
 |---|---|
 | The arithmetic | done, below |
@@ -10,8 +10,9 @@ Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file,
 | 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); 2022 on left unread |
 | 3. Outside information | nothing found in 14 variants |
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
+| Daily strategies on another hour of the day | queued (`noon.py`) |
 | 5. When to add money | after the replay on traded prices |
-| The honest figure on the prices the bot trades | running (`joined_replay.py`, 76 strategies, about 4 hours) |
+| The honest figure on the prices the bot trades | running (`joined_replay.py`, 76 strategies; 26 done at 16:00) |
 
 ## The arithmetic
 Goal: 1,000,000 USD won between now and 2027-12-31.
@@ -84,6 +85,15 @@ The account's size is not the limit up to about 100,000 USD.
 
 The four others (last days' fall bought back, 1 and 3 days; calm coins; rising volume): Sharpe -3.56 to 0.19. 28 days earned in each year 2018 to 2021 (+18 to +50 points), as did 14 days. It is the best of 18 tries, so luck is not excluded. The bar is not lowered after the result, and **2022 to 2026 was not read**: those years stay clean for one test of this idea, if the operator wants it. Funding is not charged; whether Kraken Futures lists these coins was not checked.
 
+It would help if it is real (`momentum_adds.py`, days to 2021): correlation with the portfolio 0.00; a quarter of the risk in it takes the Sharpe from 2.64 to 2.93 (asked before: +0.2). Read there on its best years: the real gain is smaller.
+
+**10. The bot is already fast enough.** The price goes on 6 bps in the hour after a decision, but the live bot's orders leave 16 to 28 seconds after the hour (`live_preparation/02_clock.md`, `06_live.md`): nothing to win there.
+
+## Running
+- `joined_replay.py`, then `traded.py`: the honest figure on the traded prices. Sped up at 15:55 Paris: half of each run was a `git status` of the 1.87 million files of the repository, written on records that are thrown away; answered without the scan for this run only. A strategy rerun that way gives the same file, byte for byte.
+- `noon.py`, after it: do the 60 daily strategies also earn on days closing at 12:00 UTC? Rules and expected outcomes are in the file.
+- `adding_money.py`, after both: the conditions for adding money.
+
 ## Child sessions
 None.
 
@@ -91,6 +101,7 @@ None.
 | Lead | Variants | Looked at from 2022 |
 |---|---|---|
 | 2, 35 coins | 9 | 0 |
+| 2, 28-day momentum beside the portfolio | 1 | 0 |
 | 2, every Binance pair | 9 | 0 (none passed) |
 | 3, outside information | 14 | 1 |
 | 4, maker orders | 6 (3 of hours, 3 of minutes) | an execution measure, no choice of days |
