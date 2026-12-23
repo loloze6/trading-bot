@@ -37,11 +37,11 @@ def parts(px, D):
     C = px["close"].ffill(limit=24); lr = np.log(C).diff(); s = lr.rolling(720, min_periods=480).std().shift(1); g = lambda k: D[k].reindex(index=C.index, columns=C.columns); L = g("liquidation-volume") * C; return C, lr, s, g, L
 def big(L, x=10): u = L.rolling(720, min_periods=480).mean().shift(1); return (L >= x * u) & (u > 0)
 def signal(n, px, D):
-    C, lr, s, g, L = parts(px, D)
-    if n == "forced": return K.hold((big(L) & (lr.abs() >= s)) * -np.sign(lr.fillna(0)), 24)
+    C, lr, s, g, L = parts(px, D); now = n.endswith("_now"); n = n.removesuffix("_now"); hold = (lambda e, k: e) if now else K.hold      # "_now": the hour's event itself, not held
+    if n == "forced": return hold((big(L) & (lr.abs() >= s)) * -np.sign(lr.fillna(0)), 24)
     if n == "forced_market":
-        T = L.sum(axis=1, min_count=1); m = lr.mean(axis=1); e = (big(T) & (m.abs() >= m.rolling(720, min_periods=480).std().shift(1))) * -np.sign(m.fillna(0)); return K.hold(pd.DataFrame({c: e for c in C}).where(C.notna() & L.notna(), 0), 24)
-    O = np.log(g("open-interest").where(lambda v: v > 0)); d = O.diff(24); k = d / d.rolling(720, min_periods=480).std().shift(1); z = np.log(C / C.shift(24)) / (s * 24 ** .5); on = (k <= -2) if n == "emptied" else (k >= 2); return K.hold((on & (z.abs() >= 1.5)) * -np.sign(z.fillna(0)), 24)
+        T = L.sum(axis=1, min_count=1); m = lr.mean(axis=1); e = (big(T) & (m.abs() >= m.rolling(720, min_periods=480).std().shift(1))) * -np.sign(m.fillna(0)); return hold(pd.DataFrame({c: e for c in C}).where(C.notna() & L.notna(), 0), 24)
+    O = np.log(g("open-interest").where(lambda v: v > 0)); d = O.diff(24); k = d / d.rolling(720, min_periods=480).std().shift(1); z = np.log(C / C.shift(24)) / (s * 24 ** .5); on = (k <= -2) if n == "emptied" else (k >= 2); return hold((on & (z.abs() >= 1.5)) * -np.sign(z.fillna(0)), 24)
 def mark():
     q = pd.DataFrame({c: pd.read_pickle(CACHE / f"late_kraken_mark_{c}.pkl").close[:END + pd.Timedelta("45min")] for c in fast.COINS}); return q.resample("1h").last()      # rows after 2024 are cut before anything is computed
 def one(n):
