@@ -13,6 +13,7 @@ What it does
 - "at the maker cost, ONLY IF FILLED": the same trades at 2 bps a side. Not a result: it supposes every resting order is filled at the close, which a market does not grant. It says
   which ideas fail on the fee alone, to hand to direction 5 (limit orders), which tests the fills.
 - A TRADE = a stretch with a position of one sign on one coin. RIGHT = the stretch gained before costs. CAPTURED = gain before costs / sum of |position| x |move|.
+- "average win / average loss": a rule seldom right pays if its wins are large enough: with R times larger wins, being right more than 1 time in 1 + R is enough.
 - beside the bot: a quarter of the risk to the idea, three quarters to the bot's replay (bot_daily.csv.gz: spot to 2021, traded prices from 2022, 9.5 bps x 0.82, funding).
 Why this can't leak: the position is shifted one bar before it earns; no date after 2026-08-31 is read; the signal itself is the caller's duty: at a bar's close, only
 what was known then, an outside feed at the time it was published."""
@@ -48,7 +49,7 @@ def run(pos, px, delay=0, cost=COST):
     if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
     return h, r, g, c, f, t, n
 def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
-    out = {"name": name, "bar": px["bar"], "read": px["read"]}
+    out = {"name": name, "bar": px["bar"], "read": px.get("read", "to 2021")}
     for k in delays:
         h, r, g, c, f, t, n = run(pos, px, k); day = lambda x: x.sum(axis=1).div(n).fillna(0).resample("D").sum(); d = day(g) - day(c) - day(f); on = h.abs().sum(axis=1).resample("D").sum() > 0
         if not on.any(): out["no trade"] = True; break
@@ -59,7 +60,8 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
         T = pd.concat(T); T = T[T["size"] > 1e-6]; e = (1 + d).cumprod(); yrs = len(d) / 365; big = T.g.abs() / T["size"]; big = big >= big.quantile(.8)
         o = {"days": len(d), "sharpe": sh(d), "t": round(float(d.mean() / d.std() * len(d) ** .5), 2) if d.std() > 0 else None, "sharpe before costs": sh(day(g)[d.index]), "a day, % of the account": round(100 * float(d.mean()), 4), "worst fall %": round(100 * float(1 - (e / e.cummax()).min()), 1),
              "trades a day": round(len(T) / len(d), 2), "right, of 100": round(100 * float((T.g > 0).mean()), 1), "right on the 20 % largest": round(100 * float((T.g > 0)[big].mean()), 1), "gain a trade before costs, bps of its size": round(1e4 * float(T.g.sum() / T["size"].sum()), 1), "after costs": round(1e4 * float(T.net.sum() / T["size"].sum()), 1),
-             "captured %": round(100 * float(g.sum().sum() / (h.abs() * r.abs()).sum().sum()), 1), "earned per dollar traded, bps (cost 9.5)": round(1e4 * float(g.sum().sum() / t.sum().sum()), 1), "money at work %": round(100 * float((h.abs().sum(axis=1) / n).mean()), 1), "sharpe by year": {int(y): sh(v) for y, v in d.groupby(d.index.year) if len(v) > 30}}
+             "average win / average loss, after costs": round(float((T.net / T["size"])[T.net > 0].mean() / -(T.net / T["size"])[T.net <= 0].mean()), 2) if (T.net > 0).any() and (T.net <= 0).any() else None, "won after costs, of 100": round(100 * float((T.net > 0).mean()), 1), "captured %": round(100 * float(g.sum().sum() / (h.abs() * r.abs()).sum().sum()), 1), "earned per dollar traded, bps (cost 9.5)": round(1e4 * float(g.sum().sum() / t.sum().sum()), 1), "money at work %": round(100 * float((h.abs().sum(axis=1) / n).mean()), 1), "sharpe by year": {int(y): sh(v) for y, v in d.groupby(d.index.year) if len(v) > 30}}
+        d2 = d - day(c)[d.index]; o["at double cost, sharpe"] = sh(d2)
         dm = d + day(c)[d.index] * (1 - MAKER / COST); o["at the maker cost, ONLY IF FILLED"] = {"sharpe": sh(dm), "t": round(float(dm.mean() / dm.std() * len(dm) ** .5), 2) if dm.std() > 0 else None}
         if k == 0:
             w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
@@ -67,7 +69,7 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
             if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
         out["as decided" if k == 0 else f"{k} bar late"] = o
     if verbose: print(json.dumps(out, indent=1))
-    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px['read'] else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
+    if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 if __name__ == "__main__":
     if sys.argv[1] == "bot":     # made once by the study: STUDY_CACHE=DIR python fast.py bot
