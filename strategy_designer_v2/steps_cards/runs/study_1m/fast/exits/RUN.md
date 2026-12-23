@@ -1,7 +1,7 @@
 # Direction 10, exits: win big and lose small (started 2026-12-24, 00:05 Paris)
 Question: the same entry can win or lose by its exit: which exits pay, measured for themselves? Everything stops at 2021-12-31; nothing from 2022 was read.
 
-## State (2026-12-24, 00:55 Paris)
+## State (2026-12-24, 00:36 Paris)
 **No candidate.** No exit improves the bot nor 720 other ideas, stops hurt them, and the Turtle rule does not reach its bar. Buying where stops sell passes the bar on our 25 coins but fails its check on 178 other coins.
 
 | Script | What | Result |
