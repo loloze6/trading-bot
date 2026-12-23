@@ -1,4 +1,4 @@
-"""How much of the move is gone before a bot can sell? Description, no variant.  /root/venv/bin/python -W ignore events/late_speed.py   -> events/results/late_speed.json
+"""How much of the move is gone before a bot can sell? Description, no variant.  /root/venv/bin/python -W ignore events/late_speed.py   -> events/judged/late_speed.json
 For the cases of A, D and E with a perpetual (2022 to 2024): the price against the last whole minute before the notice, 1, 2, 5, 15, 60 minutes and 24 h after. And bet C without USDC, a dollar coin that the rule had let in.
 Why this can't leak: a description of cases already read by late.py; no new date."""
 import json, sys

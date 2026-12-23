@@ -1,5 +1,5 @@
 """What carries bet 20 (Friday 08:00 to Saturday 08:00 UTC, long)? No choice is made here: the bet stays as written. To 2021-12-31.
-  /root/venv/bin/python -W ignore events/friday_checks.py   -> events/results/friday_checks.json
+  /root/venv/bin/python -W ignore events/friday_checks.py   -> events/judged/friday_checks.json
 1. Chance: the days of each week shuffled 2,000 times; how often does the best of the 7 days reach Friday's t? 2. Each coin; 3. without the best weeks; 4. expiry or Friday: monthly expiry Fridays
 against the others; 5. against holding the same coins all week. Gains of the average coin before costs, bps; Kraken's hourly opens (fast.panel).
 Why this can't leak: a description of the past; no decision reads it."""
@@ -15,4 +15,4 @@ F = R[R.index.dayofweek == 4]; out["by coin [weeks, bps, t]"] = {c: [int(F[c].co
 s = fr.sort_values(ascending=False); out["bps: all, middle, without the 5 best, without the 10 best weeks"] = [round(1e4 * x) for x in (fr.mean(), fr.median(), s[5:].mean(), s[10:].mean())]
 last = (fr.index + pd.Timedelta("7D")).month != fr.index.month; out["monthly expiry Fridays, the others: bps [weeks]"] = [[round(1e4 * fr[m].mean()), int(m.sum())] for m in (last, ~last)]
 out["Friday, any other day: bps"] = [round(1e4 * fr.mean()), round(1e4 * r[r.index.dayofweek != 4].mean())]; out["by half year, bps"] = {f"{y}H{h}": round(1e4 * v.mean()) for (y, h), v in fr.groupby([fr.index.year, (fr.index.month > 6) + 1])}
-(HERE / "results/friday_checks.json").write_text(json.dumps(out, indent=1) + "\n"); print(json.dumps(out, indent=1))
+(HERE / "judged/friday_checks.json").write_text(json.dumps(out, indent=1) + "\n"); print(json.dumps(out, indent=1))

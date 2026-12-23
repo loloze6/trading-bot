@@ -73,8 +73,8 @@ This version is the one that counts for money; the spot version only says whethe
 | 19 | weekly expiry, short 24 h before | 215 | +39 | 0.52 | 46 | nothing |
 | **20** | **weekly expiry, long 24 h after** (Friday 08:00 to Saturday 08:00 UTC) | 215 | +153 | 4.15 | 73 | **passes; see below** |
 
-**Bet 20 on the judge** (`judge_calendar.py`: 25 coins, Kraken, funding, 2016 to 2021): Sharpe 1.52, t 3.72; an hour late 1.30, t 3.18; 2018 to 2021: 2.20, 2.96, 2.02, 1.06; +106 bps a trade after costs, right 61 of 100;
-worst fall 41 %; correlation with the bot 0.12, a quarter of the risk in it 2.65 to 2.92. It passes (a), (b) and (c).
+**Bet 20 on the judge** (`judge_calendar.py`: 25 coins, Kraken, funding, 2016 to 2021): Sharpe 1.52, t 3.72; an hour late 1.26, t 3.09; 2018 to 2021: 2.20, 2.96, 2.02, 1.06; +97 bps a trade after costs, right 61 of 100;
+worst fall 41 %; correlation with the bot 0.12, a quarter of the risk in it 2.65 to 2.88. It passes (a), (b) and (c).
 
 **What speaks against bet 20** (`friday_checks.py`), and it is serious:
 - These years rose: any other day gave +35 bps against Friday's +98 (2016 to 2021). About a third of the gain is only being in a rising market.
@@ -102,10 +102,11 @@ The bet unchanged, to 2021: (1) again on the corrected judge (the gains a trade 
 (3) **on the 25 coins most traded at the time**, dead ones in, ours included: it goes on only if its Sharpe there is 0.5 or more and it still earns an hour late. Expected: it stands, lower.
 (4) The same coins held all week, and held all week except on Friday's 24 hours: what Friday adds to being in the market. Shown.
 
-**Result.** (1) The judge after its correction: Sharpe 1.52, t 3.72 as before; after costs +97 bps a trade (printed +106 before); **an hour late 1.12, t 2.74** (1.30, t 3.18 before), +66 bps; double cost 1.20.
+**Result.** (1) The judge after its correction: Sharpe 1.52, t 3.72 as before; after costs +97 bps a trade (+106 in my first message); **an hour late 1.26, t 3.09, +87 bps**; double cost 1.20. (The late figure was printed 1.30, then 1.12, before
+`fast.py` stopped charging a late trade for a missing hour; 1.26 is the one of its version 5d9f8ee6b56.)
 Won 58 of 100 after costs, average win 1.17 losses. Distance to 2 % a day: alone 0.054 % a day at a 20 % worst fall (2.7 % of the way). To come closer: it is one bet a week on coins that move together, so more coins would hardly help.
 (2) Neighbours, Sharpe: 16 h 1.26, 32 h 1.79, 4 h earlier 1.37, 4 h later 1.34; at double cost 0.89 to 1.51: all work.
-(3) The 25 most traded at the time, from 2017-12: **1.82** (t 3.68), an hour late 1.80, double cost 1.51; 2018 to 2021: 2.06, 2.98, 1.91, 0.68. The coins that are not ours: 1.54.
+(3) The 25 most traded at the time, from 2017-12: **1.82** (t 3.68), an hour late 1.81, double cost 1.51; 2018 to 2021: 2.06, 2.98, 1.91, 0.68. The coins that are not ours: 1.54.
 (4) Our coins from 2017-12: Friday's 24 h 2.15; all week 0.90; all week without them 0.00.
 **What this does not answer:** these other coins moved on the same Fridays as ours, so they are no second proof against luck; the 200 shuffles in 2,000 stand.
 **Decision of the study session (2026-12-24):** no reading from 2022, not a candidate; the direction keeps its reading; offered to direction 2 as a signal.
@@ -154,6 +155,7 @@ Even at 15 seconds the first-minute fall of A is mostly taken by others.
 (t 3.0, the best of 15 figures, and compared with days that include weekends). My first version compared with the average move and was wrong: lopsided moves put any normal day below the average. Crossing 9 (dated event x size) starts weak.
 
 ## State and count
+Tables: `judged/` (until 2026-12-24 00:38 Paris they were in `results/`, a folder this repository leaves out of git, so they had not been pushed).
 **32 variants** (26 to 2021, 6 on 2022 to 2024). One bet passed its bar (Friday) and was refused as a candidate; no other passes. The direction's reading of 2022 on, and of 2025 on for the late bets, is unused.
 | Aspect | Measured | Not measured |
 |---|---|---|

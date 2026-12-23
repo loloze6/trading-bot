@@ -1,4 +1,4 @@
-"""Bet 21 of RUN.md: Kraken's own notices on our coins, to 2021-12-31.   /root/venv/bin/python -W ignore events/venue.py   -> events/results/venue.json
+"""Bet 21 of RUN.md: Kraken's own notices on our coins, to 2021-12-31.   /root/venv/bin/python -W ignore events/venue.py   -> events/judged/venue.json
 Why this can't leak: a notice counts from its created_at; its planned hour, often revised later, is not read; prices are the first at or after each time."""
 import json, sys
 from pathlib import Path

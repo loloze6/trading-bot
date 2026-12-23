@@ -1,5 +1,5 @@
 """Fourth rule of RUN.md: neighbours, double cost, and the 25 coins most traded at the time, for the Friday bet unchanged. To 2021-12-31.
-  /root/venv/bin/python -W ignore events/friday_stands.py    -> events/results/friday_stands.json, events/friday_daily.csv.gz (daily series, for the checker)
+  /root/venv/bin/python -W ignore events/friday_stands.py    -> events/judged/friday_stands.json, events/friday_daily.csv.gz (daily series, for the checker)
 At the time: each day the 25 USDT pairs of Binance spot with the largest traded value over the 30 days BEFORE, listed 90 days, dead ones in; no dollar, currency, gold, wrapped or leveraged
 token (names of cross_section_wide.py); the 4 final coins are not on disk. Prices: 15-minute archive bars, hourly closes. A pair whose bars stop is sold at its last price.
 Why this can't leak: the list of a day uses the days before; the hour is known years ahead; a position earns from the bar after its decision."""
@@ -30,4 +30,4 @@ if __name__ == "__main__":
     out["of 100 members, ours, by year"] = {int(y): round(100 * float(v)) for y, v in (mem[ours].sum(axis=1) / n)[A:].groupby(lambda x: x.year).mean().items()}
     for nm, cs in (("ours among them", ours), ("the others among them", [c for c in C if c not in ours])): out[f"25 most traded at the time: {nm}"] = show(W[cs], qx | {"close": C[cs]}, mem[cs].sum(axis=1), A)
     pd.concat({"our coins": daily(fr, px), "at the time": daily(W, qx, n)[A:]}, axis=1).to_csv(HERE / "friday_daily.csv.gz", float_format="%.8g")
-    (HERE / "results/friday_stands.json").write_text(json.dumps(out, indent=1) + "\n"); [print(k, "|", v) for k, v in out.items()]
+    (HERE / "judged/friday_stands.json").write_text(json.dumps(out, indent=1) + "\n"); [print(k, "|", v) for k, v in out.items()]
