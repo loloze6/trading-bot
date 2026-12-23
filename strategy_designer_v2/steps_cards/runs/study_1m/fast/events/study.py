@@ -1,7 +1,7 @@
 """The event table and the 20 main bets of RUN.md (rules there, written before). To 2021-12-31 only.
   /root/venv/bin/python events/study.py fetch      one-minute bars around the notices (resumable)
-  /root/venv/bin/python events/study.py notices    kinds 1 to 10   -> events/results/notices.json, trades_notices.csv.gz
-  /root/venv/bin/python events/study.py calendar   kinds 11 to 20  -> events/results/calendar.json
+  /root/venv/bin/python events/study.py notices    kinds 1 to 10   -> events/judged/notices.json, trades_notices.csv.gz
+  /root/venv/bin/python events/study.py calendar   kinds 11 to 20  -> events/judged/calendar.json
 Entry: the first price at or after the event + 1 minute, and + 61 minutes. A case whose last exit falls after 2021 or whose price is missing is dropped and counted.
 Why this can't leak: entries use the first price at or AFTER the time of entry; the event's time is its publication (see classify.py, fetch_openings.py, fetch_calendars.py); a way that
 depends on the first hour's move is decided one minute after that hour."""
@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import prices as P
-M, H, DAY = 60_000, 3_600_000, 86_400_000; COST, WIDE = 9.5e-4, 20e-4; HOLDS = (1, 4, 24, 72); OUT = HERE / "results"; OUT.mkdir(exist_ok=True); rng = np.random.default_rng(1)
+M, H, DAY = 60_000, 3_600_000, 86_400_000; COST, WIDE = 9.5e-4, 20e-4; HOLDS = (1, 4, 24, 72); OUT = HERE / "judged"; OUT.mkdir(exist_ok=True); rng = np.random.default_rng(1)
 def events():
     E = pd.read_csv(HERE / "share/binance_events.csv"); E = E[E.published_ms < P.LAST]; op = {}; L = []
     first = lambda c: op.setdefault(c, P.opening(c)); seen = set(); fut = set()
