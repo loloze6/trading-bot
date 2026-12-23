@@ -2,7 +2,7 @@
 AN ORDER (one row): decided at the close of minute i; side +1 buy, -1 sell; size (share of the coin's money); lim, its price; valid, minutes it waits; x, the minute at whose close the
   position is due to end; tgt, the price of a limit exit (nan: none); stop, the price of a market protection (nan: none); rest, minutes a limit exit waits at x before the market exit (0: market at once).
 RULES (the brief's five)
-1. A resting order is filled only when the market trades THROUGH it: beyond by at least one tick (`through` bps: beyond by that much more). A touch is not a fill.
+1. A resting order is filled only when the market trades THROUGH it: beyond by at least one tick (`through` bps: beyond by that much more; `kraken`: by an amount drawn for each order from what Kraken filled in 2022). A touch is not a fill.
 2. It is live from minute i + lag (lag 1: the next one). Nothing before is read.
 3. Inside a minute the worst order: the entry, then the protection, then the target. A target never fills in the minute of the entry. The protection acts on a touch, at its price, or at the open if the open is worse.
 4. If the price is already beyond the limit when the order goes live (the open of that minute), it is a market order: at that open, market cost. The same for a limit exit.
@@ -33,7 +33,7 @@ def bars(a, m=60):
     n = len(a["c"]) // m * m; f = lambda x: x[:n].reshape(-1, m); return {"i": np.arange(m - 1, n, m), "o": f(a["o"])[:, 0], "h": f(a["h"]).max(1), "l": f(a["l"]).min(1), "c": f(a["c"])[:, -1], "v": f(a["v"]).sum(1)}
 def near(a, i, side): return np.where(side > 0, np.minimum(a["l"][i], a["c"][i]), np.maximum(a["h"][i], a["c"][i]))
 @njit(cache=True)
-def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, through, lag):
+def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, tin, tout, lag):
     """-> entry minute, price, 1 if maker; exit minute, price, 1 if maker, why (1 target 2 protection 3 due, limit 4 due, market). Entry minute -1: not filled."""
     n, N = len(I), len(c); em = np.full(n, -1); ep = np.full(n, np.nan); ek = np.zeros(n); xm = np.full(n, -1); xp = np.full(n, np.nan); xk = np.zeros(n); why = np.zeros(n)
     for q in range(n):
@@ -45,7 +45,7 @@ def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, throug
         else:
             m = -1; k = 1.0; p = L
             for j in range(a, min(end, X[q], N - 1) + 1):
-                g = max(tick[j], L * 1e-9) + L * through
+                g = max(tick[j], L * 1e-9) + L * tin[q]
                 if (L - l[j] if s > 0 else h[j] - L) >= g * (1 - 1e-6): m = j; break
             if m < 0: continue
         S, T = stop[q], tgt[q]; j = m; done = False; hasS = np.isfinite(S); hasT = np.isfinite(T)
@@ -57,7 +57,7 @@ def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, throug
             if hasT and j > m:
                 g = max(tick[j], T * 1e-9)
                 if j == m + 1 and s * (o[j] - T) >= g: xm[q], xp[q], xk[q], why[q] = j, o[j], 0.0, 1; done = True; break
-                if (h[j] - T if s > 0 else T - l[j]) >= (g + T * through) * (1 - 1e-6): xm[q], xp[q], xk[q], why[q] = j, T, 1.0, 1; done = True; break
+                if (h[j] - T if s > 0 else T - l[j]) >= (g + T * tout[q]) * (1 - 1e-6): xm[q], xp[q], xk[q], why[q] = j, T, 1.0, 1; done = True; break
             j += 1
         if not done:
             y = X[q]
@@ -70,7 +70,7 @@ def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, throug
                     else:
                         for j in range(u, min(y + rest[q], N - 1) + 1):
                             if hasS and (l[j] <= S if s > 0 else h[j] >= S): xm[q], xp[q], xk[q], why[q] = j, (min(S, o[j]) if s > 0 else max(S, o[j])), 0.0, 2; done = True; break
-                            if (h[j] - E if s > 0 else E - l[j]) >= (max(tick[j], E * 1e-9) + E * through) * (1 - 1e-6): xm[q], xp[q], xk[q], why[q] = j, E, 1.0, 3; done = True; break
+                            if (h[j] - E if s > 0 else E - l[j]) >= (max(tick[j], E * 1e-9) + E * tout[q]) * (1 - 1e-6): xm[q], xp[q], xk[q], why[q] = j, E, 1.0, 3; done = True; break
                 z = y + rest[q] + 1
             if not done:
                 if z >= N: continue
@@ -82,8 +82,13 @@ def _walk(o, h, l, c, tick, nxt, I, side, lim, valid, X, tgt, stop, rest, throug
 def orders(i, side, size, lim, valid, x, tgt=None, stop=None, rest=0):
     n = len(i); f = lambda v: np.broadcast_to(np.asarray(v, float), n).copy(); g = lambda v: np.broadcast_to(np.asarray(v, np.int64), n).copy()
     d = pd.DataFrame({"i": g(i), "side": f(side), "size": f(size), "lim": f(lim), "valid": g(valid), "x": g(x), "tgt": f(nan if tgt is None else tgt), "stop": f(nan if stop is None else stop), "rest": g(rest)}); return d[np.isfinite(d.lim) & (d["size"] > 0) & (d.side != 0)].reset_index(drop=True)
+KRAKEN = ((0, 2, 5, 10, 20, 30, 50), (0, .29, .41, .64, .87, .96, 1))      # fills_check.py: how often Kraken Futures filled in 2022, by how far (bps) Binance went beyond the limit
+def drawn(a, n):
+    """How far beyond (share of the price) each order needs the market to go, drawn so that the shares filled are KRAKEN's. The same draw for the same coin and orders."""
+    u = np.random.default_rng([ord(x) for x in a["coin"]]).random((2, n)); return np.interp(u, KRAKEN[1], KRAKEN[0]) * 1e-4
 def walk(a, O, through=0.0, lag=1):
-    r = _walk(a["o"], a["h"], a["l"], a["c"], a["tick"], a["nxt"], O.i.to_numpy(), O.side.to_numpy(), O.lim.to_numpy(), O.valid.to_numpy(), O.x.to_numpy(), O.tgt.to_numpy(), O.stop.to_numpy(), O.rest.to_numpy(), through, lag)
+    tin, tout = drawn(a, len(O)) if through == "kraken" else np.full((2, len(O)), float(through))
+    r = _walk(a["o"], a["h"], a["l"], a["c"], a["tick"], a["nxt"], O.i.to_numpy(), O.side.to_numpy(), O.lim.to_numpy(), O.valid.to_numpy(), O.x.to_numpy(), O.tgt.to_numpy(), O.stop.to_numpy(), O.rest.to_numpy(), tin, tout, lag)
     O = O.copy()
     for k, v in zip(("em", "ep", "ek", "xm", "xp", "xk", "why"), r): O[k] = v
     O["g"] = O.side * (O.xp / O.ep - 1); O["fee"] = np.where(O.ek > 0, MAKER, MARKET) + np.where(O.xk > 0, MAKER, MARKET) * O.xp / O.ep

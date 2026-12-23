@@ -14,5 +14,4 @@ def rule(a, d, ex, hold=4):
     return sim.orders(B["i"], w, np.nan_to_num(np.abs(x)) / hold, lim, 60, B["i"] + 60 * hold, rest=60 if ex == "limit" else 0)
 if __name__ == "__main__":
     R = [book.result(rule, f"A d{d} {ex}", (d, ex), verbose=False)[0] for ex in ("market", "limit") for d in (0, .5, 1)]
-    book.table(R, ["sharpe", "t", "sharpe before costs", "late", "2 bps beyond", "5 bps + spread", "orders filled %", "gain a filled trade, bps", "its error", "costs", "after costs", "the filled, from the decision's price", "missed, would have made", "all, if every order were filled there", "right, of 100", "filled, trades a day"])
-    for o in R: print(o["name"], o["sharpe by year"], o["purchases, sales: after costs"], o["beside the bot"])
+    book.table(R)

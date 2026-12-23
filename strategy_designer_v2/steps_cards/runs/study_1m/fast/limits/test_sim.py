@@ -10,6 +10,8 @@ F = [100, 100, 100, 100]; go = lambda rows, th=0.0, **k: sim.walk(mk(rows), sim.
 def test_touch_is_not_a_fill(): assert go([F, [100, 100, 99, 100], *[F] * 6]).em == -1
 def test_through_by_a_tick_is_a_fill_at_the_limit(): r = go([F, F, [100, 100, 98.99, 100], *[F] * 6]); assert (r.em, r.ep, r.ek, r.xm, r.xp, r.xk) == (2, 99, 1, 6, 100, 0)
 def test_through_by_2_bps(): assert go([F, [100, 100, 98.99, 100], *[F] * 6], 2e-4).em == -1 and go([F, [100, 100, 98.96, 100], *[F] * 6], 2e-4).em == 1
+def test_the_fills_drawn_from_kraken():
+    n = 20000; x = np.sort(sim.drawn({"coin": "T"}, n)[0]) * 1e4; assert [round(float((x <= q).mean()), 1) for q in (2, 5, 10, 20)] == [.3, .4, .6, .9] and x.max() <= 50
 def test_not_in_the_minute_of_the_decision_nor_after_its_time(): low = [100, 100, 90, 100]; assert go([low, *[F] * 7]).em == -1 and go([F, F, F, F, low, F, F, F]).em == -1 and go([F, F, F, low, F, F, F, F]).em == 3
 def test_already_beyond_is_a_market_order(): r = go([F, [98, 99, 97, 98], *[F] * 6]); assert (r.em, r.ep, r.ek) == (1, 98, 0) and abs(r.fee - 9.5e-4 * (1 + 100 / 98)) < 1e-12
 def test_worst_order_protection_before_target():
