@@ -47,7 +47,7 @@ def funding(index, cols):
         for f in (LOCAL / f"krakenfutures_{c}USD_funding_1h.csv",):
             if f.exists():
                 F.loc[:, c] = read_rate(f).reindex(index)
-        for f in b.glob(f"*{c}USDT*"):
+        for f in b.glob(f"{c}.csv.gz"):
             F[c] = F[c].fillna(read_rate(f).reindex(index))
     return F
 
