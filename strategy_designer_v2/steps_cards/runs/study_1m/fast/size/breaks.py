@@ -8,6 +8,7 @@ RULES AND BAR, written and committed before any result (2026-12-24, 00:40 Paris)
   Rule 11 beside it: the neighbours (k and H a third shorter and longer) and double cost.
 - Expected (scales' table): under 4 hours breaks come back, at 24 hours they go on a little. What pays, if anything, is 24 h followed when a large move is expected (the cost is then small beside the move). A size alone
   cannot pay: on `flip` (same sizes, ways at random) every variant must lose its costs. If one earns there, the simulator is wrong.
+Found after the run: the forecast has no value on Binance in 2018 (its line needs a year of hours), so this test covers 2019 to 2021. states.py uses the last day's swing instead, known from 2018.
 Why this can't leak: S and its fifths use hours closed before the placement; the fifths' limits come from the year before; orders.py fills from the next minute on."""
 import json, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -38,7 +39,7 @@ def coin(a):
         if S is None or not S.notna().any(): continue
         i, s, t = places(S, t0, len(o), H); p = last_close(cl, i)
         if sel != "all": L = LIM[H, sel].reindex(t - pd.Timedelta("1h")).to_numpy(); s = np.where((s > L) if sel == "largest" else (s < L), s, np.nan)
-        T, G, K = orders.sim(o, h, l, cl, i, p * (1 + k * s), p * (1 - k * s), p, H * 60, H * 60, way, 2., late, day0, days, fast.COST); out[name] = (t0, T, G, K, d0)
+        T, G, K = orders.sim(o, h, l, cl, i, p * (1 + k * s), p * (1 - k * s), p, H * 60, H * 60, way, 2., late, day0, days, fast.COST, i * 0); out[name] = (t0, T, G, K, d0)
     return c, out
 LIM = {}
 def run(jobs, seed=0, save=None, verbose=True):

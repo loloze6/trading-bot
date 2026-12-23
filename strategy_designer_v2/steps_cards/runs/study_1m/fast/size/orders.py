@@ -5,7 +5,7 @@ sim(...)    one coin. At each placement (a minute's index i, known from the minu
 FILLS       - a touched level is a MARKET order sent then: filled at the WORSE, for us, of the level and the next minute's open (and of the minute's own open when it jumped over a stop). Same for the protection.
             - both levels touched in one minute: the worst order of events. Following: in at one, out at the other, at once. Against: the side that closes the minute worse.
             - in the entry's own minute the protection counts as touched whenever that minute went that far.
-            - protection: following, the opposite level; against, `far` times the level's distance from the centre. Then out at the open, `hold` minutes after the entry.
+            - protection: following, the opposite level; against, `far` times the level's distance from the centre. Then out at the open, `hold` minutes after the entry, or at the minute `until` if it comes first (0: none).
             - late=N: the entry and every exit are done N minutes after their moment, at that minute's open; nothing protects meanwhile.
             - a missing minute trades nothing: the next one that exists is used.
 judge(...)  the measures of fast.py on these trades: equal money a coin over the coins open that day, 9.5 bps on every dollar traded, funding by the hour held. The position keeps its entry size.
@@ -30,7 +30,7 @@ def _fill(o, m, level, buy, late, stop):
     g = o[m] if stop else level                          # a stop order jumped over by the minute's open
     p = max(level, g, o[j]) if buy else min(level, g, o[j]); return p, m
 @nb.njit(cache=True)
-def sim(o, h, l, c, at, up, dn, centre, valid, hold, way, far, late, day0, days, cost):
+def sim(o, h, l, c, at, up, dn, centre, valid, hold, way, far, late, day0, days, cost, until):
     """trades: entry minute, exit minute, side, entry, exit, level, how it ended (0 time, 1 protection, 2 both in one minute); and gain before costs, costs by day"""
     n = len(o); T = np.empty((len(at), 7)); k = 0; free = 0; G = np.zeros(days); K = np.zeros(days)
     for q in range(len(at)):
@@ -50,7 +50,7 @@ def sim(o, h, l, c, at, up, dn, centre, valid, hold, way, far, late, day0, days,
         if np.isnan(e): continue
         if way > 0: stop = dn[q] if level == up[q] else up[q]
         else: stop = centre[q] + far * (level - centre[q])
-        end = em + hold; how = 0; x = np.nan; xm = -1; j = em
+        end = min(em + hold, until[q]) if until[q] > 0 else em + hold; how = 0; x = np.nan; xm = -1; j = em
         while j < min(end, n):
             if not np.isnan(o[j]) and ((l[j] <= stop) if side > 0 else (h[j] >= stop)):
                 x, xm = _fill(o, j, stop, side < 0, late, True); how = 2 if (both and j == m) else 1; break
@@ -94,7 +94,7 @@ def judge(R, live, name, extra=None):
     if len(y) > 200: u = (y / y.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); out["beside the bot"] = {"correlation, 7 days": round(float(y.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x)}
     return {**out, **(extra or {})}, d, T
 def test():
-    f = lambda *r: tuple(np.array(x, float) for x in zip(*r)); one = lambda B, up, dn, way, valid=10, hold=3, far=2., late=0: sim(*B, np.array([1]), np.array([up]), np.array([dn]), np.array([(up + dn) / 2]), valid, hold, way, far, late, 0, 1, 0.)[0]
+    f = lambda *r: tuple(np.array(x, float) for x in zip(*r)); one = lambda B, up, dn, way, valid=10, hold=3, far=2., late=0: sim(*B, np.array([1]), np.array([up]), np.array([dn]), np.array([(up + dn) / 2]), valid, hold, way, far, late, 0, 1, 0., np.array([0]))[0]
     q = (100, 100, 100, 100); B = f(q, q, (100, 103, 100, 102), (102.5, 104, 102, 103), (103, 103, 103, 103), (105, 105, 105, 105), (105, 105, 105, 105), (105, 105, 105, 105))
     t = one(B, 101., 99., 1); assert t[0, :6].tolist() == [2, 5, 1, 102.5, 105, 101], t                 # filled at the next minute's price, worse than the level; out at the open 3 minutes later
     t = one(B, 101., 99., -1, far=9.); assert t[0, 2:5].tolist() == [-1, 101, 105], t                 # against: sold at the level, the next price was better, not granted
@@ -107,7 +107,7 @@ def test():
     px = fast.panel("1h", coins=["BTC", "ETH"]); C = px["close"]["2018":"2019"]; p2 = {**px, "close": C}; on = pd.Series((np.arange(len(C)) // 24) % 3 == 0, C.index); pos = pd.DataFrame({x: on * 1. for x in C}); R = {}   # long one day in three, on the closes of the hours
     for x in C:
         v = np.repeat(C[x].ffill().bfill().to_numpy(), 60); at = np.flatnonzero(on & ~on.shift(1, fill_value=False)); at = at * 60; big = np.full(len(at), .5)   # every "minute" of an hour holds its close, so a fill inside it is that close
-        T, G, K = sim(v, v, v, v, at, big, big * 0, big, 1, 1440, 1, 2., 0, 0, len(v) // 1440, fast.COST); R[x] = (C.index[0], T, G, K, C.index[0])
+        T, G, K = sim(v, v, v, v, at, big, big * 0, big, 1, 1440, 1, 2., 0, 0, len(v) // 1440, fast.COST, at * 0); R[x] = (C.index[0], T, G, K, C.index[0])
     days = pd.date_range(C.index[0], periods=len(C) // 24); mine, d, _ = judge(R, pd.DataFrame(True, days, list(C)), "x"); his = fast.judge(pos, p2, "x", save=False, verbose=False)["as decided"]
     print("long one day in three, fast.py | here:", *[(k, his[a], mine[k]) for k, a in (("sharpe", "sharpe"), ("t", "t"), ("a day, % of the account", "a day, % of the account"), ("gain a trade before costs, bps", "gain a trade before costs, bps of its size"), ("after costs", "after costs"))])
     h, r, g, c, u, t, n = fast.run(pos, p2); e = ((g - c - u).sum(axis=1) / n).resample("D").sum(); k = d.corr(e); print("same days, correlation", round(k, 4)); assert k > .99 and abs(his["sharpe"] - mine["sharpe"]) < .15      # fast.py keeps the size constant hour by hour, here it is set at the entry
