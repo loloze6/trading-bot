@@ -1,6 +1,7 @@
 """The research judges what pays at the engine's cost (about 16 bps a trade); the bot pays 9.5. Do we turn away ideas that pay?
   STUDY_CACHE=DIR VENV_PYTHON runs/study_1m/paid_choice.py count      how many confirmed ideas change side in step 6 at the paid cost
   STUDY_CACHE=DIR VENV_PYTHON runs/study_1m/paid_choice.py replay     the replay without hindsight, its rule unchanged, choosing at the paid cost
+  STUDY_CACHE=DIR VENV_PYTHON runs/study_1m/paid_choice.py price      that replay beside the committed one, both priced at the paid cost with funding
 RULES, written before any result (2026-12-23):
 - Paid cost of a coin: 5 bps, the public book's cost for 250 USD (depth.jsonl, median), and 0.86 bps, so that the average trade of the replay
   costs the 9.5 bps really paid (traded_costs.py). One value a coin, all years. A record's return is given back (engine's cost - paid cost) x the share traded.
@@ -14,7 +15,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
-HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); PAID = sys.argv[1] in ("count", "replay")
+HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); PAID = sys.argv[1] in ("count", "replay", "price")
 if PAID: os.environ["PORTFOLIO_RULE_JUDGE_CACHE"] = os.environ["STUDY_CACHE"] + "/judge_paid"
 import capacity as cp, replay_days as rd
 from replay_days import jr, bt, STEPS
@@ -44,6 +45,23 @@ if __name__ == "__main__":
         t = rows.groupby(["bar", "common", "engine", "paid"]).size(); print("costs, bps:", {c: (round(1e4 * bt.engine_cost(c), 1), round(1e4 * paid(c), 1)) for c in D.index[:30]}); print(t.to_string()); print("no chart", int(rows.engine.isna().sum()))
         new = rows[(~rows.common) & (rows.engine == "does not pay") & (rows.paid != "does not pay")]; print("enter:", len(new), dict(Counter(new.bar))); new.to_csv(HERE / "paid_choice_enter.csv", index=False)
         (HERE / "paid_choice_count.json").write_text(json.dumps([dict(zip(t.index.names, map(str, i)), n=int(v)) for i, v in t.items()], indent=1) + "\n")
+    elif sys.argv[1] == "price":
+        import cross_section as cs; base = rd.load(); jr._common, jr._research = common, research
+        R = json.loads((HERE / "paid_choice_replay.json").read_text())["rules"]["distinct_bets"]; held = R["held_by_step"]; names = sorted({h for v in held.values() for h in v})
+        with ProcessPoolExecutor(3) as ex: B = dict(ex.map(rd.one, names, chunksize=2))
+        alls = sorted(k for k, r in jr.ROWS.items() if jr.up.has_common_record(r)); W = json.loads((STEPS / "04_backtest/windows/research_2016.json").read_text()); l = []
+        jr._dw = pd.Series({d: i + 1 for i, w in enumerate(W) for d in pd.date_range(w["test"]["start"], w["test"]["end"])})
+        for k, hs in held.items():
+            w = jr.weights(hs, None, "erc", frozenset(range(1, int(k) + 1)), alls); a, z = W[int(k)]["test"]["start"], W[int(k)]["test"]["end"]
+            l.append(pd.concat([B[h][(B[h].index.get_level_values(0) >= a) & (B[h].index.get_level_values(0) <= z)].fillna(0) * v for h, v in w.items()]).groupby(level=[0, 1]).sum())
+        new = pd.concat(l).sort_index(); new.columns = ["r", "p", "t"]
+        def price(x, fund=True):
+            day, c = x.index.get_level_values(0), x.index.get_level_values(1).str[:-3]; F = cs.funding(pd.date_range(day.min(), day.max()), sorted(c.unique())).stack(); f = F.reindex(pd.MultiIndex.from_arrays([day, c])).to_numpy(); f = np.where(np.isnan(f), .000237, f)
+            add = c.map({k: max(bt.engine_cost(k), 0) - paid(k) for k in c.unique()}).to_numpy(); return (x.r + x.t * add - (x.p * f if fund else 0)).groupby(level=0).mean()
+        chk = price(new, False); print("check: rebuilt, no funding, Sharpe", round(chk.mean() / chk.std() * 365 ** .5, 3), "the judge's", R["figures"]["2018-2026"]["sharpe"]); out = {}
+        ref = json.loads(__import__("gzip").open(STEPS / "orchestration/combine/portfolios/v28/honest.held.json.gz").read())["distinct_bets"]
+        for n, x in (("chosen at the engine's cost", base), ("chosen at the paid cost", new)): d = price(x); out[n] = cp.show(d * cp.at20(lambda m: d * m)) | {"sharpe from 2025": round(d["2025":].mean() / d["2025":].std() * 365 ** .5, 2)}; print(n, out[n])
+        out["strategies in common, share"] = round(float(np.mean([len(set(ref[k]) & set(v)) / len(v) for k, v in held.items() if k in ref])), 2); print(out["strategies in common, share"]); (HERE / "paid_choice.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
     else:
         jr._common, jr._research = common, research
         ref = json.loads((STEPS / "orchestration/combine/portfolios/v28/honest.json").read_text()); keys = jr.universe(ref["made_before"]); print("universe", len(keys)); assert len(keys) == ref["universe"]

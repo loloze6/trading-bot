@@ -38,3 +38,22 @@ if __name__ == "__main__" and sys.argv[1] == "run":
     jo.OUT = HERE / "noon"; jo.RAW = CACHE / "raw_noon"; todo = [j for j in jo.jobs() if j[2]["bar"] == "1d" and not (jo.OUT / f"{jo.name(j[0])}.csv.gz").exists()]; t0 = time.time()
     with ThreadPoolExecutor(int(sys.argv[2])) as ex:
         for i, (j, res) in enumerate(zip(todo, ex.map(jo._safe, todo)), 1): print(i, len(todo), j[0][:50], len(j[1]), "windows;", res, f"{(time.time()-t0)/60:.0f} min", flush=True)
+if __name__ == "__main__" and sys.argv[1] == "read":
+    import gzip, traded as T, joined_replay as jo, capacity as cp
+    jr, STEPS = T.jr, T.STEPS; J = {x: (ws, r) for x, ws, r in jo.jobs()}; day1 = [x for x in J if J[x][1]["bar"] == "1d"]
+    D = {x: pd.read_csv(HERE / "noon" / f"{jo.name(x)}.csv.gz", parse_dates=["day"]).set_index(["day", "coin"])[["ret", "prev_pos", "turn"]] for x in day1}
+    held = json.load(gzip.open(STEPS / "orchestration/combine/portfolios/v28/honest.held.json.gz"))["distinct_bets"]; alls = sorted(k for k, r in jr.ROWS.items() if jr.up.has_common_record(r))
+    W = json.loads((STEPS / "04_backtest/windows/research_2016.json").read_text()); jr._dw = pd.Series({d: i + 1 for i, w in enumerate(W) for d in pd.date_range(w["test"]["start"], w["test"]["end"])}); l = []
+    for k, hs in held.items():
+        if int(k) < 18: continue
+        w = jr.weights(hs, None, "erc", frozenset(range(1, int(k) + 1)), alls); a, z = W[int(k)]["test"]["start"], W[int(k)]["test"]["end"]
+        l += [(D[h][(D[h].index.get_level_values(0) >= a) & (D[h].index.get_level_values(0) <= z)].fillna(0) * v).reset_index() for h, v in w.items() if h in D]
+    n = pd.concat(l); n.columns = ["day", "coin", "r", "p", "t"]; n["bar"] = "1d"; n = n.set_index(["day", "coin", "bar"]); P = T.parts()["joined"]; b = P.index.get_level_values("bar")
+    mid, no, rest = T.priced(P[b == "1d"], T.COST), T.priced(n, T.COST), T.priced(P[b != "1d"], T.COST); X = pd.concat({"midnight": mid, "noon": no, "rest": rest}, axis=1); print("days", len(X), "missing", X.isna().sum().to_dict()); X = X.dropna(subset=["midnight", "noon"]).fillna(0)
+    X["half and half"] = (X.midnight + X.noon) / 2; X["whole book, midnight"] = X.midnight + X.rest; X["whole book, half and half"] = X["half and half"] + X.rest
+    wk = X.resample("7D").sum(); sh = lambda z: round(float(z.mean() / z.std() * (365 / 7) ** .5), 2); out = {"correlation of the 7-day sums": round(float(wk.midnight.corr(wk.noon)), 2), "days": len(X)}
+    for c in X.columns.drop("rest"):
+        s = cp.at20(lambda m: X[c] * m); e = X[c] * s; out[c] = {"sharpe, 7-day sums": sh(wk[c]), "yearly at a 20 % fall": cp.show(e)["yearly"], "size": round(s, 2), "sharpe by year": {int(y): sh(v) for y, v in wk[c].groupby(wk.index.year)}, "sharpe from 2025": sh(wk[c]["2025":])}
+    g = np.random.default_rng(1); i = g.integers(0, len(wk), (5000, len(wk))); f = lambda c: (lambda v: v.mean(1) / v.std(1) * (365 / 7) ** .5)(wk[c].to_numpy()[i])
+    d = f("half and half") - f("midnight"); out["half and half minus midnight, 1 draw in 10 below / above"] = [round(float(np.quantile(d, q)), 2) for q in (.1, .9)]; r = f("noon") - f("midnight"); out["noon minus midnight, 1 in 10 below / above"] = [round(float(np.quantile(r, q)), 2) for q in (.1, .9)]
+    print(json.dumps(out, indent=1)); (HERE / "noon.json").write_text(json.dumps(out, indent=1) + "\n")
