@@ -12,6 +12,7 @@ RULES, written before any result of this file:
   100 of 1,000 draws leaving out, strategy by strategy, the same number of trades at random. The gain a day at a 20 % worst fall is shown for both.
 - A new question, a new count: 2 variants judged. Shown beside, never chosen from: the same for daily, 4-hour and hourly strategies apart (6 looks), and the gain of a trade by fifth of
   the size expected (3 tables). The forecast had 4 forms before this, none chosen on these trades.
+- (Reading fixed before any result: a window's first day is left out, as the replay does; without it the days did not match.)
 - Expected: neither passes. Leaving half the trades out loses variety; perhaps something on the hourly ones, whose gain a trade is nearest the cost.
 Proof of the reading: the trades put back together must give the replay's days (correlation over 0.999, Sharpe within 0.05), else nothing is judged.
 Why this can't leak: the forecast at the hour of entry uses hours closed by then; the usual holding uses trades ended before the window; `largest` compares with the year before."""
@@ -35,7 +36,8 @@ def trades(a):
         new = (s != np.r_[0, s[:-1]]) & (s != 0); i = np.where(s != 0, np.cumsum(new), 0); j = np.r_[0, i[:-1]]; turn = (i != j) & (i > 0) & (j > 0)      # i: the trade held after the bar; j: the one that earned over it
         day = g.timestamp.dt.normalize().to_numpy(); e = np.flatnonzero(new); ends = np.r_[[np.flatnonzero(i == x)[-1] for x in range(1, len(e) + 1)]]
         T.append(pd.DataFrame({"id": n + np.arange(1, len(e) + 1), "coin": c[:-3], "entry": g.timestamp.to_numpy()[e] + pd.Timedelta(hours=hrs), "end": g.timestamp.to_numpy()[ends] + pd.Timedelta(hours=2 * hrs), "hours": (ends - e + 1) * hrs, "way": s[e]}))
-        old = np.where(j > 0, j, i); x = pd.DataFrame({"id": old, "day": day, "g": gross, "t": np.where(turn, np.abs(drift), t), "p": q * hrs / 24}); y = pd.DataFrame({"id": i, "day": day, "g": 0., "t": np.abs(p), "p": 0.})[turn]; x = pd.concat([x, y]); x = x[x.id > 0]; x["id"] += n; D.append(x.groupby(["id", "day"]).sum().reset_index().assign(coin=c[:-3])); n += len(e)
+        old = np.where(j > 0, j, i); x = pd.DataFrame({"id": old, "day": day, "g": gross, "t": np.where(turn, np.abs(drift), t), "p": q * hrs / 24}); y = pd.DataFrame({"id": i, "day": day, "g": 0., "t": np.abs(p), "p": 0.})[turn]; x = pd.concat([x, y]); x = x[(x.id > 0) & (x.day > day[0])]; x["id"] += n;   # the replay counts a window from its second day
+        D.append(x.groupby(["id", "day"]).sum().reset_index().assign(coin=c[:-3])); n += len(e)
     T, D = pd.concat(T), pd.concat(D); usual = {}
     out = []
     for step, w, a0, z0 in spans:
