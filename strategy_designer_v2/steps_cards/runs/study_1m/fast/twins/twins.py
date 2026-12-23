@@ -69,6 +69,7 @@ def book(C, V, bar, form, trade, enter=2., stop=None, limit=None, every=False, s
         base = max(s - 1, 0)      # the last close before the renewal: gap 0
         for a, b, sw in ps:
             dead = min(last[a], last[b]); z = min(e, idx.searchsorted(dead) + 1); died = z < e
+            if z - base < 3: continue       # a coin gone at the renewal: no trade
             x = np.log(F[a].to_numpy()[base:z]); y = np.log(F[b].to_numpy()[base:z]); g = (x - x[0]) - (y - y[0]); u = g / sw; k, N, rest = 1, len(g), False
             while k < N - 1:
                 if rest is True: break

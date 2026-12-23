@@ -2,6 +2,6 @@
 Rules, bar and variants: header of `twins.py`, committed before the first result. Prices: `fetch_hourly.py` (Binance spot to 2021-12, dead coins in).
 
 ## State
-Prices being fetched; no result read.
+First batch and exits read (22 variants, all failed: `base.json`, `exits.json`). Next: gaps made in hours (`fast_gaps.py`, rules in its header).
 
-## Variants tried: 0
+## Variants tried: 22 (48 more counted for `fast_gaps.py`)
