@@ -38,7 +38,7 @@ does the bot go on trading the portfolio the research tested?**
 ## Options not taken (parked)
 | Option | Why parked |
 |---|---|
-| Leave positions, resume by replaying every candle recorded since the run's first warm-up | exact (as if never stopped), but the replay grows with the run and it is more code; worth building if restarts turn out frequent (stage 4's connectivity run counts them) |
+| Leave positions, resume by replaying every candle recorded since the run's first warm-up | exact (as if never stopped), but the replay grows with the run and it is more code; worth building if restarts turn out frequent (stage 4's connectivity run counts them). **Taken up 2026-12-23** after the restart of 12-21 lost 63 trades: `02_restart_plan.md` (a plan, not built) |
 | Save the state to a file every hour and load it | a saved Python object breaks when the code changes; a second copy of the state to keep consistent |
 | A stop that keeps positions open on purpose (e.g. a short update) | with the replay above, if ever |
 
