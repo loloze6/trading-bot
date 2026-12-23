@@ -70,7 +70,7 @@ def funding():
     f = pd.DataFrame(0.0, IDX, COINS)
     for c in COINS:
         d = pd.read_csv(LOCAL / f"krakenfutures_{c}USD_funding_1h.csv", index_col=0, parse_dates=True); d = d[d.index < "2022-01-01"].funding_rate
-        d.index = d.index.floor("h"); d = d.groupby(level=0).sum(); f.loc[d.index.intersection(IDX), c] = d
+        d.index = d.index.floor("h"); f[c] = d.groupby(level=0).last().reindex(IDX, method="ffill", tolerance=pd.Timedelta(hours=7)).fillna(0)   # rates are per hour, a row every 8 h
     return f
 def score(pos, ret, live, cost=9.5e-4, late=0, fund=None):
     """ret[T] = simple return close T-1 -> T. Returns the daily series and a dict."""
