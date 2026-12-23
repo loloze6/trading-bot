@@ -3,7 +3,9 @@
   VENV_PYTHON final.py read    ONCE, only after the study session's yes: 2022-01-01 to 2026-08-31 -> fast/final_reads/learning_trees_4h.json, fast/results/learning_trees_4h_final.json
 Signals from Binance spot's hours (as to 2021; a coin Binance no longer lists has no signal, so no position); a new model every 3 months goes on, taught on all the hours before it.
 Judged on fast.panel's prices: from 2022-03 those of Kraken Futures, which the bot trades.
-WRITTEN BEFORE: it holds if the Sharpe after costs is at least 0.5 AND it still earns after costs one bar late. To 2021 on Kraken: Sharpe 3.03, one hour late 2.80.
+and, in the SAME run, on Binance's closes, the source it was chosen on (rule 16) -> results/learning_trees_4h_binance_final.json.
+WRITTEN BEFORE (rule 16): it holds only if BOTH give a Sharpe after costs of at least 0.5 and BOTH still earn (Sharpe above 0) one hour late. To 2021: Kraken 3.03, late 2.80; Binance 3.82, late 2.91.
+Not before the checker has rebuilt it to 2021 and the study session has said yes.
 EXPECTED: much less than to 2021 (more bots, tighter markets): Sharpe 0.5 to 1.5, weaker in 2025 and 2026. Under 0.5: the bet has died or never was, and direction 2 steps back.
 Why this can't leak: walk.py's reasons; the positions are made before the judged prices are opened; days after 2026-08-31 are not asked for."""
 import os, sys
@@ -30,6 +32,7 @@ if __name__ == "__main__":
     with get_context("fork").Pool(4) as pool: got = pool.map(part, [Q[i:i + 2] for i in range(len(Q) - 1)], chunksize=1)
     size, way = (pd.concat([g[j] for g in got]).reindex(base["close"].index) for j in (0, 1)); pos = W.rule((size * way * base["s"] * 2).where(base["age"] >= 2160))
     px = fast.panel("1h", final=None if dry else NAME)
+    pb = {"close": base["close"].where(base["age"] >= 2160)["2018-04-01":], "bar": "1h", "from": px["from"], "read": px["read"]}
     if dry: px["close"] = px["close"]["2018-04-01":]
-    fast.judge(pos, px, NAME, save=not dry)
+    for p, n in ((px, NAME), (pb, NAME + "_binance")): fast.judge(pos, p, n, save=not dry)
     if dry: h, r, g, c, f, t, n = fast.run(pos, px); (g - c - f).sum(axis=1).div(n).fillna(0).resample("D").sum().rename("after_costs").to_csv(W.RES / "trees_4h_daily_to_2021.csv.gz", float_format="%.6g")
