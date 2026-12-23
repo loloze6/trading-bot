@@ -1,6 +1,6 @@
 # Direction 2, learning: state
 
-**2026-12-24, 00:35 Paris. `learning_trees_4h` passes the bar to 2021, also at prices one could have had. Nothing after 2021 has been read. Waits for the checker's rebuild (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
+**2026-12-24, 00:45 Paris. `learning_trees_4h` passes the bar to 2021, at prices one could have had, on the coins most traded at the time and on coins it never saw; 17 of 17 neighbours pass. No result after 2021 has been read; the data for it is fetched, counts only. Waits for the checker (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
 
 ## What it is
 Every hour, for each coin, a model taught on the past only weighs 40 signals made from prices and volumes, and says how large the move of the next 4 hours will be and which way. The bot enters when the expected gain passes the 19 bps of going in and out, and leaves when the expected way changes. Rules and settings: `walk.py`'s header, committed before the results. No number was tuned.
@@ -52,7 +52,7 @@ Per dollar traded on `list`: our coins 26.1 bps, the others 27.7. Our 25 do not 
 | A few days | without the best 20: 3.11; every half-year above 1.1 |
 | Luck of the seed (older fast.py) | three others: 4.00, 3.99, 3.92 |
 | One family of signals (older fast.py) | without the calendar 3.93, the market 3.15, volumes 3.88, the coin's own moves 2.94 |
-| Neighbouring settings | `tables/neighbours.md`, running |
+| Neighbouring settings, a third lower and higher, and taught on 2 years only | 17 of 17 pass (Binance minute 1: Sharpe 3.22 to 3.86; Kraken, first trade after: 2.78 to 3.49; `tables/neighbours.md`) |
 
 ## Distance to 2 % a day
 Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot with a quarter of the risk in it: 0.23 -> about 0.32 % (Kraken). Closer: other bets not linked to this one; a lower cost.
@@ -64,11 +64,34 @@ Alone, at a 20 % worst fall: 0.18 % a day on Kraken, 0.26 % on Binance. The bot 
 - 2018 on Kraken: 0.92.
 - To 2021 the prices are spot's, not the perpetual's.
 
-## Variants: 17
-8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours. Bar for up to 30: t 2.9. Neighbouring settings (rule 11) are not variants and may not replace the candidate.
+## Trading less (`less.py`, variant 22, for after the final read)
+Stay in until the expected gain the other way passes 19 bps: 39 of 100 dollars traded less; at 15 bps Sharpe 3.11 against 2.30, at 20 bps 2.41 against 1.02 (Binance, minute 1). Money always at work.
+
+On the coins most traded at the time (rule 17, closes): 5.27 against 4.82, at 20 bps 3.51 against 1.84; on coins never seen 4.78 against 4.48, at 20 bps 3.17 against 1.73. All after the candidate's results, on the same days.
+
+## The others' signals added (crossing 11, `together.py`, `tables/together.md`): no set adds
+Asked before: +0.3 on both venues. Sharpe on Binance's minute 1 / Kraken's first trade after: candidate 3.68 / 3.25; Coinbase gap 3.37 / 3.08; 26 crowd signals 3.63 / 3.27; 87 patterns 3.83 / 3.46; all 3.58 / 3.23. Differences of the size another seed makes. What limits this bet to 2021 is not more signals of this kind; trading less moved it more than all of them.
+
+## Ready for the reading
+`final.py fetch` has been run (2026-12-24, about 00:40 Paris; allowed by the study session): Binance's hours and Kraken Futures' mark price to 2026-08-31 are on this container's disk, outside git. Only dates and counts were printed, no price was shown or used. If the container restarts: about 3 minutes to fetch again. Known from the dates alone: the mark starts between 2022-03-22 and 2024-06-27, by coin; XMR has no signal after 2024-02-20 (it left Binance), ONDO none before mid-2025: those coins are then out of the market, their part of the money idle.
+
+## What the bot would need to run it (in words; no build)
+| Need | Measured or known (`live_needs.py`, on data to 2021) |
+|---|---|
+| Inputs | each coin's last 760 closed hours: open, high, low, close, value traded, number of trades, value bought by takers. Signals made from these equal the whole history's exactly. BTC is needed even when it is not traded |
+| Work each hour | 0.05 s for the signals of 20 coins, 0.002 s for the sayings. The wait is for the closed candle, not for the computer |
+| The model | two files of about 330 KB |
+| Teaching, every 3 months | 23 s on one core for 415,000 hours x coins; needs the whole history kept (about 9 years, 25 coins). Taught outside the bot, checked, then given to it |
+| Orders | one a coin and hour at most, as today, where the position changes: 22 to 26 trades a day, 3.6 to 4.4 times this strategy's money traded a day. In quickly: Sharpe 3.7 in the first minute, 3.0 in the fifth (to 2021) |
+| Shorts | needed: 26 hours of 100, against 31 long |
+
+Not known, in order of weight: the price really had on Kraken Futures in the first minute, and the cost there at this pace (at 20 bps little is left); whether the host can read Binance's hours, and how fast they close there. If it cannot: the same trees without volumes on Kraken's own hours did as well to 2021, on Kraken SPOT's hours; Kraken Futures' last trades were stale in 2022, so its mark price or spot would be the input, not tested. What to do when an input is missing: the rule says out, which pays a cost.
+
+## Variants: 22
+8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 4 with the others' signals (crossing 11, `together.py`); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.
 
 ## Shared (`share/signals/`, fast.share_signal's format)
 `learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. `share/raw/learning_trees_<1|4|8|24>h_<move|size>.csv.gz` (`raw.py`): the raw expected move and size, every hour and coin, basis points. Can't leak: known at the hour's close, from a model taught on hours before its quarter.
 
 ## Not looked at
-Other coins as teachers (308 fetched), several horizons together, the other directions' signals (crossing 11), 15 minutes.
+Other coins as teachers (308 fetched), several horizons together, 15 minutes.

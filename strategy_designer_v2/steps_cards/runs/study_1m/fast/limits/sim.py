@@ -9,7 +9,7 @@ RULES (the brief's five)
 5. Random entries lose about the cost (test_sim.py: on made-up prices that cannot be predicted, and on the real minutes).
 - "The best price on our side" (near()): no quotes to 2021, so the last minute's low for a buy, its high for a sale. The last trade itself may be the other side's price: resting there would count the bounce as a fill.
 - Minutes without a candle (the exchange stopped): no fill; a market order waits for the next candle's open. A position still held when the coin's candles end (removed from the exchange, or the last day read) is closed at the last price, at market cost.
-COSTS: a filled limit 2 bps, any market entry or exit 9.5 bps (all included, what the live bot pays); beside: market at 5 bps + half the coin's spread (depth.jsonl). Funding: fast.py's rates, by the minute.
+COSTS: a filled limit 2 bps, any market entry or exit 9.5 bps (all included, what the live bot pays); beside: market at 5 bps + half the coin's spread (depth.jsonl). Funding: fast.py's rates, by the minute; none on file: a long pays the usual rate, a short receives nothing. The way in and the way out are both charged to the trade.
 MONEY: equal money a coin over the coins listed since 90 days that day; the day's return on all the money, positions valued at each midnight (UTC). No borrowing as long as a coin's sizes add to 1 at most.
 Why this can't leak: the loop walks forward from the decision; every price an order uses is its caller's, known at minute i."""
 import os, sys
@@ -92,19 +92,19 @@ def walk(a, O, through=0.0, lag=1):
     # paper: entered at the decision's price, out when due: what a missed order would have made, before costs
     return O
 @njit(cache=True)
-def _days(c, em, ep, xm, xp, side, size, fe, fx, F, D):
+def _days(c, em, ep, xm, xp, side, size, fe, fx, FL, FS, D):
     g = np.zeros(D); f = np.zeros(D); u = np.zeros(D); w = np.zeros(D); t = np.zeros(D)
     for q in range(len(em)):
         if em[q] < 0: continue
         d = em[q] // 1440; z = xm[q] // 1440; p = ep[q]; m = em[q]; f[d] += size[q] * fe[q]; f[z] += size[q] * fx[q] * xp[q] / ep[q]; t[d] += size[q]; t[z] += size[q]
         while True:
             last = d == z; e = xp[q] if last else c[(d + 1) * 1440 - 1]; n = (xm[q] if last else (d + 1) * 1440) - m
-            g[d] += size[q] * side[q] * (e - p) / ep[q]; u[d] += size[q] * side[q] * F[d] * n / 1440; w[d] += size[q] * n / 1440
+            g[d] += size[q] * side[q] * (e - p) / ep[q]; u[d] += size[q] * (FL[d] if side[q] > 0 else -FS[d]) * n / 1440; w[d] += size[q] * n / 1440
             if last: break
             p = e; d += 1; m = d * 1440
     return g, f, u, w, t
-def days(a, O, F=None, market=MARKET):
+def days(a, O, F=None, market=MARKET, maker=MAKER):
     """The coin's days: gain before costs, fees, funding paid, money at work, money traded (shares of the coin's money)."""
     k = O[O.em >= 0]; D = len(a["c"]) // 1440 + 1; ix = pd.to_datetime(a["t0"] * 60, unit="s") + pd.to_timedelta(np.arange(D), unit="D")
-    F = np.full(D, .000237) if F is None else F.reindex(ix).fillna(.000237).to_numpy(); fe, fx = (np.where(k[q] > 0, MAKER, market) for q in ("ek", "xk"))
-    r = _days(a["c"], *(k[q].to_numpy() for q in ("em", "ep", "xm", "xp", "side", "size")), fe, fx, F, D); return pd.DataFrame(dict(zip(("gross", "fee", "fund", "work", "traded"), r)), index=ix)
+    F = np.full(D, nan) if F is None else F.reindex(ix).to_numpy(float); FL, FS = np.where(np.isnan(F), .000237, F), np.nan_to_num(F); fe, fx = (np.where(k[q] > 0, maker, market) for q in ("ek", "xk"))
+    r = _days(a["c"], *(k[q].to_numpy() for q in ("em", "ep", "xm", "xp", "side", "size")), fe, fx, FL, FS, D); return pd.DataFrame(dict(zip(("gross", "fee", "fund", "work", "traded"), r)), index=ix)

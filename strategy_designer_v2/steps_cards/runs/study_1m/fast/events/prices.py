@@ -1,7 +1,7 @@
 """Prices around an event, from public archives. bars(coin): 15-minute dollar bars of a coin on Binance spot (USDT pair; before it exists, BTC pair x BTC). minutes(coin, day): one-minute
 opens in dollars. gate(coin, month): one-minute opens on Gate.io (coins not yet on Binance). at(coin, t): the price a taker finds at t = the open of the first bar starting at or after t.
 Why this can't leak: at(t) reads the first price AT or AFTER t, never one before; nothing after 2021-12-31 is on disk or asked for."""
-import functools, gzip, io, sys, urllib.error, zipfile
+import functools, gzip, io, sys, threading, urllib.error, zipfile
 from pathlib import Path
 import numpy as np, pandas as pd
 import os; os.environ.setdefault("STUDY_CACHE", "/root/events_data"); sys.path.insert(0, str(Path(__file__).resolve().parents[2])); from fetch_binance_daily import get
@@ -32,7 +32,7 @@ def _z(u):
     except urllib.error.HTTPError as e:
         if e.code == 404: return None
         raise
-def save(f, how, *a, **k): t = f.with_name(f"part-{f.name}"); how(t, *a, **k); t.rename(f)     # whole or not at all
+def save(f, how, *a, **k): t = f.with_name(f"part-{threading.get_ident()}-{f.name}"); how(t, *a, **k); t.rename(f)     # whole or not at all
 def fetch_day(p, day):
     """One-minute opens of a Binance pair for one UTC day (ms of its midnight); kept on disk, an absent day as an empty file."""
     f = M1 / f"{p}-{day}.npy"
