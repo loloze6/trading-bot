@@ -102,6 +102,15 @@ It would help if it is real (`momentum_adds.py`, days to 2021): correlation with
 
 Expected before: 33 to 38 %. It is better, and three things hold it down: **from 2025 it gives about +14 % a year** (Sharpe 0.5 to 0.7 ± 0.78); the size is chosen knowing the worst fall; the ideas were written by a model that knows these years.
 
+**Checked by the independent checker (2026-12-24, `study_1m/fast/checker/CHECKS.md`): HOLDS on what was rebuilt.** Five of the most held daily strategies from raw prices: 12,324 coin-days held, none differs, none uses a later price; the weights use only past windows; the table comes back to the point. To say beside the figure:
+| Each at its own 20 % worst fall | A year | Sharpe | From 2025 |
+|---|---|---|---|
+| as published | +55 % | 1.77 | +14 % |
+| without its 10 best days of 1,690 (worst days kept) | +25 % | 1.24 | -4 % |
+| without its 2 best coins (ZEC, ETH) | +36 % | 1.65 | +3.5 % |
+
+November 2024 alone gave 40 of the 220 points won. Not checked: the 71 other strategies' signals (the sixteen 4-hour and hourly ones included); who may be held is not free of hindsight (step 5 reads all years). Asked, not answered yet: the same positions on Kraken's mark price from 2022-03, since its last trades were often stale.
+
 **12. The cost of a trade is what the result hangs on** (traded prices, trades sent):
 | Cost | 4 bps | 6 | 8 | **9.5 (paid)** | 12 | 16 (the engine) |
 |---|---|---|---|---|---|---|
@@ -249,7 +258,7 @@ Set aside: a pre-trained price model (Kronos): its training years very likely co
 | 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 | opened 23:55 |
 | 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 | opened 2026-12-24 00:00 |
 | 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 | opened 2026-12-24 00:00 |
-| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | `fast.py` HOLDS for daily returns, Sharpe, t, one bar late (own judge, 9 signals x 3 bars, gaps under 1e-16); 15-minute panel wrong: now refused; finding 11 under way |
+| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | `fast.py` HOLDS for daily returns, Sharpe, t, one bar late (own judge, 9 signals x 3 bars, gaps under 1e-16); 15-minute panel wrong: now refused; finding 11 HOLDS on what was rebuilt; next: panic_worst15, the mark price |
 | checker B, for direction 2 | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 | opened 2026-12-24 00:20 |
 
 ## Variants tried (every one is counted)
