@@ -219,9 +219,18 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | Direction | Variants | Found so far | Not looked at, next |
 |---|---|---|---|
 | 1. scales | 0 | Found a fault in the shared judge (per-trade figures left out the way out; fixed 2026-12-24 00:05; Sharpe, t and years were right). A price is NOT alike at every scale (1 cell of 9; 7 asked): moves under about 4 hours partly come back, moves of 16 hours and more go on. Large moves can be forecast: 45 of the 100 largest found at 4 h (chance 20). Shared code merged | the daily patterns, lengths kept in bars and in hours; after a large 4-hour bar up |
-| 3. crowd | 20 | No candidate. Buying a general panic: t 3.3, but fails its own written check (gain mostly 2016 and 2017). Buying an excited coin: t 3.0, 0.5 against the other coins. In a panic, long the most fallen: t 2.5, lifts the bot from 2.65 to 3.20, gone one hour late | the same at 15 minutes and 1 minute; a coin's own habit after a shock; forced closures |
+| 3. crowd | 23 | **One candidate to 2021, not yet a result:** when the average coin falls 3 swings in 4 h, long the most fallen coins, short the least, 24 h, read every 15 minutes: t 3.38 (bar 2.9), Sharpe 1.69, 0.59 when 15 minutes late, bot 2.65 to 3.01. Its weak point: the cost (gone at 20 bps a side; a panic's cost on Kraken is not measured). 2022 on NOT read | the checker's rebuild, neighbouring settings, then one reading on Binance and Kraken Futures together |
 | 4. patterns | 0 | On daily bars the campaign already tested support and resistance, RSI, crosses, squeezes, doji, weekends; about 35 beliefs left, at 1 h, 4 h, 1 d, both ways; bar t 3.6 | the whole table |
 | the others | - | no message yet | - |
+
+**The distance to 2 % a day** (the operator's compass; compounded gain a day, sizes chosen knowing these days: flattering). Only what survives the checker enters.
+| | At a 20 % worst fall | Share of 2 % | At the size that grows most (its worst fall) |
+|---|---|---|---|
+| Today's bot, 2022 to 2026-08 | +0.12 % | 6 % | +0.44 % (89 %) |
+| Today's bot, from 2025 | +0.04 % | 2 % | +0.06 % (50 %) |
+| Survivors of the checker | none yet | | |
+
+Crossings of the directions, written before being measured: `study_1m/fast/CROSSINGS.md`.
 
 Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
 
@@ -230,7 +239,7 @@ Set aside: a pre-trained price model (Kronos): its training years very likely co
 |---|---|---|---|
 | 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 | opened |
 | 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 | opened |
-| 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
+| 3. crowd | 23 | **One candidate to 2021, not yet a result:** when the average coin falls 3 swings in 4 h, long the most fallen coins, short the least, 24 h, read every 15 minutes: t 3.38 (bar 2.9), Sharpe 1.69, 0.59 when 15 minutes late, bot 2.65 to 3.01. Its weak point: the cost (gone at 20 bps a side; a panic's cost on Kraken is not measured). 2022 on NOT read | the checker's rebuild, neighbouring settings, then one reading on Binance and Kraken Futures together |
 | 4. patterns | session_012maTgXwogxDCpgUbaZrKJc | study-1m-patterns-20261223 | opened 23:45 |
 | 5. limits | session_012maTgY9WQUhCFSEbXPjDXq | study-1m-limits-20261223 | opened 23:47 |
 | 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 | opened 23:55 |

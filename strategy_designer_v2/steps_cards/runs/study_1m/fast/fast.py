@@ -48,6 +48,20 @@ def run(pos, px, delay=0, cost=COST):
     g, c, f = h * r, t * cost, h * F; a = px["from"]
     if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
     return h, r, g, c, f, t, n
+def fall(d, m): e = np.cumsum(np.log(np.maximum(1 + d * m, 1e-6))); return float(1 - np.exp((e - np.maximum(np.maximum.accumulate(e), 0)).min()))
+def distance(d):
+    """How far from the operator's 2 % a day (a compass, no bar): the compounded gain a day at a 20 % worst fall, and at the size that grows most, with the fall that size had. The size is chosen knowing these days: flattering."""
+    a = d.dropna().to_numpy(float); grow = lambda m: float(np.log(np.maximum(1 + a * m, 1e-6)).mean()); lo, hi = 0.0, 1e4
+    if a.mean() <= 0: return {"no gain": True}
+    for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if fall(a, m) < .2 else (lo, m)
+    G = np.geomspace(1e-3, 1e4, 1500); k = G[int(np.argmax([grow(m) for m in G]))]; r = lambda m: round(100 * float(np.expm1(grow(m))), 3)
+    return {"a day at a 20 % fall, %": r(lo), "share of 2 %": f"{50 * r(lo):.1f} %", "size there": round(lo, 2), "a day at the size that grows most, %": r(k), "its worst fall, %": round(100 * fall(a, k))}
+def share_signal(name, way, px, hours, size=None, folder="."):
+    """The common format, for crossings: <folder>/signals/<name>.csv.gz, one row a change: known_at (when it can be used: the bar's CLOSE, UTC), coin, way (-1 to 1, 0 = the signal ends),
+    hours (how long it is meant to hold), size (expected |move| over them, a fraction, if known). `way` is stamped by the bar's start, as in judge(). Days to 2021 only (late data: to 2024)."""
+    w = way.fillna(0); ch = w.ne(w.shift().fillna(0)); x = w.where(ch).stack().rename("way").reset_index(); x.columns = ["known_at", "coin", "way"]
+    if size is not None: x["size"] = size.stack().reindex(pd.MultiIndex.from_arrays([x.known_at, x.coin])).to_numpy()
+    x["known_at"] += pd.Timedelta(hours=H[px["bar"]]); x["hours"] = hours; f = Path(folder) / "signals"; f.mkdir(parents=True, exist_ok=True); x.to_csv(f / f"{name}.csv.gz", index=False, float_format="%.5g"); return len(x)
 def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
     out = {"name": name, "bar": px["bar"], "read": px.get("read", "to 2021")}
     for k in delays:
@@ -68,6 +82,8 @@ def judge(pos, px, name, save=True, delays=(0, 1), verbose=True):
             w = T.way > 0; o["longs, shorts: after costs, bps"] = [round(1e4 * float(T.net[m].sum() / max(T["size"][m].sum(), 1e-9)), 1) for m in (w, ~w)]
             bot = pd.read_csv(HERE / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; z = pd.concat({"bot": bot, "x": d}, axis=1).dropna()
             if len(z) > 200: u = (z / z.rolling(90, min_periods=60).std().shift(1).replace(0, np.nan)).dropna(); o["beside the bot"] = {"correlation, 7 days": round(float(z.resample("7D").sum().corr().iloc[0, 1]), 2), "bot": sh(u.bot), "with a quarter of the risk in it": sh(.75 * u.bot + .25 * u.x), "days": len(u)}
+            o["distance to 2 % a day"] = {"alone": distance(d)}
+            if len(z) > 200: o["distance to 2 % a day"] |= {"the bot, same days": distance(u.bot / 100), "the bot with a quarter of the risk in it": distance((.75 * u.bot + .25 * u.x) / 100)}
         out["as decided" if k == 0 else f"{k} bar late"] = o
     if verbose: print(json.dumps(out, indent=1))
     if save: p = HERE / "results"; p.mkdir(exist_ok=True); (p / f"{name}{'_final' if 'once' in px.get('read', '') else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
