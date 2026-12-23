@@ -3,8 +3,15 @@
 |---|---|---|---|
 | 1 | The shared judge `fast.py` | HOLDS for the bar (daily returns, Sharpe, t, late, final); five things to know, below | `my_judge.py`, `check_judge.py`, `check_modes.py`, `judge_*.json`, `modes.json` |
 | 2 | The bot's own figure, finding 11 (+55 and +42 % a year) | HOLDS as arithmetic, on what was rebuilt; what it hangs on, below | `rebuild_bot.py`, `rebuild_traded.py`, `check_orders.py` and their `.json` |
+| 3 | crowd's panic_worst15, to 2021 | withdrawn by its author; no choice of coins, but too fast and too dear, below | `panic.py`, `panic_check.py`, `panic_fills.py`, `panic_others.py` |
+| 4 | Finding 11 on Kraken's mark price | daily strategies: HOLDS (+40.4 to +40.7 % a year); 4h and 1h: running | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
+| 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
+| 7 | size's falls in agitation, to 2021 | HOLDS to 2021 on every condition written before | `falls.py`, `falls_dead.py`, `falls_*.json` |
+| 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
+**Second version (2026-12-24): HOLDS, 54 comparisons, no difference.** `judge_*.json` are those of this version; the table below is the first version, whose faults were fixed.
+
 Own judge written from the header's words, bar by bar; 9 made-up signals x 1h, 4h, 1d x as decided and one bar late, days to 2021. Largest gap on a day's return: under 1e-16; every Sharpe the same. The late and final modes were run on made-up prices only (no real price after 2021 read): right first and last day, second final read refused.
 
 | Fault or limit | Measured | What to do |
@@ -43,3 +50,45 @@ Each at its own size for a 20 % worst fall. No coin carries it (all 25 earned; t
 **Filled one hour after the close it decided on:** the 5 strategies together, Sharpe 0.79 becomes 0.70 (t of the difference -0.8): no sign that they live on a price they cannot have. One of them does lose most of it (volatile down day: 0.54 to 0.15).
 
 **Not checked:** the 71 other strategies' signals (the sixteen 4h and 1h ones included); who is held in a window. That list is not free of hindsight: step 5's verdict is read on all years (`judge_rule.py` says so), and the ideas were written in 2026.
+
+## 3. panic_worst15 (to 2021 only)
+| | t | Sharpe |
+|---|---|---|
+| Theirs | 3.38 | 1.69 |
+| Mine, their choices (4 coins at least, log returns) | 3.36 | 1.69 |
+| Mine, from the words alone: 6 coins at least; 2 coins | 3.03; 1.36 | 1.60; 0.66 |
+| Filled in the 1st, 2nd, 5th, 10th minute | 3.02, 2.61, 2.03, 1.42 | 1.51, 1.31, 1.02, 0.71 |
+| 15 minutes late | 1.11 | 0.56 |
+| At 15 bps; double cost | 1.83; 0.63 | 0.92; 0.32 |
+
+155 separate panics (35 to 46 a year), 63 of 100 won: t by panic 3.15, by week 2.97, by month 2.79; without the best 5 panics 2.24. Neighbours: 7 of 8 at t 2.8 or more. It earns 21 bps a dollar traded and trades 105 times the account a year: the cost in a panic on Kraken decides, and it is not known. 
+
+On the 50 pairs most traded at the time without its 20 coins (dead ones in): t 5.43 at the close; filled in the 1st, 2nd, 5th minute 4.71, 4.29, 3.39 (12 to 14 % of the trades had no price in that minute and are counted without a cost of waiting); 15 minutes late 1.13. In the 1st minute at 15 bps 2.85, at 20 bps 0.95. A true effect to 2021, of minutes, at a cost nobody has measured in a panic.
+
+## 4. Finding 11 on the mark price
+Positions unchanged, from each coin's first Futures day. Last trade against mark at the hour's close, middle case: 16.4 bps in 2022, 9.8, 4.9, 3.9, 3.4 in 2026; in 2022 the last trade did not move in 30 % of the hours. Daily strategies: Sharpe 1.50 to 1.49. Not tested: decisions taken on the mark.
+
+## 6. us_buyers (to 2021 only)
+Conditions written before the result in `us_buyers.py`. Beyond the market = the day's return less beta x holding every coin.
+| | t (bar 3.3) | One hour late | Beyond the market (2 asked) | 2018 to 2021: t, beyond the market |
+|---|---|---|---|---|
+| Theirs, as claimed | 3.69 | 3.11 | 2.12 (their own measure) | 2.4, - |
+| Mine, from the words | 3.23 | 2.84 | **1.90** | 1.94, 1.54 |
+| Mine, with their choice (Kraken's last price kept in its empty hours) | 3.60 | 2.96 | 2.35 | 2.21, 1.84 |
+| Holding every coin, same days | 3.65 | | | |
+
+The two versions differ on 53 days of 1,786. One day, 2021-02-23, is worth 22.8 points: one version had just gone out, the other had not. Theirs without its 5 best days: beyond the market 1.93; without 10, 1.24.
+Passed: the placebo (2,000 shifts, 2018 to 2021, beyond the market: 2.9 of 100 as good, 1.5 for their version; 5 allowed); rule 17, the 25 pairs most traded at the time, 2018 to 2021: Sharpe 0.81, one hour late 0.74, beyond the market t 1.21. It is not merely "long after a rise": that rule gives t 1.27 and 18 % of its hours.
+201 buying stretches, 60 of 100 won; 2017 alone is 157 of the 320 points, 2018 and 2019 together 4.
+
+## 7. Falls in agitation (to 2021 only)
+Conditions written before the result in `falls.py`; all passed. "Our 25" holds 18 coins to 2021.
+| | t | Sharpe | 4 h late, Sharpe | Beyond the market, t | A quantity bought once, Sharpe | Without the 10, 20 best days, t |
+|---|---|---|---|---|---|---|
+| Theirs, our 25 on Kraken | 4.40 | 1.85 | 1.71 | 2.93 | - | 3.21, - |
+| Mine, the same (daily correlation 0.9994) | 4.37 | 1.83 | 1.73 | 2.90 | 1.76 | 3.18, 2.10 |
+| Mine, the 25 pairs most traded at the time, dead ones in, Binance from 2017-10 | 4.30 | 2.11 | 1.94 | 3.89 | 1.95 | 3.08, 2.03 |
+| Mine, the 50 most traded without our 25 | 3.51 | 1.77 | 1.60 | 3.50 | 1.65 | 2.07, 0.99 |
+
+By episode (246 on Kraken, 78 of 100 won) t 5.79, without the 5 best 6.21. Without March 2020 and May 2021 4.71. At 30 bps a side Sharpe 1.50. The 7 stopped coins of the time list were mostly renamed ones; without them t 4.20. The choice "5th of 5 parts" cannot be undone; t 4.37 is above the bar for 106 variants (3.6), but the other coins live the same days and are no independent years.
+`falls_dead.json`: the gain by the market's days before.

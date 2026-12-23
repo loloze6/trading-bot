@@ -49,6 +49,7 @@ cd ../strategy_designer_v2/steps_cards && /root/venv/bin/python -W ignore runs/s
 4 cores, 15 GB. A command over 2 hours is stopped: make long work resumable, in parts. `git status` is slow here (1.9 million files): `git status -- <your folder>`.
 
 ## What to write, and when
+- **Git ignores every folder named `results/`**: what is there is lost with your container. Put what must stay in another folder (`tables/`, `judged/`), and check with `git ls-files <your folder>` that it is on your branch. The result of a final reading is committed and pushed in the same minute.
 - Your folder `runs/study_1m/fast/<direction>/`: scripts, small results, and **`RUN.md`**: state, what was tried with its numbers, the variants count, what failed, what was not looked at, next step.
 - **Messages to the study session (`send_message`, `@parent`)**: short, tables, plain words. At each step back, and in any case: a first one by **2026-12-24 08:30 Paris (07:30 UTC)**; first results by **2026-12-24 16:00 Paris (15:00 UTC)**. For each result: how often right, on which moves, gain a trade after costs, trades a day, Sharpe and t, one bar late, what it adds beside the bot, the variants count.
 - After that you go on for as long as a next step is worth it; say at each step back what you would try next.

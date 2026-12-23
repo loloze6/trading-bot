@@ -17,3 +17,5 @@ Rules: years to 2021 choose (to 2024 when late data is needed); every crossing i
 | 10 | Chart figures (4) x the scale's own habit (1) | condition | a break at 1 h comes back, a break at 16 h goes on: the same figure may need two readings | 4 |
 | 11 | All weak signals together (all) | model | each too weak alone | shared signals of at least 4 directions |
 | 12 | Everything that survives the checker | side by side | unlinked gains add up: n equal ones multiply the Sharpe by the square root of n | the checker |
+
+**2026-12-24, 00:25 Paris:** the panic rule alone failed on the coins most traded at the time (gone within 15 minutes there). So crossing 1 (limit orders, already waiting when the panic comes) keeps its reason and is judged on that list; crossing 2 (only when a large move is expected) does not cure a gain that dies in 15 minutes: not measured unless 1 shows something; 7 and 8 wait likewise.

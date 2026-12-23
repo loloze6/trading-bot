@@ -1,7 +1,7 @@
 # Direction 1, scales (started 2026-12-23, 23:50 Paris)
 Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes, their lengths kept in bars, and do they pay there? Everything below stops at 2021-12-31.
 
-## State (2026-12-24, 00:15 Paris)
+## State (2026-12-24, second round)
 **No final candidate. 2022 on was not read.** The nearest: a coin's own 16-hour move goes on (section 5), t 3.0 to 4.0 for 3.6 asked, closed by its own checks.
 | Piece | Answer |
 |---|---|
@@ -9,9 +9,12 @@ Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes,
 | Which moves will be large | yes, forecast handed over |
 | The held patterns, scaled down | they pay at 4 h and 1 d only; at 1 h the falls bought back die one hour late, at 15 min nothing pays |
 | Scales together | brings nothing that lasts |
+| The same patterns with their HOURS kept, decided every hour | as good as on their usual clock, a little better at best: not a new bet |
+| A large 4-hour rise, followed 16 hours | real as a bet on the whole market's rise, which the bot already makes; nothing left against the other coins on new coins |
 | Our 25 coins | flatter these results: on coins never chosen the same rules earn a quarter to three quarters as much |
 
-**Variants tried: 182** = 72 cells read before choosing rules + 70 (`patterns.py`) + 24 (`together.py`) + 1 + 3 + 4 + 7 + 1 (the checks). Bar at this count: t 3.6.
+**Variants tried: 200** = 72 cells read before choosing rules + 70 (`patterns.py`) + 24 (`together.py`) + 16 (the checks of OWN16) + 16 (`clocks.py`) + 2 (`wait.py`); **226** for the 4-hour rise, with crowd's 26. Bar: t 3.6.
+All figures below are on the judge corrected on 2026-12-24 for sections 3, 7 and 8; sections 4 to 6 were rerun on it: no verdict moved (OWN16 on the 25 of the time 3.96 for 4.02, its blend 2.94 for 3.00, the 50 others 0.13 for 0.24).
 
 ## 1. Alike at every scale? No (`fractal.py`; the table: `share/fractal_table.md`)
 Asked before: 7 cells of 9 with one sign at the four scales. Found: **1 of 9** (Binance; Kraken, three scales: 6). Read one bar late:
@@ -74,17 +77,52 @@ They were picked as coins still alive and traded in 2026. Per dollar traded, bps
 - Good for the bot: the breakout stands on a list one could have picked at the time. A caution: **figures to 2021 on our 25 may be too high**, those of every direction and of the bot's replay included. Not measured from 2022.
 - Proposed for the five directions: an idea that passes on the 25 is also run on the 25 most traded of the time.
 
+## 7. Hours kept, on every clock (`clocks.py` A, table in `clocks.md`; 12 variants)
+Each daily pattern on the 24 days that end at each hour, one 24th of the money on each; the two 4-hour ones on 4 clocks. t, Kraken / Binance:
+| Pattern | Usual clock | Every clock | Better by 0.5 on both, as asked |
+|---|---|---|---|
+| Heavy bar closing low, bought | 2.45 / 2.26 | 3.55 / 2.77 | yes |
+| Wide bar closing low, bought | 3.36 / 3.31 | 4.28 / 2.51 | no |
+| Flat bar after a rise | 4.52 / 2.86 | 5.26 / 2.90 | no |
+| 4 h breakout | 5.69 / 3.84 | 6.43 / 3.88 | no |
+| 4 h heavy up bar in a rise | 4.85 / 2.98 | 5.68 / 3.38 | no |
+| First up day in a fall, sold | 1.59 / 2.03 | 0.21 / 0.38 | no: it hangs on midnight |
+
+Lengths kept in hours do carry over to any clock, as the scale table predicted; lengths kept in bars do not. Beside the bot they add -0.85 to +0.23: known bets.
+
+## 8. A large 4-hour rise, followed 16 hours (`clocks.py` B, `wait.py`; 4 + 2 variants, 226 with crowd's)
+| Rule, coins | Long only: t | Against the average coin: t |
+|---|---|---|
+| At once: our 25 / the 25 of the time | 3.66 / 3.92 | **-1.13 / 1.91** (2.0 asked on both: fails) |
+| After waiting 4 h, both lists (seen before the rule was written: no proof) | 5.72 / 4.33 | 2.60 / 3.35 |
+| After waiting 4 h, ranks 26 to 60, never met (asked 2.0 in both) | **3.16** | **0.26: fails** |
+
+- The first 4 hours after a large rise partly come back, so waiting helps: seen on two lists, in line with the scale table. It matters for crossing 5.
+- Long only holds on new coins, on the four clocks (3.8 to 5.7) and on 4 of 4 neighbours at double cost. **But it is the rise of the market after a coin has jumped**, not of that coin; on our 25 it adds nothing to the bot (2.65 to 2.64). 3 of its 5 checks fail: not sent.
+
+## Distance to 2 % a day (alone, at a 20 % worst fall, sizes chosen knowing these days)
+| | A day | Of the way | Money borrowed |
+|---|---|---|---|
+| The bot, same days | | 11.5 % | |
+| OWN16 (25 of the time) alone | 0.20 % | 10.0 % | 5.9 times the money on the coins |
+| The bot with a quarter of the risk in it | | 14.8 % | |
+| The waited 4-hour rise alone | 0.16 % | 8.1 % | none |
+| The bot with a quarter of the risk in it | | 11.6 % | |
+
+What would bring it closer: not deciding more often (section 4), nor waiting for larger moves (fewer trades). A gain that is not the market's rise: OWN16 is the only one here, and its Sharpe (about 1.6) and the 25 coins it needs are its limits.
+
 ## For the other directions: `share/`
 | File | Gives | Unit | Why it can't leak |
 |---|---|---|---|
 | `candles.py` | Binance spot candles, 15min to 1d, 2017-08 to 2021, 20 coins (run once to fetch, 25 s) | USDT; stamped at the bar's start | nothing after 2021-12 is fetched; a bar holds its own time only |
 | `large_moves.py` | `expected(px, hours)`: size of the next move; `largest(S)`: in the largest fifth | fraction (0.01 = 1 %) | fitted on earlier years only; `test` changes the future and nothing before moves |
 | `../unseen_coins.py`, `../at_the_time.py` | the 25 most traded coins of each day to 2021, dead ones included (`merged(bar)`, `members(px, bar)`; first `candles.py`, `unseen_coins.py fetch`, `unseen_breakouts.py fetch`, 4 minutes); without the 4 final coins | True / False by bar and coin | chosen on the 30 days before |
+| `signals/` (`../write_signals.py`) | 33 signals, failed ones too: the 10 patterns at 1h, 4h, 1d; the 4-hour rise, at once and waited; OWN16 | the common format | known at the bar's close |
 | `fractal_table.md` | follow-through or return by scale | F in %, t | a measure, to 2021 |
 
 **For direction 5 (they fail on the fee, or wait for a return of the price):** at 1 h, `agit_down_bar`, `wide_low_close`, `heavy_low_close` of `patterns.py`, all or before a large forecast move. t at the maker cost, only if filled: 4.2 to 8.3 on Kraken, 2.3 to 4.3 on Binance. They fade within the hour: the order must be in place before. The return of 15-minute moves is under any cost but the maker's.
 
-**A defect of `fast.py`, reported:** the per-trade "after costs" leaves out the exit's cost (9.5 bps too high for a trade that ends flat); Sharpe and t are right. Corrected in these tables.
+A defect of `fast.py` (the way out missing in a trade's net) was found here and is fixed; these tables are on the fixed one.
 
 ## Not looked at
 The own part with something beside the price (volume, funding, attention); groups of coins that move together (one leads, the others follow); the size forecast to set the size of the bot's own trades; the short side alone; anything after 2021.
