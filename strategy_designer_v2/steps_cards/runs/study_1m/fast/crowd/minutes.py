@@ -11,11 +11,11 @@ import json, os, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 import crowd as K; fast = K.fast
-def worst(px, H, hold=True):
+def worst(px, H, hold=True, fell=4, deep=3, keep=24, usual=720):
     """H bars an hour"""
-    C = px["close"].ffill(limit=24 * H); lr = np.log(C).diff(); mn = 480 * H; s = lr.rolling(720 * H, min_periods=mn).std(); N = 4 * H; m = lr.mean(axis=1)
-    e = m.rolling(N).sum() / (m.rolling(720 * H, min_periods=mn).std() * N ** .5) <= -3; k = -(np.log(C / C.shift(N)) / (s * N ** .5)).where(e, np.nan).where(C.notna())
-    n = k.notna().sum(axis=1); w = k.rank(axis=1); w = w.sub(w.mean(axis=1), axis=0); w = w.div(w.abs().max(axis=1).replace(0, np.nan), axis=0); w = w.where(n >= 4, np.nan); return w.ffill(limit=24 * H - 1).fillna(0) if hold else w.fillna(0)
+    C = px["close"].ffill(limit=24 * H); lr = np.log(C).diff(); mn = usual * 2 // 3 * H; s = lr.rolling(usual * H, min_periods=mn).std(); N = round(fell * H); m = lr.mean(axis=1)
+    e = m.rolling(N).sum() / (m.rolling(usual * H, min_periods=mn).std() * N ** .5) <= -deep; k = -(np.log(C / C.shift(N)) / (s * N ** .5)).where(e, np.nan).where(C.notna())
+    n = k.notna().sum(axis=1); w = k.rank(axis=1); w = w.sub(w.mean(axis=1), axis=0); w = w.div(w.abs().max(axis=1).replace(0, np.nan), axis=0); w = w.where(n >= 4, np.nan); return w.ffill(limit=keep * H - 1).fillna(0) if hold else w.fillna(0)
 def first(px, H):
     """variant 22: the ranks of the FIRST bar of a panic, kept 24 h without a change; a panic still on after that starts a new 24 h"""
     w = worst(px, H, hold=False); on = w.abs().sum(axis=1).to_numpy() > 0; keep = np.full(len(w), -1); i, n = 0, len(w)
