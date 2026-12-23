@@ -11,14 +11,14 @@ from fetch_binance_daily import ls
 M, H, DAY = S.M, S.H, S.DAY; F = P.D / "perp"; F.mkdir(exist_ok=True)
 def read(k, cols):
     b = P._z(f"https://data.binance.vision/{k}")
-    if not b: return np.zeros((0, len(cols)))
+    assert b, k     # listed by the archive, so it must be there
     z = zipfile.ZipFile(io.BytesIO(b)); d = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=cols); return d[pd.to_numeric(d[0], errors="coerce").notna()].astype(float).values
 def perp(c):
     """(first bar's ms, bars [ms, open], funding [ms, rate]) of a coin's dollar perpetual to 2021-12; None if it had none."""
     f = F / f"{c}.npz"
     if not f.exists():
         g = lambda kind, q, cols: [read(k, cols) for k in ls(f"data/futures/um/monthly/{kind}/{c}USDT/{q}") if k.endswith(".zip") and k[-11:-4] <= "2021-12"]
-        b, r = g("klines", "5m/", [0, 1]), g("fundingRate", "", [0, 2]); np.savez_compressed(f, b=np.concatenate(b) if b else np.zeros((0, 2)), r=np.concatenate(r) if r else np.zeros((0, 2)))
+        b, r = g("klines", "5m/", [0, 1]), g("fundingRate", "", [0, 2]); P.save(f, np.savez_compressed, b=np.concatenate(b) if b else np.zeros((0, 2)), r=np.concatenate(r) if r else np.zeros((0, 2)))
     z = np.load(f); b, r = z["b"], z["r"]; return None if not len(b) else (b[np.argsort(b[:, 0])], r[np.argsort(r[:, 0])] if len(r) else r)
 def trade(c, a, z):
     x = perp(c)
