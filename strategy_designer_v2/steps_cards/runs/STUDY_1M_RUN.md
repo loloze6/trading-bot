@@ -219,6 +219,7 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 | opened |
 | 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 | opened |
 | 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 | opened |
+| 4. patterns | session_012maTgXwogxDCpgUbaZrKJc | study-1m-patterns-20261223 | opened 23:45 |
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |
