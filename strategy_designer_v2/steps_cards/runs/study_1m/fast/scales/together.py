@@ -23,7 +23,8 @@ import numpy as np, pandas as pd
 import patterns as P
 from patterns import avg, candles, fast, hold
 HERE = Path(__file__).resolve().parent
-def neutral(p, C): p = p.where(C.notna()); return p.sub(p.mean(axis=1), axis=0).where(p.count(axis=1).ge(5).to_numpy()[:, None], 0).where(C.notna())
+def rows(x, k, other=np.nan): return x.where(np.broadcast_to(k.to_numpy()[:, None], x.shape), other)     # keep the bars where k
+def neutral(p, C): p = p.where(C.notna()); return rows(p.sub(p.mean(axis=1), axis=0), p.count(axis=1).ge(5), 0).where(C.notna())
 def breakout(px, per_day, down=False):
     hi, lo, C, V = px["high"], px["low"], px["close"], px["volume"]; w = per_day; heavy = V >= 1.5 * avg(V, 5 * w, 1); e = hi.shift(1).rolling(w, min_periods=int(.8 * w)).max(); f = lo.shift(1).rolling(w, min_periods=int(.8 * w)).min()
     return ((C < f) if down else (C > e)) & heavy
@@ -33,7 +34,7 @@ def make(px, names=None, h1=None):
     if bar == "1h":
         r = C.pct_change(fill_method=None); u = r.rolling(100, min_periods=80).std()
         for L in (16, 24, 48):
-            z = (C / C.shift(L) - 1) / (u * L ** .5); z = z.sub(z.mean(axis=1), axis=0).where(z.count(axis=1).ge(5).to_numpy()[:, None])
+            z = (C / C.shift(L) - 1) / (u * L ** .5); z = rows(z.sub(z.mean(axis=1), axis=0), z.count(axis=1).ge(5))
             for far in (False, True):
                 q = (z.clip(-2, 2) / 2).where(z.abs() > 1, 0) if far else z.clip(-2, 2) / 2
                 for K in (16, 24): out[f"B own part, past {L} h, held {K} h{', far only' if far else ''}"] = neutral(q.fillna(0).rolling(K, min_periods=1).mean(), C)
