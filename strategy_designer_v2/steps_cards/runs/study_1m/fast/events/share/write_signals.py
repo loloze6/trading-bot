@@ -18,6 +18,8 @@ for k, q in E.groupby("kind"):
     end = d.known_at + pd.Timedelta(hours=n); nxt = d.groupby("coin").known_at.shift(-1); z = d.assign(known_at=end, way=0)[~(nxt <= end)]     # the 0 that ends it; none while the coin's next event is already on
     pd.concat([d, z]).sort_values(["known_at", "coin"], kind="stable").to_csv(SG / f"{f}.csv.gz", index=False); print(f, len(q), end=" | ")
 px = fast.panel("1h"); print("friday", fast.share_signal("friday", friday(px), px, 24, folder=HERE))
+f = SG / "friday.csv.gz"; d = pd.read_csv(f, parse_dates=["known_at"]); on = d.groupby("coin").tail(1); on = on[on.way != 0]      # 2021-12-31 was a Friday: the prices stop before that bet ends, on Saturday at 08:00
+assert (on.known_at == pd.Timestamp("2021-12-31 08:00")).all(); pd.concat([d, on.assign(way=0, known_at=pd.Timestamp("2022-01-01 08:00"))]).to_csv(f, index=False, float_format="%.5g")
 C = pd.read_csv(HERE / "calendar.csv"); C["t"] = pd.to_datetime(C.utc).astype("datetime64[ms]").astype("int64"); C = C[(C.t > P.btc()[0][0] + 130 * DAY) & (C.t < P.LAST - 32 * DAY)]; out = {}
 def size(t, h): x = [(P.quarter(c, t), P.quarter(c, t + h * H)) for c in COINS if P.opening(c) and P.opening(c) + 90 * DAY < t]; x = [abs(b / a - 1) for a, b in x if a and b]; return np.mean(x) if x else np.nan
 for k in ("fomc", "cpi", "jobs", "expiry_week", "expiry_month"):
