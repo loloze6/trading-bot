@@ -49,7 +49,7 @@ Bar: t 3.6 (up to 300 variants). Tests on made-up prices: cutting later bars cha
 ## Round three: does a longer past help? No (`shapes3.py`; 25 coins most traded at the time, 2018-08 to 2021, Binance)
 | Past to compare with | Ranks what follows (0 = chance) | A dollar traded, before 9.5 bps | t | One bar late |
 |---|---|---|---|---|
-| 313 coins, dead ones in (585,424 shapes) | 0.054 | 12.0 bps | 2.10 | 1.50 |
+| 308 coins, dead ones in (585,424 shapes) | 0.054 | 12.0 bps | 2.10 | 1.50 |
 | our coins only (63,476 shapes) | 0.040 | 13.0 bps | 2.34 | 2.37 |
 
 Written before: it helps if it ranks better AND earns more. It ranks a little better and earns no more: **more past is not what is missing**. And our 25 coins do not flatter the shapes: the other coins earn as much (12.7 against 10.9 bps).
