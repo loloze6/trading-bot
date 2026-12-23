@@ -2,7 +2,9 @@
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
 ## State (2026-12-24, 00:32 Paris)
-**Variants tried: 109. FALLS IN AGITATION (`falls.py`) passes the bar on our 25 coins (t 4.40) and misses it on the 25 most traded at the time (t 3.08 with a quantity bought once, 3.6 asked).** Not found: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
+**The finding of this direction, corrected 2026-12-24 00:46 Paris: the state (calm or agitated) says what follows a FALL, nothing after a rise.**
+
+**Variants tried: 116. FALLS IN AGITATION (`falls.py`) passes the bar on our 25 coins (t 4.40) and misses it on the 25 most traded at the time (t 3.08 with a quantity bought once, 3.6 asked).** Not found: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
 
 ## The candidate
 Every 4 hours, for each coin: if its last 24 hours moved much more than its usual (the highest fifth of the year before) AND it fell, buy a piece sized by the fall; each piece is held 24 hours. Never sells short. Market orders. On our 25 coins:
@@ -77,7 +79,7 @@ Gain before costs, bps a day held, less the coin's average (Kraken to 2021):
 | Rules that follow, 4 h; 1 h | 53; 77 | 49; 34 | **-27; -111** | 8 of 10; 9 of 10 |
 | Rules that expect a return, 4 h; 1 h | -51; -75 | -52; -60 | **21; 56** | 6 of 8; 6 of 8 |
 
-Asked before: 14 of 18 at both; found 14 and 15. **The finding holds on rules written by another direction.**
+Asked before: 14 of 18 at both; found 14 and 15. It seemed to hold on rules written by another direction (corrected below: not on the coins of the time).
 | 4 h, after costs | Sharpe | t (3.6 asked) | One bar late | 2016 to 2021 |
 |---|---|---|---|---|
 | Follow, always | 0.76 | 1.86 | 1.05 | 0.42, 2.35, 1.08, -0.39, 0.67, -0.29 |
@@ -85,7 +87,71 @@ Asked before: 14 of 18 at both; found 14 and 15. **The finding holds on rules wr
 | Return, always | -1.46 | -3.58 | -1.44 | |
 | Return, in agitation | -0.06 | -0.15 | 0.10 | |
 
-Follow out of agitation **fails** the bar by its years (2 of 4 above 0, 3 asked). It is the bot's kind of bet: what it asks is whether the BOT's own trend strategies lose in agitation (crossing 5, the study session's: the bot's records run past 2021 and were not opened here).
+Follow out of agitation **fails** the bar by its years (2 of 4 above 0, 3 asked). I then supposed the bot would also gain by standing aside in agitation: measured below, false.
+
+### The same on the bot's TRUE positions (`bot_true.py`; link with bot_daily 1.0): confirmed, and the two variants proposed were NOT run
+| bps a day held, net, 2018-09 to 2021 | Calm | Between | Agitated |
+|---|---|---|---|
+| All bets | -2 +/- 23 | 38 +/- 12 | **149 +/- 31** |
+| With the last 24 h move | 6 +/- 23 | 15 +/- 14 | **94 +/- 36** |
+| Against it | -10 +/- 33 | 55 +/- 18 | **193 +/- 45** |
+| Daily; 4-hour; hourly strategies | 6; 195 (+/- 193); -33 | 50; 48; 19 | 158; 79; 151 |
+| Share of the bot's gain (7 % on days of unknown state) | 2 % | 31 % | **59 %** |
+| Share of the money held (7 % unknown) | 13 % | 52 % | 28 % |
+
+Gate written before: a variant runs only if the bets it drops lost money. Neither did (94 and 149): nothing to drop, 0 variants spent. The strategies were confirmed on all years; day by day only.
+
+## Coins that died, on the list of the time (`dead.py`)
+| | Coins | Up | Gain, % of the account | bps a dollar |
+|---|---|---|---|---|
+| Removed from Binance by 2021-12 | 5 | 4 | 2.6 | 92 |
+| Still listed, under a tenth of their highest | 2 | 1 | 2.0 | 51 |
+| The others | 85 | 72 | 136.5 | 100 |
+
+Worst coin: TFUEL, -1.45 % of the account; worst single piece: -52 % in its day (MATIC, 2020-03-11). No coin was held when removed. Only 7 dead coins: few to judge by, and 2022 had many more.
+
+## Leaving sooner, on the model's trades (`hold.py`, 3 variants): NO
+| Sharpe (Binance; Kraken) | | Against the base | t of the difference |
+|---|---|---|---|
+| Base, learning_trees_4h rebuilt | 3.77; 2.98 | | |
+| Trades my finding calls wrong leave after 2 h | 3.52; 2.68 | -0.25; -0.30 | -1.8; -2.3 |
+| Trades with a large size expected leave after 2 h | 2.25; 1.65 | -1.52; -1.33 | -6.1; -5.6 |
+| The others leave after 2 h | 2.39; 1.67 | -1.38; -1.31 | -5.3; -5.2 |
+
+Its gain does not stop after two hours: 9, 14, 8, 9 and 7 bps an hour at hours 1, 2, 3-4, 5-8, 9 and more. Trades my finding calls right earn more an hour than those it calls wrong (11 to 21 against 3 to 11), but the wrong ones still earn: no reason to cut them.
+
+## The bot by state (`bot_by_state.py`, a table): the REVERSE of what I expected
+v28's replay to 2021, equal weights over its strategies, engine's costs. Link with the bot's own days 0.88, a little under the 0.9 I had asked: it speaks for the strategies, nearly for the bot.
+| bps, net, +/- error | Calm | Between | Agitated |
+|---|---|---|---|
+| A day held | -7 +/- 16 | 29 +/- 11 | **103 +/- 26** |
+| of which against the last 24 h move | -12 +/- 23 | 43 +/- 17 | **149 +/- 39** |
+| of which with it | 1 +/- 18 | 14 +/- 14 | 53 +/- 33 |
+| A trade, by the state at its entry | 17 +/- 9 | 40 +/- 8 | 126 +/- 20 |
+| Share of the days held | 11 % | 57 % | 31 % |
+
+**The bot must NOT stand aside in agitation: it earns most there**, mostly against the day's move. It already holds the bet of FALLS, which explains their link (0.38) and why FALLS adds nothing beside it. In calm it earns nothing, on 11 % of its days. The strategies were confirmed on all years, these included.
+
+## The state as a condition on four named signals, coins of the time (`four.py`, 4 variants): it helps NONE, and hurts three
+Rule: stand aside in a coin while it is agitated.
+| | Sharpe alone | Out of agitation | t of the difference | Same state moved in time: draws that do as well or better | Gain before costs, bps a day held: out, in agitation |
+|---|---|---|---|---|---|
+| heavy_breakout (scales) | 2.28 | 1.69 | -1.6 | 98 of 100 | 115, 197 |
+| golden, 4 h (patterns) | 1.13 | 0.54 | -2.3 | 99 of 100 | 18, 60 |
+| breakout_vol, 4 h (patterns) | 1.25 | 1.20 | -0.2 | 27 of 100 | 40, 45 |
+| OWN16 (scales) | 2.16 | 0.26 | -3.2 | 40 of 40 | 41, 147 |
+
+Written before: help expected for golden and breakout_vol: wrong; none for OWN16: it is worse than that, **OWN16 earns most of its money in agitation**. Bases equal scales' own figures (t 4.17, 3.96).
+
+## The finding, corrected at its root (`root.py`)
+Next 24 hours, 4 hours late, bps beside the average day, +/- error:
+| | After a rise: calm | between | agitated | After a FALL: calm | between | agitated |
+|---|---|---|---|---|---|---|
+| 25 most traded at the time | -36 +/- 22 | -9 | -1 +/- 25 | **-58 +/- 19** | 10 | **105 +/- 31** |
+| Our 25, Binance | -29 +/- 22 | -10 | 9 +/- 29 | **-66 +/- 25** | 7 | **100 +/- 24** |
+| Our 25, Kraken from 2016 | -24 +/- 20 | -11 | 18 +/- 28 | **-63 +/- 22** | -4 | **117 +/- 26** |
+
+**The state says what follows a FALL (it goes on in calm, comes back in agitation) and nothing after a rise.** "The size tells the way" was too broad. The crossing on patterns' rules (above, Kraken, our 25) seemed to confirm it for rules that follow; on the coins of the time that does not hold: do not use the state to stand aside from a rule that buys strength.
 
 Signals shared (`share_all.py`, `share/signals/`): `falls`, `state_sign`, and `state` (1 calm, -1 agitated: a condition for others' signals).
 
@@ -102,7 +168,7 @@ Signals shared (`share_all.py`, `share/signals/`): `falls`, `state_sign`, and `s
 
 ## What was learnt
 1. **A size alone brings nothing.** On minutes whose way is drawn at random (same sizes) stop orders lose their costs: 75 of the 76 variants of tests 1 and 2 have a Sharpe under 0.25, none a t over 0.8. The money can only come from a tie between one move and the next.
-2. **The size decides that tie.** After a calm (the last day's swing in the lowest fifth beside the coin's usual one) a move goes on; in agitation (highest fifth) it comes back. Calm > all > agitated in all three samples of test 3. It is the reverse of the first idea ("follow the break when a large move is expected").
+2. **The size decides that tie** (corrected below, `root.py`: true after a fall only)**.** After a calm (the last day's swing in the lowest fifth beside the coin's usual one) a move goes on; in agitation (highest fifth) it comes back. Calm > all > agitated in all three samples of test 3. It is the reverse of the first idea ("follow the break when a large move is expected").
 3. **Stop orders lose 7 to 26 bps a trade to the fill** (the worse of the level and the next minute), beside 19 of fees. A protection in agitation loses more: the price crosses both ways.
 
 ## The first lead, replaced by the candidate: STATE SIGN (`sign2.py`, `signal(C, "ends")`)
@@ -129,4 +195,4 @@ In the headers written before 00:10 Paris I had put guessed clock times; replace
 Kraken's own spread and depth in a panic; entries at a resting order (direction 5); the holding time by size; the size expected as a filter for other directions' signals.
 
 ## Next
-The study session's decision on FALLS; the state as a condition on the bot's own trend strategies (theirs to measure, `share/signals/state`). No more variants on FALLS.
+FALLS: closed for now, its reading of 2022 on unspent (the study session: one bet, direction 5's version goes first). The state stays a shared signal. Nothing of this direction is running.

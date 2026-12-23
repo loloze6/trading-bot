@@ -5,6 +5,8 @@ Same trees, horizon (4 hours), walk, rule and settings as learning_trees_4h; onl
  crowd     every file of crowd/share/signals (way, 0 when the signal is off), failed ones too
  patterns  every file of patterns/share/signals, the same way
  all       the three together
+ events and state   added 2026-12-24 AFTER the four were read (the study session's request; variant 23): events/share/signals (Friday, known dates) and size/share/signals (calm 1, between 0, agitated -1);
+           same condition. EXPECTED: nothing, the 40 hold the day of the week and the swing already.
 WRITTEN BEFORE: a set ADDS if its Sharpe is above the candidate's by at least 0.3 on Binance's first minute AND on Kraken's first trade after the signal (another seed alone moved it by up to 0.2). The
 candidate for the final read is NOT replaced whatever comes: a set that adds is a second idea, to be judged after.  EXPECTED: gap +0.1, crowd +0.1, patterns 0 or less, all +0.1: our 40 already hold most of it.
 Said openly: the others chose their signals knowing the years to 2021; the model weighs them on the past only, but which signals exist is not free of hindsight.
@@ -12,7 +14,7 @@ Why this can't leak: a signal enters the row of hour t only if its known_at is a
 import json, sys
 import numpy as np, pandas as pd
 import walk as W, signals as S, fast, figures as G
-SETS = {"gap": ["gap"], "crowd": ["crowd"], "patterns": ["patterns"], "all": ["gap", "crowd", "patterns"]}
+SETS = {"gap": ["gap"], "crowd": ["crowd"], "patterns": ["patterns"], "all": ["gap", "crowd", "patterns"], "events and state": ["events", "size"]}
 def shared(kind, ix, cols):
     R = W.HERE.parent; out = {}
     if kind == "gap":
@@ -26,7 +28,7 @@ def shared(kind, ix, cols):
 if __name__ == "__main__":
     X, b = S.build(fast.COINS); C = b["close"]
     if sys.argv[1] == "teach":
-        k = sys.argv[2]; more = {a: v for s in SETS[k] for a, v in shared(s, C.index, C.columns).items()}; s, w, m, names = W.walk("trees", 4, X | more, b, C); imp = pd.Series(m.booster_.feature_importance("gain"), names); imp /= imp.sum()
+        k = " ".join(sys.argv[2:]); more = {a: v for s in SETS[k] for a, v in shared(s, C.index, C.columns).items()}; s, w, m, names = W.walk("trees", 4, X | more, b, C); imp = pd.Series(m.booster_.feature_importance("gain"), names); imp /= imp.sum()
         pd.to_pickle({"gain": (s * w * b["s"] * 2).where(b["age"] >= 2160), "added": len(more), "weight": round(100 * float(imp[list(more)].sum()), 1), "top": {a: round(100 * float(v), 1) for a, v in imp[list(more)].nlargest(6).items()}}, S.CACHE / f"together_{k}.pkl"); print(k, len(more), "taught", flush=True)
     else:
         z = pd.read_pickle(S.CACHE / "said_trees_4h_real.pkl"); T = {"the candidate": {"gain": (z["size"] * z["way"] * b["s"] * 2).where(b["age"] >= 2160), "added": 0, "weight": 0, "top": {}}} | {k: pd.read_pickle(S.CACHE / f"together_{k}.pkl") for k in SETS}; Cj = C.where(b["age"] >= 2160)["2018-04-01":]; Cj = Cj.loc[:, Cj.notna().any()]

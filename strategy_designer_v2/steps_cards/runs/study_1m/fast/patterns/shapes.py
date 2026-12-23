@@ -75,6 +75,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "run":
         load(); print({b: len(DATA[b][0]) for b in BARS}, flush=True); jobs = [(k, b, None) for b in BARS for k in ("alike_own", "alike_all", "groups")] + [("alike_all", "4h", s) for s in range(5)]
         with ProcessPoolExecutor(4) as ex: O = list(ex.map(one, jobs))
-        (HERE / "results").mkdir(exist_ok=True); (HERE / "results/shapes.json").write_text(json.dumps(O, indent=0) + "\n")
+        (HERE / "tables").mkdir(exist_ok=True); (HERE / "tables/shapes.json").write_text(json.dumps(O, indent=0) + "\n")
         for o in O:
             j = o.get("judge", {}); a, l = j.get("as decided", {}), j.get("1 bar late", {}); print(o["kind"], o["bar"], "" if o["seed"] is None else f"dealt at random {o['seed']}", "| decided", o["decided, of 100"], "| timing t", o["timing t"], "| sharpe, t", a.get("sharpe"), a.get("t"), "| late", l.get("sharpe"), "| right", a.get("right, of 100"), "| bps", a.get("gain a trade before costs, bps of its size"), a.get("after costs"), "| passes", o.get("passes"))

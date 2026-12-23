@@ -41,7 +41,9 @@ def fetch():
     for ls in G.values():
         for T, (c, tw) in ls.items():
             for x in c:
-                b = x.split("_")[0]; s = U[b].first_valid_index() if b in U else None; need |= ({(b, "USDT", str(T)[:7])} if s is not None and s < T + pd.Timedelta("32D") else set()) | ({(b, "BTC", str(T)[:7])} if s is None or s > T else set())
+                b = x.split("_")[0]; s = U[b].first_valid_index() if b in U else None
+                for m in [str(d)[:7] for d in (T, T + pd.DateOffset(months=1)) if d < pd.Timestamp("2022-01-01")]:      # the month after too: a bet opened in the last hour must find its way out
+                    need |= ({(b, "USDT", m)} if s is not None and str(s)[:7] <= m else set()) | ({(b, "BTC", m)} if s is None or str(s)[:7] >= m else set())
     need = sorted(need); assert max(m for *_, m in need) <= "2021-12"
     def one(k):
         c, q, m = k
@@ -49,7 +51,7 @@ def fetch():
         except Exception as e: return str(e)
         x = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 4]); x = x[pd.to_numeric(x[0], errors="coerce").notna()].astype(float); return pd.Series(x[4].to_numpy(), pd.to_datetime(x[0].to_numpy(), unit="ms").floor("15min"))
     with ThreadPoolExecutor(40) as ex: got = list(ex.map(one, need))
-    bad = [(k, g) for k, g in zip(need, got) if isinstance(g, str)]; print(len(need), "months asked,", len(bad), "missing", bad[:5], flush=True); S = {}
+    bad = [(k, g) for k, g in zip(need, got) if isinstance(g, str)]; print(len(need), "months asked,", len(bad), "missing", bad[:12], flush=True); S = {}
     for (c, q, _), g in zip(need, got):
         if not isinstance(g, str): S.setdefault((c, q), []).append(g)
     S = {k: pd.concat(v) for k, v in S.items()}; S = {k: v[~v.index.duplicated()].sort_index() for k, v in S.items()}; btc = S["BTC", "USDT"].ffill()

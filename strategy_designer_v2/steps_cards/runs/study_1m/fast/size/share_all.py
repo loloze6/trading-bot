@@ -1,5 +1,5 @@
 """This direction's signals in the common format (BRIEFS.md rule 15), to 2021, on Binance's closes, 25 coins.   VENV_PYTHON share_all.py   -> share/signals/
-falls: way = the position of falls.py (0 to 1), a day held. state_sign: with the day's move in calm, against it in agitation (sign2.py). state: 1 calm, -1 agitated, 0 between (a CONDITION, not a bet).
+falls: way = the position of falls.py (0 to 1), a day held. state_sign: with the day's move in calm, against it in agitation (sign2.py). state: 1 calm, -1 agitated, 0 between (a CONDITION, not a bet; it speaks after a FALL only: root.py, four.py).
 Why this can't leak: made at the end of the 4-hour bar from closed hours; fast.share_signal stamps the bar's close."""
 import numpy as np, pandas as pd, minutes, fast, candles, falls, sign2
 from breaks import limits, HERE

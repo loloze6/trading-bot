@@ -57,5 +57,5 @@ if __name__ == "__main__":
         print("later bars cut: nothing before changed")
     if sys.argv[1] == "run":
         with ProcessPoolExecutor(4) as ex: O = sum(ex.map(job, [("binance", False), ("kraken", False), ("binance", True), ("kraken", True)]), [])
-        (HERE / "results/shapes2.json").write_text(json.dumps(O) + "\n")
+        (HERE / "tables/shapes2.json").write_text(json.dumps(O) + "\n")
         for o in O: print(o["name"], o["prices"], *(f"| {k} {o[k]}" for k in ("sharpe", "t", "late", "double cost", "right", "bps before", "after", "trades a day", "timing t", "passes")), "|", list(o["years"].values()))
