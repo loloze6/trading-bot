@@ -25,7 +25,7 @@ Every hour, for each coin, a model taught on the past only weighs 40 signals mad
 | Random signs | the trees lose at the four horizons (Sharpe -1.2 to -2.9), and so do the linear ones |
 | Only coins that survived | longs 3.23, shorts 1.87, holding all 0.94; all 20 coins earn |
 | A few days | without the best 20: 3.13; every half-year above 1.1 |
-| Luck of the seed | see `results/seed_*.json` |
+| Luck of the seed | three other seeds: 4.00, 3.99, 3.92 (one hour late 2.86 to 3.00) |
 | One family of signals | without the calendar 3.93, the market 3.15, volumes 3.88, the coin's own moves 2.94 |
 
 ## What is weak
