@@ -20,7 +20,7 @@ def signal(C, M, when="falls"):
     x = (-m).clip(lower=0).where(agi if when == "falls" else ~agi & q.notna(), 0).where(M, 0).fillna(0); x = x[x.index.hour % 4 == 3]; x.index = x.index - pd.Timedelta("3h"); k = M[M.index.hour % 4 == 3]; k.index = k.index - pd.Timedelta("3h"); return x.rolling(6, min_periods=1).mean().where(k, 0), k
 if __name__ == "__main__":
     if sys.argv[1] == "list":
-        import at_the_time as L
+        sys.path.insert(0, str(S / "scales")); import at_the_time as L
         px = L.merged("1h"); M = L.members(px, "1h"); C, ours = px["close"], px["ours"]; C4 = C.resample("4h").last(); A = L.A; assert C.index[-1] <= pd.Timestamp("2021-12-31 23:00") and not {"ICP", "CVX", "QNT", "MANA"} & set(C)
         for w in ("falls", "falls without agitation"):
             x, k = signal(C, M, w); n = k.sum(axis=1).replace(0, np.nan); one = lambda late=0, cost=fast.COST: fast.run(x, {"close": C4, "bar": "4h", "from": None}, late, cost); day = lambda z: z.sum(axis=1).div(n).fillna(0).resample("D").sum()[A:]; h, r, g, c, f, t, _ = one(); d = day(g - c - f); L1 = one(1); d1 = day(L1[2] - L1[3] - L1[4]); d2 = d - day(c); g, t, net = g[A:], t[A:], (g - c - f)[A:]; per = lambda s: round(1e4 * float(g[s].sum().sum() / t[s].sum().sum()), 1); oth = [c for c in C if c not in ours and t[c].sum() > 0]; mk = (r.where(k)).mean(axis=1).fillna(0).resample("D").sum()[A:]; b = d.cov(mk) / mk.var(); e = (1 + d).cumprod(); z20 = d - (20 / 9.5 - 1) * day(c)
