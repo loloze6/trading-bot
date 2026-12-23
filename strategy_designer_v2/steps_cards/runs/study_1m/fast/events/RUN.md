@@ -143,7 +143,7 @@ Gains after 20 bps a side and funding; t by day of notice.
 At 40 bps a side each is 40 bps lower. C holds one case of USDC, a dollar coin the rule let in; without it +277, t 1.43. A coin with a tenth of the account in it cost at worst 7.1 % of the account (SRM). 5 perpetuals of E closed during the bet and are kept, at their last hour.
 - **The delisting fall is now gone before we can act.** With a perpetual (2022 to 2024), the middle case has lost 15 % one minute after the notice, 22 % after 24 h. Without one (to 2021) it took an hour to lose 25 %.
 - **It can kill:** UNFI, sold on 2024-10-23, traded at 3.9 times the entry price 15 hours later on real volume, then closed the bet at -6.5 %. A stop or a margin call there turns a small loss into a very large one; none is simulated.
-- **A perpetual's own end is no reason to sell:** the short loses, and SRM and ANC jumped by 50 to 60 % while closing.
+- **A perpetual's own end is no reason to sell:** the short loses, and SRM and ANC ended 63 and 54 % higher when they closed.
 - Kraken Futures had 9 of A's 13 coins then; today it lists 1 of the 13. "No" can also be "removed since and no longer known".
 - C is the only one whose sign holds everywhere (spot to 2021, perpetuals 2022 to 2024, an hour late, on Kraken's coins +405, t 2.08 with 15 cases), but it is under its bar, and Upbit's list holds only coins it still trades.
 
