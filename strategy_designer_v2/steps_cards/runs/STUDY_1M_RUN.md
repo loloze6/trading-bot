@@ -252,22 +252,21 @@ Crossings of the directions, written before being measured: `study_1m/fast/CROSS
 
 Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
 
-## Child sessions (opened 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
-| Direction | Session | Branch | State |
-|---|---|---|---|
-| 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 | opened |
-| 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 | opened |
-| 3. crowd | 26 | **The panic rule is withdrawn by its author: it fails rule 17.** On our 25 coins t 3.33, Sharpe 1.67; on the 25 most traded at the time Sharpe 1.20, and -0.13 when 15 minutes late (above 0 asked): the return after a panic exists, but is gone within 15 minutes on coins one could have picked. Its reading of 2022 on is not spent. A coin has no habit after a shock (3,925 cases, correlation 0) | what the price does after forced closures (to 2024 choose, rule 6) |
-| 4. patterns | 165 | No candidate (bar t 3.6). 34 beliefs at 1 h, 4 h, 1 d, both ways, whole table in `patterns/TABLE.md`. Moon, weekend gaps of the bitcoin futures, Fibonacci, double tops, head and shoulders: nothing at the bar. RSI, Bollinger, supports: lose at 4 h and 1 day. Golden cross, breakout with volume, squeeze at 4 h: t 2.9 to 3.2, but it is the bot's own trend (under 0.1 beside it). Passed on Kraken and failed their checks: shapes found by the machine at 1 h (t 4.65; 2.27 on Binance), the turn of the month (3.63; 2.35 for the date's own part). Too few cases: halving, May, autumn, Christmas, Friday 13th | shapes traded only when the gain expected passes the cost; shapes learned on many more coins |
-| 5. limits | session_012maTgY9WQUhCFSEbXPjDXq | study-1m-limits-20261223 | opened 23:47 |
-| 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 | opened 23:55 |
-| 7. premium | 87 | **Candidate, waiting for the checker only: US buyers.** Bitcoin and ether unusually dear on Coinbase against five references: buy every coin for 24 h, about once in two weeks. t 3.69 (bar 3.3), Sharpe 1.67; **passes rule 17:** 1.45 on the 25 most traded at the time, 1.16 one hour late; 1.48 at double cost; 8 neighbours all earn late. Weak in 2018 and 2019; its author: as likely to fail as to pass. Bot at a 20 % fall: 0.229 to 0.262 % a day. The gap or funding: no help to choose the bot's bets (8 tries), no help to forecast the size of moves | the checker; its one reading; crossing 8 |
-| 8. size | 106 | **Candidate, waiting: falls bought in agitation.** Every 4 h, a coin whose last 24 h swung far more than usual AND that fell is bought, in pieces held 24 h. To 2021: t 4.40 (bar 3.6), Sharpe 1.85, 1.71 when 4 h late, 1.69 at double cost; 1.82 on Binance; 1.69 on 124 other coins (already used by the lead it comes from); right 75 of 100. A fall WITHOUT agitation gives nothing. Against it: only buys (without the market t about 3), a few days weigh a lot, picked in steps, adds little beside the bot (2.65 to 2.69 or 2.75). Size alone brings nothing (76 variants) | the coins most traded at the time; the checker; its link with direction 2's candidate; one reading on both venues |
-| 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 | opened 2026-12-24 00:00 |
-| 10. exits | 51 | No candidate (bar t 3.3). **The bot's own exits beat the 11 tried** (stops, trailing stops, targets: Sharpe 1.55 to 2.87 against 2.86; these strategies were confirmed with their exits). Turtle: t 2.6 at 1 day and 4 h, adds nothing beside the bot. **Why stops hurt:** after a coin falls 1 usual daily range the next hour gives +74 bps, after 2 +190; rises do not come back. Buying there: t 4.2 on our 25, 1.3 on 178 other coins: not proposed | do some failed ideas fail only by their exit? Asked of all of them together |
-| 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 | opened 2026-12-24 00:00 |
-| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 | `fast.py` HOLDS for daily returns, Sharpe, t, one bar late (own judge, 9 signals x 3 bars, gaps under 1e-16); 15-minute panel wrong: now refused; finding 11 HOLDS on what was rebuilt; next: panic_worst15, the mark price |
-| checker B, for direction 2 | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 | opened 2026-12-24 00:20 |
+## Child sessions (opened from 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
+| Session | Id | Branch |
+|---|---|---|
+| 1. scales | session_012maTgXBHH6hYFbzp95STTH | study-1m-scales-20261223 |
+| 2. learning | session_012maTgUgDVNa7xV32q9FwNG | study-1m-learning-20261223 |
+| 3. crowd | session_012maTgVtL2qcqzxLgd3Vy3k | study-1m-crowd-20261223 |
+| 4. patterns | session_012maTgXwogxDCpgUbaZrKJc | study-1m-patterns-20261223 |
+| 5. limits | session_012maTgY9WQUhCFSEbXPjDXq | study-1m-limits-20261223 |
+| 6. events | session_012maTgXBTT7pxQJo84sJuUt | study-1m-events-20261223 |
+| 7. premium | session_012maTgUivTTZEsnnDDSvRT9 | study-1m-premium-20261223 |
+| 8. size | session_012maTgYGeGDQHAsMZzBYrv2 | study-1m-size-20261223 |
+| 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 |
+| 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 |
+| the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 |
+| checker B (direction 2) | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 |
 
 ## Variants tried (every one is counted)
 | Lead | Variants | Looked at from 2022 |
