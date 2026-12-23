@@ -8,7 +8,8 @@ What it does
 - panel(bar, late=True): ONLY for ideas that need data starting after 2021 (forced closures, open positions): judged on 2022-01-01 to 2024-12-31;
   with final="name" too: 2025-01-01 to 2026-08-31, once. An idea that can be measured to 2021 never uses it.
 - judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
-  A coin with no bar keeps its position. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
+  A coin with no bar keeps its position (also when one bar late: it waits for a price). Not charged: the small trades that keep positions equal (always long: 4.8 % of the account a year at 1h,
+  2.1 at 4h, 0.9 at 1d; measured by the checker): name them for any idea that holds for days. No borrowing: size 1 = all the money when every coin is at 1. It gives the same with one bar of delay: a gain that dies
   there is mostly the bounce of the last trade between buyers' and sellers' price, not a bet.
 - "at the maker cost, ONLY IF FILLED": the same trades at 2 bps a side. Not a result: it supposes every resting order is filled at the close, which a market does not grant. It says
   which ideas fail on the fee alone, to hand to direction 5 (limit orders), which tests the fills.
@@ -27,6 +28,7 @@ COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
 def panel(bar, final=None, coins=None, late=False):
     z, a = (LATE, FIRST) if late else (CHOOSE, None)
+    assert bar in ("1h", "2h", "4h", "8h", "1d"), "no 15-minute prices here: scales/share/candles.py, or panel_from with true 15-minute closes"
     if final:
         f = HERE / "final_reads" / f"{final}.json"; f.parent.mkdir(exist_ok=True); assert not f.exists(), f"{final}: 2022 on was already read ({f})"
         f.write_text(json.dumps({"name": final, "bar": bar, "read_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n"); z, a = END, (LATE_FIRST if late else FIRST)
@@ -43,8 +45,8 @@ def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfre
 sh = lambda d: round(float(d.mean() / d.std() * 365 ** .5), 2) if d.std() > 0 else None
 def run(pos, px, delay=0, cost=COST):
     C = px["close"]; pos = pos.reindex(index=C.index, columns=C.columns); seen = C.notna(); live = C.ffill().notna() & (C[::-1].ffill()[::-1].notna()); r = C.ffill().pct_change(fill_method=None).where(live).fillna(0)
-    w = pos.clip(-1, 1).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1 + delay).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
-    F = cs.funding(pd.date_range(C.index[0].normalize(), C.index[-1].normalize()), list(C.columns)).fillna(.000237); F.index.name = None; F = F.reindex(C.index.normalize()).set_axis(C.index) * H[px["bar"]] / 24
+    w = pos.clip(-1, 1).fillna(0).shift(delay).fillna(0).where(seen).ffill().fillna(0).where(live, 0); h = w.shift(1).fillna(0); n = live.sum(axis=1).replace(0, np.nan); t = h.diff().abs().fillna(h.abs())
+    F = cs.funding(pd.date_range(C.index[0].normalize(), C.index[-1].normalize()), list(C.columns)); F.index.name = None; F = F.reindex(C.index.normalize()).set_axis(C.index); F = F.fillna((h > 0) * .000237) * H[px["bar"]] / 24     # no rate on file: a long pays the usual one, a short receives nothing
     g, c, f = h * r, t * cost, h * F; a = px["from"]
     if a: h, r, g, c, f, t, n = (x[a:] for x in (h, r, g, c, f, t, n))
     return h, r, g, c, f, t, n
