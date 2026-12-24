@@ -2,6 +2,8 @@
   VENV_PYTHON noon_rule.py run | judge      -> ~/noon_rule/<strategy>.csv.gz (outside git); noon_rule.json, .md      (run: resumable, a strategy at a time)
 How: the 75 daily strategies the replay ever held, plans unchanged, by the bot's own engine in a private copy (midnight.py's way), on Kraken spot days closing at 12 h UTC, 25 coins, every window from the first to the
 last before it was last held. 12 h alone: the farthest from midnight, the hour the study already used; none is searched.
+  Not run twice (to save an hour; decided before any result, 04:00 Paris): windows 1 to 18 of the six strategies of midnight.py and midnight_more.py (the same runs), and the windows held from 2022 (../../noon/, on
+  the joined prices the bot trades: another price source for those windows only, said in the result).
 RULES, written before any result of this file (2022 to 2026-08 opened by the study session for this measure; days after 2026-08-31 never read):
 - At each window, a daily strategy the replay holds is KEPT only if on the windows BEFORE (its noon days, 9.5 bps x 0.82 a trade, usual funding) it passes. Rule A: it earned at noon (average day above 0). Rule B: its noon
   Sharpe is at least half its midnight Sharpe on the same days. No noon day before: kept. 4 h and 1 h strategies untouched. No strategy is let in for one that is left out (the replay's choice is not made again): a limit.
@@ -23,7 +25,8 @@ def jobs():      # in a process of its own: it reads the real repository
     for s, hs in H.items():
         for h in hs:
             if jr.ROWS[h]["bar"] == "1d": last[h] = max(last.get(h, 0), int(s)); n[h] = n.get(h, 0) + 1
-    OUT.mkdir(exist_ok=True); JOBS.write_text(json.dumps([{"k": h, "plan": str(cr.find_plan(jr.ROWS[h]["run"], jr.ROWS[h]["id"])[0]), "to": last[h]} for h in sorted(last, key=lambda h: (-n[h], h))]))
+    import midnight_more as X, joined_replay as jo; six = [N.K] + X.KS; held = {k: ws for k, ws, _ in jo.jobs()}; have = lambda h, z: sorted({w for w in held.get(h, []) if w <= z} | (set(range(1, 19)) if h in six else set()))
+    OUT.mkdir(exist_ok=True); JOBS.write_text(json.dumps([{"k": h, "plan": str(cr.find_plan(jr.ROWS[h]["run"], jr.ROWS[h]["id"])[0]), "to": last[h], "have": have(h, last[h])} for h in sorted(last, key=lambda h: (-n[h], h))]))
 def folder(COINS):
     import yaml; d = ROOT / "trading-bot/local_data"; d.mkdir(exist_ok=True); cov = {}; assert not {"ICP", "CVX", "QNT", "MANA"} & set(COINS)
     for c in COINS:
@@ -44,7 +47,7 @@ def run():
     with ThreadPoolExecutor(4) as pool:
         for i, j in enumerate(todo, 1):
             t = time.time(); plan = Path(j["plan"]); cfg = plan.with_name(plan.stem + "_config.json"); dest = ROOT / "raw" / B.name(j["k"]); shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True); (dest / "config.json").write_bytes(cfg.read_bytes())
-            per = cr.coin_windows(W, have, cr.coins.usable, cr.coins.plan_warmup(py, cfg, "1d"), None, "1d"); A = [(cfg, dest, c, [w for w in per[c][0] if w <= j["to"]]) for c in have]; R = list(pool.map(call, [a for a in A if a[3]])); n = sum(r[0] for r in R); bad = [b for r in R for b in r[1]]
+            per = cr.coin_windows(W, have, cr.coins.usable, cr.coins.plan_warmup(py, cfg, "1d"), None, "1d"); A = [(cfg, dest, c, [w for w in per[c][0] if w <= j["to"] and w not in j["have"]]) for c in have]; R = list(pool.map(call, [a for a in A if a[3]])); n = sum(r[0] for r in R); bad = [b for r in R for b in r[1]]
             if n: subprocess.run([py, str(B.RS / "04_backtest/helper/chart_files.py"), str(dest)], check=True, capture_output=True); d = bt.book_days(dest, have); assert d.day.max() <= pd.Timestamp(END)
             else: d = pd.DataFrame(columns=["day", "coin", "window", "ret", "prev_pos", "turn"])
             f = OUT / f"{B.name(j['k'])}.csv.gz"; d.to_csv(f.with_suffix(".tmp"), index=False, float_format="%.7g", compression="gzip"); f.with_suffix(".tmp").replace(f); shutil.rmtree(dest); print(i, len(todo), j["k"][:60], f"{n} coin-windows, {time.time() - t:.0f} s, not run {len(bad)}", bad[:1], f"| {(time.time() - t0) / 60:.0f} min", flush=True)
