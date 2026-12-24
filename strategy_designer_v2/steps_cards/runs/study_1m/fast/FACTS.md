@@ -21,7 +21,7 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|---|
 | B1 | It earns in months of rise | +10.4 % a month when coins rose over 5 %, +0.7 (0.67) when they fell | 2022-24 | measured: longs in rising markets | falling months: 13 of 20 above 0 | size it as a bet on coins | `falling/hedge/` |
-| B2 | It lives in agitation | 59 % of the gain on 28 % of the money held | to 2021 | unknown | about nothing in calm | dig `calm` | `size/` |
+| B2 | It lives in agitation: it catches 19 % of the coins' moves there, 9 % in between, 3 % in calm | net a unit held a day: +63.8, +15.1, -4.5 bps (before costs 76 +/- 15, 27, 7 +/- 9); 29, 55, 15 % of the money held | 2022-26, 25 coins | measured: not the cost (11 to 12 in all three), not the size of the moves; why it catches nothing: being dug | - | hold in agitation, spare the calm | `calm/` |
 | B3 | Its fall is a smaller gain per dollar, not cost nor number | 117, 71, 15 bps a dollar traded | 2018-21, 2022-24, 2025-26 | measured: 48 % coins rose less; about 3/4 the kind of year | what is left, 3 points a year (6) | the kind of year is the question | `fade/` |
 | B4 | It is not slow | 0.4 of 42 bps lost in 1 minute, 2.6 in 60 | 2022-24, Kraken's mark | measured | 4-hour openings lose 4 bps in 20 s | orders can be spread: 0.2 bps over 15 minutes | `delay/` |
 | B5 | Its strategies do as well on coins of the time to 2021 | 2.99 against 2.85 | 2018-21 | measured | from 2022: equal on the 12 most traded (25.9 bps each), less on places 13 to 25 (22.9 / 38.4) | trade large, settled coins | `scales/`, `moving/` |
@@ -30,6 +30,15 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | B8 | A trade cut sooner earns less; its best entries come after a move against it | cutting t -2.7 to -3.3; +129 bps in 24 h | to 2021 | measured: after a fall of 1 usual range the next hour gives +74 bps | - | leave exits alone | `exits/` |
 | B9 | What is known at a bet's start says which DAYS are large, not which bets are good | link 0.026 within a day | 2022-24 | measured | - | sizing by day adds swing as much as gain | `filter/` |
 | B10 | Its strategies find little outside coins | 2.1 bps a dollar traded before 9 of cost | 2005-24, 11 markets | measured: not the size of the moves | strategies made for those markets: not tried | the knowledge is about coins | `elsewhere/` |
+
+## E. Quiet markets (dig `calm`, 2022-01 to 2026-08, 25 coins; proves nothing alone)
+| # | Fact | Size and error | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| E1 | Calm moves are large enough for the cost | 208 to 321 bps a day by year, 8.5 to 20 times the cost in and out; 3 to 6.5 times over 4 h | measured | agitated: 326 to 518 | calm is not empty for lack of moves | `calm/` |
+| E2 | In calm the last move says nothing of the next | all under 2 errors, 1 h to 5 days, every year; 240 signals tried, 17 stand out, 14 by luck | measured | two passed, then failed on 2018-21 | do not follow nor fade there | `calm/` |
+| E3 | Calm lasts 18 to 20 h in the middle, and an older one lasts longer | chance to end in 24 h: 57 % when young, 31 % after 7 days | measured | 1 in 10 over 58 to 90 h | when to be ready | `calm/` |
+| E4 | The end of calm can be seen a little: when, not which way | a burst in the next 24 h 28 % of the time when little is traded for the coin, 42 % when much; same sign 5 years of 5 | guess: someone is already at work | the burst goes up 37 to 56 % of the time by year | the time to look for a direction elsewhere | `calm/` |
+| E5 | Bursts come at 00 to 01 and 13 to 15 UTC, Monday and Wednesday, rarely Saturday | 19 to 28 a coin a year | guess: the day's change, the US opening | nothing reliable after them | same | `calm/` |
 
 ## C. Effects that are true and small, and what a trade costs
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
