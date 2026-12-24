@@ -36,7 +36,7 @@ def book(ks, q, Z, y):
 sh = lambda d: float(d.mean() / d.std() * 365 ** .5) if d.std() > 0 else np.nan
 def fall(d): e = (1 + d * (.2 / 365 ** .5 / d.std())).cumprod(); return 100 * float((1 - e / e.cummax()).max())
 if __name__ == "__main__":
-    I = pd.read_pickle(Path.home() / "fade_cache/ideas.pkl"); assert not any(x in k for k in I for x in ("ICPUSD", "CVXUSD")); m, tr = prices(); Z = pd.DataFrame({k: v.net for k, v in I.items()})[:"2025-12-31"].asfreq("D"); ON = pd.DataFrame({k: v.on for k, v in I.items()})[:"2025-12-31"].asfreq("D").fillna(False).astype(bool); B = {r: [] for r in NAMES}; one = {r: {} for r in NAMES}; n = {r: {} for r in NAMES}; Q = {}; rng = np.random.default_rng(0); luck = []
+    I = pd.read_pickle(Path.home() / "fade_cache/ideas_clean.pkl"); assert not any(x in k for k in I for x in ("ICPUSD", "CVXUSD")); m, tr = prices(); Z = pd.DataFrame({k: v.net for k, v in I.items()})[:"2025-12-31"].asfreq("D"); ON = pd.DataFrame({k: v.on for k, v in I.items()})[:"2025-12-31"].asfreq("D").fillna(False).astype(bool); B = {r: [] for r in NAMES}; one = {r: {} for r in NAMES}; n = {r: {} for r in NAMES}; Q = {}; rng = np.random.default_rng(0); luck = []
     for y in YS:
         p, u = Z[:str(y - 1)], Z.loc[str(y)]; ok = [k for k in Z if p[k].dropna().index.year.nunique() >= 2 and ON[k][:str(y - 1)].sum() >= 24 and ON.loc[str(y), k].sum() >= 5 and u[k].notna().sum() >= 200]; q = Q[y] = keep(p[ok], ON, m, tr); s = u[ok].mean() / u[ok].std() * 365 ** .5
         for r, ks in pick(q).items(): B[r].append(book(ks, q, Z, y)); one[r][y] = float(s[ks].median()) if ks else np.nan; n[r][y] = len(ks)

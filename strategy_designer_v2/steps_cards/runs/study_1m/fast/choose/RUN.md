@@ -2,6 +2,8 @@
 **Limit, first of all:** every idea was written by people and models who knew all these years, and many are children of ideas read on all of them. Only the comparison between rules means something, never the level. A measure: it changes no rule, nobody applies it.
 Rules and readings were committed before any figure (`choose.py`'s header). 748 ideas ever tried with daily bars, failures included; six starting years, 2020 to 2025; each choice reads the years before only.
 
+**Corrected on 2026-12-24, 07:45 Paris, same conclusions:** 16 of the 748 records hold a coin whose account went to 0 or under (shorts in the spikes of DOGE, XRP, TRX), after which the engine's percentages are nonsense; such a coin now loses what it had left and holds nothing to the end of its window. All rerun. The books (a) to (e2) go from 1.44, 1.62, 0.98, 1.34, 1.40, 1.47 to **1.46, 1.62, 0.99, 1.32, 1.43, 1.51**; still none of the ten differences is real; 2022 and 2025 move by 0.8 point at most. `tables/` holds the corrected figures; the tables below are the first ones.
+
 ## The answer
 **No rule for choosing beats another by more than its error, nor beats keeping every idea.** Ten differences read, none real (asked: blocks of days AND the six years both exclude 0).
 | Rule | Ideas a year | One idea, middle Sharpe | Book 2020 | 21 | 22 | 23 | 24 | 25 | **Book, 6 years** | 2022 and 2025; others | Worst fall at a 20 % swing | Link with the market |

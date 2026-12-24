@@ -6,7 +6,7 @@ import json
 import numpy as np, pandas as pd
 import choose as c
 from pathlib import Path
-I = pd.read_pickle(Path.home() / "fade_cache/ideas.pkl"); m, tr = c.prices(); ix = pd.date_range("2016-01-02", "2026-08-31"); Z = pd.DataFrame({k: v.net for k, v in I.items()}).reindex(ix); ON = pd.DataFrame({k: v.on for k, v in I.items()}).reindex(ix).fillna(False).astype(bool); R = {}; rng = np.random.default_rng(0); P = {r: [] for r in c.NAMES}
+I = pd.read_pickle(Path.home() / "fade_cache/ideas_clean.pkl"); m, tr = c.prices(); ix = pd.date_range("2016-01-02", "2026-08-31"); Z = pd.DataFrame({k: v.net for k, v in I.items()}).reindex(ix); ON = pd.DataFrame({k: v.on for k, v in I.items()}).reindex(ix).fillna(False).astype(bool); R = {}; rng = np.random.default_rng(0); P = {r: [] for r in c.NAMES}
 for y in (2018, 2022, 2025, 2026):
     p, u = Z[:str(y - 1)], Z.loc[str(y)]; ok = [k for k in Z if p[k].dropna().index.year.nunique() >= 2 and ON[k][:str(y - 1)].sum() >= 24 and ON.loc[str(y), k].sum() >= 5 and u[k].notna().sum() >= (100 if y == 2026 else 200)]; R[y] = {"ideas in the pool": len(ok)}
     if len(ok) < 30: R[y]["NOT TESTABLE"] = True; continue
