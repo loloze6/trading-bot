@@ -16,11 +16,11 @@ cd strategy_designer_v2/steps_cards && tar cf - common components 03_test_plan 0
 ## To feed other coins or other years
 - One file a coin and bar: `~/replica/trading-bot/local_data/kraken_<COIN>USD_<1d|4h|1h>.csv`, columns as `data()` writes them, and a line for each in `coverage.yaml`. The name says Kraken whatever the source.
 - The strategies held to 2021 read only prices, volume, number of trades: no funding or other file. Check it again for those held later (`_config.json`, the components' classes).
-- 2021 is written in seven places: `at_the_time.py`'s prices, the two cuts in `data()`, the filter in `jobs()`, the assertion in `one()`, the filter and the days in `judge()`. Move them all to the end allowed, and keep the assertion: it is the guard.
+- 2021 is written in many places: the fetches behind the lists of the time (`share/candles.py`, `unseen_coins.py`, `unseen_breakouts.py`), the two cuts in `data()`, the filter in `jobs()`, the assertion in `one()`, the filter and the days in `judge()`. Move them all to the end allowed, and keep the assertion: it is the guard.
 - Give each coin its history BEFORE the first window too: warm-up reads it, and the engine leaves a coin out for its first 90 days.
 
 ## Traps met
-- `PRICE_SERIES=spot` must be set before the engine is imported, or it looks for another price folder. `engine()` does it and asserts that the code and data are the copy's; keep those assertions.
+- `PRICE_SERIES` is read when the engine is imported: unset it means `spot`, but `joined` in the environment points to other prices. `engine()` sets `spot` first and asserts that the code and data are the copy's; keep those assertions.
 - Plans are found in the REAL repository (`jobs`), the engine runs in the copy: the two import modules of the same names, so never in one process.
 - Missing `strategy-research/tools` makes every run fail (`recorder` not found).
 - The replay leaves out the first day of each window, so compare books on the same days.
