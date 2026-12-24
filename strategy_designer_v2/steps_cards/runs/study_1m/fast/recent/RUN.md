@@ -1,6 +1,7 @@
 # Direction 15: `recent` (started 2026-12-24, 02:40 Paris)
 **Purpose:** which of the simple families already written work in 2022-24, and are the years to 2021 any guide to the recent ones?
-**State (2026-12-24, 03:30 Paris): the whole list has run. 433 variants, 0 pass. The old years ARE a guide to what is true, not to what pays: the same effects remain at about 40 % of their size, under the same cost.** Nothing from 2025 on was fetched, loaded or read.
+**State (2026-12-24, 02:40 Paris): closed. 437 variants (433 alone, 4 books of many), 0 pass; no reading of 2025 on asked, nothing from 2025 on fetched, loaded or read.** The old years ARE a guide to what is true, not to what pays: the
+same effects remain at about 40 % of their size, under the same cost. Held together with their trades netted they earn a little after costs, far from the bar.
 Rules, list, bar: header of `recent.py` (committed before the run). Every variant: `TABLE.md`, `tables/variants.json`.
 Proof that nothing looks ahead: prices cut at 2023-06, 174 of 177 variants unchanged; 3 (`twins ours moving`) differ by one constant factor (21/23, coins ever used), which changes neither t nor Sharpe. The beliefs, breaks, states and `wide` twins rest on their authors' tests.
 
@@ -39,8 +40,34 @@ Above every one of the 1,000 deals, and positive in every family. **What was tru
 - As a person would use the old years: of the best fifth to 2021 after costs, 36 of 100 earn in 2022-24, against 19 of 100 for the others. Better than nothing, not enough: their average t is -0.48.
 - So waiting for a simple rule to pass alone at 9.5 bps a side on these coins is not a plan. What is left: a lower cost, longer holdings, or several true effects sharing the same trades.
 
+## 3. Many small effects in one book, trades netted (`together.py`; members, weights, threshold: from the days to 2021 only)
+106 effects true to 2021 before costs (t 2 or more), equal swing, equal families; `paid`: the 41 that paid after costs. Asked in 2022-24: t 3.9, one hour late above 0, each year above 0.
+| 2022-24 | Sharpe before costs | after | t | One hour late | 2022, 23, 24 | Traded a day, share of the account | A dollar traded, bps (9.5 paid) | Sharpe after costs to 2021 (chosen there) |
+|---|---|---|---|---|---|---|---|---|
+| `all`, the main one | 2.96 | -1.90 | -3.28 | -2.34 | -3.0, -1.6, -0.8 | 2.41 | 5.8 | 3.90 |
+| **`all24`: spread over 24 hours** | 1.93 | **0.84** | **1.45** | 0.70 | 0.3, 0.8, 1.8 | 0.33 | 17.2 | 3.13 |
+| `paid` | 2.53 | 0.30 | 0.51 | 0.17 | -0.9, 0.0, 1.8 | 1.14 | 10.9 | 4.13 |
+| `band`: moves only when the wish is 0.3 away | 2.71 | 0.62 | 1.08 | 0.21 | -0.7, 1.6, 1.5 | 1.00 | 12.5 | 5.44 |
+
+- **None passes.** The best, `all24`, is the slowest: it earns up to 17 bps a side, and at double cost -0.23.
+- **Together is much better than alone**: before costs t 3.3 to 5.1 in years nothing was chosen on, above all 1,000 deals of the shuffled days. Netting divides the dollars traded of the main book by 1.8 (4.43 to 2.41 a day); trading slowly
+  divides them by 7 more.
+- **The years to 2021 promised a Sharpe of 3 to 5; the recent ones gave -1.9 to 0.8.** A book built on old years looks far better than it will be.
+- It earns when the coins rise, not when they fall (Sharpe by month: `all24` 2.87 and -0.67; `band` 2.12 and -0.79), like the bot. Beside the bot, a quarter of the risk: 2.10 becomes 2.08 (`all24`), 2.12 (`band`), 1.42, 1.92: nothing. A day at a 20 %
+  worst fall: the bot 0.103 %, with it 0.105 and 0.110.
+- Expected before: `all` strong before costs and eaten (right), `all24` near 0 (0.84), `paid` 0 to 1 (0.30).
+- Said before the run: if none passes, simple rules on these prices are closed at 9.5 bps, alone and together. They are.
+- Not done: the coins of the time (rule 17), asked only of a version that passes.
+
 ## Limits
 Our 25 coins are those alive in 2026 (rule 17), here too: it flatters both eras. Prices are Binance's spot, not Kraken's. The families overlap (a breakout is written in several of them), so 433 is fewer than 433 different ideas; the deals keep that overlap.
 
-## Next
-One question the link opens, to be written before it is run: many true but small effects held together, their trades netted (one order a coin): does the sum pay where each alone does not?
+## Step back
+| Aspect | Measured |
+|---|---|
+| Each simple family alone, 2022-24 | yes: 0 of 433 |
+| The old years as a guide | yes: link 0.63, size 0.4 |
+| Many together, netted, slower, with a threshold | yes: real, 1.5 at best for 3.9 asked |
+| `all24` and `band` mixed, other thresholds, other weights | no, on purpose: the years 2022-24 are now seen, each further try there is worth less |
+| A lower cost (17 bps a side is where `all24` stops earning) | no: the fee, not the signal |
+| Days nobody has seen | no: `all24` could be written forward on paper, without a claim |
