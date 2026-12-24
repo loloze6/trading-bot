@@ -1,4 +1,5 @@
 # Delay: how fast each gain goes (direction 13; started 2026-12-24, 01:38 Paris)
+**State (2026-12-24, 02:15 Paris): the three parts are measured.** The bot loses almost nothing by its delay. Of the 68 shared ideas that show a gain to 2021, 51 can be held by an hourly bot. Waiting never pays enough to use.
 Rules in each script's header, committed before its result. A measure: 0 variant. Days to 2024-12-31 for the bot (known already); to 2021 for the ideas. Prices: `fetch.py`, one-minute.
 
 ## The bot itself (`bot.py`, `bot.json`): its delay costs it almost nothing
@@ -19,5 +20,45 @@ Rules in each script's header, committed before its result. A measure: 0 variant
 - Even the hourly strategies keep their gain: 15 of 18 bps are left an hour late in 2022 to 2024, all of it to 2021.
 - **Waiting never pays:** no delay gains with |t| 3 in any line. Orders that close gain 3 to 6 bps after an hour in four lines of eight (best t -2.3): not enough.
 - Wrong in what I expected: I expected 6 bps lost in an hour by the daily ones and most of the hourly gain gone in 4 hours. Neither.
+- **On Kraken's mark price, 2022-03 to 2024, the same:** the bot 41.5 at once, lost 0.4 (1.9) at 1 minute, 0.4 at 5, 2.6 (1.6) at 60; 4 hours 2.0 (6.0) at 1 minute, its openings 4.2 (8.4); hourly 0.0 at 1 minute, 3.4 (2.5) at 60.
+
+## The first minute, second by second (`seconds.py`, `seconds.json`)
+Every trade of Binance around the orders that open or add (700 of the 4-hour strategies, 400 of the daily ones, in each period, drawn by size). Move of the middle price (between the last buy and the last sell) since the close, bps (t):
+| | 2 s | 5 s | 10 s | 20 s | 30 s | 60 s | From 2 to 20 s |
+|---|---|---|---|---|---|---|---|
+| 4 hours, to 2021 | 0.5 | 1.7 | 4.0 | 7.5 | 9.3 | 10.6 | **7.0 (9.8)** |
+| 4 hours, 2022 to 2024 | 0.5 | 0.8 | 1.5 | 3.1 | 3.8 | 3.3 | **2.6 (4.8)** |
+| Daily, to 2021 | -0.2 | 0.1 | 0.1 | 0.1 | 0.3 | 2.9 | 0.2 (0.3) |
+| Daily, 2022 to 2024 | 0.2 | 0.5 | 0.1 | -0.4 | -0.3 | 0.3 | -0.6 (-0.9) |
+
+After the close of a 4-hour bar the price goes on in the way of the breakout for about 30 seconds; the live orders leave at 16 to 28 seconds, when most of it is gone. Over the bar written before (1.5 bps, t 3, both periods).
+**What it is worth: little.** These openings are 6 % of the dollars the bot sends in 2022 to 2024: 2.6 bps x 0.06 = 0.15 bps a dollar, of the 42 it earns. Not a reason to rebuild the clock by itself.
+Whether Kraken's own quotes move within these seconds was not measured (its mark price is known by the minute).
+
+## Every shared idea, to 2021 (`ideas.py`, all 182 in `tables/ideas.csv`)
+68 have t 2 or more at once, before costs (not corrected for 182 ideas: a gain here proves nothing, only how it fades is read). bps a dollar traded:
+| Idea | Gain at once | t | Left 1 min | 5 | 15 | 60 | 240 | Half gone after | After a minute and 9.5 bps |
+|---|---|---|---|---|---|---|---|---|---|
+| learning, trees, next 4 h | 26.3 | 11.3 | 24.2 | 21.5 | 22.5 | 20.5 | 5.9 | 151 min | 14.7 |
+| learning, trees, next 1 h | 23.6 | 7.7 | 18.3 | 16.1 | 17.6 | 16.1 | 3.0 | 118 | 8.8 |
+| learning, simple model, next 1 h | 18.0 | 7.1 | 13.0 | 11.2 | 11.5 | 5.9 | -2.6 | 25 | 3.5 |
+| twins, first hour, 50 most traded | 22.1 | 7.2 | 21.7 | 19.4 | 15.5 | 6.9 | 0.5 | 28 | 12.2 |
+| crowd, panic, 15 minutes | 20.8 | 5.6 | 18.4 | 15.2 | 12.0 | 7.8 | 3.2 | 25 | 8.9 |
+| crowd, panic, hourly | 32.2 | 5.5 | 30.0 | 26.4 | 26.9 | 15.4 | 16.0 | 57 | 20.5 |
+| scales, volume breakout, 4 h | 50.2 | 5.3 | 44.9 | 45.9 | 49.1 | 49.4 | 45.9 | over 240 | 35.4 |
+| scales, the coin's own 16 hours | 40.6 | 4.3 | 40.0 | 40.3 | 40.2 | 36.9 | 31.4 | over 240 | 30.5 |
+| scales, after a rise, 4 h | 54.3 | 4.0 | 53.3 | 51.4 | 57.7 | 62.4 | 61.3 | over 240 | 43.8 |
+| size, falls | 112.0 | 3.6 | 109.9 | 107.5 | 111.1 | 111.5 | 88.2 | over 240 | 100.4 |
+| premium, US buyers | 59.3 | 3.5 | 58.9 | 59.7 | 61.1 | 52.6 | 45.4 | over 240 | 49.4 |
+| crowd, excited | 110.3 | 3.3 | 113.0 | 116.9 | 116.3 | 107.0 | 81.4 | over 240 | 103.5 |
+| events, Friday | 44.4 | 3.2 | 43.8 | 43.3 | 44.6 | 42.1 | 36.2 | over 240 | 34.2 |
+| events, a listing announced | 5,284 | 3.4 | 33 | -375 | -475 | 149 | -53 | 0.5 | 24 (144 orders) |
+
+- **Two kinds.** What follows a move (trends, breakouts, falls that go on) loses nothing in an hour, little in four. What bets on a return (panic, twins) loses half in 25 to 60 minutes. Learning is between: a tenth to a quarter gone
+  in the first minute, then steady for an hour.
+- **An hourly bot can hold 51 of the 68** (three quarters left at 5 minutes, half at 60); 61 earn over 9.5 bps after a minute; 48 do both.
+- **Does waiting pay?** By the rule written before, for 2 of 182: two bets at 1 hour on Fibonacci levels, where a minute's wait adds 3 bps. Both are bets against the last move; neither passes its own bar (direction 4). Not usable.
+- **One thing under all this:** in the minute after the hour the last move goes on by a few bps. So what follows loses by waiting a minute, what goes against gains by it (Bollinger and RSI bets lose 3 to 6 bps less). It explains the
+  4-hour strategies' first minute.
 
 Limits: strategies confirmed on all years; from 2022 the positions are those decided on spot prices.

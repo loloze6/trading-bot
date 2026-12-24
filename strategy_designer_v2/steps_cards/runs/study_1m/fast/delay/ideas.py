@@ -18,7 +18,9 @@ def one(f):
     for c, g in d.groupby("coin"):
         g = g.sort_values("known_at").drop_duplicates("known_at", keep="last"); m = np.ceil((g.known_at - F.START) / pd.Timedelta("1min")).to_numpy().astype(int); p = g.way.to_numpy(float); n = np.abs(np.diff(np.r_[0, p])).sum(); allo += n; h = F.CACHE / "spot" / f"{c}.npy"
         if c in FINAL or not h.exists(): lost += n; continue
-        P = np.load(h, mmap_mode="r")[:END]; ok = np.flatnonzero(np.isfinite(P)); a, z = ok[0], ok[-1]
+        P = np.load(h, mmap_mode="r")[:END]; ok = np.flatnonzero(np.isfinite(P))
+        if not len(ok): lost += n; continue      # its dollar pair opened after 2021
+        a, z = ok[0], ok[-1]
         if m[-1] < a or m[0] >= z: continue
         k = np.searchsorted(m, a, side="right"); m, p = (np.r_[a, m[k:]], np.r_[p[k - 1], p[k:]]) if k else (m, p); q = m < z; m, p = np.r_[m[q], z], np.r_[p[q], 0]      # starts at the first price, all sold at the last
         u, q = spread(m, p, P); x = orders(u, q, P); X.append(pd.DataFrame(x, columns=["m", "o", "p", "g", *D]))
