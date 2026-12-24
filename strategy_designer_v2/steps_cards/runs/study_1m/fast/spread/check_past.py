@@ -36,6 +36,6 @@ if __name__ == "__main__":
     for y in range(2022, 2027):
         x = [q for q in X if q["k"][1][:4] == str(y)]; o = {}
         for z in (250, 2500):
-            g = np.array([[5 + q[a][z] for a in "nws"] for q in x if all(q[a] and q[a][z] is not None for a in "nws")]); o[f"{z}: books, narrow, wide, wide strict"] = [len(g)] + [round(float(v), 1) for v in g.mean(0)]; d = g[:, 2] - g[:, 0]; o[f"{z}: wide strict less narrow, ± 1 error"] = [round(float(d.mean()), 2), round(float(d.std() / len(d) ** .5), 2)]
+            g = np.array([[5 + q[a][str(z)] for a in "nws"] for q in x if all(q[a] and q[a][str(z)] is not None for a in "nws")]); o[f"{z}: books, narrow, wide, wide strict"] = [len(g)] + [round(float(v), 1) for v in g.mean(0)]; d = g[:, 2] - g[:, 0]; o[f"{z}: wide strict less narrow, ± 1 error"] = [round(float(d.mean()), 2), round(float(d.std() / len(d) ** .5), 2)]
         m = sum(q["makers"] for q in x); b = [v for q in x for v in q["better"]]; o["makers proved alive"] = m; o["missed by the narrow book, of 100"] = round(100 * sum(q["missed"] for q in x) / max(m, 1), 1); o["better than its best price, of 100"] = round(100 * len(b) / max(m, 1), 1); o["instants with one, of 100"] = round(100 * np.mean([bool(q["better"]) for q in x]), 1); o["by, bps, middle"] = round(float(np.median(b)), 1) if b else None; o["wide strict within 1 bp"] = abs(o["250: wide strict less narrow, ± 1 error"][0]) <= 1; out[y] = o
     print(pd.DataFrame(out).to_string()); (book.HERE / "check_past.json").write_text(json.dumps(out, indent=0, default=str) + "\n")
