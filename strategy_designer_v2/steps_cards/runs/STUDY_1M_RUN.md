@@ -470,7 +470,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 27. savings: money added and time (done, finding 45) | checker C | study-1m-checkerc-20261224 |
 | 30. crash: what the worst hours would really have cost (done, finding 52) | the learning session (2) | its branch |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies (done, finding 51) | the events session (6) | its branch |
-| 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
+| 23. venues: the same trade on other exchanges (first table: FACTS.md C14) | the twins session (9) | its branch |
 | 24. dear: leaving out the dearest coins (done, finding 47) | the premium session (7) | its branch |
 | 21. moving: the bot on the 25 coins most traded at each date, 2022-24 (done, finding 43) | the events session (6) | its branch |
 | 20. insurance: selling the swing that options expect | the twins session (9) | its branch |
