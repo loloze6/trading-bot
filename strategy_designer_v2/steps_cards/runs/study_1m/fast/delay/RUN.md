@@ -35,6 +35,22 @@ After these orders are decided the price goes on their way for about 30 seconds;
 **What it is worth: little.** These openings are 6 % of the dollars the bot sends in 2022 to 2024: 2.6 bps x 0.06 = 0.15 bps a dollar, of the 42 it earns. Not a reason to rebuild the clock by itself.
 Whether Kraken's own quotes move within these seconds was not measured (its mark price is known by the minute).
 
+## What spreading an order costs (`spreading.py`, `spreading.json`; asked by the study session)
+Equal parts, the first at the close, the last T minutes later; cost of the price's own move only, bps a dollar traded. What the bot sends, 2022-03 to 2024, Kraken's mark:
+| Over | Parts, one every 5 minutes | Cost (t) | Could be up to (2 errors) | Binance, to 2021 | Swing of one order |
+|---|---|---|---|---|---|
+| 5 min | 2 | 0.2 (0.9) | 0.7 | -0.1 | 17 |
+| 15 | 4 | 0.2 (0.6) | 1.1 | 0.0 | 31 |
+| 30 | 7 | 0.8 (1.4) | 2.0 | 0.4 | 44 |
+| 60 | 13 | 1.6 (1.8) | 3.4 | 0.6 | 61 |
+| 120 | 25 | 2.0 (1.5) | 4.7 | 1.1 | 84 |
+| 240 | 49 | 2.6 (1.6) | 5.9 | 2.4 | 115 |
+
+The number of parts does not matter (6 parts over the same time cost the same within 0.3 bps), the time does. **4 parts over 15 minutes are free; 7 over 30 cost under 1 bps; up to an hour about 1.5.** No line is told apart from 0 at t 2 for the bot
+as a whole. By speed: the hourly strategies bear 30 minutes for nothing and pay 2.8 to 4.2 over 2 to 4 hours (t 2.3 to 2.4); the 4-hour ones pay 1 to 2 in the first 15 minutes; the daily ones 1 to 2 at any time.
+At 33 dollars traded a year per dollar held (the study session's figure), 1.6 bps are about 0.5 % a year: small beside what finding 13 gives to orders in 6 parts at 1,000,000 USD (+42 % a year against +20 %).
+Not measured: how fast Kraken's book refills. Finding 13 supposes it does between two parts; if it needs over 5 minutes, take fewer parts, not more time.
+
 ## Every shared idea, to 2021 (`ideas.py`, all 182 in `tables/ideas.csv`)
 68 have t 2 or more at once, before costs (not corrected for 182 ideas: a gain here proves nothing, only how it fades is read). bps a dollar traded:
 | Idea | Gain at once | t | Left 1 min | 5 | 15 | 60 | 240 | Half gone after | After a minute and 9.5 bps |
@@ -75,7 +91,7 @@ It was 6 bps after large bars to 2021 and is about 1 since: it has mostly faded.
 Limits: strategies confirmed on all years; from 2022 the positions are those decided on spot prices.
 
 ## Not looked at
-Seconds on Kraken itself; the ideas after 2021 (the brief stops them there); orders larger than the first trades; delays other than a fixed one.
+How fast Kraken's book refills after an order; seconds on Kraken itself; the ideas after 2021 (the brief stops them there); orders larger than the first trades; delays other than a fixed one.
 
 ## Answer for direction 13
 Speed is not what holds the bot back, and an hourly clock is fast enough for what it holds. What an hourly bot cannot hold is a bet on a return: half is gone in 25 to 60 minutes. Nothing here is a rule to build.
