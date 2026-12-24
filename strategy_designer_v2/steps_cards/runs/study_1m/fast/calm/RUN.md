@@ -58,6 +58,9 @@ Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the 
 | **The bot needs a rise, not a direction**: in 10-day stretches -7 bps a unit held a day when the average coin falls straight, 119 when it rises straight (link 0.53, 7.5 errors); straightness alone 0.15 | 2022-26; 2018-21: 26 and 195, link 0.51 | measured | straight falls are its worst stretches, not flat ones | what is missing is a gain in straight FALLS | `straight_bot.csv` |
 | **What stopped in 2025 is its choice of days**: 41 ± 10 bps a unit held a day to 7 ± 11; the coin held (0 to 3) and the inside of the day (7 to 12) did not change | 2022-24 beside 2025 to 2026-08; 51 in 2018-21 | half measured: the plain trend it follows turned from +0.33 to -0.31 bps of the account a day; the rest from 1.55 to 0.73 | 2.2 errors, and the cut was chosen after seeing the years | drop or shrink the plain trend part; keep the rest | `longs_parts.csv`, `longs_timing.csv` |
 | **The daily strategies choose days as well as before**, once the plain trend is taken out: 1.03, 1.04, 1.20, 1.01, 0.76 bps of the account a day from 2022 to 2026 (0.96 ± 0.32 in 2018-21, 0.90 ± 0.34 since 2025). The hourly ones went from 0.37 ± 0.16 to -0.22 ± 0.29 | every period | not known what they read: ten plain things of the market and eight of the coin do not hold it | chosen on all these years: flattered, by how much is not measured; hourly change 1.8 errors | weight by bar; where to look for what the bot knows | `rest.csv` |
+| **Since 2022, agitated rises go on when bitcoin led them and come back when the other coins did**: next 5 days 415 bps (16 of 20 up) against -186 (6 of 21); link 0.43 (5.0 errors), 0 of 1,000 slides as high | 2022-26, 41 stretches, same way each year (2024: both rose) | guess: money now enters by bitcoin | **not so in 2018-21: -44 against 232, link 0**; few stretches; other coins cannot judge it, only new days | the first thing that separates good rises from bad: a condition for any bet on a rise, to be judged once on days since 2026-09-01 | `others_btc.csv`, `others_btc_years.csv`, `others_btc_slide.json` |
+| **The rise in agitation holds on 37 other coins in the hard years**: 96 bps a day (3.1 errors) between agitated and calm coins up over 30 days; ours 76 (2.8) | 2022-26; -6 in 2025 | measured: common to the market (11, 1.1, less the average coin) | same weeks as ours | the fact is not made by our choice of coins | `others_fact.csv` |
+| **Nothing else known at the time tells which rises go on**: age, speed, alikeness, dollars, funding, open contracts, 20 market signals: 13 cells of 136 at 2 errors, luck 6, 95th 14 | 2018-21 and 2022-26 | measured | half of the weeks go down: 45 % up; the mean is made by few | do not look for it there again | `goon_differ.csv`, `goon_count.csv` |
 | **A bet begun in calm is as good as another once calm ends**: 40 ± 12 bps before costs, 30 net, against 34 ± 7 and 22 for bets begun between. While calm lasts: 11 ± 9, -1.5 net | 2022 to 2026; 2018-21: 120 ± 37 after, 14 ± 26 during | measured: what counts is the state today, not the day of entry | the position of a bar on a coin stands for a bet | do not refuse the bets begun in calm; leaving out only their calm days gives about 0.04 bps of the account a day: nothing | `bets.csv`, `ticket.csv`, `factors.csv` |
 | **Flat months are not calm**: calm 20 % of coin-days (22 in falling, 18 in rising months), average move a day 308 bps (359, 310), large days 20 % (21, 23). The bot earns 25 ± 20 before costs in agitation there, against 112 ± 22 in rising months | 12 flat months of 56 (average coin within 5 %); 2018-21: 6 months, 66 ± 44 against 184 ± 40 | measured: prices move as much, but the moves cancel out | the month is named after it ends; few months | a cure for flat months must work on coins that MOVE and go nowhere, not on quiet ones | `months.csv` |
 | **Calm lasts 18 to 20 hours (middle one), 1 in 10 over 58 to 90; the older, the longer it goes on**: chance to end within 24 h 57 % when under 12 h old, 37 % at 4 to 7 days, 31 % after 7 days | 2022 to 2026, 1,300 to 1,800 spells a year | guess: part comes from the 30-day yardstick, which falls slowly | spells by coin; coins go calm together | no spring that tightens: waiting longer does not bring the move nearer | `spells.json` |
@@ -158,6 +161,44 @@ The bot does follow the plain things: its net side goes with the closeness to th
 
 So what 2025 took is the plain trend part (daily strategies mostly) and the hourly strategies. I expected the hourly ones to carry the rest by buying after falls: wrong on both (it earns after falls and after rises alike). Each coin's own plain things add nothing: what is left stays 1.44, 1.59, 0.59. What the daily strategies read that these things do not hold is not known.
 
+## Which rises in agitation went on? (fifth part; `goon.py`, `others.py`, `btcslide.py`)
+**Since 2022: those that bitcoin led. Those in which the other coins ran ahead of bitcoin came back. It was NOT so to 2021.**
+A *hot* coin is agitated and up over 30 days. The question asked at the start of each stretch, and at each hot midnight.
+
+**1. How few they are.** 190 weeks hold the 1,047 beginnings of 2022-26. Next 5 days: 48 % of coins and 45 % of weeks up, mean 93 bps (1.3 errors), 30 without the 3 best weeks. The gain is in rare large weeks. By year, every hot midnight, 5 days: -401, 350, 724, 60, -136; that is close to the year of the whole market.
+At the beginning of a stretch agitation adds nothing in 2022-26 (93 bps against 116 for coins that turn up quietly); it did to 2021 (370 against 74). The gain is on the days after.
+
+**2. What was known at the time.** 14 things of ours, 20 signals of `rise`, next 1 and 5 days, two readings: 188 cells. At 2 errors: 3 of 52 to 2021 (luck 2, 95th 8), 13 of 136 since (luck 6, 95th 14). **As a whole, luck; none passes the mark in both periods**, so the other coins were not asked. Age of the rise, how fast it came, how alike the coins moved, dollars traded, funding, open contracts, straightness: nothing that holds.
+
+**3. The one that stands out: who led.** Bitcoin's 30-day move less the average coin's, on days when a quarter of our coins or more are hot; the average coin's next 5 days:
+| | Hot stretches | Bitcoin ahead: next 5 days, up | Coins ahead | Link on hot days (errors) |
+|---|---|---|---|---|
+| 2022 | 5 | 339 bps, 2 of 2 | -255, 0 of 3 | too few days |
+| 2023 | 13 | 403, 6 of 7 | -359, 1 of 6 | 0.40 (3.0) |
+| 2024 | 9 | 222, 3 of 5 | 395, 3 of 4 | 0.51 (5.5) |
+| 2025 | 7 | 567, 2 of 2 | -223, 2 of 5 | 0.43 (2.3) |
+| 2026 | 7 | 641, 3 of 4 | -483, 0 of 3 | 0.62 (4.8) |
+| **2022-26** | **41** | **415, 16 of 20** | **-186, 6 of 21** | **0.43 (5.0)** |
+| **2018-21** | **46** | **-44, 11 of 23** | **232, 12 of 23** | **0.00 (0.0)** |
+
+- Luck: the signal slid in time 1,000 times gave a link as high 0 times (99th of 100: 0.35). I had set 0.1 of 100 because 56 readings had been looked at.
+- On all days, not only hot: 0.07 (3.1) at 1 day, 0.10 (2.1) at 5 days since 2022; 0.01 and 0.01 to 2021. **My mark asked both periods: it fails.** A fact of these years only.
+- It fits the bad years: in 2022 and 2025, 8 of 12 hot stretches were led by the other coins. In 2026, 3 of 7.
+- Why: a guess, not measured. New money may now come in by bitcoin, and a rise of the other coins alone may be the end of one. The funds of January 2024 do not explain it alone: 2023 shows it already.
+- Against: 41 stretches; ahead and behind are cut at the middle of all of them, which is known only afterwards; other coins cannot judge a figure of the whole market. Only new days can.
+- Two factors, roughly, one account long the average coin for 5 days after each start with bitcoin ahead: 20 stretches in 1,698 days: about 200 net bps a dollar traded x 2.4 % of the account a day = 5 bps a day. Large per dollar, rare.
+
+**4. This morning's fact on 37 other coins, in years never read on them** (the most traded in December 2021 that are not ours, dead ones kept):
+| Up over 30 days, bps a day (errors) | Calm | Agitated | Difference | 2022, 23, 24, 25, 26 |
+|---|---|---|---|---|
+| 37 others | -41 (-2.0) | 55 (2.4) | **96 (3.1)** | 15, 55, 228, -6, 48 |
+| Ours | -14 (-0.9) | 61 (2.7) | 76 (2.8) | -40, 68, 162, 28, 50 |
+**It holds**, by the mark written before. Same weeks as ours, so it judges the coins, not the years. Less the day's average coin 11 (1.1) is left on the others, 17 (2.0) on ours: it is the market's move.
+
+**5. Hours when a burst is likely, with the 20 signals of `rise`:** 40 differences, the largest 1.3 errors: nothing more is said of the way then.
+
+**6. Open contracts and the straightness of the next stretch** (the line that was missing): after they grew, the next stretch is a little straighter (average coin 0.10 at 5 days, 3.1 errors, 5 years of 5; 0.22 at 20 days), but following gains nothing (-0.03). From 2022 only.
+
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
 - The first form of the months table counted missing coins as days without a large move (2018-21 showed 8 to 11 % of large days; it is 19 to 25). Rerun.
@@ -169,6 +210,6 @@ No order book, news or options were read for the way out of calm. No checker has
 1. **What is "the rest"?** Four fifths of what the choice of days earned to 2024 is not in ten plain things. The daily strategies hold it, every year. What do they read, and does it stand on strategies as they would have been chosen at the time? (One file of positions by strategy would answer; ours has bars only.)
 2. **The plain trend part since 2025:** the bot's net side still follows closeness to the 30-day high (link 0.42) and it now costs. Would the bot be better without it on coins and years not used to see it?
 3. **Straight falls** are its worst stretches. What gains then?
-4. **Why does an agitated market that is up go on rising,** and what was different in 2022, 2025 and 2026?
+4. **Who leads a rise:** did it change when bitcoin's funds came (January 2024), or before? 2022 and 2023 already show it, so perhaps not the funds. What else separates 2018-21?
 
 Why nothing here leaks: each state, last move and usual day is read at a close, the next move starts one bar later; "large day" and the kind of month use what follows, so they describe and are never a rule.

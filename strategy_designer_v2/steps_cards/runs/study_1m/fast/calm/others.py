@@ -15,7 +15,7 @@ from look4 import save
 from look5 import ratio
 D = Path.home() / "perp_15m/others"; MS = [str(m) for m in pd.period_range("2021-11", "2026-08", freq="M")]
 def names():
-    sys.path.insert(0, str(HERE.parent / "scales")); import at_the_time as AT; px = AT.merged("1h"); v = px["value"]["2021-12"].sum().drop(px["ours"]); bad = {"ICP", "CVX", "QNT", "MANA"}; v = v[[c for c in v.index if not any(str(c).replace("USDT", "") == b for b in bad) and c not in bad]]; return list(v.sort_values(ascending=False).index[:40])
+    sys.path.insert(0, str(HERE.parent / "scales")); import at_the_time as AT; px = AT.merged("1h"); v = px["value"].loc["2021-12"].sum().drop(px["ours"]); bad = {"ICP", "CVX", "QNT", "MANA"}; v = v[[c for c in v.index if not any(str(c).replace("USDT", "") == b for b in bad) and c not in bad]]; return list(v.sort_values(ascending=False).index[:40])
 def month(a):
     c, m = a
     for i in range(5):
