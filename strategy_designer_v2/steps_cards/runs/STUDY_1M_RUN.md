@@ -372,6 +372,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 71. **What trades live, on its own coins, at its own size: first past figures, PARTIAL** (checker, `two_live.py`; 28 strategies of 42, Binance's perpetual prices, own costs, netted, no stop; both portfolios chosen knowing these years). % a year of the account, compounded, 2022-26: v8 +23 to +24, v28 +25 to +27; 2025-26: v8 -1 to 0, v28 +7; worst fall v8 18 % (in 2025-26), v28 9 to 10 %. v28's lead in gain is 1.2 to 1.4 errors, nearly all of it in 2022. Being remade on the prices the bot decides on, with all 42 strategies.
 
+72. **Touches what trades live: Kraken Futures' books empty for one to two minutes at 22:00 UTC, every evening since about 10 June 2026** (`fast/exits/RUN.md` section 8, fact C20; not checked). The middle coin costs 31 bps a side instead of 10, a thin coin up to 19 %. Only hourly strategies send orders then: little money on average, one bad order possible. For the operator: compare the live fills of 22:00 UTC with the other hours; if confirmed, hold them 3 minutes or give a price limit. Nothing live was touched.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
