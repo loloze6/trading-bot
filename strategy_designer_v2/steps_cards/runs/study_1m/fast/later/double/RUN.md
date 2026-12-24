@@ -1,4 +1,4 @@
-# What makes the months in which many coins soar (2026-12-24, 12:00 Paris)
+# What makes the months in which many coins soar (2026-12-24, 11:49 Paris)
 The bot, any basket of coins, and the loss of who sells them all come from those. Observation: 2022-01 to 2026-08 apart from 2018-09 to 2021. Proves nothing alone.
 
 ## Written before any figure
@@ -15,10 +15,10 @@ Known: coin-quarters that doubled are 8, 14, 13 in 2023-Q1, 2023-Q4, 2024-Q1, 6 
 **Expected (guesses):** coins soar in months when BTC rises, after it has risen for 90 days; the gain sits in a few common days; the restless and fallen coins soar; half is lost a month later; beforehand, BTC's 90 days and the share above the 200-day average speak a little; money traded rises with it, not before.
 **Why this can't leak:** lists and signs end the evening before the month; looks 1 to 4 and 6 describe months that are over; nothing after 2026-08-31 is read.
 
-## Seventh look, written before its figure (12:05 Paris): once the first large day has been seen, is anything left?
+## Seventh look, written before its figure (11:51 Paris): once the first large day has been seen, is anything left?
 Seen: three days make nine tenths of a soaring coin's gain, and they are largely the same days for all. **First large day:** at least a quarter of the coins of the month rise 10 % or more that day, and no such day in the 20 days before. From its close: the average coin and BTC over the next 5, 10, 20 days, beside the average of all days of the same year; each case shown. One definition, no other tried.
 
-# What was seen (12:15 Paris). Proves nothing alone; not rebuilt by a checker
+# What was seen (11:52 Paris). Proves nothing alone; not rebuilt by a checker
 **Many coins soar only in months when BTC itself rises by more than 5 %. It is one move of the market, made in three or four days, and it is where the bot earns 70 % of its money. Nothing known the evening before announced it since 2022, and following its first large day has not paid.**
 
 | | 2018-09 to 2021 | 2022 to 2026-08 |
@@ -63,3 +63,68 @@ The 11 seasons since 2022: 2022-03, 2022-07, 2023-01, 2023-12, 2024-02, 2024-03,
 ## Next question
 **What does the bot do on and after those first large days?** Since 2022 the average coin gave back 4 % in 5 days; if the bot buys there, its entries of those days can be measured apart, year by year, on its own trades. Second: what separates the 11 months when BTC rose over 5 % and coins soared from the 13 when they did not.
 Not looked at: hours inside those days, news behind them, seasons before 2018-09.
+
+# Second part: who leads a season, and the doublings one by one (written before any of its figures, 11:54 Paris; two links asked by the study session)
+**A. Does a season come after BTC has led?** (fact A21: since 2022, agitated rises BTC led went on.) One new sign, the ninth: BTC's gain less the average coin's over the 30 days before the month. Link with the share that soars, 2018-21 and 2022-26 apart; and the 24 months since 2022 in which BTC rose over 5 %: the 11 with a season against the 13 without. Then inside: BTC less the average coin over the 10 and 30 days before the season's central day (the day that is most often among the soaring coins' 3 best), against all days.
+**B. The doublings.** The coin-months in which a coin of the 60 closed at twice its price of the month's start or more, 2022-01 to 2026-08 (106, those that cost the seller). *Judge:* the same in places 101 to 160 (105 cases).
+- **How:** days from the month's start to the double; part of the gain (logs) made on the best day and on the best 3; **with the market** if the average other coin's gain over the same days makes a third or more of the double (logs), **alone** if not. By year.
+- **After:** from the close of the day it doubled, the next 5, 10, 30 days, those with the market and those alone.
+- **Before:** ten things known the evening before the month, each as the coin's rank among that month's coins (50 = like the others), alone and with the market apart; error over the months, not the cases: age; money traded; its worth; swing of 90 days; open contracts to worth; funding of 30 days; gain of 30 days; distance under the highest of 365 days; largest day of the 30 before; money traded, 7 days against 90. 20 cells a list: a mean counts at 3 errors or more, and with the same side on the judge.
+- **An opening elsewhere:** did the coin's first day on Upbit (won) or Coinbase (dollar) fall between 10 days before the month and the double? Beside: the same for as many coins that did not double, drawn in the same months. Markets closed since are missing.
+- **After a first jump:** a coin of the 60 rises 20 % or more in a day while the average coin rises under 5 %, no such day in its 20 before. What the next 5, 10, 20 days give beside the average coin, how many of 100 gain 50 % more within 20 days, against any coin on any day.
+**Expected (guesses):** A: BTC ahead before a season, weakly. B: more than half of the doublings since 2025 are alone, before that with the market; a third or more of the gain on the best day; young, small, restless coins; after an alone doubling the coin falls; the first jump comes back; openings explain under one in ten.
+**Why this can't leak:** as above; "after" starts at a close already known; the first day on another exchange is a description, not a signal.
+
+# Second part: what was seen (12:05 Paris). Proves nothing alone; not rebuilt by a checker
+**A doubling is mostly the coin's own affair (73 of 106; 37 of 38 since 2025), made in a few days spread over two to three weeks. What announces it is only "a restless, young coin". Timing the market does not catch most of them, yet the bot, which follows each coin's price, gained in all 33 that happened to its coins: a third of its money.**
+
+## A. Does BTC lead before a season? Not shown
+| BTC's gain less the average coin's | 2018-21 | 2022-26 |
+|---|---|---|
+| Over the 30 days before the month: link with the share that soars | -0.19 | -0.02 |
+| 10 days before the season's central day | -3.3 % (2.9), ahead 5 of 15 | **+2.8 % (1.4), ahead 8 of 11** |
+| 30 days before it | -7.0 (9.8), 6 of 15 | +2.3 (2.6), 5 of 11 |
+
+Months since 2022 in which BTC rose over 5 %, 30 days before: +4.7 % (3.8) before the 11 with a season, -6.8 % (5.8) before the 13 without. **The side is the one of A21, in the same years, and it is weak: 2 errors at best, nothing by month, the other side in 2018-21.** The 10-day lead is the only trace: it lasts days, not a month.
+
+## B. How a coin doubles (inside one month, 2022-01 to 2026-08)
+| | The 60: with the market | The 60: alone | Judge, places 101 to 160: with | alone |
+|---|---|---|---|---|
+| Cases (months) | 33 (7) | **73 (34)** | 28 (6) | 77 (32) |
+| By year, 2022 to 2026 | 1, 18, 13, 1, 0 | 7, 12, 17, 17, 20 | 0, 5, 15, 1, 7 | 5, 11, 15, 21, 25 |
+| Days to the double, middle; in 3 days or less | 23; 0 % | 16; 3 % | 22; 0 % | 16; 8 % |
+| Best day; best 3 days, % of the gain (logs) | 29; 64 | 38; 87 | 33; 71 | 47; 95 |
+| The other coins meanwhile, middle | +44 % | +13 % | +57 % | +4 % |
+| 30 days after: middle; above 0, of 100 | -9 %; 42 | **-24 %; 30** | -3 %; 46 | **-33 %; 28** |
+
+- After an alone doubling the MIDDLE coin falls by a quarter to a third in 30 days; the mean, by month, is -16 % (7) on the 60 and -8 % (11) on the judge: a few go on and double again, which is what ruins a seller.
+- **Common before** (rank among the month's coins, 50 = like the others; error over months). Alone, on the 60 and on the judge: **swing 69 (4) and 70 (3); largest day of the last 30: 69 (4) and 67 (4); age 34 (4) and 39 (4), so younger.** These three pass the rule written (3 errors, both lists); they say one thing, a restless coin, and a restless coin does everything more, falling included. Not telling: money traded, worth (40 and 47), open contracts (59 and 48), gain of 30 days, distance under the top; funding (52 and 60) not on both. With the market: nothing at 3 errors, 6 or 7 months only.
+- **Opening on Upbit or Coinbase just then:** 4 of 106 and 5 of 105, all alone; 2 of 106 and 1 of 105 for coins that did not double. Under one in twenty.
+- **After a first jump** (up 20 % in a day alone, 240 cases on the 60): 13 of 100 gain 50 % more within 20 days, twice any coin on any day (6); but only 36 of 100 are above the average coin 5 days later, and the mean beside it is +0.9 (1.9), -1.4 (1.8), -3.3 % (2.0) after 5, 10, 20 days. More large wins, more small losses, no gain on average.
+
+## C. The bot on them (`bot_there.py`: its own 25 coins, wherever they rank)
+| Coin-months, 2022-01 to 2026-08 | Of 100 | Part of the bot's gain | Gain above 0 | bps a dollar traded, before costs |
+|---|---|---|---|---|
+| Doubled alone (18) | 1.4 | 16 % | 18 of 18 | 238 |
+| Doubled with the market (15) | 1.2 | 18 % | 15 of 15 | 226 |
+| Rose 50 to 100 % at the highest close (74) | 5.8 | 34 % | 69 of 74 | 105 |
+| **All others (1,146)** | 90 | **32 %** | 592 | **14** |
+
+- **8 coin-months of 100 make two thirds of its gain.** Sorted after the fact, so part of this is arithmetic: whoever buys rises gains where rises were large. What is not: it was there 33 times of 33.
+- **So "nobody holds it" is wrong for the bot:** a double takes 16 to 23 days, and a rule that buys the coin's own rise gets in on the way. What it cannot do is know it beforehand.
+- By year the doublings of its coins: 2, 10, 17, 3, 1. They made 20, 30, 42, 20 % of the year's gain; in 2026 NEAR's one month is more than the whole year's gain.
+- **The two kinds do not come from the same place:** with the market, none since 2025 on the 60 but one; alone, as many as ever (17 and 20) but on coins the bot does not hold: 3 of its 25 in 2025-26 (ZEC, FIL, NEAR) for 37 cases on the 60.
+
+**Against what I expected.** Right: alone since 2025; restless and young; openings explain almost nothing. Wrong: I thought the bot would miss the alone ones.
+
+## Facts for the register
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| Doublings are mostly alone, and all but one since 2025 | 73 of 106; 37 of 38 since 2025; judge 77 of 105 | 60 most traded; places 101 to 160 | measured | "alone" = the others made under a third of it | a question on the market does not find them | `later/double/` |
+| A coin doubles in two or three weeks, on a few days | 16 to 23 days in the middle; best 3 days 64 to 95 % of it; 0 to 8 % in 3 days | same | measured | - | a rule on the coin's own price has time to get in | `later/double/` |
+| Only "restless and young" announces it | swing rank 69 and 70, largest day 69 and 67, age 34 and 39 (errors 3 to 4) | same, alone | measured | the same coins fall most | which coins to WATCH, not to buy | `later/double/` |
+| **8 coin-months of 100 make two thirds of the bot's gain** | 33 doublings 34 %, 33 of 33 gained; 74 rises of 50 to 100 % 34 %; the rest 14 bps a dollar | its 25 coins, 2022-26 | measured; part is arithmetic | few of its coins double since 2025: 3 of 37 | its coin list decides how many it can meet | `later/double/` |
+| After a coin jumps 20 % alone, twice the chance of a large rise, no gain on average | 13 of 100 against 6; -3.3 % (2.0) beside the average in 20 days | 240 cases, 2022-26 | measured | - | small stake, wide exit, or nothing | `later/double/` |
+
+## Next question
+**Since 2025 the alone doublings happen on coins the bot does not hold. Would the bot, unchanged, have caught them?** The engine ran on 25 most traded coins of each quarter for 2022-24 (`moving/`): there, list (a) held many such coins and still did less well than the fixed list (1.60 against 1.99). So more doublings met is not enough: what did those coins cost between doublings? The files of days exist: it can be read without a new run.
