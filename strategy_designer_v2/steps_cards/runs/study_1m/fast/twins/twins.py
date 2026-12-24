@@ -39,10 +39,10 @@ def wide():
         vx = u["value"][c].reindex(i).fillna(0) if c in u["value"] else 0; vy = b["value"][c].reindex(i).fillna(0) * btc.reindex(i) if c in b["value"] and c != "BTC" else 0; V[c] = vx + vy
     return split(pd.DataFrame(C).astype(float), pd.DataFrame(V).astype(float))
 def split(C, V):
-    """A coin exchanged for a new one (1 new for 100 old...) is two coins: cut where one hour multiplies or divides the price by 4 or more after its first 30 days. A repair of the data, not a signal."""
+    """A coin exchanged for a new one (1 new for 100 old...) is two coins: cut where the price is multiplied or divided by 4 or more after its first 30 days, ACROSS A PAUSE of 24 hours or more (all 7 to 2021 follow 96 hours or more). Without a pause it is a real collapse or rise, and counts. A repair of the data, not a signal."""
     said = []
     for c in list(C):
-        x = C[c].dropna(); j = np.log(x).diff().abs(); j = j[(j > np.log(4)) & (np.arange(len(x)) > 720)]
+        x = C[c].dropna(); j = np.log(x).diff().abs(); j = j[(j > np.log(4)) & (np.arange(len(x)) > 720) & (x.index.to_series().diff() >= pd.Timedelta('24h'))]
         for k, t in enumerate(j.index):
             said.append(f"{c} {t} x{x[t] / x.shift(1)[t]:.3g}"); n = f"{c}_{k + 2}"; old = c if k == 0 else f"{c}_{k + 1}"
             C[n], V[n] = C[old].where(C.index >= t), V[old].where(V.index >= t); C[old], V[old] = C[old].where(C.index < t), V[old].where(V.index < t)

@@ -1,0 +1,28 @@
+"""  VENV_PYTHON -m pytest -q limits/live/test_paper.py"""
+import sys
+from pathlib import Path
+import numpy as np, pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import paper, record
+M = 60000; TOP = [100., 5., 101., 3.]; go = lambda s=1, tr=(), q=(), lv=(): paper.walk(0, s, TOP, [(t * M, *r) for t, *r in tr], [(t * M, *r) for t, *r in q], [(t * M, *r) for t, *r in lv])
+def test_the_size_in_front_goes_first(): assert np.isnan(go(tr=[(1, 100, 5, -1)])[1]) and go(tr=[(1, 100, 5, -1), (2, 100, .25, -1)])[1] == 2 and np.isnan(go(tr=[(1, 100, 5, -1), (2, 100, .24, -1)])[1])
+def test_only_those_who_trade_against_it(): assert np.isnan(go(tr=[(1, 100, 50, 1)])[1]) and np.isnan(go(tr=[(1, 101, 50, 1)])[1]) and go(-1, tr=[(1, 101, 3.3, 1)])[1] == 1
+def test_through(): assert go(tr=[(3, 99.9, .001, -1)])[1] == 3 and go(-1, tr=[(3, 101.1, .001, 1)])[1] == 3 and go(q=[(4, 99, 100)])[1] == 4 and np.isnan(go(q=[(4, 99, 100.5)])[1])
+def test_withdrawals_count_only_in_the_kinder_reading(): r = go(tr=[(2, 100, 1, -1)], lv=[(1, .5)]); assert np.isnan(r[1]) and r[2] == 2
+def rows(*r): return pd.DataFrame(r, columns=["t", "coin", "k", "a", "b", "c", "d"])
+def test_costs_and_holes():
+    X = rows((0, "BTC", "H", 100, 5, 101, 3), (M // 2, "BTC", "T", 99, 1, -1, np.nan), (4 * M, "BTC", "Q", 102, 1, 103, 1)); R = {r["side"]: r for r in paper.hour(0, X)}; O = pd.DataFrame(R.values()); h = 1e4 * .5 / 100.5
+    assert R[1]["min"] == .5 and np.isclose(paper.costs(O[O.side == 1], 1)[1][0], 2 - h) and np.isclose(paper.costs(O[O.side == -1], 1)[1][0], 5 + h) and R[-1]["min"] == 4 and R[1]["hole"] == 0         # the buyers' price reached the sale at minute 4
+    assert np.isclose(R[-1]["out5"], -1e4 * (102 / 100.5 - 1), atol=1e-2) and paper.hour(0, pd.concat([X, rows((9 * M, "BTC", "G", 0, 0, 0, 0))]))[0]["hole"] == 1 and sum(r["drawn"] for r in R.values()) == 1
+def test_the_recorder_keeps_the_book():
+    class O:
+        r = []
+        def row(s, *x): s.r.append(x)
+    o = O(); c = record.Coin("BTC", o); f = lambda p, q: {"price": p, "qty": q}; c.snapshot({"timestamp": 3599000, "seq": 1, "bids": [f(100, 5), f(99, 1)], "asks": [f(101, 3), f(102, 2)]}); b = lambda n, t, s, p, q: c.book({"seq": n, "timestamp": t, "side": s, "price": p, "qty": q})
+    b(2, 3599500, "buy", 98, 4); assert len(o.r) == 1; b(3, 3600100, "buy", 100, 0); assert o.r[1] == (3600000, "BTC", "H", 100, 5, 101, 3) and o.r[2] == (3600100, "BTC", "L", 100, 0, 1, "") and o.r[3] == (3600100, "BTC", "Q", 99, 1, 101, 3)
+    b(4, 3600200, "sell", 100.5, 2); assert o.r[-1] == (3600200, "BTC", "Q", 99, 1, 100.5, 2); b(6, 3600300, "sell", 105, 2); assert o.r[-1][2] == "G"
+def test_a_cut_file_keeps_what_was_written(tmp_path):
+    import gzip
+    f = tmp_path / "x.csv.gz"
+    with gzip.open(f, "wt") as g:
+        for i in range(5000): g.write(f"{i},BTC,T,{i * 7919 % 1000},1,1,\n"); (g.flush() if i % 500 == 0 else None)
+    whole = paper.salvage(f); f.write_bytes(f.read_bytes()[:-3000]); cut = paper.salvage(f); assert whole.count("\n") == 5000 and 500 < cut.count("\n") < 5000 and whole.startswith(cut)

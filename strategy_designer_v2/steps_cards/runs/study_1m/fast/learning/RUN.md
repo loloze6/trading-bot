@@ -1,6 +1,29 @@
 # Direction 2, learning: state
 
-**2026-12-24, 00:45 Paris. `learning_trees_4h` passes the bar to 2021, at prices one could have had, on the coins most traded at the time and on coins it never saw; 17 of 17 neighbours pass. No result after 2021 has been read; the data for it is fetched, counts only. Waits for the checker (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
+**2026-12-24, 01:30 Paris. The one final reading is done (2022-01-01 to 2026-08-31): `learning_trees_4h` HOLDS by the two conditions written before, and weakly. It dies at 15 bps a side, lost a little in 2022 and 2026, and earned nearly everything in 2023 and 2024. These years are now used: nothing is tried on them again, `keep` included.**
+
+## The final reading (`final.py read`, once, exit 0; `tables/final.json`)
+Condition: Sharpe at least 0.5 at 9.5 bps with funding, and above 0 one hour late, on BOTH of the first two lines.
+| | 9.5 bps (t) | One hour late | 12 bps | 15 bps | 20 bps | 2022, 23, 24, 25, 26 to Aug |
+|---|---|---|---|---|---|---|
+| **Kraken Futures, mark price** (from 2022-03-22) | **1.13 (2.4)** | **0.47** | 0.69 | 0.16 | -0.73 | -0.24, 2.29, 3.48, 0.37, -0.61 |
+| **Binance, closes** | **1.16 (2.5)** | **0.36** | 0.69 | 0.13 | -0.80 | -0.14, 2.70, 3.53, 0.38, -0.60 |
+| Beside: Kraken, last trades | 0.53 (1.1) | 0.33 | 0.06 | -0.49 | -1.43 | -1.19, 0.84, 3.22, 0.26, -0.66 |
+| Beside: Kraken, first trade after the signal, **corrected** (see below) | 0.63 (1.4) | 0.12 | 0.17 | -0.39 | -1.33 | -0.76, 1.71, 2.96, 0.04, -0.75 |
+| Beside: signals from Kraken's own hours, at the mark | 0.95 (2.0) | 0.30 | 0.52 | 0.00 | -0.87 | -0.84, 1.48, 3.27, 0.50, -0.43 |
+
+**Correction of that line (2026-12-24, `first_trade.py`, `tables/first_trade.md`).** A Kraken Futures trade candle opens at the close of the candle before (found by direction 11, checked here), so the line published first was made on the last trade BEFORE the signal. Now: the close of the first later minute with a trade, same positions, nothing taught again; with the old prices they give the old line back exactly.
+| | 9.5 bps (t) | One hour late | 12 bps | 15 bps | 20 bps | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|---|---|---|---|---|
+| as published | 0.46 (1.0) | 0.29 | -0.01 | -0.56 | -1.50 | -1.33 | 0.74 | 3.07 | 0.26 | -0.66 |
+| **corrected** | **0.63 (1.4)** | **0.12** | 0.17 | -0.39 | -1.33 | -0.76 | 1.71 | 2.96 | 0.04 | -0.75 |
+
+- Expected before: nearer to the mark's 1.13 than to 0.46. **Wrong:** the fault explains 0.17 of the 0.67 between them. The rest is not explained, and not looked for: nothing else is computed on these years.
+- `tables/final.json`'s "hours without a trade" (0.1 to 1.5 of 100) counted SPOT's silence: the joined files keep spot's volume. On Kraken Futures: 24.1 of 100 in 2022, 18.2 in 2023, 2.9 in 2024, 1.5 in 2025, 0.6 in 2026. When there is a trade in the hour, half come in the first minute, 9 in 10 within 17.
+- It decided nothing and does not now: the mark is the judge; the verdict stays "holds, weakly". Results to 2021 stand: Kraken spot's candles do not have the fault (open = the close before in 11 hours of 100).
+
+From the saved daily series, computed after the result, deciding nothing: worst fall at full size 42 % (mark), 43 % (Binance); without its 20 best days Sharpe -0.09 and 0.02 (to 2021 the same test left 3.11); link with the bot 0.32 a day; beside the bot, a quarter of the risk: 1.49 -> 1.68 (mark), 1.59 -> 1.73 (Binance). Longs and shorts apart: not in the output, not computed.
+**Reading:** the gain per dollar traded fell from about 25 bps to 16, against 9.5 paid. The bet is probably real and much smaller than to 2021; whether it pays depends on a cost nobody has measured yet on Kraken Futures.
 
 ## What it is
 Every hour, for each coin, a model taught on the past only weighs 40 signals made from prices and volumes, and says how large the move of the next 4 hours will be and which way. The bot enters when the expected gain passes the 19 bps of going in and out, and leaves when the expected way changes. Rules and settings: `walk.py`'s header, committed before the results. No number was tuned.
@@ -33,6 +56,8 @@ Binance's closes, settings unchanged. The first minute was not checked for these
 | `unseen`: the candidate's teaching, traded only on coins it never saw | 4.48 (8.7) | 3.08 | 3.04 | 1.73 | 82, 77 |
 
 Per dollar traded on `list`: our coins 26.1 bps, the others 27.7. Our 25 do not flatter this one. 5 of the 100 coins had left Binance by 2021-12.
+
+**Only coins with a Binance perpetual open at that hour** (`perpetual.py`, from 2020-01, where the archive starts): 5.14 on the list of the day (one hour late 2.18), 5.08 on coins never seen (3.28), against 5.06 and 4.71 with no condition on the same days. Of the list, 60 of 100 had one in early 2020, 86 in the spring, 94 to 99 after. 2018 and 2019 cannot be judged this way.
 
 ## Two oddities, explained (`lags.py`)
 - `unseen` does not repeat the candidate's sayings exactly on our coins (correlation 0.97): the signals are equal, the order of the coins changes which rows the trees draw.
@@ -72,7 +97,9 @@ On the coins most traded at the time (rule 17, closes): 5.27 against 4.82, at 20
 ## The others' signals added (crossing 11, `together.py`, `tables/together.md`): no set adds
 Asked before: +0.3 on both venues. Sharpe on Binance's minute 1 / Kraken's first trade after: candidate 3.68 / 3.25; Coinbase gap 3.37 / 3.08; 26 crowd signals 3.63 / 3.27; 87 patterns 3.83 / 3.46; all 3.58 / 3.23. Differences of the size another seed makes. What limits this bet to 2021 is not more signals of this kind; trading less moved it more than all of them.
 
-## Ready for the reading
+**Events and state (variant 23; 11 dated-event files and direction 8's 3 state files), `luck.py`: just under the condition.** With seed 1: +0.35 / +0.43. Because the margin was thin, a second condition was written before: the mean of 4 seeds, +0.3 on both. It gives +0.26 / +0.28 (3.78 -> 4.04; 3.37 -> 3.65): no. But each of its 4 seeds is above each of the candidate's 4: probably a small real gain, mostly from the state files by their weight. A first run, thrown away, left each event on for good (their files write no end): 3.91 / 3.46. The other four sets were judged on one seed only.
+
+## How the reading was prepared
 `final.py fetch` has been run (2026-12-24, about 00:40 Paris; allowed by the study session): Binance's hours and Kraken Futures' mark price to 2026-08-31 are on this container's disk, outside git. Only dates and counts were printed, no price was shown or used. If the container restarts: about 3 minutes to fetch again. Known from the dates alone: the mark starts between 2022-03-22 and 2024-06-27, by coin; XMR has no signal after 2024-02-20 (it left Binance), ONDO none before mid-2025: those coins are then out of the market, their part of the money idle.
 
 ## What the bot would need to run it (in words; no build)
@@ -87,8 +114,8 @@ Asked before: +0.3 on both venues. Sharpe on Binance's minute 1 / Kraken's first
 
 Not known, in order of weight: the price really had on Kraken Futures in the first minute, and the cost there at this pace (at 20 bps little is left); whether the host can read Binance's hours, and how fast they close there. If it cannot: the same trees without volumes on Kraken's own hours did as well to 2021, on Kraken SPOT's hours; Kraken Futures' last trades were stale in 2022, so its mark price or spot would be the input, not tested. What to do when an input is missing: the rule says out, which pays a cost.
 
-## Variants: 22
-8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 4 with the others' signals (crossing 11, `together.py`); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.
+## Variants: 23
+8 (2 models x 4 horizons); to be strict, the 4 cut signal sets and 3 seeds looked at; 2 with signals from Kraken's own hours; 5 with the others' signals (crossing 11, `together.py`; one of them run twice, its first run faulty); 1 trading less. Bar for up to 30: t 2.9. Neighbours and rule 17 are not variants and may not replace the candidate.
 
 ## Shared (`share/signals/`, fast.share_signal's format)
 `learning_<linear|trees>_<1|4|8|24>h`: way = the trading rule's position (0 = out), size = the expected |move| over those hours, a fraction. `share/raw/learning_trees_<1|4|8|24>h_<move|size>.csv.gz` (`raw.py`): the raw expected move and size, every hour and coin, basis points. Can't leak: known at the hour's close, from a model taught on hours before its quarter.

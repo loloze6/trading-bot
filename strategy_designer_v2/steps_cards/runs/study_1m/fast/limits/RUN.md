@@ -2,7 +2,7 @@
 
 Question: does a strategy whose entry is an order waiting for the price pay, counted on the orders really filled? Rules and bar: `../BRIEFS.md`. Days to 2021-12-31 only; **nothing from 2022 read except fills** (no gain computed).
 
-## State (2026-12-24, about 01:00 Paris)
+## State (2026-12-24, about 01:15 Paris)
 | Step | Result |
 |---|---|
 | Fill simulator and its tests | done: 13 tests pass |
@@ -16,9 +16,35 @@ Question: does a strategy whose entry is an order waiting for the price pay, cou
 | Rule 17, the 25 coins most traded at the time | **the candidate stands** (Sharpe 3.19 / 2.05) |
 | Rule 11, its 12 neighbours | all above 0.9 on the 20 bps fill |
 | Crossing 1, panic x waiting orders | fails: t 3.14 / 2.94 for 3.3 |
-| **Candidate: `C k4 half`** | **sent to the study session; 2022 on not read, not downloaded** |
+| **The one reading of 2022-01-01 to 2026-08-31 of `C k4 half`** | **FAILS: 4 of its 6 conditions not met. The rule is closed** |
+| E. Direction 2's trades by waiting orders | 0 of 4 pass |
 
-**Variants counted: 40** (6 distances of the random entries, 6 of A, 12 of B, 8 of C, 4 of D, 4 of crossing 1; crossing 1 is judged on 63, crowd's 23 included). Bar: t 3.3 (2.9 when B was read, at 24).
+**Variants counted: 44** (6 distances of the random entries, 6 of A, 12 of B, 8 of C, 4 of D, 4 of crossing 1, 4 of E; crossing 1 is judged on 63, crowd's 23 included). Bar: t 3.3 (2.9 when B was read, at 24).
+
+## The final reading: it fails (2026-12-24 01:10 Paris, `final.py read`, once)
+| # | Condition, after costs | Asked | Found | |
+|---|---|---|---|---|
+| 1 | Binance's minutes, 20 bps beyond: Sharpe | 0.5 | **-0.24** | fails |
+| 2 | the same one hour late | above 0 | **-0.66** | fails |
+| 3 | Kraken's mark price, 20 bps beyond: Sharpe | 0.5 | **-0.82** | fails |
+| 4 | the same one hour late | above 0 | **-0.76** | fails |
+| 5 | filled by Kraken's own trades, a tick beyond | above 0 | 0.83 | met |
+| 6 | the same one hour late | above 0 | 0.44 | met |
+
+| | To 2021, our coins, Binance | 2022 on, Binance | 2022 on, Kraken's trades |
+|---|---|---|---|
+| Sharpe, a tick / 20 bps | 3.29 / 2.28 | 0.95 / -0.24 | 0.83 / -0.25 |
+| t, a tick | 6.69 | 2.06 | 1.68 |
+| Right, of 100 | 76 | 69 | 69 |
+| Gain a fill after costs, a tick | +92 bps | +19 | +21 |
+| Fills a day | 2.6 | 4.6 | 4.2 |
+| By year, a tick | 2.0, 2.2, 2.6, 5.1 | 1.4, 1.3, 1.3, -0.1, 1.9 | -0.9, 0.4, 1.3, 1.3, 2.9 |
+| Worst hour / worst fall, size 1 | -11.5 / 11.3 % | -21.1 / 19.7 % (2025-10-10) | -7.6 / 8.7 % |
+| With the bot, a quarter of the risk | 2.65 to 3.15 | 1.60 to 1.39 | 1.46 to 1.70 |
+
+**What the years show.** Large hourly falls still come back more often than not, but by much less: a fill is right 69 times in 100 against 76, and earns about 20 bps against 92. That is no more than the doubt on the fill: ask that the market goes 20 bps beyond the order and nothing is left (0.3 in 2026, 0.0 or less in the four other years, on Binance). What is left on a tick is within the doubt: t 2.1 at best, 0.4 at Kraken's mark price. The falls are also more often everybody's at once: 59 fills in 100 come with 10 coins or more in the same hour, 33 before (the study session's count). No year from 2022 is like 2021, which carried the choice.
+Not tried again, not adjusted, on these years. The figures on a tick are not a pass: the bar was the 20 bps fill, set before.
+Said for the reader: on Kraken the rule starts 90 days after each coin's first candle, so 2022-07; Monero has no Binance candle after 2024-02-20; the last date printed, 2026-09-01, is an empty day of the account, no candle of it was loaded. More detail: `final_reads/limits_k4_half.json`, `final_figures.json` (its "a day" for 2026 divides by 365: it is 4.9, not 3.3).
 
 ## Findings
 **1. The simulator** (`sim.py`, `test_sim.py`). Prices nobody can predict give 0 before costs at every distance (error 1 to 4 bps). On the real minutes with the hours in disorder, orders 2 and 3 usual moves away still earned 6 and 30 bps: my control was wrong, not the fills. A shuffled minute keeps its own fall and return; without them every distance loses 10 to 37 bps.
@@ -116,7 +142,30 @@ The worst hour is 2021-05-19 at 12:54 UTC, the worst day ends on 2020-03-13. The
 
 **14. Crossing 1** (`x1_panic.py`): in a panic, purchases 1 or 2 usual moves under the half of the coins that fell most. All four earn on a tick; the best, k 2 held 4 hours: +227 bps a fill, t 3.14 / 2.94, for 3.3 asked. Fails: 406 hours of panic in 40 months are too few.
 
+**15. E, direction 2's trades by waiting orders** (`e_learning.py`; its wish untouched, to 2021; Sharpe after costs; asked: 0.2 above `market` on both fills):
+| | a tick | 20 bps | a tick, one hour late | at a limit, of 100 dollars (a tick) |
+|---|---|---|---|---|
+| all at market (direction 2 has 3.68) | 3.79 | 3.79 | 2.87 | 0 |
+| best price 15 minutes, then market | 4.18 | 1.39 | 3.35 | 75 |
+| best price 60 minutes, then market | **4.33** | **0.65** | 3.43 | 84 |
+| half a usual move away, 60 minutes, then market | 3.87 | 1.87 | 2.58 | 47 |
+| entries never at market | 4.26 | 2.13 | 3.18 | 47 |
+
+Fails. Not for the reason written before (the price leaving): on a tick, 4.4 bps a dollar are lost by waiting and 5.6 to 6.3 of cost saved. The whole answer hangs on whether an order barely crossed is filled, which candles cannot say: at the best price that is most of the orders. Only orders really placed could tell.
+
+**16. Running since 2026-12-24 01:22 Paris: how often is an order at the best price really filled on Kraken?** (`live/`; asked by the study session). `record.py` writes Kraken Futures' public stream for the 25 coins, `paper.py` follows a paper order of 25 USD on each coin at each full hour, behind the size shown. No order is sent, no key is used. Rules in `paper.py`'s header, written before any figure; result in `live/table.json`. First table due 08:00 Paris, a fuller one 16:00. After a container restart: `STUDY_CACHE=/root/study_cache setsid nohup limits/live/keep.sh &`; the hours missed stay missing, the orders already counted are in `live/orders.csv.gz`.
+
 ## Corrections
+- **Fills made by trades older than the order** (2026-12-24; fault found by direction 11, count asked by the study session; `first_minute.py`). Kraken Futures' trade candles open at the close of the candle before. So the first candle with a trade after an order can show as its low a trade made before it; on a thin coin that candle may come minutes later, not only in the first minute. The right rule: a low counts only if it is under its candle's open, in every minute. The final reading's `Kraken trades`, same orders:
+  | | Fills | After costs, bps a fill | Sharpe | One hour late | 20 bps beyond |
+  |---|---|---|---|---|---|
+  | as read | 6,882 | 20.7 | 0.83 | 0.44 | -0.25 |
+  | first minute only | 6,880 | 20.6 | 0.82 | 0.42 | -0.25 |
+  | **every minute (the right one)** | **6,808** | **17.5** | **0.65** | **0.36** | **-0.37** |
+  | no fill at all in the first minute | 6,861 | 19.7 | 0.78 | 0.39 | -0.29 |
+
+  Conditions 5 and 6 are still met, 1 to 4 do not use these candles: **the verdict, FAILS, does not move.** The reading's own file is left as it came out.
+  My fills checks used the same candles (`fills_check.py ... fresh`). How often Kraken filled, by how far Binance went beyond (2022): under 2 bps 21 % (I had said 29), 2 to 5: 34 (41), 5 to 10: 59 (64), 10 to 20: 85 (87), 20 to 30: 96 (96). In 2026: 45 (46), 64 (65), 81 (81), 94, 96. **The 20 bps bar stands.** The column "as Kraken filled", drawn from the first figures, is a little too kind; it passed nothing and is not run again.
 - **Worst fall and largest use of money were too low** in my first messages (5 % and 45 %): midnight values hide what happens inside a day, and I had divided by the 20 coins of 2021 on days that had fewer. Valued by the minute: 11 to 13 %, and 67 %. The size for a 20 % fall was 3 to 4, it is 1.6 to 1.8. Sharpe and t (daily returns) do not move.
 - `fills_check.py` had been broken by a change of mine and was not rerun; fixed. The 2022 figures move by 0.1 at most (a position still held when the candles end is now counted); with the old behaviour the file is identical.
 - A short receives no funding where no rate is on file (as `fast.py` now). No change for the candidate, which never sells short. The way in and the way out were both charged from the start.
@@ -128,14 +177,11 @@ The worst hour is 2021-05-19 at 12:54 UTC, the worst day ends on 2020-03-13. The
 - In a fall every coin's order fills together: up to 67 % of the money at once, with no protection. The bot may be long at that moment too.
 - Kraken's own spreads during a fall are not known here; 19 bps a market order was tried, not more.
 
-## The last reading, ready and not run
-`final.py`: the rule, the pass mark and the code are fixed; rehearsed on the days to 2021, it gives the published figures (6 of 6). Its pass mark, six conditions: on the 20 bps fill, Sharpe at least 0.5 and still earning one hour late, on Binance's minutes and on Kraken's mark price; and filled by Kraken's own trades only, above 0, on time and one hour late. **The fetch alone is allowed and running (it counts candles, shows no price); the reading is not: the study session said "not yet", a third checker rebuilds the rule first.** It refuses to run without the yes on file, and a second time.
-
-## What the bot would need (words only, no build)
+## What the bot would need (words only, no build; the rule failed, so nothing to build)
 Every hour, for each flat coin, cancel the last waiting order and place one at the new level; learn at once when it fills; then place the exit at a limit, and a market order at the 4th hour; count the money these orders could need. The market version needs only a look at the prices every minute.
 
 ## Next
-1. The third checker rebuilds the candidate from raw minutes (rules: `sim.py`'s header, `c_falls.py`; daily series: `daily/C k4 half.csv.gz`). 2. The study session's answer. 3. Crossing 3 (the 15-minute return), then direction 1's three hourly patterns, direction 4's engulfing candle, and direction 8's agitation as a condition: each a variant.
+1. The real fills (finding 16). 2. Nothing else on waiting orders at the best price until they are known: crossing 3 and direction 1's hourly patterns were dropped with the study session (the strict fill would say no to both for the same reason).
 
 ## Not looked at
 Quoting both sides of thin coins; our own reversal strategies apart from the trend ones; forced closures (rule 6); a protection under the entry.

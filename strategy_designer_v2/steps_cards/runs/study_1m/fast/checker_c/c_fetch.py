@@ -6,6 +6,7 @@ import io, re, sys, os, urllib.request, zipfile, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 S = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"; OUT = "/root/m1/"
 FIRST = "BTC LTC XRP BCH ETH ADA ATOM ALGO TRX DOT AVAX NEAR SUI ZEC XMR CRV AAVE INJ LDO ONDO FIL GRT TAO DOGE PEPE".split()
+FINAL = "ICP CVX QNT MANA".split()   # the final coins: never read, so never fetched
 STABLE = "USDC TUSD BUSD PAX USDP USDS USDSB SUSD UST DAI EUR GBP AUD FDUSD BKRW BVND IDRT NGN RUB TRY UAH BRL ZAR".split()
 def get(u):
     for i in range(6):
@@ -42,13 +43,13 @@ def fund(p):
     return pd.concat(out) if out else None
 if __name__ == "__main__":
     if sys.argv[1] == "funding":
-        ps = [k.split("/")[-2] for k in ls("data/futures/um/monthly/fundingRate/", 1)]; ps = [p for p in ps if p.isascii() and p.endswith("USDT")]
+        ps = [k.split("/")[-2] for k in ls("data/futures/um/monthly/fundingRate/", 1)]; ps = [p for p in ps if p.isascii() and p.endswith("USDT") and p[:-4] not in FINAL]
         with ThreadPoolExecutor(24) as ex: r = [x for x in ex.map(fund, ps) if x is not None]
         d = pd.concat(r); d.to_pickle(OUT + "funding.pkl"); print(len(d), d.pair.nunique()); sys.exit()
     if sys.argv[1] == "first": ps = [c + "USDT" for c in FIRST] + ["BCHABCUSDT"]
     else:
         ps = [k.split("/")[-2] for k in ls("data/spot/monthly/klines/", 1)]
-        ps = [p for p in ps if p.isascii() and p.endswith("USDT") and p[:-4] not in STABLE and not (re.search(r"(UP|DOWN|BULL|BEAR)$", p[:-4]) and p[:-4] not in ("JUP", "SYRUP", "UP"))]
+        ps = [p for p in ps if p.isascii() and p.endswith("USDT") and p[:-4] not in STABLE + FINAL and not (re.search(r"(UP|DOWN|BULL|BEAR)$", p[:-4]) and p[:-4] not in ("JUP", "SYRUP", "UP"))]
         print(len(ps), "pairs asked", flush=True)
     with ProcessPoolExecutor(4) as ex:
         for p, n in ex.map(pair, ps): print(p, n, flush=True) if n else None

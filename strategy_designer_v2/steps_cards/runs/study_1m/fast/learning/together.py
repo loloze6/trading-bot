@@ -23,6 +23,8 @@ def shared(kind, ix, cols):
         return out
     for f in sorted((R / kind / "share/signals").glob("*.csv.gz")):
         d = pd.read_csv(f, parse_dates=["known_at"]); assert set(d.columns) >= {"known_at", "coin", "way"}, f; d["row"] = d.known_at.dt.ceil("h") - pd.Timedelta("1h")      # known at 13:45 -> the row whose close is 14:00
+        if not (d.way == 0).any():      # a file of dated events writes no end: the signal ends after its own hours (found after a first run that left them on for good: 3.91 / 3.46, thrown away)
+            e = d.assign(known_at=d.known_at + pd.to_timedelta(d.hours, unit="h"), way=0.0); d = pd.concat([d, e]); d["row"] = d.known_at.dt.ceil("h") - pd.Timedelta("1h")
         w = d.sort_values("known_at").drop_duplicates(["row", "coin"], keep="last").pivot(index="row", columns="coin", values="way"); w = w.reindex(w.index.union(ix)).ffill().reindex(index=ix, columns=cols).fillna(0); out[f"{kind}: {f.name[:-7]}"] = w.astype("float32")
     return out
 if __name__ == "__main__":

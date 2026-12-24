@@ -1,6 +1,6 @@
 """The figures of a set of positions on a set of hourly prices, at several costs and one hour late, by fast.run (the same as fast.judge's, shorter).  figures(pos, close) -> dict
 filled(k): prices one could have had on Binance: the average price of minute k after each hour's close (fetch_minutes.py), stamped as that hour's close: a position decided at the close is
-bought and sold there. first_trade(px): on Kraken, the first trade AFTER the signal (the next hour's open); an hour without a trade has no price, the position waits.
+bought and sold there. first_trade(px): on Kraken SPOT, the first trade AFTER the signal (the next hour's open); NOT for Kraken Futures' trade candles, whose open is the close before: first_trade.py; an hour without a trade has no price, the position waits.
 Why this can't leak: a fill is after the close at which the position was decided; to 2021-12-31."""
 import pandas as pd
 import signals as S, fast
