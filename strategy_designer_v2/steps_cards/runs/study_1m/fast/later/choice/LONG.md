@@ -1,4 +1,4 @@
-# What is left when the money traded over the year before is close too (2026-12-24, 17:55 Paris; the study session's request, after the checker's part 19)
+# What is left when the money traded over the year before is close too (2026-12-24, 17:45 Paris; the study session's request, after the checker's part 19)
 **Expected, before the run:** 2022-24 falls from 21 to about 12 net (error 10 or 11), not told from 0; before costs about 15. 2025-26: 0 to 5, not told from 0. The missing coins, smaller or falling, change the checker's 11 to 15 by a few euros either way.
 
 **Why:** the match of `RUN.md` looked at the money of ONE quarter. A coin just risen to that size and one that had it for years looked the same. The checker found, after seeing the gap, that with a longer look 2022-24 falls to 11 to 15 net; but only 73 of 100 of those nearest coins had been run.
