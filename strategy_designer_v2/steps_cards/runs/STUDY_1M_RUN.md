@@ -232,9 +232,12 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 | More of the money on the later coins (71 %) | -2.8 (12 %) | arithmetic |
 | Costs, funding, number of trades | about 0 | sure |
 
-    - **The 15 strategies are largely one bet: coins rise.** Net points 2016 to 2026: 22, 48, 9, 16, 40, 36, 4, 25, 29, 1, 3; the weak years are the years coins fell. From 2025 it did 10.6 points worse than its market line (error 5.9): probably something more, not surely. Always-long and the plain 20-day trend faded as well.
+    - **The 15 strategies are largely one bet: coins rise.** Net points 2016 to 2026: 22, 48, 9, 16, 40, 36, 4, 25, 29, 1, 3; the weak years are the years coins fell. From 2025 it did about 9 points a year worse than its market line, but so it did in 2018 (-4) and 2022 (-8): in weak years even the rising months pay little. **About three quarters of the fall is the kind of year; what is left (3 points, +/- 6) is inside the error.** Rising signals came as often and failed: 10 days after a rise began the coins had lost 3.9 % (2025), 2.4 % (2026), 3.4 % (2022).
+    - **Luck?** If the true Sharpe had stayed 2.0, a stretch this poor comes about 1 time in 100; at 1.45, what the market leaves, 7 in 100. "It comes back" or "worn out" cannot be settled: by results alone it takes about 22 months. No early sign was found. Always-long and the plain 20-day trend faded as well.
     - **A record promises twice what the first unseen year gives:** ideas with t of 2 on their past, Sharpe 1.21, then 0.50; every idea without choice, 0.75, then 0.59 (748 ideas, 6 starting years; many cousins, all written knowing these years). So choosing on a good past did no better than not choosing. How to choose instead: direction 17, `fast/choose/`.
     - The 7 old coins alone earn from 2025 (Sharpe 1.37): choosing them now would be a choice made after the fact.
+
+34. **Kraken Futures' prices are not behind enough to earn from, and its trade candles have a fault** (direction 11, `fast/lag/RUN.md`, 0 variants, 2022-03 to 2024-12). After Binance moves 40 to 80 bps in 5 minutes, what is left an hour later, entering a minute after, is -0.5, 0.1, -1.1 bps (2022, 2023, 2024): subject closed. **The OPEN of a Kraken Futures trade candle is the close of the candle before** (100 of 100, minutes and our hourly files), and it can be the hour's high or low (5 to 55 hours of 100 in 2024). Kraken spot, so results to 2021, not touched. Touched: learning's line "first trade after" (0.46) and limits' reading on Kraken's trades, both being redone, neither decided anything alone. Whether it touches the live strategies that read open, high or low: asked of the checker. For the operator: a line in `trading-bot/local_data/README.md` (shared, not changed here).
 
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
@@ -360,6 +363,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 13. delay | the twins session (9) | its branch |
 | 14. positions | the events session (6) | its branch |
 | 15. recent | the patterns session (4) | its branch |
+| 18. spread: the true cost on Kraken by coin and year | the premium session (7) | its branch |
 | 17. choose: how should an idea be chosen | the size session (8) | its branch |
 | 16. filter | the learning session (2) | its branch |
 | checker B (direction 2) | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 |
