@@ -294,7 +294,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
     - Moving less fixed: -0.39 (-0.87 to 0.04; +0.2 was the mark). Not proposed.
     - On settled coins no difference is seen (others 1.72, ours 1.66, error 0.45; without SOL alone the others are at 1.36; 1.82 and 1.99 cannot be told apart either), and on the 12 most traded (25.9 bps a dollar each). The gap sits in places 13 to 25 and in young coins, where ours were picked in 2026 knowing they would last. Most errors hold 0.
-    - **Free of the choice of the coins, the bot's Sharpe of 2022-24 reads 1.6 to 1.8 instead of 2.0**, above 0 each year. Not free of the choice of the strategies, confirmed on these years.
+    - **With most of the choice of the coins taken out, the bot's Sharpe of 2022-24 reads 1.6 to 1.8 instead of 2.0**, above 0 each year. (Corrected 2026-12-24: not free of it, 125 of the 300 seats of the 1.60 were ours; the coins we did not pick give 1.18. See finding 61.) Not free of the choice of the strategies, confirmed on these years.
 
 44. **Three ways of measuring today's cost agree: 8.4 to 9.6 bps a side for the bot's small orders** (order history 2024-26, finding 42; live pictures of the first minute, 7 full hours of a quiet night, `fast/exits/first_minute/`: 8.8 over 25 coins, BTC 5.2 to ATOM 18.6 and GRT 18.8, no dearer than at minute 30, 10.6 in agitated hours; live record, `fast/limits/live/`: 8.4 for 25 USD). **Patient orders** (left at the best price up to 60 minutes, then at market, unfilled ones in; 2,284 paper orders in 4 hours, NO conclusion under 24): 3.2 as the rule was written, 6.5 when only trades prove a fill (a reading added after the first figures); following the price 4.8 and 8.7. Unfilled orders cost about 50 bps each. Only real orders could settle it. **Money taken by a trade of 1,000 USD or more is back in about 20 seconds** on 5 large coins (613 trades, 33 minutes), not known on thin ones.
 
@@ -333,6 +333,24 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
     | 2025-10-10, the crash: worst hour (21:00); the day | -2.2 %; -2.6 % | -12; -14 / -220; -255 | -3.3 %; -3.9 % |
 
     Inside an hour it goes deeper: on 2026-08-22 BCH's mark fell 12 % then closed the hour 6 % down. So held positions cost 50 times what the orders do, and that is the bot's ordinary risk, set by its size.
+
+53. **More coins do not help since 2025 either** (`fast/later/more/RUN.md` part 2, daily strategies, 135 added coins, 60 a quarter): Sharpe 0.29 together against 0.75 ours alone (-0.45, error 0.25); 2022-24 -0.38 (0.13). 1,000 euros on one coin for a year: ours 15 (6), a coin taken by rule -3 (4). The bot gained in 18 of 25 of their doublings, not in all as 2022-24 suggested. Our coins were picked alive in 2026: what that choice is worth is being measured (`later/choice/`). Correction: about 8 of the 17 euros of gap come from the cost rates (ours measured, theirs assumed); on one scale ours bring 7 (13), the added -2 (10).
+
+54. **The bot's fall bets at the hour instead of midnight: mark missed, left at midnight** (`fast/falls/RUN.md`): Sharpe 1.76 to 1.89 since 2022, 2.95 to 2.43 in 2018-21 (12 March 2020 alone). The fact B19 stands; the bot's own bets, largest on the deepest falls, are not the way to take it.
+
+55. **What a cheaper trade is worth** (`fast/price/RUN.md`, first part): learning in agitation 0.11 % a day at Kraken's cost, 0.27 (0.07) at 5 bps, but a worst fall of 41 % there (0.12 at a 20 % fall, the bot 0.16); the whole bot 0.115 to 0.150. Kraken's fee falls only from 5 million USD traded in 30 days.
+
+56. **A small bet of fixed size on shared falls adds little to the bot** (`fast/falls/RUN.md`): +0.07 of Sharpe since 2022 (error 0.06), 0.0066 % a day, nothing at equal worst fall; at the live size 18 dollars of 100 are new money. Four years of new falls to prove it: not written down as a rule.
+
+57. **Bot and learning together, even with trades at 5 bps: not kept** (`fast/price/mixed.py`, rule of `size/mix.py`, filled a minute late): +0.12 of Sharpe at 5 bps, +0.02 at 6.5, -0.29 at Kraken's cost; +0.2 asked. Finding 55's learning figures are at the price of the signal; a minute late they are smaller.
+
+58. **A failed rise says nothing; the bot's shorts are not its weak side; plain following pays nothing since 2021, in good years or hard** (`fast/failed_rise/RUN.md`, A37, A39, B33). The first reading said coins at a new high fall behind in the hard years (A38): weakened by the checker, then withdrawn by its author.
+
+59. **A coin at a new 20-day low keeps falling behind: true before costs on coins that did not find it (+13.8 bps a day, 2.6 errors), nothing after (+2.0, 0.4)** (`fast/failed_rise/RUN.md` section 7, 1 rule judged once, missed).
+
+60. **A cheaper exchange is a small saving for the bot (about 5 points a year at Hyperliquid's price, 20 % worst fall), not a door to frequent trading** (`fast/price/RUN.md`, fact C16): what trades often is stopped by cost, and in 2025-26 is not shown to pay at any of the three places.
+
+61. **The bot's past figures are flattered by its coins, by more than we said** (`fast/later/choice/RUN.md`, first reading; checker: 3 to 6 tenths of the daily strategies' 2022-24 gain, part 19; daily strategies, 1,000 euros on one coin for a year). Against coins that looked the same at the time (history, money traded, delisted ones in): prices alone, ours +25 (error 9) in 2022-24, +8 (10) in 2025-26. Net on one cost scale: 36 against 15, then 3 against -2; Sharpe 1.41 against 0.68, then 0.14 against -0.14. Our coins rose more than their likes (16 points a quarter), the mark of picking in 2026 among the living: about 11 of the 25; the other 14 (4) may be strategies fitted to these coins. Neither part can be counted on ahead: **the level of the alike coins is the fairer guide.** Against it: on settled coins finding 43 saw no difference (1.66 and 1.72, error 0.45).
 
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
