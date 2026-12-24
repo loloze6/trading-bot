@@ -447,7 +447,9 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 15. recent | the patterns session (4) | its branch |
 | 25a. falling, the market taken out (done, finding 46) | the patterns session (4) | its branch |
 | 25b, c. falling: the pool, the half book (done, finding 48) | the size session (8) | its branch |
-| 26. record: what to record from today | the learning session (2) | its branch |
+| 28. queue: patient orders replayed on past order events | the learning session (2) | its branch |
+| 29. depth: does the order book say the next hours or days | the premium session (7) | its branch |
+| 26. record: what to record from today (done: `fast/record/PROPOSAL.md`; almost nothing, for the operator) | the learning session (2) | its branch |
 | 27. savings: money added and time (done, finding 45) | checker C | study-1m-checkerc-20261224 |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies | the events session (6) | its branch |
 | 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
