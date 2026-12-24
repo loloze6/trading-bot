@@ -4,7 +4,7 @@ If it were learnt from the results, the later groups and the children gain more 
 import re, numpy as np, pandas as pd, vote as W
 from look1 import T
 from look4 import save
-q = pd.Series({k: int(re.match(r"\d+", k).group()) for k in W.r}); g = pd.Series(np.digitize(q, q.drop_duplicates().quantile([.25, .5, .75])), q.index); dep = pd.Series({k: k.count(".") for k in q.index}); R = []
+q = pd.Series({k: int(re.match(r"\d+", k).group()) for k in W.r if re.match(r"\d+", k)}); g = pd.Series(np.digitize(q, q.drop_duplicates().quantile([.25, .5, .75])), q.index); dep = pd.Series({k: k.count(".") for k in q.index}); R = []
 for i in range(4):
     for lab, s in (("first ideas", dep == 0), ("children", dep > 0), ("both", dep >= 0)):
         ks = list(q.index[(g == i) & s])

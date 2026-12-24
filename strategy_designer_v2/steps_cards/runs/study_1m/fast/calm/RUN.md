@@ -61,6 +61,7 @@ Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the 
 | **Since 2022, agitated rises go on when bitcoin led them and come back when the other coins did**: next 5 days 415 bps (16 of 20 up) against -186 (6 of 21); link 0.43 (5.0 errors), 0 of 1,000 slides as high | 2022-26, 41 stretches, same way each year (2024: both rose) | guess: money now enters by bitcoin | **not so in 2018-21: -44 against 232, link 0**; few stretches; other coins cannot judge it, only new days | the first thing that separates good rises from bad: a condition for any bet on a rise, to be judged once on days since 2026-09-01 | `others_btc.csv`, `others_btc_years.csv`, `others_btc_slide.json` |
 | **The rise in agitation holds on 37 other coins in the hard years**: 96 bps a day (3.1 errors) between agitated and calm coins up over 30 days; ours 76 (2.8) | 2022-26; -6 in 2025 | measured: common to the market (11, 1.1, less the average coin) | same weeks as ours | the fact is not made by our choice of coins | `others_fact.csv` |
 | **Nothing else known at the time tells which rises go on**: age, speed, alikeness, dollars, funding, open contracts, 20 market signals: 13 cells of 136 at 2 errors, luck 6, 95th 14 | 2018-21 and 2022-26 | measured | half of the weeks go down: 45 % up; the mean is made by few | do not look for it there again | `goon_differ.csv`, `goon_count.csv` |
+| **Daily ideas choose days beyond the plain trend, failures as much as the bot's**: 500 ideas not in the bot, Sharpe before costs 2.41 (5.4 errors), 91 first ideas 1.86 (4.0) | 2022 to 2026-08; 2018-21: 1.30 (2.1), 1.60 (2.8) | measured: falls bought back in agitation, and weekend days; many small unlike bets | writers knew 2018 to 2025; trend taken out after seeing it fail: with it, first ideas net and late 0.58 (1.3) | keep many ideas with equal weights; choosing among them adds nothing (link -0.21 from one period to the next) | `hind.csv`, `hind_what.csv`, `vote.csv`, `vote_age.csv` |
 | **A bet begun in calm is as good as another once calm ends**: 40 ± 12 bps before costs, 30 net, against 34 ± 7 and 22 for bets begun between. While calm lasts: 11 ± 9, -1.5 net | 2022 to 2026; 2018-21: 120 ± 37 after, 14 ± 26 during | measured: what counts is the state today, not the day of entry | the position of a bar on a coin stands for a bet | do not refuse the bets begun in calm; leaving out only their calm days gives about 0.04 bps of the account a day: nothing | `bets.csv`, `ticket.csv`, `factors.csv` |
 | **Flat months are not calm**: calm 20 % of coin-days (22 in falling, 18 in rising months), average move a day 308 bps (359, 310), large days 20 % (21, 23). The bot earns 25 ± 20 before costs in agitation there, against 112 ± 22 in rising months | 12 flat months of 56 (average coin within 5 %); 2018-21: 6 months, 66 ± 44 against 184 ± 40 | measured: prices move as much, but the moves cancel out | the month is named after it ends; few months | a cure for flat months must work on coins that MOVE and go nowhere, not on quiet ones | `months.csv` |
 | **Calm lasts 18 to 20 hours (middle one), 1 in 10 over 58 to 90; the older, the longer it goes on**: chance to end within 24 h 57 % when under 12 h old, 37 % at 4 to 7 days, 31 % after 7 days | 2022 to 2026, 1,300 to 1,800 spells a year | guess: part comes from the 30-day yardstick, which falls slowly | spells by coin; coins go calm together | no spring that tightens: waiting longer does not bring the move nearer | `spells.json` |
@@ -199,6 +200,51 @@ At the beginning of a stretch agitation adds nothing in 2022-26 (93 bps against 
 
 **6. Open contracts and the straightness of the next stretch** (the line that was missing): after they grew, the next stretch is a little straighter (average coin 0.10 at 5 days, 3.1 errors, 5 years of 5; 0.22 at 20 days), but following gains nothing (-0.03). From 2022 only.
 
+## Does "the rest" exist without hindsight, and what is it? (sixth part; `hind.py`, `vote.py`, `age.py`)
+**It is not made by choosing the strategies: all the daily ideas ever tried, failures in, share it. How large it truly is, these files cannot say. In plain words: buying falls back in agitated markets, and the days around the weekend.**
+Each idea's net side at midnight, less the part that ten plain things of the market explain (fitted before 2022), times the average coin's day. Every idea weighs the same, by its swing before 2022. Yearly Sharpe before costs (t from weeks):
+
+| Daily ideas | Number | 2018-21 | 2022-24 | 2025 to 2026-08 | 2022 to 2026-08 |
+|---|---|---|---|---|---|
+| All, no choice | 573 | 1.45 (2.3) | 2.75 (4.9) | 1.89 (2.6) | **2.49 (5.6)** |
+| **Not in the bot (failures)** | 500 | 1.30 (2.1) | 2.59 (4.7) | 1.92 (2.5) | **2.41 (5.4)** |
+| In the bot | 73 | 1.89 (3.2) | 2.92 (5.4) | 1.28 (2.1) | 2.21 (5.5) |
+| Chosen on their gain before 2022 (t of 2) | 260 | 1.41 (2.3) | 2.39 (4.2) | 1.80 (2.3) | 2.25 (4.9) |
+| **First ideas, no parent** | 91 | 1.60 (2.8) | 1.98 (3.3) | 1.61 (2.2) | **1.86 (4.0)** |
+| Hourly ideas, all | 99 | 1.58 (2.5) | 2.09 (3.6) | 0.19 (0.2) | 1.57 (3.2) |
+
+By the mark written before (chosen on the past, or all, t of 2): **it exists without choice.** 93 of 100 daily ideas are above 0. Slid in time 500 times, the same book gives 2.6 at the 99.8th of 100 against 5.6 seen. The bot's own choice of ideas added nothing here.
+
+**What still flatters it, most important first**
+1. **The writers had 2018 to 2025 in front of them** (`common/unseen_dates.md`). It is twice as strong in 2022-26 as in 2018-21, when ordinary effects lose half: a sign of it.
+2. **I took the plain trend out after seeing that it failed in 2025.** With it, net and an hour late: 1.15 (t 2.6) for all ideas and **0.58 (1.3) for first ideas**, against 1.96 and 1.16 without.
+3. Only 161 of 602 daily ideas reach 2026.
+4. Does it grow with the research's age, as something learnt would? No: first ideas of the four quarters of briefs give 1.20, 1.62, 1.62, 1.18 in 2022-25. But the children of the first quarter give 2.56 against 1.20 for their parents: there, results were learnt.
+5. A rule written by nobody (the ten things, the weekday, falls in agitation, fitted before 2022) gives 0.67 (1.5) in 2022-26, and explains little of the ideas' rest (link 0.23).
+
+**All daily ideas as one vote** on the average of our coins, renewed at midnight, true costs, an hour late:
+| | Net Sharpe 2018-21 | 2022 | 2023 | 2024 | 2025 | 2026 | 2022-26 | Net bps a dollar x traded a day, % | Link with the bot |
+|---|---|---|---|---|---|---|---|---|---|
+| Whole | 1.72 | 0.87 | 1.65 | 2.37 | -0.17 | 1.00 | 1.15 | 56 x 56 | 0.56 |
+| Trend out | 0.92 | 1.52 | 2.01 | 2.98 | 1.95 | 1.03 | 1.96 | 77 x 65 | 0.48 |
+| First ideas, trend out | 1.24 | 1.18 | 1.62 | 1.26 | 0.83 | 1.07 | 1.16 | 38 x 95 | 0.39 |
+(Bps a dollar are before the hour's delay; the share traded is at an average position of 1.) Without its 5 % best days it loses (-1.10). Without its 3 best families of 126 it stays (1.82). One voice a family: 1.65.
+
+**What it is, in the bot's own daily strategies** (bps of the account a day):
+| | 2018-21 | 2022-24 | 2025-26 |
+|---|---|---|---|
+| All | 0.89 (2.6) | 1.09 (4.2) | 0.90 (2.6) |
+| 32 strategies named after a bounce or a fall | 0.50 (2.2) | 0.29 (1.6) | **0.61 (2.4)** |
+| 16 named after a weekday or the weekend | 0.39 (2.3) | **0.62 (3.7)** | 0.24 (1.3) |
+| 27 others (volume, breakouts, chop, rest) | 0.00 | 0.18 | 0.05 |
+| On days after agitation (highest third) | 1.52 (2.2) | 2.27 (3.2) | 1.65 (2.0) |
+| After calm (lowest third) | -0.09 | 0.19 | 0.21 |
+
+- **Many, and unlike each other:** 38 of 54 strategies above 0, then 40 of 54, then 19 of 28; middle link of two of them 0. The five best make 40 to 61 %.
+- **No use choosing among them:** a strategy's rest in 2022-24 says nothing of its rest in 2025-26 (link -0.21).
+- **Few days:** the best 5 % of days make more than all of it (122 to 171 %).
+- The families are read from the ideas' names, by words I chose: rough.
+
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
 - The first form of the months table counted missing coins as days without a large move (2018-21 showed 8 to 11 % of large days; it is 19 to 25). Rerun.
@@ -207,7 +253,7 @@ At the beginning of a stretch agitation adds nothing in 2022-26 (93 bps against 
 No order book, news or options were read for the way out of calm. No checker has rebuilt these figures. The bot's strategies were chosen on all these years, so its level is flattered; only the differences between states are read.
 
 ## The questions this opens
-1. **What is "the rest"?** Four fifths of what the choice of days earned to 2024 is not in ten plain things. The daily strategies hold it, every year. What do they read, and does it stand on strategies as they would have been chosen at the time? (One file of positions by strategy would answer; ours has bars only.)
+1. **How large is the vote of all daily ideas on days no writer had seen?** Only new days say. The ideas are frozen; the vote needs their positions after 2026-08-31, days that `common/path_to_live.md` keeps for the final test: the operator's decision.
 2. **The plain trend part since 2025:** the bot's net side still follows closeness to the 30-day high (link 0.42) and it now costs. Would the bot be better without it on coins and years not used to see it?
 3. **Straight falls** are its worst stretches. What gains then?
 4. **Who leads a rise:** did it change when bitcoin's funds came (January 2024), or before? 2022 and 2023 already show it, so perhaps not the funds. What else separates 2018-21?
