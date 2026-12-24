@@ -4,10 +4,13 @@
 | 1 | The shared judge `fast.py` | HOLDS for the bar (daily returns, Sharpe, t, late, final); five things to know, below | `my_judge.py`, `check_judge.py`, `check_modes.py`, `judge_*.json`, `modes.json` |
 | 2 | The bot's own figure, finding 11 (+55 and +42 % a year) | HOLDS as arithmetic, on what was rebuilt; what it hangs on, below | `rebuild_bot.py`, `rebuild_traded.py`, `check_orders.py` and their `.json` |
 | 3 | crowd's panic_worst15, to 2021 | withdrawn by its author; no choice of coins, but too fast and too dear, below | `panic.py`, `panic_check.py`, `panic_fills.py`, `panic_others.py` |
-| 4 | Finding 11 on Kraken's mark price | daily strategies: HOLDS (+40.4 to +40.7 % a year); 4h and 1h: running | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
+| 4 | Finding 11 on Kraken's mark price | HOLDS (+55.2 to +53.4 % a year); the hourly strategies alone lose a seventh, below | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
 | 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
+| 10 | direction 21, the moving list | the partial and the full table HOLD, the settled coins too; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py`, `moving_hourly.py`, `moving_settled.py` |
+| 11 | finding 42, each coin's and year's own cost | HOLDS (+47.3 %); at the mark as well +43.4 %; from 2025 +13.0 %, not told apart from zero | `cost_mark.py`, `spread_check.py` |
+| 12 | facts A21, F1, A12, B11 of the register | F1 and B11 HOLD; A21 and A12 hold more weakly | `fact_hot.py`, `fact_hot_kraken.py`, `fact_middle.py`, `fact_days.py`, `facts_fetch.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -67,7 +70,24 @@ Each at its own size for a 20 % worst fall. No coin carries it (all 25 earned; t
 On the 50 pairs most traded at the time without its 20 coins (dead ones in): t 5.43 at the close; filled in the 1st, 2nd, 5th minute 4.71, 4.29, 3.39 (12 to 14 % of the trades had no price in that minute and are counted without a cost of waiting); 15 minutes late 1.13. In the 1st minute at 15 bps 2.85, at 20 bps 0.95. A true effect to 2021, of minutes, at a cost nobody has measured in a panic.
 
 ## 4. Finding 11 on the mark price
-Positions unchanged, from each coin's first Futures day. Last trade against mark at the hour's close, middle case: 16.4 bps in 2022, 9.8, 4.9, 3.9, 3.4 in 2026; in 2022 the last trade did not move in 30 % of the hours. Daily strategies: Sharpe 1.50 to 1.49. Not tested: decisions taken on the mark.
+Positions unchanged, paid at the mark's move instead of the last trade's, from each coin's first Futures day. The sixteen 4h and 1h strategies were rerun by the engine to have their positions bar by bar: each gives back its `joined/` file (same days, gap under 1e-8).
+| Each at its own size | A year, last trade / mark | Sharpe | From 2025 | t of the difference |
+|---|---|---|---|---|
+| All 76 | +55.2 / +53.4 % | 1.77 / 1.72 | +14.2 / +12.9 % | -2.4 |
+| All, every trade paid | +42.3 / +37.4 % | 1.60 / 1.55 | +8.0 / +6.5 % | |
+| Daily (60) | +40.4 / +40.7 % | 1.50 / 1.49 | +15.7 / +15.1 % | -0.5 |
+| 4h (5) | +9.9 / +11.1 % | 0.69 / 0.76 | +3.0 / +3.2 % | +3.4 |
+| 1h (11) | +11.1 / +9.0 % | 0.95 / 0.82 | -0.9 / -1.5 % | -5.5 |
+
+Sum of the days in points, last trade / mark, the size kept:
+| | 2022 | 2023 | 2024 | 2025 | 2026 to 08-31 | All |
+|---|---|---|---|---|---|---|
+| All | 49.8 / 51.4 | 51.7 / 46.2 | 91.6 / 90.6 | 25.6 / 24.8 | 1.3 / -0.1 | 220.0 / 212.9 |
+| 1h | 22.1 / 21.2 | 5.7 / 1.5 | 24.5 / 23.5 | 12.7 / 12.6 | -13.1 / -14.1 | 51.9 / 44.7 |
+| 4h | -7.7 / -5.9 | 4.2 / 6.6 | 45.5 / 46.4 | 1.0 / 1.3 | 6.0 / 5.9 | 49.0 / 54.3 |
+
+The hourly strategies' loss is small and steady, most of it in 2023: a part of what they earned was the last trade being old. Last trade against mark at the hour's close, middle case: 16.4 bps in 2022, 9.8, 4.9, 3.9, 3.4 in 2026; in 2022 the last trade did not move in 30 % of the hours.
+Not tested: decisions taken on the mark; fills away from the mark (a real order pays the ask or gets the bid).
 
 ## 6. us_buyers (to 2021 only)
 Conditions written before the result in `us_buyers.py`. Beyond the market = the day's return less beta x holding every coin.
@@ -107,3 +127,159 @@ All correlations within rounding (0.005), all Sharpes equal: bot 2.62, half in l
 | twins on the 25 coins the bot trades; 15 minutes late | 2.52 (under the bot alone); 2.78 |
 
 By week the bot alone is 2.22, with learning 3.93, with twins 3.35. The bot's 2.62 to 2021 is 1.77 from 2022: at that level, learning at half of its Sharpe gives 2.44, twins at half 2.45 (correlations kept).
+
+## 9. Kraken Futures' candles open at the old trade: does it touch what trades today?
+**The fault: CONFIRMED** from the trades themselves (`candle_check.py`, 12 days 2023 to 2026, hours with a trade; BTC 2 hours a day only):
+| Of 100 hours | BTC | GRT | CRV | ZEC |
+|---|---|---|---|---|
+| Open = the close before | 100 | 100 | 100 | 100 |
+| Open = the hour's first trade | 4 | 1 | 8 | 3 |
+| Low, high = its own trades' | 100, 100 | 61, 67 | 88, 86 | 80, 84 |
+| Low, high = with the old close added | 100, 100 | 98, 99 | 100, 99 | 99, 99 |
+| First trade from the open, middle, bps | 1 | 39 | 12 | 12 |
+
+**The live portfolio (v8_24coins): the fault alone hardly moves it.** No strategy of the 15 reads an open; two, both daily, read a high and low (weights 0.333 and 0.1 of 1.969 in all). A day's high or low is the old trade on at most 8 days of 100 (TRX, GRT 19 to 21, BTC 1, ETH under 1).
+`live_high_low.py`: 19 of the 24 live coins (the research coins; LINK, SHIB, SOL, UNI, XLM left out), Futures' first day to 2026-08-31, equal money a coin; my rebuild gives the engine's position on 6,954 of 6,954 coin-days (279 held).
+| | Held coin-days | Positions that differ | Money placed otherwise | Gain, points, as read / corrected |
+|---|---|---|---|---|
+| 077-01.b1 (0.333), the fault alone | 257 | 15 (6 %) | 0.9 % | -1.5 / -1.7 |
+| 030-03 d1 (0.1), the fault alone | 2,149 | 291 (14 %) | 2.3 % | +11.7 / +12.3 |
+| 077-01.b1, all bars from the mark, paid at the mark | 280 | 121 (43 %) | 17 % | -1.3 / -0.6 |
+| 030-03 d1, the same | 2,233 | 1,474 (66 %) | 17 % | +10.3 / +9.8 |
+
+The mark set before the result (1 held day in 20, or a tenth of the gain) is passed on the count by both, and on the gain by the first alone, on 0.2 points in four and a half years. Two replay strategies that read them: 4 and 9 % of positions differ, gain unchanged to +0.5 points.
+Against the mark, most of the difference is not this fault: it is the mark's own highs, lows and closes, another price than the last trade.
+**The two 4h strategies of v28 that read a high** (`v28_4h_high.py`, same coins and days, asked before v28 goes live): **they can be left as they are.** Both read the highest high of the 6 or 12 bars before; an old trade can only matter in the first bar of that stretch. 6,756 such bars corrected from the trades. My rebuild gives the engine's position on 2,904 of 2,904 coin-days (467 held), and bar by bar on 56,916 of 56,916 for the first.
+| | Held coin-bars | Positions that differ | Money placed otherwise | Gain, points, as read / corrected |
+|---|---|---|---|---|
+| 133-01 g2 (weight 0.030 of 1) | 12,331 | 363 (2.9 %) | 0.6 % | +1.3 / +1.1 |
+| 019-03 b1 (0.008) | 39,583 | 1,358 (3.4 %) | 0.4 % | +65.8 / +65.9 |
+
+Both are under 1 held bar in 20. The first's gain moves by more than a tenth of itself, but on 0.2 points: it earns next to nothing here (Sharpe 0.05).
+**Not measured:** the other daily readers: 19 of the replay's 21, and v28's (8 of its 10 readers are daily). The study session judged the samples enough.
+
+## 10. Direction 21, `moving` (2022 to 2024): prepared before its result
+**The lists** (`moving_lists.py`, made from Binance's archive before opening the author's): 81 coins in all, as theirs. List (a): the same 25 coins in 10 quarters of 12; list (b): in 10 of 11.
+| Difference | Theirs | Mine | Why |
+|---|---|---|---|
+| (a) 2023-Q1 | FTT | CRV | FTT last traded on 2022-11-14; the archive goes on with empty bars. A dead coin takes a seat: 24 coins work that quarter |
+| (a) and (b) 2024-Q3 | LTC; ARB | ENA | ENA was listed 90 days before to the day; a rounding of the rule, no fault |
+
+**Who dies while on the list:** LUNA (2022-05-12) and TOMO (2023-11-14) only, both in (a), none in (b). FTT is on no list on the day it falls; the other coins that end were not on the list then either.
+**What the account should lose** (`moving_dead.py`; the five daily strategies rebuilt, held in those windows): on LUNA two of five were in, bought at the closes of 2022-05-08 and 05-09 and added to, and lose 62 and 58 % of their share; together -0.11 % of the account at size 1 (13 % of the weights followed). On TOMO one of five was in, short: -2.7 % on its last day.
+`moving_young.py`: 64 of the 300 seats of (a) had under 475 days of history (11 of 25 in 2024-Q4): too few for a strategy that looks at the year's agitation.
+
+### The partial table (2022 to 2024, 60 daily and 4-hour strategies): HOLDS; nothing in the run makes the others' 0.85 too low
+| Asked | Found (`moving_positions.py`, `moving_book.py`) |
+|---|---|
+| Positions of five daily strategies, from raw prices, on all 89 coins of its files | 200,441 coin-days, 12,626 held: 5 differ (one threshold touched on 2023-08-16, MASK and NEAR). 64 of the coins are not ours |
+| The account, own weights, seats, costs, funding | (a) 1.22, fixed 1.78, ours 1.51, others 0.85: the same, each year; largest gap on a day 0.000003 |
+| Costs, funding, entries | others / ours: both at 9.5 bps 0.96 / 1.59; without funding 0.87 / 1.58; no cost, no funding 1.35 / 2.03; entries and exits free 0.85 / 1.51. Every day held has a funding rate on file |
+| New listings | without the first 180 days of the perpetual 0.86 / 1.50; without the first year 0.70 / 1.45 |
+| Coins | others without LUNA 0.93, without their 5 worst 1.08; ours without their 5 best 1.16 (picked after) |
+
+**How sure the gap is.** Others less ours: -0.66, error 0.40; 4 of 100 draws of 30-day blocks give 0 or more. In 2023 the others were ahead (1.43 / 1.16). (a) less fixed: -0.56, error 0.23. Months: November 2024 and November 2023 are the largest for fixed; without the 3 best and 3 worst months of the difference (a) 0.76, fixed 1.21: smaller, still there.
+
+**Where the gap sits (a second look, after the first table; small numbers, a lead and not a proof):**
+| Sharpe | Others | Ours |
+|---|---|---|
+| The 12 most traded places | 1.24 | 1.23 |
+| The 13 places below | 0.46 | 1.44 |
+| 2023-24: on the list 4 quarters in a row or more | 1.61 (4 seats) | 1.54 (7 seats) |
+| 2023-24: less than that | 0.91 (10 seats) | 1.65 (4 seats) |
+
+The others that are large or have stayed do as well as ours; the shortfall is in coins just arrived on the list, or low on it. Ours in those same places did well, and ours were picked as alive in 2026: that part cannot be told from hindsight. Our coins when they are not among the 25 most traded: 1.77.
+
+### The full table and the settled coins (c): HOLDS
+| Asked | Found (`moving_hourly.py`, `moving_settled.py`) |
+|---|---|
+| Two of the ten hourly strategies (af0a2b52ce62, ac4f19e93ef6) from raw hourly prices, on SOL, BNB, LINK, MATIC, APT | 8,214 coin-days, 3,079 of them held or traded: none differs (largest gap 0.00001) |
+| The list (c), my own lists from 2021-Q1 | the same coins in 11 quarters of 12; 2024-Q4 has LTC in theirs only (ENA's listing to the day, one quarter earlier): 1.82 becomes 1.81 |
+| The account, 70 strategies | (a) 1.60, fixed 1.99, (c) 1.82, its ours 1.66, its others 1.72; each year the same; no coin-day counted twice between `days/` and `days_c/` |
+
+**What it carries.** (c) others less ours +0.06, error 0.45: no difference seen, which is not a proof that there is none. The others there are 56 coin-quarters: without SOL 1.36, without BNB 1.63, without LINK 1.65, without MATIC 1.98. (c) less fixed -0.17, error 0.22; (c) less (a) +0.22, error 0.18.
+The other 63 strategies' signals were not rebuilt.
+
+## 11. Finding 42: the replay from 2022 with each coin's and year's own cost
+**HOLDS: +47.3 % a year again.** At Kraken's mark and with those costs TOGETHER it is **+43.4 %**, not "about 45 %" (`cost_mark.py`). Own weights, funding, mark and account; size for a 20 % worst fall.
+| Costs, 82 % of the trades sent | A year | Sharpe | 2022 | 2023 | 2024 | 2025 | 2026 to 08-31 | A year from 2025 |
+|---|---|---|---|---|---|---|---|---|
+| 250 USD orders, last trade (finding 42) | +47.3 | 1.65 | 41 | 49 | 130 | 26 | -1 | +14.8 |
+| **250 USD orders, mark** | **+43.4** | **1.59** | 42 | 40 | 122 | 25 | -2 | **+13.0** |
+| 2,500 USD orders, last trade | +36.7 | 1.48 | 34 | 40 | 103 | 19 | -8 | +7.4 |
+| 2,500 USD orders, mark | +32.5 | 1.43 | 34 | 31 | 93 | 17 | -9 | +5.9 |
+
+| Every trade paid | A year | Sharpe | A year from 2025 |
+|---|---|---|---|
+| 250 USD, last trade; mark | +36.3; +31.6 | 1.45; 1.39 | +9.2; +7.5 |
+| 2,500 USD, last trade; mark | +23.6; +21.0 | 1.25; 1.19 | +1.9; +1.0 |
+
+| Gain a day, %, compounded (plain) | 2022 to 2026-08 | From 2025 |
+|---|---|---|
+| 250 USD, last trade | 0.106 (0.115) | 0.038 (0.045) |
+| 250 USD, mark | 0.099 (0.107) | 0.034 (0.040, error 0.048) |
+| 2,500 USD, mark | 0.077 (0.083) | 0.016 (0.021, error 0.041) |
+
+From 2025 the gain cannot be told from zero. The size is known only afterwards, but the size known at the end of 2024 is the same (9.14) and gives the same +13.0 %.
+Money-weighted, one coin trades 4.1 % of the account a day: orders reach 250 USD at an account of about 6,000 USD and 2,500 at about 61,000. The live account (about 540 USD) is under both.
+
+**The costs themselves** (`spread_check.py`; 60 moments drawn before any answer, own book from the raw order events, 58 answered): 250 USD 11.7 bps against the study's 11.9 for the same coin-years, difference -0.1, error 1.0; 2,500 USD 14.5 against 15.1, -0.6, error 1.3. They hold, to about 1 bp; 1 bp more or less makes +43.4 % a year +38.4 or +49.2 %.
+Not checked: the 5 bps fee in 2022 and 2023; the 82 % for the 4h and 1h strategies; the study's coin-years without a figure (it takes the next year's).
+
+**The first day of each window has no line** (`window_days.py`; asked by the study session). The figures above count 365 over the 1,690 days present; the calendar has 1,704.
+| 250 USD, mark, 82 % | A year since 2022 | A year from 2025 |
+|---|---|---|
+| As above, days present | +43.4 | +13.0 |
+| **On the calendar** | **+43.0** | **+12.9** |
+| And the opening trades of those days charged (they have no line: 0.5 point in all) | +42.8 | +12.8 |
+
+The day's gain is not lost from a position: the engine ends each window flat and starts the next one flat, so nothing is held on that day. A bot that runs on would have held: guessed from the last day's positions, +4 points of sum over the 13 changes (about +1 point a year), so the omission makes the replay slightly low, not high. A guess on 13 days, not to be added.
+
+## 12. Four facts of the register (2022-01 to 2026-08-31 read; own code, raw prices)
+Conditions written before each result, in the files. Costs are in none of these figures.
+
+**A21, agitated rises led by bitcoin go on: HOLDS MORE WEAKLY** (`fact_hot.py`, `fact_hot_kraken.py`)
+| Next 5 days of the average coin, bitcoin ahead / behind | Ahead | Behind | Difference (errors) |
+|---|---|---|---|
+| Claimed | 415, 16 of 20 up | -186, 6 of 21 | 601 |
+| Mine, Binance, cut at the middle (-1.9 points, known afterwards) | 411, 16 of 20 | -161, 7 of 21 | 573 (2.9) |
+| **Cut at 0, known beforehand** | 460, 15 of 18 | -150, 8 of 23 | **609 (3.1)** |
+| Cut at the middle of the stretches before | 321, 13 of 18 | -161, 6 of 17 | 482 (2.1) |
+| The same rule on Kraken's prices, cut at 0 | 341, 14 of 19 | 99, 10 of 22 | **242 (1.1)** |
+| Every hot day, cut at 0: Binance; Kraken | 592; 554 | 28; 68 | 564 (3.9); 486 (3.0) |
+| 2018-21 (Kraken), cut at 0 | 103, 12 of 22 | 299, 17 of 30 | -196 (-0.8) |
+
+360 neighbours together (share hot, days, days ahead, agitation, gap between stretches), cut at 0: the sign holds in 96 of 100, 2 errors in 37 of 100; middle difference 404 bps, 1.6 errors. Weakest: up over 20 days in place of 30 (176, 0.8). Without 2023: 499 (1.9).
+Kraken weakens it by the DAY a stretch is said to begin (10 of 41 begin on other days), not by the prices: Binance's days paid at Kraken's prices give 603. Bitcoin itself does the same afterwards (332 / -227).
+**To say beside it:** the count "16 of 20" hangs on which day each stretch begins; nothing of it to 2021; it was one of 56 readings.
+
+**F1, the middle coin loses to bitcoin every year: HOLDS** (`fact_middle.py`): behind in the 5 years on the lists of 30, 60 and 100, 15 of 15.
+| 60 coins, % | 2022 | 2023 | 2024 | 2025 | 2026 to 08-31 |
+|---|---|---|---|---|---|
+| Bitcoin | -64 | 156 | 121 | -6 | -10 |
+| Middle coin (claimed) | -84 (-84) | 56 (56) | -10 (-11) | -74 (-74) | -27 (-27) |
+| Average coin | -78 | 151 | 37 | -64 | -17 |
+| Middle coin if the average had done as bitcoin and coins swung as they did | -74 | 105 | 54 | -33 | -24 |
+
+Quarter by quarter 2022 to 2024, a new list each: behind in 10 of 12, the average too.
+**To say beside it:** a middle coin is behind its average because coins swing, not because they are bad: that alone gives nearly all of 2026's gap, half of 2022's, 2023's and 2024's, 4 tenths of 2025's. The rest is real, 2024 and 2025 above all: there the average coin is far behind too.
+
+**A12, rises go on when coins are agitated and already up: HOLDS MORE WEAKLY** (`fact_hot.py`)
+| Up over 30 days, bps the next day (errors) | Agitated | Calm | Difference | Without 2024 | Without its 5 best weeks | Less the average coin |
+|---|---|---|---|---|---|---|
+| 37 others (claimed 96, 3.1) | 56 (2.4) | -41 (-2.0) | 97 (3.2) | 44 (1.5) | 56 (2.1) | 9 (1.0) |
+| Ours (claimed 76, 2.8) | 63 (2.7) | -14 (-0.8) | 76 (2.8) | 42 (1.5) | 45 (1.8) | 19 (2.1) |
+
+Others, agitated, by year: -23, 97, 129, -50, -18.
+**To say beside it:** it is the market's move in 2023 and 2024; on the other coins an agitated rise LOST in 2022, 2025 and 2026, only less than a calm one in two of the three.
+
+**B11, the daily strategies' choice of days, trend taken out: HOLDS** (`fact_days.py`; positions from 2022 are my own)
+| Bps of the account a day | 2018-21 | 2022-24 | 2025-26 |
+|---|---|---|---|
+| Claimed, the rest | 0.96 ± 0.32 | - | 0.90 ± 0.34 |
+| Mine | 0.96 ± 0.32 | 1.10 ± 0.24 | **0.92 ± 0.34** |
+| Raw values; fitted on all the days before; twenty things in place of ten | 0.84; 0.96; 0.94 | 1.15; 1.07; 1.07 | 0.77 ± 0.32; 0.91 ± 0.33; 0.91 ± 0.33 |
+| The trend NOT taken out | 1.49 ± 0.38 | 1.35 ± 0.28 | **0.65 ± 0.42** |
+
+2025-26: slid in time, 0.9 of 100 do as well; without its 10 best days 0.24, without its 10 best and 10 worst 0.70.
+**To say beside it:** taken whole, these strategies' choice of days did fall (1.35 to 0.65, 1.6 errors from zero): "as before" is true only of the part left once a trend that turned bad is removed, and the strategies were chosen on all these years.

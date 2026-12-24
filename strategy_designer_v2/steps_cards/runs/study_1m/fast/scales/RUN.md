@@ -2,7 +2,7 @@
 Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes, their lengths kept in bars, and do they pay there? Everything below stops at 2021-12-31.
 
 ## State (2026-12-24, second round)
-**No final candidate. 2022 on was not read.** The nearest: a coin's own 16-hour move goes on (section 5), t 3.0 to 4.0 for 3.6 asked, closed by its own checks.
+**No final candidate. 2022 on was read for one measure of the bot's known strategies only (sections 13 and 14), on the study session's opening.** The nearest: a coin's own 16-hour move goes on (section 5), t 3.0 to 4.0 for 3.6 asked, closed by its own checks.
 | Piece | Answer |
 |---|---|
 | Does a price behave alike at each scale | no: the clock decides, not the number of bars |
@@ -12,7 +12,8 @@ Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes,
 | The same patterns with their HOURS kept, decided every hour | as good as on their usual clock, a little better at best: not a new bet |
 | A large 4-hour rise, followed 16 hours | real as a bet on the whole market's rise, which the bot already makes; nothing left against the other coins on new coins |
 | Choosing the bot's trades by the size forecast | no gain on the whole bot (section 9) |
-| Our 25 coins | flatter these results: on coins never chosen the same rules earn a quarter to three quarters as much |
+| Our 25 coins | flatter single patterns taken alone (section 6): on coins never chosen they earn a quarter to three quarters as much. They do NOT flatter the bot as a whole (section 11) |
+| Do the bot's daily strategies hang on the midnight close? | few, and not the same ones in both periods; a rule asking them to earn at noon too brings nothing (A) or costs 0.26 of Sharpe (B) (sections 10, 12 to 14) |
 
 **Variants tried: 200** = 72 cells read before choosing rules + 70 (`patterns.py`) + 24 (`together.py`) + 16 (the checks of OWN16) + 16 (`clocks.py`) + 2 (`wait.py`); **226** for the 4-hour rise, with crowd's 26. Bar: t 3.6.
 All figures below are on the judge corrected on 2026-12-24 for sections 3, 7 and 8; sections 4 to 6 were rerun on it: no verdict moved (OWN16 on the 25 of the time 3.96 for 4.02, its blend 2.94 for 3.00, the 50 others 0.13 for 0.24).
@@ -124,6 +125,55 @@ The replay to 2021, trade by trade (29,054 trades, 77 strategies; the days rebui
 
 The three others average 0.27 of midnight's Sharpe; under half was the line written before. Each Sharpe has an error of about 0.4, so one clock alone would not settle it. Its years from 2022 were not read here.
 
+## 11. The bot's replay on the coins of the time: not flattered by our coins (`bot_at_the_time.py`, every line in `bot_at_the_time.md`)
+The same strategies, weights and windows, by the bot's own engine, 2018-09-02 to 2021-12-31, on each day's 25 most traded coins, dead ones in. Expected before: half to three quarters of the replay's Sharpe. **Wrong: all of it.**
+| Book | Sharpe | By year, 2018 to 2021 | Earned per dollar traded, bps (cost 9.5) | A day at a 20 % fall |
+|---|---|---|---|---|
+| The replay as it is (our 25, Kraken) | 2.95 | 2.84, 2.68, 3.36, 3.04 | | 0.29 % |
+| All coins of the time | 3.03 | 2.60, 2.84, 3.23, 3.80 | | 0.21 % |
+| Ours among them | 2.85 | 2.55, 2.84, 3.10, 3.04 | 52.4 | 0.20 % |
+| The others, never chosen | 2.99 | 2.55, 2.50, 3.09, 4.32 | 54.9 | 0.22 % |
+
+- **The list of the time does as well, not better:** 3.03 less 2.95, 5 to 95 of 100: -0.28 to +0.46. Ours less others per dollar: -11 to +7 bps.
+- **By bar:** daily 92 ours, 85 others; hourly 27 and 38 (others better, beyond luck); **4 h 64 and 47: the one bar "in part" flattered, beyond luck**. By brief: of 22 lines none is under half; 5 "in part": 133, 136 (beyond luck), 074, 076, 034 (uncertain). 22 lines read at once: one or two would stand out by luck alone.
+- **The worst fall is deeper on Binance's list:** at equal risk 1.4 times the replay's, so less a day at a 20 % fall. Ours among them fall as much, so it is not the other coins; prices, fewer coins or equal shares, not separated.
+- **What it does NOT say.** The strategies were confirmed on our coins on ALL years, these included. The other coins lived the same days (their book follows the replay at 0.82), so they are free of the choice of the COINS, not of the choice of the STRATEGIES. The rules above the script said "almost" free of the second: too strong. Section 10 (midnight) is such a doubt, untouched by this. Nothing here is about 2022 on.
+- **Checks:** the three Sharpes found again by separate code from the same coin-days (3.03, 2.85, 2.99). Coins that stop inside a window counted to their last day (added before the reading). Run: 6,574 coin-windows of 8,597 asked (ours 81 of 100, others 74): the rest is too young for the warm-up. One strategy of 77 could run nowhere (its warm-up; 2 % of the weight of one window).
+
+## 12. The five daily strategies held most after 074-01, on four clocks, to 2021: they hold (`midnight_more.py`, `midnight_more.md`)
+Expected: 0.5 to 0.8 of midnight's Sharpe on the other clocks. **Found: 1.11 times.** All five hold (122-02.d1, 036-01, 122-02, 031-01.g1.d1, 134-01).
+| Sharpe of the five together, days closing at | 00 h | 06 h | 12 h | 18 h |
+|---|---|---|---|---|
+| | 1.32 | 1.46 | 1.54 | 1.38 |
+
+Midnight less the others: 5 to 95 of 100 from -0.53 to +0.21. Proof at midnight: the committed record's own returns, to 5e-8 (031-01.g1.d1 on 16,428 coin-days shared of 17,035: 607 of the record not run here, 122 run here only). Two of the five are of one brief; by brief 1.09.
+
+## 13. The 60 daily strategies held from 2022, midnight or noon (`noon_lines.py`, `noon_lines.md`)
+Read after 2021 for this measure alone, on the study session's opening, from runs already made (`../../noon/`, `../../joined/`), to 2026-08-31.
+- 44 have 26 weeks or more: **4 lean on midnight** (2.2 expected by luck; as many or more 18 times in 100), 1 on noon; midnight is better in 20 of 44.
+- By kind, midnight / noon: sells short 0.10 / 0.21; reads the weekday 1.39 / 0.99; buys after a fall 0.95 / 0.63; buys after a rise 1.14 / 0.98; all 1.67 / 1.31. No difference beyond its error.
+- **074-01.b1.d2, which hung on midnight to 2021 (section 10), does not from 2022: -0.04 at midnight, 0.11 at noon.** It earns nothing on either clock with the largest weight of the daily ones (7.8 %): its result to 2021 looks more like luck than like something true of midnight.
+
+## 14. "A daily strategy must also earn at noon": not worth proposing (`noon_rule.py`, `noon_rule.md`)
+Rules, bars and expectations written before the result. The 75 daily strategies the replay ever held, run on days closing at 12 h UTC; at each window the rule reads only the windows before. No coin-window failed.
+Without the rule, the replay's days are found again exactly (2,898 days). Only the speed of the reading was changed after it was written, tried on made-up files before the real ones.
+
+| 2018-09 to 2026-08 | Without | A: earned at noon | B: noon at least half of midnight |
+|---|---|---|---|
+| Sharpe, on spot | 2.38 | 2.34 | 2.12 |
+| Difference (5 to 95) | | -0.04 (-0.10 to +0.03) | **-0.26 (-0.44 to -0.07)** |
+| From 2022, on the prices the bot trades | 1.77 | 1.78 | 1.57 (difference -0.41 to +0.06) |
+| Strategy-windows left out, of 510 | | 30 | 139 |
+| Does better than, of 100 random removals of as many | | 25 | 0 |
+| Reading | | CHANGES NOTHING | **COSTS** |
+
+- Expected: A changes nothing (yes, though it leaves out 1 in 17, not 1 in 10); B leaves out 1 in 4 (yes, 27 %) and costs a little (it costs more than that, and at least 99 random removals of 100 cost less). B is lower in every year but 2026.
+- **Hanging on midnight in one period says little of the next.** Of 44 strategies seen in both, 13 lean to 2021 and 10 from 2022 (noon under half of midnight); 4 in both, for 3.0 if the two periods had nothing to do with each other (4 or more: 33 times in 100). The four: 031-01.g1.g1.d2 (midweek fall near the yearly low), 031-01.g1 (weekly gains into Saturday), 022-01...b1 (rebound after large daily falls), 011-01...d2 (weekend fall after a decline). Being on this list is not a reason to drop one.
+- "Leans" here is a plain ratio, looser than section 13's count (4 beyond their error): the two counts do not contradict each other.
+- Seen after the result, so an idea and not a finding: the five weekend strategies (011-01) all lean to 2021. For them noon changes the idea itself ("the weekend" then runs from Saturday noon), so the measure is unfair to strategies that read the weekday.
+- Limits: every strategy was confirmed at midnight on all years, those after included, so the book without the rule is flattered and part of B's cost may be that luck; it does not explain why random removals do better. The rule lets no other strategy in for one it leaves out. One other hour tried (12 h). From 2022 noon days are on the prices the bot trades for the windows held, on spot for the others.
+- **To the operator: do not adopt it, in either form.** 074-01.b1.d2 (no gain since 2022 on either clock, largest daily weight) is a matter of recent results, not of the closing hour: rule A never leaves it out, and no rule on that was tried here.
+
 ## Distance to 2 % a day (alone, at a 20 % worst fall, sizes chosen knowing these days)
 | | A day | Of the way | Money borrowed |
 |---|---|---|---|
@@ -150,6 +200,3 @@ A defect of `fast.py` (the way out missing in a trade's net) was found here and 
 
 ## Not looked at
 The own part with something beside the price (volume, funding, attention); groups of coins that move together (one leads, the others follow); the size forecast to set the size of the bot's own trades; the short side alone; anything after 2021.
-
-## Running
-The bot's own strategies on the 25 coins most traded at the time (`bot_at_the_time.py`): how much our 25 coins flatter the replay to 2021. Rules and judging committed before any result.

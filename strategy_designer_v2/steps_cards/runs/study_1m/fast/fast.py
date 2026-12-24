@@ -7,6 +7,7 @@ What it does
   bars are given for the warm-up of a signal; judge() counts only the days from 2022.
 - panel(bar, late=True): ONLY for ideas that need data starting after 2021 (forced closures, open positions): judged on 2022-01-01 to 2024-12-31;
   with final="name" too: 2025-01-01 to 2026-08-31, once. An idea that can be measured to 2021 never uses it.
+- panel(bar, observe=True): 2022-01-01 to 2026-08-31, to OBSERVE (BRIEFS.md rule 19, the operator, 2026-12-24). Free to look at again; what is seen there proves nothing alone.
 - judge: a position decided at a bar's close earns from the next bar, equal money a coin over the coins open that bar; 9.5 bps on every dollar traded; funding.
   A coin with no bar keeps its position (also when one bar late: it waits for a price). Not charged: the small trades that keep positions equal (always long: 4.8 % of the account a year at 1h,
   2.1 at 4h, 0.9 at 1d; measured by the checker): name them for any idea that holds for days. In the same way a position kept at constant size buys all the way
@@ -27,8 +28,8 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
 import cross_section as cs
 COINS = cs.cn.common_record_coins(); CHOOSE, FIRST, END = "2021-12-31", "2022-01-01", "2026-08-31"; LATE, LATE_FIRST = "2024-12-31", "2025-01-01"; COST, MAKER = 9.5e-4, 2e-4; H = {"15min": .25, "1h": 1, "2h": 2, "4h": 4, "8h": 8, "1d": 24}
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
-def panel(bar, final=None, coins=None, late=False):
-    z, a = (LATE, FIRST) if late else (CHOOSE, None)
+def panel(bar, final=None, coins=None, late=False, observe=False):
+    assert not (observe and (final or late)); z, a = (END, FIRST) if observe else (LATE, FIRST) if late else (CHOOSE, None)
     assert bar in ("1h", "2h", "4h", "8h", "1d"), "no 15-minute prices here: scales/share/candles.py, or panel_from with true 15-minute closes"
     if final:
         f = HERE / "final_reads" / f"{final}.json"; f.parent.mkdir(exist_ok=True); assert not f.exists(), f"{final}: 2022 on was already read ({f})"
@@ -41,7 +42,7 @@ def panel(bar, final=None, coins=None, late=False):
         if src != bar: d = d.resample(bar).agg(AGG).dropna(subset=["close"])
         d = d[d.index[0] + pd.Timedelta("90D"):z + " 23:59"]
         for k in AGG: out[k][c] = d[k]
-    p = {k: pd.DataFrame(v).asfreq(bar) for k, v in out.items()}; p = {k: v["2016":] for k, v in p.items()}; p["bar"], p["from"], p["read"] = bar, a, (f"{a[:4]} on, once" if final else "2022 to 2024 (late data)" if late else "to 2021"); return p
+    p = {k: pd.DataFrame(v).asfreq(bar) for k, v in out.items()}; p = {k: v["2016":] for k, v in p.items()}; p["bar"], p["from"], p["read"] = bar, a, (f"{a[:4]} on, once" if final else "2022 to 2026-08, observed: proves nothing alone" if observe else "2022 to 2024 (late data)" if late else "to 2021"); return p
 def panel_from(close, bar): close = close[:CHOOSE]; return {"close": close.asfreq(bar), "bar": bar, "from": None, "read": "to 2021"}
 sh = lambda d: round(float(d.mean() / d.std() * 365 ** .5), 2) if d.std() > 0 else None
 def run(pos, px, delay=0, cost=COST):
