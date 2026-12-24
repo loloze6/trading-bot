@@ -337,6 +337,19 @@ The best fact (A23, B19) has a guess for a reason: sales that must be made. If t
 - **If the guess holds:** where else do forced sales happen without two thirds of the coins falling (one coin, one exchange, an hour)? How often, how much, two factors. If it does not: say so, the fact stays without a reason.
 - Observation, no rule.
 
+### Digs 13 and 14, one session, the same data: gains that ask for no forecast (from the design session, 24 December 20:55)
+All that was tried asks where the price will go; it is either rare or dies of cost. Never tried: BETWEEN two exchanges, in seconds. On record: `lag/` (C9) read minutes only, "under 3 bps left after a minute", under a minute named as not looked at; `queue/`, `limits/` (C8, G1) waiting orders that did not know they were being run over. Owner: `queue`'s author. Folders `fast/follow/`, `fast/quote/`. **A measure: no rule, no order, no live connection, no key, nothing on the host.**
+
+**First, before any figure, the note on CLOCKS, the leak of this dig:** how each source stamps its time (exchange or receipt, milliseconds or seconds, order event or trade), how the two are aligned, checked on the data itself (does either "follow" by a constant?), and what an error of 1 second does to every figure. If the clocks cannot be trusted to a second, say it, and only what survives 1 second either way is written as seen.
+
+**Data:** Kraken Futures' past order events (`queue/`, `spread/`: rebuild the best prices and sizes shown), Binance's public perpetual trades. Days drawn by a written seed, 12 a year in 2024, 2025, 2026 (to 2026-08-31), agitated ones in and said. Coins: BTC, ETH; GRT, CRV, LDO, INJ, ATOM. More coins only if the reading asks for it.
+
+- **Dig 13 `follow`.** After Binance moves by 5, 10, 20, 50 bps within 1, 5, 30, 60 seconds: where are Kraken's best bid and ask, how long until they are there (median, slowest tenth), by coin, calm and agitated, each year apart. What could be TAKEN: the price really shown 1, 2, 5, 10 seconds after Binance's print, up to the size shown, 5 bps of fee in; the way out paid the same way, at times fixed beforehand. One vote a move, moves of the same minute counted once.
+- **Dig 14 `quote`.** Quoting both sides around Binance's price, withdrawn 0.5, 1 or 2 seconds after it moves: spread shown, trades that hit each side a day, in number and dollars, the price 1, 10, 60 seconds and 10 minutes after each fill against us. A fill must be PROVEN (`queue/`: behind all that was there). 2 bps of fee for a waiting order; what is left in hand is got rid of at market and paid for.
+- **Two factors, and the ceiling:** net bps a dollar x dollars a day that really pass, in USD a day for accounts of 540, 10,000 and 100,000.
+- **Kraken's limits, from its public pages:** messages a second, minimum order, minimum time, conditions of a maker programme: could such quoting be done at all from an ordinary account, and from how far away (the host's distance in milliseconds, from public knowledge)?
+- **Expected (the design session, before):** 13 eaten by the 10 bps of fees on large coins, something left on small ones in agitated minutes; 14 positive before the queue, small in dollars. The owner writes its own beside it. Say which happened.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
