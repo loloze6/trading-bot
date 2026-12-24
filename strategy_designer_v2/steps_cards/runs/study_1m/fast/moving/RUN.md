@@ -18,3 +18,10 @@ Same session and branch as directions 6 and 14. The engine runs from a private c
 - **Leans towards the fixed list:** the strategies were confirmed on these coins, and the coins were picked as alive in 2026. So a win of (a) says more than a loss.
 - **Check:** fixed, on these prices, must look like the replay's own days of 2022 to 2024 (correlation 0.8 or more), else nothing is judged.
 - **Expected:** (a) is worse or equal; its error is larger than 0.2, so the answer may be "cannot tell".
+
+## Prices checked before any result (2026-12-24; 92 coins: the 81 of list (a), those of (b), and ours)
+- **No change of unit.** Largest price jump across a stop of 3 hours or more, any date: 2.7 % (BNB, 2018-02); 158 stops looked at. Largest hours from 2021-10: LUNA x 4.8 (2022-05-11), UNFI x 3.9 (2022-06-07), TRB x 2.7 (2023-12-31), PEOPLE x 1.7, FTT x 1.6,
+  each on hundreds of thousands of trades or more: real moves.
+- **8 coins end before the file does**, sold at their last price: LUNA 0.008 (82 a week before), FTT 1.59 (22), UNFI 1.73 (2.89), BLZ 0.068 (0.148), and WAVES, MATIC, RNDR, TOMO within 17 % of the week before (the last three swapped for a new coin: a fair sale).
+- LUNA stops on 2022-05-12; the new coin that took its ticker is another name here (LUNA2) and is not joined to it. FIL has no spot part before its perpetual (prices 23 % apart where they met).
+- Whole days absent from the archive's monthly files (2022-02-26 to 28, 2022-04-01 and 02) were taken from its daily files; none is still absent.
