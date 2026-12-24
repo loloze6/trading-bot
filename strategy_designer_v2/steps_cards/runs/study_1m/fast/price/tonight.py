@@ -10,6 +10,7 @@ WORDS: KILLED BY COST = before trading costs more than 2 errors above 0, and at 
 PROOF asked first: learning in the state at Kraken's own cost must be the checker's +4.1 bps x 2.60 = 0.108 % a day; the bot 19.8 bps x 58 % = 0.115 %.
 EXPECTED: learning in the state about 14 bps before costs, so killed by cost, 0.2 to 0.3 % a day at 5 bps, most of it 2024; learning in all states 2 to 4 bps before costs: empty or nearly; the bot moves little (it trades 0.6 account a day: 3 bps less is 0.02 % a day).
 KRAKEN'S FEE STEPS: its public list (futures.kraken.com/derivatives/api/v3/feeschedules, read 2026-12-24 15:08 UTC, "Linear Multi-Collateral Rebate Fees"), 30-day futures volume; the account that reaches each step = volume / 30 / accounts traded a day, all size effects ignored.
+ADDED after the first figures (for comparing lines, no line or cost changed): each line's gain a day at the size that gives a 20 % worst fall at that cost; the days of 2025-26 together.
 Why this can't leak: costs changed after the fact on fixed positions; days to 2026-08-31. TODAY'S prices elsewhere are laid on 2022-26: this is what a trade at that price would leave, not a past result."""
 import contextlib, io, json, os, sys
 from pathlib import Path
@@ -18,12 +19,16 @@ import numpy as np, pandas as pd
 BPS = (9.5, 8, 6.5, 5, 3.5, 2); STEPS = [(5e6, 4.5), (1e7, 4), (1.5e7, 3.5), (2.5e7, 3), (5e7, 2.5), (1e8, 2)]; out = {}
 def pct(z): return [round(100 * float(z.mean()), 3), round(100 * float(z.std() / len(z) ** .5), 3)]
 def fall(d): e = np.r_[1, (1 + d).cumprod()]; return round(100 * float(1 - (e / np.maximum.accumulate(e)).min()))
+def at20(d):
+    lo, hi = 0., 20.
+    for _ in range(40): k = (lo + hi) / 2; lo, hi = (k, hi) if (lambda e: 1 - (e / np.maximum.accumulate(e)).min())(np.r_[1, (1 + (d * k).clip(-.99)).cumprod()]) < .2 else (lo, k)
+    return [round(100 * float(d.mean()) * lo, 3), round(lo, 2)]
 def line(name, day, extra=None):
     """day(cost in bps, or None = Kraken's own) -> frame of days: net, t"""
     A = {str(b): day(b) for b in (*BPS, 0, None)}; o, z = A["None"], A["0"]; T = float(z.t.sum()); m, e = pct(z.net); mo, eo = pct(o.net)
     x = {"before trading costs, bps a dollar, error": [round(1e4 * float(z.net.sum()) / T, 1), round(1e4 * float(z.net.std() * len(z) ** .5) / T, 1)], "accounts traded a day": round(T / len(z), 2), "nothing left at, bps a side": round(1e4 * float(z.net.sum()) / T, 1),
          "% a day, error, by cost": {("Kraken's own" if k == "None" else k): pct(v.net) for k, v in A.items()}, "by year at 8 and at 5, % a day": {b: {int(y): pct(v) for y, v in A[b].net.groupby(A[b].index.year)} for b in ("8", "5")}, "before costs by year, bps a dollar": {int(y): round(1e4 * float(v.net.sum() / v.t.sum()), 1) for y, v in z.groupby(z.index.year)},
-         "worst fall % at Kraken's own, 8, 5": [fall(A[b].net) for b in ("None", "8", "5")], "without its 10 best days, % a day, at 8 and 5": [round(100 * float(A[b].net.sort_values()[:-10].mean()), 3) for b in ("8", "5")], "word": "ALIVE" if mo > 2 * eo else "KILLED BY COST" if m > 2 * e else "EMPTY"}
+         "worst fall % at Kraken's own, 8, 5": [fall(A[b].net) for b in ("None", "8", "5")], "without its 10 best days, % a day, at 8 and 5": [round(100 * float(A[b].net.sort_values()[:-10].mean()), 3) for b in ("8", "5")], "at the size of a 20 % worst fall (known afterwards), % a day, at Kraken's own, 8, 5": [at20(A[b].net) for b in ("None", "8", "5")], "2025-26 together, % a day, error, at Kraken's own, 8, 5": [pct(A[b].net["2025":]) for b in ("None", "8", "5")], "word": "ALIVE" if mo > 2 * eo else "KILLED BY COST" if m > 2 * e else "EMPTY"}
     out[name] = x | (extra or {}); print(name, json.dumps(out[name]), flush=True)
 with contextlib.redirect_stdout(io.StringIO()): import fact_learn as L
 H, P, IX = L.H_, L.P, L.IX; m, big, _, _ = L.theirs(H); m, big = m.reindex(P.index), big.reindex(P.index); S = ((m >= 13) & big).to_numpy(); share = float((m[L.NEW:] >= 13).to_numpy()[m[L.NEW:].notna().to_numpy()].mean()); per = m.index.to_period("M")
