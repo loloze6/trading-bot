@@ -32,3 +32,31 @@ Same session and branch as directions 6 and 14. The engine runs from a private c
 - **"Dead coins with their loss" rests on LUNA alone.** Only LUNA (2022-05-12) and TOMO (2023-11-14, a swap: no fall) end while on list (a), none on (b). FTT falls when it is on no list.
 - **Young coins work less.** 64 of the 300 seats of (a) had under 475 days of history, too few for the strategies that look at a year of agitation. Shown beside each Sharpe: the part of (strategy, window, coin) that could not be run, by year, for (a) and fixed.
   A second line for both: each strategy's money spread only over the coins it could be run on. **The mark stays on the main line**, where those seats sit idle.
+
+## PARTIAL table: the 60 daily and 4-hour strategies, 75 to 80 % of the weight (2026-12-24, 04:45 Paris)
+**Partial answer: not worth a proposal. The moving list does worse than the fixed one, in each of the 3 years.** The 10 hourly strategies are still running and can change the figures. `tables/judge_partial.json`.
+
+| Book, 2022 to 2024 | Sharpe | 2022 | 2023 | 2024 | % a year at a 20 % worst fall | Before costs and funding, Sharpe | Earned a dollar traded, bps | Coins a day | Could not be run, %, by year |
+|---|---|---|---|---|---|---|---|---|---|
+| **(a) 25 most traded** | **1.22** | 0.85 | 1.41 | 1.75 | 30 | 1.76 | 35 | 24 | 11, 9, 15 |
+| **Fixed, our 25** | **1.78** | 1.00 | 2.34 | 2.45 | 61 | 2.39 | 47 | 20 to 24 | 23, 16, 7 |
+| Inside (a): ours only | 1.51 | 1.18 | 1.16 | 2.15 | 41 | 2.03 | 42 | 10 | |
+| Inside (a): the others only | 0.85 | 0.55 | 1.43 | 1.01 | 17 | 1.35 | 29 | 14 | |
+| (a), only the seats that could work | 1.17 | 0.84 | 1.38 | 1.61 | | | | | |
+| Fixed, only the seats that could work | 1.76 | 0.98 | 2.35 | 2.39 | | | | | |
+| (b) open on Kraken, from 2022-04 (upper figure) | 1.55 | 1.18 | 1.82 | 2.08 | 51 | 2.10 | 44 | 19 to 25 | |
+| Fixed, from 2022-04 | 1.83 | 1.07 | 2.34 | 2.45 | 66 | 2.45 | 49 | 20 to 24 | |
+
+| Difference of Sharpe | | Error (one standard deviation) | 5 to 95 of 100 draws |
+|---|---|---|---|
+| **(a) less fixed** (mark: +0.2) | **-0.56** | 0.22 | -0.97 to -0.24 |
+| The same, only the seats that could work | -0.59 | 0.23 | -1.01 to -0.26 |
+| (b) less fixed, from 2022-04 | -0.28 | 0.21 | -0.66 to 0.00 |
+
+- **Neither costs nor young coins explain it:** the gap is as wide before costs and funding (1.76 against 2.39), and on the seats that could work.
+- **LUNA explains little:** without it (a) gives 1.27 (a look taken after the result).
+- **What it does not prove: that our coins are better coins.** The strategies were confirmed on these coins, over years that include 2022 to 2024, and the coins were picked as alive in 2026. Both help fixed, by an amount this test cannot measure. It says there is no case for
+  changing the list; it does not say what the fixed list will earn. The strategies still earn on the coins they were not chosen on (0.85, positive in each year), at less than half the Sharpe of fixed.
+- **Checks:** fixed looks like the replay on Kraken's prices (correlation 0.90; the replay, all 70 strategies, 2.31). The two main lines made again by other code (`check_judge.py`) agree to the second decimal, year by year. The treatment of coins that stop is the
+  same as in direction 1's corrected judge (code read side by side). The judge stopped on an error at its first start, before any figure: FTT, on no list, added an empty column to the table of members; corrected, and the coin-windows asked for were right (none extra, none missing).
+- `days/`: the coin-days of each strategy, for the checker; `days/names.json` says which file is which strategy.

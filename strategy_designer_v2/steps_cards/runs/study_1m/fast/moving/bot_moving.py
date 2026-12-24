@@ -49,7 +49,8 @@ def member(which):
     if which == "fixed": M[OURS] = True
     else:
         for q, v in L[which].items(): z = pd.Timestamp(q) + pd.DateOffset(months=3) - pd.Timedelta("1D"); M.loc[q:z, v] = True
-    for c, z in json.loads(LAST.read_text()).items(): M.loc[pd.Timestamp(z) + pd.Timedelta("1D"):, c] = False
+    for c, z in json.loads(LAST.read_text()).items():
+        if c in M: M.loc[pd.Timestamp(z) + pd.Timedelta("1D"):, c] = False      # a dead coin on no list would add an empty column
     return M
 def jobs():
     os.environ["PRICE_SERIES"] = "spot"; sys.path.insert(0, str(HERE.parents[1])); import replay_days as rd, common_record as cr; jr = rd.jr; W = json.loads((B.RS / "04_backtest/windows/research_2016.json").read_text()); held = json.load(gzip.open(rd.STEPS / "orchestration/combine/portfolios/v28/honest.held.json.gz"))["distinct_bets"]; need = {}
