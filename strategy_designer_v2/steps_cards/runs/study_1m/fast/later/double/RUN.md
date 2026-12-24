@@ -128,3 +128,15 @@ Months since 2022 in which BTC rose over 5 %, 30 days before: +4.7 % (3.8) befor
 
 ## Next question
 **Since 2025 the alone doublings happen on coins the bot does not hold. Would the bot, unchanged, have caught them?** The engine ran on 25 most traded coins of each quarter for 2022-24 (`moving/`): there, list (a) held many such coins and still did less well than the fixed list (1.60 against 1.99). So more doublings met is not enough: what did those coins cost between doublings? The files of days exist: it can be read without a new run.
+
+# Third part: the bot on the first large days, and telling a season early (written before any of its figures, 12:10 Paris; asked by the study session)
+**C1. What does the bot do on and after a first large day?** The 44 days of `first_day.py` (25 since 2022, 19 before), unchanged. For the bot, all its coins and strategies: size held (net of shorts, share of the account) going into the day, 1, 5 and 10 days later; its net gain that day, over days 1 to 5, 6 to 10, 11 to 20, beside its usual gain over as many days in the same year; by year.
+Then the money it ADDED: a coin and bar's position after the day is cut in two: the part already held going into the day (the smaller of the two sizes, same side), and the rest, added on the day or since. Gain before costs of each part over days 1 to 5 and 1 to 10, bps a unit held a day and points of the account; the same cut on every ordinary day of the year, beside.
+**It is a fact to act on only if** the part added loses, since 2022, by 2 errors or more beside the ordinary days, in 3 years of 5 at least. Error over the cases.
+**C2. Telling a season early.** All 96 months (one cannot know beforehand that BTC will rise). At the close of day 3, 5, 7, 10, 15 of the month, four things known: BTC's gain since the start; the average coin's; the average coin's less BTC's; share of the coins already up 20 %. 20 cells, each part apart.
+- *Told apart?* Chance that a season ranks above another month (50 = no better than a coin toss), on all months and on the months when BTC rose over 5 %.
+- *What is left?* From that close to the month's end: average coin's gain, large days still to come (a quarter of the coins up 10 %), in the third of the months where the sign is highest, against the others; same count for the seasons themselves.
+- **It serves only if** the rest of the month pays more in the high third than in the others by 2 errors in both parts. Luck: months shuffled 1,000 times, best of the 20 cells.
+- The 11 against the 13 (13 against 6 in 2018-21), side by side: BTC and the average coin over the 30 days before, by day 5, day 10, and the month; day of the month of the first large day.
+**Expected (guesses):** C1: the bot is already long half of its usual size, adds that day, and the added part loses a little since 2022, gains in 2018-21. C2: seasons are told apart by day 7 to 10 (70 to 80 of 100), mostly because their gain has been made; what is left is nothing sure.
+**Why this can't leak:** each sign ends at the close where the counting starts; the bot's positions are those of its replay; "season" is a word for months that are over.
