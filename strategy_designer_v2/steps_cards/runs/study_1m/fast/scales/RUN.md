@@ -12,7 +12,7 @@ Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes,
 | The same patterns with their HOURS kept, decided every hour | as good as on their usual clock, a little better at best: not a new bet |
 | A large 4-hour rise, followed 16 hours | real as a bet on the whole market's rise, which the bot already makes; nothing left against the other coins on new coins |
 | Choosing the bot's trades by the size forecast | no gain on the whole bot (section 9) |
-| Our 25 coins | flatter these results: on coins never chosen the same rules earn a quarter to three quarters as much |
+| Our 25 coins | flatter single patterns taken alone (section 6): on coins never chosen they earn a quarter to three quarters as much. They do NOT flatter the bot as a whole (section 11) |
 
 **Variants tried: 200** = 72 cells read before choosing rules + 70 (`patterns.py`) + 24 (`together.py`) + 16 (the checks of OWN16) + 16 (`clocks.py`) + 2 (`wait.py`); **226** for the 4-hour rise, with crowd's 26. Bar: t 3.6.
 All figures below are on the judge corrected on 2026-12-24 for sections 3, 7 and 8; sections 4 to 6 were rerun on it: no verdict moved (OWN16 on the 25 of the time 3.96 for 4.02, its blend 2.94 for 3.00, the 50 others 0.13 for 0.24).
@@ -124,6 +124,21 @@ The replay to 2021, trade by trade (29,054 trades, 77 strategies; the days rebui
 
 The three others average 0.27 of midnight's Sharpe; under half was the line written before. Each Sharpe has an error of about 0.4, so one clock alone would not settle it. Its years from 2022 were not read here.
 
+## 11. The bot's replay on the coins of the time: not flattered by our coins (`bot_at_the_time.py`, every line in `bot_at_the_time.md`)
+The same strategies, weights and windows, by the bot's own engine, 2018-09-02 to 2021-12-31, on each day's 25 most traded coins, dead ones in. Expected before: half to three quarters of the replay's Sharpe. **Wrong: all of it.**
+| Book | Sharpe | By year, 2018 to 2021 | Earned per dollar traded, bps (cost 9.5) | A day at a 20 % fall |
+|---|---|---|---|---|
+| The replay as it is (our 25, Kraken) | 2.95 | 2.84, 2.68, 3.36, 3.04 | | 0.29 % |
+| All coins of the time | 3.03 | 2.60, 2.84, 3.23, 3.80 | | 0.21 % |
+| Ours among them | 2.85 | 2.55, 2.84, 3.10, 3.04 | 52.4 | 0.20 % |
+| The others, never chosen | 2.99 | 2.55, 2.50, 3.09, 4.32 | 54.9 | 0.22 % |
+
+- **The list of the time does as well, not better:** 3.03 less 2.95, 5 to 95 of 100: -0.28 to +0.46. Ours less others per dollar: -11 to +7 bps.
+- **By bar:** daily 92 ours, 85 others; hourly 27 and 38 (others better, beyond luck); **4 h 64 and 47: the one bar "in part" flattered, beyond luck**. By brief: of 22 lines none is under half; 5 "in part": 133, 136 (beyond luck), 074, 076, 034 (uncertain). 22 lines read at once: one or two would stand out by luck alone.
+- **The worst fall is deeper on Binance's list:** at equal risk 1.4 times the replay's, so less a day at a 20 % fall. Ours among them fall as much, so it is not the other coins; prices, fewer coins or equal shares, not separated.
+- **What it does NOT say.** The strategies were confirmed on our coins on ALL years, these included. The other coins lived the same days (their book follows the replay at 0.82), so they are free of the choice of the COINS, not of the choice of the STRATEGIES. The rules above the script said "almost" free of the second: too strong. Section 10 (midnight) is such a doubt, untouched by this. Nothing here is about 2022 on.
+- **Checks:** the three Sharpes found again by separate code from the same coin-days (3.03, 2.85, 2.99). Coins that stop inside a window counted to their last day (added before the reading). Run: 6,574 coin-windows of 8,597 asked (ours 81 of 100, others 74): the rest is too young for the warm-up. One strategy of 77 could run nowhere (its warm-up; 2 % of the weight of one window).
+
 ## Distance to 2 % a day (alone, at a 20 % worst fall, sizes chosen knowing these days)
 | | A day | Of the way | Money borrowed |
 |---|---|---|---|
@@ -150,6 +165,3 @@ A defect of `fast.py` (the way out missing in a trade's net) was found here and 
 
 ## Not looked at
 The own part with something beside the price (volume, funding, attention); groups of coins that move together (one leads, the others follow); the size forecast to set the size of the bot's own trades; the short side alone; anything after 2021.
-
-## Running
-The bot's own strategies on the 25 coins most traded at the time (`bot_at_the_time.py`): how much our 25 coins flatter the replay to 2021. Rules and judging committed before any result.

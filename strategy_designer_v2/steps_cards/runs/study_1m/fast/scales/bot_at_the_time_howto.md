@@ -1,6 +1,6 @@
 # Running the bot's strategies on other coins: how to use `bot_at_the_time.py`
 
-The bot's own engine, not one line changed, reads other coins' prices from a private copy of the code outside git. State on 2026-12-24, 02:20 Paris: `run` has done 67 of 77 strategies without a failure; `judge` was only tried on partial files for crashes, its figures not read, so **not proven yet**.
+The bot's own engine, not one line changed, reads other coins' prices from a private copy of the code outside git. Finished 2026-12-24, 03:35 Paris: 76 of 77 strategies (one could run nowhere, its warm-up is too long); the judge's Sharpes found again by separate code. Result: RUN.md, section 11.
 
 **1. The private copy** (374 MB; from the repository's root; `local_data` left out on purpose: the engine reads its prices there)
 ```

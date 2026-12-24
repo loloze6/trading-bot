@@ -117,7 +117,7 @@ def judge():
     out["R the replay as it is"] = show(bot); print("R", out["R the replay as it is"]); out["lines"] = {}
     def line(q):
         e = lambda a: (1e4 * a[0] / a[1], 1e4 * a[2] / a[3]); S = pd.DataFrame({"a": x.g.where(q & ours, 0), "b": x.t.where(q & ours, 0), "c": x.g.where(q & ~ours, 0), "d": x.t.where(q & ~ours, 0), "day": x.day}).groupby(pd.Grouper(key="day", freq="30D")).sum().to_numpy(); o, h = e(S.sum(0)); B = [np.subtract(*e(S[rng.integers(0, len(S), len(S))].sum(0))) for _ in range(1000)]; lo, hi = np.nanpercentile(B, [5, 95])
-        word = "earns nothing on ours" if o <= 0 else "flattered" if h < .5 * o else "not flattered" if h >= .75 * o else "in part"; return {"strategy-windows": int(x[q].groupby(["k", "step"]).ngroups), "ours, bps a dollar traded": round(o, 1), "the others": round(h, 1), "ours minus others, 5 to 95 of 100": [round(lo, 1), round(hi, 1)], "reading": word + (", uncertain" if lo < 0 < hi else "")}
+        word = "earns nothing on ours" if o <= 0 else "flattered" if h < .5 * o else "not flattered" if h >= .75 * o else "in part"; return {"strategy-windows": int(x[q].groupby(["k", "step"]).ngroups), "ours, bps a dollar traded": round(o, 1), "the others": round(h, 1), "ours minus others, 5 to 95 of 100": [round(float(lo), 1), round(float(hi), 1)], "reading": word + (", uncertain" if lo < 0 < hi else "")}
     out["lines"]["the bot"] = line(np.ones(len(x), bool))
     for b in ("1d", "4h", "1h"): out["lines"][f"bar {b}"] = line((x.bar == b).to_numpy())
     n = x.groupby("family").apply(lambda y: y.groupby(["k", "step"]).ngroups); big = n[n >= 3].sort_values(ascending=False).index
