@@ -4,7 +4,7 @@ For each: the average price paid beyond THAT place's middle price for 25, 250, 2
 Fees are not in it (cost.py). Contract sizes come from each place's own list, read at the start; a price per 1,000 coins (kPEPE, 1000PEPE) changes nothing in bps, the size in dollars is right by the contract's own size.
 CHECK written before: each place's middle price is kept against Kraken's (bps): over 1 % apart for a coin = another coin or a wrong size of price: left out and said.
 Binance (451, "restricted location") and Bybit (403) refuse this machine: left there, not asked again."""
-import json, sys, time, urllib.request
+import json, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; SIZES = [25, 250, 2500, 25000]; COINS = "AAVE ADA ALGO ATOM AVAX BCH BTC CRV DOGE DOT ETH FIL GRT INJ LDO LINK LTC NEAR SHIB SOL TRX UNI XLM XRP ONDO PEPE SUI TAO XMR ZEC".split()      # the live bot's 24 (portfolios/v8_24coins), then the 6 other research coins
@@ -47,7 +47,11 @@ def walk(L, usd, mid, unit):
 def one(a):
     p, c, (n, unit) = a; t = time.time()
     try:
-        b, k = book(p, n); b, k = sorted(b, reverse=True), sorted(k); mid = (b[0][0] + k[0][0]) / 2; return {"place": p, "coin": c, "mid": mid, "half": round((k[0][0] / mid - 1) * 1e4, 3), "buy": [walk(k, z, mid, unit) for z in SIZES], "sell": [walk(b, z, mid, unit) for z in SIZES], "ms": int(1000 * (time.time() - t))}
+        try: b, k = book(p, n)
+        except urllib.error.HTTPError as e:
+            if e.code != 429: raise
+            time.sleep(3); b, k = book(p, n)      # asked too often: once more, three seconds later
+        b, k = sorted(b, reverse=True), sorted(k); mid = (b[0][0] + k[0][0]) / 2; return {"place": p, "coin": c, "mid": mid, "half": round((k[0][0] / mid - 1) * 1e4, 3), "buy": [walk(k, z, mid, unit) for z in SIZES], "sell": [walk(b, z, mid, unit) for z in SIZES], "ms": int(1000 * (time.time() - t))}
     except Exception as e: return {"place": p, "coin": c, "error": f"{type(e).__name__} {str(e)[:60]}"}
 def picture(M, f=HERE / "books.jsonl"):
     t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()); R = []
