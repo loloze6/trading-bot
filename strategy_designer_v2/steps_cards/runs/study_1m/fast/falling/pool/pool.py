@@ -29,7 +29,7 @@ def plain():
 def bymonth(d, M): z = 100 * d.resample("MS").sum(); k = M.kind.reindex(z.index); return {n: [round(float(z[k == n].mean()), 2), round(float(z[k == n].std() / max((k == n).sum(), 1) ** .5), 2)] for n in K} | {"all": [round(float(z.mean()), 2), round(float(z.std() / len(z) ** .5), 2)]}
 def left(d, m): x = m.reindex(d.index).to_numpy(); X = np.column_stack([np.ones(len(x)), x]); b = np.linalg.lstsq(X, d, rcond=None)[0]; e = d - X @ b; return [round(3041.7 * float(b[0]), 2), round(float(b[0] / (e.var(ddof=2) * np.linalg.inv(X.T @ X)[0, 0]) ** .5), 1), round(float(b[1]), 2)]
 if __name__ == "__main__":
-    G, C, O, kind, M = load(); net = G - C; m, PL = plain(); R = {"months": {str(y): M[str(y)].kind.value_counts().to_dict() for y in range(2018, 2026)}, "count": {}}; B = {}; rng = np.random.default_rng(0); fam = pd.Series([k.split("_")[0].split(".")[0] for k in net], net.columns); code = pd.factorize(fam)[0]
+    G, C, O, kind, M = load(); net = G - C; m, PL = plain(); R = {"months": {str(y): M.loc[str(y)].kind.value_counts().to_dict() for y in range(2018, 2026)}, "count": {}}; B = {}; rng = np.random.default_rng(0); fam = pd.Series([k.split("_")[0].split(".")[0] for k in net], net.columns); code = pd.factorize(fam)[0]
     for Y in YS:
         S, q = kept(net, O, kind, Y); s = {"long": lambda i: i[i.str.endswith("|long")], "short": lambda i: i[i.str.endswith("|short")], "both": lambda i: i}; R["count"][Y] = {f"{r} {n}": len(g(S[r])) for r in S for n, g in s.items()}
         for r in S:
@@ -44,4 +44,4 @@ if __name__ == "__main__":
         if n not in B: continue
         d = B[n]; b, l = bymonth(d, M), left(d, m); yr = {Y: bymonth(d[str(Y)], M)["falling"][0] for Y in YS if str(Y) in d.index.strftime("%Y")}; real = b["falling"][0] >= 2 * b["falling"][1] and b["all"][0] > 0 and l[1] >= 2; R[n] = {**b, "left, t, link": l, "falling by year": yr, "sharpe": round(c.sh(d), 2), "really": bool(real)}
         md.append(f"| {n} | " + " | ".join(f"{b[k][0]} +/- {b[k][1]}" for k in (*K, "all")) + f" | {l[0]}, {l[1]} | {l[2]} | " + ", ".join(str(v) for v in yr.values()) + f" | {'yes' if real else 'no'} |")
-    R["months judged"] = {n: int((M['2020':'2025'].kind == n).sum()) for n in K}; pd.DataFrame(B).to_csv(T / "books_daily.csv.gz", float_format="%.5g"); (T / "pool.md").write_text("\n".join(md) + "\n"); (T / "pool.json").write_text(json.dumps(R, indent=1, default=str) + "\n"); print(R["months judged"], R["months"]); [print(y, v) for y, v in R["count"].items()]; print("\n".join(md))
+    R["months judged"] = {n: int((M.loc["2020":"2025"].kind == n).sum()) for n in K}; pd.DataFrame(B).to_csv(T / "books_daily.csv.gz", float_format="%.5g"); (T / "pool.md").write_text("\n".join(md) + "\n"); (T / "pool.json").write_text(json.dumps(R, indent=1, default=str) + "\n"); print(R["months judged"], R["months"]); [print(y, v) for y, v in R["count"].items()]; print("\n".join(md))
