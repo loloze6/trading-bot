@@ -178,6 +178,23 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | G10 | A finding seen on the half of the cases that went well is not a finding | new highs that HELD: -150 bps in the hard years; all new highs: -1 | measured | ask what the other half did before writing it | `failed_rise/` |
 | G11 | A coin that rose looks well chosen afterwards | ours against alike coins +21 euros of 36; random sets of coins still living only 3 | measured | compare any choice of coins with coins that looked the same THEN | `later/choice/` |
 
+## H. Other markets: 12 published ideas, read as published (dig 11, `second_book/`; not rebuilt by the checker)
+Before costs, years to 2021. After 9 bps a side two passed to 2021 (trend 0.52, winter 0.49); the trend, read once on 2022-26: 0.18 (0.47), beside the bot 1.77 to 1.60. No second book.
+| # | Fact | Size and error (before costs) | Years, markets | Left after publication | Why | Where it stops | What it can serve |
+|---|---|---|---|---|---|---|---|
+| H1 | **The night pays, the day does not need to** (4) | Sharpe 0.95, t 5.1; 2.2 bps a dollar traded | 1993-2021, SPY QQQ; every stretch above 0 | all: 0.91 then 0.99 | guess: paid for news one cannot trade | 9 bps a side: -2.98 | when to hold an index held anyway: enter before the close, not after the open |
+| H2 | **Stocks rise before the Fed speaks** (11) | 0.65, t 3.4; 13 bps a dollar | 1994-2021, SPY, 8 days a year; every stretch above 0 | two thirds: 0.73 then 0.47 | guess: the wait is paid | after costs 0.21 | a day to know, too rare to live on |
+| H3 | **Stocks rise at the turn of the month** (3) | 0.58, t 3.1; 22 bps | 1993-2021, 10 stock funds | published in 1988: all these years are after | guess: pay and pension money | -0.18 in 2013-17; after costs 0.34, t 1.8 | the timing of a purchase |
+| H4 | **Holding less when stocks swing** (6) | 0.57, t 3.1 | 1993-2021, 10 | **none: 0.71 then -0.13** (4 years) | guess | 2008-12, and from 2018 | nothing now |
+| H5 | **A short fall in a rising index comes back** (1) | 0.57, t 3.0; 40 bps | 1993-2021, SPY QQQ | half: 0.73 then 0.41 (27 bps) | guess: hurried sellers | 0.01 in 2008-12; after costs 0.44, t 2.35 | nearest cousin of the bot's fall bets (link 0.01) |
+| H6 | **A weak close is followed by a rise, a strong one by a fall** (2) | 0.56, t 3.0; 3.6 bps, filled at the next open | 1993-2021, 10; every stretch above 0 | three quarters: 0.59 then 0.45 | guess: last sellers go too far | dead by cost: -0.83 | an hour for an order already decided |
+| H7 | **What rose over 12 months goes on** (5) | 0.55, t 2.9; 184 bps | 1994-2021, up to 26 markets | to 2021 all: 0.57 then 0.55; 2022-26: 0.24 | guess: slow investors | 2008-12 and 2022-24 | real perhaps, too small alone |
+| H8 | **Stocks earn more in winter** (8) | 0.50, t 2.7; t 1.5 once holding is out | 1993-2021, 10; every stretch above 0 | all: 0.55 then 0.49 | guess; mostly the rise of stocks | not told apart from holding | nothing by itself |
+| H9 | Last year's winners against losers (10) | 0.22, t 1.0 | 2001-2021, 21 | none: 0.41 then -0.19 | - | not seen here | - |
+| H10 | Gold in autumn (7) | 0.03, t 0.1 | 2004-2021, GLD | **turned: 0.56 then -1.07 (t -3.0)** | looks like luck found by looking | since 2013 | a warning (D8's kind) |
+| H11 | Carry on 3 currencies (12) | -0.28, t -1.1 | 2006-2021 | none | 3 currencies are too few | not seen here | - |
+| H12 | The same month of past years (9) | -0.41, t -1.7 | 2005-2021, 21 | none: -0.44 then -0.39 | - | not seen here, short history (5 years asked) | - |
+
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12, B19, B26, B29, A38 (withdrawn), C15, C16, F16 (`checker/CHECKS.md` parts 12 to 19), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
-**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); ideas written for other markets (dig 11, `second_book`); why the market comes back after a shared fall (dig 12, `forced`).
+**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); why the market comes back after a shared fall (dig 12, `forced`).
