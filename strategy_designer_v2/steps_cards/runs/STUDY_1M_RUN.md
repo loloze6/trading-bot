@@ -284,7 +284,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
     So 9.5 is right today for the bot's small orders, was too low in 2022-23, and is too low for orders ten times larger. The mark price takes about 2 points more (finding 40). Not checked: the fee of 2022-23 (taken as 5); 2025 and 2026 rest on 4 days each. **At the moments the bot really trades the cost is the same** (5,300 of its own orders beside random days: ratio 0.97 to 1.02; +10 % was the mark), and the side it trades is not thinner. The outlook (finding 37) was drawn with 9.5 everywhere: its first column is a little high.
 
-43. **From 2022 the bot carries over to large and settled coins we did not pick, less to small new ones; a moving list is not worth a proposal** (direction 21, `fast/moving/RUN.md`; the replay's 70 strategies of 2022-24, same weights, costs in; the checker remade five strategies and the account of the partial table: HOLDS, `fast/checker/CHECKS.md` part 10; the hourly ones and the settled list not yet).
+43. **From 2022, no difference is seen between our coins and others on large and settled ones; the others do less well among small new ones; a moving list is not worth a proposal** (direction 21, `fast/moving/RUN.md`; the replay's 70 strategies of 2022-24, same weights, costs in; the checker remade seven strategies, two of them hourly, the lists and the account of every line: HOLDS, `fast/checker/CHECKS.md` part 10).
 | 2022-24 | Sharpe | 2022 | 2023 | 2024 |
 |---|---|---|---|---|
 | our fixed 25 | 1.99 | 1.45 | 1.99 | 2.68 |
@@ -293,7 +293,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 | of these, the ones we did not pick | 1.18 | 1.23 | 1.18 | 1.22 |
 
     - Moving less fixed: -0.39 (-0.87 to 0.04; +0.2 was the mark). Not proposed.
-    - On settled coins the ones we did not pick do as well as ours (1.72 and 1.66), and on the 12 most traded (25.9 bps a dollar each). The gap sits in places 13 to 25 and in young coins, where ours were picked in 2026 knowing they would last. Most errors hold 0.
+    - On settled coins no difference is seen (others 1.72, ours 1.66, error 0.45; without SOL alone the others are at 1.36; 1.82 and 1.99 cannot be told apart either), and on the 12 most traded (25.9 bps a dollar each). The gap sits in places 13 to 25 and in young coins, where ours were picked in 2026 knowing they would last. Most errors hold 0.
     - **Free of the choice of the coins, the bot's Sharpe of 2022-24 reads 1.6 to 1.8 instead of 2.0**, above 0 each year. Not free of the choice of the strategies, confirmed on these years.
 
 ## What these findings cover, and what they do not
