@@ -8,6 +8,7 @@
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
 | 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
+| 10 | direction 21, the moving list | prepared: lists agree but for a dead coin (FTT) in 2023-Q1; the result is not out | `moving_lists.py`, `moving_dead.py`, `moving_young.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -154,3 +155,14 @@ Against the mark, most of the difference is not this fault: it is the mark's own
 
 Both are under 1 held bar in 20. The first's gain moves by more than a tenth of itself, but on 0.2 points: it earns next to nothing here (Sharpe 0.05).
 **Not measured:** the other daily readers: 19 of the replay's 21, and v28's (8 of its 10 readers are daily). The study session judged the samples enough.
+
+## 10. Direction 21, `moving` (2022 to 2024): prepared before its result
+**The lists** (`moving_lists.py`, made from Binance's archive before opening the author's): 81 coins in all, as theirs. List (a): the same 25 coins in 10 quarters of 12; list (b): in 10 of 11.
+| Difference | Theirs | Mine | Why |
+|---|---|---|---|
+| (a) 2023-Q1 | FTT | CRV | FTT last traded on 2022-11-14; the archive goes on with empty bars. A dead coin takes a seat: 24 coins work that quarter |
+| (a) and (b) 2024-Q3 | LTC; ARB | ENA | ENA was listed 90 days before to the day; a rounding of the rule, no fault |
+
+**Who dies while on the list:** LUNA (2022-05-12) and TOMO (2023-11-14) only, both in (a), none in (b). FTT is on no list on the day it falls; the other coins that end were not on the list then either.
+**What the account should lose** (`moving_dead.py`; the five daily strategies rebuilt, held in those windows): on LUNA two of five were in, bought at the closes of 2022-05-08 and 05-09 and added to, and lose 62 and 58 % of their share; together -0.11 % of the account at size 1 (13 % of the weights followed). On TOMO one of five was in, short: -2.7 % on its last day.
+`moving_young.py`: 64 of the 300 seats of (a) had under 475 days of history (11 of 25 in 2024-Q4): too few for a strategy that looks at the year's agitation.
