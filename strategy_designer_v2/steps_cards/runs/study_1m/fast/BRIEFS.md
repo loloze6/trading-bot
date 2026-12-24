@@ -215,6 +215,25 @@ Question: **do people pay more for protection against swings than the swings tur
 - **The trap:** small regular gains hide a rare ruin. Show the worst day, week and month, and what 2020-03, 2021-05, 2022-06 and 2022-11 did or would have done (2020-03: the index does not exist, use the swing that came). Money held as guarantee counts: gain on the whole money tied up.
 - For the operator, in plain words: what it is, what it could add beside the bot at equal worst fall, what it would need (another exchange, who may use it, smallest order), what could go wrong.
 
+## Direction 22: `elsewhere`, the bot's own strategies on markets that are not coins
+Question: **do the bot's daily strategies, unchanged, earn on gold, oil, gas, stock indices, currencies?** Two answers in one. If yes, they rest on how people trade, not on coins rising, and the bot could hold bets that do not all live on the same rise (finding 33). If no, they are a bet on coins and must be sized as such. Nobody has ever run them there: EVERY year is unseen for these markets.
+- Known: the plain trend rule on 8 of these markets: 0.46 to 2021, -0.05 from 2022 (finding 21). Kraken Futures has listed them since 2025-04 to 2026-08, thin.
+- Markets, fixed before: gold, silver, copper, WTI, Brent, gas, S&P 500, Nasdaq 100 (`../other_markets.py`), the euro, the pound, the Swiss franc; and about 15 other indices and raw materials with free daily open, high, low, close and volume, as a larger sample of the same question. Single stocks are left out: today's list holds the ones that rose.
+- Strategies: the daily ones the replay holds, code and settings untouched, the replay's weights; left out for a reason written before any result: those that need a Saturday or Sunday, coin funding, or a feed only coins have. Days: 2005 to 2024. A size "in the market's own swing" is kept as the strategy defines it. If a setting is an absolute move that suits coins (a fall of 10 % in a day), it will hardly ever trade: count it, do not change it; ONE variant, written before, rescales prices so that each market's usual daily swing equals the coins'.
+- Cost 9 bps a side and 5 % a year of extra funding on longs shown beside. Wanted: Sharpe of the book by 5-year stretch, share of strategies above 0, its link with the bot, its months when coins fall.
+- The mark, before looking: true elsewhere if the book's Sharpe is at least 0.4 over 2005 to 2024 and above 0 in 3 stretches of 4. For the bot: beside it +0.1 of Sharpe over 2022-24. Then only, after the checker and my yes, once 2025-26.
+
+## Direction 23: `venues`, where the same trade is cheaper
+Question: **what would the bot's own orders cost on other exchanges, all in?** The bot gives 76 % a year at 4 bps a side, 55 at 9.5, 40 at 12.
+- Public data only, no account, no key: published fees for the smallest customer (waiting, at market), and live books of the same 24 coins, one picture every 10 minutes for some hours, on 5 or 6 places that offer perpetuals: cost at market for 25, 250, 2,500 and 25,000 USD, fee in, coins weighted as the bot trades, beside Kraken at the same minute; funding paid over the last 90 days beside Kraken's (a cost, no strategy).
+- For each: who may open an account from the European Union according to its own pages, with the date and address of the page. "Not known" is a good answer. No advice to go round a rule. Risk in plain words (who holds the money).
+- A place that refuses this machine is left there and said so.
+
+## Direction 24: `dear`, leaving out the trades that cost more than they can bring
+Question: **the cost goes from 5 bps (BTC) to 26 (GRT): would the bot earn more by asking a dear coin to bring more?** `../cost_by_year.py` holds the cost by coin and year.
+- Two variants, written before: (a) a coin whose cost over the quarter BEFORE is over 1.5 times the middle coin's is left out for the quarter, its money shared among the others; (b) every coin's share divided by its cost of the quarter before, relative to the middle one, kept between half and twice. No threshold searched.
+- Choose on 2022-24; the bot's 2025-26 are known, so they are shown and decide nothing. Mark: Sharpe +0.1 at the true costs in 2022-24, not less in more than one year. Beside: the same rules with the coins drawn at random (is it the cost, or just other coins?). It is a rule on coins, not a portfolio: proposed, applied by nobody.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
