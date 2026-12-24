@@ -32,7 +32,7 @@ The shorts pass because they are short, not by luck and not by skill. The longs 
 3. The two least bad leads, neither passing: the few shorts chosen on ALL past days (rising months cost them only 1.1 points; left 1.0 point a month, t 1.7), and the few longs that buy falls. Nine books were read: the best of nine at t 1.7 among these is what luck gives.
 
 ## How it was checked
-Long + short less costs gives each idea's own days back (741 of 748 at a link over 0.99). That check found 16 records with an account at 0 or under: cleaned here and in `choose` (same conclusions there). The months: 20 of the 36 of 2022-24 end under their start, the count given in the brief.
+Long + short less costs gives each idea's own days back: 730 of 748 at a link over 0.99. The check led to 16 records with an account at 0 or under, which differ because they are cleaned here (and now in `choose`: same conclusions); 2 others stay under 0.99, not looked into. The months: 20 of the 36 of 2022-24 end under their start, the count given in the brief.
 
 ## Not looked at
 Ideas that would sell only after the month has begun to fall (none was written so); coin against coin inside falling months; 2026 (too few records).
