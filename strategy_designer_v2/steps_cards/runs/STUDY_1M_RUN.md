@@ -368,6 +368,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 69. **The learning model taught on what is left after 5 minutes: mark missed** (dig 16, `fast/learning/lasting/RUN.md`; 3 variants, 1 passes to 2021, not blind from 2022; not checked): beside the bot 1.74 to 1.67 (+0.2 asked). It reads mostly the market and the clock: one bet on all coins, paid at the small coins' cost. That bet held on the 5 coins cheapest for their moves (1 variant): Sharpe 0.18, beside the bot 1.74 to 1.50: no; cheap coins move less by as much as they save.
 
+70. **v28 against v8 on coins that looked the same as the bot's at the time: PARTIAL, not checked** (`fast/later/two/RUN.md`; 28 strategies of 42; the full reading decides, about 05:00 Paris on 25 December). v28 less v8, net, equal swing, 1,000 euros on one coin for a year: +43 (error 30) on alike coins, +10 (32) without 2022; +14 (36) on the bot's own 24. The line that would change the choice (at or under 0) is not met; v28 is not shown better there either.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
