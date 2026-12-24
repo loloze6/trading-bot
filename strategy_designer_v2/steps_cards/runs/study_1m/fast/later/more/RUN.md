@@ -76,3 +76,4 @@ What to expect, from the figures above: 38 doublings alone or not on the 60 in 2
 - **Stop after the daily strategies if** (A) fails in both years and the difference of (B) is -0.1 or less. Otherwise the 4-hour and hourly ones are run too (2.4 hours more).
 **Expected (guesses):** nearly all doublings of the added coins caught; an added coin at 0 to 15 euros a year, ours at 0 to 20 with ZEC making much of it; together: a difference between -0.2 and +0.2, so probably no clear answer.
 **Why this can't leak:** lists from the quarter before; strategies and weights decided on the windows before; no price after 2026-08-31 in the folder (asserted).
+- **Prices, two repairs before the run:** Binance's spot files count in microseconds since 2025 (converted); a ticker silent for more than 7 days and back is another coin and starts again there, its first 90 days left out: LIT (326 days, 0.59 then 3.74), PUMP (27 days, 0.047 then 0.0052), AERGO (20 days).
