@@ -71,7 +71,7 @@ def one(a):
                     if v == v and 1e4 * w * np.log(v / pay) >= X: j = at(tk, u + 2000 + h * 1000); get = B[j, 1] if w > 0 else B[j, 3]; F.append((X, h, 1e4 * w * np.log(get / pay) - 10)); free = u + 2000 + h * 1000; break
     o["follow"] = F
     # quote
-    G = np.arange(s0, z, 100.); w = fair(G - 1000); tick = TICK[c]; want = {1: np.floor(w * (1 - 6e-4) / tick + 1e-9) * tick, -1: np.ceil(w * (1 + 6e-4) / tick - 1e-9) * tick}; gi = at(tk, G); bid, ask = B[gi, 1], B[gi, 3]
+    G = np.arange(s0, z, 100.); w = fair(G - 1000); tick = TICK[c]; gi = at(tk, G); bid, ask = B[gi, 1], B[gi, 3]
     came = {}; A = []     # arrivals: time, order in the same instant, what, side of the resting order met, price, id
     for e in x["events"]:
         t, k, u, s, ty, p, q = e[:7]
@@ -79,8 +79,8 @@ def one(a):
         if ty in ("Post", "Limit") and (k == "OrderPlaced" or (k == "OrderUpdated" and e[7] == e[7] and p != e[7])): A.append((t, 0, "place", s, p, u))
         if (k == "OrderRejected" and e[11] == "ioc_would_enter_book") or (ty == "Limit" and k in ("OrderPlaced", "OrderUpdated") and q > 1e-9 and (k == "OrderPlaced" or p != e[7])): A.append((t, 2, "reach", -s, p, u))
     A += [(t, 1, "trade", -d, p, m) for t, p, _, d, m, _ in T if t >= s0]; A.sort(key=lambda r: r[:2]); fz = np.arange(s0, z + 1, 1000.); ff = fair(fz)
-    for way in ("proven", "front"):
-        P = {1: None, -1: None}; since = {1: 0, -1: 0}; came = {}; inv = 0; R = []; j = 0
+    for way, wide in (("proven", 6), ("front", 6), ("proven", 3), ("front", 3), ("proven", 12), ("front", 12)):     # 3 and 12 bps added after the first reading: ETH has too few rounds at 6
+        want = {1: np.floor(w * (1 - wide / 1e4) / tick + 1e-9) * tick, -1: np.ceil(w * (1 + wide / 1e4) / tick - 1e-9) * tick}; P = {1: None, -1: None}; since = {1: 0, -1: 0}; came = {}; inv = 0; R = []; j = 0
         for i, gt in enumerate(G):
             while j < len(A) and A[j][0] <= gt:
                 t, _, k, s, p, u = A[j]; j += 1
@@ -97,7 +97,7 @@ def one(a):
                 v = want[s][i]; y = v == v and inv != s and not (s > 0 and v >= ask[i] - 1e-12) and not (s < 0 and v <= bid[i] + 1e-12)
                 if P[s] is not None and y and abs(v / P[s] - 1) <= 1.5e-4: continue
                 P[s] = v if y else None; since[s] = gt
-        o[way] = [(gr, fee, *[1e4 * s * np.log(ff[min(int((t + 1000 * h - s0) // 1000), len(ff) - 1)] / p) for h in (1, 10, 60)]) for t, s, gr, fee, p in R]
+        o[way if wide == 6 else f"{way} {wide}"] = [(gr, fee, *[1e4 * s * np.log(ff[min(int((t + 1000 * h - s0) // 1000), len(ff) - 1)] / p) for h in (1, 10, 60)]) for t, s, gr, fee, p in R]
     return o
 W = {"agitated": .2, "calm": .8}
 def mean(V):
@@ -111,5 +111,5 @@ if __name__ == "__main__":
         with Pool(4) as p: R = p.map(one, [(c, f_) for f_ in sorted(D.glob(f"{c}_*.pkl"))], chunksize=1)
         ok = [r for r in R if r["trades"] < 20 or r["good"] >= .95 * r["trades"]]; q = {"windows, kept": [len(R), len(ok)], "trades at the best price standing, of 100": round(100 * sum(r["good"] for r in R) / sum(r["trades"] for r in R), 1), "half spread, middle": round(float(np.median([r["half spread"] for r in ok])), 1), "clock shift, s: middle, smallest, largest": [float(v) for v in np.quantile([r["lag"] for r in ok], (.5, 0, 1))], "events left crossed, of 100": round(100 * float(np.mean([r["crossed"] for r in R])), 2)}
         q["follow: net bps, error, a day, cases"] = {f"{X} bps beyond, out after {h} s": mean([(r["kind"], r["hours"], [v for a, b, v in r["follow"] if (a, b) == (X, h)]) for r in ok]) for X in (0, 5, 10, 15, 20, 30) for h in (10, 60, 300)}
-        for way in ("proven", "front"): g = lambda fn: mean([(r["kind"], r["hours"], [fn(v) for v in r[way]]) for r in ok]); q[f"quote, {way}: bps a round, error, a day, cases"] = {"net": g(lambda v: v[0] - v[1]), "no fee": g(lambda v: v[0]), "against the fair price after 1, 10, 60 s": [g(lambda v, i=i: v[i]) for i in (2, 3, 4)], "way out by waiting, of 100": round(100 * float(np.mean([v[1] == 4 for r in ok for v in r[way]]))), "net by year": {y: mean([(r["kind"], r["hours"], [v[0] - v[1] for v in r[way]]) for r in ok if r["day"][:4] == y]) for y in ("2024", "2025", "2026")}}
+        for way in ("proven", "front", "proven 3", "front 3", "proven 12", "front 12"): g = lambda fn: mean([(r["kind"], r["hours"], [fn(v) for v in r[way]]) for r in ok]); q[f"quote, {way}: bps a round, error, a day, cases"] = {"net": g(lambda v: v[0] - v[1]), "no fee": g(lambda v: v[0]), "against the fair price after 1, 10, 60 s": [g(lambda v, i=i: v[i]) for i in (2, 3, 4)], "way out by waiting, of 100": round(100 * float(np.nan_to_num(np.mean([v[1] == 4 for r in ok for v in r[way]] or [0])))), "net by year": {y: mean([(r["kind"], r["hours"], [v[0] - v[1] for v in r[way]]) for r in ok if r["day"][:4] == y]) for y in ("2024", "2025", "2026")}}
         O[c] = q; print(c, json.dumps(q, indent=1)); f.write_text(json.dumps(O, indent=1) + "\n")
