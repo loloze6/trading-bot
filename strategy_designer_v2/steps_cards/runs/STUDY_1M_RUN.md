@@ -298,6 +298,18 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 44. **Three ways of measuring today's cost agree: 8.4 to 9.6 bps a side for the bot's small orders** (order history 2024-26, finding 42; live pictures of the first minute, 7 full hours of a quiet night, `fast/exits/first_minute/`: 8.8 over 25 coins, BTC 5.2 to ATOM 18.6 and GRT 18.8, no dearer than at minute 30, 10.6 in agitated hours; live record, `fast/limits/live/`: 8.4 for 25 USD). **Patient orders** (left at the best price up to 60 minutes, then at market, unfilled ones in; 2,284 paper orders in 4 hours, NO conclusion under 24): 3.2 as the rule was written, 6.5 when only trades prove a fill (a reading added after the first figures); following the price 4.8 and 8.7. Unfilled orders cost about 50 bps each. Only real orders could settle it. **Money taken by a trade of 1,000 USD or more is back in about 20 seconds** on 5 large coins (613 trades, 33 minutes), not known on thin ones.
 
+45. **What each lever is worth in money** (direction 27, `fast/savings/RUN.md`; corrected cost; from 10,000 USD with 300 a month, 3 years, 20,800 put in; won, middle, 1 in 10 worst in brackets):
+| | Like 2022-26 | Half as good | Like 2025-26 | Worst fall, middle |
+|---|---|---|---|---|
+| as it is | 16,840 (6,865) | 6,417 (-546) | 4,800 (151) | 13 to 19 % |
+| 100 more a month | 18,586 (7,528) | 7,085 (-689) | 5,263 (41) | same |
+| 10,000 more at the start | 27,395 (10,885) | 10,087 (-1,179) | 7,299 (-180) | same |
+| costs of 6 bps | 22,556 (10,861) | 8,320 (767) | 7,973 (2,656) | 11 to 18 % |
+| size x 1.6 | 30,994 (10,725) | 9,815 (-1,599) | 6,805 (-667) | 21 to 30 % |
+| a second book as good and unlinked, same total swing | 29,354 (15,538) | 10,557 (2,255) | 7,825 (2,460) | 11 to 17 % |
+
+    A second, unlinked book is worth most, and none exists; a lower cost is next, and improves every bad case without more risk; a larger size worsens the bad case in the two weaker worlds. From 538 USD alone what counts is the money put in: with 100 a month for 5 years, 6,538 put in, 7,881 / 2,782 / 2,022 won.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
