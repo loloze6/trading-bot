@@ -3,6 +3,7 @@ THE RULE, unchanged (depth/rules.py "2 market 120h"): every coin the same positi
 same: the new files give the same rule on 2023-24 as the first ones (link 1.000, Sharpe 1.16 and 1.35 by year). 2025 on is cut off before anything is computed.
 read: refuses to run twice.
 WRITTEN BEFORE: on 2023-24 Sharpe 1.26, t 1.73. My guess of the truth: 0.5 (the best-looking of 12 is flattered, 2024 was weaker inside, no reason found). 20 months leave an error of 0.77 on a Sharpe: if the truth is 0.5 it comes out above 0 about 74 times in 100, above 1 about 26.
+NOT BLIND ANY MORE (added before the run): dig `rise` had already read the link itself by year (24 h: -0.094, -0.087, -0.070, +0.015; 120 h: under 0 in 2023-24, +0.030 and +0.113 in 2025 and 2026: rise/book_two.md), so a loss is now expected.
 STANDS (rule 18's own marks): Sharpe 1.0 or more over 2025-26 on Binance and on Kraken, above 0 one hour late and without its 20 best days. Between 0 and 1: says nothing either way. Under 0: sunk as a rule; the facts under it are dug all the same."""
 import json, sys
 from common import *
