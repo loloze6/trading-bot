@@ -223,6 +223,19 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 32. **The bot's own delay costs it almost nothing** (direction 13, `fast/delay/RUN.md`; 92 strategies the replay held, one-minute prices of Binance, 2018-09 to 2024-12, before costs). In 2022-24 a dollar it trades gives 41.7 bps at once, and loses 0.4 when 1 minute late, 0.2 at 15 minutes, 2.2 at an hour, 2.0 at 4 hours. Hourly strategies keep 15 of 18 bps an hour late. Exception: the openings of the 4-hour strategies lose 4.2 bps in the first minute (t 8.3), a tenth of the dollars, about 0.15 % a year: not worth a change. Waiting never pays. So delay is not why the bot fades, and large orders can be spread. (In contrast the night's fast ideas lost half their gain one bar late.) Positions from 2022 are those decided on spot prices.
 
+33. **Why the bot fell from 24.9 points a year (2018-21) to 1.6 (from 2025)** (direction 12, `fast/fade/RUN.md`; same 15 strategies, spot, size 1):
+| Cause | Points a year | How sure |
+|---|---|---|
+| The coins rose less, and the bot earns only in months when they rise | -11.2 (48 %) | fairly: a line fitted to 2021 said 18.3 for 2022-24, 19.1 came |
+| Coins listed after 2018-05 stopped paying, beyond their market | -4.7 (20 %) | 90 draws of 100 |
+| The old coins pay less, beyond their market | -4.2 (18 %) | not sure |
+| More of the money on the later coins (71 %) | -2.8 (12 %) | arithmetic |
+| Costs, funding, number of trades | about 0 | sure |
+
+    - **The 15 strategies are largely one bet: coins rise.** Net points 2016 to 2026: 22, 48, 9, 16, 40, 36, 4, 25, 29, 1, 3; the weak years are the years coins fell. From 2025 it did 10.6 points worse than its market line (error 5.9): probably something more, not surely. Always-long and the plain 20-day trend faded as well.
+    - **A record promises twice what the first unseen year gives:** ideas with t of 2 on their past, Sharpe 1.21, then 0.50; every idea without choice, 0.75, then 0.59 (748 ideas, 6 starting years; many cousins, all written knowing these years). So choosing on a good past did no better than not choosing. How to choose instead: direction 17, `fast/choose/`.
+    - The 7 old coins alone earn from 2025 (Sharpe 1.37): choosing them now would be a choice made after the fact.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
@@ -345,6 +358,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 13. delay | the twins session (9) | its branch |
 | 14. positions | the events session (6) | its branch |
 | 15. recent | the patterns session (4) | its branch |
+| 17. choose: how should an idea be chosen | the size session (8) | its branch |
 | 16. filter | the learning session (2) | its branch |
 | checker B (direction 2) | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 |
 
