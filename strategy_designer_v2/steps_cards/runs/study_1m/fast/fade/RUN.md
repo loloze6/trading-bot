@@ -6,7 +6,7 @@ Known before and not redone: `../../../WHY_V8_STOPPED_EARNING_RUN.md`.
 **The bot fell from 24.9 points a year (2018-21) to 1.6 (2025 to 2026-08). It trades as much and pays the same costs; each dollar traded earns 15 bps instead of 117.**
 | Cause | Points a year, of -23.3 | How sure | What it asks of the next strategies |
 |---|---|---|---|
-| **The market**: coins rose less, and the bot earns only when they rise | **-11.2** (48 %) | fairly: a line fitted to 2021 only said 18.3 points for 2022-24 and 19.1 came | ideas that earn in months that do not rise; judge an idea by kind of month, not by its total |
+| **The market**: coins rose less, and the bot earns only when they rise (with the usual shortfall of weak years, about 17: see the correction below) | **-11.2** (48 %) | fairly: a line fitted to 2021 only said 18.3 points for 2022-24 and 19.1 came | ideas that earn in months that do not rise; judge an idea by kind of month, not by its total |
 | **The later coins stopped paying** (listed after 2018-05), beyond what their market says | **-4.7** (20 %) | good that it is below 0 (-15.7 to -5.3 on their own money, 90 draws of 100); not why | an idea must earn on the later coins too, in the last years, shown apart |
 | **The old coins pay less too**, beyond their market | **-4.2** (18 %) | not sure: 0 is inside the error (-9.3 to 2.8) | - |
 | **More money sits on the later coins**: 71 % of it from 2025 | **-2.8** (12 %) | arithmetic, given the lines above | equal money a coin is a choice: it follows the listings |
@@ -14,6 +14,38 @@ Known before and not redone: `../../../WHY_V8_STOPPED_EARNING_RUN.md`.
 | Not placed | -0.4 | | |
 
 **The choice of strategies is not a cause of the fall INSIDE 2018-2025**: they were chosen on all those years together, 2025 included, and 2025 is already the worst. It makes every record too good, which is another matter: below.
+
+## Corrected the same night: "something more came in 2025" was too strong (`weak.py`)
+The market line above falls short in EVERY weak year, not only since 2025: in a weak year even the rising months pay little.
+| | 2018 | 2022 | 2025 | 2026 | Good years (2019-21, 2023-24) |
+|---|---|---|---|---|---|
+| Bot, points in a rising month | 0.74 | 0.64 | 0.71 | 0.32 | 3.1 to 5.5 |
+| Bot beyond the market line, points a year | -4.0 | -8.2 | -9.5 | -8.0 | -1.0 to 14.0 |
+| Old coins; later coins, % | -85; (12: 1 or 2 coins) | -60; -81 | 76; -62 | -8; -18 | |
+
+So of the 9 points "beyond the market" about 6 are what weak years always cost, and about 3 (+/- 6) are new: **three quarters of the fall is the kind of year, and what is left is inside the error.** Only two earlier weak years to compare with.
+
+**Same kind of weak year, or another?** Mostly the same. Of 16 yardsticks, 2 are unlike every year since 2018 (1 or 2 by luck is expected):
+| | 2018 | 2022 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| A day follows the day before, bps a day | -15 | -20 | 5 | 12 | 11 |
+| An hour comes back on the hour before, bps a day (Kraken spot) | 85 | 50 | 42 | 14 | 27 |
+
+Both moved slowly over the years and had already moved in 2024, when the bot did well: no proof that they wear it out, but the only things that do not come back so far. What is strange in 2025: the old coins rose 76 % while the later ones lost 62 %; the bot holds 71 % of its money on the later ones.
+
+**Luck** (608 days drawn 20,000 times in blocks of 30 and 90 days from 2018-24; the Sharpe that came: 0.21):
+| If the true Sharpe had stayed at | A result this low, of 100 |
+|---|---|
+| 2.0 | 0.9 to 1.2 |
+| 1.45 (what the market line leaves for these months) | 6.6 to 7.5 |
+
+The lowest Sharpe of any 608 days in 2018-24 is 0.72. Luck alone on a bot unchanged at 2.0: very unlikely. A true Sharpe of 2.0 was itself too high: it is the average of years the strategies were chosen on.
+
+**Rising signals: met, and failed** (not rarer): the three rising-market strategies held 27 coin-days of 100 from 2025 against 34 (2018-21) and 32 (2022-24), with as many entries (17, 19, 18 a year for a coin); a day held gave -9 bps against 58 and 33. After the 25 coins crossed over their 20-day average, the next 10 days gave -3.9 and -2.4 % in 2025 and 2026, as in 2022 (-3.4).
+
+**The later coins: size does not explain it.** From 2025 their more traded half earns 8.8 bps a dollar, the less traded half 0.6 (old coins 37 and 38). It is the group, not the small ones.
+
+**"It comes back" or "worn out"? Cannot be told today** (`tell.py`): months that start in a six-month rise pay no more than the others (1.81 against 1.94 points, 2018-24), so there is no early sign to wait for. By results alone it takes about 22 months to tell an unchanged bot from one that earns nothing (under 10 errors in 100 each way).
 
 ## By year (`by_strategy.py`, `tables/by_strategy.md`: each strategy, each year)
 | | 2016 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 (8 months) |
@@ -43,7 +75,7 @@ All 15 bring less than in 2018-21. Three keep a Sharpe near 1 from 2025: 092-01 
 | Plain trend, 5; 20; 60 days | 1.66; 2.77; 2.45 | 0.62; 0.75; 0.49 | -0.01; 0.43; 0.25 | -0.69; 0.13; 0.39 |
 | An hour against the hour before, before costs (Kraken spot) | 7.88 | 4.55 | 3.62 | 1.32 |
 
-A coin's daily swing fell from 6.2 % on average (2018-21) to 4.4. Until 2024 the bot did exactly what the market line said (rest +0.8 +/- 4.4); from 2025 it did 10.6 points worse than it (+/- 5.9).
+A coin's daily swing fell from 6.2 % on average (2018-21) to 4.4. Over 2022-24 together the bot did what the market line said (rest +0.8 +/- 4.4), but -8.2 in 2022; from 2025 10.6 points worse (+/- 5.9).
 
 ## Coins (`causes.py where`, `share.py`), each group on its own money
 | | 2018-21 | 2022-24 | 2025-26 |
@@ -75,4 +107,4 @@ Weekday and hour: the fall is everywhere; no hour or day carries it (Tuesday alo
 Spot prices (v8 has no record on the traded ones). 2025-26 is 20 months: its Sharpe is known to +/- 0.8. The market line explains 60 % of the months' differences. The order of the causes matters little here because they were made to add up on separate coins, but "the rest" only says "not the market": ageing, crowding, or luck are not told apart. Hourly records miss 9 coins on some years (finding 14).
 
 ## Not looked at
-The same split on v28 and on the traded prices from 2022; what the later coins have in common beyond their age (size, volume); whether the strategies' own conditions ("the market is rising") were met as often.
+The same split on v28 and on the traded prices from 2022; why the later coins no longer follow (listings, holders, unlocks); the bot's rest in weak years before 2018 (none exists in the records).
