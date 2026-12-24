@@ -18,6 +18,7 @@
 | 17 | fact C16, the exchange's value to the bot | HOLDS: +0.0144 % a day at Hyperliquid's price, +0.0074 at Deribit's | `fact_venues.py` |
 | 18 | facts C15 and C16 (table 1), what cost kills | C15 HOLDS; C16 HOLDS for the lines rebuilt, its two lines on the 106 effects NOT CHECKED; "empty" is shown for falls of 2 hours only | `fact_cost.py`, `minute_fetch.py` |
 | 19 | fact F16, our coins against coins that looked the same at the time | HOLDS on its definition (25 euros, 12); but a match on a longer past brings it to 14 to 18, not told from 0: "up to 21 of 36" is the top of the range | `fact_choice.py`, `fact_choice2.py` |
+| 20 | finding 63, the 19 coins the live bot trades | HOLDS: +35.6 % a year against +46.8; at the mark +31.8 against +43.0 | `live_19.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -578,3 +579,16 @@ None is told from 0; in 2025-26 it is -0.7 to 3.4. **Two limits:** I looked for 
 
 **What share of the 2022-24 net gain should be held as flattered** (daily strategies, matched coins, 36 euros): **3 to 6 tenths, 11 to 21 euros; what was open to someone choosing at the time, 15 to 25.** 6 tenths is the claim's own match, 3 to 4 the longer one. One error on the first alone runs from 4 to 8 tenths.
 **To say beside it:** in 2025-26 the same coins brought 3 euros net and their alike coins -3: what to expect from here hangs more on those two years than on this share. The hourly and 4-hour strategies, BTC and ETH are not in it.
+
+## 20. Finding 63, the 19 research coins the live bot trades
+**HOLDS.** (`live_19.py`, my own rebuilt book; same 76 strategies, own costs, 82 % of the trades, each book at its 20 % worst fall. The 6 out: ONDO, PEPE, SUI, TAO, XMR, ZEC.)
+| | 25, claimed | 25, mine | 19, claimed | 19, mine | **25 at the mark** | **19 at the mark** |
+|---|---|---|---|---|---|---|
+| A year; Sharpe | 47.3; 1.65 | 46.8; 1.64 | 36.0; 1.50 | 35.6; 1.49 | **43.0; 1.59** | **31.8; 1.44** |
+| From 2025: a year; Sharpe | ; 0.71 | 14.7; 0.71 | ; 0.36 | 5.5; 0.36 | **12.9; 0.65** | **4.2; 0.31** |
+| 2022, 23, 24, 25, 26, % a year | | | | | 41, 39, 120, 24, -2 | 34, 36, 86, 13, -7 |
+| Net bps a dollar x accounts a day | | 19.8 x 0.58 | | 18.7 x 0.48 | 19.1 x 0.56 | **18.1 x 0.45 = 0.081 % a day** |
+| The same from 2025 | | 7.3 x 0.61 | | 3.9 x 0.52 | 6.8 x 0.59 | **3.3 x 0.49 = 0.016 % a day** |
+
+**The 19 less the 25, at the mark** (error, blocks of 30 days on the same days): -0.025 (0.007) % a day, Sharpe -0.14 (0.07); from 2025 -0.024 (0.010), Sharpe -0.34 (0.15); 2022-24 Sharpe -0.03 (0.08). The errors take each book's size as given.
+**To say beside it:** over eight tenths of the gap in % a day is size: a dollar earns almost the same (18.1 against 19.1 bps), but fewer coins fall harder together, so the book must be smaller (7.20 against 9.14). Only since 2025 do the 19 earn less a dollar. Of 5,000 draws of any 19 of the 25, 8 of 100 do as badly (6 since 2025): a low draw, not an odd one. ZEC alone makes 7 of the 11 points. The 5 live coins outside the replay (XLM, SOL, UNI, LINK, SHIB) are not measured here.
