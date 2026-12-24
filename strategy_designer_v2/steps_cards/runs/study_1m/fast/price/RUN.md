@@ -66,3 +66,12 @@ Asked by the study session. The combination rule is the one settled before (`siz
 - **They are not independent:** link by day 0.24, and 0.28 in 2025-26. Had they been, the same gain would have given +0.40 (0.27 to 0.56) at 5 bps in place of +0.12, and +0.17 at 8 in place of -0.07.
 - The minute itself: learning alone goes from a Sharpe of 0.74 to 0.33 at Kraken's own cost, 1.84 to 1.44 at 5.
 - "A minute late at the mark" = Kraken's hourly mark, each trade paying its coin's move from hh:00 to hh:01 on Binance's perpetual (the mark by the minute is not on disk for these years).
+
+## Learning in agitation, filled a minute late at the mark (`late.py`, `tables/late.json`)
+Same days as the section above, in the two factors; it trades 2.6 accounts a day. **Read this, not part 1's column, which is at the signal's price.**
+| Net bps a dollar; % a day (error) | All | 2022 | 2023 | 2024 | 2025 | 2026 | 2025-26 |
+|---|---|---|---|---|---|---|---|
+| Kraken's own cost | **1.8; +0.05 (0.07)** | -11.3; -0.20 (0.12) | 6.2; +0.07 (0.07) | 5.6; +0.29 (0.18) | 2.2; +0.06 (0.19) | -0.6; -0.01 (0.14) | 1.3; +0.03 (0.13) |
+| 5 bps | **8.0; +0.21 (0.07)** | -0.9; -0.02 (0.12) | 15.5; +0.18 (0.07) | 10.8; +0.57 (0.18) | 7.0; +0.19 (0.19) | 3.8; +0.07 (0.14) | 6.0; +0.14 (0.13) |
+
+The minute takes 2.7 bps of the 15.7 before costs. At Kraken's cost nothing is shown; without its 10 best days -0.06 % a day (at 5 bps: +0.10).
