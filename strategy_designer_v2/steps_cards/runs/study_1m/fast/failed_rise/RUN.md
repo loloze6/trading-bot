@@ -26,7 +26,7 @@ FAILED: closes back under the old high within 3 days (2,039 cases, 880 days). HE
 - **Nothing known that day explains it** (six things, mark: 2 errors in both kinds of year). The nearest, as guessed: the average coin under its 200-day mean. In the hard years -197 (2.6; 204 days) under it, +83 (0.8; 41) over it; in the other years no difference (+132, +82). So it does not tell the hard years beforehand.
 - Not a few cases: without the 10 heaviest days -145 (2.5) and +42 (1.2): the hard side stands, the good side leans on few days. One day later: -106 (1.4), +52 (1.3): it fades.
 - **Guess at why:** in a good year new money meets a new high; in a hard one the high is where holders sell.
-- **Two factors**, sold against the average coin in the hard years: 150 bps before costs, 112 after four trades (error 68), about 92 days a year. With 1 % of the account on each side: 0.01 % of the account a day. And the kind of year must be known, which nobody can.
+- **Two factors**, sold against the average coin in the hard years: 150 bps before costs, 112 after four trades (error 68), about 92 days a year. With 1 % of the account on each side: 0.003 % of the account a day; with 10 %, 0.03 %. And the kind of year must be known, which nobody can.
 
 ## 3. The bot's shorts (shorts.md)
 Bps a dollar held a day. "No choice" = the same coins sold on the year's average day.
