@@ -1,0 +1,41 @@
+"""THE ONE READING of 2022-01-01 to 2026-08-31, for idea 5 alone (12-month trend on 26 markets, as published), on the study session's yes (2026-12-24, 18:32 Paris). Committed before it is run.   /root/venv/bin/python -W ignore second_book/final.py months | read
+Marks, unchanged (RUN.md, mark 4), all three: Sharpe above 0; link with the bot (7-day sums) under 0.2; beside the bot by size/mix.py's rule (bot 2 parts, new 1, SWING and CAP as chosen there, most money 5.39, the largest to 2021) Sharpe +0.2 at least. A fail closes the dig.
+NOT a blind reading: a near cousin (signs of 1, 3 and 12 months, 8 markets) was already known on these years: -0.05 (finding 21).
+Expected: Sharpe -0.2 to 0.4; the +0.2 not met. Even a true idea of 0.5 has an error of 0.46 here: a Sharpe near 0.5 would be what one expects of a true one and would still say nothing sure.
+Shown: error, by year, on the 26 and on the 8 listed, both factors, 5 % a year more on longs, same-close fill, months by what the average coin did (elsewhere/coin_months.py's rule; 2025-01 on made here by the same rule, checked on 2024-10 to 12), gain a month in % at a 10 % yearly swing.
+Winter stocks (8) and all others stay unread: their sizes may be computed on the way, their gains never.
+Why this can't leak: second_book.py's sizes, unchanged; nothing after 2026-08-31 is fetched (asserted); a month's kind is a label to read by, never a signal."""
+import json, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+H = Path(__file__).resolve().parent; sys.path[:0] = [str(H), str(H.parent / "size"), str(H.parent)]; import second_book as S, mix
+OLD = S.D; NEW = OLD / "final"; NEW.mkdir(exist_ok=True); A0, END = "2022-01-01", "2026-08-31"; K = "5 trend, 26 markets"
+def months():
+    import io, os, re, zipfile; from concurrent.futures import ThreadPoolExecutor; os.environ.setdefault("STUDY_CACHE", str(Path.home() / "study_cache")); sys.path[:0] = [str(H.parents[1]), str(H.parent / "events"), str(H.parent / "elsewhere")]; import prices as P, cross_section_wide as CW; from fetch_binance_daily import ls
+    EX = ThreadPoolExecutor(32); L = [p.split("/")[-2] for p in ls("data/spot/monthly/klines/", "/")]; L = [p for p in L if re.fullmatch(r"[A-Z0-9]+USDT", p) and p[:-4] not in {"ICP", "CVX", "QNT", "MANA"} and CW.ok(p)]
+    J = [(p, k) for p, ks in zip(L, EX.map(lambda p: [k for k in ls(f"data/spot/monthly/klines/{p}/1d/") if k.endswith(".zip") and "2024-06" <= k[-11:-4] <= "2026-08"], L)) for k in ks]; print(len(L), "pairs", len(J), "files", flush=True)
+    def one(a): b = P._z("https://data.binance.vision/" + a[1]); assert b, a; z = zipfile.ZipFile(io.BytesIO(b)); d = pd.read_csv(z.open(z.namelist()[0]), header=None); return a[0], d[pd.to_numeric(d[0], errors="coerce").notna()][[0, 4, 7]].astype(float).to_numpy()
+    R = {}; [R.setdefault(p, []).append(x) for p, x in EX.map(one, J)]; C, V, out, D = {}, {}, {}, pd.Timedelta("1D")
+    for p, x in R.items(): x = np.concatenate(x); t = pd.to_datetime(np.where(x[:, 0] > 1e14, x[:, 0] / 1000, x[:, 0]).astype("int64"), unit="ms"); d = pd.DataFrame({"c": x[:, 1], "v": x[:, 2]}, t); d = d[~d.index.duplicated()].sort_index(); d = d[d.v > 0]; C[p], V[p] = d.c, d.v
+    C, V = pd.DataFrame(C).asfreq("D"), pd.DataFrame(V).asfreq("D"); assert C.index.max() <= pd.Timestamp(END); first = C.apply(pd.Series.first_valid_index)
+    for m in pd.date_range("2024-10-01", "2026-08-01", freq="MS"):
+        v = V[m - 30 * D:m - D]; ok = [p for p in C if first[p] <= m - 90 * D and v[p].notna().sum() >= 20 and pd.notna(C.at[m - D, p])]; r = {}
+        for p in v[ok].sum().sort_values(ascending=False).index[:25]:
+            s = C.loc[m - D:m + pd.offsets.MonthEnd(0), p]; hole = s.isna().astype(int).rolling(3).sum() >= 3; s = s[:hole.idxmax()] if hole.any() else s; r[p] = float(s.dropna().iloc[-1] / s.iloc[0] - 1)
+        a = float(np.mean(list(r.values()))); out[str(m.date())[:7]] = {"average, %": round(100 * a, 1), "kind": "falling" if a < -.05 else "rising" if a > .05 else "flat"}
+    was = json.loads((H.parent / "elsewhere/tables/coin_months.json").read_text()); print("same rule, months known:", {k: (out[k]["average, %"], was[k]["average, %"]) for k in ("2024-10", "2024-11", "2024-12")}); assert all(abs(out[k]["average, %"] - was[k]["average, %"]) <= .1 for k in ("2024-10", "2024-11", "2024-12"))
+    (H / "coin_months_2025.json").write_text(json.dumps({k: v for k, v in out.items() if k >= "2025"}, indent=0) + "\n"); print(pd.Series({k: v["kind"] for k, v in out.items() if k >= "2025"}).value_counts().to_dict())
+def read():
+    old = S.prices(); rates = S.rates_(); S.D, S.END = NEW, END
+    if not (NEW / "raw.pkl").exists(): S.fetch()
+    P, rf = S.prices(); assert rf.index.max() <= pd.Timestamp(END); none = pd.DatetimeIndex([]); W, fl, ms = S.ideas(P, rf, none, rates)[K]; W0 = S.ideas(*old, none, rates)[K][0]
+    gap = float((W[:"2021"] - W0).abs().max().max()); print("sizes to 2021, new fetch against the first: largest gap", f"{gap:.1e}", "| last day", rf.index[-1].date()); assert gap < 1e-3
+    d, by = S.account(W, fl, P, rf); L = [s for s in S.ALL if s in S.LISTED]; WL = S.even((W[L].mul(W.notna().sum(axis=1), axis=0)).where(W[L].notna())); q = S.account(WL, fl, P, rf)[0]; x, y = d[A0:], q[A0:]; n = len(x) // 21; rng = np.random.default_rng(0); err = lambda z: round(float(np.std([S.sh(pd.Series(z.to_numpy()[:n * 21].reshape(n, 21)[rng.integers(0, n, n)].ravel())) for _ in range(2000)])), 2); r = lambda v, k=2: round(float(v), k)
+    bot = mix.rd(H.parent / "bot_daily.csv.gz", stop=END); full = d.net["2018":].reindex(pd.date_range("2018-01-01", END)).fillna(0); m = {"bot": .18, "new": 5.39}; two, one, free, onef = (mix.mix(z, 2, .013, m, c)[0][A0:END] for z, c in (({"bot": bot, "new": full}, 1.), ({"bot": bot}, 1.), ({"bot": bot, "new": full}, None), ({"bot": bot}, None))); s3 = lambda z: r(z.mean() / z.std() * 365 ** .5); wk = pd.concat({"b": bot, "o": full}, axis=1)[A0:END].resample("7D").sum()
+    KM = pd.concat([pd.DataFrame(json.loads(f.read_text())).T for f in (H.parent / "elsewhere/tables/coin_months.json", H / "coin_months_2025.json")]); KM.index = pd.PeriodIndex(KM.index, freq="M")
+    def kinds(z): g = z.groupby(z.index.to_period("M")).sum() * 10 / float(z.std() * (365 if len(z) > 1300 else 252) ** .5); k = KM.kind.reindex(g.index); return {a: [r(g[k == a].mean()), r(g[k == a].std() / (k == a).sum() ** .5), f"{int((g[k == a] > 0).sum())} of {int((k == a).sum())}"] for a in ("falling", "flat", "rising")}
+    two_f = lambda z: {"bps gained a dollar traded, after costs": r(1e4 * z.net.sum() / z.traded.sum(), 1), "account traded a day": r(z.traded.mean(), 3), "= % a day at size 1": r(100 * z.net.mean(), 3)}; yr = lambda z: {int(a): r(S.sh(b)) for a, b in z.groupby(z.index.year)}
+    o = {"days": [str(x.index[0].date()), str(x.index[-1].date()), len(x)], "26 markets": {"sharpe": r(S.sh(x.net)), "error": err(x.net), "t": r(S.tt(x.net)), "before costs": r(S.sh(x.gross)), "by year": yr(x.net), "same-close fill": r(S.sh(S.account(W, "close", P, rf)[0].net[A0:])), "5 % a year on longs": r(S.sh(S.account(W, fl, P, rf, more=.05)[0].net[A0:]))} | two_f(x), "the 8 listed": {"sharpe": r(S.sh(y.net)), "error": err(y.net), "by year": yr(y.net), "5 % a year on longs": r(S.sh(S.account(WL, fl, P, rf, more=.05)[0].net[A0:]))} | two_f(y),
+         "by group, % gained in all at size 1, before costs": {a: r(100 * by[A0:][b].sum().sum(), 1) for a, b in (("stocks", S.TEN), ("raw materials", S.RAWM), ("currencies", S.CUR))}, "link with the bot": r(wk.b.corr(wk.o)), "beside the bot (mix.py)": {"bot": s3(one), "with it": s3(two), "gain": r(s3(two) - s3(one)), "no cap on the money: bot, with it": [s3(onef), s3(free)]}, "gain a month by what the average coin did: mean, error, months above 0": {"the idea": kinds(x.net), "the bot": kinds(bot[A0:END])}}
+    o["MARKS"] = {"sharpe above 0": o["26 markets"]["sharpe"] > 0, "link under 0.2": abs(o["link with the bot"]) < .2, "+0.2 beside the bot": o["beside the bot (mix.py)"]["gain"] >= .2}; o["PASSES"] = all(o["MARKS"].values()); (H / "final.json").write_text(json.dumps(o, indent=1) + "\n"); print(json.dumps(o, indent=1))
+if __name__ == "__main__": {"months": months, "read": read}[sys.argv[1]]()
