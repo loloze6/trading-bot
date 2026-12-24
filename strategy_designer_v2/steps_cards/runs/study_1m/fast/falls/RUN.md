@@ -1,6 +1,10 @@
 # Dig 7, `falls`, questions 1 and 2 (calm's session, 2026-12-24)
-Observed, to 2026-08-31; nothing later read. The 24 live coins, equal parts, Kraken's hourly prices, bought one hour after the moment; % before costs unless said. No checker has rebuilt it.
+Observed, to 2026-08-31; nothing later read. The 24 live coins, equal parts, Kraken's hourly prices, bought one hour after the moment; % before costs unless said. **The checker has since rebuilt the two facts (`checker/CHECKS.md`, part 14): read the next block first.**
 **The list:** `moments.csv` (known at the hour) and `moments_after.csv` (what followed, never a condition). Column `list`: "cells" = `cells/tables/shared.csv` (96), "design" = `design_check` (195, reproduced to the digit). They are two different lists: 67 of the 96 have a design moment within 48 hours. On the same prices cells' moments give +0.37 (0.85) to 2021 and +1.27 (0.87) since.
+
+## What the checker says of them (24 December, 12:45 Paris)
+- **The shaken market (B26):** rebuilt to the digit, not broken on these moments (3.8 errors, and 3.2 on the coins of the time). **But the size is made by "24 hours over 30 days", the measure that shows it best:** over nine measures the gap since 2022 goes from 0.3 to 3.6 points, middle 1.3. **On about 90 moments nobody had used the gap is not told from 0.** So: expect 1.3 points, not 3.5, and call it a lead, not a fact.
+- **Buying within hours (B19, `calm/RUN.md` part ten):** holds on the coins of the time (+1.14 % since 2022, net 0.84 % a fall), **within two hours only**: 4 hours after 0.58, 8 hours 0.22. Without its 5 best falls 0.33 net, not told from 0. Its costs in those hours are 1.3 times the year's.
 
 ## In short
 1. **What comes back is the fall in a market already shaken. The more agitated the coins at that hour, the more they give back.** Since 2022: the more agitated moments +3.47 % in 24 h (39 moments), the others -0.08 % (70). All 8 of the worst falls since 2022 were among the less agitated.
