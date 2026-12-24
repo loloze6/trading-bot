@@ -77,3 +77,46 @@ What to expect, from the figures above: 38 doublings alone or not on the 60 in 2
 **Expected (guesses):** nearly all doublings of the added coins caught; an added coin at 0 to 15 euros a year, ours at 0 to 20 with ZEC making much of it; together: a difference between -0.2 and +0.2, so probably no clear answer.
 **Why this can't leak:** lists from the quarter before; strategies and weights decided on the windows before; no price after 2026-08-31 in the folder (asserted).
 - **Prices, two repairs before the run:** Binance's spot files count in microseconds since 2025 (converted); a ticker silent for more than 7 days and back is another coin and starts again there, its first 90 days left out: LIT (326 days, 0.59 then 3.74), PUMP (27 days, 0.047 then 0.0052), AERGO (20 days).
+
+# Part 2: what was seen (14:35 Paris). The daily strategies settle it by the rule above; the 4-hour and hourly ones are not run
+**1,000 euros on one coin for a year brought 15 euros on ours and -3 on an added coin. Together: Sharpe 0.29 against 0.75 for ours alone. (A) fails in both years, (B) is -0.45: stop.** Daily strategies only (71 to 74 % of the bot's weight). 31 strategies, none failed; 7,502 of 9,162 coin-windows traded, 998 left out because the coin's history is shorter than the strategy asks, 662 for its first 90 days.
+
+| 1,000 euros on one coin for a year, net | Ours | Ours without ZEC | Added, the 60 | of which places 1 to 25 |
+|---|---|---|---|---|
+| **2025** (error over coins) | **13 (7)** | 8 (5) | **-5 (4)** | -1 (8) |
+| **2026, to August** | **18 (8)** | 17 (8) | **1 (6)** | 2 (13) |
+| Both | 15 (6) | 11 (5) | -3 (4) | 0 (7) |
+| from its doublings | 4 | 2 | 3 | 1 |
+| from its rises of 50 to 100 % | 8 | 7 | 4 | 5 |
+| from the rest of the time | 3 | 3 | **-9** | -6 |
+| Paid in costs, inside the above | 9 | 9 | 12 | 9 |
+| Coins above 0 | 19 of 25 | 18 of 24 | 58 of 135 | 13 of 43 |
+
+| Equal shares over the coins of the day | Sharpe | 2025, 2026 | % a year; swing | Net bps a dollar x traded a day | Coins a day |
+|---|---|---|---|---|---|
+| Ours | **0.75** | 0.63, 0.94 | 1.5; 2.0 | 12.2 x 3.3 % | 25 |
+| Ours and the first 25 | 0.58 | 0.47, 0.75 | 1.0; 1.7 | 9.1 x 3.0 % | 38 |
+| **Ours and the 60** | **0.29** | 0.15, 0.56 | 0.5; 1.5 | 4.5 x 2.7 % | 62 |
+| The added alone | -0.15 | -0.28, 0.11 | -0.2; 1.3 | -2.3 x 2.3 % | 38 |
+| Ours and the 60, added at 26 bps | 0.06 | -0.07, 0.28 | 0.1; 1.5 | 0.9 x 2.7 % | 62 |
+
+Difference, ours and the 60 less ours: -0.45 (error 0.25; 5 to 95 of 100: -0.94 to -0.11). With the first 25: -0.17 (0.18), not told from 0.
+
+## Why (`why_2025.py`; looked for after the result, so observations only)
+- **The doublings are there, and are not enough.** 25 on the added coins against 4 on ours; the bot gained in 18 of 25. They bring 3 euros a coin-year; the other 90 months of 100 take 9. On coins where only about half the strategies had enough history to trade: 13 of 19; on the others: 5 of 6 (DASH doubled and came back within the month). Too few to say that youth is the reason.
+- **Two thirds of the gap is not costs.** Prices alone, before costs: 24 euros on ours, 9 on the added (19.8 and 10.8 bps a dollar; difference 9.0, error 6.4, so it is not certain a dollar). At OUR coins' costs an added coin would bring 4 instead of -3, and the two together 0.53: still under 0.75.
+- **Selling short lost on both in 2025, and more on the added:** -23 euros a year of days sold, against -13 on ours. In 2026: -1 against +29. Bought: +8 and +4, against +28 and +11.
+- **Young coins were worse in 2025, not in 2026.** Added coins on which 9 of 10 strategies or more could trade: 16.5 bps a dollar before costs, near ours (19.4); the younger: -1.8. The difference is 34.7 (error 11.2) in 2025 and 1.3 (14.4) in 2026. One year of two, and cut after seeing: no rule. Keeping only the added coins with that history gives 0.51 together, still under 0.75.
+- **More coins do calm the book, by less than they take:** swing 2.0 to 1.5, gain 1.5 to 0.5; same weeks (link 0.84).
+
+**Checks.** Our coins here against the bot's replay on its own prices, day by day: link 0.997. The euros, the Sharpe and the list of doublings made again by other code: the same to 0.2 euro and 0.01.
+**Cautions.** Our 25 were picked in 2026 among coins alive: 15 is flattered by an amount this cannot tell, so "ours against added" is partly "picked afterwards against picked by rule"; -3 (error 4) is the fair figure for a coin taken by rule. The costs of the added are assumed by place, not measured. 20 months, daily strategies only.
+**Against what I expected.** Wrong: doublings caught 18 of 25, not nearly all; an added coin under my 0 to 15; the difference under my -0.2. Right: ours at 0 to 20 (but ZEC makes only 4 of the 15, not much of it).
+
+| Fact for the register | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| **More coins did not help since 2025 either** | Sharpe 0.29 against 0.75: -0.45 (0.25); 2022-24: -0.38 (0.13); under 0 in each of the 5 years | 135 added coins, 60 a quarter; daily strategies in 2025-26 | measured: outside large rises an added coin loses 9 euros per 1,000 a year, its doublings bring 3 | our coins were picked alive in 2026; the first 25 alone: -0.17 (0.18) | do not widen the list by amount traded | `later/more/` |
+| A coin taken by rule brings about nothing to the daily strategies since 2025 | -3 euros per 1,000 a year (4); -5 in 2025, 1 in 2026 | same | measured: 9 from prices, 12 of costs | 4 at our coins' costs | what a new coin is worth before any reason to pick it | `later/more/` |
+| The bot does not gain in every doubling of an added coin | 18 of 25 gained | added coins, 2025-26, daily strategies | not known: 13 of 19 on young coins, 5 of 6 on the others | too few to tell youth from chance | corrects "caught on any coin" (12 of 12, 2022-24) | `later/more/` |
+
+**Next question:** since 2025 ours beat a coin taken by rule in both years, before costs too. How much of that is the choice made in 2026 among living coins, and how much something that was visible beforehand (long history, cheap to trade)? If it is the choice, the bot's own past figures are flattered by it.
