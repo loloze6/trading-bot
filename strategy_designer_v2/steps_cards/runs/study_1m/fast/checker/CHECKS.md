@@ -8,7 +8,7 @@
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
 | 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
-| 10 | direction 21, the moving list | prepared: lists agree but for a dead coin (FTT) in 2023-Q1; the result is not out | `moving_lists.py`, `moving_dead.py`, `moving_young.py` |
+| 10 | direction 21, the moving list | the partial table HOLDS; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -166,3 +166,24 @@ Both are under 1 held bar in 20. The first's gain moves by more than a tenth of 
 **Who dies while on the list:** LUNA (2022-05-12) and TOMO (2023-11-14) only, both in (a), none in (b). FTT is on no list on the day it falls; the other coins that end were not on the list then either.
 **What the account should lose** (`moving_dead.py`; the five daily strategies rebuilt, held in those windows): on LUNA two of five were in, bought at the closes of 2022-05-08 and 05-09 and added to, and lose 62 and 58 % of their share; together -0.11 % of the account at size 1 (13 % of the weights followed). On TOMO one of five was in, short: -2.7 % on its last day.
 `moving_young.py`: 64 of the 300 seats of (a) had under 475 days of history (11 of 25 in 2024-Q4): too few for a strategy that looks at the year's agitation.
+
+### The partial table (2022 to 2024, 60 daily and 4-hour strategies): HOLDS; nothing in the run makes the others' 0.85 too low
+| Asked | Found (`moving_positions.py`, `moving_book.py`) |
+|---|---|
+| Positions of five daily strategies, from raw prices, on all 89 coins of its files | 200,441 coin-days, 12,626 held: 5 differ (one threshold touched on 2023-08-16, MASK and NEAR). 64 of the coins are not ours |
+| The account, own weights, seats, costs, funding | (a) 1.22, fixed 1.78, ours 1.51, others 0.85: the same, each year; largest gap on a day 0.000003 |
+| Costs, funding, entries | others / ours: both at 9.5 bps 0.96 / 1.59; without funding 0.87 / 1.58; no cost, no funding 1.35 / 2.03; entries and exits free 0.85 / 1.51. Every day held has a funding rate on file |
+| New listings | without the first 180 days of the perpetual 0.86 / 1.50; without the first year 0.70 / 1.45 |
+| Coins | others without LUNA 0.93, without their 5 worst 1.08; ours without their 5 best 1.16 (picked after) |
+
+**How sure the gap is.** Others less ours: -0.66, error 0.40; 4 of 100 draws of 30-day blocks give 0 or more. In 2023 the others were ahead (1.43 / 1.16). (a) less fixed: -0.56, error 0.23. Months: November 2024 and November 2023 are the largest for fixed; without the 3 best and 3 worst months of the difference (a) 0.76, fixed 1.21: smaller, still there.
+
+**Where the gap sits (a second look, after the first table; small numbers, a lead and not a proof):**
+| Sharpe | Others | Ours |
+|---|---|---|
+| The 12 most traded places | 1.24 | 1.23 |
+| The 13 places below | 0.46 | 1.44 |
+| 2023-24: on the list 4 quarters in a row or more | 1.61 (4 seats) | 1.54 (7 seats) |
+| 2023-24: less than that | 0.91 (10 seats) | 1.65 (4 seats) |
+
+The others that are large or have stayed do as well as ours; the shortfall is in coins just arrived on the list, or low on it. Ours in those same places did well, and ours were picked as alive in 2026: that part cannot be told from hindsight. Our coins when they are not among the 25 most traded: 1.77.
