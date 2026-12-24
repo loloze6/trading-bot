@@ -10,6 +10,8 @@ RULES, written and committed before any draw. For the operator's report: no stra
 - Not in it: the live bot stops itself after a 40 % fall (shown: how often it would); falls inside the day; a liquidation (a path that loses everything stays at 0); taxes; the dollar against the euro; rounding of small orders at 538 USD.
 - REVERSE: the start whose middle path wins 1,000,000 USD, by world, size, way of ordering; none if 100 million does not.
 - TEST: with the average gain taken out of the days (0) and no capacity loss, the average path ends at the start (+/- its error), the middle one at or under it.
+FIXED after the first test (2026-12-24): blocks that stop at the record's end draw its first and last days too seldom; with no gain in the days the average path then ended 0.7 to 1.5 % too high. The record is now closed on itself (its end followed by its start): each
+  day is drawn as often.
 EXPECTED: 538 USD: middle gain 100 to 250 USD in ALL, near 50 in LATE; 1,000,000 won: 0 in 20,000 from any start of the list; the start that wins it 1 time in 2: about 3 million in ALL with 6 parts, none with one order in LATE.
 Why this can't leak: days already read; nothing is chosen on them but the sizes, said so."""
 import json, sys
@@ -22,7 +24,7 @@ F20 = mix.at20(A); GR = np.linspace(1, 120, 1200); MAX = float(GR[np.argmax([np.
 STARTS = {"538": (538, 0), "5,000": (5000, 0), "10,000": (10000, 0), "50,000": (50000, 0), "100,000": (100000, 0), "538 + 500 a month": (538, 500), "538 + 2,000 a month": (538, 2000)}
 def blocks(a, rng, n=PATHS, days=N):
     out = np.empty((n, days), np.float32); i0 = 0
-    for k, m in ((30, n // 3), (60, n // 3), (90, n - 2 * (n // 3))): i = rng.integers(0, len(a) - k + 1, (m, days // k + 1)); out[i0:i0 + m] = a[(i[:, :, None] + np.arange(k)).reshape(m, -1)[:, :days]]; i0 += m
+    for k, m in ((30, n // 3), (60, n // 3), (90, n - 2 * (n // 3))): i = rng.integers(0, len(a), (m, days // k + 1)); out[i0:i0 + m] = a[(i[:, :, None] + np.arange(k)).reshape(m, -1)[:, :days] % len(a)]; i0 += m
     return out
 def worlds():
     r = lambda: np.random.default_rng(20271231); a = A.to_numpy(); al = blocks(a, r()); W = {"ALL": al, "LATE": blocks(S["2025":].to_numpy(), r()), "HALF": al - np.float32(a.mean() / 2)}; bad, good = (np.concatenate([S[str(y)].to_numpy() for y in ys]) for ys in ((2022, 2025, 2026), (2023, 2024))); g = r(); weak = g.random(PATHS) < 4 / 9; W["MIX"] = np.where(weak[:, None], blocks(bad, g), blocks(good, g)); W["OLD"] = blocks(S["2018-09":"2021"].to_numpy(), r()); return W
@@ -41,7 +43,7 @@ if __name__ == "__main__":
     print("days drawn from:", len(A), "| sizes:", {k: round(v, 1) for k, v in SIZES.items()}, "| days to 2027-12-31:", N)
     if sys.argv[1] == "test":
         z = blocks((A - A.mean()).to_numpy(), np.random.default_rng(1)); m0 = z.mean()
-        for s in ("LIVE", "FALL20"): m, wf, _ = go(z, SIZES[s], 1000., loss=False); e = m.std() / len(m) ** .5; print(s, "no gain in the days: average end", round(m.mean(), 1), "+/-", round(2 * e, 1), "| middle", round(float(np.median(m)), 1), "| worst fall, middle %", round(100 * float(np.median(wf)), 1)); assert abs(m.mean() - 1000 * (1 + SIZES[s] * m0) ** N) < 4 * e + 5 and np.median(m) <= 1005
+        for s in ("LIVE", "FALL20"): m, wf, _ = go(z, SIZES[s], 1000., loss=False); e = m.std() / len(m) ** .5; print(s, "no gain in the days: average end", round(m.mean(), 1), "+/-", round(2 * e, 1), "| middle", round(float(np.median(m)), 1), "| worst fall, middle %", round(100 * float(np.median(wf)), 1)); assert abs(m.mean() - 1000) < 3 * e + 1 and np.median(m) <= 1000
         m, *_ = go(np.zeros((3, N), np.float32), 1., 100., 10., loss=False); assert np.allclose(m, 220); g = go(np.full((1, N), .0005, np.float32), F20, 1e6)[0][0], go(np.full((1, N), .0005, np.float32), F20, 1e4)[0][0] * 100; assert g[0] < g[1]; print("added money is counted, a larger account earns less in share: ok"); sys.exit()
     W = worlds(); print({k: ["a year at FALL20 %", round(100 * float((1 + F20 * v.mean()) ** 365 - 1))] for k, v in W.items()})
     if sys.argv[1] == "run":
