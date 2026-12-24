@@ -431,7 +431,7 @@ Two counts. `fact_sides.py`, figured before reading the author's code: each bet 
 | Against each coin's own day | 50 (22) | 58 | 74 | 39 | 57 | 12 | 32 (19) | 11 (28) |
 | Follow each coin's own day | 65 (25) | 44 | 42 | 176 | 28 | 23 | 15 (19) | 22 (29) |
 
-Against less follows, the market's day: by money 27 (43), one vote a day 69 (51). No year alone passes 2 errors but 2023 (and 2025, 2.0).
+Against less follows, the market's day: by money 27 (43), one vote a day 69 (51). The bets against, year by year, pass 2 errors in 2023 (3.2) and barely in 2025 (2.0).
 
 **After costs** (each coin's and year's own, 82 % of the trades) **and funding**, market's day: against **64 (26)** a unit held; by year 61, 80, 59, 76, 36. Follow **33 (26)**; 18, 17, 133, -5, -15. At Kraken's mark 62 and 32.
 
