@@ -1,0 +1,13 @@
+"""Why +236 (together.py) became +125 (shared.py): what each part of the definition does. Written after both, to correct the first. Observation, 2022-01 to 2026-08.   VENV_PYTHON -W ignore cells/votes.py -> tables/votes.json
+The next 24 hours of the market of our 25 coins (their average), for: A every hour in which over 2 in 3 of them are in the state (together.py's own: usual move 13 times the cost, large move expected, fell) | B the same hours, one vote a
+FALL (hours less than 48 apart are one fall) | C one vote a fall, bought at its FIRST hour, the only one that can be known | D the same as C, without the condition on the cost | E D with the 25 most traded at the time (shared.py).
+And within the falls of A, by the hour's place in its fall: first, up to 12 hours after, later."""
+import json, sys
+import numpy as np, pandas as pd, shared as s
+from shared import CACHE, T
+ours = pd.read_pickle(CACHE / "spot.pkl")["close"]; import map as M; m, z, _ = pd.read_pickle(CACHE / "classes.pkl"); F = ours.ffill(limit=3); live = m.notna() & z.notna(); fell = (F / F.shift(24) - 1).reindex(m.index) < 0; mk = F.pct_change(fill_method=None).reindex(m.index).where(live).clip(-.9, 3).mean(axis=1).fillna(0); P = np.exp(np.log1p(mk).cumsum()).to_numpy(); f24 = pd.Series(P).shift(-24).to_numpy() / P - 1; ix = m.index; R = {}
+def show(S):
+    sh = (S.sum(axis=1) / live.sum(axis=1)).to_numpy(); h = np.flatnonzero((sh >= 2 / 3) & np.isfinite(f24)); g = np.cumsum(np.r_[1, np.diff(h) > 48]); v = pd.Series(f24[h]); ev = v.groupby(g); first = ev.first(); place = h - pd.Series(h).groupby(g).transform("min").to_numpy(); y = pd.Series(ix[h].year); yf = y.groupby(g).first(); p = lambda q: s.pair(q.to_numpy())
+    return {"every hour, one vote each": p(v), "one vote a fall, its hours averaged": p(ev.mean()), "one vote a fall, its first hour": p(first), "by place in the fall: first hour, 1 to 12 h after, later (one vote an hour)": [p(v[place == 0]), p(v[(place > 0) & (place <= 12)]), p(v[place > 12])], "2026: every hour; first hours": [p(v[(y == 2026).to_numpy()]), p(first[yf == 2026])], "2026, the hours by day": {str(d.date()): int(n) for d, n in pd.Series(1, ix[h][(y == 2026).to_numpy()]).groupby(lambda t: t.normalize()).sum().items()}, "the 5 falls with the most hours: their hours, next 24 h bps": [[str(ix[h[(g == k)][0]])[:13], int((g == k).sum()), round(1e4 * float(v[(g == k)].mean()))] for k in pd.Series(g).value_counts().index[:5]]}
+R["our 25, with the cost condition (A, B, C)"] = show((m >= 2) & (z == 4) & fell); R["our 25, without it (D)"] = show((z == 4) & fell); (T / "votes.json").write_text(json.dumps(R, indent=1) + "\n")
+for k, o in R.items(): print(k); [print("  ", a, b) for a, b in o.items()]
