@@ -1,6 +1,6 @@
 """What do the first minutes after the hour cost on Kraken Futures? The recorder: public order books only. ONLY COSTS ARE READ: these days are after 2026-08-31, so no return, no signal and no strategy
 result is computed on them, here or in cost.py. No order is sent, no key is used.
-  nohup VENV_PYTHON record.py UNTIL(UTC, 2026-12-24T23:10) &      appends to books.jsonl (one line a coin and moment); python record.py once: one round now, printed
+  nohup VENV_PYTHON record.py UNTIL(UTC, 2026-12-24T23:10) &      appends to ~/first_minute_books.jsonl, outside git (one line a coin and moment), copied to books.jsonl at each save; python record.py once: one round now, printed
 - The 25 research coins. Around each full hour: 60, 30 and 2 seconds before, then 0, 5, 10, 20, 40, 60, 120, 180 and 300 seconds after. Around minute 30, the quiet moment: 2 s before, 0, 5, 20, 60, 300 s.
 - A line: moment asked (`at`, `off` in seconds), when the answer came (`got`, seconds after the moment `at`), the middle price, half the spread, and for orders of 25, 250, 1,000 and 5,000 USD the
   average price paid by a purchase and received by a sale, walking the book, in bps from that same middle price (null: the book is too thin).
@@ -10,7 +10,7 @@ import json, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; SIZES = [25, 250, 1000, 5000]; COINS = "BTC LTC XRP BCH ETH ADA ATOM ALGO TRX DOT AVAX NEAR ZEC XMR CRV AAVE INJ FIL GRT DOGE SUI LDO ONDO TAO PEPE".split()
+HERE = Path(__file__).resolve().parent; LIVE = Path.home() / "first_minute_books.jsonl"; SIZES = [25, 250, 1000, 5000]; COINS = "BTC LTC XRP BCH ETH ADA ATOM ALGO TRX DOT AVAX NEAR ZEC XMR CRV AAVE INJ FIL GRT DOGE SUI LDO ONDO TAO PEPE".split()
 HOUR, HALF = [-60, -30, -2, 0, 5, 10, 20, 40, 60, 120, 180, 300], [-2, 0, 5, 20, 60, 300]; sym = lambda c: "PF_" + {"BTC": "XBT"}.get(c, c) + "USD"
 def get(u): return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=8).read())
 def paid(levels, usd):
@@ -30,7 +30,7 @@ def calm(c, hour):
         k = get(f"https://futures.kraken.com/api/charts/v1/mark/{sym(c)}/1h?from={hour - 723 * 3600}&to={hour - 1}")["candles"]; x = [float(q["close"]) for q in k if q["time"] / 1000 < hour]; assert k[-1]["time"] / 1000 == hour - 3600; m = [abs(p / q - 1) for p, q in zip(x[1:], x)]; return {"coin": c, "hour": hour, "calm": round(m[-1] / (sum(m[-720:]) / len(m[-720:])), 3), "hours": len(m)}
     except Exception as e: return {"coin": c, "hour": hour, "error": type(e).__name__}
 def write(rows):
-    with (HERE / "books.jsonl").open("a") as f: f.writelines(json.dumps(r) + "\n" for r in rows)
+    with LIVE.open("a") as f: f.writelines(json.dumps(r) + "\n" for r in rows)
 if __name__ == "__main__":
     assert sorted(COINS) == sorted(set(COINS)) and len(COINS) == 25
     with ThreadPoolExecutor(25) as ex:
