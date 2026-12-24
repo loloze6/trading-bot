@@ -178,7 +178,7 @@ The bot rebuilt bet by bet: 29,089 bets of its daily, 4-hour and hourly strategi
 
 **The bot's shorts just after a panic, or on a coin everybody looks at, are better than its other shorts.** Its own strategies already choose there; the crowd's state takes away good bets. The opposite use (more money on them) was not written before and is not tried.
 
-## News: a trial running (measures 34 to 39; `news.py`)
+## News: closed, the trial's one sign did not hold (measures 34 to 39; `news.py`, `news_all.py`)
 GDELT's 15-minute files, 8 whole months (January and July, 2018 to 2021), only counts kept. Its ready timelines refuse this host; the raw files answer (8 seconds for a day of news: about 35 minutes for the trial, 3 hours for the four years).
 
 **The trial's answer (2026-12-24, 23,472 files, 199 days with every look-back):** crypto is 2.4 of 1,000 articles, 270 to 950 a day.
@@ -189,3 +189,19 @@ GDELT's 15-minute files, 8 whole months (January and July, 2018 to 2021), only c
 | Attention on one coin against the others | -0.32 | -0.42 |
 
 Above the 1.5 written, so the rest is read; by luck alone that happens about 1 time in 3. Tone says nothing. **The clean test is the 40 other months** (`news_all.py`, committed before they were fetched): the same measure, t 2.5 asked.
+
+**The clean test's answer (2026-12-24, the 40 other months, 1,133 days with every look-back, no day missing): NOT REAL. t 1.43 where 2.5 was asked.** `judge` is not run, variant 40 is not used, no result of a rule was seen.
+| Attention of the press, whole market, next 24 h | Trial, 8 months | Test, 40 other months |
+|---|---|---|
+| t in the way written | 1.71 | **1.43** |
+| t without the price terms | 2.69 | 1.71 |
+| Rise for a usual change | 48 bps | 20 bps |
+
+The five others on the same months: t -0.62 to 1.34. The sign is the same and less than half as large. The test does not prove that there is nothing: about -7 to 48 bps stay possible. An effect of 20 bps for the whole market would be one long or short bet a day on everything, against 19 bps of costs for a full turn: not a book of its own even if true.
+
+## Step back (39 tries; the next one is 40, bar t 3.3)
+- **No candidate.** The direction's one final reading of 2022 on is not used.
+- **What the direction showed:** the crowd's states can be seen in prices and volumes, but what follows them is a rise of the whole market (long only), or lasts under 15 minutes on the coins of the time, or is already in the bot's own bets.
+- **Not measured:** what traders write themselves (posts, chats). News is what the press writes, often after the move. Also not tried: more money on the bot's shorts after a panic (seen on the same days, so it needs days not yet read).
+- **Free sources tried for it, 2018 dates (2026-12-24, 01:55 UTC):** BitMEX's public chat refuses this host (403), left there; the Reddit archive (arctic-shift) answers "Technical difficulties" to 5 requests of 5; Hacker News answers, but its readers are not the coins' traders.
+- **Next, if the Reddit archive answers:** same path as the news: posts and comments counted by the hour in the coins' forums, 8 trial months, the measures and their bar written first, the 40 others only on a sign.
