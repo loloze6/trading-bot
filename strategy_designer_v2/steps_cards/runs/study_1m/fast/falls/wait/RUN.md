@@ -25,7 +25,7 @@ At market at once: **+103 (48)** since 2022, +129 (69) in 2018-21. Minus that:
 
 All 36 lines, by year: `orders.csv`. Best since 2022: +1 (13). 0 pass the bar; on as many ordinary hours the best of 36 reaches 2.1 errors by luck. Kraken's mark price (from 2022-04) and one minute later say the same (at most 11 bps away).
 - Why: an order under the price is filled where the fall goes on, and missed where it comes back at once. The better price and the smaller fee (about 7 bps) only pay for that.
-- To 2021 the price did go lower inside the wait, and waiting 12 h then buying paid in 3 years of 4. Since 2022 only in 2024. It is the same change as fact B16: bought back sooner.
+- To 2021 the price did go lower inside the wait, and waiting 12 h then buying (1 or 2 moves deep) paid in 3 and 4 years of 4. Since 2022 only in 2025, the one year that fell inside the wait. Perhaps the same change as fact B16, bought back sooner (guess).
 
 ## 3. My closed rule (4 hourly moves under, every hour) inside the 24 h after the sign
 Net bps a fill, 20 bps beyond: 2022-26 **-10 (12)** inside against -6 (4) outside; 2018-21 +124 (13) against +49 (7). A tick beyond: +18 against +19 since 2022.
