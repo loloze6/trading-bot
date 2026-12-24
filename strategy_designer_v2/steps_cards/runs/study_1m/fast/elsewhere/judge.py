@@ -30,7 +30,11 @@ def book(X, ms, w=None):
     X = X.loc[:, [c for c in X.columns if c[1] in ms]]; on = pd.DataFrame({m: X[[c for c in X.columns if c[1] == m]].notna().any(axis=1) for m in {c[1] for c in X.columns}}); W = np.array([w0[k] for k, _ in X]) if w is None else np.stack([w[k].reindex(X.index).fillna(0).to_numpy() for k, _ in X], 1); return ((X.fillna(0) * W).sum(axis=1) / on.sum(axis=1).replace(0, np.nan)).dropna()
 def err(d): z = d.to_numpy(); n = len(z) // 21; z = z[:n * 21].reshape(n, 21); g = np.random.default_rng(0); return round(float(np.std([(lambda y: y.mean() / y.std() * 252 ** .5)(z[g.integers(0, n, n)]) for _ in range(2000)])), 2)
 bot = pd.read_csv(HERE.parent / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0][:"2024-12-31"]
-coins = pd.DataFrame({c: pd.read_csv(R.B.DATA / f"kraken_{c}USD_1d.csv", usecols=["timestamp", "close"], parse_dates=["timestamp"]).set_index("timestamp").close.pct_change(fill_method=None) for c in R.OURS}).loc["2018-01":"2024-12-31"].mean(axis=1)
+MONTHS = pd.DataFrame(json.loads((HERE / "tables/coin_months.json").read_text())).T; MONTHS.index = pd.to_datetime(MONTHS.index)
+def kinds_of_month(d):
+    """Gain a month, in % at a 10 % yearly swing over the days shown, by what the average coin did (tables/coin_months.json)."""
+    d = d.loc["2018":"2024"]; g = d.resample("MS").sum() * 10 / (float(d.std()) * (len(d) / (len(d.resample("MS").sum()) / 12)) ** .5); K = MONTHS.reindex(g.index); f = lambda q: {"months": int(q.sum()), "mean, %": round(float(g[q].mean()), 2), "error": round(float(g[q].std() / q.sum() ** .5), 2), "above 0": int((g[q] > 0).sum())}
+    return {k: f((K.kind == k).to_numpy()) for k in ("falling", "flat", "rising")} | {"all under their start": f((K["average, %"].astype(float) < 0).to_numpy())} | {f"falling, {a[:4]} to {z}": f(((K.kind == "falling") & (K.index >= a) & (K.index <= z + "-12-31")).to_numpy()) for a, z in (("2018-01-01", "2021"), ("2022-01-01", "2024"))}
 ww = pd.DataFrame(S["by window"]).T; ww.index = pd.to_datetime(ww.index); ww = ww.fillna(0); ww = ww.reindex(columns=list(w0), fill_value=0.); ww = ww.div(ww.sum(axis=1), axis=0).reindex(cal, method="ffill").fillna(0).loc["2018-09":]
 def long(ms): Z = pd.DataFrame({s: PX[s].close.pct_change() - rf.shift(1) for s in ms}).loc["2005":]; return Z.mean(axis=1).dropna()
 def line(A, ms):
@@ -42,8 +46,8 @@ def line(A, ms):
     def beside(u, a, z):
         k = pd.concat({"bot": bot, "o": u.reindex(bot.index).fillna(0)}, axis=1); v = k.rolling(90, min_periods=30).std().shift(1); z_ = (k / v).replace([np.inf, -np.inf], np.nan).dropna().loc[a:z]; m = .75 * z_.bot + .25 * z_.o; wk = k.loc[a:z].resample("7D").sum(); return {"alone": sh(k.o[a:z], 365), "link, 7-day sums": round(float(wk.bot.corr(wk.o)), 2), "bot": sh(z_.bot, 365), "a quarter of the risk here": sh(m, 365), "gain": round(sh(m, 365) - sh(z_.bot, 365), 2)}
     if any((ww[k] > 0).any() for k in by): u = book(A["net"].loc["2018-09":, [c for c in A["net"] if c[0] in by]], ms, ww); o["beside the bot, the replay's weights"] = {"2022 to 2024": beside(u, "2022", "2024"), "2018-09 to 2024": beside(u, "2018-09", "2024")}
-    M = pd.concat({"o": d, "c": coins}, axis=1).loc["2018-01":].resample("MS").sum(); f = M[M.c < 0].o; o["months when our coins fall, 2018 to 2024"] = {"months": len(f), "mean, % a month": round(100 * float(f.mean()), 2), "above 0": int((f > 0).sum()), "other months, mean %": round(100 * float(M[M.c >= 0].o.mean()), 2)}; return o, d, sk
-out, D = {"partial": partial}, {}
+o["by kind of month for coins, 2018 to 2024"] = {"the book": kinds_of_month(d), "holding every market": kinds_of_month(L)}; return o, d, sk
+out, D = {"partial": partial, "the bot, by kind of month for coins, 2018-09 to 2024": kinds_of_month(bot)}, {}
 for kind in kinds:
     A, have, worst, n = load(kind); assert worst < 2e-6, worst; v = "as is" if kind == "Z" else "coins' swing"; out[f"tests, {v}"] = {"strategies": len(have), "strategy-market-days": n, "largest gap engine against position x move": worst}
     for nm, ms in (("the 11", R.M11), ("the 15 more", R.M15), ("all 26", R.ALL)):
