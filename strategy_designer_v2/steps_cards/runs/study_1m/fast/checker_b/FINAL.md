@@ -48,3 +48,6 @@ Quotes: no order book of these years, so the half-spread is only what 9.5 bps ho
 An error of mine, corrected before this page: in the first run the "worst price, one hour late" line took the wrong side of the minute (it showed 0.86; it is -2.79). No other line used it.
 
 Files: `fetch_final.py`, `final_base.py`, `final_teach.py`, `final_judge.py` (`final_author.txt`, `final_mine.txt`), `ahead.py` (`ahead_author.txt`, `ahead_mine.txt`).
+
+## From the published list of changes (`final_changes.py`, asked 01:40 Paris)
+`learning/tables/final_changes.csv.gz`: 74,584 changes; my run of the author's code gives the same position in all 1,022,425 hours and coins. 63,637 of them fall where Kraken Futures had a mark. With my prices and counting: mark 1.127, the published days 1.131 (1,624 days of 1,624 in common, link 1.00000, largest difference of one day 0.19 %). Filled one minute later (mark) 0.71, first minute with trades 0.70: the table of part 1, unchanged.
