@@ -113,3 +113,15 @@ def test_the_replay_reads_the_candles_exactly(tmp_path):
     reads = [x for x in inspect.getsource(portfolio_proof.p1_replay).split("\n") if "read_csv" in x and "candles" in x]
     reads += [x for x in inspect.getsource(portfolio_proof._register_other_coins).split("\n") if "read_csv" in x]
     assert reads and all("round_trip" in x for x in reads)
+
+
+def test_a_midnight_written_without_its_hour_is_the_same_moment():
+    """2026-12-24: a diagnostic date column all at midnight is written without the hour; another moment still differs."""
+    head = "timestamp,close,forecast,postRebalance_current_allocation,postRebalance_total_value,debug.time"
+    ours = [head, "2026-12-23 00:00:00,1.0,2.0,0.1,1000.0,2026-12-23 00:00:00"]
+    a, b = pp._on_our_columns(ours, [head, "2026-12-23 00:00:00,1.0,2.0,0.1,1000.0,2026-12-23"])
+    assert a == b
+    a, b = pp._on_our_columns(ours, [head, "2026-12-23 00:00:00,1.0,2.0,0.1,1000.0,2026-12-23 01:00:00"])
+    assert a != b
+    a, b = pp._on_our_columns(ours, [head, "2026-12-23 00:00:00,1.0,2.0,0.1,1000.0,2026-12-24"])
+    assert a != b
