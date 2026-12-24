@@ -321,7 +321,7 @@ Given by the design session on the autonomy the operator gave for the night; the
 
 So a pass means something, and **a fail does not say the idea is worth nothing**: a true Sharpe of 1 fails four times in five. Readings of 2025-26 under this exception so far: **0**.
 
-**Third wave (from 02:45 Paris):** 12 `fade`, why the bot itself earns less each year (no new strategy); 13 `delay`, how each gain fades 1, 5, 15, 60 minutes late; 14 `positions`, who holds what (open interest, long against short, options' expected swing), data that exists only since about 2021; 15 `recent`, the simple families already written, chosen on 2022-24. Sizing the bot's trades by a forecast of the move's size, also suggested, was measured in direction 1: it does not choose the bot's better trades.
+**Third wave (from 01:40 Paris):** 12 `fade`, why the bot itself earns less each year (no new strategy); 13 `delay`, how each gain fades 1, 5, 15, 60 minutes late; 14 `positions`, who holds what (open interest, long against short, options' expected swing), data that exists only since about 2021; 15 `recent`, the simple families already written, chosen on 2022-24. Sizing the bot's trades by a forecast of the move's size, also suggested, was measured in direction 1: it does not choose the bot's better trades.
 
 ## Child sessions (opened from 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Session | Id | Branch |
@@ -337,6 +337,10 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 |
 | 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 |
 | the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 |
+| 12. fade | the size session (8) | its branch |
+| 13. delay | the twins session (9) | its branch |
+| 14. positions | the events session (6) | its branch |
+| 15. recent | the patterns session (4) | its branch |
 | checker B (direction 2) | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 |
 
 ## Variants tried (every one is counted)
