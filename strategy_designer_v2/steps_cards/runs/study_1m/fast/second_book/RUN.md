@@ -147,3 +147,54 @@ Question: one idea at a time is too weak; is a BOOK of all the true ones enough?
 - Count: variant 14 (the twin and the other lines shown decide nothing).
 
 Why this can't leak: sizes and scales as in `second_book.py`; the wait reads the close before the open it delays; the twin picks on years before; today's order books are a cost laid on all years, not a signal; no price after 2021-12-31 is read.
+
+## Variant 14: result to 2021 (read once the 20 samples of 24 December, 18:46 to 20:36 Paris, were in; `book14.json`)
+**0.57 under (b) at 2,500 USD; the mark was 0.86: NOT MET. Closed for good. Nothing of 2022 on was read.** No cost can change it: with no cost at all the frozen book gives 0.79. So the prices of ordinary days can move (b), not the verdict.
+
+| Sharpe to 2021 | no cost | (a) 9 bps | (b) 250 USD | (b) 2,500 USD |
+|---|---|---|---|---|
+| Frozen book, from 1993-05 (error 0.19) | 0.79 | 0.54 | 0.57 | 0.57 |
+| Same book, from 2004 only | 0.72 | 0.47 | 0.50 | 0.49 |
+| **Honest twin** (ideas picked on the years before; from 2004, error 0.24) | 0.58 | 0.32 | 0.35 | 0.35 |
+
+- Compare the twin with the second line, not the first: same years. Having picked after seeing flatters by about 0.15.
+- By stretch, (b): 1993-2001 0.55, 2002-07 1.26, 2008-12 0.39, 2013-17 0.61, 2018-21 -0.03.
+- **Beside the bot, 2018-11 to 2021: 2.62 without, 2.47 with.** Link with the bot 0.15. What is left once holding stocks is out: t 2.1 (twin 0.5).
+- Under (b): the timing rules bring 0.00 (0.57 without); netting and timing together 0.00 (0.57 without); listed markets only 0.44; no funding 0.58. With funding also as a gain 0.78: not the ideas' (one silver, one S&P contract, 39 and 255 days of history laid on 28 years), and still under the mark.
+- **Links between lines:** 0.04 to 0.46, mean 0.16; the highest: 6-8 (less when it swings, winter) 0.46, 3-6 0.31, 5-6 0.30, 3-8 0.29. Mean Sharpe of a line in the book, (b): 0.35.
+- **How many such ideas for 0.86** (mean Sharpe s, mean link q, from the six lines under (b), 2,500 USD):
+  if truly unlinked, 6 (6.1 of 0.35 each). At their real links it hangs on the years:
+
+  | Years | s | q | Ideas needed | The most any number gives |
+  |---|---|---|---|---|
+  | From 1993, the frozen book | 0.35 | 0.16 | 462: on a knife's edge, read it as none | 0.86 |
+  | From 1996, past the defect below | 0.40 | 0.18 | 21 | 0.95 |
+  | From 2004 | 0.32 | 0.20 | none is enough | 0.72 |
+
+  At best 21 ideas as good as these six, when 12 patterns gave six. More of the same family does not do it; less linked or stronger ones are what is missing.
+
+### A defect of the frozen rule, seen after the reading (`start14.py`; decides nothing)
+In spring 1994 the short-fall line had traded so little that its usual swing was tiny: its scale went to 21.8 (2.8 usually) and the book held 6.5 times its money. Its three worst days (-13, -10, -7 %, 29 March to 4 April 1994) weigh on 28 years: inside the book the line gives 0.06 instead of 0.44.
+
+| Under (b), 2,500 USD | from 1993 | from 1996 | from 2004 |
+|---|---|---|---|
+| As frozen | 0.57 | 0.72 | 0.50 |
+| Scale never over 8 | 0.68 | 0.72 | 0.50 |
+
+The verdict holds in each of them. But "no cost can change it" is true of the frozen book only: from 1996 it gives 0.95 at no cost, 0.72 after. The ideas are true together; costs take about a quarter.
+
+### The contracts, and what a side costs (medians of 20 samples, Christmas Eve; PROVISIONAL)
+| Market | Contract | Beyond the middle, 250 / 2,500 USD | With the 5 of fee | Traded in 24 h to 18:45 Paris, 24 Dec, USD |
+|---|---|---|---|---|
+| **S&P 500** | **PF_SPYXUSD** | 2.0 / 2.0 | 7.0 / 7.0 | 278,677 |
+| Nasdaq 100 | PF_US100USD (kept, cheaper) | 1.3 / 1.8 | 6.3 / 6.8 | 237,841 |
+| Nasdaq 100 | PF_QQQXUSD | 2.3 / 2.9 | 7.3 / 7.9 | 296,601 |
+| Gold | PF_XAUUSD | 0.8 / 0.9 | 5.8 / 5.9 | 3,547,731 |
+| Silver | PF_XAGUSD | 1.7 / 1.8 | 6.7 / 6.8 | 1,576,717 |
+| Copper | PF_XCUUSD | 9.7 / 19.1 | 14.7 / 24.1 | 5,158 |
+| WTI | PF_WTIOILUSD | 2.5 / 2.8 | 7.5 / 7.8 | 881,175 |
+| Brent | PF_BRENTOILUSD | 4.4 / 4.6 | 9.4 / 9.6 | 106,617 |
+| Gas | PF_NATGASUSD | 9.1 / 10.0 | 14.1 / 15.0 | 85,670 |
+
+`PF_SPXUSD` is a coin (0.27 USD), not the index. The volumes are a holiday's too. Seven samples fell before New York's early close (19:00 Paris), 13 after. The sampler was stopped by its own time limit, nothing lost.
+
