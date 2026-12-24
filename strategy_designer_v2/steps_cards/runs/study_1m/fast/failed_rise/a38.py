@@ -17,3 +17,9 @@ for n, g in T.groupby("n"):
     for k, i in (("hard", g.index.year.isin(HARD)), ("others", ~g.index.year.isin(HARD))): h = g[i]; O[f"{n}, {k}"] = {"own last 3 days, %": round(100 * float(h.g3.mean()), 1), "the coin": f(vote(h.own)), "its twin": f(vote(h.twin)), "difference": f(vote(h.own - h.twin))}
 O["any coin, any day: own last 3 days with own next 5"] = {str(y): f"{v.mean():+.3f} ({v.mean() / err(v):+.1f})" for y, v in L.groupby(L.index.year)} | {k: f"{v.mean():+.3f} ({v.mean() / err(v):+.1f})" for k, v in (("hard", L[L.index.year.isin(HARD)]), ("others", L[~L.index.year.isin(HARD)]))}
 s = json.dumps(O, indent=0); print(s); (HERE / "a38.json").write_text(s + "\n")
+# added after the first print (one more cut, counted): the held coins that have no twin, those whose last three days are the extreme ones
+R = []
+for c, m, a, z in times(*data()).values():
+    W, co = moves(c, m); own = W[5].sub(co[5], axis=0); p = c.ffill(); g3 = p / p.shift(3) - 1; g3 = g3.sub(g3.where(m).mean(axis=1), axis=0); _, G, _ = events(c, m); R.append(pd.concat([own.where(G)[a:z].stack(), g3.where(G)[a:z].stack()], axis=1, keys=["own", "g3"]).dropna())
+T = pd.concat(R); y = T.index.get_level_values(0).year.isin(HARD); O["held, by how far it had run beside the others in the 3 days"] = {f"{k}, {n}": f(vote(T.own[i & w])) for k, i in (("hard", y), ("others", ~y)) for n, w in (("under 10 %", T.g3 < .1), ("over 10 %", T.g3 >= .1))}
+s = json.dumps(O, indent=0); print(json.dumps(O["held, by how far it had run beside the others in the 3 days"], indent=0)); (HERE / "a38.json").write_text(s + "\n")
