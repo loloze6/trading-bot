@@ -1,6 +1,6 @@
 """Dig 7, part 3, the wait: after a fall shared by nearly all coins (fact A23) the market comes back in 24 hours but hardly in the first 4. What does the price do inside, and what would buying orders waiting under it get?
   STUDY_CACHE=DIR VENV_PYTHON falls/wait/wait.py      -> wait.json, by_moment.csv.gz, moments.csv (committed)
-WRITTEN BEFORE ANY FIGURE (2026-12-24, 12:25 Paris).
+WRITTEN BEFORE ANY FIGURE (2026-12-24, 12:07 Paris).
 - MOMENTS: exactly design_check/falls2.py's (its code is run, not copied): T = the close of the first hour where over 67 % of the 24 live coins are agitated and down over 24 h, the next one 72 h later at least. D = T + 1 hour = the fact's purchase. All sold 24 h after D.
 - COINS: the 25 whose minutes are on this disk (19 of the 24 live ones; not SOL, XLM, UNI, LINK, SHIB), from 30 days after their first candle. Binance's minutes. EACH MOMENT ONE VOTE: the average of its coins. 2022-01 to 2026-08-31, each year apart; 2018-21 beside. Nothing after 2026-08-31.
 - PART 1, the path: the average coin at 5 min to 48 h after T; its lowest and highest point in the 12 h after D and their hour; how far, in usual hourly moves, against 600 ordinary hours of the same years (a low is always under the start: only the comparison speaks).
