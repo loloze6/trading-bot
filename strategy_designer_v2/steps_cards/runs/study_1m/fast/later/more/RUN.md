@@ -61,3 +61,18 @@ What to expect, from the figures above: 38 doublings alone or not on the 60 in 2
 | The bot catches doublings on any coin | 12 of 12 on coins it does not hold, 30 of 30 on its own | 2022-24, 59 added coins | measured: it follows the coin's own rise, two to three weeks long | 157 bps a dollar against 215 | the strategies are not tied to our coins | `later/more/` |
 | **More coins at the same money did not help** | Sharpe 1.70 against 2.06, difference -0.38 (0.13), under 0 in 3 years of 3 | 25 against 36 coins a day, 2022-24 | measured: same weeks (link 0.76), a third of the gain a coin | ours were picked alive in 2026 | do not widen the list on 2022-24; 2025-26 not known | `later/more/` |
 | Outside large rises the bot earns next to nothing, on any coin | the rest: 8.0 bps a dollar on ours, 2.5 on the added | same | measured | - | trade less there? the months are known only afterwards | `later/more/` |
+
+# Part 2: 2025-01 to 2026-08, 60 coins (written before the run; the study session's yes of 12:13 Paris)
+**Question:** in the years when our coins hardly doubled and others did, would more coins have helped the same bot? Observation: nothing after 2026-08-31 is read, and it proves nothing alone.
+- **The bot:** the strategies the replay held in its five windows of these months, their weights, unchanged. The daily ones first (108 of 153 strategy-windows).
+- **Coins:** our 25; and for each quarter the 60 most traded dollar perpetuals of the quarter before, listed 90 days, dead ones in with their loss to the last price; no dollar, index, metal, share; the 4 final coins never. The first 25 of each list are read apart.
+- **Prices, engine, treatment of coins that stop:** those of `moving/` (Binance perpetuals, spot before they exist), the same code, with other dates (`run_2025.py` lists what differs).
+- **Costs, bps a side:** ours `spread/by_coin.csv`, by year. Added: 9.5 for the 12 most traded, 15 for places 13 to 25, 20 for 26 to 60; beside, 26 for all the added. x 0.82. Funding: Binance's.
+- **Read as in part 1:** coin-months by kind; 1,000 euros on one coin for a year; books at equal shares; each year apart.
+- **The answer changes ("more coins help since 2025") if either**
+  - (A) a coin added brings more than one of ours for 1,000 euros a year, in 2025 AND in 2026; or
+  - (B) ours and the added together do better than ours alone by 0.1 of Sharpe or more over the 20 months.
+  Either would be a reason to look further, not to change the list: 20 months know a difference of Sharpe to about 0.2 or 0.3.
+- **Stop after the daily strategies if** (A) fails in both years and the difference of (B) is -0.1 or less. Otherwise the 4-hour and hourly ones are run too (2.4 hours more).
+**Expected (guesses):** nearly all doublings of the added coins caught; an added coin at 0 to 15 euros a year, ours at 0 to 20 with ZEC making much of it; together: a difference between -0.2 and +0.2, so probably no clear answer.
+**Why this can't leak:** lists from the quarter before; strategies and weights decided on the windows before; no price after 2026-08-31 in the folder (asserted).
