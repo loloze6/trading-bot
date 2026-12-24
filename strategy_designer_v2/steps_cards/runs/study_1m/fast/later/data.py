@@ -1,5 +1,5 @@
 """Daily money of every dollar pair of Binance, spot and perpetual, dead ones in, 2020-10 to 2026-08 (observation: BRIEFS.md rule 19); funding; open contracts on the 1st of each month; coins in circulation as CoinMarketCap published them.
-  /root/venv/bin/python -W ignore later/data.py bars | funding | supply | open     -> /root/later/*.pkl
+  /root/venv/bin/python -W ignore later/data.py bars | first | funding | supply | open     -> /root/later/*.pkl
 Why this can't leak: each day holds its own trades; a page of supply is the one of its date; nothing after 2026-08-31 is asked for; the 4 final coins are never fetched."""
 import io, json, os, re, sys, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +15,7 @@ def table(k):
 def when(t): return pd.to_datetime(np.where(t > 1e14, t / 1000, t).astype("int64"), unit="ms")
 def bars():
     for kind, root in (("perp", "data/futures/um/monthly/klines/"), ("spot", "data/spot/monthly/klines/")):
-        L = pairs(root); J = [(p, k) for p, ks in zip(L, EX.map(lambda p: ls(f"{root}{p}/1d/"), L)) for k in ks if k.endswith(".zip") and A <= k[-11:-4] <= Z]; first = {p: min(k[-11:-4] for k in ls(f"{root}{p}/1d/") if k.endswith(".zip")) for p in []}; print(kind, len(L), "pairs", len(J), "files", flush=True); R = {}
+        L = pairs(root); J = [(p, k) for p, ks in zip(L, EX.map(lambda p: ls(f"{root}{p}/1d/"), L)) for k in ks if k.endswith(".zip") and A <= k[-11:-4] <= Z]; print(kind, len(L), "pairs", len(J), "files", flush=True); R = {}
         for (p, _), x in zip(J, EX.map(lambda a: table(a[1]), J)): R.setdefault(p, []).append(x)
         out = {n: {} for n in ("close", "high", "value", "buy", "trades")}
         for p, x in R.items():
@@ -32,7 +32,7 @@ def supply():
         s = m + pd.offsets.Week(0, weekday=6)          # the first Sunday of the month: the weekly pages are Sundays'
         if str(s.date()) in D: continue
         h = get(f"https://coinmarketcap.com/historical/{s:%Y%m%d}/").decode(); j = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S)[1]); x = json.loads(j["props"]["initialState"])["cryptocurrency"]["listingHistorical"]["data"]
-        D[str(s.date())] = [{k: c.get(k) for k in ("symbol", "slug", "cmcRank", "circulatingSupply", "totalSupply", "maxSupply", "dateAdded")} | {"price": (c.get("quotes") or [{}])[-1].get("price"), "worth": (c.get("quotes") or [{}])[-1].get("marketCap")} for c in x if c["symbol"] not in NEVER]; f.write_text(json.dumps(D)); print(s.date(), len(x), flush=True); time.sleep(1.5)
+        D[str(s.date())] = [{k: c.get(k) for k in ("symbol", "slug", "cmcRank", "circulatingSupply", "totalSupply", "maxSupply", "dateAdded")} | {"price": c["quote"]["USD"]["price"], "worth": c["quote"]["USD"]["marketCap"]} for c in x if c["symbol"] not in NEVER]; f.write_text(json.dumps(D)); print(s.date(), len(x), flush=True); time.sleep(1.5)
 def open_():
     L = pairs("data/futures/um/daily/metrics/"); days = [str(d.date()) for d in pd.date_range("2021-12-01", "2026-08-01", freq="MS")]; q = pd.read_pickle(O / "perp.pkl")["value"]
     J = [(p, d) for d in days for p in L if p in q and pd.notna(q[p].get(pd.Timestamp(d)))]; print(len(J), "coin-days", flush=True)
@@ -41,4 +41,9 @@ def open_():
         if not b: return None
         z = zipfile.ZipFile(io.BytesIO(b)); d = pd.read_csv(z.open(z.namelist()[0])); v = pd.to_numeric(d.sum_open_interest_value, errors="coerce"); return float(v[v > 0].median()) if (v > 0).any() else None
     d = pd.Series(dict(zip(J, EX.map(one, J)))).unstack(0); d.index = pd.to_datetime(d.index); d.astype(float).to_pickle(O / "open.pkl"); print(d.shape, int(d.notna().sum().sum()))
-if __name__ == "__main__": {"bars": bars, "funding": funding, "supply": supply, "open": open_}[sys.argv[1]]()
+def first():
+    out = {}
+    for kind, root in (("perp", "data/futures/um/monthly/klines/"), ("spot", "data/spot/monthly/klines/")):
+        L = pairs(root); [out.setdefault(p, {}).update({kind: k[0]}) for p, k in zip(L, EX.map(lambda p: sorted(x[-11:-4] for x in ls(f"{root}{p}/1d/") if x.endswith(".zip")), L)) if k]
+    (O / "first.json").write_text(json.dumps(out))
+if __name__ == "__main__": {"first": first, "bars": bars, "funding": funding, "supply": supply, "open": open_}[sys.argv[1]]()
