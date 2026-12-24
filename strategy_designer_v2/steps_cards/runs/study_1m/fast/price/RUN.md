@@ -1,5 +1,5 @@
 # Dig 9: what would exist if a trade cost less?
-**State (24 December, 16:20 Paris): part 1 done** (learning in agitated markets, the whole bot, Kraken's fee steps). Fixed positions, only the price of a trade changes. Rules and expected outcomes committed before the figures (`tonight.py`, 462cf4e27da); numbers in `tables/tonight.json`.
+**State (24 December, 18:15 Paris): done.** Fixed positions, only the price of a trade changes. **Cost, not emptiness, stops learning, the 106 effects and the bot's hourly strategies; but nothing that trades often is shown to pay in 2025-26, at any of the three places' prices.** Rules and expected outcomes committed before the figures (`tonight.py`, 462cf4e27da); numbers in `tables/tonight.json`.
 These are not past results: today's prices are laid on 2022-26. No order, no account opened; who may trade at the cheaper places is not known (`venues/ACCESS.md`).
 
 ## Part 1: % of the account a day, by cost of a trade (error)
@@ -75,3 +75,39 @@ Same days as the section above, in the two factors; it trades 2.6 accounts a day
 | 5 bps | **8.0; +0.21 (0.07)** | -0.9; -0.02 (0.12) | 15.5; +0.18 (0.07) | 10.8; +0.57 (0.18) | 7.0; +0.19 (0.19) | 3.8; +0.07 (0.14) | 6.0; +0.14 (0.13) |
 
 The minute takes 2.7 bps of the 15.7 before costs. At Kraken's cost nothing is shown; without its 10 best days -0.06 % a day (at 5 bps: +0.10).
+
+## Part 2: everything else that trades often (`rest.py`, `effects.py`, `tables/rest.json`)
+% of the account a day (error), 2022-01 to 2026-08, all lines shown. "Word": KILLED BY COST = above 0 by 2 errors before trading costs, not at Kraken's own; EMPTY = not even before.
+| | Before costs, bps a dollar | Accounts traded a day | Kraken's own | 8 | 6.5 | 5 | 3.5 | 2 | 2025-26 at 5 | Word |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 106 effects netted | 4.4 (0.9) | 2.41 | -0.18 (0.02) | -0.09 | -0.05 | -0.02 | +0.02 | +0.06 | **-0.08 (0.04)** | KILLED BY COST |
+| The same over 24 h | 13.1 (4.1) | 0.33 | +0.005 (0.014) | +0.017 | +0.022 | +0.027 | +0.032 | +0.037 | +0.005 (0.023) | KILLED BY COST |
+| Bot, hourly strategies | 19.6 (5.0) | 0.29 | +0.025 (0.014) | +0.033 | +0.038 | +0.042 | +0.046 | +0.051 | +0.013 (0.024) | KILLED BY COST, narrowly |
+| Bot, daily and 4-hour | 41.9 (10.0) | 0.29 | +0.090 (0.029) | +0.099 | +0.103 | +0.108 | +0.112 | +0.117 | +0.057 (0.043) | alive |
+| Shared fall, 2 h | 3.2 (2.7) | 1.01 | -0.09 (0.03) | -0.05 | -0.03 | -0.02 | -0.00 | +0.01 | | EMPTY |
+| Shared fall, 4 h | 6.1 (4.6) | 0.63 | -0.04 (0.03) | -0.01 | -0.00 | +0.01 | +0.02 | +0.03 | | EMPTY |
+| Shared fall, 6 h | 8.2 (6.9) | 0.39 | -0.01 (0.03) | +0.00 | +0.01 | +0.01 | +0.02 | +0.02 | | EMPTY |
+| Shared fall, 12 h | 15.1 (15.0) | 0.20 | +0.01 (0.03) | +0.01 | +0.02 | +0.02 | +0.02 | +0.03 | | EMPTY |
+
+Before costs, bps a dollar, by year 2022 to 2026 (learning's: part 1):
+effects 2.3, 6.9, 8.0, 3.0, **0.2** | over 24 h 12.7, 14.4, 23.5, 11.2, **-0.5** | bot hourly 37.0, 14.0, 31.3, 21.6, **-5.2** | bot daily and 4-hour 41.4, 47.0, 69.6, 21.4, 25.5.
+- **In 2026 the effects and the bot's hourly strategies make nothing even before costs:** a cheaper venue would not bring them back that year (eight months: a year alone is a wide error).
+- The rebuilt book of effects gives back its published Sharpe of 2022-24 exactly (-1.90, 0.84). Expected 4 to 5 bps: right. Expected `all24` alive at 5: under 2 errors (+0.027, 0.014).
+- One minute late takes 0.8 bps of the effects' 4.0 on perpetuals, 0.3 of 13.0 over 24 h, 2.7 of 15.3 for learning in agitation, 1.6 of 8.0 for learning in all states. The bot's strategies by bar were not read a minute late.
+- Worst fall at Kraken's own, 8, 5: effects 96, 79, 46 %; over 24 h 13, 10, 9; bot hourly 19, 18, 16.
+- Room (the middle order at 1 % of an hour of Kraken's trade in the coin, 2026): learning in agitation 13,000 USD, in all states 18,000; effects 270,000; over 24 h 1.7 million.
+
+## Table 2: Hyperliquid and Deribit, coin by coin
+Orders of 250 USD at each coin's price of ONE thin morning, fee in, laid on all years; the 23 coins the three places have (GRT and XMR out). % of the account a day (error), at the signal's price.
+| | Paid at Kraken, Hyperliquid, Deribit, bps | Kraken | Hyperliquid adds | Deribit adds | 2025-26 at Hyperliquid |
+|---|---|---|---|---|---|
+| Learning, in agitation | 8.6, 5.4, 7.3 | +0.17 (0.07) | +0.081 | +0.033 | +0.17 (0.13); a minute late about +0.11 |
+| Learning, all states | 8.5, 5.4, 7.2 | +0.01 (0.08) | +0.191 | +0.080 | +0.02 (0.15) |
+| 106 effects | 8.2, 5.3, 6.9 | -0.08 (0.02) | +0.066 | +0.031 | -0.07 (0.04) |
+| over 24 h | 8.2, 5.3, 6.8 | +0.01 (0.01) | +0.009 | +0.004 | +0.01 (0.02) |
+| Bot, hourly | 8.0, 5.2, 6.5 | +0.03 (0.01) | +0.007 | +0.004 | +0.01 (0.02) |
+| **Whole bot** | 8.0, 5.2, 6.5 | +0.123 (0.03) | **+0.015** | +0.007 | +0.07 (0.05) |
+
+- **For what trades often, Hyperliquid's price does not show a gain in 2025-26 on any line.** For the bot it is worth about 5 points a year at its 20 % worst-fall size; Deribit's about half.
+- Kraken here is that morning's price (8.0 to 8.6), lower than its own cost of 2022-23: compare the places with each other, not with the first table's "Kraken's own".
+- Not counted: the other places' funding (small: `venues/`), a violent hour's book, what a fill there would really be. Access from France: not known.
