@@ -17,7 +17,7 @@ RULES, written before any result of this file (2022 to 2026-08 opened by the stu
 - Caution: every strategy was confirmed at midnight on all years, those after included; so the book without the rule is flattered, and a rule that removes some of the luck can look like a cost. Read with that in mind.
 Why this can't leak: at window k+1 the rule reads windows 1 to k; a noon day is used from its close; no price after 2026-08-31 is in the folder (asserted)."""
 import gzip, json, os, shutil, subprocess, sys, time, warnings; warnings.filterwarnings("ignore")
-os.environ.setdefault("STUDY_CACHE", os.path.expanduser("~/study_cache"))
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1"); os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("STUDY_CACHE", os.path.expanduser("~/study_cache"))
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
