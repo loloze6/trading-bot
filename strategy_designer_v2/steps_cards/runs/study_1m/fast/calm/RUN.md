@@ -53,6 +53,11 @@ Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the 
 | **The bot picks days, not coins**: of its 78 ± 15 bps a day in agitation, 44 come from being longer on the right days, 20 from being long, 14 from inside the day, **-1 ± 4 from the coin it holds** | 2022-26; 2018-21: 88, 66, 18, 7 ± 5 of 180 | measured | "coin" is against the average coin of the same state on the same day | the common question (when do coins rise) is what it answers; choosing coins is untouched ground, or empty | `who.csv` |
 | **Its gain in agitation is a few days**: 61 of 1,222 make 116 % of it; all 25 coins are up | 2022-26; 2018-21: 80 % | measured | | never miss a day: being out is the dear mistake | `who_agitated.csv` |
 | **Being in at the start of agitation is not shown to pay more**: bought an hour after it begins, 24 h: 24 bps (1.4 errors) | 2022-26; 2018-21: 104 (2.7) | not known | 5,809 beginnings, in clumps | no hurry; the bot already takes 24 % of its gain on that first day | `entry.csv`, `entry_market.csv` |
+| **A flat stretch is chance**: over 5 to 20 days the average coin goes 0.95 to 1.05 of the distance that the same moves would go with ways drawn at random; one stretch says nothing good of the next (link -0.06 to -0.12) | 2018-21 and 2022-26 | measured | coin by coin 6 to 11 % LESS straight than chance | no use waiting for "a market that goes somewhere": it cannot be seen coming from its own path | `straight_level.csv`, `straight_lasts.csv` |
+| **Busy markets go no further, they shake more**: after the busiest fifth against the quietest, the next 5 days move 60 % more and end 20 % further; less straight, 0.084 against 0.108 | 2022-26; 2018-21: 76 %, 35 %, 0.084 against 0.106 | measured beyond luck (both periods); why: guess, traders answer each other | nothing for a follower | a stop or a target set by swing is hit more by noise after busy days | `straight_goes.csv`, `straight_luck_*.csv`, `straight_fifths_*.csv` |
+| **The bot needs a rise, not a direction**: in 10-day stretches -7 bps a unit held a day when the average coin falls straight, 119 when it rises straight (link 0.53, 7.5 errors); straightness alone 0.15 | 2022-26; 2018-21: 26 and 195, link 0.51 | measured | straight falls are its worst stretches, not flat ones | what is missing is a gain in straight FALLS | `straight_bot.csv` |
+| **What stopped in 2025 is its choice of days**: 41 ± 10 bps a unit held a day to 7 ± 11; the coin held (0 to 3) and the inside of the day (7 to 12) did not change | 2022-24 beside 2025 to 2026-08; 51 in 2018-21 | half measured: the plain trend it follows turned from +0.33 to -0.31 bps of the account a day; the rest from 1.55 to 0.73 | 2.2 errors, and the cut was chosen after seeing the years | drop or shrink the plain trend part; keep the rest | `longs_parts.csv`, `longs_timing.csv` |
+| **The daily strategies choose days as well as before**, once the plain trend is taken out: 1.03, 1.04, 1.20, 1.01, 0.76 bps of the account a day from 2022 to 2026 (0.96 ± 0.32 in 2018-21, 0.90 ± 0.34 since 2025). The hourly ones went from 0.37 ± 0.16 to -0.22 ± 0.29 | every period | not known what they read: ten plain things of the market and eight of the coin do not hold it | chosen on all these years: flattered, by how much is not measured; hourly change 1.8 errors | weight by bar; where to look for what the bot knows | `rest.csv` |
 | **A bet begun in calm is as good as another once calm ends**: 40 ± 12 bps before costs, 30 net, against 34 ± 7 and 22 for bets begun between. While calm lasts: 11 ± 9, -1.5 net | 2022 to 2026; 2018-21: 120 ± 37 after, 14 ± 26 during | measured: what counts is the state today, not the day of entry | the position of a bar on a coin stands for a bet | do not refuse the bets begun in calm; leaving out only their calm days gives about 0.04 bps of the account a day: nothing | `bets.csv`, `ticket.csv`, `factors.csv` |
 | **Flat months are not calm**: calm 20 % of coin-days (22 in falling, 18 in rising months), average move a day 308 bps (359, 310), large days 20 % (21, 23). The bot earns 25 ± 20 before costs in agitation there, against 112 ± 22 in rising months | 12 flat months of 56 (average coin within 5 %); 2018-21: 6 months, 66 ± 44 against 184 ± 40 | measured: prices move as much, but the moves cancel out | the month is named after it ends; few months | a cure for flat months must work on coins that MOVE and go nowhere, not on quiet ones | `months.csv` |
 | **Calm lasts 18 to 20 hours (middle one), 1 in 10 over 58 to 90; the older, the longer it goes on**: chance to end within 24 h 57 % when under 12 h old, 37 % at 4 to 7 days, 31 % after 7 days | 2022 to 2026, 1,300 to 1,800 spells a year | guess: part comes from the 30-day yardstick, which falls slowly | spells by coin; coins go calm together | no spring that tightens: waiting longer does not bring the move nearer | `spells.json` |
@@ -96,6 +101,63 @@ Same way in all three groups (ours 2018-21: 89 and 16 a dollar), as written befo
 
 **Likely bursts.** At calm hours when much is traded for the coin, or just before 00 and 13 UTC, my 12 signals say no more of the way than at other calm hours: 24 differences, the largest 1.2 errors. The signals of dig `rise` were not published yet: this table is ready for them (`look8.py moments`).
 
+## What tells that moves will cancel out? (third part; `straight.py`, `straight2.py`)
+**Nothing tells it well enough to use. A flat stretch is what chance makes of ordinary moves; and it is not flatness that hurts the bot, it is the lack of a rise.**
+*Straight* = how far the price went over how much it moved, hour by hour, in stretches of 5, 10 and 20 days, one begun each day.
+
+| Straightness over that of the same moves with their ways drawn at random | 2018-21: 5, 10, 20 days | 2022-26 |
+|---|---|---|
+| The average coin | 0.98, 1.00, 1.05: luck | 0.95, 0.95, 0.95: luck (6 to 23 draws of 100 below) |
+| Coin by coin | 0.89, 0.90, 0.94 | 0.92, 0.92, 0.93: a little LESS straight than chance |
+
+- **It does not last.** Link of a stretch with the next: average coin -0.06, -0.11, -0.12 in 2018-21 and -0.07, -0.07, -0.06 in 2022-26. If anything a straight stretch is followed by a less straight one.
+- **What goes with it: noise before, less straight after.** After much swing (10 days over 90), agitation, or coins moving alike, the next 5 days are less straight: links -0.06 to -0.16, beyond luck in both periods. From the quietest fifth to the busiest, 0.108 to 0.084 (2022-26) and 0.106 to 0.084 (2018-21).
+- **But the distance hardly changes:** the next 5 days end 688 bps away after the quietest fifth, 827 after the busiest, while the hourly moves add up to 6,037 and 9,633. Busy markets make 60 % more way to go 20 % further.
+- **It gives nothing to a follower:** following the last stretch's way has no link that holds in both periods, whatever was known.
+- 114 cells a period: 22 and 28 at 2 errors, 7 and 6 by luck (95th: 11 and 10). All those that hold in both speak of straightness, none of what following pays.
+
+| The bot, bps a unit held a day before costs, 2022-26, stretches of 10 days | Fifth 1 | 2 | 3 | 4 | 5 | Link with its net gain |
+|---|---|---|---|---|---|---|
+| By straightness of the same stretch | 22 | 25 | 30 | 41 | 81 | +0.15 (2.6) |
+| **By straight and UP, down to straight and DOWN** | **-7** | 3 | 18 | 51 | **119** | **+0.53 (7.5)** |
+| By straightness of the stretch before | 29 | 33 | 41 | 48 | 50 | +0.07 (1.4) |
+| By agitation before | 28 | 25 | 29 | 41 | 72 | +0.14 (2.5); 2018-21 +0.15 (2.5) |
+
+So my "prices move and go nowhere" describes flat months, and does not explain the bot: with 5-day stretches the straight falls are its worst (-43), worse than the flat ones (27). Of all that is known before, only agitation tells its next gain, in both periods.
+
+**Is agitation easier to read for anyone?** No, it only rises more. In agitation neither the coin's own last day nor the market's says the way of the next day: links by year 2022 to 2026 -0.03, -0.02, 0.00, -0.10, +0.08 and -0.03, -0.02, +0.01, -0.12, +0.09 (`way.md`).
+
+## What chose the good longs to 2024? (fourth part; `longs.py`)
+**The choice of days, and most of it is not a plain trend.** Before costs, bps a unit held a day:
+| | 2018-21 | 2022-24 | 2025-26 | Change since 2025 |
+|---|---|---|---|---|
+| All | 91 ± 14 | 53 ± 9 | 21 ± 10 | -32 (2.3 errors) |
+| **Longer on the right days** | 51 ± 14 | 41 ± 10 | **7 ± 11** | **-33 (2.2)** |
+| Long on average | 21 | 5 | -2 | -7 |
+| Coin held | 0 ± 3 | 0 ± 2 | 3 ± 3 | +4 (1.1) |
+| Inside the day | 19 ± 6 | 7 ± 4 | 12 ± 6 | +5 (0.6) |
+
+What the choice of days earns, in bps of the account a day, cut between ten plain things known the midnight before (the average coin's moves of 1 to 90 days, distance under its high, share of coins up, agitation, swing, how alike) and the rest:
+| | 2018-21 | 2022 | 2023 | 2024 | 2025 | 2026 | 2022-24 | 2025-26 |
+|---|---|---|---|---|---|---|---|---|
+| All | 1.85 ± 0.52 | 1.74 | 1.46 | 2.02 | 0.31 | 0.58 | 1.88 ± 0.36 | 0.41 ± 0.50 |
+| The ten | 0.56 ± 0.25 | 0.16 | 0.30 | 0.28 | **-0.55** | 0.04 | 0.33 ± 0.15 | **-0.31 ± 0.21** |
+| **The rest** | 1.29 ± 0.41 | 1.58 | 1.17 | 1.74 | 0.86 | 0.54 | **1.55 ± 0.30** | 0.73 ± 0.44 |
+
+The bot does follow the plain things: its net side goes with the closeness to the 30-day high (link 0.33, 0.46, 0.42 in the three periods), the share of coins up (0.27, 0.45, 0.41), the 7-day move (0.30, 0.37, 0.33). But those said nothing of the next day (links -0.05 to +0.05 in every period), and since 2025 they cost. What earned is the rest, four fifths of it to 2024. It halved since, which is inside the error (1.5).
+**Caution:** the bot's strategies were chosen on all these years; part of "the rest" is that choice, and this table cannot tell how much.
+
+### What is "the rest"? (`rest.py`)
+**It sits in the DAILY strategies, and there it has not stopped.** Bps of the account a day earned by the choice of days:
+| | 2018-21 | 2022 | 2023 | 2024 | 2025 | 2026 | 2025-26 |
+|---|---|---|---|---|---|---|---|
+| **Daily strategies, the rest** | 0.96 ± 0.32 | 1.03 | 1.04 | 1.20 | **1.01** | **0.76** | **0.90 ± 0.34** |
+| Hourly strategies, the rest | 0.27 ± 0.24 | 0.55 | 0.11 | 0.34 | -0.15 | -0.32 | -0.22 ± 0.29 |
+| 4-hour strategies, the rest | 0.08 ± 0.04 | -0.04 | 0.02 | 0.14 | -0.03 | 0.03 | -0.01 ± 0.05 |
+| Daily strategies, the ten plain things | 0.49 ± 0.19 | 0.11 | 0.25 | 0.22 | -0.42 | -0.01 | -0.26 ± 0.17 |
+
+So what 2025 took is the plain trend part (daily strategies mostly) and the hourly strategies. I expected the hourly ones to carry the rest by buying after falls: wrong on both (it earns after falls and after rises alike). Each coin's own plain things add nothing: what is left stays 1.44, 1.59, 0.59. What the daily strategies read that these things do not hold is not known.
+
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
 - The first form of the months table counted missing coins as days without a large move (2018-21 showed 8 to 11 % of large days; it is 19 to 25). Rerun.
@@ -104,9 +166,9 @@ Same way in all three groups (ours 2018-21: 89 and 16 a dollar), as written befo
 No order book, news or options were read for the way out of calm. No checker has rebuilt these figures. The bot's strategies were chosen on all these years, so its level is flattered; only the differences between states are read.
 
 ## The questions this opens
-1. **Moving and going nowhere:** in flat months agitated coins move as much and pay a quarter. What tells, during the month, that moves will cancel out? (12 months only: it needs days or weeks as the unit.)
-2. **The state between since 2025:** 55 % of the money, from about 30 bps net to under 0. The longs lost it, about half with the market. What made the other half of their gain to 2024, and is it gone or only unlucky?
-3. **Why does an agitated market that is up go on rising,** and what was different in 2022, 2025 and 2026? The bot's gain hangs on that one question.
-4. **Is there anything in choosing the coin?** The bot gets nothing from it on 25 coins.
+1. **What is "the rest"?** Four fifths of what the choice of days earned to 2024 is not in ten plain things. The daily strategies hold it, every year. What do they read, and does it stand on strategies as they would have been chosen at the time? (One file of positions by strategy would answer; ours has bars only.)
+2. **The plain trend part since 2025:** the bot's net side still follows closeness to the 30-day high (link 0.42) and it now costs. Would the bot be better without it on coins and years not used to see it?
+3. **Straight falls** are its worst stretches. What gains then?
+4. **Why does an agitated market that is up go on rising,** and what was different in 2022, 2025 and 2026?
 
 Why nothing here leaks: each state, last move and usual day is read at a close, the next move starts one bar later; "large day" and the kind of month use what follows, so they describe and are never a rule.
