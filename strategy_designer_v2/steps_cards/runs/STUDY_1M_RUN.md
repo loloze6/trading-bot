@@ -340,6 +340,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 55. **What a cheaper trade is worth** (`fast/price/RUN.md`, first part): learning in agitation 0.11 % a day at Kraken's cost, 0.27 (0.07) at 5 bps, but a worst fall of 41 % there (0.12 at a 20 % fall, the bot 0.16); the whole bot 0.115 to 0.150. Kraken's fee falls only from 5 million USD traded in 30 days.
 
+56. **A small bet of fixed size on shared falls adds little to the bot** (`fast/falls/RUN.md`): +0.07 of Sharpe since 2022 (error 0.06), 0.0066 % a day, nothing at equal worst fall; at the live size 18 dollars of 100 are new money. Four years of new falls to prove it: not written down as a rule.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
