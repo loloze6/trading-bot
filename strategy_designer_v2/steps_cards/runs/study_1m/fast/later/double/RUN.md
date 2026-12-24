@@ -140,3 +140,34 @@ Then the money it ADDED: a coin and bar's position after the day is cut in two: 
 - The 11 against the 13 (13 against 6 in 2018-21), side by side: BTC and the average coin over the 30 days before, by day 5, day 10, and the month; day of the month of the first large day.
 **Expected (guesses):** C1: the bot is already long half of its usual size, adds that day, and the added part loses a little since 2022, gains in 2018-21. C2: seasons are told apart by day 7 to 10 (70 to 80 of 100), mostly because their gain has been made; what is left is nothing sure.
 **Why this can't leak:** each sign ends at the close where the counting starts; the bot's positions are those of its replay; "season" is a word for months that are over.
+
+# Third part: what was seen (12:12 Paris). Proves nothing alone; not rebuilt by a checker
+**C1. The bot does not chase the first large day: no fact to act on. It is in before it, gains that day, and since 2022 gets nothing in the five days after.**
+| Net, points of the account | 2018-21 (19 days) | 2022-26 (25) | 2022, 23, 24, 25, 26 |
+|---|---|---|---|
+| The day itself, beside ordinary days (error); above 0 | +0.31 (0.09); 15 | **+0.22 (0.05); 22** | +0.21, 0.21, 0.19, 0.19, 0.42 |
+| Days 1 to 5 | +0.16 (0.11); 16 | -0.06 (0.10); 12 | -0.39, -0.13, +0.17, -0.17, -0.01 |
+| Days 6 to 10 | +0.01 (0.08); 12 | +0.06 (0.09); 11 | |
+
+- Size held, net, % of the account: 2.4 going in (1.9 on ordinary days), 1.8 the day after, 3.5 after five days. It trims, then comes back; it does not rush.
+- **What it adds** after the day: 17 bps a unit a day (error 34) since 2022, ordinary days 29; -0.022 points beside them (0.090). Asked: a loss of 2 errors, 3 years of 5. **Not met.** What it held and kept: -9 bps (19) against 22, 1.8 errors. One case, 2022-11-04 (FTX), makes most of the loss.
+- 2025 and 2026 alone: 2 of 10 cases above 0 over days 1 to 5; ten cases, chosen after seeing.
+
+**C2. A season cannot be told early in a way that pays.**
+| Since 2022 | Day 3 | 5 | 7 | 10 | 15 |
+|---|---|---|---|---|---|
+| Chance that a season ranks above another month, by the average coin's gain so far (50 = coin toss) | 60 | 63 | 70 | 76 | 77 |
+| The same, only months when BTC rose over 5 % | 57 | 60 | 68 | 64 | 65 |
+| In a season: made so far; **left**, % | 2; 31 | 3; 30 | 5; 27 | 10; 21 | 13; 18 |
+| Left when the sign is in its high third, less the others, % (error) | -6.7 (6.3) | -4.9 (6.2) | +4.2 (6.3) | +2.2 (5.1) | +0.4 (4.3) |
+
+- **Two thirds of a season's gain is still ahead at day 10**, but the months that look like one by then are too often not one: nothing sure is left on average. Best of the 20 cells: 0.85 error in its weaker part; shuffled months give 1.57 five times in 100.
+- In 2018-21 BTC's gain by day 7 did say something: +20 % (8) left in the coins; since 2022 +5 % (6).
+- **The 11 against the 13:** alike before and by day 5 (BTC +1.1 and -0.1 % over the 30 days before; +1.7 and +1.7 % by day 5). By day 10 the coins are at +9.6 (3.7) against +1.8 (4.1), then BTC rises 21 % in the month against 12. First large day: day 16 in the middle, none at all in 5 of the 11. **What separates them is the size of BTC's rise, not something seen before it.** In 2018-21 (13 against 6) BTC rose as much in both.
+
+**Against what I expected.** Right: told apart by day 7 to 10, nothing sure left. Wrong: the bot does not add in a rush, and what it adds does not lose.
+
+| Fact for the register | Size and error | Years | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| The bot is in before the first large day, and gains that day | +0.22 (0.05) points beside ordinary days, 22 of 25 | 2022-26; 2018-21 +0.31 (0.09) | measured | nothing over the 5 days after since 2022 (-0.06, 0.10) | leave its entries alone | `later/double/` |
+| A season cannot be told early in a way that pays | day 10: 76 of 100 ranked right, but +2.2 % (5.1) left in the high third | 96 months | measured: by the time it shows, false ones look the same | two thirds of a true season is still ahead at day 10 | none | `later/double/` |
