@@ -1,4 +1,4 @@
-"""Twins, step back 4: only the first hour of the gap, on 15-minute bars.   VENV_PYTHON -W ignore twins/opening.py fetch | run | what | series | share
+"""Twins, step back 4: only the first hour of the gap, on 15-minute bars.   VENV_PYTHON -W ignore twins/opening.py fetch | run | what | series | share | once
 Where it comes from: first_hour.py. When a bet of break_it.py (d) opens, the coin gives back 0 bps in the first minute, 11 in 5, 27 in 15, 57 in 60 (t 9.1, each year above 0);
 the 23 hours after add nothing. THE IDEA WAS FORMED ON THOSE FIGURES: on the same coins (h, i) the result is not a proof, only the money it makes. The proof is j and k,
 coins those figures did not hold (j) or that the bot can trade (k).
@@ -20,6 +20,7 @@ from break_it import *
 import io, zipfile
 from concurrent.futures import ThreadPoolExecutor
 os.environ.setdefault("STUDY_CACHE", str(CACHE)); from fetch_binance_daily import get
+LAST = os.environ.get("TWINS_LAST", "2021-12")
 def setup():
     C, V = data("wide"); R = renewals(C, 3, 1); st = steps(R); D, Vd = C.resample("D").last(), V.resample("D").sum(); G = {"h": {}, "j": {}, "k": {}, "m": {}}
     for T in R:
@@ -37,19 +38,19 @@ def openings(C, ls, Z=3., hold=4, hedge=None, L=24, raw=False, rand=False, first
             c, tw = ls[T]; M = np.eye(len(c)); M[np.arange(len(c))[:, None], tw] -= .2; m = (q.index >= T) & (q.index < T1); q.loc[m, c] = q.loc[m, c].to_numpy() @ M
     q = q.loc[:, (q != 0).any()]; q.index = q.index + pd.Timedelta("45min"); f = pd.date_range(C.index[0], C.index[-1] + pd.Timedelta("45min"), freq="15min"); return q.reindex(f).fillna(0).rolling(hold, min_periods=1).sum()
 def fetch():
-    C, G = setup(); hu, U, out = CACHE / "quarter.pkl", pd.read_pickle(CACHE / "hourly_USDT.pkl")["close"], {}; need = {("BTC", "USDT", str(d)[:7]) for d in pd.date_range("2017-08", "2021-12-31", freq="MS")}
+    C, G = setup(); hu, U, out = CACHE / "quarter.pkl", pd.read_pickle(CACHE / "hourly_USDT.pkl")["close"], {}; need = {("BTC", "USDT", str(d)[:7]) for d in pd.date_range(os.environ.get("TWINS_FIRST", "2017-08"), LAST, freq="MS")}
     for ls in G.values():
         for T, (c, tw) in ls.items():
             for x in c:
                 b = x.split("_")[0]; s = U[b].first_valid_index() if b in U else None
-                for m in [str(d)[:7] for d in (T, T + pd.DateOffset(months=1)) if d < pd.Timestamp("2022-01-01")]:      # the month after too: a bet opened in the last hour must find its way out
+                for m in [str(d)[:7] for d in (T, T + pd.DateOffset(months=1)) if str(d)[:7] <= LAST]:      # the month after too: a bet opened in the last hour must find its way out
                     need |= ({(b, "USDT", m)} if s is not None and str(s)[:7] <= m else set()) | ({(b, "BTC", m)} if s is None or str(s)[:7] >= m else set())
-    need = sorted(need); assert max(m for *_, m in need) <= "2021-12"
+    need = sorted(need); assert max(m for *_, m in need) <= LAST
     def one(k):
         c, q, m = k
         try: z = zipfile.ZipFile(io.BytesIO(get(f"https://data.binance.vision/data/spot/monthly/klines/{c}{q}/15m/{c}{q}-15m-{m}.zip")))
         except Exception as e: return str(e)
-        x = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 4]); x = x[pd.to_numeric(x[0], errors="coerce").notna()].astype(float); return pd.Series(x[4].to_numpy(), pd.to_datetime(x[0].to_numpy(), unit="ms").floor("15min"))
+        x = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 4]); x = x[pd.to_numeric(x[0], errors="coerce").notna()].astype(float); return pd.Series(x[4].to_numpy(), pd.to_datetime(np.where(x[0] < 1e14, x[0], x[0] // 1000), unit="ms").floor("15min"))
     with ThreadPoolExecutor(40) as ex: got = list(ex.map(one, need))
     bad = [(k, g) for k, g in zip(need, got) if isinstance(g, str)]; print(len(need), "months asked,", len(bad), "missing", bad[:12], flush=True); S = {}
     for (c, q, _), g in zip(need, got):
@@ -70,6 +71,15 @@ def share():
     for g, n in (("h", "opening_top50"), ("j", "opening_51_100"), ("k", "opening_ours"), ("m", "opening_top25")):
         p = openings(C, G[g], hold=1); p = p[p.index.minute == 45]; p.index = p.index - pd.Timedelta("45min"); print(n, fast.share_signal(n, p.reindex(C.index), px, 1, folder=o))
     K = fast.panel("1h"); V = pd.DataFrame(1., K["close"].index, K["close"].columns); ls = twin_lists(K["close"].resample("D").last(), V.resample("D").sum(), renewals(K["close"], 3, 1)); print("gap_ours", fast.share_signal("gap_ours", -positions(K["close"], ls, hedge=None), K, 24, folder=o))
+def once():
+    """fast.py keeps a bet at constant size, buying more all the way down for free. Here the quantity is bought ONCE: in at the close of the decision (or 15 minutes later), out 60 minutes after, 19 bps of cost."""
+    C, G = setup(); Q = pd.read_pickle(CACHE / "quarter.pkl").ffill(limit=8); out = {}
+    for g in "hjmk":
+        p = openings(C, G[g], hold=1); p = p[p.index.minute == 45]["2017-12":]; b = p.stack(); b = b[b != 0]; T = [t for t, _ in b.index]; N = [c.split("_")[0] for _, c in b.index]; ix, col = Q.index, {c: i for i, c in enumerate(Q)}; v = Q.to_numpy(); i = ix.get_indexer(T); j = np.array([col[c] for c in N]); r = {}
+        for late in (0, 1):
+            e = np.minimum(i + 4 + late, len(v) - 1); x = b.to_numpy() * (v[e, j] / v[i + late, j] - 1) - 2 * fast.COST; ok = np.isfinite(x); d = pd.Series(x[ok], pd.DatetimeIndex(T)[ok].normalize()).groupby(level=0).sum(); d = d.reindex(pd.date_range("2018-01-01", "2021-12-31")).fillna(0); r["late" if late else "at once"] = {"bets": int(ok.sum()), "bps a bet": round(1e4 * float(x[ok].mean()), 1), "middle bet": round(1e4 * float(np.median(x[ok])), 1), "sharpe": fast.sh(d), "t": round(float(d.mean() / d.std() * len(d) ** .5), 2)}
+        out[g] = r; print(g, json.dumps(r), flush=True)
+    (HERE / "opening_once.json").write_text(json.dumps(out, indent=1) + "\n")
 _S = []
 def go1(j):
     if not _S: C, G = setup(); _S.extend([C, G, pd.read_pickle(CACHE / "quarter.pkl")])
@@ -84,6 +94,7 @@ def go1(j):
 if __name__ == "__main__":
     if sys.argv[1] == "fetch": fetch()
     elif sys.argv[1] == "share": share()
+    elif sys.argv[1] == "once": once()
     elif sys.argv[1] == "series": pd.concat([series(g) for g in "hjkm"], axis=1).to_csv(HERE / "opening_daily.csv.gz", float_format="%.6g")
     else:
         from concurrent.futures import ProcessPoolExecutor
