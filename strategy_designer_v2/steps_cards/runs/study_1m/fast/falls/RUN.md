@@ -140,23 +140,53 @@ More less less by year from 2019: +1.5, +4.4, +4.5, +6.2, +1.4, +7.1, +4.1, -1.0
 | **The bot does not lose after quiet falls, so holding less there does not help**: +1.0, +2.6, +1.5 bps on the 3 days after, an ordinary day 1.3; at half for 3 days Sharpe 1.77 to 1.79 and worst fall 214 to 280 bps | 2022-26, 70 falls; 2018-21: 2.93 to 2.82 | measured: its side is small and mixed there | its worst day (2022-11-09, -116) does follow one | leave its size alone | `less.csv`, `less_after.csv`, `less_worst_days.csv` |
 | **The shaken market holds on the coins of the time, dead ones in**: +3.65 % (4.8) against -0.28; link +0.32 (4.3) over all years | 2022-26, 109 moments; 2018-21 +3.31 and -0.65, 75 | measured: it is swing, with dollars traded (3.5 errors), not the straightness of the fall (0.00 to -0.13) | 159 of 184 moments are the same days as design's; 2026 the other way (4 moments) | the split does not come from choosing today's coins | `fight.csv`, `fight_inside.csv` |
 | **A fall that goes lower after the buy is not a loser**: lower after 4 h, then +1.89 (3.3); higher, +0.27 | 2022-26; no difference to 2021 | - | the worst still lose 14 to 18 % | no stop in the first hours | `why_early.csv` |
+| **Taking the bot's own fall bets soon after the shared fall does not pass**: Sharpe 1.76 to 1.89 since 2022 (+0.13, error 0.07), 2.95 to 2.43 before (-0.52, error 0.45) | 2022-26, 98 falls; 2018-21, 61 | measured: 12 March 2020 alone costs 282 bps, the 60 others gain 82; since 2022 the gain sits in the first hour (+3.8 bps a fall, 2.3 errors; later +0.5) | 1.6 % of the account more a fall: 0.09 bps a day | leave the fall bets at midnight | `early_3h.csv`, `early_late_3h.csv` |
 
 ## The next questions
 1. Freeze two rules side by side, every moment and the more agitated ones, cut as here, for a paper watch? 8 moments a year: about how long until told from 0 must be said first. 2. Is a shaken market the same thing as "a second leg": how many days since the shaking began? 3. Does agitation tell the other scales `cells` reads?
 
-## The bot's own fall bets taken at the hour: first reading, 4 clocks a day (14:25 Paris; NOT the one to judge)
-Terms fixed in `early.py` before any result. 22 of the 32 fall strategies moved (96 % of the family's money). Midnight proof done on one strategy only so far: more run at the end of the chain, before the full reading (8 clocks) is claimed.
+## The bot's own fall bets taken soon after the shared fall instead of at midnight: the mark is missed
+**In short: no. Since 2022 it adds +0.13 of Sharpe, before 2022 it takes 0.52 off, all of it on one day, 12 March 2020. The bot should not move its fall bets earlier as they are.** Terms fixed in `early.py` before any result (exits unchanged, only the falls shared by two thirds move, mark +0.1 of Sharpe in both periods and not less in more than one year).
 
-| Way A: held from the clock to midnight, then the record | 2018-21 | 2022-26 |
+**What "earlier" means.** At the first of 8 clocks a day (every 3 h) after the fall, each daily strategy decides as at midnight, on the 24 hours that end there, its 5, 20 or 60 days counted on that clock. None reads the weekday, so all can. 22 of the 32 moved (96 % of the family's money); the 10 others, held in fewer than 4 windows, keep midnight.
+**Proof.** Six strategies run at midnight by the same code against the bot's record: link 1.0000 in both periods for five, 0.9991 since 2022 for the sixth. 374 coin-days of about 134,500 are held here and not in the record.
+
+| Full reading, 8 clocks | 2018-21, exits unchanged | kept 24 h | 2022-26, exits unchanged | kept 24 h |
+|---|---|---|---|---|
+| Falls, moved | 64, 61 | | 105, 98 | |
+| Net a fall, bps of the account | -3.3 | -2.8 | +1.6 | +1.5 |
+| Bps of the account a day (errors) | -0.17 (-0.7) | -0.14 (-0.6) | +0.09 (+1.9) | +0.09 (+1.2) |
+| Sharpe of the bot | 2.95 > 2.43 | 2.95 > 2.46 | 1.76 > 1.89 | 1.76 > 1.86 |
+| Its change, error | -0.52, 0.45 | | +0.13, 0.07 | |
+| Gain a day at the bot's worst fall, bps | 2.62 > 0.94 | 2.62 > 1.00 | 1.30 > 1.39 | 1.30 > 1.23 |
+| Years less | 1 (2020: 3.36 > 2.17) | 1 | 1 (2026: -0.05 > -0.13) | 2 |
+| Same move on random days, change of Sharpe: middle, 95th | -0.01, +0.05 | | -0.03, +0.03 | |
+
+Other years, exits unchanged: 2018 2.84 > 2.84, 2019 2.68 > 2.74, 2021 3.04 > 3.10, 2022 1.57 > 1.57, 2023 2.62 > 2.90, 2024 3.02 > 3.34, 2025 0.99 > 1.12.
+
+| The clock came after the fall | 2018-21: falls, net bps a fall (errors) | 2022-26 |
 |---|---|---|
-| Falls moved | 53 | 81 |
-| Net a fall, bps of account | -1.5 | +2.2 |
-| Bps of account a day (errors) | -0.07 (-0.6) | +0.10 (+2.2) |
-| Sharpe of the bot | 2.95 > 2.75 | 1.76 > 1.88 |
-| Years less | 2 | 0 |
-| Clock came 0 to 1 h after: net a fall, falls | +1.7, 10 | +5.6, 14 |
-| 1 to 2 h | -2.2, 7 | -1.8, 13 |
+| 0 to 1 h | 22, -10.0 (-0.8) | 34, **+3.8 (+2.3)** |
+| 1 to 2 h | 14, +0.3 (+0.1) | 25, -1.0 (-1.2) |
+| 2 to 3 h | 19, +1.8 (+1.0) | 36, +1.3 (+0.7) |
+| over 3 h | 6, -3.2 (-0.9) | 3, few |
 
-- On this grid the mark is missed: the gain is only since 2022.
-- The loss of 2018-21 is one day: 12 March 2020, bought at noon, 4 hours after the line, cost 114 bps of the account; the 53 falls together lost 80. That fall went on to midnight. It is not removed: it is what an earlier bet risks.
-- Since 2022 the three best falls make 102 of the 176 bps.
+**Why**
+- **12 March 2020.** The line came at 08:01 UTC; at 09:00 the family would have held 9.4 % of the account long in place of 0.8. The coins fell a further third by midnight: -282 bps in one day, against +82 on the 60 other falls together. At midnight the bot bought nearly as much (8.5 %), after the fall. Waiting for the close is what protected it.
+- Described after the result, so not a pass: without that day the change to 2021 is +0.05 (error 0.06), still under the mark; within the hour +3.0 bps a fall, near the +3.8 since 2022.
+- **What is gained sits in the first hour.** Since 2022 the 34 falls with a clock within the hour give +0.11 of the +0.13; the 64 later ones +0.02 (error 0.05). It agrees with the checker: two hours, no more.
+- **Why so little a day: both factors.** The earlier bet adds 1.6 % of the account to the side held, gains 1.2 % on it, 21 falls a year: 0.09 bps a day. The bot makes 1.30.
+- Since 2022 the three best falls make 107 of the 159 bps.
+
+| Whom does the hour add? | 2018-21 | 2022-26 |
+|---|---|---|
+| Side held before the fall, at the hour, after midnight, % of the account | 1.3, 3.0, 1.7 | 1.1, 2.7, 1.5 |
+| Long at the hour, not after midnight: falls, net bps a fall | 10, +2.3 | 10, +6.4 |
+| Long after midnight, not at the hour | 0 | 1 |
+| Long at both: falls, net bps a fall | 49, -4.5 | 83, +1.2 |
+| Traded more a fall, % of the account | 2.4 | 2.5 |
+
+- Falls bought at the hour and missed at midnight are the ones that come back before the close; 10 in each period, too few to build on.
+
+**Read again how:** the mark was judged once, on way A with every fall in. Seen besides: way B, 4 lateness lines a period, the 4-clock grid (2.95 > 2.75 and 1.76 > 1.88, same answer). Files: `early.py`, `early_read.py`, `proof.py`; `tables/early*_3h.csv`, `early*_6h.csv`.
+**Next question:** the bet at the hour is largest when the fall is deepest (9.4 % on 12 March 2020). Is a bet of the same size at every fall, bought within the hour, worth its worst day? A new rule, seen after the fact: to be written and judged on days not yet read.
