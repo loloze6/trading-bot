@@ -33,3 +33,47 @@ A fact only: no rule, no filter, no list comes from it. 2022-01 to 2026-08-31 is
 
 - **Of the 17 euros of `later/more/`, about 8 are the cost rates, not the coins:** ours were charged their own measured rates (14.7 net), the others an assumed scale; on the same scale ours bring 6.7. Whether the others' true rates are as high as assumed is not known.
 - **What is left is not told from 0** (0.5 to 0.8 error), and without ZEC there is nothing left net. An error of 10 also means it could be 20 or more.
+
+# First reading, 2022-01 to 2026-08 (17:35 Paris)
+**Missing:** the coins BY RULE of 2022-24 are not all run yet (106 coin-quarters count as idle). So "gap" and "visible" of 2022-24 are not given here; what is LEFT does not use them and is complete.
+**Against coins of the same history and the same money traded, ours brought 25 euros more in 2022-24 (error 9) and 8 more in 2025-26 (10), before costs. The first is told from 0, the second is not. It comes with the coins' own prices: ours rose 16 % more a quarter than their alike coins, which nobody could know.**
+
+| 1,000 euros on one coin for a year (matched coins; one error) | Ours, prices alone | Alike | **LEFT, prices alone** | **LEFT, net, one cost scale** | LEFT, net, without ZEC |
+|---|---|---|---|---|---|
+| **2022-24** | 58 (16) | 33 (10) | **25 (9)** | **21 (9)** | 22 (10) |
+| **2025-26** | 20 (11) | 12 (12) | **8 (10)** | **5 (10)** | -1 (10) |
+| 2022 | 44 | 35 | 9 (7) | 7 (7) | 6 (7) |
+| 2023 | 57 | 40 | 17 (11) | 12 (11) | 15 (11) |
+| 2024 | 71 | 25 | 46 (18) | 41 (17) | 41 (20) |
+| 2025 | 16 | 11 | 6 (9) | 4 (9) | -4 (9) |
+| 2026, to August | 26 | 15 | 11 (22) | 7 (22) | 2 (22) |
+| All | 44 (12) | 25 (8) | 19 (7) | 15 (7) | 13 (8) |
+
+| Sharpe, equal shares, net, one cost scale, daily strategies | 2022-24 | 2025-26 | All |
+|---|---|---|---|
+| Ours, matched | 1.41 | 0.14 | 1.02 |
+| Alike | 0.68 | -0.14 | 0.42 |
+| Difference (error) | 0.75 (0.25) | 0.40 (0.51) | 0.70 (0.22) |
+
+Matched: 384 of 432 coin-quarters (without: BTC and ETH 19 each, PEPE, DOGE, XRP 3 each, SUI 1). 171 alike coins, 19 stopped inside a quarter (some died, some were swapped for a new coin). Money traded, alike over ours: 0.99; history: 1.00. A dollar traded before costs, 2022-24: 55 bps x 2.9 % a day on ours, 36 x 2.5 % on the alike.
+
+## Why (`why.py`; looked for after the result)
+| | Ours, price in a quarter | Alike | Difference (error over coins) | LEFT, prices alone | LEFT if both had moved the same (error) |
+|---|---|---|---|---|---|
+| 2022-24 | +16 % | 0 % | **16 (10)** | 25 | **14 (4)** |
+| 2025-26 | -4 % | -16 % | **12 (6)** | 8 | **1 (5)** |
+
+- **The bot follows a coin's own rise, and ours rose more than coins that looked the same at the time.** Where our coin did better than its alike coins: +81 euros left; about the same: +9; worse: -18 (2022-24).
+- About 11 of the 25 euros go with that higher rise; 14 remain when both moved the same. This last part is where the fit of the strategies to our coins would sit; it is not proof of it, and the line drawn through the cases is rough.
+- **Not one or two coins in 2022-24:** 20 of 23 bring more than their alike coins, and without the three largest 20 of the 25 remain. 2024 makes most of it. In 2025-26 it is ZEC (6 of the 8): 14 of 23, and -2 without the three largest.
+- Ours do not move more than the alike coins (90 % a year against 99): agitation is not the reason.
+
+## What cannot be separated
+- What is left holds together: the choice in 2026 of coins still alive and risen; the fit of strategies tested on these 25 coins; whatever was visible and is not in the match; chance.
+- **So, on 2022-24 and for the daily strategies, a coin of the same look brought about 0.4 of what ours brought net (15 against 36), and 0.6 before costs.** 21 euros of 36 is the most that choice and fit together can have added there, to one error of 9.
+
+## Does it agree with the Sharpe of 1.6 instead of 2.0 (`moving/`, 2022-24)?
+Yes in direction, and it says more, for a reason: list (a) there still held 125 seats of ours in 300, so 1.60 is not free of the choice. Its others alone: 1.18 against 1.91 for ours; the daily strategies alone 0.89 against 1.43. Here 0.68 against 1.41. Per dollar before costs: 0.72 there, 0.66 here. Different too: coins of the same size as ours here, the largest there; costs by place here.
+
+**Checks.** Set-up run again on days already known, both periods: 10,137 coin-days, no difference. "Prices alone" made again by other code: 25.1 and 8.0, the same. 8,790 coin-windows asked, none failed.
+**Against what I expected.** Right: about 25 left in 2022-24, told from 0; 2025-26 not told from 0. Not expected: 2024 alone makes most of it, and nothing is left without ZEC since 2025.
