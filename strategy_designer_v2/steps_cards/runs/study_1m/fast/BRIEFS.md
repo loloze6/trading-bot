@@ -191,6 +191,14 @@ Question: **which of the simple ideas already written work in 2022-24, though th
 - Write the list and its count BEFORE running. Many are tried at once: the bar for t follows the count, and add this check: how many would pass on the same list with the days shuffled in blocks of 20?
 - Say for each kept one whether it also held to 2021. Say too whether, over the whole list, what worked to 2021 still works in 2022-24 (the link between the two t values): that alone tells how much the old years are worth for choosing.
 
+## Direction 16: `filter`, which of the bot's own trades to take, and how large
+Question: **the learning model's direction is not tuned again; can a model instead say which of the bot's own bets pay, and give them more or less money?** The trade is already decided and mostly paid for, so a small advantage could count more than in a strategy of its own.
+- Known: direction 1's forecast of a move's size, as a condition, 2 variants, nothing; the bot earns most in agitation; the night's signals as conditions, nothing one by one. This asks them all together, once.
+- Rows: the bot's bets (`bot_positions_to_2021.csv.gz`, `bot_positions_from_2022.csv.gz`), what was known when each was taken (its strategy, its age, the coin's and the market's last moves and swing, how many bets are open the same way, funding, the hour), and its gain after costs to its end. Teach on the past only, renewed every 3 months, with a gap as long as the longest bet.
+- Rule 18: choose on 2022-24. At most 8 variants, written before, the simplest first (a table of averages by 3 things known, then one tree model). Total size held equal: the gain must come from choosing, not from betting more.
+- The mark, fixed now: beside the bot as it is, at equal worst fall, Sharpe +0.2 or more, in each of 2022, 2023, 2024 not worse, still +0.1 with trades one bar late. Then the checker, then my yes, then once on 2025 to 2026-08: Sharpe at least +0.1, and not from one coin or one strategy. Say how likely a truly useful filter is to pass.
+- The strategies were chosen on 2016 to 2021: their gains there are flattered, so say how the model does when it is taught only from 2022 on.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
