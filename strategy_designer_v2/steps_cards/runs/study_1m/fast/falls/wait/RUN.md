@@ -93,3 +93,36 @@ Against what I expected: right on the dollars dying out and on the clock; wrong 
 | Nobody visible starts the return | buyers' share, spot first, funding, clock, midnight, bitcoin: none told in both periods | 2018-26 | - | hourly data; who trades is not in it | stop looking for a buyer there | `falls/wait/who.py` |
 
 **Next question it opens:** decided at the 12th hour only on what is known then (dollars above the middle of the PAST moments): keep the position, or leave? One rule, to be written and frozen before it is looked at, on coins not used here (SOL, XLM, UNI, LINK, SHIB and the coins of the time). Not started: it is the study session's to say.
+
+# Stay or leave at the 12th hour? (`stay.py`, one rule frozen before any figure; `stay_after.py`, read after)
+**2026-12-24, 12:30 Paris. The rule does NOT hold: it gains +22 bps a moment over always staying, error 36, above 0 in 2 years of 5. The sign under it is there on coins not used to find it: when many dollars are still traded, the next 13 hours bring +255 bps, else -34: difference 289 (110), reached by 0.2 of 100 shuffles.**
+It judges the coins, not the moments: the same weeks as the find, and coins move together. Only moments to come can prove it.
+
+The rule: bought an hour after the sign; at the 12th hour, stay to the 25th if the perpetual dollars traded in hours 1 to 12 (each coin against its own 30 days before) are at least the middle of the EARLIER moments; else sell. 9.5 bps a side in both branches.
+
+| 2022-26, 109 moments, net bps a moment | TIME: 30 most traded of the time, dead ones in, 379 names | FIVE: SOL, XLM, UNI, LINK, SHIB |
+|---|---|---|
+| Always stay | +87 (57) | +115 (50) |
+| The rule | +110 (45) | +139 (44) |
+| **The rule minus always stay** | **+22 (36)** | **+24 (25)** |
+| by year 2022 to 2026 | +64, -5, +164, -16, -108 | +7, -21, +113, +14, +10 |
+| shuffles as good, of 100 | 1.4 | 0.1 |
+| Moments kept / left | 40 / 69 | 55 / 54 |
+| Hours 13-25: kept / left | +255 (94) / -34 (57) | +214 (70) / -48 (50) |
+| **Difference** | **289 (110)** | **262 (86)** |
+| by year | 518, 245, 603, 159, 18 | 156, 38, 611, 295, 258 |
+| Decided one hour later: the rule minus stay; difference | +25 (34); 233 (98) | +21 (24); 178 (79) |
+| 2020-21 (27 and 14 moments): the rule minus stay | **-100 (116)** | +56 (187) |
+
+- The conditions written: above 2 errors (no: 0.6), 4 years of 5 (no: 2), 5 shuffles of 100 (yes), above 0 on the five (yes). So: "the sign is there, the rule is not worth it", as written beforehand.
+- Why the rule gains little though the sign is true: the moments it leaves do not lose enough (-34 bps). It saves time in the market (out of 63 moments of 100 after 12 hours, a spread of 4.7 % instead of 5.9 between moments), not money. The few shuffles as good say only that leaving at random costs.
+- What luck does with so few: only moments left that lose more than about 110 bps on average could have been told.
+- A few moments carry much of it: without the 5 largest moves (all five on the right side on TIME, 2024-08-05 +20.6 % and 2024-04-12 -20.0 % first) the difference falls from 289 to 105, on FIVE from 262 to 176. The middle moment says the same, smaller: +176 kept, +60 left; 75 against 57 of 100 up. 2026: 18 on TIME.
+- The two groups choose the same branch in 73 moments of 100: they are not two proofs.
+
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| Dollars still traded 12 hours after a shared fall tell the falls that come back, also on coins not used to find it | next 13 h: +255 (94) against -34 (57) bps on the 30 most traded of the time; +214 (70) against -48 (50) on five others | 2022-26, 109 moments, threshold from past ones | unknown | same weeks as the find; 5 moments make over half of it; 2026 nearly 0 on coins of the time | where to put MORE at the 12th hour, not when to leave: leaving gains +22 (36) | `falls/wait/stay.py` |
+
+**What I would do with it:** no money. Write both branches down for each shared fall from now on (about 23 a year), beside A23's own paper watch: with 289 bps and this spread, some 60 to 70 moments, about 3 years, are needed to tell it at 2 errors from new moments alone.
+**Limits:** 2020-21 says little (27 moments); ordinary cost charged for small coins in a fall, where it is higher (the same in both branches). To rerun: `mkdir -p /root/events_data` (`later/data.py` needs it), `stay.py fetch` (4 minutes), `stay.py`, `stay_after.py`.

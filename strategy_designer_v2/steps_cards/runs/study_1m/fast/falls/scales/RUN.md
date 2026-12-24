@@ -65,3 +65,23 @@ A sharp fall of 4 hours inside a day that is not down does nothing. A day's fall
 
 ## Not looked at
 Scales under an hour (`calm` B16: the bounce within the hour since 2022); falls longer than a day; waiting orders inside the fall (`limits`).
+
+## Does agitation split the other scales too? (`shaken.py`, `tables/shaken.json`)
+Asked by the study session: is "the market comes back after a fall when it was already agitated" a fact about falls, or about the 39 agitated moments it was seen on? Eight cells, same definition of agitation, one vote an event, bought an hour later, held 24 h. Written before: it must hold in at least 4 of 8, on moments nobody had read.
+
+**Answer: no. 0 cells of 8 hold on moments nobody had read.** (Luck, agitation read at another time: 0.18 on average.)
+
+Gap in the next 24 h, more agitated less less agitated, bps (gap ± error):
+
+| Fall, shared by over 2/3 of the coins | Unread moments, 2018-21 | 2022-26 | All years | Every moment, all years |
+|---|---|---|---|---|
+| 2 h | +65 ± 62 | +61 ± 40 | +61 ± 34 | +86 ± 32 |
+| 4 h | +62 ± 95 | +70 ± 49 | +69 ± 45 | +87 ± 40 |
+| 6 h | +158 ± 134 | +67 ± 59 | +93 ± 57 | +116 ± 51 |
+| 12 h | +314 ± 186 | +53 ± 90 | +129 ± 82 | +200 ± 72 |
+
+Shared by 1/3 to 2/3 of the coins (all years, unread): -7 ± 30, +7 ± 33, 0 ± 39, +76 ± 57: nothing.
+
+- Over 2/3, the sign is right in both halves at the four scales, but the four scales read largely the same falls: this is close to one observation, not four. On every moment the four hold (as many by luck: 0.4 of 100), but those moments include the ones the idea was first seen on: not a proof.
+- Frequency is not given back: since 2022 on unread moments, after agitation, the 24 h pay +19 ± 34, +47 ± 40, +67 ± 49, +97 ± 77 before 19 to 32 of cost. None is shown to be above its cost.
+- **Repair.** The first run left out the events within 48 h of a listed moment on BOTH sides. That uses the future: a small fall that goes on becomes a listed moment, and was taken out, so what stayed had risen. It gave 1 cell of 8, same answer, with levels too good (up to +484). Now only the 48 h before are left out. The luck count on every moment was added in the same repair.

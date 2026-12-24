@@ -6,7 +6,7 @@ Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file,
 | Lead | State |
 |---|---|
 | The arithmetic | done, below |
-| 1. Capacity | done on 15 samples of the books (finding 13); sampling goes on |
+| 1. Capacity | done on 15 samples of the books (finding 13); 19 taken in all, stopped 2026-12-24: the machine restarts when idle, and direction 18 measures the cost better |
 | 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); read once on 2022 on: failed (finding 29) |
 | 3. Outside information | nothing found in 14 variants |
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
@@ -334,6 +334,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
     Inside an hour it goes deeper: on 2026-08-22 BCH's mark fell 12 % then closed the hour 6 % down. So held positions cost 50 times what the orders do, and that is the bot's ordinary risk, set by its size.
 
+53. **More coins do not help since 2025 either** (`fast/later/more/RUN.md` part 2, daily strategies, 135 added coins, 60 a quarter): Sharpe 0.29 together against 0.75 ours alone (-0.45, error 0.25); 2022-24 -0.38 (0.13). 1,000 euros on one coin for a year: ours 15 (6), a coin taken by rule -3 (4). The bot gained in 18 of 25 of their doublings, not in all as 2022-24 suggested. Our coins were picked alive in 2026: what that choice is worth is being measured (`later/choice/`). Correction: about 8 of the 17 euros of gap come from the cost rates (ours measured, theirs assumed); on one scale ours bring 7 (13), the added -2 (10).
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
@@ -470,7 +472,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 27. savings: money added and time (done, finding 45) | checker C | study-1m-checkerc-20261224 |
 | 30. crash: what the worst hours would really have cost (done, finding 52) | the learning session (2) | its branch |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies (done, finding 51) | the events session (6) | its branch |
-| 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
+| 23. venues: the same trade on other exchanges (first table: FACTS.md C14) | the twins session (9) | its branch |
 | 24. dear: leaving out the dearest coins (done, finding 47) | the premium session (7) | its branch |
 | 21. moving: the bot on the 25 coins most traded at each date, 2022-24 (done, finding 43) | the events session (6) | its branch |
 | 20. insurance: selling the swing that options expect | the twins session (9) | its branch |
