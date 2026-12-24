@@ -37,7 +37,7 @@ Sharpe BEFORE costs; must be around 0.
 | blocks of 173 hours | 6 | +0.33 | -0.17, 0.69 |
 | turned round by 5 weeks or more, past average taken out | 12 | **-0.04** | -1.04, 0.67 |
 
-All lose after costs in the last test (-0.86 to -2.45). Whole weeks are not a true zero: they keep the hour and weekday, the past average move, and leave about one week in place. The last test takes all three away and finds nothing. Its expectation was written before it ran, but it is the fourth form tried; I did not measure how much each of the three weighs. Even the highest draw (1.47) is far from the candidate's 6.1 before costs.
+All lose after costs in the last test (-0.86 to -2.45). Whole weeks are not a true zero: they keep the hour and weekday, the past average move, and leave about one week in place. The last test takes all three away and finds nothing. Its expectation was written before it ran, but it is the fifth form tried; I did not measure how much each of the three weighs. Even the highest draw (1.47) is far from the candidate's 6.1 before costs.
 
 ## Not looked at
 Kraken's own minutes (only its hours' first trade); the size that could be traded; Kraken Futures' prices (none here to 2021); the linear model; the author's 16 neighbours.
