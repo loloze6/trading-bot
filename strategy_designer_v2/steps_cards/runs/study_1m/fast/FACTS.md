@@ -84,10 +84,11 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 ## F. Coins against each other (dig `later`, 2022 to 2026-08; proves nothing alone; not rebuilt by a checker)
 | # | Fact | Size and error | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
-| F1 | **The middle coin loses to bitcoin every year** | 59 most traded of each 1 January, dead ones in, middle coin / BTC: 2022 -84/-64, 2023 56/156, 2024 -11/121, 2025 -74/-6, 2026 -27/-10 %; 7 to 25 of 100 beat it | guess: more coins for the same money (134 perpetuals in 2022-01, 698 in 2026-08, 42 and 45 bn USD a day); new supply about a tenth of the fall | the AVERAGE is made by a few coins that double: 18, 7, 0 in 2023 to 2025 | bitcoin held against the others, at true costs: next | `later/` |
+| F1 | **The middle coin loses to bitcoin 7 years of 8** (not in 2021: 183 against 60 %) | 59 most traded of each 1 January, dead ones in, middle coin / BTC: 2022 -84/-64, 2023 56/156, 2024 -11/121, 2025 -74/-6, 2026 -27/-10 %; 7 to 25 of 100 beat it | guess: more coins for the same money (134 perpetuals in 2022-01, 698 in 2026-08, 42 and 45 bn USD a day); new supply about a tenth of the fall | the AVERAGE is made by a few coins that double: 18, 7, 0 in 2023 to 2025 | F5 | `later/` |
 | F2 | It comes for all coins at once | 17 of 18 behind BTC in 2025-Q1 and Q4; 72 of 100 of the daily move is common in 2025, 54 in 2024 | measured | by month hardly seen beforehand | - | `later/` |
 | F3 | The coins that swing least do better the next quarter | rank link 0.26 (t 4.9), above 0 in 16 quarters of 19, 2022 as 2025 | guess: restless coins are bought dear | in money 9.9 % a quarter between thirds, t 1.7, before costs; the bot earns a little MORE on restless coins (t 2.2) | which coins to hold long, not which to trade | `later/` |
 | F4 | Many coins doubled in 3 quarters only | 8 in 2023-Q1, 14 in 2023-Q4, 13 in 2024-Q1, almost none since | unknown | - | the bot lives from those quarters: what makes them? | `later/` |
+| F5 | **Bitcoin held, the others sold: it pays when coins fall, and a few doubling coins can take the account** | 60 most traded, 2022-26, costs in: Sharpe 0.95 (0.42); 41, 6, 39, 90, 28 % by year; +9.4 % a month when coins fall (27 of 30), +6.9 flat, -9.2 when they rise; 523 net bps a dollar x 2.5 % of the account a day = 0.13 % a day; link with the bot -0.41 (1.59 to 1.94 at a quarter of the risk) | measured: 106 coin-months of 3,304 doubled, they cost 41 points a year, all the others bring 68 | **both judges refuse it:** places 101 to 160, account lost on one coin (RAVE, 0.26 to 10.9 USD in two weeks); 2018-21 -0.71, 2021 -96 % | the opposite bet to the bot: what tells a 2021 from a 2025? closing after +50 % limits the fall, adds no gain | `later/held/` |
 
 ## D. How to look, learnt from our own mistakes
 | # | Fact | Size | File |
@@ -101,4 +102,4 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 
 **None of sections E and F has been rebuilt by a checker yet.**
 
-**Being dug now:** `outside` (A13, A19), `calm` (B11), `cells` (C1, C2, C6), `later` (F1, F4), `book` (A2).
+**Being dug now:** `outside` (A13, A19), `calm` (B11), `cells` (C1, C2, C6), `later` (F4), `book` (A2).
