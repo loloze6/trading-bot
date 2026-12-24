@@ -1,6 +1,6 @@
 """How wide and how long is the hole of 22:00 UTC on the live bot's own 24 coins? It decides between "wait 3 minutes" and "wait 5".   VENV_PYTHON hole_width.py FOLDER_OF_BOOK_PY   -> hole_width.json (raw: /root/hole_width.jsonl)
 COSTS ONLY, past books rebuilt by spread/book.py, nothing after 2026-08-31.
-RULES, written before the fetch (2026-12-25, about 00:35 Paris): the 32 days since 2026-06-10 already drawn by holes.py and holes_again.py, no new draw. The 24 coins of portfolios/v28_24coins (read, not changed).
+RULES, written before the fetch (2026-12-25, 00:29 Paris): the 32 days since 2026-06-10 already drawn by holes.py and holes_again.py, no new draw. The 24 coins of portfolios/v28_24coins (read, not changed).
 - Instants from 22:00:00 UTC: -60, 20, 60, 120, 180, 240, 300 s. Cost of a side = 5 bps + half the round trip of 250 USD.
 - A WAIT IS ENOUGH if, at that instant and at every later one, (1) the average over coins and days is within 1 bp of the one at -60 s, and (2) the middle coin is over 1.5 times its -60 s on 1 day of 32 at most.
   The shortest of 2, 3, 4, 5 minutes that is enough is the answer; none: said so. Books absent or too thin for 250 USD are counted by instant: they are holes too, never averaged.
