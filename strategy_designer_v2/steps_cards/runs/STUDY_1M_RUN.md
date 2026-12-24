@@ -364,6 +364,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 67. **Being paid for waiting, with Binance as the true price: no** (dig 14, `fast/quote/RUN.md`; 7 coins, 242 proven windows; not checked): -7 to -17 bps a round, 0 of 7 coins pass. The first instant is positive, nothing is left after one second.
 
+68. **Families of strategies: no memory shown, and no split in money in 2025-26** (dig 15, `fast/families/RUN.md`; not checked). Link of a family's year with its next, to 2024: +0.13 (error 0.32); no variant written, equal weights stay. The followers' trend part lost since 2025, the same strategies held whole did not.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
