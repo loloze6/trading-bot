@@ -61,6 +61,21 @@ without. Not covered: 2016 to 2018-08 (the forecast needs a year of hours).
 | A lead: the falls made half or more in their last 4 hours come back more | +299 ± 117 bps in 24 h; +305 to 2021, +290 from 2022 | the only one of 24, as luck would give | guess: a rush ends sooner than a slide | to be counted on falls to come | the first thing to look at in each new fall | `shared.py` |
 | **How a count misleads** | the same falls, next 24 h: every hour +224 ± 25; one vote a fall, all its hours +287 ± 52; **bought at its first hour +159 ± 103**. 2026: +251 by the hour (46 hours of 5 falls, 23 of them on 6 February and 5 June), -46 at the first hour | our 25, 2022-26 | the hours inside a fall are not known to be inside until it is over | - | **one vote an event, at the hour it can be known** | `votes.py` |
 
+## What changed in 2026 for the largest expected moves? Nothing that can be shown (`change.py`; 25 coins of the time, 2019 to 2026-08)
+| Asked | 2019 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
+|---|---|---|---|---|---|---|---|---|
+| Of the really largest fifth of 4-hour moves, how many the forecast holds, of 100 | 41 | 51 | 56 | 29 | 42 | 50 | 34 | 40 |
+| (coin-hours it marks, of 100: what chance would hold) | 21 | 25 | 30 | 12 | 19 | 27 | 15 | 17 |
+| Next 4 h move there / elsewhere, % | 2.2 / 1.1 | 2.7 / 1.2 | 3.5 / 1.7 | 3.5 / 1.4 | 2.4 / 1.0 | 2.6 / 1.3 | 2.8 / 1.3 | 2.6 / 1.0 |
+| Likeness of the coins there | 0.76 | 0.81 | 0.75 | 0.82 | 0.74 | 0.79 | 0.84 | 0.79 |
+| Market's last 24 h against its next 24 h, there | -0.18 | -0.13 | -0.18 | -0.06 | -0.15 | -0.15 | -0.33 | -0.01 ± 0.17 |
+| the same, elsewhere | -0.05 | 0.00 | -0.06 | -0.01 | 0.00 | +0.11 | +0.03 | +0.05 |
+
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| **2026 is not out of the ordinary** | after a shared fall (1 coin in 3 or more, one vote each): -5 bps, and 46 of 100 earlier windows of 8 months were as low; the bot's hourly trades of the largest fifth: -21 bps, 15 of 100 were as low | 81 and 41 windows, which overlap | 8 months hold few falls | "not shown" is not "unchanged": only a large change could be seen | do not explain 2026, count it | `change.py` |
+| **When large moves are expected, the market's last day is partly undone; elsewhere it is not** | link of its last 24 h with its next 24 h: below 0 in 8 years of 8 (-0.01 to -0.33, one year's error 0.05 to 0.17); at 4 h also 8 of 8 (-0.04 to -0.11). Elsewhere around 0 at both | 2019 to 2026, 25 coins of the time; rises and falls together | guess: moves forced by borrowed money | a link of -0.15 explains 2 % of the next day; a year's average, known afterwards, is taken out, which pushes links a little below 0 | the general fact of which the shared fall is one case; for the bot: fade, or do not follow, a day's move in agitation | `change.py` |
+
 ## The next questions it opens
 Closed by the section above: 1. can the end be told from the middle (no, by what was tried); 2. does it hold before 2022 (weakly). Still open:
-3. what 2026 changed for the largest expected moves; 4. is learning's own part the hour it picks, or the coin; 5. the speed of the fall (last 4 hours), on falls to come: about one a month, so a year for 12 cases.
+(3. what 2026 changed: nothing that can be shown, above.) 4. is learning's own part the hour it picks, or the coin; 5. the speed of the fall (last 4 hours), on falls to come: about one a month, so a year for 12 cases.
