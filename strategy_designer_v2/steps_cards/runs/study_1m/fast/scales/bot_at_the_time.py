@@ -1,5 +1,5 @@
 """How much is the bot's replay to 2021 flattered by our 25 coins? Its strategies, unchanged, by the bot's own engine, on the coins most traded AT THE TIME.
-  VENV_PYTHON bot_at_the_time.py data | jobs | run [N] | judge      -> bot_at_the_time/<strategy>.csv.gz (coin-days to 2021), bot_at_the_time.json, .md
+  VENV_PYTHON bot_at_the_time.py data | jobs | carry | run [N] | dead | judge      -> bot_at_the_time/<strategy>.csv.gz (coin-days to 2021), bot_at_the_time.json, .md
 How: a private copy of the code outside git (~/replica; shared code untouched, not one line changed) whose price folder holds Binance spot's candles, cut at 2021-12-31, under the
 engine's file names. The same 77 strategies, windows, weights as the replay without hindsight (choose_trades.py). `run` is resumable, a coin a call.
 RULES, written before any result of this file (2026-12-24 Paris), days 2018-09-02 to 2021-12-31:
@@ -11,6 +11,9 @@ RULES, written before any result of this file (2026-12-24 Paris), days 2018-09-0
 - "Flattered" is said of a family, or of the bot, if X earns less than half of O per dollar traded; "not flattered" if at least three quarters; between, "in part". The error by drawing the 30-day
   blocks again (1,000 draws): if 0 is within 5 to 95 of 100 for the difference, "uncertain" is added. Families: the brief of the strategy; one table line for those of 3 strategy-windows or
   more, the others together. Also by bar (1d, 4h, 1h).
+- ADDED at 02:45 Paris, before the judge was read (a fault found by the study's session on 2022-24): the engine leaves out WHOLE a window a coin does not finish, so a coin that stops in one vanished with
+  its loss. Four did (BCC 2018-11-15, BCHSV 2019-04-22, BCHABC 2019-11-28, LEND 2020-10-12). `carry` writes their last price on to the end of the file; `dead` runs those coin-windows alone; they count
+  up to their last day, and are sold the day after, at that price.
 - What it cannot tell apart: coins picked knowing 2026, and strategies chosen for having worked on those coins (all were confirmed on our coins, on all years). Both make the figures of 2018 to
   2021 too high; X is free of the first and almost of the second.
 - Expected: the bot on M between half and three quarters of the replay's Sharpe; the hourly families the most flattered.
@@ -21,7 +24,7 @@ os.environ.setdefault("STUDY_CACHE", os.path.expanduser("~/study_cache"))
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
-HERE = Path(__file__).resolve().parent; REP = Path.home() / "replica"; RS = REP / "strategy_designer_v2/steps_cards"; DATA = REP / "trading-bot/local_data"; OUT = HERE / "bot_at_the_time"; JOBS = Path(os.environ["STUDY_CACHE"]) / "bot_jobs.json"
+HERE = Path(__file__).resolve().parent; REP = Path.home() / "replica"; RS = REP / "strategy_designer_v2/steps_cards"; DATA = REP / "trading-bot/local_data"; OUT = HERE / "bot_at_the_time"; JOBS = Path(os.environ["STUDY_CACHE"]) / "bot_jobs.json"; DEAD = JOBS.with_name("bot_dead.json")
 name = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
 def data():
     import at_the_time as W, unseen_coins as U
@@ -57,16 +60,36 @@ def jobs():
     J.sort(key=lambda j: ({"1d": 0, "4h": 1, "1h": 2}[j["bar"]], j["k"])); JOBS.write_text(json.dumps(J)); print(len(J), "strategies", sum(len(j["coins"]) for j in J), "calls", sum(len(w) for j in J for w in j["coins"].values()), "coin-windows", {b: sum(len(j["coins"]) for j in J if j["bar"] == b) for b in ("1d", "4h", "1h")})
 def engine():
     os.environ["PRICE_SERIES"] = "spot"; sys.path[:0] = [str(RS / p) for p in ("orchestration/common_record/helper", "../../live_preparation/coin_choice/helper", "common")]; import common_record as cr, backtest as bt; assert str(REP) in cr.__file__ and str(REP) in str(cr.coins.DATA) and str(REP) in str(cr.rb.BT); return cr, bt
-def one(j, cr, bt, pool, W):
-    t = time.time(); plan = Path(j["plan"]); cfg = plan.with_name(plan.stem + "_config.json"); dest = Path.home() / "replica_raw" / name(j["k"]); shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True); (dest / "config.json").write_bytes(cfg.read_bytes()); coins = list(j["coins"])
+def carry():
+    J = json.loads(JOBS.read_text()); L = {}
+    for c in sorted({c for j in J for c in j["coins"]}):
+        for bar, f in (("1h", "h"), ("4h", "4h"), ("1d", "D")):
+            p = DATA / f"kraken_{c}USD_{bar}.csv"; x = pd.read_csv(p, dtype={"timestamp": str}); x = x[x.number_of_trades > 0]; t = pd.Timestamp(x.timestamp.iloc[-1]); more = pd.date_range(t, "2021-12-31 23:59", freq=f)[1:]
+            if bar == "1h":
+                if t >= pd.Timestamp("2021-12-31"): break
+                L[c] = str(t.date()); print(c, "stops", t, "at", x.close.iloc[-1])
+            y = pd.DataFrame(0, index=range(len(more)), columns=x.columns).astype(object); y["timestamp"] = more.strftime("%Y-%m-%d" if bar == "1d" else "%Y-%m-%d %H:%M:%S"); y["close_time"] = (more + pd.Timedelta(bar) - pd.Timedelta("1s")).strftime("%Y-%m-%d %H:%M:%S.999")
+            for k in ("open", "high", "low", "close"): y[k] = x.close.iloc[-1]
+            q = p.with_suffix(".tmp"); pd.concat([x, y]).to_csv(q, index=False); q.replace(p)
+    DEAD.write_text(json.dumps(L))
+def dead():
+    cr, bt = engine(); W = json.loads(cr.WINDOWS.read_text()); L = json.loads(DEAD.read_text()); t0 = time.time()
+    with ThreadPoolExecutor(4) as pool:
+        for j in json.loads(JOBS.read_text()):
+            f = OUT / f"{name(j['k'])}.csv.gz"
+            if not f.exists(): continue
+            d = pd.read_csv(f); has = set(zip(d.coin.str.removesuffix("USD"), d.window)); need = {c: [w for w in j["coins"].get(c, []) if (c, f"w{w}") not in has and W[w - 1]["test"]["start"] <= z] for c, z in L.items()}; need = {c: w for c, w in need.items() if w}
+            if need: n, asked, bad, s = one(j, cr, bt, pool, W, need); print(j["bar"], j["k"][:60], f"{n} of {asked}, {s:.0f} s, not run {len(bad)}", bad[:1], f"| {(time.time() - t0) / 60:.0f} min", flush=True)
+def one(j, cr, bt, pool, W, only=None):
+    t = time.time(); plan = Path(j["plan"]); cfg = plan.with_name(plan.stem + "_config.json"); dest = Path.home() / "replica_raw" / name(j["k"]); shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True); (dest / "config.json").write_bytes(cfg.read_bytes()); coins = list(j["coins"]); want = only or j["coins"]
     per = cr.coin_windows(W, coins, cr.coins.usable, cr.coins.plan_warmup(sys.executable, cfg, j["bar"]), None, j["bar"])
     def call(c):
-        keep = [w for w in per[c][0] if w in j["coins"][c]]
+        keep = [w for w in per[c][0] if w in want[c]]
         if not keep: return 0, []
         s = f"{c}USD"; ok, bad = cr.rb.run_part(sys.executable, cfg, cr.rb.protocol(sys.executable, s, j["bar"], None, [W[w - 1] for w in keep], [f"{x}USD" for x in coins]), keep, dest / s, dest / s / "windows"); return len(ok), [(c, *b) for b in bad]
-    R = list(pool.map(call, coins)); n, bad = sum(a for a, _ in R), [b for _, x in R for b in x]
-    if n: subprocess.run([sys.executable, str(RS / "04_backtest/helper/chart_files.py"), str(dest)], check=True, capture_output=True); d = bt.book_days(dest, coins); assert d.day.max() <= pd.Timestamp("2021-12-31"); OUT.mkdir(exist_ok=True); f = OUT / f"{name(j['k'])}.csv.gz"; d.to_csv(f.with_suffix(".tmp"), index=False, float_format="%.7g", compression="gzip"); f.with_suffix(".tmp").replace(f)
-    shutil.rmtree(dest); return n, sum(len(w) for w in j["coins"].values()), bad, time.time() - t
+    R = list(pool.map(call, want)); n, bad = sum(a for a, _ in R), [b for _, x in R for b in x]
+    if n: subprocess.run([sys.executable, str(RS / "04_backtest/helper/chart_files.py"), str(dest)], check=True, capture_output=True); d = bt.book_days(dest, list(want)); assert d.day.max() <= pd.Timestamp("2021-12-31"); OUT.mkdir(exist_ok=True); f = OUT / f"{name(j['k'])}.csv.gz"; d = pd.concat([pd.read_csv(f, parse_dates=["day"]), d]) if only else d; d.to_csv(f.with_suffix(".tmp"), index=False, float_format="%.7g", compression="gzip"); f.with_suffix(".tmp").replace(f)
+    shutil.rmtree(dest); return n, sum(len(w) for w in want.values()), bad, time.time() - t
 def run(limit):
     cr, bt = engine(); W = json.loads(cr.WINDOWS.read_text()); J = json.loads(JOBS.read_text()); todo = [j for j in J if not (OUT / f"{name(j['k'])}.csv.gz").exists()][:limit]; t0 = time.time()
     with ThreadPoolExecutor(4) as pool:
@@ -76,7 +99,9 @@ def run(limit):
 def judge():
     import gzip, choose_trades as K, unseen_coins as U; fast, jr = K.fast, K.jr; J = {j["k"]: j for j in json.loads(JOBS.read_text())}; lost = [k for k in J if not (OUT / f"{name(k)}.csv.gz").exists()]
     held = json.load(gzip.open(K.STEPS / "orchestration/combine/portfolios/v28/honest.held.json.gz"))["distinct_bets"]; W = json.loads((RS / "04_backtest/windows/research_2016.json").read_text()); jr._dw = pd.Series({d: i + 1 for i, w in enumerate(W) for d in pd.date_range(w["test"]["start"], w["test"]["end"])}); alls = sorted(k for k, r in jr.ROWS.items() if jr.up.has_common_record(r)); P = []
-    M = pd.read_pickle(Path(os.environ["STUDY_CACHE"]) / "members.pkl"); m = M.stack(); before = M.shift(1).fillna(False).astype(bool).stack(); R = {k: pd.read_csv(OUT / f"{name(k)}.csv.gz", parse_dates=["day"]) for k in J if k not in lost}
+    M = pd.read_pickle(Path(os.environ["STUDY_CACHE"]) / "members.pkl")
+    for c, z in json.loads(DEAD.read_text()).items(): M.loc[z, c] |= M.loc[pd.Timestamp(z) - pd.Timedelta("1D"), c]      # its last day counts; sold the day after
+    m = M.stack(); before = M.shift(1).fillna(False).astype(bool).stack(); R = {k: pd.read_csv(OUT / f"{name(k)}.csv.gz", parse_dates=["day"]) for k in J if k not in lost}
     for s, hs in held.items():
         s = int(s); a, z = W[s]["test"]["start"], W[s]["test"]["end"]
         if a > "2021-12-31": continue
@@ -102,4 +127,4 @@ def judge():
     L = ["# The bot's replay on the coins of the time, to 2021 (`bot_at_the_time.py`)", "", "| Book | Sharpe | t | By year, 2018 to 2021 | A day at a 20 % fall, % | Coins a day |", "|" + "---|" * 6] + [f"| {n} | {out[n]['sharpe']} | {out[n]['t']} | {', '.join(str(v) for v in out[n]['by year'].values())} | {out[n]['a day at a 20 % fall, %']} | {', '.join(str(v) for v in out[n].get('coins a day', {}).values())} |" for n in ("R the replay as it is", "M all members", "O ours among them", "X the others")]
     L += ["", "Earned per dollar traded before costs, bps (cost 9.5):", "", "| | Strategy-windows | Our coins | The others | Difference, 5 to 95 of 100 | Reading |", "|" + "---|" * 6] + [f"| {n} | " + " | ".join(str(v) for v in o.values()) + " |" for n, o in out["lines"].items()] + ["", f"Coin-windows run, of those asked: {out['coin-windows run, of those asked']}. Strategies not run: {len(lost)}."]
     (HERE / "bot_at_the_time.json").write_text(json.dumps(out, indent=1, default=float) + "\n"); (HERE / "bot_at_the_time.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
-if __name__ == "__main__": {"data": data, "jobs": jobs, "judge": judge, "run": lambda: run(int(sys.argv[2]) if len(sys.argv) > 2 else None)}[sys.argv[1]]()
+if __name__ == "__main__": {"data": data, "jobs": jobs, "carry": carry, "dead": dead, "judge": judge, "run": lambda: run(int(sys.argv[2]) if len(sys.argv) > 2 else None)}[sys.argv[1]]()
