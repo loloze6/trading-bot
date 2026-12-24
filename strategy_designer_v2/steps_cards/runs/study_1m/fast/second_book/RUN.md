@@ -82,4 +82,48 @@ Full table: `second_book.md`. All after 9 bps a side; error of a Sharpe about 0.
 - **Checked:** `check.py`, separate code day by day from the raw prices: same Sharpes, largest daily gap 5e-7. No size sees the future (3 dates). Fed dates: 8 a year, 7 in 2020.
 - Seen after, not used: idea 2 filled at the same close it reads would have 0.46 for -0.83; one cannot know the close and trade on it, except with a price a few minutes before.
 
-**Next:** the one reading of 2022-01 to 2026-08 for ideas 5 and 8, marks unchanged, is asked of the study session. Already known of these years: the near cousin of idea 5 on the 8 listed markets gave -0.05 (finding 21), and stocks rose.
+
+## The one reading of 2022-01 to 2026-08, idea 5 alone: it FAILS, the dig is closed (2026-12-24, evening)
+The study session said yes for ONE idea, the trend; winter stocks stay unread (t 1.4 once holding is out). Rules in `final.py`, committed before the run. **Not a fully blind reading:** its cousin on 8 markets was known to give -0.05 on these years (finding 21). Count: 13 variants, 1 reading of 2022 on.
+
+| 2022-01 to 2026-08, after 9 bps a side | The 26 markets (the mark) | The 8 listed (shown) | The bot |
+|---|---|---|---|
+| **Sharpe (error)** | **0.18 (0.47)** | 0.47 (0.51) | 1.77 |
+| 2022 / 23 / 24 / 25 / 26 | 0.35 / -1.44 / -0.14 / 0.98 / 1.09 | 0.22 / -1.12 / 0.31 / 1.44 / 1.63 | |
+| with 5 % a year more on longs | -0.20 | 0.19 | |
+| Two factors | 28 bps a dollar x 3.9 % of the account traded a day = 0.011 % a day | 152 bps x 2.5 % = 0.038 % | |
+| Months when coins fall (26), % at a 10 % yearly swing (error) | -0.06 (0.50), 16 above 0 | | +0.06 (0.29), 13 above 0 |
+| flat (16) / rise (14) | +0.28 (0.70) / +0.38 (0.79) | | +0.64 (0.48) / +5.02 (1.01) |
+
+| Mark 4 | Asked | Found | |
+|---|---|---|---|
+| Sharpe | above 0 | 0.18 | yes |
+| Link with the bot, 7-day sums | under 0.2 | 0.08 | yes |
+| Beside the bot (`size/mix.py`) | +0.2 | **1.77 to 1.60: -0.17** | **no** |
+
+- As expected (-0.2 to 0.4, the +0.2 not met). Its gain, before costs, came from raw materials (+20 % in all at size 1); currencies -5, stocks +2.
+- **What it does not say:** with an error of 0.47, 0.18 tells neither a dead idea nor one truly worth 0.5. Even 0.5 would have been what one expects of a true one and would have proved nothing. What is sure is the size: at 0.2 to 0.5 it cannot lift a bot at 1.77 (it needs 0.42 to leave it where it is, 0.86 to add 0.2, counted 1 part for 2).
+- The 8 listed look better (0.47). It was written as shown only, it rests on 2025 and 2026, and 5 % a year on longs leaves 0.19: not a second candidate.
+- In months when coins fall it earns nothing: no shelter there.
+- Checks: sizes to 2021 from the new fetch equal the first ones within 1.3e-4; month labels of 2025-26 made by `elsewhere/`'s rule, equal on the three known months tried. `check.py`'s separate code covers the years to 2021 only; the reading itself was not rebuilt by someone else.
+
+## Facts for the register: which of the 12 are true before costs (`facts.py`, to 2021 only; no mark)
+Eight of 12 have a t over 2.5 before costs. "Left" = Sharpe before costs to the publication, then after it.
+
+| Fact | Size and error (before costs) | Years, markets | Left after publication | Why | Where it stops | What it can serve |
+|---|---|---|---|---|---|---|
+| **The night pays, the day does not need to** (4) | Sharpe 0.95, t 5.1; 2.2 bps a dollar traded | 1993-2021, SPY QQQ; every stretch above 0 | all: 0.91 then 0.99 | guess: paid for news one cannot trade | 9 bps a side: -2.98 | when to hold an index held anyway: enter before the close, not after the open |
+| **Stocks rise before the Fed speaks** (11) | 0.65, t 3.4; 13 bps a dollar | 1994-2021, SPY, 8 days a year; every stretch above 0 | two thirds: 0.73 then 0.47 | guess: the wait is paid | after costs 0.21 | a day to know, too rare to live on |
+| **Stocks rise at the turn of the month** (3) | 0.58, t 3.1; 22 bps | 1993-2021, 10 stock funds | published in 1988: all these years are after | guess: pay and pension money | -0.18 in 2013-17; after costs 0.34, t 1.8 | the timing of a purchase |
+| **Holding less when stocks swing** (6) | 0.57, t 3.1 | 1993-2021, 10 | **none: 0.71 then -0.13** (4 years) | guess | 2008-12, and from 2018 | nothing now |
+| **A short fall in a rising index comes back** (1) | 0.57, t 3.0; 40 bps | 1993-2021, SPY QQQ | half: 0.73 then 0.41 (27 bps) | guess: hurried sellers | 0.01 in 2008-12; after costs 0.44, t 2.35 | nearest cousin of the bot's fall bets (link 0.01) |
+| **A weak close is followed by a rise, a strong one by a fall** (2) | 0.56, t 3.0; 3.6 bps, filled at the next open | 1993-2021, 10; every stretch above 0 | three quarters: 0.59 then 0.45 | guess: last sellers go too far | dead by cost: -0.83 | an hour for an order already decided |
+| **What rose over 12 months goes on** (5) | 0.55, t 2.9; 184 bps | 1994-2021, up to 26 markets | to 2021 all: 0.57 then 0.55; 2022-26: 0.24 | guess: slow investors | 2008-12 and 2022-24 | real perhaps, too small alone |
+| **Stocks earn more in winter** (8) | 0.50, t 2.7; t 1.5 once holding is out | 1993-2021, 10; every stretch above 0 | all: 0.55 then 0.49 | guess; mostly the rise of stocks | not told apart from holding | nothing by itself |
+| Last year's winners against losers (10) | 0.22, t 1.0 | 2001-2021, 21 | none: 0.41 then -0.19 | - | not seen here | - |
+| Gold in autumn (7) | 0.03, t 0.1 | 2004-2021, GLD | **turned: 0.56 then -1.07 (t -3.0)** | looks like luck found by looking | since 2013 | a warning (D8's kind) |
+| Carry on 3 currencies (12) | -0.28, t -1.1 | 2006-2021 | none | 3 currencies are too few | not seen here | - |
+| The same month of past years (9) | -0.41, t -1.7 | 2005-2021, 21 | none: -0.44 then -0.39 | - | not seen here, short history (5 years asked) | - |
+
+**The lesson:** patterns of these markets are often true, and worth 2 to 40 bps a dollar when they trade often; at 9 bps a side they are for whoever pays 1. Those that trade rarely survive the cost and are worth 0.2 to 0.5, which a bot at 1.77 cannot use.
+**Not looked at:** the real cost of the bot's exchange on its index and metal perpetuals (9 bps is assumed; ideas 1, 3 and 11 hang on it); ideas inside the day; carry of raw materials; a smaller share than 1 part for 2.
