@@ -15,3 +15,5 @@ def test_check_waits_for_the_minute(): r = F.cost(B((0, q(85, 100, 100.)), (1, q
 def test_check_never_met_goes_as_today_an_hour_later(): r = F.cost(B(*[(m, q(85, 100, 100.)) for m in range(61)]), "X", 0, -1, 100, 5); assert r["minute"] == 60 and near(r["cost"], 1505)
 def test_check_is_blind_to_a_good_price(): assert F.cost(B((0, q(99, 90, 100.))), "X", 0, 1, 100, 1)["minute"] == 0
 def test_no_book(): assert F.cost({}, "X", 0, 1, 100) is None
+def test_nobody_on_the_other_side():
+    e = {"bids": [], "asks": [(100, 1e9)], "mark": 100., "post only": False}; r = F.cost(B((0, e), (1, q(99, 100, 100.)), (60, q(90, 91, 90.))), "X", 0, -1, 100); assert r["filled"] == 0 and near(r["cost"], 1005); assert F.cost(B((0, e), (1, q(99, 100, 100.)), (60, q(90, 91, 90.))), "X", 0, -1, 100, 2)["minute"] == 1

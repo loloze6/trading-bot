@@ -7,6 +7,7 @@ RULES, written before any book of these hours was rebuilt (2026-12-24)
   again at the next hour, 20 seconds after, under the same limits (as the live bot does); what is still not filled then is counted at the mark of that moment.
 - COST of an order, bps: the price got against the MARK at the first sending, in the direction that costs, + 5 of fee; the unfilled part carries the price's move over the hour, for or against. CHARGED by the replay: 9.5. In % of the account: share x cost; SIZE of a 20 % worst fall (orders.py).
 - Accounts: 540, 10,000, 100,000 USD: the same shares, larger orders. Our own orders move nothing for others.
+- Nobody left on the side the order needs: it is not filled (the live order would be refused), and the check waits.
 - THE CHECK, three versions, X = 1, 2, 5 %: an order is not sent while the best price of the other side is over X % from the mark, in the direction that costs; looked at again each minute for 59 minutes, sent at the first minute it is within; if never, at the next hour the order goes as today, no check.
 - EXITS and ENTRIES apart (orders.py). An order never made is not free: it is carried to the next hour's price.
 - BESIDE, `any order`: 250 USD bought and sold on each of the 25 coins listed, at every moment, whether the bot had an order there or not: how often the best price is over 1, 2, 5, 10 % from the mark, how often it is refused, and the cost. The bot's orders are few at these moments; this says what an order
@@ -38,11 +39,13 @@ def snap(c, t, n=8):
         if not m: k = R.get(f"{R.URL}charts/v1/mark/PF_{sym(c)}USD/1m?from={t // 1000 - 300}&to={t // 1000}")["candles"]; k = [q for q in k if q["time"] + MIN <= t]; m = k[-1]["close"] if k else None
         return {"bids": near(B), "asks": near(A), "mark": float(m) if m else None, "post only": po, "events": len(f) + len(b)}
     except Exception as e: return {"error": f"{type(e).__name__}: {str(e)[:80]}"}
-def bad(q): return q is None or "error" in q or not q["bids"] or not q["asks"] or not q["mark"]
-def away(q, s): L = q["asks"] if s > 0 else q["bids"]; return s * (L[0][0] / q["mark"] - 1) * 100
+def bad(q): return q is None or "error" in q or not q["mark"] or not (q["bids"] or q["asks"])      # one side empty is a fact of the crash, not a missing book (seen before any cost: 23 books, all of 2025-10-10 22h)
+def away(q, s): L = q["asks"] if s > 0 else q["bids"]; return s * (L[0][0] / q["mark"] - 1) * 100 if L else float("inf")
 def send(q, s, usd):
     """-> share filled, average price"""
-    L = q["asks"] if s > 0 else q["bids"]; lim = L[0][0] * (1 + .01 * s)
+    L = q["asks"] if s > 0 else q["bids"]
+    if not L: return 0., None
+    lim = L[0][0] * (1 + .01 * s)
     if q["post only"] or s * (lim / q["mark"] - 1) > .20: return 0., None
     left, qty = usd, 0.
     for p, z in L:
