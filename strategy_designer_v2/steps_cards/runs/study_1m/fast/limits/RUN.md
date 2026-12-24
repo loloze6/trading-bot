@@ -153,6 +153,8 @@ The worst hour is 2021-05-19 at 12:54 UTC, the worst day ends on 2020-03-13. The
 
 Fails. Not for the reason written before (the price leaving): on a tick, 4.4 bps a dollar are lost by waiting and 5.6 to 6.3 of cost saved. The whole answer hangs on whether an order barely crossed is filled, which candles cannot say: at the best price that is most of the orders. Only orders really placed could tell.
 
+**16. Running since 2026-12-24 01:22 Paris: how often is an order at the best price really filled on Kraken?** (`live/`; asked by the study session). `record.py` writes Kraken Futures' public stream for the 25 coins, `paper.py` follows a paper order of 25 USD on each coin at each full hour, behind the size shown. No order is sent, no key is used. Rules in `paper.py`'s header, written before any figure; result in `live/table.json`. First table due 08:00 Paris, a fuller one 16:00. After a container restart: `STUDY_CACHE=/root/study_cache setsid nohup limits/live/keep.sh &`; the hours missed stay missing, the orders already counted are in `live/orders.csv.gz`.
+
 ## Corrections
 - **Worst fall and largest use of money were too low** in my first messages (5 % and 45 %): midnight values hide what happens inside a day, and I had divided by the 20 coins of 2021 on days that had fewer. Valued by the minute: 11 to 13 %, and 67 %. The size for a 20 % fall was 3 to 4, it is 1.6 to 1.8. Sharpe and t (daily returns) do not move.
 - `fills_check.py` had been broken by a change of mine and was not rerun; fixed. The 2022 figures move by 0.1 at most (a position still held when the candles end is now counted); with the old behaviour the file is identical.
@@ -169,8 +171,7 @@ Fails. Not for the reason written before (the price leaving): on a tick, 4.4 bps
 Every hour, for each flat coin, cancel the last waiting order and place one at the new level; learn at once when it fills; then place the exit at a limit, and a market order at the 4th hour; count the money these orders could need. The market version needs only a look at the prices every minute.
 
 ## Next
-1. Crossing 3, the 15-minute return: the same doubt decides it (orders at the best price), so its strict fill will probably say no. 2. Direction 1's hourly patterns, direction 4's engulfing candle.
-A lesson for each: 2018 to 2021 flatter a return after a fall; a gain a fill of 90 bps there was 20 later. Ask for each candidate what is left if its gain a trade is divided by four.
+1. The real fills (finding 16). 2. Nothing else on waiting orders at the best price until they are known: crossing 3 and direction 1's hourly patterns were dropped with the study session (the strict fill would say no to both for the same reason).
 
 ## Not looked at
 Quoting both sides of thin coins; our own reversal strategies apart from the trend ones; forced closures (rule 6); a protection under the entry.
