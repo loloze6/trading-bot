@@ -360,6 +360,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 65. **The eight true ideas of other markets held as one book: not enough, closed** (dig 11, variant 14, one frozen reading, `fast/second_book/RUN.md`; not rebuilt). Sharpe to 2021: 0.79 at no cost, 0.57 at Kraken Futures' costs of that evening (0.86 asked); chosen only on the years before each: 0.35; 2018-21 alone -0.03; beside the bot 2.62 to 2.47. Their links (mean 0.16) are what stops them: 6 such ideas would do if truly unlinked. 2022 on not read. (Volumes of finding 21: the S&P 500's contract is PF_SPYXUSD; PF_SPXUSD is a coin.)
 
+66. **Kraken does not follow Binance by seconds** (dig 13, `fast/follow/RUN.md`; first reading, 734 moves on BTC, ETH, GRT, CRV; not checked): 86 to 99 of 100 of a move is there when it is complete on Binance. Taken 2 s after it loses 9 to 114 bps a dollar; 0 of 32 cells pass.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
