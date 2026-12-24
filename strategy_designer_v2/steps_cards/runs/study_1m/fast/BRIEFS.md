@@ -207,6 +207,14 @@ Question: **what will the bot most likely have won on 2027-12-31, from which sta
 - For each: the middle result, 1 in 10 worst and best, the worst fall on the way, the chance of losing half, the chance of 1,000,000 USD won. And the reverse: which start wins 1,000,000 with 1 chance in 2, in each world.
 - One page of plain words and two tables. Test: with gains drawn at zero the middle result is no gain.
 
+## Direction 20: `insurance`, being paid to insure others against swings
+Question: **do people pay more for protection against swings than the swings turn out to cost, and is that gain unlike the bot's?** The bot is one bet, coins rise (finding 33). This gain has another reason: those who hold coins buy protection, someone is paid to give it. Our bot trades futures and cannot hold it today: this is a measure of what a wider bot could earn, nothing to build.
+- Free public data, no key: Deribit's volatility index (BTC, ETH, from 2021-03) and its history of option trades (`https://history.deribit.com/api/v2/public/`). Rule 18: 2021-03 to 2024 choose, 2025-26 is read once, after the checker and my yes.
+- First the plain measure: expected swing over 30 days against the swing that came, by month: how often and by how much is the seller paid? Worst months? Its link with the bot's months and with the coins' (`bot_daily.csv.gz`)? In falling months, does it earn or lose?
+- Then a trade one could have made, from real option trades and not from the index: sell a call and a put at the money, 7 and 30 days, or one further out with the tail bought back; the price's risk removed once a day with the perpetual. Real prices paid by sellers, Deribit's fee, the spread, the hedge's cost. At most 6 variants, written before.
+- **The trap:** small regular gains hide a rare ruin. Show the worst day, week and month, and what 2020-03, 2021-05, 2022-06 and 2022-11 did or would have done (2020-03: the index does not exist, use the swing that came). Money held as guarantee counts: gain on the whole money tied up.
+- For the operator, in plain words: what it is, what it could add beside the bot at equal worst fall, what it would need (another exchange, who may use it, smallest order), what could go wrong.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
