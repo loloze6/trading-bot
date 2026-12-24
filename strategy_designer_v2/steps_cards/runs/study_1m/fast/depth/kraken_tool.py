@@ -8,6 +8,7 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent / "spread"), str(HERE)]; import book, measure as M
 L = Path("/root/depth/live.jsonl"); WIN = {"1 min": (60000, 1), "15 min": (900000, 8), "60 min": (3600000, 20)}
 def imb(b, a):
+    b, a = sorted(b, key=lambda q: -q[0]), sorted(a, key=lambda q: q[0])
     if not b or not a: return None
     m = (b[0][0] + a[0][0]) / 2; x, y = sum(p * q for p, q in b if p >= m * .99), sum(p * q for p, q in a if p <= m * 1.01); return [round((x - y) / (x + y), 4), round(x + y)] if x + y else None
 def save(k, v): f = HERE / "kraken_tool.json"; o = json.loads(f.read_text()) if f.exists() else {}; o[k] = v; f.write_text(json.dumps(o, indent=0) + "\n"); print(k, json.dumps(v))
@@ -23,7 +24,7 @@ def enough():
 def live():
     U = "https://futures.kraken.com/derivatives/api/v3/orderbook?symbol=PF_{}USD"
     def one(c):
-        try: d = json.loads(urllib.request.urlopen(urllib.request.Request(U.format("XBT" if c == "BTC" else c), headers={"User-Agent": "research-client"}), timeout=20).read()); return {"c": c, "t": int(time.time() * 1000), "x": imb([tuple(map(float, q)) for q in d["orderBook"]["bids"]], [tuple(map(float, q)) for q in d["orderBook"]["asks"]]), "far": [round(abs(d["orderBook"][s][-1][0] / d["orderBook"][s][0][0] - 1) * 100, 1) for s in ("bids", "asks")]}
+        try: d = json.loads(urllib.request.urlopen(urllib.request.Request(U.format("XBT" if c == "BTC" else c), headers={"User-Agent": "research-client"}), timeout=20).read()); return {"c": c, "t": int(time.time() * 1000), "x": imb([tuple(map(float, q)) for q in d["orderBook"]["bids"]], [tuple(map(float, q)) for q in d["orderBook"]["asks"]]), "rows": [len(d["orderBook"][s]) for s in ("bids", "asks")]}
         except Exception as e: return {"c": c, "error": str(e)[:80]}
     for i in range(6):
         with ThreadPoolExecutor(8) as ex, L.open("a") as f: r = list(ex.map(one, M.COINS)); f.writelines(json.dumps(q) + "\n" for q in r)
