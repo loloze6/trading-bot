@@ -1,4 +1,4 @@
-# What I expect, written before any figure (2026-12-24, 21:15 Paris)
+# What I expect, written before any figure (2026-12-24, 20:58 Paris)
 The design session's, before mine: 13 eaten by the 10 bps of fees on large coins, something left on small ones in agitated minutes; 14 positive before the queue, small in dollars.
 **Dig 13, mine**
 - BTC and ETH: Kraken's best prices have done half of Binance's move within 0.5 s and nine tenths within 2 s, in the middle move; the slowest tenth 5 to 10 s. GRT, CRV and the like: half in 1 to 2 s, nine tenths in 5 to 10 s.

@@ -1,5 +1,5 @@
 # The note on clocks (dig 13, 14), written before any price of one exchange was put beside the other's
-2026-12-24, 21:15 Paris. Seen so far: the format of the files and the speed of the downloads. No price compared.
+2026-12-24, 20:58 Paris. Seen so far: the format of the files and the speed of the downloads. No price compared.
 
 ## How each source stamps its time
 | Source | The stamp | Whose clock | Grain |

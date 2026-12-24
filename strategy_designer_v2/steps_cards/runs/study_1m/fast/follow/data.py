@@ -1,6 +1,7 @@
-"""Digs 13 and 14: the data. Public, past, no key, no live connection.   VENV_PYTHON follow/data.py binance | windows [COINS] | bitfinex | proof      -> /root/cache/follow (outside git, resumes)
+"""Digs 13 and 14: the data. Public, past, no key, no live connection.   VENV_PYTHON follow/data.py binance | windows [COINS] | around [COINS] | bitfinex | proof      -> /root/cache/follow (outside git, resumes)
 binance   the perpetual's trades of the 36 days (archive aggTrades): time ms, price, size, +1 when the buyer took.
 windows   Kraken Futures' order events and trades of plan.json's random windows, with a lead (BTC, ETH 60 s, others 5 minutes) that rebuilds the book: an order already there shows itself at its first event.
+around    the same around the moves drawn: BTC, ETH from 100 s before to 66 s after, and from 270 to 301 s after; the others from 120 s before to 311 s after.
 bitfinex  trades of BTC, ETH in the same windows: the third clock.
 The book is rebuilt by queue/replay.py (book, market), unchanged. proof: share of trades made at the best price rebuilt just before them (95 of 100 asked for; a window under it is thrown away and counted), windows where orders cross.
 Why this can't leak: files are read whole; what is known when is decided in the measures, by the exchanges' own stamps (CLOCKS.md)."""
@@ -60,6 +61,18 @@ def windows(coins):
         for c in coins:
             for p in PLAN: s = ms(f"{p['day']} {p['start']}"); tot += grab(D / f"win_{c}_{p['day']}.pkl.gz", c, s - LEAD(c), s + LONG.get(c, 60) * 60000, ex)
             print(c, round(tot / 1e6, 2), "M events", round((time.time() - w) / 60, 1), "min", flush=True)
+PIECES = lambda c: ((-100000, 66000), (270000, 301500)) if c in LONG else ((-120000, 311000),)
+def around(coins):
+    """the order events and trades around the moves drawn (moves.json), the first of each cell first, so that a part of them is a balanced part"""
+    M = json.loads((HERE / "moves.json").read_text()); n, w, tot = {}, time.time(), 0
+    for m in M: k = (m["coin"], m["day"][:4], m["X"], m["kind"]); m["rank"] = n[k] = n.get(k, -1) + 1
+    M = sorted([m for m in M if m["coin"] in coins], key=lambda m: (m["rank"], coins.index(m["coin"])))
+    with ThreadPoolExecutor(24) as ex, ThreadPoolExecutor(3) as three:
+        def go(m): return sum(grab(D / f"mv_{m['coin']}_{m['X']}_{m['t']}_{i}.pkl.gz", m["coin"], m["t"] + a, m["t"] + z, ex) for i, (a, z) in enumerate(PIECES(m["coin"])))
+        for i, k in enumerate(three.map(go, M), 1):
+            tot += k
+            if i % 24 == 0: print(i, "of", len(M), "moves", round(tot / 1e6, 2), "M events", round((time.time() - w) / 60, 1), "min", flush=True)
+    print("around done", flush=True)
 def bitfinex():
     for c in LONG:
         for p in PLAN:
@@ -92,4 +105,4 @@ if __name__ == "__main__":
     if k == "binance":
         with ThreadPoolExecutor(5) as ex: list(ex.map(binance, [(c, p["day"]) for c in COINS for p in PLAN]))
         print("binance done")
-    else: {"windows": lambda: windows(sys.argv[2:] or COINS), "bitfinex": bitfinex, "proof": proof}[k]()
+    else: {"windows": lambda: windows(sys.argv[2:] or COINS), "bitfinex": bitfinex, "around": lambda: around(sys.argv[2:] or COINS), "proof": proof}[k]()
