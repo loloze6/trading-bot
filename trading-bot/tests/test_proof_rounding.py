@@ -125,3 +125,11 @@ def test_a_midnight_written_without_its_hour_is_the_same_moment():
     assert a != b
     a, b = pp._on_our_columns(ours, [head, "2026-12-23 00:00:00,1.0,2.0,0.1,1000.0,2026-12-24"])
     assert a != b
+
+
+def test_a_proof_does_not_ask_git_about_the_whole_repository(monkeypatch):
+    from reporting import run_artifact as ra
+    monkeypatch.setattr(ra, "_RUN_GIT_SHA", {})
+    monkeypatch.setattr(ra, "_get_git_sha", lambda: pytest.fail("git asked"))
+    pp.without_commit_mark()
+    assert ra.run_git_sha() == "proof"
