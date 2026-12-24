@@ -16,6 +16,10 @@ def contracts():
     M["Kraken Futures"] = {}; have = {i["symbol"].upper() for i in ask("https://futures.kraken.com/derivatives/api/v3/instruments")["instruments"] if i.get("tradeable")}
     for c in COINS: s = f"PF_{ {'BTC': 'XBT'}.get(c, c)}USD".replace(" ", ""); M["Kraken Futures"] |= {c: [s, 1.]} if s in have else {}
     M["OKX"] = {i["ctValCcy"]: [i["instId"], f(i["ctVal"]) * f(i["ctMult"])] for i in ask("https://eea.okx.com/api/v5/public/instruments?instType=SWAP")["data"] if i["settleCcy"] == "USDT" and i["ctValCcy"] in COINS and i["instId"] == f"{i['ctValCcy']}-USDT-SWAP"}
+    M["OKX X-Perps"] = {}      # the contract OKX offers in the European Economic Area: its own book, in dollars, five years to its end
+    for i in ask("https://eea.okx.com/api/v5/public/instruments?instType=FUTURES")["data"]:
+        c = i["instId"].split("-")[0]
+        if i.get("ruleType") == "xperp" and c in COINS and i["state"] == "live": M["OKX X-Perps"][c] = [i["instId"], f(i["ctVal"]) * f(i["ctMult"])]
     M["Hyperliquid"] = {short(u["name"]) if not u["name"].startswith("k") else u["name"][1:]: [u["name"], 1.] for u in ask("https://api.hyperliquid.xyz/info", {"type": "meta"})["universe"] if not u.get("isDelisted")}
     M["Bitget"] = {short(i["baseCoin"]): [i["symbol"], 1.] for i in ask("https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES")["data"] if i["symbolStatus"] == "normal"}
     M["Gate"] = {short(i["name"][:-5]): [i["name"], f(i["quanto_multiplier"])] for i in ask("https://api.gateio.ws/api/v4/futures/usdt/contracts") if not i["in_delisting"] and i["name"].endswith("_USDT")}
@@ -27,7 +31,7 @@ def book(p, n):
     """[(price, size)] bids, asks, as served"""
     x = lambda L, a=0, b=1: [(float(q[a]), float(q[b])) for q in L]
     if p == "Kraken Futures": o = ask(f"https://futures.kraken.com/derivatives/api/v3/orderbook?symbol={n}")["orderBook"]; return x(o["bids"]), x(o["asks"])
-    if p == "OKX": o = ask(f"https://eea.okx.com/api/v5/market/books?instId={n}&sz=400")["data"][0]; return x(o["bids"]), x(o["asks"])
+    if p.startswith("OKX"): o = ask(f"https://eea.okx.com/api/v5/market/books?instId={n}&sz=400")["data"][0]; return x(o["bids"]), x(o["asks"])
     if p == "Hyperliquid": o = ask("https://api.hyperliquid.xyz/info", {"type": "l2Book", "coin": n})["levels"]; return x(o[0], "px", "sz"), x(o[1], "px", "sz")
     if p == "Bitget": o = ask(f"https://api.bitget.com/api/v2/mix/market/merge-depth?symbol={n}&productType=USDT-FUTURES&limit=max")["data"]; return x(o["bids"]), x(o["asks"])
     if p == "Gate": o = ask(f"https://api.gateio.ws/api/v4/futures/usdt/order_book?contract={n}&limit=100"); return x(o["bids"], "p", "s"), x(o["asks"], "p", "s")
@@ -47,7 +51,7 @@ def one(a):
     except Exception as e: return {"place": p, "coin": c, "error": f"{type(e).__name__} {str(e)[:60]}"}
 def picture(M, f=HERE / "books.jsonl"):
     t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()); R = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(9) as ex:
         for c in COINS: R += list(ex.map(one, [(p, c, m[c]) for p, m in M.items() if c in m]))
     with f.open("a") as g: g.writelines(json.dumps({"t": t} | r) + "\n" for r in R)
     return R
