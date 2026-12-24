@@ -50,3 +50,19 @@ Its public list (`futures.kraken.com/derivatives/api/v3/feeschedules`, read 24 D
 - **Out of reach, and mostly undone if reached:** at such an account the orders are larger, and an order of 2,500 USD already costs 1 bp more than one of 250, one of 25,000 costs 8 more (`venues/`).
 - Learning in the state would reach the first step at 64,000 USD, above the 11,000 to 17,000 its orders have room for (C12).
 - The same address also gives two "Consumer" lists at 25 bps. The bot paid 5 bps on its real order of 9 December (`live_preparation/06_live.md`), so it is not on them.
+
+## The bot AND learning in agitation, held together (`mixed.py`, `tables/mixed.json`)
+Asked by the study session. The combination rule is the one settled before (`size/mix.py`, 0a49a39778d), unchanged. Mark written first: Sharpe +0.2 over the bot alone at the same cost, and at least as much a day; what counts is learning filled a minute late at Kraken's mark. 12 readings, all below.
+
+| Bps a side | Bot alone: Sharpe; % a day at a 20 % fall | **With learning, a minute late at the mark** | At once | One hour late |
+|---|---|---|---|---|
+| Kraken's own | 1.65; 0.106 | **-0.29**; 0.078 | -0.11; 0.099 | -0.29; 0.066 |
+| 8 | 1.90; 0.130 | **-0.07**; 0.126 | +0.11; 0.143 | -0.07; 0.109 |
+| 6.5 | 2.02; 0.139 | **+0.02**; 0.143 | +0.20; 0.160 | +0.03; 0.136 |
+| 5 | 2.14; 0.149 | **+0.12**; 0.160 | +0.30; 0.177 | +0.13; 0.166 |
+
+(Sharpe: gained over the bot alone.) **NOT KEPT: a minute late, no cost passes, 5 bps included.** It passes only filled at the very price of the signal (6.5 at the limit, 5), a price one cannot have (D3).
+- By year at 5 bps, a minute late, Sharpe gained: 2022 **-0.57**, 2023 +0.56, 2024 +0.52, 2025 +0.06, 2026 +0.10. 2025-26 together: +0.08. All the help is in 2023 and 2024, as in the earlier final mix of `size/`.
+- **They are not independent:** link by day 0.24, and 0.28 in 2025-26. Had they been, the same gain would have given +0.40 (0.27 to 0.56) at 5 bps in place of +0.12, and +0.17 at 8 in place of -0.07.
+- The minute itself: learning alone goes from a Sharpe of 0.74 to 0.33 at Kraken's own cost, 1.84 to 1.44 at 5.
+- "A minute late at the mark" = Kraken's hourly mark, each trade paying its coin's move from hh:00 to hh:01 on Binance's perpetual (the mark by the minute is not on disk for these years).
