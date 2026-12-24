@@ -3,14 +3,14 @@ Observation to 2026-08-31, one vote an event, bought at an hour it can be known.
 State used: at least 2 in 3 of the coins fell over L hours, with moves above the 80th percentile of the year before (the design session's, at any length). It is a plainer one than `cells/LIST.md`: other falls, 16 a year.
 
 ## In three lines
-1. **The same fall at a smaller scale comes back less, and the cost stays the same: 0 of 22 scales passes.** No road from 16 times a year to many a month here.
+1. **At smaller scales no return is shown: 0 of 22 passes, and even at no cost none is 2 errors above 0 since 2022.** What is measured is at most a small return under an unchanged cost. No road from 16 times a year to many a month here.
 2. My lead (fast falls come back more) meets its written condition by a hair: +249 ± 123 bps, 2.3 of 100 by luck. It is weak, not proven.
 3. No size makes it large: on 3 coins, one account each time, +10 % a year seen, with a 38 % fall.
 
 ## Facts for the register
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
-| **The return of a shared fall shrinks with its scale; the cost does not** | since 2022, over 2 in 3 of the coins, held as long as the fall, bought an hour later, before cost: 1 h 0 ± 3 bps, 2 h +6 ± 5, 4 h +12 ± 9, 6 h +16 ± 14, 12 h +30 ± 30, 24 h +61 ± 59; cost in and out 19 to 32 | 2018-21: +10, +7, +7, -18, -116, +216 | measured: a smaller fall leaves less to come back; the fee does not shrink | nothing above cost at 2 errors at any scale; not even its sign to 2021 at 6 and 12 h | the operator's fractal idea: the shape repeats weakly, the money does not | `scales.py`, `tables/scales.csv` |
+| **The return of a shared fall shrinks with its scale; the cost does not** | since 2022, over 2 in 3 of the coins, held as long as the fall, bought an hour later, before cost: 1 h 0 ± 3 bps, 2 h +6 ± 5, 4 h +12 ± 9, 6 h +16 ± 14, 12 h +30 ± 30, 24 h +61 ± 59; cost in and out 19 to 32 | 2018-21: +10, +7, +7, -18, -116, +216 | measured: a smaller fall leaves less to come back; the fee does not shrink | nothing above cost at 2 errors at any scale; not even its sign to 2021 at 6 and 12 h | the operator's fractal idea: the averages rise with the scale, as a repeated shape would, but none under 24 h is told from 0 | `scales.py`, `tables/scales.csv` |
 | Shared by a third to two thirds: nothing above cost | 24 h: +29 ± 35 since 2022, +46 ± 54 before; 1 to 12 h: -10 to +29 | 2018 to 2026 | - | all 11 cells | wait for nearly all | `scales.py` |
 | Falls made half or more in their last 4 hours come back more: **weak** | each moment once, falls the lead was not found on: fast +391 ± 94 (51), slow +142 ± 79 (73): gap **+249 ± 123**; 2.3 of 100 by dealt labels | Kraken before 2018-09 +137 ± 316; plainer falls since +243 ± 106; coins 26 to 75 +87 ± 187 | guess: a rush ends sooner than a slide | falls of 3 % or more only: +194 ± 142 (8.6 of 100 by luck). First count said 262 ± 104: **42 of 63 falls of one judge were in the other, counted twice** | look at it in each new fall | `once.py` |
 | What the lead would be worth | our 25 coins from 2022, own costs, an hour later: fast +136 ± 85 net, 6.4 a year; slow -26 ± 76, 9.4 a year | fast by year: -112, +135, +396, +322, -84 | - | 2022 and 2026 again below 0 | 0.024 % of the account a day | `once.py` |
@@ -41,6 +41,17 @@ Worst single fall: -15.5 % at the sale, -20.8 % on the way. From 2 accounts on, 
 | here, coins of the time, plainer state, an hour later | +61 ± 59 |
 
 The same idea, three honest ways: 60 to 160 bps. The settings weigh as much as the fact.
+
+## At which cost in and out would each scale have earned? (no new cell: the gain before cost IS that cost)
+Over 2 in 3 of the coins, held as long as the fall, bought an hour later, 2022 to 2026-08:
+| | 1 h | 2 h | 4 h | 6 h | 12 h | 24 h |
+|---|---|---|---|---|---|---|
+| Earns if in and out cost less than, bps | 0 | 6 ± 5 | 12 ± 9 | 16 ± 14 | 30 ± 30 | 61 ± 59 |
+| Its distance from 0, in errors | 0.0 | 1.2 | 1.3 | 1.2 | 1.0 | 1.0 |
+| To 2021, before cost | +10 ± 5 | +7 ± 8 | +7 ± 15 | -18 ± 24 | -116 ± 50 | +216 ± 88 |
+| Paid today | 19 to 32 | | | | | |
+
+**A cheaper venue does not open these scales on this evidence:** at 5 bps in and out, 2 h would leave +1 ± 5, 4 h +7 ± 9, 6 h +11 ± 14, 12 h +25 ± 30 a fall, and 6 and 12 h lost to 2021.
 
 ## Is the 4-hour shared fall the real one, and the 24-hour one its shadow? No, the other way round (`shadow.py`)
 Next 24 h, bought an hour later, before cost, at the first hour of each kind (an ordinary day: +19 to 2021, -11 since):
