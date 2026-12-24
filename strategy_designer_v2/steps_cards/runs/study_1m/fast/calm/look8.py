@@ -32,7 +32,7 @@ def anyone():
         for j in range(3):
             r = {"rule": n, "state": N[j]}; x = (m * w).where((A == j) & w.notna() & m.notna())
             for e, (a, b) in ER.items(): v = x[a:b]; s, c = v.sum(axis=1), v.notna().sum(axis=1); r |= {f"{e}: bps": f(1e4 * s, c, s.index.to_period("W")), f"{e}: caught %": round(100 * float(s.sum() / v.abs().sum().sum()), 1)}
-            R.append(r | {str(y): round(1e4 * float(x[str(y)].stack().mean())) for y in YS})
+            R.append(r | {str(y): round(1e4 * float(x.loc[str(y)].stack().mean())) for y in YS})
     save(R, "anyone")
 def ages(S):
     O = {}
@@ -49,7 +49,7 @@ def entry():
         for n, w in (("long", w1 * 0 + 1), ("with the last day", w1), ("bought after a fall", (w1 * 0 + 1).where(w1 < 0)), ("bought after a rise", (w1 * 0 + 1).where(w1 > 0))):
             v = (x * w).where(b0); r = {"after it begins, h": h, "bet": n}
             for e, (a, b) in ER.items(): t = v[a:b]; r[e] = f(t.sum(axis=1), t.notna().sum(axis=1), t.index.to_period("W")); r[f"{e} number"] = int(t.notna().sum().sum())
-            R.append(r | {str(y): round(float(v[str(y)].stack().mean())) for y in YS})
+            R.append(r | {str(y): round(float(v.loc[str(y)].stack().mean())) for y in YS})
     save(R, "entry_market")
 def moments():
     C, H, S, q, V, K = M.hourly(); m = lambda n: H / H.shift(n) - 1; one = lambda s: pd.DataFrame({c: s for c in H}); hi, lo = H.rolling(720, min_periods=600).max(), H.rolling(720, min_periods=600).min(); G = {"last 4 h": m(4), "last 1 d": m(24), "last 7 d": m(168), "last 30 d": m(720), "place in 30 days": (H - lo) / (hi - lo), "takers 6 h": 2 * K.rolling(6).sum() / V.rolling(6).sum() - 1, "takers 24 h": 2 * K.rolling(24).sum() / V.rolling(24).sum() - 1, "dollars 24 h / 30 d": V.rolling(24).mean() / V.rolling(720, min_periods=600).mean(), "BTC last 1 h": one(m(1).BTC), "BTC last 4 h": one(m(4).BTC), "average coin last 1 d": one(m(24).mean(axis=1)), "last 1 d less the average coin": m(24).sub(m(24).mean(axis=1), axis=0)}
