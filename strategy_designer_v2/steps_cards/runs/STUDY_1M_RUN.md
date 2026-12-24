@@ -275,6 +275,15 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 41. **To 2021 the bot's replay is not flattered by our 25 coins** (direction 1, `fast/scales/RUN.md` section 11; same strategies and weights, only the coins change; "half to three quarters left" was expected). Sharpe 2018-09 to 2021: as it is 2.95; the 25 most traded at the time, dead ones in, 3.03; ours among them 2.85, the others, never chosen, 2.99. Gain a dollar traded: ours 52 bps, others 55; hourly 27 / 38, 4 hours 64 / 47 (flattered in part), daily 92 / 85. **So the strategies carry over to coins they never saw; a moving list is no better (+0.08, -0.28 to +0.46).** It does not free them of the choice of the STRATEGIES, confirmed on these years. On those prices the worst fall is 1.4 times deeper at equal risk (ours too): 0.21 % a day at a 20 % fall against 0.29 %, not explained.
 
+42. **The true cost by coin and year: the bot's figure falls from +55 to +47 % a year** (direction 18, `fast/spread/RUN.md`, Kraken's public order events, days drawn at random; `cost_by_year.py`, positions unchanged, 20 % worst fall). Bps a side, 5 of fee in, as the bot weighs its coins:
+| | 2022 | 2023 | 2024 | 2025 | 2026 | The bot a year | Sharpe | from 2025 |
+|---|---|---|---|---|---|---|---|---|
+| charged until now | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | +55.2 % | 1.77 | 0.66 |
+| orders of 250 USD | 15.0 | 12.9 | 9.5 | 8.6 | 9.6 | **+47.3 %** | 1.65 | 0.71 |
+| orders of 2,500 USD | 16.3 | 13.8 | 11.7 | 10.8 | 12.9 | **+36.7 %** | 1.48 | 0.44 |
+
+    So 9.5 is right today for the bot's small orders, was too low in 2022-23, and is too low for orders ten times larger. The mark price takes about 2 points more (finding 40). Not checked: the fee of 2022-23 (taken as 5); the cost in the fast minutes when the bot really trades; 2025 and 2026 rest on 4 days each. The outlook (finding 37) was drawn with 9.5 everywhere: its first column is a little high.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
