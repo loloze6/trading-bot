@@ -5,7 +5,7 @@ and of sales, constant.
 IT STANDS IF: above 0 in 95 of 100 draws; both neighbours of 4's length and the day late keep at least half the gain; 5 of 8 quarters gain. If not: a hint, nothing to propose."""
 import json, re, numpy as np, pandas as pd
 src = open(__file__.replace("_attack", "")).read(); src = src[:src.index("g = np.array([sh(book(np.roll")]; exec(compile(src, "on_the_bot", "exec"))
-H = M.zed if hasattr(M, "zed") else R.zed; z = R.sd(H(I[1])[1]); raw = (-z / 2).clip(-1, 1); pos = lambda h: raw.fillna(0).rolling(h, min_periods=1).mean().reindex(days).fillna(0).to_numpy(); assert np.allclose(pos(120), q)
+X0, m0 = R.zed(I[1]); raw = (-R.sd(m0) / 2).clip(-1, 1).where(X0.BTC.notna()); pos = lambda h: raw.fillna(0).rolling(h, min_periods=1).mean().reindex(days).fillna(0).to_numpy(); assert np.allclose(pos(120), q)
 def var(v, buy=1, sell=1, c=None, half=1):
     t = s * v[d] / 2 * half; t = np.where(s > 0, t * buy, t * sell); m = 1 + t; l = np.where(before, 1 + np.where(s > 0, buy, sell) * s * v[np.maximum(d - 1, 0)] / 2 * half, m); cost = x.c.to_numpy() if c is None else c; n0 = (x.gross - x.traded * cost - x.held * x.f).to_numpy(); return pd.Series(np.bincount(d, n0 * m - np.abs(m - l) * np.abs(x.held.to_numpy()) * cost, len(days)) / ncoin, days)
 c25 = cy.own(cy.large)[k.to_numpy()] * 1e-4 * T.SENT; gain = lambda v, u=b: round(sh(v) - sh(u), 3); O = {}; rg = np.random.default_rng(4); n = len(days) // 10; B = np.stack([b.to_numpy(), w.to_numpy()])[:, :n * 10].reshape(2, n, 10); D = []
