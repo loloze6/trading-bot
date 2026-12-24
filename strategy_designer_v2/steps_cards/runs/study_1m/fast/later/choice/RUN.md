@@ -77,3 +77,26 @@ Yes in direction, and it says more, for a reason: list (a) there still held 125 
 
 **Checks.** Set-up run again on days already known, both periods: 10,137 coin-days, no difference. "Prices alone" made again by other code: 25.1 and 8.0, the same. 8,790 coin-windows asked, none failed.
 **Against what I expected.** Right: about 25 left in 2022-24, told from 0; 2025-26 not told from 0. Not expected: 2024 alone makes most of it, and nothing is left without ZEC since 2025.
+
+# Complete (18:15 Paris): the coins by rule of 2022-24 are in
+**Of the gap between ours and a coin taken by rule, length of history and money traded explain nothing told from 0: 0 euros of 20 net in 2022-24 (error 5), 0 of 9 in 2025-26 (6).** 56 strategies, none failed; 16 of 792 coin-quarters by rule, 2022 to 2026, left out by the engine (too young), their money idle.
+
+| 1,000 euros on one coin for a year, net, one cost scale | Ours | By rule | GAP | of it visible | of it LEFT | of it unmatched |
+|---|---|---|---|---|---|---|
+| **2022-24** | 36 (16) | 15 (10) | **20 (8)** | **0 (5)** | **21 (9)** | -1 (1) |
+| **2025-26** | 7 (13) | -2 (10) | **9 (7)** | **0 (6)** | **5 (10)** | 4 (3) |
+| 2022 | 24 | 5 | 19 (8) | 12 (7) | 7 (7) | -1 |
+| 2023 | 31 | 19 | 11 (10) | -1 (7) | 12 (11) | 1 |
+| 2024 | 49 | 21 | 28 (18) | -11 (8) | 41 (17) | -2 |
+| 2025 | 5 | -5 | 10 (8) | 1 (6) | 4 (9) | 5 |
+| 2026, to August | 10 | 1 | 8 (10) | -2 (12) | 7 (22) | 4 |
+| All | 24 (11) | 9 (7) | 15 (5) | -1 (4) | 15 (7) | 1 (1) |
+
+Prices alone: gap 26 (9) in 2022-24, visible 2 (5); 15 (7) in 2025-26, visible 4 (6). Sharpe net, 2022-24: ours 1.40, by rule 0.84; 2025-26: 0.34 and -0.19.
+- "Visible" changes sign by year (+12 in 2022, -11 in 2024): old and much traded coins were better in 2022, worse in 2024. No use of it.
+- **What was wrong in the first reading:** "alive in 2026" is not the reason. The checker (part 19): random coins alive in August 2026 give 3. It is coins that ROSE. And money was matched on one quarter only: with a longer look the 21 falls to 11 to 15, not told from 0 (checker). `LONG.md` settles it. With coins and quarters drawn together the errors are 12 and 13, not 9 and 10.
+- Expected a quarter to a third visible: wrong, nothing.
+
+| Fact for the register | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| Our coins brought more than coins by rule, and neither history nor money traded says why | net, per 1,000 euros a year: 20 (8) in 2022-24, 9 (7) in 2025-26; visible 0 (5) and 0 (6) | 25 of ours, 241 by rule, 171 alike; daily strategies | measured: ours rose 16 and 12 points more a quarter than alike coins, and the bot follows rises | left falls to 11-15 with a longer look at money (checker), being settled | what a new coin should be expected to bring: about 15 in 2022-24, -2 since 2025, not 36 and 7 | `later/choice/` |
