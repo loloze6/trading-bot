@@ -43,7 +43,7 @@ def fund(p):
     return pd.concat(out) if out else None
 if __name__ == "__main__":
     if sys.argv[1] == "funding":
-        ps = [k.split("/")[-2] for k in ls("data/futures/um/monthly/fundingRate/", 1)]; ps = [p for p in ps if p.isascii() and p.endswith("USDT")]
+        ps = [k.split("/")[-2] for k in ls("data/futures/um/monthly/fundingRate/", 1)]; ps = [p for p in ps if p.isascii() and p.endswith("USDT") and p[:-4] not in FINAL]
         with ThreadPoolExecutor(24) as ex: r = [x for x in ex.map(fund, ps) if x is not None]
         d = pd.concat(r); d.to_pickle(OUT + "funding.pkl"); print(len(d), d.pair.nunique()); sys.exit()
     if sys.argv[1] == "first": ps = [c + "USDT" for c in FIRST] + ["BCHABCUSDT"]
