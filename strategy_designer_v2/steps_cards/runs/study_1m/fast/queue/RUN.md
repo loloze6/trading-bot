@@ -1,6 +1,6 @@
 # Direction 28, queue: was the patient order filled?
 
-**2026-12-24, 09:05 Paris. Outside one crash hour, waiting saves nothing: -0.5 ± 0.9 bp at 15 minutes. The written stop is not met to the letter, because that single hour carries the average (13.8 ± 14.3). My advice: close the subject, record nothing. The study session and the operator decide.**
+**2026-12-24, 09:05 Paris. Closed by the study session (nothing is recorded). Outside one crash hour, waiting saves nothing: -0.5 ± 0.9 bp at 15 minutes. The written stop is not met to the letter, because that single hour carries the average (13.8 ± 14.3). My advice, followed: record nothing.**
 
 ## What was done
 Direction 5's paper orders of 25 USD (its rules unchanged) on 60 past hours of Kraken Futures, 2024 to 2026-08, its 12 quietest of our 25 coins; 20 million order events; each fill proven by the order's place in the queue (`replay.py`, rules and stop committed before any cost; `plan.py`, the draw). Costs only, no strategy.
@@ -33,7 +33,14 @@ Saving against the market at once, bps, by the queue; at market at once costs 10
 Why: a post-only order would have met our price on 1,056 of 1,896 orders before a fill or the hour's end. The exchange refuses such an order; it is no fill. So its live figure "4.6 by touch, 7.4 by trades" should be read near 7.4.
 
 ## The crash hour (2025-10-10, 22:00 UTC): one case, not a measure
-At market at once: about 2,400 bps on ALGO, 3,700 on LDO, 1,800 on ONDO: the books were nearly empty, and the exchange refused some orders because the market was post-only at times. If the bot sent a market order in such an hour and it were filled at those prices, it would lose about a fifth to a third of what it trades. **Read in the code of this branch: `trading-bot/live/kraken.py`, `send_market_order`, sends with no price limit, and no live file looks at the distance between buyers and sellers.** Not known: whether Kraken itself limits how far a market order may go (it may), and whether the host runs this same code. To be checked apart; nothing changed here.
+"At market at once" in the table takes any price: about 2,400 bps on ALGO, 3,700 on LDO, 1,800 on ONDO from the middle of a nearly empty book. **Not all of it is what the bot would have paid.** Kraken's page says its order type (`mkt`) has "1% price protection" and not from which price. Read in the history of others' market orders (`market_orders.py`, a reading made after the result):
+| | |
+|---|---|
+| Ordinary hours, 2,530 market orders | the limit is 1.00 % from the BEST price of the other side for 94 of 100; from the mark for 9 of 100 |
+| Crash hour, 369 market orders | 254 filled, wholly or partly; **95 of them paid over 5 % from the mark, 33 over 15 %**, the dearest 19.2 % |
+| Refused by the exchange's price barrier | 67; no order passed with a limit over 20.0 % from the mark |
+
+So the 1 % does not protect from an absurd best price, only from going further. In such an hour a market order of the bot could be **filled up to about 20 % from the mark**, or refused, or left unfilled. In this branch `trading-bot/live/kraken.py`, `send_market_order`, sends with no price limit of its own, and no live file looks at the distance between buyers and sellers. Not known: whether the host runs this code. The mark is read by the minute, so these distances are rough. Nothing changed here.
 Also there: 2,762 "trades" in the public history have no order behind them (LDO: 105 in one millisecond, 41 % from the price). Probably positions given over by the exchange. Whoever reads lows and highs of trades on that day should leave them out.
 
 ## Limits
