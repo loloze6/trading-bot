@@ -117,7 +117,7 @@ def coins_of_the_time():
 def later():
     global JOBS
     sys.path.insert(0, str(HERE.parents[1] / "size")); import mix
-    hs = passed(); assert hs, "no variant passed to 2021"; X, b = S.build(fast.COINS, LAST, S.load(fast.COINS, LAST, HF)); C = b["close"]; P5 = price(list(C), C.index).where(C.notna()); JOBS = {"minute5": (X, b, P5, None), "close": (X, b, C, None)}; Q = pd.date_range("2022-01-01", "2026-10-01", freq="QS"); Z = say([("minute5", h) for h in hs] + [("close", 4)], Q, "later"); cost = own(fast.COINS)
+    hs = passed(); assert hs, "no variant passed to 2021"; X, b = S.build(fast.COINS, LAST, S.load(fast.COINS, LAST, HF)); C = b["close"]; P5 = price(list(C), C.index).where(C.notna()); JOBS = {"minute5": (X, b, P5, None), "close": (X, b, C, None)}; Q = pd.date_range("2022-01-01", "2026-10-01", freq="QS"); Z = say([("minute5", h) for h in hs] + [("close", 4)], Q, "later", 4); cost = own(fast.COINS)
     at = {"Binance, 5th minute": P5.where(b["age"] >= 2160)["2017":], "Kraken Futures, mark, 5 minutes after": pd.read_pickle(MARK)}; old = pd.read_csv(T / "past_daily.csv.gz", index_col=0, parse_dates=True); choices = json.loads(mix.CH.read_text()); R = {}; daily = {}; bot = mix.rd(mix.F / "bot_daily.csv.gz", stop="2026-08-31")
     for (w, h), z in Z.items():
         p = position(z, b, h); n0 = f"{'VARIANT' if w == 'minute5' else 'reference'} {h} h, taught from {'the 5th minute' if w == 'minute5' else 'the close'}"
