@@ -15,6 +15,8 @@
 | 14 | facts B19, B26 of the register | B19 HOLDS, on the coins of the time too; B26 is not broken on its moments, but new moments do not show it | `fall_hour.py`, `fall_shaken.py`, `fall_shaken_when.py`, `falls_more_fetch.py` |
 | 15 | fact B29, against or with the last day on shaken days | HOLDS MORE WEAKLY: made again on the market's day, gap between the sides not told from 0 | `fact_sides.py`, `fact_sides2.py` |
 | 16 | fact A38, the rise that holds falls behind in the hard years | HOLDS MORE WEAKLY: the split is there on its definition, its hard side rests on 2026 | `fact_high.py`, `fact_high2.py` |
+| 17 | fact C16, the exchange's value to the bot | HOLDS: +0.0144 % a day at Hyperliquid's price, +0.0074 at Deribit's | `fact_venues.py` |
+| 18 | facts C15 and C16 (table 1), what cost kills | C15 HOLDS; C16 HOLDS for the lines rebuilt, its two lines on the 106 effects NOT CHECKED; "empty" is shown for falls of 2 hours only | `fact_cost.py`, `minute_fetch.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -502,3 +504,38 @@ No hard year alone passes 2 errors (0.2, 0.9, 1.9).
 | **Half the gap, funding in: at 9.47; at 6.25** | **+0.0055 (2.0 points); +0.0036 (1.3)** | +0.0043 (1.6); +0.0028 (1.0) |
 
 **To say beside it:** of Hyperliquid's 0.0144 only 0.0026 is its published fee; the rest is one thin morning's order books (ATOM alone 17 %). Deribit's is all its fee: smaller, surer. These are the replay's 76 strategies on the 25 research coins, not the 15 that trade today.
+
+## 18. C15 and C16's table 1: what the price of a trade kills
+**C15 HOLDS. C16's table 1 HOLDS for the lines rebuilt; its two lines on the 106 effects are NOT CHECKED** (their positions are outside git). (`fact_cost.py`, `minute_fetch.py`; 2022-01 to 2026-08, first minute of the hour on file for 99.9 % of the coin-hours.) Learning's positions are its author's file: what is mine is the account, the costs, the minute and the mix, not the model.
+
+| % of the account a day at Kraken's own / 8 / 5 / 2 bps a side | Claimed | Mine |
+|---|---|---|
+| Learning in agitation, at the signal's price | 0.11, 0.19, 0.27, 0.35 | 0.108, 0.191, 0.269, 0.347 (0.07) |
+| Learning, all states | -0.30, 0.01, 0.19, 0.38 | -0.297, 0.006, 0.194, 0.382 (0.09) |
+| The whole bot | 0.115, 0.132, 0.150, 0.167 | the same (0.03) |
+| Bot hourly, own / 5 / 2 | 0.025, 0.042, 0.051 | the same (0.014) |
+| Bot daily and 4-hour, own / 5 / 2 | 0.090, 0.108, 0.117 | the same (0.029) |
+| **Learning in agitation, a minute late at the mark**, own / 5 | 0.05, 0.21 | **0.049, 0.210 (0.07)** |
+| Its Sharpe at once, a minute late: own; 5 | 0.74, 0.33; 1.84, 1.44 | 0.74, 0.34; 1.84, 1.45 |
+| Held with the bot, a minute late, Sharpe gained: own / 8 / 6.5 / 5 | -0.29, -0.07, +0.02, +0.12 | -0.27, -0.05, +0.04, +0.13 |
+
+Before costs, bps a dollar: learning in agitation 15.3 (2.6), all states 8.1 (1.4), bot hourly 19.6 (4.9), daily and 4-hour 41.9 (9.9); the years are the same as claimed.
+
+| Learning in agitation, a minute late, % a day | Kraken's own | 5 bps |
+|---|---|---|
+| All | 0.049 | 0.210 |
+| Without its 10 best days; 10 best and 10 worst | -0.058; 0.019 | 0.101; 0.176 |
+| Without its 3 best months | -0.027 | 0.126 |
+| **Without 2024** | -0.019 (0.069) | **0.111 (0.069)** |
+| Coins above 0, of 25 | 16 | 23 |
+
+**The mix, "not kept", is near its mark at 5 bps.** The mark is +0.2. The one choice moved: the bot's usual swing counted from 2022 only, and not with its days before, gives +0.18 in place of +0.13 (0.00 at 8 bps, -0.20 at Kraken's own). Neither passes; 2025-26 gives +0.09 in both.
+
+| Small shared falls (own coins of the time, dead in; one hour late) | Before cost, bps a dollar: claimed | Mine | Mine, bps an event | Could still be, at 2 errors | Cost of an event |
+|---|---|---|---|---|---|
+| 2 h (855 events) | 3.2 (2.7) | 2.6 | 5.1 (5.3) | 16 | 23 |
+| 4 h (532) | 6.1 (4.6) | 7.4 | 14.9 (8.5) | 32 | 23 |
+| 6 h (353) | 8.2 (6.9) | 5.6 | 11.2 (13.7) | 39 | 23 |
+| 12 h (177) | 15.1 (15.0) | 12.8 | 25.7 (27.5) | 81 | 23 |
+
+**To say beside it:** "EMPTY" follows the rule written, but only the 2-hour falls are shown to hold less than a trade costs. At 4, 6 and 12 hours the sample is too small to tell nothing from something: write "not shown". And learning at 5 bps, a price Kraken does not give, is half 2024: without that year it is not told from 0.
