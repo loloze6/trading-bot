@@ -32,7 +32,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[2]))
-from live.proof.portfolio_proof import p1_replay, sessions  # noqa: E402
+from live.proof.portfolio_proof import p1_replay, sessions, without_commit_mark  # noqa: E402
 
 RESULT = "alerts_proof.json"
 MAX_AGE_MIN = 25 * 60
@@ -108,6 +108,7 @@ def _check(run_dir, path, last, now, started):
 
 
 if __name__ == "__main__":
+    without_commit_mark()
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     if not Path(sys.argv[1]).is_dir():

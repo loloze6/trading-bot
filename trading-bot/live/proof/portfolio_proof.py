@@ -24,6 +24,7 @@ import datetime
 import gc
 import gzip
 import json
+import os
 import re
 import sys
 import tempfile
@@ -168,6 +169,14 @@ def _register_other_coins(dm, strategy, candles_dir, coin, coin_list, interval, 
                              required=True, scope=FEED_SCOPE[name])
 
 
+def without_commit_mark():
+    """For a process that only proves (called where this file and daily.py start): the engine marks its manifest with the
+    commit and a `git status` of the whole repository (1.87 million files: 1 GB and 6 s, beside the running bot); a
+    proof's manifests are thrown away with their folder, so the question is not asked (2026-12-24)."""
+    from reporting import run_artifact
+    run_artifact._RUN_GIT_SHA.setdefault(os.getcwd(), "proof")
+
+
 def p1_replay(run_dir, portfolio):
     """The backtest engine on the session's recorded candles (as the removed one-strategy path's replay did for one pair):
     the same warm-up start (the backtest's day), cut-off and costs; its per-bar record against record.csv, byte for
@@ -230,7 +239,7 @@ def p1_replay(run_dir, portfolio):
                          "engine_bars": len(theirs), "identical": ours == theirs,
                          "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
                                                                          "engine": theirs[first][:200] if first < len(theirs) else None}})
-            gc.collect()      # an engine's objects refer to each other: without it v28's nightly check reached 1 GB
+            gc.collect()      # an engine's objects refer to each other: freed now, the check stays at 0.27 GB (v28)
     return rows
 
 
@@ -472,6 +481,7 @@ def main(run_dir, kind, max_daily=None, max_cum=None):
 
 
 if __name__ == "__main__":
+    without_commit_mark()
     if len(sys.argv) not in (3, 5):
         sys.exit(__doc__)
     tol = [float(x) for x in sys.argv[3:5]] if len(sys.argv) == 5 else [None, None]
