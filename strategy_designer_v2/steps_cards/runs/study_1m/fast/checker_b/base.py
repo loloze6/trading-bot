@@ -74,7 +74,8 @@ def funding():
     return f
 def score(pos, ret, live, cost=9.5e-4, late=0, fund=None):
     """ret[T] = simple return close T-1 -> T. Returns the daily series and a dict."""
-    w = pos.shift(1 + late).fillna(0).div(live.sum(axis=1).shift(1).clip(lower=1), axis=0); r = ret.fillna(0)
+    n = live.sum(axis=1).replace(0, np.nan).ffill().shift(1)     # hours Binance was closed keep the count (corrected 2026-12-24: they counted 1 coin, so the hour after weighed up to 20 times too much)
+    w = pos.shift(1 + late).fillna(0).div(n, axis=0).fillna(0); r = ret.fillna(0)
     gross = (w * r).sum(axis=1); turn = w.diff().abs().sum(axis=1); net = gross - turn * cost - (0 if fund is None else (w * fund).sum(axis=1))
     k = IDX > TEST; day = net[k].groupby((IDX[k] - pd.Timedelta(hours=1)).normalize()).sum(); g, u = gross[k].sum(), turn[k].sum()
     sh = lambda x, n: x.mean() / x.std() * np.sqrt(n); wk = day.resample("W").sum()
