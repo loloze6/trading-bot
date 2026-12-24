@@ -1,6 +1,6 @@
 """Dig 7, falls: the bot's own fall bets taken at the hour of the shared fall instead of at midnight.   VENV_PYTHON falls/early.py [GRID]   -> falls/tables/early*.csv     (first: clock.py)
 Fixed before looking (asked by the study session, 12:25 Paris; written before any clock but midnight's proof had run).
-WHO: the fall family by name, 32 daily strategies; those the replay held in 4 windows or more are run on other clocks (23, with the most of its money: printed); the others keep midnight. Weights: the replay's of the window.
+WHO: the fall family by name, 32 daily strategies; those the replay held in 4 windows or more are run on other clocks (22, with the most of its money: printed); the others keep midnight. Weights: the replay's of the window.
 WHICH FALLS: calm's list from minutes, two thirds of the coins one usual day down (64 from 2018-09, 105 from 2022); only these move, all other days stay as they are.
 WHAT "EARLIER" MEANS: at the first clock hour (every GRID hours, 3 if all have run, else 6) at or after the minute of the fall, each strategy decides as at midnight, with the 24 hours that end there in place of the day, and 5, 20, 60 days of that clock (clock.py, the bot's engine unchanged). None reads the weekday, so all can. A clock at midnight changes nothing.
  A (first reading, the mark is on it): that position is held from there to midnight, then the record goes on: exits unchanged.   B: kept 24 hours from there, then the record.
