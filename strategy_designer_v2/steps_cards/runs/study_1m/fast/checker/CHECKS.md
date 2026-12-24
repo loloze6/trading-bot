@@ -8,7 +8,7 @@
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
 | 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
-| 10 | direction 21, the moving list | the partial table HOLDS; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py` |
+| 10 | direction 21, the moving list | the partial and the full table HOLD, the settled coins too; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py`, `moving_hourly.py`, `moving_settled.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -187,3 +187,13 @@ Both are under 1 held bar in 20. The first's gain moves by more than a tenth of 
 | 2023-24: less than that | 0.91 (10 seats) | 1.65 (4 seats) |
 
 The others that are large or have stayed do as well as ours; the shortfall is in coins just arrived on the list, or low on it. Ours in those same places did well, and ours were picked as alive in 2026: that part cannot be told from hindsight. Our coins when they are not among the 25 most traded: 1.77.
+
+### The full table and the settled coins (c): HOLDS
+| Asked | Found (`moving_hourly.py`, `moving_settled.py`) |
+|---|---|
+| Two of the ten hourly strategies (af0a2b52ce62, ac4f19e93ef6) from raw hourly prices, on SOL, BNB, LINK, MATIC, APT | 8,214 coin-days, 3,079 of them held or traded: none differs (largest gap 0.00001) |
+| The list (c), my own lists from 2021-Q1 | the same coins in 11 quarters of 12; 2024-Q4 has LTC in theirs only (ENA's listing to the day, one quarter earlier): 1.82 becomes 1.81 |
+| The account, 70 strategies | (a) 1.60, fixed 1.99, (c) 1.82, its ours 1.66, its others 1.72; each year the same; no coin-day counted twice between `days/` and `days_c/` |
+
+**What it carries.** (c) others less ours +0.06, error 0.45: no difference seen, which is not a proof that there is none. The others there are 56 coin-quarters: without SOL 1.36, without BNB 1.63, without LINK 1.65, without MATIC 1.98. (c) less fixed -0.17, error 0.22; (c) less (a) +0.22, error 0.18.
+The other 63 strategies' signals were not rebuilt.
