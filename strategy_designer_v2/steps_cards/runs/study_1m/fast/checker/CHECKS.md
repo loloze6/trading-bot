@@ -540,3 +540,41 @@ Before costs, bps a dollar: learning in agitation 15.3 (2.6), all states 8.1 (1.
 | 12 h (177) | 15.1 (15.0) | 12.8 | 25.7 (27.5) | 81 | 23 |
 
 **To say beside it:** "EMPTY" follows the rule written, but only the 2-hour falls are shown to hold less than a trade costs. At 4, 6 and 12 hours the sample is too small to tell nothing from something: write "not shown". And learning at 5 bps, a price Kraken does not give, is more than half 2024 (59 of 100): without that year it is not told from 0.
+
+## 19. F16, our coins against coins that looked the same at the time (`later/choice`)
+**HOLDS on its own definition; as "choice of coins + fit", HOLDS MORE WEAKLY.** (`fact_choice.py`, conditions committed before any gap, b0df316aed6; `fact_choice2.py`, written after its first figures.) The engine's coin-days are the author's (0c93ac24a61), taken as given. The match, the gap, the errors and the random sets are mine. 1,000 euros on one coin for a year, daily strategies.
+
+**The match** from my raw volumes and first dates: 432 coin-quarters of ours, as theirs; the same three coins in 425.
+| Gap, prices alone (error with coins and quarters redrawn together) | Claimed | Mine |
+|---|---|---|
+| 2022-24 | 25 (9) | **25.2 (11.9)**; net 21.5 (11.2) |
+| 2025-26 | 8 (10) | 8.0 (13.1); net 5.1 (14.2) |
+| 2022, 23, 24, 25, 26 | 9, 17, 46, 6, 11 | 9.5, 16.5, 45.6, 5.7, 11.2 |
+| One vote a quarter, 2022-24 | | 23.5 (8.8), 10 quarters of 12 above 0 |
+| One vote a day, blocks of 30 days, 2022-24 | | 23.6 (7.7) |
+
+| Broken down | 2022-24 | 2025-26 |
+|---|---|---|
+| Factor 1.5; factor 3 | 25.1; 25.5 | 6.1; 3.4 |
+| 1 nearest; 5 nearest (13 of 100 not run by the engine) | 23.9; 23.8 | 3.6; 9.5 |
+| Money only (30 of 100 not run) | 20.8 | 17.8 |
+| Without ZEC | 26.0 | 2.4 |
+| Without our 3 best; 3 best and 3 worst | 19.8; 27.3 | -2.4; 3.6 |
+| Without 2024 | 13.2 (11.2) | |
+| Without the 10 best days; 10 best and 10 worst | 11.8; 17.8 | |
+
+**Is the method fair? Yes.** 400 random sets of 23 coins the engine ran, each against ITS alike coins: 0.3 on average (spread 12.8); 2.8 of 100 do as well as ours. They hold about 68 coin-quarters each against 384 of ours, so they spread more: this is hard on the claim.
+**Is it because ours are still alive? Hardly.** Sets drawn among coins still traded in August 2026 gain 3.0 on their alike coins, not 25. Ours rose more, they did not merely survive (+16 % a quarter more; 13.8 (4.6) left where both rose the same: the author's figures come back). In 2025-26: -1.9 (5.0) left.
+**Does it need the fit? Not shown.** Rules fitted to nothing (held above its 20-day mean, its 50-day mean, its price of 30 days ago) give ours 169, 105, 136 more in 2022-24 (errors about 95), 54 to 64 % of what ours bring, against 43 % for the bot. Nothing here asks for a fit on top of the choice; the errors do not exclude one.
+
+**What weakens it: part of the gap could be seen at the time.** My control failed: the 60 coins most traded in late 2021, a list anyone had then, also beat their alike coins (34.5 (5.9)); the first 100 and 150 do not (3.7, -8.9). 18 of our 25 are in that 60. The match reads money over one quarter only; so a second condition, close money over a longer past, for every coin of ours:
+| 2022-24 | Prices alone | Net (ours, alike) |
+|---|---|---|
+| One quarter only (the claim) | 25.2 (11.9) | 21.5 (36, 15) |
+| **12 months too, factor 2; 3** | **13.5 (9.7); 14.5 (9.4)** | **11.0 (36, 25); 12.1 (36, 24)** |
+| **24 months too, factor 2; 3** | **16.3 (10.3); 17.6 (9.4)** | **13.8 (36, 22); 15.3 (36, 21)** |
+
+None is told from 0; in 2025-26 it is -0.7 to 3.4. **Two limits:** I looked for this after seeing the gap; and only 73 of 100 of the nearest coins by this match were run by the engine (82 in 2025-26), the rest being replaced by the next nearest that was. The missing ones would have to be run to settle it.
+
+**What share of the 2022-24 net gain should be held as flattered** (daily strategies, matched coins, 36 euros): **3 to 6 tenths, 11 to 21 euros; what was open to someone choosing at the time, 15 to 25.** 6 tenths is the claim's own match, 3 to 4 the longer one. One error on the first alone runs from 4 to 8 tenths.
+**To say beside it:** in 2025-26 the same coins brought 3 euros net and their alike coins -3: what to expect from here hangs more on those two years than on this share. The hourly and 4-hour strategies, BTC and ETH are not in it.
