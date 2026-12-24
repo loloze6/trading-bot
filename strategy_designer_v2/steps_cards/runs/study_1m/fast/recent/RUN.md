@@ -59,6 +59,18 @@ Above every one of the 1,000 deals, and positive in every family. **What was tru
 - Said before the run: if none passes, simple rules on these prices are closed at 9.5 bps, alone and together. They are.
 - Not done: the coins of the time (rule 17), asked only of a version that passes.
 
+## 4. How cheap must a trade be? (`costs.py`; no choice, no new variant; 2022-24, Sharpe after funding, error about 0.6)
+| All a trade loses, bps a side | 0 | 2 | 3 | 4 | 5 | 6 | 7.5 | 9.5 | Reaches 1.0 at | Traded a day |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `all` | 2.93 | 1.92 | 1.41 | 0.91 | 0.40 | -0.11 | -0.88 | -1.90 | 3.8 bps | 2.41 |
+| `all24` | 1.90 | 1.68 | 1.57 | 1.45 | 1.34 | 1.23 | 1.06 | 0.84 | 8.0 | 0.33 |
+| `paid` | 2.50 | 2.04 | 1.80 | 1.57 | 1.34 | 1.11 | 0.76 | 0.30 | 6.4 | 1.14 |
+| `band` | 2.68 | 2.25 | 2.04 | 1.82 | 1.60 | 1.39 | 1.06 | 0.62 | 7.7 | 1.00 |
+| the bot (spot ideas, traded prices, 82 % of its trades) | 3.04 | 2.89 | 2.81 | 2.74 | 2.66 | 2.59 | 2.47 | 2.32 | 26.7 | 0.06 |
+
+- The cost is all a trade loses, **the gain of the orders not filled included**. For rel24 that part took back the whole fee saved (`../patterns/RUN.md`, round five): 2 bps of maker fee is not a cost of 2 bps.
+- The bot's line is flattered: its strategies were confirmed on all years, these included. The books' members were not.
+
 ## Limits
 Our 25 coins are those alive in 2026 (rule 17), here too: it flatters both eras. Prices are Binance's spot, not Kraken's. The families overlap (a breakout is written in several of them), so 433 is fewer than 433 different ideas; the deals keep that overlap.
 
