@@ -4,7 +4,7 @@ Why this can't leak: recent.py's and together.py's notes; positions are known at
 import json, shutil, sys; from concurrent.futures import ProcessPoolExecutor; from pathlib import Path
 FAST = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(FAST / "cells"), str(FAST / "recent"), str(FAST)]
 import build as b; r = b.r; import numpy as np, pandas as pd; D = Path.home() / "price_cache"; TT = D / "recent_tables"; TT.mkdir(exist_ok=True); shutil.copy(FAST / "recent/tables/variants.json", TT)
-import together as g; g.T = TT      # nothing is written in recent/
+sys.path.insert(0, str(FAST / "recent")); import together as g; g.T = TT      # nothing is written in recent/
 if __name__ == "__main__":
     S = g.members(); W = json.loads((FAST / "recent/tables/members.json").read_text()); assert S["all"] == {n for k, v in W.items() if k.startswith("all") for n in v}; F, N = {}, {}
     with ProcessPoolExecutor(3) as ex:
