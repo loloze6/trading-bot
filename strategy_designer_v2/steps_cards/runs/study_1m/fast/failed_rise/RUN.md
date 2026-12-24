@@ -126,5 +126,22 @@ Binance's perpetuals, less the average coin on the same days; from the day of th
 ## 7. Dig 10b, the new low, judged on places 51 to 100 (low.py, low.json; frozen before): IT MISSES
 Before costs the fact is there again on coins that did not find it: +13.8 bps a day for the seller of a coin at a new 20-day low against the average coin (2.6 errors; above 0 in 6 years of 7, 2020 to 2026-08; +15.5, 1.9, in 2022, 2025 and 2026). After assumed costs (18 to 26 bps a side, half the money changing hands each day) +2.0 (0.4 errors), and +4.2 (0.5) in the three hard years: 2 errors were asked of both. Stopped there, as said; (a) to (e) not read.
 
+## 8. Dig 10c: does the bot lose by holding coins at a new low? A little, and not where it can be used (bot_low.md)
+Days already read, 25 coins; expected outcome written first. One vote a day; bps a dollar held a day, error in brackets.
+| The bot's longs | 2018-21 | 2022-24 | 2025-26 |
+|---|---|---|---|
+| Money on coins at a new 20-day low (fall family) | 18 % (29) | 23 % (35) | 26 % (35) |
+| Net gain, coin at a low; not | +103 (40); +64 (19) | +41 (22); +49 (16) | +23 (19); +1 (13) |
+| of it the average coin's move | +107; +71 | +56; +50 | +36; -3 |
+| **The coin's own part, low less not, the same day** | -32 (19) | **-21 (6)** | -3 (10) |
+| Longs moved off the lows onto the bot's other longs, bps of the account a day, net | -0.06 (0.09) | +0.27 (0.12) | -0.13 (0.14) |
+| The bot itself | +2.65 | +1.72 | +0.33 |
+- **The fact is in the bot:** the same day, its coins at a low do worse than its others in 8 years of 9 (2022-26 -14, error 5; 2026 is the exception, +29).
+- **It does not make those longs bad:** they earn as much as the others or more, because the bot buys them on days when the whole market comes back.
+- **The swap is NOT LARGE by the mark:** 2022-26 +0.13 bps of the account a day (0.10), a tenth of the bot's gain but 1.3 errors; under 0 to 2021 and in 2025-26; 2022 makes nearly all of it. Two factors: 0.54 % of the account moved a day x 24 bps = 0.0013 % a day; it adds 0.10 % of trading a day, almost nothing.
+- Shorts: 40 to 48 % of their money is on coins at a low already, and pays there (+16 against -2 since 2022, errors 15 and 7). Moving the rest onto them: -0.02 (0.02). Nothing.
+- **B14:** not explained. With my plain "fell by more than its usual day" the coins held more do -9 (11) since 2022, not -35; +2 (13) without the lows, -15 (12) among them. The right direction, inside the error.
+- Our 25 coins were alive in 2026: all came back from their lows, which flatters buying them. On the coins of the time the own part would be worse (low.py: -14 a day before costs, places 51 to 100).
+
 Not looked at: highs of 50 or 100 days; hours; what the open contracts do at a high that holds.
-Scripts: look.py (test, read), shorts.py, why.py, days_split.py, plain.py, who.py (fetch, read, check), a38.py, large.py, low.py (count, fetch, judge). Data outside git: /root/later (later/data.py, from 2017-08).
+Scripts: look.py (test, read), shorts.py, why.py, days_split.py, plain.py, who.py (fetch, read, check), a38.py, large.py, low.py (count, fetch, judge), bot_low.py. Data outside git: /root/later (later/data.py, from 2017-08).
