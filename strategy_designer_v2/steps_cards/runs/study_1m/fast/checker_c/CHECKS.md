@@ -48,3 +48,16 @@ A side = 5 bps of fee + half the coin's own spread (from its minutes around its 
 | 25 most traded at the time | 3.44 (1.70) | 2.48 (1.23) | 1.62 (0.80) | 1.19 (0.59) | -0.52 (-0.26) | 11 / 16 |
 | Our 20 | 1.96 (0.97) | 2.01 (1.00) | 1.65 (0.81) | 1.51 (0.75) | 0.77 (0.38) | 9 / 11 |
 Coin by coin: `tables/cost_*.csv` (many coins have few bets). My list is the first version of the rule, before the author's correction of the last hour of a month. No order book of those years exists here: the spread and the push are estimates.
+
+## 4. Direction 2's trees on "the 25 most traded of each day": dollar pairs and perpetuals (`c_learn.py`): HOLDS on this doubt
+Their code run again unchanged gives their published table exactly; the money is counted by my own code on my own hourly closes. All 100 coins ever on the list are real USDT pairs.
+A Binance perpetual existed for 85 (2020) and 95 (2021) of 100 coin-hours on the list; none on file for 2018 and 2019 (the archive starts 2020-01): 100 of 100 shorts of those two years could not be had there.
+| | Sharpe (t) | One hour late | 15 bps | 20 bps |
+|---|---|---|---|---|
+| Claimed, 2018-04 on | 4.82 (9.35) | 2.79 | 3.27 | 1.84 |
+| Mine, the same | 4.80 (9.31) | 2.77 | 3.25 | 1.82 |
+| All the list, 2020 and 2021 | 5.04 (7.13) | 2.22 | 3.57 | 2.21 |
+| With a perpetual then, 2020 and 2021 | 5.12 (7.25) | 2.14 | 3.67 | 2.34 |
+| Longs all, shorts only with a perpetual, 2018-04 on | 4.30 (8.34) | 2.25 | 3.01 | 1.80 |
+| With a perpetual, longs / shorts, 2020 and 2021 | 5.09 / 2.07 | 2.49 / 0.33 | 3.99 / 1.16 | 2.98 / 0.33 |
+Not done here: the model rebuilt (Checker B), each coin's own cost, the perpetual's own prices (closes are spot's).
