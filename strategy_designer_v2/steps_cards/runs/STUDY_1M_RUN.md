@@ -366,6 +366,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 68. **Families of strategies: no memory shown, and no split in money in 2025-26** (dig 15, `fast/families/RUN.md`; not checked). Link of a family's year with its next, to 2024: +0.13 (error 0.32); no variant written, equal weights stay. The followers' trend part lost since 2025, the same strategies held whole did not.
 
+69. **The learning model taught on what is left after 5 minutes: mark missed** (dig 16, `fast/learning/lasting/RUN.md`; 3 variants, 1 passes to 2021, not blind from 2022; not checked): beside the bot 1.74 to 1.67 (+0.2 asked). It reads mostly the market and the clock: one bet on all coins, paid at the small coins' cost.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
