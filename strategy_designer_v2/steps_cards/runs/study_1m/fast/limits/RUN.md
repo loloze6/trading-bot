@@ -17,8 +17,9 @@ Question: does a strategy whose entry is an order waiting for the price pay, cou
 | Rule 11, its 12 neighbours | all above 0.9 on the 20 bps fill |
 | Crossing 1, panic x waiting orders | fails: t 3.14 / 2.94 for 3.3 |
 | **The one reading of 2022-01-01 to 2026-08-31 of `C k4 half`** | **FAILS: 4 of its 6 conditions not met. The rule is closed** |
+| E. Direction 2's trades by waiting orders | 0 of 4 pass |
 
-**Variants counted: 40** (6 distances of the random entries, 6 of A, 12 of B, 8 of C, 4 of D, 4 of crossing 1; crossing 1 is judged on 63, crowd's 23 included). Bar: t 3.3 (2.9 when B was read, at 24).
+**Variants counted: 44** (6 distances of the random entries, 6 of A, 12 of B, 8 of C, 4 of D, 4 of crossing 1, 4 of E; crossing 1 is judged on 63, crowd's 23 included). Bar: t 3.3 (2.9 when B was read, at 24).
 
 ## The final reading: it fails (2026-12-24 01:10 Paris, `final.py read`, once)
 | # | Condition, after costs | Asked | Found | |
@@ -141,6 +142,17 @@ The worst hour is 2021-05-19 at 12:54 UTC, the worst day ends on 2020-03-13. The
 
 **14. Crossing 1** (`x1_panic.py`): in a panic, purchases 1 or 2 usual moves under the half of the coins that fell most. All four earn on a tick; the best, k 2 held 4 hours: +227 bps a fill, t 3.14 / 2.94, for 3.3 asked. Fails: 406 hours of panic in 40 months are too few.
 
+**15. E, direction 2's trades by waiting orders** (`e_learning.py`; its wish untouched, to 2021; Sharpe after costs; asked: 0.2 above `market` on both fills):
+| | a tick | 20 bps | a tick, one hour late | at a limit, of 100 dollars (a tick) |
+|---|---|---|---|---|
+| all at market (direction 2 has 3.68) | 3.79 | 3.79 | 2.87 | 0 |
+| best price 15 minutes, then market | 4.18 | 1.39 | 3.35 | 75 |
+| best price 60 minutes, then market | **4.33** | **0.65** | 3.43 | 84 |
+| half a usual move away, 60 minutes, then market | 3.87 | 1.87 | 2.58 | 47 |
+| entries never at market | 4.26 | 2.13 | 3.18 | 47 |
+
+Fails. Not for the reason written before (the price leaving): on a tick, 4.4 bps a dollar are lost by waiting and 5.6 to 6.3 of cost saved. The whole answer hangs on whether an order barely crossed is filled, which candles cannot say: at the best price that is most of the orders. Only orders really placed could tell.
+
 ## Corrections
 - **Worst fall and largest use of money were too low** in my first messages (5 % and 45 %): midnight values hide what happens inside a day, and I had divided by the 20 coins of 2021 on days that had fewer. Valued by the minute: 11 to 13 %, and 67 %. The size for a 20 % fall was 3 to 4, it is 1.6 to 1.8. Sharpe and t (daily returns) do not move.
 - `fills_check.py` had been broken by a change of mine and was not rerun; fixed. The 2022 figures move by 0.1 at most (a position still held when the candles end is now counted); with the old behaviour the file is identical.
@@ -157,7 +169,7 @@ The worst hour is 2021-05-19 at 12:54 UTC, the worst day ends on 2020-03-13. The
 Every hour, for each flat coin, cancel the last waiting order and place one at the new level; learn at once when it fills; then place the exit at a limit, and a market order at the 4th hour; count the money these orders could need. The market version needs only a look at the prices every minute.
 
 ## Next
-1. Direction 2's entries as waiting orders (a new count). 2. Crossing 3, the 15-minute return. 3. Direction 1's hourly patterns, direction 4's engulfing candle.
+1. Crossing 3, the 15-minute return: the same doubt decides it (orders at the best price), so its strict fill will probably say no. 2. Direction 1's hourly patterns, direction 4's engulfing candle.
 A lesson for each: 2018 to 2021 flatter a return after a fall; a gain a fill of 90 bps there was 20 later. Ask for each candidate what is left if its gain a trade is divided by four.
 
 ## Not looked at
