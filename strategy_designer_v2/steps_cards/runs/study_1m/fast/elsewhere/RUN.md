@@ -40,3 +40,4 @@ Why this can't leak: strategies and weights were chosen on coins; a bar holds th
 - **Shown for the book** (as is, the 11 markets; and the 26): months, mean gain a month with its error (standard error over the months), how many above 0; the same for the bot (from 2018-09) and for holding every market always. The gain is in % at a book scaled to a 10 % yearly swing over
   2018 to 2024 (one number, for reading only), so that books of different sizes compare.
 - It decides nothing about the mark. It replaces the simpler split first written in `judge.py` (mean of our own 25 coins).
+- Counted before any figure: 84 months: 38 falling, 15 flat, 31 rising; 46 end under their start, 20 of them in 2022 to 2024 (as Direction 25 says). Few coins at the beginning: 2 to 8 until 2018-08, 12 to 21 until 2019-05, 25 after.

@@ -46,7 +46,7 @@ def line(A, ms):
     def beside(u, a, z):
         k = pd.concat({"bot": bot, "o": u.reindex(bot.index).fillna(0)}, axis=1); v = k.rolling(90, min_periods=30).std().shift(1); z_ = (k / v).replace([np.inf, -np.inf], np.nan).dropna().loc[a:z]; m = .75 * z_.bot + .25 * z_.o; wk = k.loc[a:z].resample("7D").sum(); return {"alone": sh(k.o[a:z], 365), "link, 7-day sums": round(float(wk.bot.corr(wk.o)), 2), "bot": sh(z_.bot, 365), "a quarter of the risk here": sh(m, 365), "gain": round(sh(m, 365) - sh(z_.bot, 365), 2)}
     if any((ww[k] > 0).any() for k in by): u = book(A["net"].loc["2018-09":, [c for c in A["net"] if c[0] in by]], ms, ww); o["beside the bot, the replay's weights"] = {"2022 to 2024": beside(u, "2022", "2024"), "2018-09 to 2024": beside(u, "2018-09", "2024")}
-o["by kind of month for coins, 2018 to 2024"] = {"the book": kinds_of_month(d), "holding every market": kinds_of_month(L)}; return o, d, sk
+    o["by kind of month for coins, 2018 to 2024"] = {"the book": kinds_of_month(d), "holding every market": kinds_of_month(L)}; return o, d, sk
 out, D = {"partial": partial, "the bot, by kind of month for coins, 2018-09 to 2024": kinds_of_month(bot)}, {}
 for kind in kinds:
     A, have, worst, n = load(kind); assert worst < 2e-6, worst; v = "as is" if kind == "Z" else "coins' swing"; out[f"tests, {v}"] = {"strategies": len(have), "strategy-market-days": n, "largest gap engine against position x move": worst}
