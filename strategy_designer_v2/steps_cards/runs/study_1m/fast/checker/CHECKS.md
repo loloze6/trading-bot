@@ -19,6 +19,8 @@
 | 18 | facts C15 and C16 (table 1), what cost kills | C15 HOLDS; C16 HOLDS for the lines rebuilt, its two lines on the 106 effects NOT CHECKED; "empty" is shown for falls of 2 hours only | `fact_cost.py`, `minute_fetch.py` |
 | 19 | fact F16, our coins against coins that looked the same at the time | HOLDS on its definition (25 euros, 12); but a match on a longer past brings it to 14 to 18, not told from 0: "up to 21 of 36" is the top of the range | `fact_choice.py`, `fact_choice2.py` |
 | 20 | finding 63, the 19 coins the live bot trades | HOLDS: +35.6 % a year against +46.8; at the mark +31.8 against +43.0 | `live_19.py` |
+| 21 | C16's two lines on the 106 effects | HOLDS; 14 ways of trading them less, none pays | `fact_effects.py` |
+| 22 | finding 65, variant 14, the book of six true ideas | HOLDS (0.61 for 0.54, equal from 1996); even the best weights read afterwards stay under 0.86 | `fact_book14.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -592,3 +594,28 @@ None is told from 0; in 2025-26 it is -0.7 to 3.4. **Two limits:** I looked for 
 
 **The 19 less the 25, at the mark** (error, blocks of 30 days on the same days): -0.025 (0.007) % a day, Sharpe -0.14 (0.07); from 2025 -0.024 (0.010), Sharpe -0.34 (0.15); 2022-24 Sharpe -0.03 (0.08). The errors take each book's size as given.
 **To say beside it:** over eight tenths of the gap in % a day is size: a dollar earns almost the same (18.1 against 19.1 bps), but fewer coins fall harder together, so the book must be smaller (7.20 against 9.14). Only since 2025 do the 19 earn less a dollar. Of 5,000 draws of any 19 of the 25, 8 of 100 do as badly (6 since 2025): a low draw, not an odd one. ZEC alone makes 7 of the 11 points. The 5 live coins outside the replay (XLM, SOL, UNI, LINK, SHIB) are not measured here.
+
+## 21. C16's two lines on the 106 effects (positions taken as given)
+**HOLDS.** (`fact_effects.py`, my own account on Binance's perpetuals.)
+| | Before costs, bps a dollar | Accounts a day | % a day: own cost / 5 / 2 bps | 2025-26, own cost |
+|---|---|---|---|---|
+| Netted: claimed | 4.4 (0.9) | 2.41 | -0.18 / -0.02 / 0.06 | |
+| **Mine** | **4.0 (0.9)** | 2.32 | **-0.178 / -0.022 / 0.048** (0.022) | -0.175 (0.036) |
+| Over 24 h: claimed | 13.1 (4.1) | 0.33 | 0.005 / 0.027 / 0.037 | |
+| **Mine** | **13.1 (4.1)** | 0.32 | **0.005 / 0.026 / 0.036** (0.013) | -0.010 (0.022) |
+
+**A hidden yes?** 14 other ways, all in the `.json`: averaged over 48, 72, 168 h; orders only when the wanted change is a tenth to a half of a full position; only in learning's state; only the largest positions. **At Kraken's own cost none is above 0 by 2 errors** (best +0.013 (0.012)) and **all 14 are under 0 in 2025-26.** At 5 bps two pass over the whole stretch (large orders only 0.047 (0.019); in learning's state 0.027 (0.009)), at a price Kraken does not give.
+**To say beside it:** before any cost 2026 gives 0.1 and -0.7 bps: here it is no longer the cost.
+
+## 22. Finding 65, variant 14: the book of six true ideas
+**HOLDS.** (`fact_book14.py`. Yahoo refused my requests, so the six lines' daily gains after 9 bps are the author's; the book, its scales and the ceiling are mine. The costs of Kraken's own contracts, version (b), are not checked.)
+| Sharpe to 2021, 9 bps a side | From 1993 (error 0.19) | From 1996 | From 2004 |
+|---|---|---|---|
+| Claimed | 0.54 | 0.69 | 0.47 |
+| **Mine, as frozen** (no netting, no timing rules) | **0.61** | **0.69** | **0.52** |
+| Scale never over 8 | 0.67 | 0.69 | 0.52 |
+| **Best weights read afterwards: a ceiling nobody could have had** | **0.85** | **0.79** | **0.65** |
+
+**The defect of 1994 is there:** the short-fall line's scale reaches 21.8 on 23 March 1994 (2.8 usually); two of the three worst days are 29 and 30 March (-11.0, -7.8 %). My first figure is 0.07 above theirs for that reason only: from 1996 the two are equal. Correcting it does not change the answer.
+**A hidden yes?** Without any one line 0.61 to 0.70; trend and winter alone 0.73, 0.68, 0.57. The ceiling itself is under the 0.86 asked.
+**To say beside it:** an error of 0.19 means a true 0.86 is not excluded by the 0.57 alone (1.5 errors); the ceiling is the stronger argument.
