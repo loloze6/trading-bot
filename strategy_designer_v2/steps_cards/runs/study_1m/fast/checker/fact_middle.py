@@ -7,7 +7,7 @@ import json, os, warnings; warnings.filterwarnings("ignore")
 from pathlib import Path
 import numpy as np, pandas as pd
 from moving_lists import FINAL, NOT, base
-C = Path(os.environ["CACHE"]); OUT = {"XAU", "XAG", "PAXG", "XAUT", "TSLA", "INTC", "HOOD", "EUR", "GBP", "USTC"} | FINAL | NOT
+C = Path(os.environ["CACHE"]); OUT = {"PAXG", "XAUT", "EUR", "GBP", "USTC"} | set(json.loads(Path(__file__).with_name("not_coins.json").read_text())) | FINAL | NOT      # not_coins.json: stocks, funds, metals, oil (the names of failed_rise/look.py)
 A = {f.stem: x for f in (C / "perp1d").glob("*USDT.pkl") for x in [pd.read_pickle(f)] if len(x) and (x.dollars > 0).any()}; A = {p: x[:x.index[x.dollars > 0][-1]] for p, x in A.items() if base(p) not in OUT}
 Q4 = {f.stem[:-8]: x for f in (C / "fd").glob("*_2025-10.pkl") for x in [pd.read_pickle(f)] if x is not None and base(f.stem[:-8]) not in OUT}; Y = {f.stem[:-8]: x for f in (C / "fd").glob("*_2025-01.pkl") for x in [pd.read_pickle(f)] if x is not None}
 def ranked(X, s, n):
