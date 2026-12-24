@@ -143,3 +143,20 @@ More less less by year from 2019: +1.5, +4.4, +4.5, +6.2, +1.4, +7.1, +4.1, -1.0
 
 ## The next questions
 1. Freeze two rules side by side, every moment and the more agitated ones, cut as here, for a paper watch? 8 moments a year: about how long until told from 0 must be said first. 2. Is a shaken market the same thing as "a second leg": how many days since the shaking began? 3. Does agitation tell the other scales `cells` reads?
+
+## The bot's own fall bets taken at the hour: first reading, 4 clocks a day (14:25 Paris; NOT the one to judge)
+Terms fixed in `early.py` before any result. 22 of the 32 fall strategies moved (96 % of the family's money). Midnight proof done on one strategy only so far: more run at the end of the chain, before the full reading (8 clocks) is claimed.
+
+| Way A: held from the clock to midnight, then the record | 2018-21 | 2022-26 |
+|---|---|---|
+| Falls moved | 53 | 81 |
+| Net a fall, bps of account | -1.5 | +2.2 |
+| Bps of account a day (errors) | -0.07 (-0.6) | +0.10 (+2.2) |
+| Sharpe of the bot | 2.95 > 2.75 | 1.76 > 1.88 |
+| Years less | 2 | 0 |
+| Clock came 0 to 1 h after: net a fall, falls | +1.7, 10 | +5.6, 14 |
+| 1 to 2 h | -2.2, 7 | -1.8, 13 |
+
+- On this grid the mark is missed: the gain is only since 2022.
+- The loss of 2018-21 is one day: 12 March 2020, bought at noon, 4 hours after the line, cost 114 bps of the account; the 53 falls together lost 80. That fall went on to midnight. It is not removed: it is what an earlier bet risks.
+- Since 2022 the three best falls make 102 of the 176 bps.
