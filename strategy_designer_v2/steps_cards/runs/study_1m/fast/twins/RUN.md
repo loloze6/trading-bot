@@ -2,7 +2,31 @@
 Rules, bar and variants: in each script's header, committed before its result. All to 2021-12-31; 2022 on not read. Prices: `fetch_hourly.py`
 (Binance spot, hourly, 396 coins listed to 2021-12, dead ones in; 7 exchanged coins cut in two; no file after 2021-12 downloaded).
 
-## State (2026-12-24, 01:00 Paris): one candidate, with the checker. 101 variants, so the bar is t 3.6
+## State (2026-12-24, closed): no candidate. Twins that part do not pay on what the bot can trade. 101 variants; 2022 on was never read
+**The verdict of checker C on the first-hour bet: BROKEN** (`../checker_c/CHECKS.md`). My arithmetic was right (its rebuild gives t 7.74), the bets could not be had. I checked it on my own data and find no fault in it:
+| h, 50 most traded | Bets | A bet after costs, at once / 15 min late | t | Sharpe |
+|---|---|---|---|---|
+| all | 4,339 | 38.6 / 21.5 bps | 6.81 / 3.90 | 3.40 / 1.95 |
+| the coin had a dollar pair then | 3,144 | 25.7 / 11.5 | 4.19 / 2.08 | 2.10 / 1.04 |
+| **the coin had a perpetual then (2020 and 2021)** | 1,567 | 20.5 / 2.0 | **2.07 / 0.23** | 1.46 / 0.16 |
+| the same, ranks 51 to 100 | 836 | 15.4 / -3.5 | 1.00 / -0.22 | 0.71 / -0.16 |
+| the same, 25 most traded at the time | 922 | 17.4 / 16.7 | 1.90 / 2.16 | 1.34 / 1.53 |
+| the same, the bot's 25 | 676 | 15.8 / 22.2 | 1.22 / 1.63 | 0.86 / 1.15 |
+
+My faults: 28 bets in 100 (74 in 2018) were on coins without a dollar pair, priced through their BTC pair; `fetch_hourly.py` said it, the rule's words and my messages did not. And I named the missing perpetuals as a weak point without
+measuring them, when the checker's one line of count was enough to end it. Five coins at random do as well as the twins.
+**For whoever looks again: from when can such an idea be judged?** (`perpetual_then.py`; Binance's perpetuals, whose archive starts 2020-01: 2019 counted as none) Bets on a coin with a perpetual at that date, of 100:
+| | 2018 | 2019 | 2020 | 2021 |
+|---|---|---|---|---|
+| 50 most traded | 0 | 0 | 56 | 92 |
+| ranks 51 to 100 | 0 | 0 | 3 | 70 |
+| 25 most traded at the time | 0 | 0 | 84 | 97 |
+| the bot's 25 | 0 | 0 | 87 | 96 |
+
+So: from 2020 on the 25 most traded, from 2021 on the 50, and never before for a rule that sells. Two years or less cannot tell a Sharpe of 1 from luck: t reaches 1.4.
+
+*What follows was written before the verdict.*
+
 **The candidate (`opening.py`, h): in the hour a coin leaves its 5 twins by 3 usual gaps (24-hour gap), bet against it for 60 minutes.** Decided at the hour's close, Binance prices,
 after 9.5 bps a side and funding, on 15-minute bars (figures of the corrected `fast.py`, below):
 | Coins | Bets a day | Won, of 100 | A bet after costs, at once / 15 min late | Sharpe | t | 15 min late: Sharpe, t | Double cost | 2018, 19, 20, 21 |
@@ -116,18 +140,10 @@ earn too when entered at once. The shorts on such coins could mostly not be had 
 The wide list starts with 10 to 12 finely priced coins in 2018. 12 months of learning on it leave 3 years only (2019 to 2021).
 
 ## Not looked at
-Kraken's own spread and prices; which of these coins it listed at each date (the final reading does); other minutes of decision than the full hour; limit orders to enter; pairs chosen by how often their gap closed.
+Kraken's own spread and prices; which of these coins it listed at each date; other minutes of decision than the full hour; limit orders to enter; pairs chosen by how often their gap closed.
 
 ## Shared
 `share/signals/` (common format, to 2021): `opening_top50`, `opening_51_100`, `opening_top25`, `opening_ours` (against the coin, 1 hour, known at the hour's close), `gap_ours` (the coin's side, 24 hours; failed). Can't leak: closed bars, lists from past months.
 
-## The final reading (`final.py`): written, proven on 2021, NOT RUN
-Two parts, both must hold (Sharpe 0.5 or more after 9.5 bps, above 0 when 15 minutes late): (a) h on Binance, 2022-01 to 2026-08; (b) the same decisions where Kraken's perpetual was open then, on its mark price.
-Kraken's price service still names the contracts closed since (516 with a mark price, 287 with trades, 195 listed today): dead contracts are in. The proof: the same daily series as `opening.py` for 2021;
-part (b) on Binance's prices gives part (a); contracts opened later give no bet before; a clock one bar off is caught.
-A coin is now cut in two only across a trading pause of 24 hours (all 7 to 2021 follow 96 or more; the 2021 figures do not move): a real collapse, as in 2022, will count.
-What to expect: (a) holds, Sharpe 1 to 2; (b) as likely to fail as to hold, since Kraken lists mostly larger coins. In 2021 alone h gives 1.37, and 0.60 when late.
-Command, only after the checker's answer and the study session's yes: `VENV_PYTHON -W ignore twins/final.py read "WHO SAID YES, WHEN"` (once: it writes `final_reads/twins_opening.json` and refuses a second time).
-
-## Next
-The checker's answer. Then the reading above, on the study session's yes.
+## The final reading
+Not granted, not run. Its script was written and proven on 2021 before the verdict arrived, then removed: it is in git at commit 68678313202 (`twins/final.py`), with how to find Kraken's closed contracts.
