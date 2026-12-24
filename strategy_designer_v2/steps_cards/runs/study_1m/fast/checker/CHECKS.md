@@ -616,6 +616,6 @@ None is told from 0; in 2025-26 it is -0.7 to 3.4. **Two limits:** I looked for 
 | Scale never over 8 | 0.67 | 0.69 | 0.52 |
 | **Best weights read afterwards: a ceiling nobody could have had** | **0.85** | **0.79** | **0.65** |
 
-**The defect of 1994 is there:** the short-fall line's scale reaches 21.8 on 23 March 1994 (2.8 usually); two of the three worst days are 29 and 30 March (-11.0, -7.8 %). My first figure is 0.07 above theirs for that reason only: from 1996 the two are equal. Correcting it does not change the answer.
+**The defect of 1994 is there:** the short-fall line's scale reaches 21.8 on 23 March 1994 (2.8 usually); two of the three worst days are 29 and 30 March (-11.0, -7.8 %). My first figure is 0.07 above theirs; from 1996 the two are equal, from 2004 mine is 0.05 above: small differences of build I did not trace. Correcting it does not change the answer.
 **A hidden yes?** Without any one line 0.61 to 0.70; trend and winter alone 0.73, 0.68, 0.57. The ceiling itself is under the 0.86 asked.
 **To say beside it:** an error of 0.19 means a true 0.86 is not excluded by the 0.57 alone (1.5 errors); the ceiling is the stronger argument.
