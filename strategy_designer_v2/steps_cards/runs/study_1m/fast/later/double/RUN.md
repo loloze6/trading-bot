@@ -14,3 +14,6 @@ Known: coin-quarters that doubled are 8, 14, 13 in 2023-Q1, 2023-Q4, 2024-Q1, 6 
 6. **Is it "rises last"?** Link of the month's share with the bot's month, and with the 10 days after a coin crosses its 20-day average.
 **Expected (guesses):** coins soar in months when BTC rises, after it has risen for 90 days; the gain sits in a few common days; the restless and fallen coins soar; half is lost a month later; beforehand, BTC's 90 days and the share above the 200-day average speak a little; money traded rises with it, not before.
 **Why this can't leak:** lists and signs end the evening before the month; looks 1 to 4 and 6 describe months that are over; nothing after 2026-08-31 is read.
+
+## Seventh look, written before its figure (12:05 Paris): once the first large day has been seen, is anything left?
+Seen: three days make nine tenths of a soaring coin's gain, and they are largely the same days for all. **First large day:** at least a quarter of the coins of the month rise 10 % or more that day, and no such day in the 20 days before. From its close: the average coin and BTC over the next 5, 10, 20 days, beside the average of all days of the same year; each case shown. One definition, no other tried.
