@@ -1,5 +1,5 @@
 """Direction 20, the plain measure: is the swing people expect larger than the swing that comes?   DELAY_CACHE=DIR VENV_PYTHON -W ignore insurance/index.py
-Written before the result (2026-12-24, 02:10 Paris). 0 variant: nothing is chosen. 2021-04 to 2024-12; nothing from 2025 on is asked for.
+Written before the result (2026-12-24; the hour is the commit's). 0 variant: nothing is chosen. 2021-04 to 2024-12; nothing from 2025 on is asked for.
 - EXPECTED = Deribit's volatility index (BTC, ETH) at 00:00 UTC on the 1st of the month: the swing over the next 30 days that option prices hold, in % a year.
 - CAME = the swing of the next 30 days: root of (365 / 30 x sum of squared daily moves), 00:00 to 00:00 UTC, no average taken off (what a seller hedged once a day pays). Beside: from hourly moves.
 - The SELLER'S GAIN of a month, points = expected - came. In money, for a swap that pays the difference of the squares: (expected^2 - came^2) / (2 x expected), points: small when calm, a large loss when the market jumps.

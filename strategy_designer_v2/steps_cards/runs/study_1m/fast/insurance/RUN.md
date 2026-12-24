@@ -1,4 +1,4 @@
-# Insurance: being paid to insure others against swings (direction 20; 2026-12-24, 02:05 to 02:40 Paris)
+# Insurance: being paid to insure others against swings (direction 20; 2026-12-24, 02:01 to 02:15 Paris)
 **State: closed, no candidate. 4 variants. Nothing from 2025 on was asked for.** The index says people overpay; at the prices buyers really offered, nothing of it is left. Nothing could have passed in any case: real prices for 13 of the 36 months only.
 Rules in each script's header, committed before its result; `sell.py`'s was changed once, before any option price was opened (why: below).
 

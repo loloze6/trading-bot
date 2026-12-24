@@ -1,5 +1,5 @@
 """Direction 20, the trade one could have made: sell the insurance at the prices buyers really offered.   DELAY_CACHE=DIR VENV_PYTHON -W ignore insurance/sell.py fetch | test | run | estimate
-Written before any option price was opened (2026-12-24, 02:15 Paris).
+Written before any option price was opened (2026-12-24; the hour is the commit's).
 DATA: every quote (best price offered and asked, with its size) of Deribit's options on the FIRST DAY OF EACH MONTH, 2019-04 to 2024-12: Tardis gives these days free, without a key. Deribit's own free trades start in 2024-11 only
  (`common/data/expected_move_size.md`). So one can sell on the 1st only: one sale a month and coin. That is the sample; it is not chosen. No day from 2025 on is asked for.
 THE TRADE: on the 1st at 12:00 UTC, sell at the best price OFFERED by a buyer (never the middle), buy at the price ASKED; hold to the expiry, 08:00 UTC; settle on the average price of its last 30 minutes (Binance, as a stand-in for
@@ -17,7 +17,7 @@ THE BAR (rules 4 and 18): on 2022 to 2024, t of the monthly gains 2.5 (4 variant
 SHOWN: worst day, week, month (between the 1st and the expiry the options are valued by Black-Scholes at their own swing at the sale x the volatility index now / then; before 2021-03 at the sale's: said "valued", not traded);
  2020-03, 2021-05, 2022-06, 2022-11; the part of the gain that comes from the hedge's costs; what is left with half the difference between bid and ask instead of all of it; longest run of losses.
 EXPECTED BY ME: A gains about 1 % of the sum a month before 2022 and half of that after, t near 1.5: fails; the tail bought back costs most of the gain; 2020-03 loses 20 % or more in A.
-CHANGED BEFORE ANY PRICE WAS OPENED (2026-12-24, 02:25 Paris): the free service closed after 27 of the 69 days (its data limit for us, for 23 days; not got round). The 27 are the first that came down, not chosen, but
+CHANGED BEFORE ANY PRICE WAS OPENED (2026-12-24; the hour is the commit's): the free service closed after 27 of the 69 days (its data limit for us, for 23 days; not got round). The 27 are the first that came down, not chosen, but
 none is one of the four storms (2024-08 is in, the third worst month of the index for BTC): ALONE THEY FLATTER THE SELLER. 13 of the 36 months of 2022 to 2024 cannot answer the bar. So:
  1. NOTHING CAN PASS TODAY, whatever the figures. `run` shows the 27 real months.
  2. ESTIMATE (`estimate`): all 45 months 2021-04 to 2024-12 at prices made from the volatility index: each leg's swing = the index x the average ratio (price got or paid by the seller / index) of that kind of leg in the real
