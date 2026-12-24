@@ -10,7 +10,7 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | A3 | Against the crowd's side pays, and it is mostly the trend | Sharpe 1.69 (t 2.93); large accounts against all 1.94 (3.36) | 2022-24, ours; 1.95 and 1.72 on the coins of the time | measured: the crowd sells what rises | nothing in ordinary states; only longs pay | which rises go on | `positions/` |
 | A4 | Even coins against coins, that gain comes only in months of rise | +3.57 % a month against -0.18 % in falling ones | 2022-24 | guess: the crowd is short the leaders | t 2.65 | a sign of which coins lead a rise | `positions/` |
 | A5 | Sharp falls come back, rises do not, in agitated markets | falls of the last hours: 92 bps a fill to 2021, 19 from 2022, 69 of 100 come back | 2018-2026 | guess: forced sales | 59 fills of 100 now come with 10 coins falling together | timing of an entry, not a strategy | `limits/`, `size/` |
-| A6 | After a fall in calm it goes on; in agitation it comes back | -58 and +105 bps in 24 h beside the average day | to 2021 | guess | after a rise, nothing | tells two kinds of falls apart | `size/` |
+| A6 | After a fall in calm it goes on; in agitation it comes back | -58 and +105 bps in 24 h beside the average day | to 2021 | guess | after a rise, nothing; in 2022-26 the first is -27 (15), not proven | tells two kinds of falls apart | `size/` |
 | A7 | A sharp fall comes back more when the perpetual is cheaper than spot | 323 against 140 bps (difference 53 to 310) | 2020-21 | guess: forced by borrowed money | nothing in 2019; nothing more once the distance is the same | same | `premium/` |
 | A8 | A large 4-hour rise is followed after a wait, and it is the market's | 4 hours after a rise of 1 to 2, 2 to 3, 3 or more usual moves, the next 16 hours give +56, +91, +235 bps (t 4.0, 4.4, 2.6) | to 2021 | measured: common, not the coin's | nothing left against the other coins; a coin's own 16-hour move: t 4.2 to 2021, -2.7 in 2022-24 | one question on the market | `scales/`, `recent/` |
 | A9 | Two thirds of the learning model's gain is one common bet | 0.75 of 1.13 | 2022 to 2026-08 | measured | shorts pay nothing (0.20) | the common bet is the part to dig | `checker_b/FINAL.md` |
@@ -40,6 +40,12 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | E4 | The end of calm can be seen a little: when, not which way | a burst in the next 24 h 28 % of the time when little is traded for the coin, 42 % when much; same sign 5 years of 5 | guess: someone is already at work | the burst goes up 37 to 56 % of the time by year | the time to look for a direction elsewhere | `calm/` |
 | E5 | Bursts come at 00 to 01 and 13 to 15 UTC, Monday and Wednesday, rarely Saturday | 19 to 28 a coin a year | guess: the day's change, the US opening | nothing reliable after them | same | `calm/` |
 
+| E6 | The bot earns on LARGE days that begin in agitation | days over twice the coin's usual move: +190 (40) bps before costs, right side 57 of 100; begun in calm -2 (38), 49 of 100; 2018-21: 395 (69) and 91 (103) | measured: 64 of the 70 bps between the two states | - | the days worth being right on are those | `calm/` |
+| E7 | **Flat months are not calm months** | calm fills 20 % of them, 22 in falling, 18 in rising; coins move as much (308 bps a day against 359 and 310); agitation pays the bot 25 (20) there, 112 (22) in rising months | measured: prices move and go nowhere | 12 flat months only | what tells, during the month, that moves will cancel out? | `calm/` |
+| E8 | The loss since 2025 is in the state BETWEEN, 55 % of the money | net 35, 16, 38, 0, -9 bps by year 2022-26; its longs 51 (11) then 6 (14) before costs, shorts 17 then 10 | about half is the market (average coin-day +11 then -10) | the cut at 2025 was chosen after seeing | what chose the good longs to 2024? | `calm/` |
+| E9 | Bets begun in calm pay like any other once calm ends | 40 (12) against 34 (7) bps before costs | measured | - | do not refuse them | `calm/` |
+| E10 | The two factors of the bot, by state | net bps a dollar traded x % of the account traded a day: calm -3.3 x 1.27; between 9.1 x 4.15; agitated 43.9 x 2.09 | since 2018-21 the first fell (26.7 to 9.1; 115 to 44), not the second | - | the gain per dollar is what was lost, not the activity | `calm/` |
+
 ## C. Effects that are true and small, and what a trade costs
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|---|
@@ -64,4 +70,6 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | D5 | A gain in falling months finds a side, not a skill | shorts so chosen +2.7 a month, plain short +3.2 | `falling/pool/` |
 | D6 | The spread price of twin coins closes within the hour, on coins one could not sell short | t 7.7, 2.7 with a perpetual | `twins/` |
 
-**Being dug now:** `rise` (A), `calm` (B2, A10), `cells` (C1, C2, C6), `later` (B6), `book` (A2).
+**None of section E has been rebuilt by a checker yet.**
+
+**Being dug now:** `rise` (A), `calm` (E7, then E8), `cells` (C1, C2, C6), `later` (B6), `book` (A2).
