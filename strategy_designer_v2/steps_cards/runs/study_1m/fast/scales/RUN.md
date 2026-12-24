@@ -113,6 +113,17 @@ The replay to 2021, trade by trade (29,054 trades, 77 strategies; the days rebui
 - The size sorts trades better than chance (A), but holding fewer trades costs as much as it brings. A's gain at a 20 % fall hangs on one worst fall.
 - Looked at beside, no proof (6 looks by bar, 3 tables by fifth): only the hourly strategies gain, 1.72 to 2.16 (t 1.22, over 99.9 of 100 draws). Their trades by fifth of expected size, small to large: Sharpe 0.09, 0.58, 0.82, 1.82, 1.73. **An hourly trade taken when little movement is expected earned next to nothing.** To be tested on new days or new coins only.
 
+## 10. The strategy the replay holds most hangs on midnight (`midnight.py`)
+"First up day in a fall, sold" (074-01.b1.d2), its own plan and the bot's engine, our 25 coins, Kraken spot, to 2021, 9.5 bps, no funding. At midnight it gives the committed record (17,998 coin-days of 17,998, largest gap 5e-8).
+| Days closing at (UTC) | Sharpe | t | Per dollar traded, bps (cost 9.5) |
+|---|---|---|---|
+| **00 h (the bot's)** | 0.90 | 2.19 | 51.1 |
+| 06 h | 0.45 | 1.10 | 33.1 |
+| 12 h | 0.02 | 0.05 | 5.4 |
+| 18 h | 0.26 | 0.62 | 11.6 |
+
+The three others average 0.27 of midnight's Sharpe; under half was the line written before. Each Sharpe has an error of about 0.4, so one clock alone would not settle it. Its years from 2022 were not read here.
+
 ## Distance to 2 % a day (alone, at a 20 % worst fall, sizes chosen knowing these days)
 | | A day | Of the way | Money borrowed |
 |---|---|---|---|
