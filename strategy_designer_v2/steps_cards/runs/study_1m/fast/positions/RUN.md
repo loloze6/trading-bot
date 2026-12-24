@@ -75,3 +75,30 @@ Question: what do the two figures say once the market's rise is taken out? (The 
 - **Marks, shown:** its gain in the months when the 25 coins fell; the same at double cost; the hourly trades that keep positions equal, charged; what is left once the market, the price's own ranks (same rule on the price's z) and the bot are taken out.
 - Large accounts: on file for 19 of 100 hours of 2022; that year is said, not hidden.
 Expected: gains before costs, half or more eaten; 120 h better than 24 h; no pass.
+
+## Result: coins against coins, **none of the 4 passes** (`tables/pairs.json`)
+After costs and funding. "Own" = t of what is left once the market, the price's own ranks and the bot are taken out.
+| | t (2.9 asked) | Sharpe; 2022, 2023, 2024 | An hour late | Our 25 (0.5 asked) | Ordinary coins only (above 0) | A month when coins fell / rose | Own | Fails on |
+|---|---|---|---|---|---|---|---|---|
+| pair_crowd_24 | 2.10 | 1.21; 0.63, 1.71, 1.37 | 1.17 | 0.27 | -0.76 | +0.39 % / +2.81 % | 0.97 | t, ours, ordinary |
+| **pair_crowd_120** | **2.65** | 1.53; 1.48, 1.21, 1.84 | 1.51 | 1.07 | 0.08 | **-0.18 % / +3.57 %** | 2.07 | **t** |
+| pair_large_24 | 1.74 | 1.00; 0.45, 1.87, 0.58 | 0.97 | -0.03 | -0.18 | -0.10 % / +2.41 % | 1.09 | t, ours, ordinary |
+| pair_large_120 | 1.62 | 0.93; 1.49, 1.30, 0.64 | 0.91 | 0.97 | -0.22 | -0.39 % / +2.18 % | 1.04 | t, ordinary |
+
+- **It does not earn when coins fall** (20 months of 36 on this list): nothing, against 2 to 4 % in the months they rose. Equal money on both sides does not make it another bet: the coins it buys are those that lead a rise.
+- Part of it is the price again: the same ranks on the price's z alone give Sharpe 0.89 (24 h) and 0.72 (120 h).
+- pair_crowd_120 is the nearest: 14 % of the account traded a day, 38 bps a dollar traded, Sharpe 1.10 at double cost, 1.23 with the trades that keep positions equal, 0.46 without its 20 best days; 0.076 % a day at a 20 % fall, 3.8 % of the way to 2 %.
+  It misses its bar and is the best of 4 (and of 25): not a candidate.
+
+**The two first ideas on the coins most traded at the time** (test 2, for information; 38 of 100 members are ours): crowd_24 Sharpe 1.95 (t 3.38; 2.42, 2.26, 1.28), an hour late 1.81; large_24 1.72 (t 2.97), 1.56. On the coins that are not ours: 1.66 and 1.21.
+Ordinary-state test there: -0.20 and 0.37. The test was written for our 25 coins and failed there: this does not undo it. The effect is therefore not made by our choice of coins; what is doubtful is that it is anything but a better way to follow rises.
+
+**Can the bot read this at all?** Not shown. Binance's live service refuses this host; its archive gives a day's file only afterwards. A use would first need the same figures live, at an hour's delay at most. Kraken has its own counts (from 2023-05-31), of other accounts and few of them (its card).
+
+## State and count
+**25 variants of 30 at most; no candidate; no reading asked; nothing after 2024-12-31 fetched.**
+| Aspect | Measured | Not measured |
+|---|---|---|
+| Figure | open contracts, all accounts' and large accounts' side, options' swing (BTC) | buyers' share of trades from the same files; Kraken's own counts; ETH's options index |
+| Use | alone, on 20-day highs, coins against coins | as a condition on the bot's own bets (one reason to try: the crowd's side adds to the trend, and the bot follows trends; but it is the same bet on rises) |
+| Time | 4 h to 5 days | weeks |
