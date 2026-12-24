@@ -9,7 +9,7 @@ import pandas as pd
 COINS = {"BTC": "XBT", "GRT": "GRT", "CRV": "CRV", "ZEC": "ZEC"}; DAYS = [f"{y}-{m}" for y in (2023, 2024, 2025, 2026) for m in ("03-05", "06-12", "08-20")]
 def get(u):
     for k in range(7):
-        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=60).read())
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=30).read())
         except Exception as e: err = e; time.sleep(1.5 ** k)
     raise RuntimeError(err)
 def trades(sym, a, b, most=400):

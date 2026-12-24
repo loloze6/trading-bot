@@ -9,6 +9,7 @@
 | 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
 | 10 | direction 21, the moving list | the partial and the full table HOLD, the settled coins too; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py`, `moving_hourly.py`, `moving_settled.py` |
+| 11 | finding 42, each coin's and year's own cost | HOLDS (+47.3 %); at the mark as well +43.4 %; from 2025 +13.0 %, not told apart from zero | `cost_mark.py`, `spread_check.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -197,3 +198,29 @@ The others that are large or have stayed do as well as ours; the shortfall is in
 
 **What it carries.** (c) others less ours +0.06, error 0.45: no difference seen, which is not a proof that there is none. The others there are 56 coin-quarters: without SOL 1.36, without BNB 1.63, without LINK 1.65, without MATIC 1.98. (c) less fixed -0.17, error 0.22; (c) less (a) +0.22, error 0.18.
 The other 63 strategies' signals were not rebuilt.
+
+## 11. Finding 42: the replay from 2022 with each coin's and year's own cost
+**HOLDS: +47.3 % a year again.** At Kraken's mark and with those costs TOGETHER it is **+43.4 %**, not "about 45 %" (`cost_mark.py`). Own weights, funding, mark and account; size for a 20 % worst fall.
+| Costs, 82 % of the trades sent | A year | Sharpe | 2022 | 2023 | 2024 | 2025 | 2026 to 08-31 | A year from 2025 |
+|---|---|---|---|---|---|---|---|---|
+| 250 USD orders, last trade (finding 42) | +47.3 | 1.65 | 41 | 49 | 130 | 26 | -1 | +14.8 |
+| **250 USD orders, mark** | **+43.4** | **1.59** | 42 | 40 | 122 | 25 | -2 | **+13.0** |
+| 2,500 USD orders, last trade | +36.7 | 1.48 | 34 | 40 | 103 | 19 | -8 | +7.4 |
+| 2,500 USD orders, mark | +32.5 | 1.43 | 34 | 31 | 93 | 17 | -9 | +5.9 |
+
+| Every trade paid | A year | Sharpe | A year from 2025 |
+|---|---|---|---|
+| 250 USD, last trade; mark | +36.3; +31.6 | 1.45; 1.39 | +9.2; +7.5 |
+| 2,500 USD, last trade; mark | +23.6; +21.0 | 1.25; 1.19 | +1.9; +1.0 |
+
+| Gain a day, %, compounded (plain) | 2022 to 2026-08 | From 2025 |
+|---|---|---|
+| 250 USD, last trade | 0.106 (0.115) | 0.038 (0.045) |
+| 250 USD, mark | 0.099 (0.107) | 0.034 (0.040, error 0.048) |
+| 2,500 USD, mark | 0.077 (0.083) | 0.016 (0.021, error 0.041) |
+
+From 2025 the gain cannot be told from zero. The size is known only afterwards, but the size known at the end of 2024 is the same (9.14) and gives the same +13.0 %.
+Money-weighted, one coin trades 4.1 % of the account a day: orders reach 250 USD at an account of about 6,000 USD and 2,500 at about 61,000. The live account (about 540 USD) is under both.
+
+**The costs themselves** (`spread_check.py`; 60 moments drawn before any answer, own book from the raw order events, 58 answered): 250 USD 11.7 bps against the study's 11.9 for the same coin-years, difference -0.1, error 1.0; 2,500 USD 14.5 against 15.1, -0.6, error 1.3. They hold, to about 1 bp; 1 bp more or less makes +43.4 % a year +38.4 or +49.2 %.
+Not checked: the 5 bps fee in 2022 and 2023; the 82 % for the 4h and 1h strategies; the study's coin-years without a figure (it takes the next year's).
