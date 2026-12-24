@@ -54,3 +54,42 @@ Right: shallow orders about equal to market. Wrong: deep orders have no high gai
 
 **Limits:** SOL, XLM, UNI, LINK, SHIB missing; market orders charged an ordinary spread, though it is wider in a fall (that flatters the purchase at market at once); 36 lines, 4 windows and one closed rule read.
 To rerun: `STUDY_CACHE=DIR VENV_PYTHON falls/wait/wait.py`, then `when.py` (under a minute; the minutes come from `limits/fetch_minutes.py` and `limits/final.py fetch`).
+
+# Who starts buying around the 12th hour? (`who.py`, 28 cells written before; `who_after.py`, read after)
+**2026-12-24, 12:35 Paris. Nobody in particular that these data show: neither spot nor perpetual buyers step forward, no clock hour, no midnight. One thing is told from luck and new: the return comes after the falls where many dollars KEEP being traded during the first 12 hours.**
+Hourly public files of Binance (spot; perpetual from 2020; open contracts from 2021-12 for most coins, so nothing before 2022). Each measure against the coin's own 30 days before. Luck bar: 3.2 errors (the largest of the cells on the moments moved by whole days, 95 of 100 under).
+
+| Question | 2022-26 (errors) | 2018-21 (errors) | Told? |
+|---|---|---|---|
+| Dollars traded, second half against first: spot | -12 % (-3.6) | -12 % (-3.3) | yes, expected: the noise dies out |
+| the same, perpetual | -9 % (-2.8) | -11 % (-2.2) | no |
+| Buyers' share beyond what the price brings, second half against first: spot, perpetual | -0.1 point (-0.9), 0.0 (-0.3) | +0.3 (1.9), -0.4 (-3.6) | no |
+| Buyers come before the price, hour by hour: spot, perpetual | 1.8, 2.2 errors | 0.3, 0.7 | no |
+| Spot's share of all dollars | -0.4 point (-4.4) | -0.2 (-0.9) | no: spot does not come first, if anything it withdraws |
+| Open contracts | -0.8 % in the first half, -0.3 % in the second (1.6) | none | no |
+| Funding, perpetual over spot: back up a little in the second half | 2.8, 2.6 | 1.1, 1.1 | no |
+| UTC 12 to 17, an hour | +14 bps (3.0) | -3 (-0.3) | no |
+| Before, after the first midnight; weekend; bitcoin ahead | 0.5, 1.2; 0.4; -2.0 | -0.7, 1.5; -1.2; -2.0 | no |
+| **Perpetual dollars in hours 1-12, link with the return of hours 13-24** | **+0.34 (3.7)** | **+0.27 (1.7; 40 moments, from 2020)** | **yes** |
+| the same, spot dollars | +0.31 (3.4) | -0.03 (-0.2; 85 moments) | no: absent to 2019 |
+| Return of hours 1-12, link with 13-24 | -0.28 (-3.1) | -0.06 (-0.5) | no, just under the bar |
+
+**The one new cell, looked at again afterwards** (return of hours 13-24, bps, by third of perpetual dollars in hours 1-12):
+| | Few dollars | Middle | Many |
+|---|---|---|---|
+| 2022-26 | -48 (63) | +76 (39) | **+252 (79)** |
+| 2020-21, 40 moments | +22 (203) | +168 (85) | +343 (118) |
+
+Above 0 each year: 2022 to 2026 +0.31, 0.46, 0.10, 0.37, 0.58; 2020 0.00, 2021 +0.51. The same once the price's move in the first half, or the dollars already traded at the sign, are taken out. Over the whole 24 h it is weaker: +161 (70) against +61 (51) in the upper and lower half, not told apart.
+Why: unknown. Two guesses: the sellers who must sell are still being served, and the price jumps when they are done; or simply that hot moments move more, and up is the usual way. The first would show in open contracts: moments that came back most lost 1.0 % more of them in the second half, the others none; read afterwards, and hour by hour the link is not told (-0.13, error 0.10).
+
+**The "12th hour" itself is less sharp than it looked:** hour 13 gives +29 bps (11) since 2022, but its middle moment 9, and 3 moments of 109 (2024-08-05 the largest, +5.8 %) make over a third of it; in 2018-21 it is -17 (27). The return is spread over hours 13 to 20. The second half as a whole is broad: middle moment +113, 67 of 100 up; +98 (25) without its 5 best and 5 worst.
+
+Against what I expected: right on the dollars dying out and on the clock; wrong on spot (it does not buy first) and on nothing being in B.
+
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| After a shared fall, the falls still heavily traded 12 hours later come back more | hours 13-24 by third of dollars traded in hours 1-12: -48 (63), +76 (39), +252 bps (79); link 0.34 (3.7 errors), five years of five | 2022-26, 109 moments; 0.27 (1.7) in 2020-21; nothing on spot dollars in 2018-19 | unknown | one cell of 28; half of it may be that hot moments move more | keep, add or leave at the 12th hour | `falls/wait/who_after.py` |
+| Nobody visible starts the return | buyers' share, spot first, funding, clock, midnight, bitcoin: none told in both periods | 2018-26 | - | hourly data; who trades is not in it | stop looking for a buyer there | `falls/wait/who.py` |
+
+**Next question it opens:** decided at the 12th hour only on what is known then (dollars above the middle of the PAST moments): keep the position, or leave? One rule, to be written and frozen before it is looked at, on coins not used here (SOL, XLM, UNI, LINK, SHIB and the coins of the time). Not started: it is the study session's to say.
