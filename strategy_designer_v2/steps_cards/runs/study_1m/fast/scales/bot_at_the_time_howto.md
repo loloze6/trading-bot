@@ -9,7 +9,7 @@ tar cf - --exclude=trading-bot/local_data trading-bot live_preparation/coin_choi
 cd strategy_designer_v2/steps_cards && tar cf - common components 03_test_plan 04_backtest/helper 04_backtest/windows orchestration/common_record/helper orchestration/combine/helper orchestration/components | tar xf - -C $R/strategy_designer_v2/steps_cards
 ```
 **2. Before `data`:** `share/candles.py`, `unseen_coins.py fetch`, `unseen_breakouts.py fetch` (the lists of the time, 4 minutes); `choose_trades.py` once (`jobs` and `judge` read its cache `~/study_cache/replay_days.pkl`).
-**3. `data`** writes the prices, **`jobs`** the list (strategy, coins, windows), **`run`** the coin-days, **`judge`** the tables. Always with the venv's python.
+**3. `data`** writes the prices, **`jobs`** the list (strategy, coins, windows), **`carry`** the stopped coins' last price, **`run`** the coin-days, **`judge`** the tables. Always with the venv's python.
 **4. To resume:** start `run` again: a strategy with its file in `bot_at_the_time/` is skipped, one cut in the middle starts again. Never two at once (both would take the same strategy). `run 2` does two only: start with that.
 **5. Time, 4 processes on 4 cores:** 1.0 s a strategy, coin and window on 1d and 4h, 3.0 s on 1h (one hourly strategy measured).
 
@@ -28,7 +28,9 @@ cd strategy_designer_v2/steps_cards && tar cf - common components 03_test_plan 0
 - A coin entering or leaving the list is a trade: charged in `judge`, not in the engine.
 - Fewer coin-windows run than asked is normal (young coins, warm-up); an empty "not run" list is what says nothing failed.
 
+- **The engine leaves out WHOLE a window a coin does not finish** (`coins.left_out`), so a coin that stops vanishes with its loss. Found by the session running 2022-24. To 2021: 4 coins, 104 coin-windows asked (BCC, BCHSV, BCHABC, LEND). `carry` writes the last price on, `dead` runs those windows; the coin counts to its last day and is sold the day after.
+- Holes in the monthly archive files: checked, none of a day or more in a window run to 2021 (COCOS and BTCST have 4 days out, trading stopped for a change of unit; neither is run).
+
 ## Not met here, to check for 2022-2024
 - A ticker used again for another coin: LUNA on Binance after May 2022 is not the coin that fell. Joined, the two make a false jump.
 - Perpetuals have shorter histories than spot: more coins fall to the warm-up. Coins quoted by the thousand (1000SHIB) have another name than on spot.
-- A coin removed while held: check that the last day's loss is counted, not dropped with the missing bar.
