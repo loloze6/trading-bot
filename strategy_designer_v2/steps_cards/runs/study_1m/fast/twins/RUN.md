@@ -2,7 +2,7 @@
 Rules, bar and variants: in each script's header, committed before its result. All to 2021-12-31; 2022 on not read. Prices: `fetch_hourly.py`
 (Binance spot, hourly, 396 coins listed to 2021-12, dead ones in; 7 exchanged coins cut in two; no file after 2021-12 downloaded).
 
-## State (2026-12-24, 01:15 Paris): one candidate, with the checker. 101 variants, so the bar is t 3.6
+## State (2026-12-24, 01:00 Paris): one candidate, with the checker. 101 variants, so the bar is t 3.6
 **The candidate (`opening.py`, h): in the hour a coin leaves its 5 twins by 3 usual gaps (24-hour gap), bet against it for 60 minutes.** Decided at the hour's close, Binance prices,
 after 9.5 bps a side and funding, on 15-minute bars (figures of the corrected `fast.py`, below):
 | Coins | Bets a day | Won, of 100 | A bet after costs, at once / 15 min late | Sharpe | t | 15 min late: Sharpe, t | Double cost | 2018, 19, 20, 21 |
