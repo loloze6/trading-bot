@@ -1,10 +1,11 @@
 """One rule at the 12th hour after a fall shared by nearly all coins: STAY or LEAVE. Judged once, on coins not used to find it.
   STUDY_CACHE=DIR VENV_PYTHON falls/wait/stay.py fetch     free public files (data.binance.vision), outside git: STUDY_CACHE/stay
   ... stay.py                                              -> stay.json, stay_moments.csv
-FROZEN BEFORE ANY FIGURE (2026-12-24, 12:35 Paris). Seen before: who.py and who_after.py, the same moments on my 25 coins: the more dollars traded in hours 1-12, the larger the return of hours 13-24 (link 0.34; by third -48, +76, +252 bps).
+FROZEN BEFORE ANY FIGURE (2026-12-24, 12:20 Paris). Seen before: who.py and who_after.py, the same moments on my 25 coins: the more dollars traded in hours 1-12, the larger the return of hours 13-24 (link 0.34; by third -48, +76, +252 bps).
 - THE RULE. Bought at D = T + 1 h, as fact A23. At T + 12 h, V = perpetual dollars traded in hours 1 to 12 (logarithm, hour by hour, less the coin's own average over the 30 days before T, average of the group's coins). STAY to T + 25 h if V is at least the MIDDLE of V over all EARLIER moments
   of the same group (from 2020; 10 of them at least, else the moment is not judged); else LEAVE: sold at the price of T + 12 h. Nothing else, no other threshold.
 - COINS, two groups, none of my 25: FIVE = SOL, XLM, UNI, LINK, SHIB. TIME = the 30 perpetuals most traded over the 30 days before T, dead ones in, without my 25, the five, and the 4 final coins; listed 30 days. Binance perpetuals, hourly closes; a coin whose candles stop keeps its last price.
+  Taken out after seeing the list of names and before any figure (12:25 Paris): shares, share indices, oil, gold and silver, traded there from 2025 (21 names in NOT).
 - IT JUDGES THE COINS, NOT THE MOMENTS: the same weeks as the find. Coins move together (about two thirds of a day's move is common), so a success here repeats the find for a large part. Only moments to come can prove it.
 - COST: 9.5 bps a side for all; one purchase and one sale in both branches, so the difference between them owes nothing to cost.
 - SHOWN, a moment one vote, 2022-26, by year, 2020-21 beside: always stay; the rule; the rule minus always stay (THE FIGURE); each branch: its moments' return of hours 13 to 25 and whole; bought only at T + 12 h when V says stay; one hour later for the sale and that purchase.
@@ -20,7 +21,7 @@ from pathlib import Path
 os.environ.setdefault("STUDY_CACHE", "/root/study_cache"); D = Path(os.environ["STUDY_CACHE"]) / "stay"; os.environ["LATER_DIR"] = str(D); D.mkdir(exist_ok=True)
 import numpy as np, pandas as pd, wait, sim
 sys.path[:0] = [str(wait.FAST / "later")]; warnings.filterwarnings("ignore")
-FIVE = ["SOLUSDT", "XLMUSDT", "UNIUSDT", "LINKUSDT", "1000SHIBUSDT"]; NOT = {"BTCDOMUSDT", "DEFIUSDT", "BLUEBIRDUSDT", "FOOTBALLUSDT", "USDCUSDT"}; ROOT = "data/futures/um/monthly/klines/"; HOUR = 3600000; SIDE = 9.5e-4
+FIVE = ["SOLUSDT", "XLMUSDT", "UNIUSDT", "LINKUSDT", "1000SHIBUSDT"]; NOT = {"BTCDOMUSDT", "DEFIUSDT", "BLUEBIRDUSDT", "FOOTBALLUSDT", "USDCUSDT"} | {x + "USDT" for x in "BZ CL CRCL DRAM EWY INTC KORU MRVL MU MUU QQQ SAMSUNG SKHYNIX SKHY SNDK SNXX SOXL SOXS SPCX XAG XAU".split()}; ROOT = "data/futures/um/monthly/klines/"; HOUR = 3600000; SIDE = 9.5e-4
 def times(): M = wait.moments(); return pd.DatetimeIndex(M["T"]), (M["T"].astype("datetime64[s]").astype("int64") // 3600).to_numpy()
 def fetch():
     import data as L
