@@ -346,6 +346,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 58. **A failed rise says nothing; the bot's shorts are not its weak side; plain following pays nothing since 2021, in good years or hard** (`fast/failed_rise/RUN.md`, A37, A39, B33). The first reading said coins at a new high fall behind in the hard years (A38): weakened by the checker, then withdrawn by its author.
 
+59. **A coin at a new 20-day low keeps falling behind: true before costs on coins that did not find it (+13.8 bps a day, 2.6 errors), nothing after (+2.0, 0.4)** (`fast/failed_rise/RUN.md` section 7, 1 rule judged once, missed).
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
