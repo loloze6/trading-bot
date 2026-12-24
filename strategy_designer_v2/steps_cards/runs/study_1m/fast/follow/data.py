@@ -8,6 +8,7 @@ import gzip, io, json, pickle, sys, time, urllib.error, urllib.parse, urllib.req
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
+from numba import njit
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent / "queue")]; from plan import COINS, LONG; import replay as Q
 D = Path("/root/cache/follow"); D.mkdir(parents=True, exist_ok=True); PLAN = json.loads((HERE / "plan.json").read_text()); LEAD = lambda c: 60000 if c in LONG else 300000; STEP = {"BTC": 3000, "ETH": 8000}; ms = lambda t: int(pd.Timestamp(t).timestamp() * 1000)
 def raw(u):
@@ -19,6 +20,21 @@ def raw(u):
         except Exception as e: err = e; time.sleep(min(2 ** i, 30))
     raise err
 def trades(c, day): return np.load(D / f"bn_{c}_{day}.npy", mmap_mode="r")
+def middle(b):
+    """Binance's middle, seen through its trades: half way between the last price paid by a buyer who took and the last got by a seller who took; when they cross, the older gives way. -> time, price"""
+    return _mid(*(np.array(b[:, k], dtype=np.float64) for k in (0, 1, 3)))
+@njit(cache=True)
+def _mid(t, p, s):
+    o = np.empty(len(t)); a = b = p[0]
+    for i in range(len(t)):
+        if s[i] > 0:
+            a = p[i]
+            if b > a: b = a
+        else:
+            b = p[i]
+            if a < b: a = b
+        o[i] = (a + b) / 2
+    return t, o
 def binance(a):
     c, day = a; f = D / f"bn_{c}_{day}.npy"
     if f.exists(): return

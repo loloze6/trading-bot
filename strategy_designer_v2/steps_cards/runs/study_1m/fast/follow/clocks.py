@@ -1,5 +1,5 @@
 """Digs 13 and 14: the test of the clocks written in CLOCKS.md.   VENV_PYTHON follow/clocks.py -> follow/clocks.json, clocks.md
-On plan.json's random windows: changes of price over 100 ms, Binance's last trade, Kraken's middle (rebuilt book), Bitfinex's last trade; the lag is the shift from -3 to +3 s where the two are most alike (correlation). A window counts if its best likeness is 4 times its error (1 / root of the number of steps where both sides moved or not) and the window passed proof (data.py).
+On plan.json's random windows: changes of price over 100 ms, Binance's middle seen through its trades (data.middle), Kraken's middle (rebuilt book), Bitfinex's last trade; the lag is the shift from -3 to +3 s where the two are most alike (correlation). A window counts if its best likeness is 4 times its error (1 / root of the number of steps where both sides moved or not) and the window passed proof (data.py).
 Also: the share of the likeness found at shifts under 0 (Kraken before Binance), and the lag of whole coin-days joined.   Marks: CLOCKS.md's.
 Why this can't leak: a test of the stamps; nothing is chosen on it but whether they are trusted."""
 import json
@@ -18,7 +18,7 @@ for c in ("BTC", "ETH", "GRT", "CRV"):
     for p in D.PLAN:
         f = D.D / f"book_{c}_{p['day']}.npz"
         if not f.exists() or not ok.get((c, p["day"]), False): continue
-        a = D.ms(f"{p['day']} {p['start']}"); z = a + D.LONG.get(c, 60) * 60000; B = np.load(f)["B"]; b = D.trades(c, p["day"]); b = b[(b[:, 0] >= a - 600000) & (b[:, 0] < z)]; k = grid(B[:, 0], (B[:, 1] + B[:, 3]) / 2, a, z); n = grid(b[:, 0], b[:, 1], a, z); P = {"Kraken behind Binance": (n, k)}
+        a = D.ms(f"{p['day']} {p['start']}"); z = a + D.LONG.get(c, 60) * 60000; B = np.load(f)["B"]; b = D.trades(c, p["day"]); b = b[(b[:, 0] >= a - 600000) & (b[:, 0] < z)]; k = grid(B[:, 0], (B[:, 1] + B[:, 3]) / 2, a, z); n = grid(*D.middle(b), a, z); P = {"Kraken behind Binance": (n, k)}
         g = D.D / f"bf_{c}_{p['day']}.npy"
         if g.exists() and len(x := np.load(g)) > 20: v = grid(x[:, 0], x[:, 1], a, z); P |= {"Kraken behind Bitfinex": (v, k), "Bitfinex behind Binance": (n, v)}
         for w, (x, y) in P.items(): l, m = like(x, y); j = int(l.argmax()); R.append({"coin": c, "day": p["day"], "kind": p["kind"], "pair": w, "lag s": S[j] / 10, "likeness": round(float(l[j]), 3), "errors": round(float(l[j] * m ** .5), 1), "before 0, of 100": round(100 * float(np.clip(l[S < 0], 0, None).sum() / np.clip(l, 0, None).sum()))}); C.setdefault((c, w), []).append(l)

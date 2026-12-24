@@ -1,6 +1,7 @@
 """Dig 13: Binance's moves on the 36 whole days, and the ones drawn to be looked at on Kraken.   VENV_PYTHON follow/moves.py -> follow/moves.json (drawn), follow/counts.json (all, by day)
 Written before any price of Kraken is put beside them. Binance's trades alone.
-A MOVE of X bps in w seconds, ended at t: the first trade whose price is X bps or more from the price in force at t - w (the last trade at or before it). X = 5, 10, 20, 50; w = 1, 5, 30, 60. Moves of the same minute count once: after one of a cell (X, w), none of that cell for 60 s.
+CHANGED before any Kraken price was seen (22:15 Paris): the first count, on the last trade, gave CRV 700 moves of 20 bps in 1 second a day: its price step on Binance is that large, and trades jump between the two sides. PRICE is now the middle seen through the trades (data.middle): half way between the last buyer's and the last seller's price.
+A MOVE of X bps in w seconds, ended at t: the first trade that puts the price X bps or more from the price in force at t - w. X = 5, 10, 20, 50; w = 1, 5, 30, 60. Moves of the same minute count once: after one of a cell (X, w), none of that cell for 60 s.
 COUNTS: each cell, each coin, moves a day, calm and agitated: the second factor.
 DRAWN, to fetch Kraken's book around them: by coin, year and X, moves of X in any w (the first w to reach it, the shortest if several, 60 s apart), up to 24: half in agitated days, half in calm ones where they exist; seed 13. Their cell w is kept; what is measured is by X, and by w beside.
 A day's part: moves of the first 2 and last 7 minutes of a day are not drawn (the window would leave the day's file).
@@ -14,15 +15,15 @@ XS, WS = (5, 10, 20, 50), (1, 5, 30, 60)
 @njit(cache=True)
 def find(t, p, X, w):
     """times and ways of the moves of one cell"""
-    o, s, j, last = [], [], 0, -1e18
+    o, s, j, last = [0.], [0.], 0, -1e18
     for i in range(len(t)):
         while j + 1 < i and t[j + 1] <= t[i] - w: j += 1
         if t[j] > t[i] - w or t[i] - last < 60000: continue
         r = 1e4 * (p[i] / p[j] - 1)
         if abs(r) >= X: o.append(t[i]); s.append(1. if r > 0 else -1.); last = t[i]
-    return np.array(o), np.array(s)
+    return np.array(o)[1:], np.array(s)[1:]
 def day(a):
-    c, q = a; b = D.trades(c, q["day"]); t, p = np.ascontiguousarray(b[:, 0]), np.ascontiguousarray(b[:, 1]); N, M = {}, []
+    c, q = a; b = D.trades(c, q["day"]); t, p = D.middle(b); N, M = {}, []
     for X in XS:
         allm = []
         for w in WS: o, s = find(t, p, X, w * 1000.); N[f"{X}|{w}"] = len(o); allm += [(x, w, int(z)) for x, z in zip(o, s)]
