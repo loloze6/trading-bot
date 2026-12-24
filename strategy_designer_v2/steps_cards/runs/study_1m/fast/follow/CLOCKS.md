@@ -11,7 +11,7 @@
 Both are the exchange's own time, neither is a time of receipt. They are put side by side as they are: **no correction is applied.**
 
 ## What can go wrong
-1. **The two clocks may differ by a constant or drift.** From prices alone, "Kraken follows by 0.3 s" and "Kraken's clock is 0.3 s late" cannot be told apart. Only bounds can: a signal cannot cross from one exchange to the other faster than light in glass; if the engines are in Tokyo and in London, as commonly said (to be checked and cited), that is 0.1 second at least one way.
+1. **The two clocks may differ by a constant or drift.** From prices alone, "Kraken follows by 0.3 s" and "Kraken's clock is 0.3 s late" cannot be told apart. Only bounds can: a signal cannot cross from one exchange to the other faster than light in glass; Kraken's engines, spot and derivatives, are at Equinix in London, and its page gives about 140 ms from there to Tokyo and back (docs.kraken.com, guides/general/colocation, read 2026-12-24): 0.07 s one way. Binance's engine is commonly said to be in Tokyo; I found no page of Binance that says it.
 2. **Nobody sees a trade at its stamp.** Someone near Kraken hears of Binance's trade one crossing later, then must send. So "the price shown 1 second after Binance's print" is a price an ordinary account could hardly have; 2, 5 and 10 seconds are the honest ones.
 3. **Trades against quotes.** Binance's file holds trades, Kraken's holds orders. Binance's best prices move a little before its trades show it: the lag measured is a little too short. The size of it is not known here.
 4. **A move is dated by its end:** the first trade that is X bps away from the price w seconds before. Nothing after that trade is used to choose it.
