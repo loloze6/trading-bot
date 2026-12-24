@@ -262,7 +262,7 @@ Kraken weakens it by the DAY a stretch is said to begin (10 of 41 begin on other
 | Middle coin if the average had done as bitcoin and coins swung as they did | -74 | 105 | 54 | -33 | -24 |
 
 Quarter by quarter 2022 to 2024, a new list each: behind in 10 of 12, the average too.
-**To say beside it:** a middle coin is behind its average because coins swing, not because they are bad: that alone gives all of 2026, half of 2022 and 2023. The rest (2024 and 2025 above all) is real: the average coin is behind too.
+**To say beside it:** a middle coin is behind its average because coins swing, not because they are bad: that alone gives nearly all of 2026's gap, half of 2022's, 2023's and 2024's, 4 tenths of 2025's. The rest is real, 2024 and 2025 above all: there the average coin is far behind too.
 
 **A12, rises go on when coins are agitated and already up: HOLDS MORE WEAKLY** (`fact_hot.py`)
 | Up over 30 days, bps the next day (errors) | Agitated | Calm | Difference | Without 2024 | Without its 5 best weeks | Less the average coin |
