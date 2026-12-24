@@ -32,6 +32,8 @@ Made-up sayings with a known skill, spread evenly over the bets: a link of 0.05 
 - Hourly and 4-hour bets are sized at the midnight before; those that go both ways without knowing their way.
 - Our 25 coins only (rule 17's list has no bets of the bot). The replay's strategies were confirmed on all years.
 
+**Closed by the study session (2026-12-24, 01:55 Paris).**
+
 ## Variants: 6 of 8
 The other two are not used: written now, they would be written after the results.
 

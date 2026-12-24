@@ -9,8 +9,18 @@ Condition: Sharpe at least 0.5 at 9.5 bps with funding, and above 0 one hour lat
 | **Kraken Futures, mark price** (from 2022-03-22) | **1.13 (2.4)** | **0.47** | 0.69 | 0.16 | -0.73 | -0.24, 2.29, 3.48, 0.37, -0.61 |
 | **Binance, closes** | **1.16 (2.5)** | **0.36** | 0.69 | 0.13 | -0.80 | -0.14, 2.70, 3.53, 0.38, -0.60 |
 | Beside: Kraken, last trades | 0.53 (1.1) | 0.33 | 0.06 | -0.49 | -1.43 | -1.19, 0.84, 3.22, 0.26, -0.66 |
-| Beside: Kraken, first trade after the signal | 0.46 (1.0) | 0.29 | -0.01 | -0.56 | -1.50 | -1.33, 0.74, 3.07, 0.26, -0.66 |
+| Beside: Kraken, first trade after the signal, **corrected** (see below) | 0.63 (1.4) | 0.12 | 0.17 | -0.39 | -1.33 | -0.76, 1.71, 2.96, 0.04, -0.75 |
 | Beside: signals from Kraken's own hours, at the mark | 0.95 (2.0) | 0.30 | 0.52 | 0.00 | -0.87 | -0.84, 1.48, 3.27, 0.50, -0.43 |
+
+**Correction of that line (2026-12-24, `first_trade.py`, `tables/first_trade.md`).** A Kraken Futures trade candle opens at the close of the candle before (found by direction 11, checked here), so the line published first was made on the last trade BEFORE the signal. Now: the close of the first later minute with a trade, same positions, nothing taught again; with the old prices they give the old line back exactly.
+| | 9.5 bps (t) | One hour late | 12 bps | 15 bps | 20 bps | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|---|---|---|---|---|
+| as published | 0.46 (1.0) | 0.29 | -0.01 | -0.56 | -1.50 | -1.33 | 0.74 | 3.07 | 0.26 | -0.66 |
+| **corrected** | **0.63 (1.4)** | **0.12** | 0.17 | -0.39 | -1.33 | -0.76 | 1.71 | 2.96 | 0.04 | -0.75 |
+
+- Expected before: nearer to the mark's 1.13 than to 0.46. **Wrong:** the fault explains 0.17 of the 0.67 between them. The rest is not explained, and not looked for: nothing else is computed on these years.
+- `tables/final.json`'s "hours without a trade" (0.1 to 1.5 of 100) counted SPOT's silence: the joined files keep spot's volume. On Kraken Futures: 24.1 of 100 in 2022, 18.2 in 2023, 2.9 in 2024, 1.5 in 2025, 0.6 in 2026. When there is a trade in the hour, half come in the first minute, 9 in 10 within 17.
+- It decided nothing and does not now: the mark is the judge; the verdict stays "holds, weakly". Results to 2021 stand: Kraken spot's candles do not have the fault (open = the close before in 11 hours of 100).
 
 From the saved daily series, computed after the result, deciding nothing: worst fall at full size 42 % (mark), 43 % (Binance); without its 20 best days Sharpe -0.09 and 0.02 (to 2021 the same test left 3.11); link with the bot 0.32 a day; beside the bot, a quarter of the risk: 1.49 -> 1.68 (mark), 1.59 -> 1.73 (Binance). Longs and shorts apart: not in the output, not computed.
 **Reading:** the gain per dollar traded fell from about 25 bps to 16, against 9.5 paid. The bet is probably real and much smaller than to 2021; whether it pays depends on a cost nobody has measured yet on Kraken Futures.
