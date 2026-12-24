@@ -56,11 +56,23 @@ SUNK as a rule by the mark written before, both ways. It was no longer blind: `r
 | What follows changed: the fall went on for days, in 2026 it came back | 5 days after: -161, -161, -93, +70 bps; link at 24 h -0.094, -0.084, -0.074, +0.025 | same | unknown; five causes tried, none takes it away | 2026 | no bet; a sign of whether dips are bought or sold on | `book/observe.md` |
 | Signals of the common move stopped in January 2025, the book's nine months later | average of 21 signals: 0.046 in 2024, 0.004 since; the book's best cut 2025-10-18, luck does as well 28 times in 100 | 2024-26 | unknown | dates not proven | a rule on the common move must show itself after 2025-01 | `book/change.md` |
 | In 2026 the money near the price is thinner beside the far money | within 1 %, of that within 5 %: 35 to 25 % | 21 coins | unknown | Binance only | cost of large orders: look again at 2026 | `book/change.md` |
-| Binance's book archive is frozen 2025-04-16 to 05-19 and broken 2025-10-10 to 10-15 | all coins; 82 % of coins | Binance | its recorder | - | leave these hours out | `book/common.py` |
+| After a fall of 5 % in 5 days, the next 5 to 10 days are the year's, not the dip's | the dip's part -72 and -40 bps (1.0 and 0.4 errors); years follow their own average at 0.69 and 0.83; same after a rise | 2018-26, 167 events, our coins | the common drift | nine years, nine cases | no rule on "buy the dip" or "sell the dip" at this size | `book/dips.md` |
+| Binance's book archive is frozen 2025-04-16 to 05-19 and broken 2025-10-10 to 10-15 | all coins; 82 % of coins | Binance | its recorder | - | leave these hours out | `book/faults.md` |
 
 Kraken against Binance (depth/kraken_a.py): still being fetched; 2,553 of 2,739 books in, not read before it is complete.
 
-## Next question it opens
-After a fall of half a day, do dips go on or come back, and what says which regime we are in? It is the same question as `calm`'s (do moves go on or return), asked at 12 hours to 5 days, year by year, on prices alone, where 2018-22 can be read too. The book would then only be one more way to see the dip buyers.
+## Is it the dip or the calendar? The calendar (dips.md, one look, prices alone, 2018-01 to 2026-08)
+167 times the average coin lost 5 % or more in 5 days (one vote an event, 10 days apart).
+| next | after the dip, bps | of which the dip's own part (the year's average out) | errors | years of 9 where that part is above 0 | the years' after-dip gains follow the years' averages |
+|---|---|---|---|---|---|
+| 5 days | -34 | -72 | 1.0 | 2 | 0.69 |
+| 10 days | +38 | -40 | 0.4 | 4 | 0.83 |
+- After a rise of 5 %: the same (-31 and -46 bps, 0.4 errors; 0.58 and 0.95). What follows is the year's drift, whatever came just before.
+- **2026: buyers of a 5 % dip were NOT right again:** -68 bps at 5 days, -258 at 10 (14 events). The +70 after the most buyers' money is a smaller fall, of half a day, seen in 8 months: not to be read as "dips come back in 2026".
+- Known beforehand, bitcoin up or down over 30 days: +134 (108) and -142 (100) at 5 days, +156 (167) and -39 (129) at 10: the right way, within the errors.
+- By bitcoin's own month the gap is large (10 days: +878 when it ends over +5 %, -474 under -5 %), but that month contains the days being read: it says the month is everything, not that it can be known.
+- Limits: nine years are nine cases; our coins are those alive in 2026.
+
+**Next question it opens:** none of its own. It joins F4: only the kind of period counts, and nobody has a sign of it beforehand.
 Not looked at: single coins' books; orders placed and withdrawn (30 seconds apart is the finest here); other exchanges' archives; round prices.
 Scripts: fetch.py, common.py, frozen.py (same, read, clean), definitions.py, observe.py, change.py, when.py. Data outside git: /root/book.
