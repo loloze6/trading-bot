@@ -186,7 +186,7 @@ same-coin comparison was added after 5 hours. 24 full hours, 23 half hours, 25 c
 - That date was seen after, so asked again on 30 days not drawn (`holes_again.py`, rule before: daily if over 9 in 10): **19 of 20 days since 10 June. Daily.** 2 of 10 before: it began in the first days of June
   2026. Earlier the same minute was dearer too, 1.1 to 1.8 times, without a hole.
 - Cause not known. Not looked at: September to 23 December 2026, the other 18 coins in the past, what the live bot paid at that hour.
-- A rebuilt book misses orders nobody touched, so the past figures may be somewhat high; on 24 December the method and the live books agree on 6 coins of 7 (ATOM far higher in the rebuild).
+- A rebuilt book misses orders nobody touched, so the past figures may be somewhat high; on 24 December the method and the live books agree on AAVE, CRV, DOGE and DOT; the rebuild is higher on FIL (149 against 109) and ATOM (3,280 against 253), and has no figure for GRT.
 - **What follows for a strategy: no market order between 22:00 and 22:03 UTC; send it 3 minutes later, or with a limit.** The live bot's orders leave 16 to 28 s after the hour, in the middle of the hole.
 
 ### After a large trade, when is the money back?
