@@ -33,7 +33,7 @@ def cells(S, F, L, T, fu, sw, mv, n=300):
     for k, X in {"last moves (base)": L, "+ hurried buying": pd.concat([L, T], axis=1), "+ funding": pd.concat([L, fu], axis=1), "+ swing": pd.concat([L, sw], axis=1), "+ all": pd.concat([L, T, fu, sw], axis=1)}.items():
         for h in (24, 120): C[f"4 {k}, {h} h"] = years(out(q, X), F[h], h, n=n)
     for h in T: C[f"4 hurried buying of {h} h itself, 24 h"] = years(out(T[h], L), F[24], 24, n=n)
-    e = out(q, L); hr = pd.Series(IDX.hour, IDX); wd = pd.Series(IDX.dayofweek, IDX); third = lambda s: s.groupby(s.index.year).rank(pct=True); a, v, t = third(L[24]), third(sw), third(S["all the money"]); big = third(mv) > .8
+    e = out(q, L); hr = pd.Series(IDX.hour, IDX); wd = pd.Series(IDX.dayofweek, IDX); third = lambda s: s.groupby(s.index.year).rank(pct=True); a, v, t = third(L[24]), third(sw), third(S["all the money"]); big = third(mv) > 2 / 3
     W = {f"hours {i} to {i + 6} UTC": hr // 6 == i // 6 for i in (0, 6, 12, 18)} | {"working days": wd < 5, "week-ends": wd >= 5, "after a fall": a < 1 / 3, "after nothing": a.between(1 / 3, 2 / 3), "after a rise": a > 2 / 3, "calm": v < 1 / 3, "middle swing": v.between(1 / 3, 2 / 3), "agitated": v > 2 / 3, "thin book": t < 1 / 3, "thick book": t > 2 / 3, "much traded, falling": big & (L[24] < 0), "much traded, rising": big & (L[24] > 0)}
     for k, w in W.items(): C[f"5 {k}, 24 h"] = years(e, F[24], 24, w, n=n)
     return C
