@@ -1,7 +1,7 @@
 """The hole of 24 December 2026, 22:00 UTC (23:00 Paris): from the hour to about 35 s after, the resting orders left the book on nearly every coin (cost of 250 USD at 20 s: 23 bps in the middle coin against 8
 a minute before, over 1,000 for GRT). Is it a daily appointment, or an accident? COSTS ONLY, from Kraken's public order history rebuilt by direction 18's book.py (branch study-1m-20261223, spread/).
   VENV_PYTHON holes.py FOLDER_OF_BOOK_PY   -> holes.json (raw rows outside git: /root/holes.jsonl)
-RULES, written before any past day was fetched (2026-12-25, 00:20 Paris):
+RULES, written before any past day was fetched (2026-12-25, 00:14 Paris):
 - 40 days drawn (seed 22) from 2025-09-01 to 2026-08-31, nothing after, but the evening itself as a check of the method. Hours: 22 UTC, 21 UTC (the same New York hour, 17:00, in summer time), one other hour drawn a day.
 - 7 coins: AAVE ATOM CRV DOGE DOT FIL GRT. Two instants: 60 s before the hour, 20 s after.
 - A HOLE = in the middle coin of the 7, the cost of 250 USD (5 bps fee in) at +20 s is over twice the one at -60 s. The evening itself must come out as a hole, or the method cannot see them and nothing is said.
