@@ -1,0 +1,8 @@
+"""PAPER_WATCH.md after the checker's answer (checker/CHECKS.md part 14): the same count as size.py with ITS sizes.   python3 paper_watch/checked.py -> paper_watch/checked.json
+Arithmetic only, no price is read. B19: net 84 bps a fall, error 47, on 102 falls from 2022-04 (Kraken's mark, a minute late, those hours' costs); 105 falls in 56 months. B26: gap 130 bps in place of 355; spreads and shares as in size.json."""
+import json; from math import ceil, erf; from pathlib import Path; from datetime import date, timedelta
+H = Path(__file__).resolve().parent; S = json.loads((H / "size.json").read_text()); Z, P = 2.48, 105 / 56 * 12; phi = lambda x: .5 * (1 + erf(x / 2 ** .5)); when = lambda n: str(date(2027, 1, 1) + timedelta(days=365.25 * n / P))[:7]
+s = 47 * 102 ** .5; b = S["B26 shaken less quiet"]; (a, c), (n1, n2) = b["spreads"], b["events seen"]; p = n1 / (n1 + n2); V = a * a / p + c * c / (1 - p); O = {"falls a year": round(P, 1), "spread of a fall, bps": round(s)}
+O["B19 net"] = {w: [ceil((Z * s / m) ** 2), when((Z * s / m) ** 2)] for w, m in (("84 bps", 84), ("half, 42", 42))}; O["B26 gap"] = {w: [ceil(Z * Z * V / d ** 2), when(Z * Z * V / d ** 2)] for w, d in (("355 bps, as found", 355), ("130 bps, the checker's", 130), ("half, 65", 65))}
+n = 3 * P; O["after 3 years"] = {"falls": round(n), "error of B19's net": round(s / n ** .5), "error of B26's gap": round((V / n) ** .5), "B19 under 0, of 100: true at 84, at 42, worth nothing": [round(100 * phi(-m / (s / n ** .5))) for m in (84, 42, 0)]}
+(H / "checked.json").write_text(json.dumps(O, indent=1) + "\n"); print(json.dumps(O, indent=1))
