@@ -83,6 +83,7 @@ Largest rise in 10 days among the coins of the time: Dogecoin x 7.8 (January 202
 | **In hard years the bot's shorts earn as much as its longs** | net 13 against 10 bps a dollar a day; 0.51/0.48, 0.11/0.49, 0.26/-0.02 bps of the account a day | 2018-26, replay | measured: what went is the longs' gain | errors about 12 | corrects "its shorts earn little" | `failed_rise/shorts.md` |
 | **A coin at a new 20-day low goes on falling behind the others** | its seller, the coin's own part: +19 (2.7) and +16 (2.1) bps a day in good and hard years, above 0 in 9 years of 9 | 2018-26, 50 of the time | unknown | one of 7 rules x 3 parts looked at; not traded, no cost in | a lead: sell the weak against the average | `failed_rise/plain.md` |
 | Plain rules tell days apart no better than luck since 2021, in good years and hard | average size 1.17, 1.14, 1.44 in 2018-20, 0.49 to 0.80 since; luck 0.7, 95th 1.1 | 7 rules | guess: more machines read the same prices | seven rules only | what the bot still reads is not in plain ones | `failed_rise/plain.md` |
+| **A new high that holds is made by new contracts and hurried buyers, with most accounts going short; less so each year** | open contracts +11, +8, +7, +6, +4 % in 2022 to 2026 beyond the average coin; accounts long over short -20, -17, -12, -8, -3 % | 25 most traded, Binance; same on 50 | measured; why it shrinks: guess, the crowd that sold rises is leaving (with A35, fading too) | says nothing of what follows (0 of 7 things) | who is on the other side of a trend, and that it thins out | `failed_rise/who_25.md` |
 | Its choice of days on shorts is above 0 in 9 years of 9, shrinking | +22 (2.7) over all; 16, 7, 9 in the hard years | same | - | flattered: confirmed on these years | - | `failed_rise/shorts.md` |
 
 ## 4. Is the bot's lost choice of days in the coins at a high? Mostly there, not proven (days_split.md)
@@ -108,8 +109,21 @@ Seven rules nobody wrote for the bot, on the 50 coins of the time, held one day.
 - **"Harder for any rule": yes by the mark, and the break is a date, not a kind of year.** How much the seven rules tell, whichever way (average errors; luck's middle about 0.7, its 95th about 1.1 to 1.25): 2018 to 2020 1.17, 1.14, 1.44; 2021 to 2026 0.72, 0.80, 0.59, 0.69, 0.54, 0.49. Only 2020 passes luck alone; no year since comes near.
 - The coin's own part keeps one steady thing: a coin at a new low goes on falling behind the others, +19 (2.7) and +16 (2.1) bps a day for its seller, above 0 in 9 years of 9. Under its cost if traded each day.
 
-WHO_PLACE
+## 6. Who trades at a new high that holds? The same people in both kinds of year, fewer each year (who_25.md, who_50.md)
+Binance's perpetuals, less the average coin on the same days; from the day of the high to day 3 against the 20 days before; 101,683 coin-days of open contracts and accounts. The 25 most traded (50 beside it says the same).
+| | 2022 | 2023 | 2024 | 2025 | 2026 | hard less others, errors |
+|---|---|---|---|---|---|---|
+| dollars traded | x 1.9 | x 1.7 | x 1.5 | x 1.6 | x 2.1 | 1.7 |
+| hurried side that buys, points | +0.7 | +0.5 | +0.5 | +0.4 | +0.6 | 0.9 |
+| **open contracts** | +11 % | +8 % | +7 % | +6 % | +4 % | 0.3 |
+| **accounts long over short** | -20 % | -17 % | -12 % | -8 % | -3 % | 1.4 |
+| open contracts, the 5 days AFTER | -7 % | -2 % | 0 % | -1 % | -6 % | 2.6 |
+- **A high that holds is made by hurried buyers and NEW contracts, and most accounts go short against it.** So new money, not closed shorts: my guess was wrong. Nor does spot step back more in the hard years (0.0).
+- **Nothing passes the mark:** none of the seven things known that day differs between the kinds of year by 2.5 errors, and none goes with what the coin does next (links within 1.8 errors, both lists).
+- **What moves is time.** Both the new contracts and the accounts that sell the high shrink each year from 2022 to 2026, on the 25 and on the 50 (50: contracts 16, 12, 9, 8, 3 %; accounts -21, -18, -14, -7, -1 %). Seen after the fact, five points: the crowd that used to sell the highs is leaving.
+- After a high in the hard years contracts are closed faster (2.6 errors on the 25, 1.4 on the 50): the one difference found, and it is known only afterwards.
+
 ## Next question it opens
-The choice of days shrank on BOTH sides, shorts and longs, from 2022 or 2025: that is the bot's own fading, seen without the market's direction. Is it the same strategies that lost it on both sides, or did days become harder to tell apart for any rule?
+The coin at a new LOW: it goes on falling behind the others, 9 years of 9 in a plain rule that nobody chose for the bot, good years and hard. Does it stand on coins 51 to 100, without choosing anything after the event, at true costs, held a week instead of a day; and who sells there? It is the mirror of A38 with the better evidence, and the bot sells such coins already (1 % of the account in the hard years).
 Not looked at: highs of 50 or 100 days; hours; what the open contracts do at a high that holds.
-Scripts: look.py (test, read), shorts.py, why.py, days_split.py, plain.py, who.py (fetch, read, check), a38.py. Data outside git: /root/later (later/data.py, from 2017-08).
+Scripts: look.py (test, read), shorts.py, why.py, days_split.py, plain.py, who.py (fetch, read, check), a38.py, large.py. Data outside git: /root/later (later/data.py, from 2017-08).
