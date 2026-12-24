@@ -35,10 +35,10 @@ def stitch(parts):
         if not can: n = min(a for a, b, _ in S if a > now); out.append(pd.DataFrame([(now, "", "G", 0, np.nan, np.nan, np.nan), (n, "", "G", 0, np.nan, np.nan, np.nan)], columns=NAMES)); now = n; continue
         b, i = max(can); g = parts[i][0]; g = g[g.k != "G"]; last = g[(g.k == "Q") & (g.t <= now)].tail(1).assign(t=now); out += [last, g[(g.t > now) & (g.t <= b)]]; now = b
     return pd.concat(out, ignore_index=True)
-def coins(salvage, since=0):
+def coins(salvage, since=0, srcs=("stream", "stream2")):
     """-> {coin: stitched rows}, time order"""
     P = {}
-    for src in ("stream", "stream2"):
+    for src in srcs:
         X = load(src, salvage, since)
         if X is None: continue
         for _, L in X.groupby("line"):

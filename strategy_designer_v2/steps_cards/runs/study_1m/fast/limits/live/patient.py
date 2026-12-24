@@ -16,6 +16,8 @@ RULES, written before any figure of this file or of paper.py (2026-12-24, 02:50 
   Kraken's trade candles (they open at an old trade: its level is in doubt, its warning is not). `with` is the line closest to it.
 - ADDED AFTER THE FIRST FIGURES (2026-12-24, 05:10 Paris; 1,084 orders, 3 clock hours): the same 8 lines `proven`: the third way of being filled (the other side's best price reaches ours, no trade) no longer counts. It made 825 of the 980 fills and most of the gain (60 minutes, not moved: 4.2 bps with it, 0.9 without).
   Neither is the truth: a seller who comes to our price would have met our order, or, if he only accepts to wait, been refused and gone a tick higher. The truth lies between the two; the record cannot say where, only a real order can. A conclusion must hold in BOTH.
+- BUSY coins apart (asked by the study session, 2026-12-24 09:05 Paris; the list written before any figure by this split): the 13 of our 25 that direction 28 could not replay from past orders, and SOL, recorded since 10:00 Paris only (stream3, stream4). QUIET: its 12. `all` stays the 25 coins, without SOL.
+  Direction 28 proved fills by the place in the queue on the quiet ones: our first rule is 2.7 bps too kind at 15 minutes, `proven` 0.8 too hard: read near `proven`.
 Not seen: our order's own effect; the delay of a real order; sizes above 25 USD.
 Why this can't leak: an execution measure; each order reads what came after only to know its own price."""
 import json, sys
@@ -23,7 +25,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from numba import njit
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import paper, sim, stitch
-HERE, WAITS, MIN, USD = Path(__file__).resolve().parent, (5, 15, 30, 60), 60000, 25.; WAYS = {"stay": (False, True), "follow": (True, True), "stay proven": (False, False), "follow proven": (True, False)}       # follows?, filled when the other side's price reaches ours?
+HERE, WAITS, MIN, USD = Path(__file__).resolve().parent, (5, 15, 30, 60), 60000, 25.; QUIET = "ALGO ATOM BCH CRV DOT GRT INJ LDO NEAR ONDO TRX XMR".split(); WAYS = {"stay": (False, True), "follow": (True, True), "stay proven": (False, False), "follow proven": (True, False)}       # follows?, filled when the other side's price reaches ours?
 @njit(cache=True)
 def walk(t, k, a, b, c, d, i0, T0, s, follow, own_usd, end, touch=True):
     """events from i0 (first after the decision): k 0 trade (price, size, side), 1 best prices (buyers' price, size, sellers' price, size). The state before i0 is in event i0-1 of kind 1 (given as the first row). -> minute of the fill, price"""
@@ -70,12 +72,12 @@ def lines(O):
             out[f"{way} {W}"] = {"filled, of 100": round(100 * float(f.mean())), "all-in cost": round(float(c.mean()), 2), "of the filled": round(float(c[f].mean()), 2) if f.any() else None, "of the unfilled": round(float(c[u].mean()), 2) if u.any() else None, "gain": round(float((once - c).mean()), 2), "its error, by hours": round(float(g.std() / len(g) ** .5), 2) if len(g) > 2 else None}
     return out
 def table(O, thrown):
-    b = lambda q: {W: round(float((5 + q.half - cost(q, "stay", W)[1]).mean()), 1) for W in WAITS}
-    return {"from": str(pd.to_datetime(O.t.min(), unit="s")), "last decision": str(pd.to_datetime(O.t.max(), unit="s")), "thrown away for a hole": thrown, "all": lines(O), "with the last hour": lines(O[O.m60 > 0]), "against the last hour": lines(O[O.m60 < 0]), "with the last 5 minutes": lines(O[O.m5 > 0]), "against the last 5 minutes": lines(O[O.m5 < 0]),
+    A = O[O.coin != "SOL"]
+    return {"from": str(pd.to_datetime(O.t.min(), unit="s")), "last decision": str(pd.to_datetime(O.t.max(), unit="s")), "thrown away for a hole": thrown, "all": lines(A), "busy": lines(O[~O.coin.isin(QUIET)]), "quiet": lines(O[O.coin.isin(QUIET)]), "busy, with the last hour": lines(O[~O.coin.isin(QUIET) & (O.m60 > 0)]), "busy, against the last hour": lines(O[~O.coin.isin(QUIET) & (O.m60 < 0)]), "with the last hour": lines(A[A.m60 > 0]), "against the last hour": lines(A[A.m60 < 0]), "with the last 5 minutes": lines(A[A.m5 > 0]), "against the last 5 minutes": lines(A[A.m5 < 0]),
             "by coin": {c: {"orders": len(q), "half spread": round(float(q.half.mean()), 2), "in front, USD": int(q.front.median()), "at once": round(float(5 + q.half.mean()), 1)} | {f"stay {W}: filled": round(100 * float((q["stay min"] <= W).mean())) for W in WAITS} | {f"{y} {W}: cost": round(float(cost(q, y, W)[1].mean()), 1) for y in ("stay", "stay proven") for W in WAITS} for c, q in O.groupby("coin")}}
 if __name__ == "__main__":
     rows, asked = [], 0
-    for c, g in stitch.coins(paper.salvage).items():
+    for c, g in stitch.coins(paper.salvage, srcs=("stream", "stream2", "stream3", "stream4")).items():
         grid = np.arange(-(-g.t.min() // (5 * MIN)) * 5 * MIN, g.t.max() - 60 * MIN, 5 * MIN); r = pd.DataFrame(coin(c, g, grid)); G = np.sort(g.t[g.k == "G"].to_numpy()) / 1000; asked += len(r)
         if len(r) and len(G): i = np.searchsorted(G, r.t); r = r[(np.append(G, np.inf)[i] > r.t + 3600) & (i % 2 == 0)]      # holes are pairs of rows: from, to
         rows.append(r)
@@ -86,6 +88,6 @@ if __name__ == "__main__":
     O = O.sort_values(["t", "coin", "side"])
     for y, q in O.groupby(pd.to_datetime(O.t, unit="s").dt.strftime("%Y%m%d")): q.round({k: 3 for k in q if k not in ("t", "coin", "side")}).to_csv(D / f"{y}.csv.gz", index=False)
     T = table(O, thrown); (HERE / "patient.json").write_text(json.dumps(T, indent=1) + "\n"); print({k: T[k] for k in ("from", "last decision", "thrown away for a hole")})
-    for n in ("all", "with the last hour", "against the last hour", "with the last 5 minutes", "against the last 5 minutes"):
+    for n in ("busy", "busy, with the last hour", "busy, against the last hour", "quiet", "all", "with the last hour", "against the last hour", "with the last 5 minutes", "against the last 5 minutes"):
         if T[n]: print(f"\n{n}: {T[n]['orders']} orders, {T[n]['clock hours']} clock hours, at market at once {T[n]['at market at once, bps']}"); print(pd.DataFrame({k: v for k, v in T[n].items() if isinstance(v, dict)}).T.to_string())
     print("\n" + pd.DataFrame(T["by coin"]).T.to_string())
