@@ -4,7 +4,7 @@
 | 1 | The shared judge `fast.py` | HOLDS for the bar (daily returns, Sharpe, t, late, final); five things to know, below | `my_judge.py`, `check_judge.py`, `check_modes.py`, `judge_*.json`, `modes.json` |
 | 2 | The bot's own figure, finding 11 (+55 and +42 % a year) | HOLDS as arithmetic, on what was rebuilt; what it hangs on, below | `rebuild_bot.py`, `rebuild_traded.py`, `check_orders.py` and their `.json` |
 | 3 | crowd's panic_worst15, to 2021 | withdrawn by its author; no choice of coins, but too fast and too dear, below | `panic.py`, `panic_check.py`, `panic_fills.py`, `panic_others.py` |
-| 4 | Finding 11 on Kraken's mark price | daily strategies: HOLDS (+40.4 to +40.7 % a year); 4h and 1h: running | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
+| 4 | Finding 11 on Kraken's mark price | HOLDS (+55.2 to +53.4 % a year); the hourly strategies alone lose a seventh, below | `fetch_mark.py`, `mark_reprice.py`, `rerun_intraday.py` |
 | 6 | premium's us_buyers, to 2021 | BROKEN by a condition written before, narrowly: no error in it, but not shown to be more than a rising market | `us_buyers.py`, `us_buyers_same.py`, `us_buyers_days.py` |
 | 7 | size's falls in agitation, to 2021 | the rebuild HOLDS; but on the coins of the time, from 2018-08, t 3.23 misses the bar 3.6 (corrected 2026-12-24) | `falls.py`, `falls_dead.py`, `falls_*.json` |
 | 8 | `together.py`, the candidates beside the bot | the table HOLDS as arithmetic; what flatters it, below | `together_check.py`, `together.json` |
@@ -67,7 +67,24 @@ Each at its own size for a 20 % worst fall. No coin carries it (all 25 earned; t
 On the 50 pairs most traded at the time without its 20 coins (dead ones in): t 5.43 at the close; filled in the 1st, 2nd, 5th minute 4.71, 4.29, 3.39 (12 to 14 % of the trades had no price in that minute and are counted without a cost of waiting); 15 minutes late 1.13. In the 1st minute at 15 bps 2.85, at 20 bps 0.95. A true effect to 2021, of minutes, at a cost nobody has measured in a panic.
 
 ## 4. Finding 11 on the mark price
-Positions unchanged, from each coin's first Futures day. Last trade against mark at the hour's close, middle case: 16.4 bps in 2022, 9.8, 4.9, 3.9, 3.4 in 2026; in 2022 the last trade did not move in 30 % of the hours. Daily strategies: Sharpe 1.50 to 1.49. Not tested: decisions taken on the mark.
+Positions unchanged, paid at the mark's move instead of the last trade's, from each coin's first Futures day. The sixteen 4h and 1h strategies were rerun by the engine to have their positions bar by bar: each gives back its `joined/` file (same days, gap under 1e-8).
+| Each at its own size | A year, last trade / mark | Sharpe | From 2025 | t of the difference |
+|---|---|---|---|---|
+| All 76 | +55.2 / +53.4 % | 1.77 / 1.72 | +14.2 / +12.9 % | -2.4 |
+| All, every trade paid | +42.3 / +37.4 % | 1.60 / 1.55 | +8.0 / +6.5 % | |
+| Daily (60) | +40.4 / +40.7 % | 1.50 / 1.49 | +15.7 / +15.1 % | -0.5 |
+| 4h (5) | +9.9 / +11.1 % | 0.69 / 0.76 | +3.0 / +3.2 % | +3.4 |
+| 1h (11) | +11.1 / +9.0 % | 0.95 / 0.82 | -0.9 / -1.5 % | -5.5 |
+
+Sum of the days in points, last trade / mark, the size kept:
+| | 2022 | 2023 | 2024 | 2025 | 2026 to 08-31 | All |
+|---|---|---|---|---|---|---|
+| All | 49.8 / 51.4 | 51.7 / 46.2 | 91.6 / 90.6 | 25.6 / 24.8 | 1.3 / -0.1 | 220.0 / 212.9 |
+| 1h | 22.1 / 21.2 | 5.7 / 1.5 | 24.5 / 23.5 | 12.7 / 12.6 | -13.1 / -14.1 | 51.9 / 44.7 |
+| 4h | -7.7 / -5.9 | 4.2 / 6.6 | 45.5 / 46.4 | 1.0 / 1.3 | 6.0 / 5.9 | 49.0 / 54.3 |
+
+The hourly strategies' loss is small and steady, most of it in 2023: a part of what they earned was the last trade being old. Last trade against mark at the hour's close, middle case: 16.4 bps in 2022, 9.8, 4.9, 3.9, 3.4 in 2026; in 2022 the last trade did not move in 30 % of the hours.
+Not tested: decisions taken on the mark; fills away from the mark (a real order pays the ask or gets the bid).
 
 ## 6. us_buyers (to 2021 only)
 Conditions written before the result in `us_buyers.py`. Beyond the market = the day's return less beta x holding every coin.
