@@ -10,6 +10,8 @@ An observation (BRIEFS.md rules 19 to 21), 2022-01 to 2026-08, our 25 coins, Bin
 | `days.py` | `days.md`: the days before the best and worst tenth, seen and missed, how alike the signals are |
 | `wrong.py` | `wrong.md`: what differed on the wrong days; why the years differ |
 | `trade.py` | `trade.md`: how long it lasts; the trade on 5 coins and on all ours |
+| `limit.py` | `limit.md`: what limits the worst days without seeing them |
+| `book_two.py` | `book_two.md`: `depth`'s order book signal beside mine, detail by detail |
 | `check.py` | the checks below |
 | `share/` | the signals by hour, for the other directions |
 
@@ -33,6 +35,28 @@ An observation (BRIEFS.md rules 19 to 21), 2022-01 to 2026-08, our 25 coins, Bin
 
 The two factors for all signals together, 24 hours, 5 coins: -2 (22), -6 (15), +27 (17), +43 (23), -20 (18) bps a dollar traded, times 0.6 to 0.8 of the account traded a day = -0.01, -0.03, +0.17, +0.29, -0.15 % a day. With ways learned on the years before only: -0.06, +0.24, +0.11, -0.14 (2023 to 2026). Of 234 trade cells, 5 are over 0 by 2 errors, all in 2024; luck alone gives 5 at most.
 
+8. **Being in only when agitated limits the worst days by being in less, not by avoiding them.** Asked by the study session. In 17 to 23 days of 100 one lives through 32, 32, 51, 22, 32 of 100 best days and 30, 19, 24, 19, 40 of 100 worst (2022 to 2026). The choice of days is good in 2023-24 only (1.5 and 2.7 errors). In 2022 and 2025 it is as luck; in 2026 the wrong way (-0.8), with the same deep fall as always holding, or deeper.
+
+| Sum of the moves lived, % (deepest fall), no cost | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|
+| always in | -97 (-115) | +95 (-46) | +95 (-61) | -29 (-71) | -8 (-53) |
+| in when agitated | +9 (-41) | +65 (-12) | +90 (-26) | +22 (-21) | -35 (-67) |
+| in when hot | +18 (-20) | +64 (-12) | +79 (-15) | -19 (-23) | -9 (-26) |
+| in when up over 30 days | -26 (-38) | +77 (-32) | +41 (-55) | -41 (-52) | -41 (-50) |
+
+   Being in because the market is up over 30 days was the wrong choice in 2025 and 2026: 19 and 32 of 100 best days lived, 38 and 64 of the worst (-1.8 and -2.2 errors).
+9. **The order book: two details made mine blind.** `depth`'s figure is found again (-0.090, 3.9 errors, against its -0.089, 3.7). Below, next 24 hours, 2023-24. The spread used for the habit, spot or futures prices, and how the next move is scaled change nothing.
+
+| Version | link (errors by `depth`'s blocks; by slides) |
+|---|---|
+| mine | -0.043 (-1.8; -1.5) |
+| + its own level, not its rank among 180 days | -0.058 (-2.5; -2.1) |
+| + the market's last moves (1 to 120 hours) taken out | -0.062 (-2.5; -1.9) |
+| `depth`'s | -0.090 (-3.9; -2.9) |
+| `depth`'s, the last moves learned on the past only (usable live) | -0.095 (-4.0; -3.1) |
+
+   Why the last moves matter, measured: buyers' money is high just after a fall (link with the last hour's move -0.42, last 4 hours -0.28, last day 0). **In the years it had not read**, `depth`'s own version gives, at 24 hours, -0.070 (-1.5; -2.1) in 2025 but nothing in money (-1 bps after the most, +5 after the least; 2023-24: -33 and +29), and +0.015 (0.4) in 2026. At 120 hours it turns: -0.149 in 2023-24, +0.030 in 2025, +0.113 (3.0; 1.7) in 2026.
+
 ## Guesses that were wrong
 - That wrong days are made by one sudden hour: 31 % of the day's swing against 29 %, and no more so in 2025-26.
 - That the best days are the worst seen: 49 of 100 best days are missed, 61 of 100 worst.
@@ -48,6 +72,8 @@ The two factors for all signals together, 24 hours, 5 coins: -2 (22), -6 (15), +
 | R5 | A day's common move does not carry over to the next, in any year | link of a day with the next: +0.02, -0.06, +0.05, -0.04, -0.01 (error 0.05) | same | - | a week: also within error | following the last day's market move is no signal | `rise/wrong.md` |
 | R6 | A market call needs to be right 52 days in 100 at 24 hours, 56 to 57 at 4 hours, on the 5 cheapest coins for their moves; ours are right 51 in hard years | table above | same; coins chosen from the year before | measured: cost and the size of the moves | on all 25: 53 to 54 and 59 | the mark any market signal has to beat | `rise/trade.md` |
 | R7 | Twenty market signals are about ten | takers and agitation 0.82, breadth and the 5-day move 0.78 | same | - | - | do not count takers beside agitation as a second proof | `rise/days.md` |
+| R8 | Being in only when agitated lives through as many worst days as its share of days, or more, in the hard years | days in 21, 17, 21 of 100; best lived 32, 22, 32; worst 30, 19, 40 (2022, 2025, 2026); 2023-24: 32 and 51 against 19 and 24 | same | measured: agitated days are larger both ways (swing 1.6, 1.15, 1.9 times the others) | 2026: -35 % lived against -8 % always in | it lowers the time at risk, it is no shield; a limit on worst days must come from size | `rise/limit.md` |
+| R9 | A2 (more buyers' money near the price comes before a fall) is found again in 2023-24, usable live, and does not hold in 2025-26 | 24 h: -0.095 (4.0) in 2023-24 with a past-only rule; 2025 -0.072 (1.5) and 0 to +6 bps in money; 2026 +0.013 (0.3) | 25 coins, Binance futures | measured: the last 1 to 4 hours' move hides it (link -0.42, -0.28); why it comes before a fall: unknown | 2025-26; at 120 hours the sign turns in 2026 | use its level and take the last moves out; do not count on it alone | `rise/book_two.md` |
 
 ## Checks
 - No leak: every source spoiled after 2024-06-30, the 20 signals and `hot` do not move before it (largest difference 0.0); 20 of 20 move after.
@@ -57,6 +83,7 @@ The two factors for all signals together, 24 hours, 5 coins: -2 (22), -6 (15), +
 - The four signals of fact R2 were noticed on the same years as they were traded on: their gains are too kind. The ways of the signals come from the other years, later ones included, but for `together, past`.
 - The 5 coins come from our 25 only: SOL, UNI and LINK, among the best for their cost, are not in. 2022's choice uses 2022's costs.
 - Each bet pays its full cost, even when the next goes the same way: a little too hard at 4 and 8 hours. Funding is Binance's. Prices are Binance spot's hourly closes, not Kraken's.
-- The order book starts in 2023; the large accounts' share is thin in 2022; fear is one figure a day; the book signal is not built exactly as `depth/`'s, so A2 is "not seen again here", not refuted.
+- The order book starts in 2023; the large accounts' share is thin in 2022; fear is one figure a day; the `book` of the first table is the weaker version (point 9); its row there is not a test of A2.
 - The five days after a hot spell can overlap from one spell to the next.
-- Looked at, in all: 294 cells by year in the first table, about 540 in days.md and wrong.md, 25 stretches and 234 trades.
+- Looked at, in all: 294 cells by year in the first table, about 540 in days.md and wrong.md, 25 stretches, 234 trades, 30 in `limit.md`, 195 in `book_two.md`.
+- `book_two.md`: futures prices are taken at H, not a minute later as `depth` does; 43 coin-months have no file (coins not yet listed).
