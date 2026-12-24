@@ -63,3 +63,15 @@ Expected: a good part is the price's trend.
 - The rule stands as written: neither is a candidate. Test 2 on the coins most traded at the time is still run and shown.
 **Two faults of mine, found and fixed here:** "same side as the twin" first read 18 of 100, because hours without a price were counted as signals; and the first t by state averaged inside each day, which is wrong when leaving the state depends on the move.
 No Sharpe, t of an idea or gain changed.
+
+## Coins against coins, written before its result (asked by the study session; 4 variants, 25 in all, bar t 2.9)
+Question: what do the two figures say once the market's rise is taken out? (The bot is largely one bet, that coins rise; so were the longs above.) Known: the daily thirds of ideas 9 and 12 did this on our 25 coins and lost after costs
+(Sharpe -0.35 and -0.32), 0.84 and 0.72 before them. New here: slower, and on the coins of the time.
+- **Rule.** Every hour the coins are ranked by the same z as before; long the third at one end, short the third at the other, equal money on both sides; the position is the average of the last H hours' thirds, H = 24 or 120.
+  `pair_crowd_24, _120`: long where the crowd is least long, short where it is most. `pair_large_24, _120`: long where the large accounts are longest against all accounts, short where they are least.
+- **Judged on the 25 perpetuals most traded at the time**, dead ones in, Binance's prices and funding, 9.5 bps on every side: t 2.9; above 0 an hour late; above 0 in each of 2022, 2023, 2024. A coin that leaves the list is sold as its hours run out.
+- **And on our 25 coins** (Kraken's prices): Sharpe 0.5 or more.
+- **Ordinary-state test, kept:** ranking only the coins whose own price z is under 1 either way (9 at least): Sharpe above 0 after costs.
+- **Marks, shown:** its gain in the months when the 25 coins fell; the same at double cost; the hourly trades that keep positions equal, charged; what is left once the market, the price's own ranks (same rule on the price's z) and the bot are taken out.
+- Large accounts: on file for 19 of 100 hours of 2022; that year is said, not hidden.
+Expected: gains before costs, half or more eaten; 120 h better than 24 h; no pass.
