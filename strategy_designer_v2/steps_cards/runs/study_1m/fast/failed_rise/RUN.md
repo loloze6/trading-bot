@@ -39,6 +39,22 @@ FAILED: closes back under the old high within 3 days (2,039 cases, 880 days). HE
 - What is left of the -150 sits in the coins that had run 10 % or more beyond the others in 3 days: -453 (2.8; 74 days); the rest -56 (0.9). In the good years the same extreme runs gave +347 (1.4). A cut made after the fact on 74 days: a lead, no fact.
 - Found because plain.py, where the coins at a high are simply bought, showed nothing of the kind.
 
+
+## 2c. The large coins' highs in the good years (large.py; after the checker's count)
+The 25 most traded, own part in 5 days, bps (errors); "good" = the six years outside 2022, 2025, 2026.
+| | six good | hard three | 2022 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| Held, from day 3 | +163 (3.4) | -100 (1.3) | -49 (0.6) | +81 (0.8) | -336 (1.8) |
+| Held, the coin's usual swing with the market taken out | +168 (3.4) | -106 (1.3) | -18 | +66 | -368 |
+| **Every first high, days 4 to 8, nothing chosen** | **+80 (2.2)** | +4 (0.1) | **+103 (1.8)** | **+60 (1.1)** | -192 (1.4) |
+| Every first high, days 9 to 18 | -65 (1.4) | -78 (1.0) | -9 | +5 | -290 |
+- **What is missing in the hard years? In 2022 and 2025, nothing:** with no choice made, large coins' highs went on there as in the good years. Only 2026 differs (79 days, 1.4 errors). "Good against hard years" is not the right cut.
+- The good years' part is halved once nothing is chosen, and **leans on 10 days**: +49 (1.1) without them. 2020 and 2023 have little or none (+70, -23).
+- Not swing: coins that held move 0.97 for one with the market, and taking it out changes nothing (my guess of a third was wrong).
+- Not bitcoin's rise: more after bitcoin had FALLEN for 20 days (+443, 2.9; 75 days) than after it had risen (+112, 2.6).
+- Places 26 to 50: nothing in days 4 to 8 (-13, -20).
+- The checker's 2022 (-16) against mine (-85): its code run on my data gives -82, so the gap is in the prices or the lists, not in the count. My 84 days are in `held_2022.csv` for it to compare.
+
 ## 3. The bot's shorts (shorts.md)
 Bps a dollar held a day. "No choice" = the same coins sold on the year's average day.
 | | 2018 (4 months) | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
