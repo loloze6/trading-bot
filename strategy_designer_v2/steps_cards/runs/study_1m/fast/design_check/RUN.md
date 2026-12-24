@@ -16,4 +16,4 @@ Own code, Kraken joined hourly closes, the 24 live coins, 2018-01 to 2026-08-31.
 - It takes time: +0.12 % after 4 h, +0.69 after 12, +1.19 after 24, +1.28 after 48 (2022-26); the same delay in 2018-21.
 - Splits (4 read, so a difference of 2 errors is ordinary): market up over 30 days +1.96 against +0.60 since 2022, no difference in 2018-21; bitcoin ahead +1.37 against +0.91, and +2.71 against +0.95 in 2018-21; a repeated fall (another in the 10 days before) +2.06 against +0.12 since 2022, the other way in 2018-21; the fall's depth says nothing since 2022.
 - Two factors since 2022, 0.19 % in and out: 23 times a year x +1.00 % net = +23 % of the account a year, 0.064 % a day, in the market 1 day in 16. Worst -18.6 %. Without its 5 best moments +0.38 %.
-**Limits:** the 24 coins are today's; two years of nine under 0.8 %; found on 2022-26 by the study, so only 2018-21 is a second look, and only days to come will prove it.
+**Limits:** the 24 coins are today's; three years of nine under 0.8 % (2018, 2019, 2026); found on 2022-26 by the study, so only 2018-21 is a second look, and only days to come will prove it.
