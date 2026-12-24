@@ -327,6 +327,8 @@ A second book as good as the bot and unlinked is worth more than any other lever
 - **Can it be held?** which of these markets the bot's exchange lists (finding 21: gold, silver, copper, oil, gas, S&P 500, Nasdaq 100), their real cost and funding, and the size they bear. An idea that only lives on markets one cannot trade there is a fact, not a candidate.
 - Two factors for each. Why this can't leak: rules fixed by their publication; each day's decision reads closes to that day only, filled at the next open (the same close shown beside).
 
+- **Closed one idea at a time (finding 62), then opened once more (18:50, the design session): one variant, number 14, the BOOK** of all 8 ideas true before costs to 2021, equal risk, orders netted, the two ideas of hour used only to time orders; at flat 9 bps and at Kraken Futures' real costs; read from 2022 only if it reaches 0.86 to 2021. If not, closed for good.
+
 ### Dig 12: `forced`, WHY does the market come back after a shared fall?
 The best fact (A23, B19) has a guess for a reason: sales that must be made. If true it can be SEEN, and it would lead to other moments of the same kind. Owner: `cells`' session. Folder `fast/falls/forced/`.
 - **Look at the forced sales themselves:** which free archives give them (exchanges' liquidation files, market orders sold in bursts, open contracts by 5 minutes, prices of the perpetual far under spot for minutes)? Say first what exists, by exchange and from which date.
