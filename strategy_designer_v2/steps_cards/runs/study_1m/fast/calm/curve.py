@@ -50,7 +50,7 @@ def curve():
         for l in LV:
             e = E[g][E[g].level == l]; t = pd.DatetimeIndex(e.known)
             for n, d in DL.items():
-                own = np.array([path(P, i, cs, d, d + 1440) for i, cs in zip(e.i, e.coins)]); fix = np.array([path(P, i, cs, d, 1441) for i, cs in zip(e.i, e.coins)]) if d < 1440 else own * np.nan; mk = np.array([path(P, i, allc, d, d + 1440) for i in e.i]); R.append({"years": g, "share of coins": l, "falls": len(e), "bought after": n, "to 24 h after the line": ev(fix, t), "kept 24 h": ev(own, t), "all coins, kept 24 h": ev(mk, t), "up, of 100": round(100 * float((own > 0).mean())), **{str(y): (round(float(own[t.year == y].mean())) if (t.year == y).sum() > 2 else None) for y in range(2018, 2027) if (t.year == y).any()}})
+                own = np.array([path(P, i, cs, d, d + 1440) for i, cs in zip(e.i, e.coins)]); fix = np.array([path(P, i, cs, d, 1441) for i, cs in zip(e.i, e.coins)]) if d < 1440 else own * np.nan; mk = np.array([path(P, i, allc, d, d + 1440) for i in e.i]); R.append({"years": g, "share of coins": l, "falls": len(e), "bought after": n, "to 24 h after the line": ev(fix, t), "kept 24 h": ev(own, t), "all coins, kept 24 h": ev(mk, t), "up, of 100": round(100 * float((own > 0).mean())), **{str(y): (round(float(np.nanmean(own[t.year == y]))) if (t.year == y).sum() > 2 and np.isfinite(own[t.year == y]).any() else None) for y in range(2018, 2027) if (t.year == y).any()}})
     save(R, "curve")
 def mark():
     import urllib.request, time; from concurrent.futures import ThreadPoolExecutor
