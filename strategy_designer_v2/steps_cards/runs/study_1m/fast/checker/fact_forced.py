@@ -26,6 +26,8 @@ def gone(t):
     return float(np.median(o)) if o else np.nan
 X["Binance, positions gone"] = [gone(t) if t >= pd.Timestamp("2020-09-02") else np.nan for t in T]
 era = np.where(T >= "2022-04-01", 2, np.where(T >= "2022", 1, 0)); X["both"] = pd.concat([X[c].groupby(np.where(T >= "2022", 1, 0) if c == "Bitfinex" else era).rank(pct=True) for c in ("Kraken", "Bitfinex")], axis=1).mean(axis=1)
+X["all three"] = pd.concat([X["both"], X["Binance, positions gone"].groupby(era).rank(pct=True)], axis=1).dropna().mul([2 / 3, 1 / 3]).sum(axis=1).reindex(T)      # added after a first reading of the three alone
+r_ = (L.rolling(24).sum() / V.rolling(24).sum()).shift(1); r_ = r_[r_.index.hour == 0]; O["Kraken, of 100 traded, closed by force: middle of all days"] = round(100 * float(r_.median()), 2)
 def out(v, Z): A = np.column_stack([np.ones(len(v)), *Z]); return v - A @ np.linalg.lstsq(A, v, rcond=None)[0]
 def link(x, y, ctl, m=slice(None), n=5000):
     d = X.loc[m, [x, y, *ctl]].dropna(); r = d.rank().to_numpy(); Z = [r[:, i] for i in range(2, r.shape[1])]; p, q = out(r[:, 0], Z), out(r[:, 1], Z); k = float(np.corrcoef(p, q)[0, 1]); yr = d.index.year.to_numpy(); hit = []
@@ -36,9 +38,10 @@ def link(x, y, ctl, m=slice(None), n=5000):
     return [round(k, 2), len(d), round(100 * float(np.mean(np.array(hit) >= k)), 1)]
 O["the fall, middle: 24 h before %, after 24 h % (mean, error)"] = [round(100 * float(X["size"].median()), 1), round(100 * float(X["after 24"].mean()), 2), round(100 * float(X["after 24"].std() / X["after 24"].count() ** .5), 2)]
 O["the part, of 100: middle, largest tenth"] = {c: [round(100 * float(X[c].quantile(q)), 2) for q in (.5, .9)] for c in ("Kraken", "Bitfinex", "Binance, positions gone")}; O["links between gauges"] = {f"{a_} - {b_}": round(float(X[[a_, b_]].corr("spearman").iloc[0, 1]), 2) for a_, b_ in (("Kraken", "Bitfinex"), ("Kraken", "Binance, positions gone"), ("Bitfinex", "Binance, positions gone"))}
-for c in ("both", "Kraken", "Bitfinex", "Binance, positions gone"):
+for c in ("both", "all three", "Kraken", "Bitfinex", "Binance, positions gone"):
     O[f"link [r, falls, as large by luck of 100], {c}"] = {"plain": link(c, "after 24", []), "same size": link(c, "after 24", ["size"]), "same size and agitation": link(c, "after 24", ["size", "agitation"]), "to 2021": link(c, "after 24", ["size", "agitation"], T < "2022"), "since 2022": link(c, "after 24", ["size", "agitation"], T >= "2022"), "first 4 hours": link(c, "after 4", ["size", "agitation"])}
     d = X[[c, "after 24"]].dropna(); q = pd.qcut(d[c].rank(method="first"), 4, labels=False); O[f"next 24 h, %, by fourths from least to most, {c}"] = [[round(100 * float(v.mean()), 2), round(100 * float(v.std() / len(v) ** .5), 2)] for _, v in d["after 24"].groupby(q)]
+d = X[["both", "after 24", "size"]].dropna(); q = pd.qcut(d["both"].rank(method="first"), 3, labels=False); O["thirds by both: fall %, next 24 h %, error, up, falls"] = [[round(-100 * float(v["size"].mean()), 1), round(100 * float(v["after 24"].mean()), 2), round(100 * float(v["after 24"].std() / len(v) ** .5), 2), int((v["after 24"] > 0).sum()), len(v)] for _, v in d.groupby(q)]
 O["size alone"] = link("size", "after 24", [])
 for k, v in O.items(): print(k, json.dumps(v))
 Path(__file__).with_suffix(".json").write_text(json.dumps(O, indent=1) + "\n")

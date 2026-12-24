@@ -22,6 +22,7 @@
 | 21 | C16's two lines on the 106 effects | HOLDS; 14 ways of trading them less, none pays | `fact_effects.py` |
 | 22 | finding 65, variant 14, the book of six true ideas | HOLDS (0.61 for 0.54, equal from 1996); even the best weights read afterwards stay under 0.86 | `fact_book14.py` |
 | 23 | findings 66 and 67 (C17, C18): Kraken by seconds, waiting orders | both HOLD on CRV (36 windows); on ETH C17 holds, C18 rests on few rounds | `seconds_fetch.py`, `fact_seconds.py`, `fact_seconds2.py` |
+| 24 | finding 64 (B35), forced sales and the return after a shared fall | HOLDS: link -0.04 for -0.06; a third gauge, positions closed on Binance, says no too | `forced_fetch.py`, `fact_forced.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -641,3 +642,29 @@ CRV: 80 where they have 95: I count every move of the windows, from the price 30
 
 **A hidden yes?** Their fear was the fills they could not prove. First in the queue, more than anyone can have, still loses, and on CRV with no fee at all.
 **To say beside it:** C17: four coins; a thin contract nobody watches is not excluded. C18: one rule (one second late, one unit, out at market after 60 s); it does not judge a professional next to the engine. On ETH 9 rounds prove little at 6 bps.
+
+## 24. Finding 64 (B35): forced sales are seen in the shared falls, but the return does not grow with them
+**HOLDS.** (`forced_fetch.py`, `fact_forced.py`; conditions written before, except the line "all three", added after reading the three gauges alone.) My own 192 falls, my own reading of Bitfinex's and Kraken Futures' records; 158 falls can be read, as theirs.
+
+| | Claimed | Mine |
+|---|---|---|
+| Closed by force, of 100 traded, Kraken: all days; shared fall | 0.65; 1.63 | 0.60; 1.39 |
+| The same, Bitfinex, shared fall | 0.61 | 0.45 |
+| **Link with the next 24 h, same size and agitation** | **-0.06** | **-0.04** (as large by luck 56 of 100) |
+| To 2021; since 2022 | 0.00; -0.07 | -0.05; -0.03 |
+| First 4 hours | -0.04 | -0.03 |
+| Third with least forced, next 24 h (error) | +1.25 % (0.71) | +1.57 % (0.66) |
+| Third with most forced | +2.00 % (0.99) | +1.93 % (0.89) |
+| Size of the fall alone | 0.10 (luck 21) | 0.09 (luck 24) |
+
+**A hidden yes?** Looked for where they had not:
+
+| Gauge | Link, same size and agitation | As large by luck | Falls |
+|---|---|---|---|
+| **Open positions gone on Binance in the 24 h (new, the largest place)** | -0.08 | 74 of 100 | 134 |
+| Kraken alone | -0.12 | 87 | 146 |
+| Bitfinex alone; since 2022 | +0.06; +0.10 | 21; 13 | 155; 109 |
+| All three together | -0.05 | 57 | 134 |
+
+Bitfinex since 2022 is the best a yes can show, and it is one of 30 links read: luck.
+**To say beside it:** the error of a link is about 0.08 and the gauges agree badly (0.42, 0.23, 0.09), so a true link up to about 0.15 could hide, as they say. Positions gone counts those closed in fear as well as by force. "No reason known" is right; "forced sales are not the reason" is not shown: nearly every fall has some.
