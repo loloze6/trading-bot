@@ -78,3 +78,7 @@ It does not help in the months when coins fall: it loses there too.
 value after the move (oil fund, 2020-03-09, -25 %). The exact formula is now used on all days; what is left is the rounding of the files (largest 5.4e-05, on accounts almost emptied), so the limit is 1e-4 a day and 0.01 % of the costs in all.
 The results do not use the engine's return, only its positions. `check_judge.py`, separate code from the engine's own returns: -0.70 and 0.21 before costs for the 11, -0.40 and 0.42 for the 26: the same.
 **Not covered:** the 17 strategies left out, the bot's other bars than daily, settings made for these markets, the perpetuals themselves.
+
+## Variant 2: a rule added before any of its figures is read (2026-12-24, 11:15 Paris)
+The judge's test stopped it: on 2015-01-15 (Swiss franc set free, fund +17 %, times the largest factor, 20) 7 strategies short of FXF lost more than their whole account; the engine goes on with a negative account and its days mean nothing from there.
+**Rule, every market, both variants: an account that loses everything counts that day's loss in full, then holds nothing to the end.** No account of variant 1 is in this case.

@@ -1,7 +1,7 @@
 """The book of the bot's daily strategies on markets that are not coins (RUN.md, rules written before).
   STUDY_CACHE=/root/study_cache /root/venv/bin/python -W ignore elsewhere/judge.py [Z | ZY] [partial]    -> tables/judge.json (or judge_partial.json), daily.csv.gz
 Tests first (they stop the run): each trading day once and only once; the engine's day = position of the day before x price move - trade x its cost x (1 + the day), to 0.0001 on every day and the sum of the gaps under 0.01 % of the costs: the files keep about 6 digits
-(it counts trade and cost on the value after both; its last day is left out: it sells there without counting a trade); the moves multiplied = last price / first price.
+(an account that lost everything counts that day in full, then holds nothing: the engine's days after it mean nothing; it counts trade and cost on the value after both; its last day is left out: it sells there without counting a trade); the moves multiplied = last price / first price.
 Why this can't leak: position of the day before x the day's move; weights and scales fixed before the day; nothing after 2024-12-31."""
 import json, os, sys
 from pathlib import Path
@@ -13,18 +13,18 @@ sh = lambda d, n=252: round(float(d.mean() / d.std() * n ** .5), 2) if len(d) > 
 tot = sum(v["weight"] for v in S["run"].values()); w0 = {k: v["weight"] / tot for k, v in S["run"].items()}; e0 = rd.bt.engine_cost("ZGLD"); cal = pd.DatetimeIndex(real.values); SPANS = {"2005-09": ("2005", "2009"), "2010-14": ("2010", "2014"), "2015-19": ("2015", "2019"), "2020-24": ("2020", "2024")}
 def load(kind):
     """{account: day x (strategy, market)}: net, before costs, filled at the next open, with 5 % on longs; position. Real days."""
-    have = [k for k in w0 if (R.OUT / f"{kind}_{R.name(k)}.csv.gz").exists()]; assert partial or len(have) == len(w0), f"{kind}: {len(have)} of {len(w0)}"; A = {n: {} for n in ("net", "gross", "open", "funding", "pos", "turn")}; worst = drift = costs = 0.; n = 0
+    have = [k for k in w0 if (R.OUT / f"{kind}_{R.name(k)}.csv.gz").exists()]; assert partial or len(have) == len(w0), f"{kind}: {len(have)} of {len(w0)}"; A = {n: {} for n in ("net", "gross", "open", "funding", "pos", "turn")}; worst = drift = costs = 0.; n = 0; ruined = []
     for k in have:
         d = pd.read_csv(R.OUT / f"{kind}_{R.name(k)}.csv.gz", parse_dates=["day"])
         for c, x in d.groupby("coin"):
             s = c[1:].removesuffix("USD"); p = PX[s]; t = pd.DatetimeIndex(real.reindex(x.day).values); at = cal.get_indexer(t); assert (np.diff(at) == 1).all() and t[-1] == cal[-1] and len(set(t)) == len(t), (k, c)       # once and only once, to the end
-            m = (p.close if kind == "Z" else p.ybar).pct_change().reindex(t).to_numpy(); po, tu = x.prev_pos.fillna(0).to_numpy(), x.turn.fillna(0).to_numpy(); gap = (x.ret.to_numpy() - (po * m - tu * e0 * (1 + x.ret.to_numpy())))[:-1]; worst = max(worst, float(np.abs(gap).max(initial=0))); drift += gap.sum(); costs += (tu * e0).sum(); n += len(t)
+            m = (p.close if kind == "Z" else p.ybar).pct_change().reindex(t).to_numpy(); po, tu = x.prev_pos.fillna(0).to_numpy(), x.turn.fillna(0).to_numpy(); er = x.ret.fillna(0).to_numpy(); dead = np.flatnonzero(np.cumprod(1 + er) <= 0); end = dead[0] if len(dead) else len(er) - 1; po[end + 1:] = 0; tu[end + 1:] = 0; ruined += [(k[-45:], s, str(t[end].date()))] if len(dead) else []; gap = (x.ret.to_numpy() - (po * m - tu * e0 * (1 + x.ret.to_numpy())))[:end]; worst = max(worst, float(np.abs(gap).max(initial=0))); drift += gap.sum(); costs += (tu * e0)[:end].sum(); n += len(t)
             r = p.close.pct_change().reindex(t).to_numpy(); f = rf.shift(1).reindex(t).to_numpy()
             if kind == "Y": kt = p.k.reindex(t).to_numpy(); k0 = p.k.shift(1).reindex(t).fillna(method="bfill").to_numpy(); po, tu = po * kt, tu * kt + np.abs(po) * np.abs(kt - k0)
             o = (p.open / p.close.shift(1) - 1).reindex(t).to_numpy(); before = np.r_[0., po[:-1]]; g = po * (r - f); net = g - C * tu
             for a, v in (("net", net), ("gross", g), ("open", net + (before - po) * o), ("funding", net - np.maximum(po, 0) * .05 / 252), ("pos", po), ("turn", tu)): A[a][k, s] = pd.Series(v, t)
     assert abs(drift) < 1e-4 * costs, (drift, costs)
-    out = {a: pd.DataFrame(v).reindex(cal).loc["2005":] for a, v in A.items()}; print(kind, len(have), "strategies,", n, "strategy-market-days; largest gap between the engine's day and position x move - trade x cost x (1 + day):", f"{worst:.1e}", flush=True); return out, have, worst, n
+    out = {a: pd.DataFrame(v).reindex(cal).loc["2005":] for a, v in A.items()}; print(kind, len(have), "strategies,", n, "strategy-market-days; largest gap between the engine's day and position x move - trade x cost x (1 + day):", f"{worst:.1e}; accounts that lost everything:", ruined, flush=True); return out, have, worst, n
 for s, p in PX.items(): assert abs(np.log1p(p.close.pct_change().dropna()).sum() - np.log(p.close.iloc[-1] / p.close.iloc[0])) < 1e-9
 def book(X, ms, w=None):
     """Strategies by weight (their part idle where they cannot run yet), then equal shares over the markets of the day. w: day x strategy, when the weights change."""
