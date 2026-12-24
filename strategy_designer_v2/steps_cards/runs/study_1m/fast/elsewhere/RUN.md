@@ -32,3 +32,11 @@ Why this can't leak: strategies and weights were chosen on coins; a bar holds th
 - 26 funds of 26 fetched, no day missing against SPY's calendar.
 - **False prices on days without a trade:** copper CPER shows 13.05 on 2014-12-04, volume 0, between days near 19.5 (-33 %, then +50 %), and again on 2015-02-02. General rule, every market: **a day with no volume has no price of its own; the last close is kept**, as for a missing day.
 - Other moves of over 6 % half undone the next day (21 cases) fall in real shocks (autumn 2008, 2011-08, 2015-08, 2020-03, gas 2018-11) or thin days of SOYB, CPER, DBB; left as they are.
+
+## Months when coins fall: definition added before any figure of the book is read (2026-12-24, 07:40 Paris; asked by the design session, Direction 25)
+- **The average coin of a month:** the 25 most traded over the 30 days before the month (Binance spot against USDT, dead ones in, listed 90 days, no dollar, currency, gold, wrapped or leveraged token, the 4 final coins never read), equal shares, bought at the last close before the month, held
+  to its last close. A coin that stops keeps its last price; a ticker used again after a stop of 3 days or more is another coin. One source and one rule, 2018 to 2024 (84 months). `coin_months.py`.
+- **Falling:** the average ends below -5 %; **flat:** within 5 % either way; **rising:** above +5 %. Shown beside, as Direction 25 also words it: all months that end under their start.
+- **Shown for the book** (as is, the 11 markets; and the 26): months, mean gain a month with its error (standard error over the months), how many above 0; the same for the bot (from 2018-09) and for holding every market always. The gain is in % at a book scaled to a 10 % yearly swing over
+  2018 to 2024 (one number, for reading only), so that books of different sizes compare.
+- It decides nothing about the mark. It replaces the simpler split first written in `judge.py` (mean of our own 25 coins).
