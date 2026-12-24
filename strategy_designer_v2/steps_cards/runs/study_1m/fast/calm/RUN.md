@@ -62,6 +62,10 @@ Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the 
 | **The rise in agitation holds on 37 other coins in the hard years**: 96 bps a day (3.1 errors) between agitated and calm coins up over 30 days; ours 76 (2.8) | 2022-26; -6 in 2025 | measured: common to the market (11, 1.1, less the average coin) | same weeks as ours | the fact is not made by our choice of coins | `others_fact.csv` |
 | **Nothing else known at the time tells which rises go on**: age, speed, alikeness, dollars, funding, open contracts, 20 market signals: 13 cells of 136 at 2 errors, luck 6, 95th 14 | 2018-21 and 2022-26 | measured | half of the weeks go down: 45 % up; the mean is made by few | do not look for it there again | `goon_differ.csv`, `goon_count.csv` |
 | **Daily ideas choose days beyond the plain trend, failures as much as the bot's**: 500 ideas not in the bot, Sharpe before costs 2.41 (5.4 errors), 91 first ideas 1.86 (4.0) | 2022 to 2026-08; 2018-21: 1.30 (2.1), 1.60 (2.8) | measured: falls bought back in agitation, and weekend days; many small unlike bets | writers knew 2018 to 2025; trend taken out after seeing it fail: with it, first ideas net and late 0.58 (1.3) | keep many ideas with equal weights; choosing among them adds nothing (link -0.21 from one period to the next) | `hind.csv`, `hind_what.csv`, `vote.csv`, `vote_age.csv` |
+| **Falls in agitation are to be bought soon since 2022**: an hour after a coin passes one usual day down, next 24 h 65 bps (3.1 errors; an account 90, 4.1); at the midnight after 30 (1.3) | 2022-26; 2018-21: 100 (2.4) and 144 (4.1) | not known; bets being closed do not explain it | **2026: -8**, deeper falls -73 and -99; before 22 bps of cost | the entry of any strategy that buys falls: hours, not days | `bounce_entry.csv` |
+| **The bot's fall strategies see the days, not the coins**: 59 bps (2.3) the day after when they hold much, 9 when little; the coins they hold more do worse, -35 (-2.3). Of what they read only the share of coins that fell says the next day: link +0.10 (2.0) | 2022-26; 2018-21: +0.13 (2.1), coins +4 | measured | strategies written knowing these years | after a fall, one bet on the average coin may do as well as many on coins: to be tried | `bounce_sees.csv`, `bounce_reads.csv` |
+| **Shared falls make a third of the fall family's gain on 5 % of days** | 2022-26: 29 %; 2018-21: 40 % | measured | `cells`' stricter state is not the same days | the rest comes from falls of a few coins: 58 % | `bounce_bot.csv` |
+| **Saturday goes the way of the last 7 days**: link +0.14 (2.1), 32 bps before costs (1.9) | 2022-26; 2018-21: +0.22 (2.9), 87 (3.1); 2025: -56 | guess: fewer traders against the week's way | about 22 bps of cost; no other weekday repeats | what the weekend family lives on; a reason to hold a weekly bet over Saturday, not to open one | `bounce_week.csv` |
 | **A bet begun in calm is as good as another once calm ends**: 40 ± 12 bps before costs, 30 net, against 34 ± 7 and 22 for bets begun between. While calm lasts: 11 ± 9, -1.5 net | 2022 to 2026; 2018-21: 120 ± 37 after, 14 ± 26 during | measured: what counts is the state today, not the day of entry | the position of a bar on a coin stands for a bet | do not refuse the bets begun in calm; leaving out only their calm days gives about 0.04 bps of the account a day: nothing | `bets.csv`, `ticket.csv`, `factors.csv` |
 | **Flat months are not calm**: calm 20 % of coin-days (22 in falling, 18 in rising months), average move a day 308 bps (359, 310), large days 20 % (21, 23). The bot earns 25 ± 20 before costs in agitation there, against 112 ± 22 in rising months | 12 flat months of 56 (average coin within 5 %); 2018-21: 6 months, 66 ± 44 against 184 ± 40 | measured: prices move as much, but the moves cancel out | the month is named after it ends; few months | a cure for flat months must work on coins that MOVE and go nowhere, not on quiet ones | `months.csv` |
 | **Calm lasts 18 to 20 hours (middle one), 1 in 10 over 58 to 90; the older, the longer it goes on**: chance to end within 24 h 57 % when under 12 h old, 37 % at 4 to 7 days, 31 % after 7 days | 2022 to 2026, 1,300 to 1,800 spells a year | guess: part comes from the 30-day yardstick, which falls slowly | spells by coin; coins go calm together | no spring that tightens: waiting longer does not bring the move nearer | `spells.json` |
@@ -260,6 +264,40 @@ The rule was committed before any figure with its cut at 0. Its record on days a
 - (2018-21 has 52 stretches here and 46 in the table before: that one dropped the days on which its swing could not be computed.)
 
 **Does "the rest" hold more when bitcoin leads? No.** Yearly gain over swing, all daily ideas, 2022-26: 2.01 on days when bitcoin leads, 3.13 when the others do (difference -1.3 errors); the bot's own daily strategies 1.60 and 2.97 (-1.6). In 2018-21 the other way (0.9 and 2.8 errors). No sign that holds. They are two different things: what the rest earns does not need bitcoin's lead.
+
+## Falls bought back, and the weekend (eighth part; `bounce.py`, `bounce2.py`; `frozen_vote.md` beside)
+**The bot's fall strategies see one thing that says the next day: how many coins fall together. They do not see which coin. Since 2022 the return comes sooner: bought an hour after the fall it pays, at the next midnight hardly.** A *fall* = an agitated coin down over 24 hours; *shared* = two thirds of the coins or more; one day, one vote.
+
+**1. Whose gain is it?** The fall family (29 daily strategies by name; 3 more held too few days and are counted with the others), before costs:
+| Day after | Days | Its money | Its gain 2018-21 | Its gain 2022-26 | Bps a unit held, 2022-26 (errors) |
+|---|---|---|---|---|---|
+| a shared fall | 5 % | 9 % | 40 % | **29 %** | 90 (2.2) |
+| a part of the coins (a tenth to two thirds) | 16 % | 22 % | 31 % | 36 % | 49 (2.0) |
+| one or two coins | 21 % | 20 % | 2 % | 22 % | 33 (1.8) |
+| no fall in agitation | 58 % | 49 % | 27 % | 12 % | 7 (0.6) |
+So shared falls explain a third of it, not most.
+
+**2. What do the strategies see that a plain rule does not?** Days, not coins.
+- Among coins falling the same day, those it holds more do no better the next day: +4 (0.1) in 2018-21, **-35 (-2.3)** since.
+- Days: when it holds much the falling coins give 59 bps (2.3), when it holds little 9 (0.3); in shared falls 165 (2.1) and -98 (-1.4). In 2018-21 the same way, less clear: 145 and 88.
+- What it holds by: a close near the low of the day (link -0.48, -0.51), the depth (0.52, 0.45), dollars traded (0.40, 0.28), the share of coins that fell (0.39, 0.34), bitcoin falling less (0.28, 0.28). Of these nine things only **the share of coins that fell** says the next day in both periods: +0.13 (2.1) and +0.10 (2.0). Depth does not (0.08, -0.04).
+
+**3. When to buy.** A coin passes one usual day down while agitated; kept 24 hours; before costs, bps (errors):
+| | 2018-21, each hour one vote | 2022-26, each hour one vote | 2022-26, an account, 1/25 a buy | 2022, 23, 24, 25, 26 |
+|---|---|---|---|---|
+| **An hour after** | 100 (2.4) | **65 (3.1)** | **90 (4.1)** | 32, 89, 204, 99, **-8** |
+| At the midnight after | 144 (4.1) | 30 (1.3) | 38 (1.5) | -56, 70, 140, 27, -24 |
+Two or three usual days down: about the same (61 and 92 an hour after), and worse in 2026 (-73, -99). Cost in and out is about 22 bps. Two factors, rough: 20 to 35 net bps a dollar x 16 % of the account traded a day = 3 to 5 bps a day. Waiting orders UNDER the price (`limits/`) gave 19 a fill: they are filled inside the fall; this buys an hour after the line is passed. That this is the reason is a guess.
+
+**4. How deep, how long, why** (bought at midnight, 2022-26 beside 2018-21)
+- Shared falls: 32 (0.7) against 259 (3.5). `cells` finds +236 with a much stricter state, on 7 blocks of 3 days; mine has 77 days in 57 weeks. The two do not contradict each other, but **the plain shared fall no longer pays at midnight.**
+- How long, shared: 1, 2, 3, 5, 10 days: 32, 69, 126 (1.7), 91, 402 (2.8); to 2021 best at 3 days (341, 2.9).
+- Why: bets being closed do not explain it: open contracts cut that day 40 (1.7), not cut 27 (1.4); on deep falls 4 and 19. Funding under 0: 63 (2.1) against 5; to 2021 362 (2.1) against 206 (3.9): same way, funding known for few days then. Who led: bitcoin falling less 40, more 22; to 2021 87 and 177: no sign that holds.
+- Weekday bought: none holds in both periods (since 2022 Thursday -89, -2.0).
+
+**5. The weekend family: Saturday goes the way of the week.** Link of the last 7 days with Saturday's day: **+0.22 (2.9) in 2018-21, +0.14 (2.1) since**; one of 14 links a period, the only one that holds in both. In money, following it: 87 bps (3.1), then 32 (1.9): 80, 53, 57, -56, 22 by year. The cost in and out takes most of it now. The family earns there: 1.43 bps of the account each Saturday (2.3), beside 0.00 to 0.74 the other days. No other weekday repeats. Why: a guess, fewer traders to stand against the week's way.
+
+**Withdrawn:** the two "entry" lines of `tables/bounce_falls.csv` (145 and 67 bps inside the fall). They shared a day's vote among the coins of the whole day, which is not known when buying. Point 3 counts it again without that.
 
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
