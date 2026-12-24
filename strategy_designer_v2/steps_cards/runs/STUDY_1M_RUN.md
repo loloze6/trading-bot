@@ -310,6 +310,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
     A second, unlinked book is worth most, and none exists; a lower cost is next, and improves every bad case without more risk; a larger size worsens the bad case in the two weaker worlds. From 538 USD alone what counts is the money put in: with 100 a month for 5 years, 6,538 put in, 7,881 / 2,782 / 2,022 won.
 
+46. **Taking the market out of the bot moves its gain from rising months to falling ones; it makes none** (direction 25 a, `fast/falling/hedge/RUN.md`, 4 variants, none kept). 2022-24, gain a month, falling (20) / flat (8) / rose over 5 % (11): the bot +0.70 / +1.84 / +10.36 %; less an equal position on the 25 coins +2.93 / +2.05 / +6.63 %, Sharpe 2.70 against 2.32, worst fall 10.0 % against 14.6. It met its three conditions, then failed its author's attack: over all years no better (-0.07 of Sharpe), and at equal fall less a day before 2022. Of use only to someone who wants smaller falls. The 106 effects less the market: 0.61 and 0.80. **The bot does not lose in falling months (13 of 20 above 0), it earns little there.** `bot_daily.csv.gz` has no line for the first day of each window (18 days, 2019 to 2024): being checked.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
@@ -438,10 +440,10 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 13. delay | the twins session (9) | its branch |
 | 14. positions | the events session (6) | its branch |
 | 15. recent | the patterns session (4) | its branch |
-| 25a. falling, the market taken out | the patterns session (4) | its branch |
+| 25a. falling, the market taken out (done, finding 46) | the patterns session (4) | its branch |
 | 25b, c. falling: the pool, the half book | the size session (8) | its branch |
 | 26. record: what to record from today | the learning session (2) | its branch |
-| 27. savings: money added and time | checker C | study-1m-checkerc-20261224 |
+| 27. savings: money added and time (done, finding 45) | checker C | study-1m-checkerc-20261224 |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies | the events session (6) | its branch |
 | 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
 | 24. dear: leaving out the dearest coins | the premium session (7) | its branch |
