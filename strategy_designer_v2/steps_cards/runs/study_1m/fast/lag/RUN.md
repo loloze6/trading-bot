@@ -1,5 +1,5 @@
 # Direction 11, `lag`: Kraken Futures behind the other markets (started and ended 2026-12-24)
-**Answer: there is nothing to take.** Once a full minute has passed, Kraken Futures' price is no longer behind Binance's by more than 1 to 4 bps, in every year. No rule was written: **0 variants**. Days 2022-03-25 to 2024-12-31, 25 coins; 2025 on was neither fetched nor read.
+**Answer: there is nothing to take.** Once a full minute has passed, what is left of Kraken Futures' delay is under 3 bps wherever it can be told from chance, except in one group of 2022, gone in 2023. No rule was written: **0 variants**. Days 2022-03-25 to 2024-12-31, 25 coins; 2025 on was neither fetched nor read.
 **And a fault found on the way, wider than this subject:** in Kraken Futures' trade candles, the OPEN is the close of the candle before, an old trade (below).
 
 ## The measure (`measure.py`, marks committed before; tested on made-up prices with a known delay, `test_measure.py`)
@@ -36,7 +36,7 @@ And by how far Kraken's mark is from Binance, whatever the move:
 | Close = the last trade | 90 to 99 of 100 |
 
 **So "the first trade after the signal" read as the next candle's open is the last trade BEFORE it.** My own first run had this fault: it showed 24.3 bps in place of -0.5 (2022, 40 to 80 bps) and 6.8 in place of -1.1 (2024).
-Kraken SPOT's files do not have it: see the line printed in the report to the study session.
+Kraken SPOT's hourly files do not have it (2018 to 2021: open = the close before in 23 of 100 hours on BTC, 1 to 16 on ETH, ADA, LTC, AAVE, GRT): results to 2021 read there stand.
 | Who reads it | What it changes |
 |---|---|
 | `learning/final.py`, `figures.first_trade` | its line "Kraken, first trade after the signal" (Sharpe 0.46 from 2022) is made on OLD trades. **This is the most likely reason for 0.46 against 1.13 at the mark:** the first NEW trade is, on average, at the mark (0.1 bps from it in the way of the last hour's move, middle coin) |
