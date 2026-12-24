@@ -487,3 +487,18 @@ No hard year alone passes 2 errors (0.2, 0.9, 1.9).
 
 **The same fault looked for in parts 12 to 14** (stocks, funds, metals and oil on the lists of the coins of the time): two oil contracts (CL, BZ) were among the 25 of 2026-Q3, none before. Taken out and everything rerun (`not_coins.json`): F1 and F4 the same to the digit; A23 on the coins of the time 1.02 becomes 1.03 (0.49), B19 1.14 becomes 1.12 (0.46), B26's gap 3.24 becomes 3.25 (3.2 errors). No answer changes. The `.json` files are the cleaned ones; the tables of parts 13 and 14 keep the first figures.
 **The other folders' lists** (names searched in their code and committed lists at `df0fb77178c`): stocks, metals and oil are among Binance's 60 most traded perpetuals from 2026-04 only (XAU, XAG; then TSLA, CRCL, INTC, MSTR, CL, BZ, EWY; in 2026-08 also SNDK, MU, QQQ, NVDA). Binance SPOT has none, so `cells/` and `falls/fight.py` (spot) are clean; `moving/` ends in 2024; `failed_rise/`, `falls/wait/stay.py` and `later/time_coins.py` name them out. Touched: the MONTHLY lists read through `later/held/held.py` (`held/`, `double/`): its list of names lacks SNDK, MU and QQQ, 3 of 60 in the one month 2026-08.
+
+## 17. C16, what a cheaper place is worth to the bot (table 2, last line)
+**HOLDS.** (`fact_venues.py`; the replay's trades since 2022, each at one morning's price of its coin, fee in, 250 USD; 23 coins the three places have, 91 % of the bot's trades; GRT and XMR left at Kraken's.) Price paid on them 8.0, 5.2, 6.5 bps, as claimed.
+| % of the account a day | Hyperliquid | Deribit |
+|---|---|---|
+| Claimed | +0.015 | +0.007 |
+| **At the 20 % worst-fall size (9.47)** | **+0.0144 (5.3 points a year)** | **+0.0074 (2.7)** |
+| 2022, 23, 24, 25, 26 | 0.010, 0.016, 0.015, 0.014, 0.018 | 0.005, 0.009, 0.008, 0.007, 0.009 |
+| 2025-26 | +0.016 | +0.008 |
+| **At the live size (6.25)** | **+0.0095 (3.5 points)** | +0.0049 (1.8) |
+| The other place's funding instead of Kraken's | -0.0017 | +0.0006 |
+| Together, at 9.47; at 6.25 | +0.013; +0.008 | +0.008; +0.005 |
+| **Half the gap, funding in: at 9.47; at 6.25** | **+0.0055 (2.0 points); +0.0036 (1.3)** | +0.0043 (1.6); +0.0028 (1.0) |
+
+**To say beside it:** of Hyperliquid's 0.0144 only 0.0026 is its published fee; the rest is one thin morning's order books (ATOM alone 17 %). Deribit's is all its fee: smaller, surer. These are the replay's 76 strategies on the 25 research coins, not the 15 that trade today.
