@@ -30,7 +30,7 @@ def effects(p, q=px):
 val = {}
 for c in C: d = pd.read_csv(b.fast.cs.LOCAL / f"joined/kraken_{c}USD_1h.csv", usecols=["timestamp", "close", "volume"]); d.index = pd.to_datetime(d.timestamp); d = d["2022-09":"2026-08-31"]; v = d.close * d.volume; val[c] = v.groupby(v.index.year).mean()
 val = pd.DataFrame(val).T
-def room(t): o = {}; t = t.where(t > 1e-9); [o.__setitem__(y, round(float(np.nanmedian(val[y].reindex((m := t[str(y)].stack()).index.get_level_values(1)).to_numpy() * .01 / m.to_numpy())), -2)) for y in range(2023, 2027)]; return o
+def room(t): o = {}; t = t.where(t > 1e-9); [o.__setitem__(y, round(float(np.nanmedian(val[y].reindex((m := t.loc[str(y)].stack()).index.get_level_values(1)).to_numpy() * .01 / m.to_numpy())), -2)) for y in range(2023, 2027)]; return o
 MN = pd.read_pickle(D / "minute.pkl"); MR = {m: L.ret(MN[m].shift(-1).reindex(L.P.index)) for m in (0, 1)}      # row t earns from t's close to the next: price at hh+1:00 or hh+1:01 against the hour before
 def weights(p): p = pd.DataFrame(p, L.P.index, L.cols).where(L.P.notna(), 0); w = p.div(np.maximum(p.abs().sum(axis=1), 5), axis=0).shift(1).reindex(L.IX).fillna(0); return w.diff().abs().fillna(w.abs())
 for n, p in (("learning, in the state", Z.p), ("learning, all", L.LV)):
@@ -45,7 +45,7 @@ for n, k in (("106 effects netted", "all"), ("106 effects netted, averaged over 
 X = K.x; size = K.T.line(K.book(K.own(K.small)))["size"]; ncoin = X.groupby("day").coin.nunique()
 def bot(sel):
     x = X[sel]; f = pd.Series(K.f, X.index)[sel]; g = x.gross - x.held * f; t = x.traded * K.T.SENT; o = K.own(K.small); o = pd.Series(o, X.index)[sel]; al = lambda v: (v.groupby(x.day).sum() / ncoin).fillna(0) * size
-    def day(k, only=None): ok = x.coin.isin(only) if only else True; c = o if k is None else x.coin.map(k) if isinstance(k, dict) else k; return pd.DataFrame({"net": al((g - t * c * 1e-4).where(ok, 0)), "gross": al(g.where(ok, 0)), "t": al(t.where(ok, 0))})
+    def day(k, only=None): ok = x.coin.isin(only) if only else pd.Series(True, x.index); c = o if k is None else x.coin.map(k) if isinstance(k, dict) else k; return pd.DataFrame({"net": al((g - t * c * 1e-4).where(ok, 0)), "gross": al(g.where(ok, 0)), "t": al(t.where(ok, 0))})
     return day
 for n, s in (("bot, hourly strategies", X.bar == "1h"), ("bot, daily and 4-hour", X.bar != "1h"), ("the whole bot", X.bar != "")): d = bot(s); line(n, d); places(n, d, sorted(X.coin.unique()))
 assert abs(out["the whole bot"]["% a day, error, by cost"]["Kraken's own"][0] - .115) < .002
