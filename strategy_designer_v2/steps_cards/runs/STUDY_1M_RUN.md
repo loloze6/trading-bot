@@ -356,7 +356,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 63. **The replay's coins are not the live bot's: on the 19 they share, +36 % a year instead of +47** (`live_coins.py`, own costs, last trade, 20 % worst fall; checked, part 20: at the mark +31.8 against +43.0). Sharpe 1.50 instead of 1.65, and since 2025 0.36 instead of 0.71: ZEC, XMR and four others are not traded live. The live bot's five other coins are not in the replay.
 
-64. **Why the market comes back after a shared fall: not because of forced sales, as far as can be seen** (dig 12, `fast/falls/forced/RUN.md`; 158 falls; not checked): forced sales are 30 times more frequent in these falls, but the return does not grow with their part (-0.06, error 0.08). The fact (B19, A23) stands without a reason.
+64. **Why the market comes back after a shared fall: not known; forced sales, our guess, are not shown to be the reason** (dig 12, `fast/falls/forced/RUN.md`; 158 falls; checker: HOLDS, part 24): forced sales are 30 times more frequent in these falls, but the return does not grow with their part (-0.06, error 0.08). The fact (B19, A23) stands without a reason.
 
 65. **The eight true ideas of other markets held as one book: not enough, closed** (dig 11, variant 14, one frozen reading, `fast/second_book/RUN.md`; checker: HOLDS, part 22). Sharpe to 2021: 0.79 at no cost, 0.57 at Kraken Futures' costs of that evening (0.86 asked); chosen only on the years before each: 0.35; 2018-21 alone -0.03; beside the bot 2.62 to 2.47. Their links (mean 0.16) are what stops them: 6 such ideas would do if truly unlinked. 2022 on not read. (Volumes of finding 21: the S&P 500's contract is PF_SPYXUSD; PF_SPXUSD is a coin.)
 
