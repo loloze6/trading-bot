@@ -36,3 +36,13 @@ Long + short less costs gives each idea's own days back: 730 of 748 at a link ov
 
 ## Not looked at
 Ideas that would sell only after the month has begun to fall (none was written so); coin against coin inside falling months; 2026 (too few records).
+
+## Does the bot come near an account at 0? (`bankrupt.py`, `tables/bankrupt.json`; asked by the study session)
+**None of the 16 records is among the 15 live strategies, v28's 36, or the 94 the replay ever held (76 from 2022): 0 accounts at 0 or under in 55,400 (one coin, one 4-month window).** Values are read at bars' closes: inside a bar an account can go lower.
+| | Strategies | Accounts | Under 50 % of the start | Under 25 % | Lowest | Worst day |
+|---|---|---|---|---|---|---|
+| Live (v8) | 15 | 8,411 | 14 | 0 | 26 % (BCH, 2026-08-21, calm-chop-continuation-lean) | -61 % (the same) |
+| v28 | 36 | 20,154 | 63 | 3 | 16 % (DOGE, 2021-04-17; XRP, 2020-11-22) | -70 % (TRX, 2024-12-03) |
+| Replay, from 2022 | 76 | 44,240 | 140 | 9 | 13 % (DOGE, 2020-07-08, chop-continuation family) | -77 % (the same) |
+
+Accounts are counted in both the strategy's own record and the common one. An account is one coin's share of one strategy, not the bot's money.
