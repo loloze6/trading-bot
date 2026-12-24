@@ -5,7 +5,7 @@ FALLS: two thirds of the coins under their line (calm/curve.py, the definition t
 BET: one hour after, the average coin (every live coin, equal parts), kept 24 hours. Two bets never overlap.
 SIZE, ONE ONLY: 2 / 18.9 = 10.58 % of the account a fall: the worst day the checker found since 2022 (-18.9 %) then costs 2 %. Same size every fall, every year. In 2018-21 a worse day may exist: it is shown, the size does not move.
 PRICE: Kraken Futures' mark one minute after each order from 2022-04, else Binance (perpetual minutes from 2022, spot before). COST: each coin's and year's own (19 bps in and out before 2022) x 1.07 (B30: in and out of those hours against ordinary, all moments but the crash hour), funding 2.4 bps. Beside: 10 October 2025 paid 13 % dearer (B30's empty book), whatever the minute.
-ACCOUNT: the gain is split at midnight by the minutes and added to the bot's day (bot_daily). Error: weeks for bps a day; blocks of 28 days drawn again for the change of Sharpe.
+ACCOUNT: the gain is split at midnight by the minutes and added to the bot's day (bot_daily). The first day of each 4-month window is missing in bot_daily (23 days): counted 0 for the bot, so no bet's day is lost (added after a first run stopped on it, no result seen). Error: weeks for bps a day; blocks of 28 days drawn again for the change of Sharpe.
 SPLIT, an observation: at the buy, is the bot's fall family (32) already long, over a tenth of its usual side, or not?
 NEW MONEY: coin by coin, the part of the bet on a coin the bot already holds long (up to what it holds) = doubled; that meets a short = cancels it; the rest = new. For the whole bot and for the family. And the link of the bet's gain with the bot's on the same days.
 CONTROL: the same bet at as many hours drawn at random in the period, 200 times.
@@ -36,7 +36,7 @@ def read():
     import clock
     K = L.cost(); F_ = set(clock.family()[0]); X = pd.concat([pd.read_csv(FA / f"bot_by_strategy_{k}.csv.gz", parse_dates=["day"]) for k in ("to_2021", "from_2022")]); n = X.groupby("day").coin.nunique(); pv = lambda x: 100 * x.pivot_table(index="day", columns="coin", values="held", aggfunc="sum").fillna(0).div(n, axis=0); bot, fam = pv(X), pv(X[X.strategy.isin(F_)]).reindex(pv(X).index).fillna(0); bd = 1e4 * pd.read_csv(FA / "bot_daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; mk = pd.read_pickle(MK).pivot_table(index=["i", "coin"], columns="at", values="mark"); sh = lambda x: x.mean() / x.std() * 365 ** .5; dd = lambda x: (lambda e: float((np.maximum.accumulate(np.maximum(e, 0)) - e).max()))(np.cumsum(x.to_numpy())); R, S, N, A = [], [], [], []; rng = np.random.default_rng(0)
     for p, (lo, hi) in PER.items():
-        a, c, P = C.minutes(p); base = bd[lo:hi]; O = []; add = pd.Series(0., pd.date_range(lo, pd.Timestamp(hi) + pd.Timedelta("2D"))); us = fam[lo:hi].sum(axis=1).abs().mean()
+        a, c, P = C.minutes(p); base = bd.reindex(pd.date_range(lo, hi)).fillna(0); O = []; add = pd.Series(0., pd.date_range(lo, pd.Timestamp(hi) + pd.Timedelta("2D"))); us = fam[lo:hi].sum(axis=1).abs().mean()
         def bet(i, y, marks=True):
             """net of each live coin's bet in %, and the part made by midnight"""
             live = np.flatnonzero(np.isfinite(P[i + 60]) & np.isfinite(P[i + 1500])); t = a + (i + 61) * M1; mid = i + 60 + int((t.normalize() + pd.Timedelta("1D") - t) / M1); p0 = P[i + 60, live].astype(float); g = P[i + 1500, live] / p0 - 1; first = P[mid, live] / p0 - 1; on = 0
