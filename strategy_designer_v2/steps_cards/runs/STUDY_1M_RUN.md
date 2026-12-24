@@ -248,7 +248,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 | the mark 1 minute later | **0.71 (1.5)** | -0.17 |
 | Kraken's first minute with trades | **0.70 (1.5)** | -0.05 |
 
-    The mark is the right value but not a price one could have had at the signal: it moves 2.2 bps against us in the first minute. Two thirds is one common bet on the market; shorts pay nothing (0.20); 2023 and 2024 carry all of it. **Not to be counted as money.** The letter of rule 16 is still met (0.5, above 0 one hour late), so the rule was too kind on the fill: from now on a final reading is filled one minute after the signal (rule 16). For the bot itself one minute costs 0.4 bps of 42 (finding 32).
+    The mark is the right value but not a price one could have had at the signal: it moves 2.2 bps against us in the first minute. Two thirds is one common bet on the market; shorts pay nothing (0.20); 2023 and 2024 carry all of it. The author's own corrected line, valued at trades: 0.46 becomes 0.63 (t 1.4), one hour late 0.12, 2025 0.04. **Not to be counted as money.** The letter of rule 16 is still met (0.5, above 0 one hour late), so the rule was too kind on the fill: from now on a final reading is filled one minute after the signal (rule 16). For the bot itself one minute costs 0.4 bps of 42 (finding 32).
 
 37. **The outlook in money, with the strategies held today** (direction 19, `fast/outlook/RUN.md`; 20,000 draws of the replay's days, brought to the live bot's swing). Won by 2027-12-31, USD, at today's size: middle (1 in 10 worst; best):
 | Start | Like 2022-26 | Half of it | Like 2025-26 |
