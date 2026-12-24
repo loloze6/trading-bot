@@ -33,7 +33,7 @@ Same session and branch as directions 6 and 14. The engine runs from a private c
 - **Young coins work less.** 64 of the 300 seats of (a) had under 475 days of history, too few for the strategies that look at a year of agitation. Shown beside each Sharpe: the part of (strategy, window, coin) that could not be run, by year, for (a) and fixed.
   A second line for both: each strategy's money spread only over the coins it could be run on. **The mark stays on the main line**, where those seats sit idle.
 
-## FULL TABLE, all 70 strategies, 2022 to 2024 (2026-12-24, 07:00 Paris): not worth a proposal
+## FULL TABLE, all 70 strategies, 2022 to 2024 (2026-12-24, 06:45 Paris): not worth a proposal
 **The moving list does not beat the fixed one.** (a) is 0.39 of Sharpe below; the mark was 0.2 above; and it is lower in 2 of the 3 years (one allowed). The error is 0.28: "worse" is likely, not proven; "better by 0.2" came out in 1 draw of 100. `tables/judge.json`.
 
 | Book | Sharpe | 2022 | 2023 | 2024 | % a year at a 20 % worst fall | Before costs and funding, Sharpe | Gain a dollar traded, bps | Could not be run, %, by year |
@@ -54,10 +54,10 @@ Same session and branch as directions 6 and 14. The engine runs from a private c
 | (b) less fixed, from 2022-04 | -0.20 | 0.26 | -0.64 to 0.19 |
 
 - **What the hourly strategies changed:** the gap went from -0.56 to -0.39, and 2022 is no longer lower. They earn as much a dollar on the other coins as on ours.
-- **Checks:** fixed against the replay on Kraken's prices: correlation 0.99 (0.8 asked); its Sharpe is 1.99 against 2.31 (other prices, 15 bps on the smaller coins). Other code (`check_judge.py`): fixed the same, (a) 1.594 against 1.596. That gap is on the first day of the quarters
+- **Checks:** fixed against the replay on Kraken's prices: correlation 0.99 (0.8 asked); its Sharpe is 1.99 against 2.31 (probably the other prices and the 15 bps on smaller coins; not measured). Other code (`check_judge.py`): fixed the same, (a) 1.594 against 1.596. That gap is on the first day of the quarters
   only: the judge charges the exit of a coin on its net position, the other code strategy by strategy. Without LUNA (a) is 1.62. 11,237 coin-windows run, none failed. The checker remade five strategies of the partial table from raw prices: it holds.
 
-## Ours against the others, and the settled coins (c): full figures (2026-12-24, 07:00 Paris; `tables/others.json`)
+## Ours against the others, and the settled coins (c): full figures (2026-12-24, 06:45 Paris; `tables/others.json`)
 **(c) comes from a second look at these same years. It measures how far the bot's figure can be trusted; it is not a proposal.** Gain = bps a dollar traded, before costs.
 
 | Coins | Coin-quarters, ours / others | Sharpe, ours | Sharpe, others | Gain, ours | Gain, others | Others / ours | Others less ours, bps, 5 to 95 of 100 |
