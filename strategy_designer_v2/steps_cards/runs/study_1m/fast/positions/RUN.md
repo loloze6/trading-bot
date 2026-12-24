@@ -46,3 +46,20 @@ The large accounts' share is on file for only 19 of 100 hours of 2022 (`tables/c
 3. Neighbours (every length a third shorter, a third longer; threshold 1.5 and 2.5), double cost, without its 20 best days: shown; most must earn.
 4. The two against each other: if their days move together by 0.6 or more they are one bet, and only the better on test 2's list goes on.
 Expected: a good part is the price's trend.
+
+## Results of these tests on our 25 coins (`tables/stands_ours.json`, `tables/where.json`): **both FAIL test 1**, by its second half
+| | large_24 | crowd_24 |
+|---|---|---|
+| Same side as the price's trend, of 100 hours when both speak | 87 | 69 |
+| 1a. Left once the twin and the bot are taken out: t (2 asked) | 2.99 | 3.58 |
+| 1b. **While the price is ordinary (z under 1), Sharpe after costs (above 0 asked)** | **-0.06** | **-0.43** |
+| 2a. On Binance's perpetual prices: Sharpe, an hour late | 1.98, 1.97 | 1.65, 1.53 |
+| 3. Four neighbours, Sharpe | 1.47 to 1.85 | 1.04 to 1.67 |
+| Double cost; without its 20 best days | 1.52; 0.61 | 1.30; 0.41 |
+| 4. The two against each other | link 0.48: two bets by the rule (0.6) | |
+
+- The price twin alone earns Sharpe 0.69 (t 1.19): the crowd's figures add something to the trend, they do not stand without it. 1b also pays for going in and out with the price's state, but before costs the longs there are only 2 and 12 bps a day above the market.
+- **All the gain is in the longs** (+178 and +162 bps a trade; shorts -31 and -22), and 2023 and 2024 rose. With the market's own days taken out as well: t 3.21 and 3.98; the shorts alone 0.34 and 1.56.
+- The rule stands as written: neither is a candidate. Test 2 on the coins most traded at the time is still run and shown.
+**Two faults of mine, found and fixed here:** "same side as the twin" first read 18 of 100, because hours without a price were counted as signals; and the first t by state averaged inside each day, which is wrong when leaving the state depends on the move.
+No Sharpe, t of an idea or gain changed.
