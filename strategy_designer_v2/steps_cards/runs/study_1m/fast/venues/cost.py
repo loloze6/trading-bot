@@ -1,15 +1,16 @@
 """Direction 23: what the bot's order costs, all in, on each place beside Kraken at the same minute.   VENV_PYTHON venues/cost.py      -> venues/cost.json, venues/by_coin.csv
 Written before the pictures were read together (2026-12-24; I had seen one test picture and one of OKX's X-Perps, enough to expect the order below). A cost: no strategy, no gain.
 - COST A SIDE, bps = the place's published taker fee for the smallest customer (FEE, with its page below) + the average price paid beyond the middle, buying and selling averaged. Sizes 25, 250, 2,500, 25,000 USD.
-- The live bot's 24 coins (portfolios/v8_24coins), each weighted by its share of the money the bot's replay traded from 2024 on (bot_positions_from_2022.csv.gz, column `traded` only); LINK, SHIB, SOL, UNI, XLM have none there: the
+- The live bot's 24 coins (portfolios/v8_24coins), each weighted by its share of the money the bot's replay traded in 2024 (bot_positions_from_2022.csv.gz, column `traded` only); LINK, SHIB, SOL, UNI, XLM have none there: the
   average weight. Beside: every coin the same weight.
 - SAME MINUTE, SAME COINS: a place is compared with Kraken only on the pictures and coins both have; the share of the weight a place cannot serve (no contract; or a book too short for the size) is shown, never filled in.
 - Error: pictures are 10 minutes apart and alike: the error is taken over hours.
 - IN MONEY: finding 12 (`STUDY_1M_RUN.md`: 4 bps +76 % a year, 6 +68, 8 +61, 9.5 +55, 12 +40, 16 +21), straight lines between; Kraken = 9.5 paid; a place's difference with Kraken is added to 9.5. An order of size, not a promise.
 - A PLACE IS CHEAPER if its cost at 250 USD is under Kraken's by over 1 bp and by more than 2 errors. It is USABLE only if its own pages let a customer from the European Union in.
 - Also the full hour (the picture at :00, when the bot trades) beside the others; and the check: middle prices over 1 % from Kraken's are left out.
+- CORRECTED before the full table (2026-12-24, 12:25 UTC): the weights, the turnover and the net position first read the replay to 2026-08, reserved dates included (sizes, no gain); now 2024 alone.
 KNOWN LIMITS: one morning, 24 December, a thin day; a place's trouble at a violent hour is not seen; a resting order's fee is lower everywhere, but finding 5 says waiting costs more than it saves.
-- FUNDING IN MONEY (added before the full table, after seeing the 90-day rates): the bot is long and short; what a dearer place costs it a year = (rate there - rate at Kraken) x its average net position from 2024 (bot_positions, column `held`,
+- FUNDING IN MONEY (added before the full table, after seeing the 90-day rates): the bot is long and short; what a dearer place costs it a year = (rate there - rate at Kraken) x its average net position in 2024 (bot_positions, column `held`,
   at the replay's natural size). Beside the trading difference x the money it trades a year (column `traded`). Both in % of the account at that size, so the two can be added.
 FEE (taker, maker, bps) and where it is written: Kraken 5, 2 (support.kraken.com, EEA fees article -> fee schedule; finding 22) | OKX X-Perps 5, 2 (okx.com/en-eu/help/okx-x-perps-eea-fees-overview) | Hyperliquid 4.5, 1.5
  (hyperliquid-docs/trading/fees) | dYdX 5, 1 (docs.dydx.xyz/concepts/trading/rewards) | Deribit 3.5, 1.5 | Bitget 6, 2 | KuCoin 6, 2 | Gate 7.5, -1 (these four: the public list of contracts of their own interface) | OKX's world contract: 5, 2, not
@@ -20,7 +21,7 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; SIZES = [25, 250, 2500, 25000]; FEE = {"Kraken Futures": 5, "OKX X-Perps": 5, "Hyperliquid": 4.5, "dYdX": 5, "Deribit": 3.5, "OKX": 5, "Bitget": 6, "KuCoin": 6, "Gate": 7.5}; K = "Kraken Futures"
 LIVE = "AAVE ADA ALGO ATOM AVAX BCH BTC CRV DOGE DOT ETH FIL GRT INJ LDO LINK LTC NEAR SHIB SOL TRX UNI XLM XRP".split()
 def weights():
-    d = pd.read_csv(HERE.parent / "bot_positions_from_2022.csv.gz", usecols=["day", "coin", "traded"]); w = d[d.day >= "2024"].groupby("coin").traded.sum().reindex(LIVE); w = w.fillna(w.mean()); return w / w.sum()
+    d = pd.read_csv(HERE.parent / "bot_positions_from_2022.csv.gz", usecols=["day", "coin", "traded"]); w = d[d.day.str[:4] == "2024"].groupby("coin").traded.sum().reindex(LIVE); w = w.fillna(w.mean()); return w / w.sum()
 year = lambda bps: float(np.interp(bps, [4, 6, 8, 9.5, 12, 16], [76, 68, 61, 55, 40, 21]))
 def load():
     d = pd.DataFrame([json.loads(l) for l in (HERE / "books.jsonl").open()]); bad = int(d.error.notna().sum()) if "error" in d else 0; d = d[d.mid.notna()].copy(); d["t"] = pd.to_datetime(d.t).dt.tz_localize(None).dt.floor("min")
@@ -40,7 +41,7 @@ if __name__ == "__main__":
     f = HERE / "funding.csv"
     if f.exists():
         q = pd.read_csv(f); q = q[(q.days >= 85) & q.coin.isin(LIVE)]; P = q.pivot(index="coin", columns="place", values="a long paid, % in 90 days"); out["funding, a long, % a year, same coins as Kraken"] = {p: {"there": round(float((P[p][c] * w[c]).sum() / w[c].sum() * 365 / 90), 2), "Kraken": round(float((P[K][c] * w[c]).sum() / w[c].sum() * 365 / 90), 2), "coins": len(c)} for p in FEE if p in P for c in [[i for i in P.index if np.isfinite(P[p][i]) and np.isfinite(P[K][i])]]}
-        b = pd.read_csv(HERE.parent / "bot_positions_from_2022.csv.gz", usecols=["day", "coin", "held", "traded"]); b = b[b.day >= "2024"]; n = b.groupby("day").coin.nunique(); net = float((b.groupby("day").held.sum() / n).mean()); turn = float((b.groupby("day").traded.sum() / n).mean() * 365 * .82); F_ = out["funding, a long, % a year, same coins as Kraken"]
+        b = pd.read_csv(HERE.parent / "bot_positions_from_2022.csv.gz", usecols=["day", "coin", "held", "traded"]); b = b[b.day.str[:4] == "2024"]; n = b.groupby("day").coin.nunique(); net = float((b.groupby("day").held.sum() / n).mean()); turn = float((b.groupby("day").traded.sum() / n).mean() * 365 * .82); F_ = out["funding, a long, % a year, same coins as Kraken"]
         out["all in, % of the account a year, against Kraken"] = {"bot's average net position": round(net, 3), "traded a year, times the account": round(turn, 1), **{p: {"trading": round(-r["difference"] * turn / 100, 2), "funding": round(-(F_[p]["there"] - F_[p]["Kraken"]) * net, 2)} for p, r in out["bot's weights"]["250"].items() if p in F_ and p != K}}; print("all in", json.dumps(out["all in, % of the account a year, against Kraken"]))
     (HERE / "cost.json").write_text(json.dumps(out, indent=1) + "\n"); m = d.groupby(["coin", "place"])[SIZES].mean().round(2); m.to_csv(HERE / "by_coin.csv"); print({k: v for k, v in out.items() if k in ("from", "to", "books", "refused or failed", "over 1 % from Kraken, left out")})
     for z in ("25", "250", "2500", "25000"): print("\n", z, "USD"); print(pd.DataFrame(out["bot's weights"][z]).T.to_string())
