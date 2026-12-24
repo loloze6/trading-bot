@@ -18,7 +18,7 @@ from look1 import T, YS, HERE
 from look4 import save
 from pathlib import Path
 import fast
-ER = {"2018-21": ("2018-07-01", "2021-12-31"), "2022-26": ("2022-01-01", "2026-08-31")}; LS = (5, 10, 20); rng = np.random.default_rng(1)
+ER = {"2018-21": ("2018-07-01", "2021-12-31"), "2022-26": ("2022-01-01", "2026-08-31")}; LS = (5, 10, 20); rng = np.random.default_rng(1); OPEN = len(list((Path.home() / "perp_15m/open").glob("*.pkl"))) >= 25
 def data(e):
     if e == "2018-21": P = fast.panel("1h"); H, V = P["close"], P["close"] * P["volume"]
     else: C = L.closes(); H = C[C.index.minute == 45]; H.index = H.index - pd.Timedelta("45min"); V = L.closes("value").resample("h").sum(min_count=1)
@@ -41,7 +41,7 @@ def level_lasts():
             for k, x in P.items():
                 s, m = daily(x)
                 for n in LS:
-                    E = roll(s, m, n)[0][a:b]; lv.setdefault((k, n), []).append([float(E.stack().mean())] + [float(E[y].stack().mean()) for y in yrs(e)]); 
+                    E = roll(s, m, n)[0][a:b]; lv.setdefault((k, n), []).append([float(E.stack().mean())] + [float(E.loc[y].stack().mean()) for y in yrs(e)]); 
                     if i < 0: z = {y: link(E, E.shift(-n), n, slice(y, y)) for y in yrs(e)}; t = link(E, E.shift(-n), n); lk[k, n] = [t[0]]; Q.append({"years": e, "of": k, "days": n, "link with the next (errors)": f"{t[0]:+.3f} ({t[0] / t[1]:+.1f})", **{y: f"{v[0]:+.2f} ({v[0] / v[1]:+.1f})" for y, v in z.items()}})
                     else: lk[k, n].append(link(E, E.shift(-n), n)[0])
         for (k, n), v in lv.items(): v = np.array(v); lu = v[1:]; R.append({"years": e, "of": k, "days": n, "straight": round(v[0, 0], 3), "luck": round(lu[:, 0].mean(), 3), "over luck": round(v[0, 0] / lu[:, 0].mean(), 2), "place among luck %": round(100 * float((lu[:, 0] < v[0, 0]).mean())), **{y: f"{v[0, 1 + j] / lu[:, 1 + j].mean():.2f} ({100 * (lu[:, 1 + j] < v[0, 1 + j]).mean():.0f})" for j, y in enumerate(yrs(e))}})
@@ -51,7 +51,7 @@ def level_lasts():
 def known(e):
     r, V = data(e); s, m = daily(r); av = parts(r)["average coin"]; sa, ma = daily(av); d = s.index; h1 = r.abs(); ag = (h1.rolling(24, min_periods=20).mean() / h1.rolling(720, min_periods=600).mean()); ag = ag[ag.index.hour == 23]; ag.index = ag.index.normalize(); ag = ag.reindex(d); v2 = (r ** 2).groupby(r.index.normalize()).mean(); va = (av ** 2).groupby(av.index.normalize()).mean()["avg"]; one = lambda z: pd.DataFrame({c: z for c in r}); V = V.groupby(V.index.normalize()).sum(min_count=20).reindex(d)
     fu = fast.cs.funding(pd.date_range(d[0], d[-1]), list(r.columns)); fu.index.name = None; fu = fu.reindex(d); usual = m.rolling(30, min_periods=25).mean() / 24 ** .5; O = None
-    if e != "2018-21": O = pd.DataFrame({c: pd.read_pickle(Path.home() / f"perp_15m/open/{c}.pkl").coins for c in r}).reindex(d)
+    if e != "2018-21" and OPEN: O = pd.DataFrame({c: pd.read_pickle(Path.home() / f"perp_15m/open/{c}.pkl").coins for c in r}).reindex(d)
     def F(n): E, S = roll(s, m, n); Ea, Sa = roll(sa, ma, n); f = {"its straightness": E, "the average coin's straightness": one(Ea.avg), "agitation": ag, "swing 10 / 90 days": m.rolling(10).mean() / m.rolling(90, min_periods=70).mean(), "how alike": one(va.rolling(5).mean() / v2.mean(axis=1).rolling(5).mean()), "dollars traded 5 / 30 days": V.rolling(5).mean() / V.rolling(30, min_periods=25).mean(), "funding, signed": fu.rolling(5).mean(), "size of funding": fu.rolling(5).mean().abs(), "30-day move, signed": s.rolling(30).sum() / usual, "size of the 30-day move": (s.rolling(30).sum() / usual).abs()}; f |= {"change of open contracts": np.log(O.where(O > 0)).diff(n)} if O is not None else {}; return f, E, S, Ea, Sa
     return F, usual, sa, ma, s, m
 def goes():
