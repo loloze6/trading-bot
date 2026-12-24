@@ -312,6 +312,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 46. **Taking the market out of the bot moves its gain from rising months to falling ones; it makes none** (direction 25 a, `fast/falling/hedge/RUN.md`, 4 variants, none kept). 2022-24, gain a month, falling (20) / flat (8) / rose over 5 % (11): the bot +0.70 / +1.84 / +10.36 %; less an equal position on the 25 coins +2.93 / +2.05 / +6.63 %, Sharpe 2.70 against 2.32, worst fall 10.0 % against 14.6. It met its three conditions, then failed its author's attack: over all years no better (-0.07 of Sharpe), and at equal fall less a day before 2022. Of use only to someone who wants smaller falls. The 106 effects less the market: 0.61 and 0.80. **The bot does not lose in falling months (13 of 20 above 0), it earns little there.** `bot_daily.csv.gz` has no line for the first day of each window (18 days, 2019 to 2024): being checked.
 
+47. **Leaving out or lightening the dear coins does not help** (direction 24, `fast/dear/RUN.md`, 2 variants, true costs of the quarter before, 250 USD orders). 2022-24: the bot 2.11, left out 2.09, lighter 2.09 (+0.10 asked); random deals do as well. The dear coins are 3.6 % of the money traded and not poorer before costs (55.6 bps a dollar against 32.9, +/- 18). With 2,500 USD orders +0.08, better than 98 random deals of 100, under the mark: to look at again only if orders grow to that size.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
@@ -446,7 +448,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 27. savings: money added and time (done, finding 45) | checker C | study-1m-checkerc-20261224 |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies | the events session (6) | its branch |
 | 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
-| 24. dear: leaving out the dearest coins | the premium session (7) | its branch |
+| 24. dear: leaving out the dearest coins (done, finding 47) | the premium session (7) | its branch |
 | 21. moving: the bot on the 25 coins most traded at each date, 2022-24 (done, finding 43) | the events session (6) | its branch |
 | 20. insurance: selling the swing that options expect | the twins session (9) | its branch |
 | 19. outlook: the money at the end of 2027 | the size session (8) | its branch |
