@@ -254,15 +254,15 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 
 Between them the links are 0.4 at most (8 with 5; 5 with 7); 2 and 9 hardly touch the others (0.15 at most). Together, equal parts: no better than the bot with 2 alone.
 
-**How survivors are combined: fixed 2026-12-24 00:59, before any reading's result** (`fast/size/mix.py`, commit 75b5e55a640: made again by the same criteria without twins; 1.4 % of the account a day together, 1.3 before). Equal parts of the risk by each one's own past swing, the bot counting for two; together never more than the account's money, counted on the most each ever needed. **A bet enters if, by this rule, from 2022 the Sharpe gains 0.2 or more over the bot alone AND at least as much is gained a day** (accepted by the study session, 2026-12-24 01:05, before any result).
+**How survivors are combined: `fast/size/mix.py` at commit 0a49a39778d; settled 2026-12-24 01:03, no reading's result known.** Equal parts of the risk by each one's own past swing, the bot counting for two, 1.3 % of the account a day together; never more than the account's money, each bet's room kept APART, counted on the most it ever needed. **A bet enters if, by this rule, from 2022 the Sharpe gains 0.2 or more over the bot alone AND at least as much is gained a day.** (A second version, 1.4 %, was made without twins and put back: 0.002 % a day of difference.)
 | To 2021, each new bet keeping HALF its gain, learning at 15 bps | Sharpe | A day at a 20 % fall | A day as the rule runs, without borrowing |
 |---|---|---|---|
-| the bot | 2.62 | 0.205 % | 0.145 % |
-| bot + learning | 2.84 | 0.238 % | 0.159 % |
+| the bot | 2.62 | 0.205 % | 0.144 % |
+| bot + learning | 2.84 | 0.238 % | 0.158 % |
 | bot + limits | 2.77 | 0.189 % | 0.095 % |
 | bot + learning + limits | 2.98 | 0.227 % | 0.105 % |
 
-**Money is the limit, not risk:** limits keeps 67 % of the account ready for an hour that comes once in years, and uses 0.4 % on average. The best of these is 12 % of the way to 2 % a day; 15 % with learning at 9.5 bps; 22 % if nothing of the gains were lost.
+**Money is the limit, not risk.** Limits keeps 67 % of the account ready and uses 0.4 % on average. Sharing the room with the bot instead (the orders get what its positions leave free): 0.165 % a day against the bot's 0.144, Sharpe 3.09 against 2.97, orders cut on 8 days of 100. That is SHOWN beside the final run and decides nothing: if it is wanted, it is a new rule with its own test. The best mix is 12 % of the way to 2 % a day at half gains, 15 % with learning at 9.5 bps, 22 % at whole gains.
 
 **The distance to 2 % a day** (the operator's compass; compounded gain a day, sizes chosen knowing these days: flattering). Only what survives the checker enters.
 | | At a 20 % worst fall | Share of 2 % | At the size that grows most (its worst fall) |
