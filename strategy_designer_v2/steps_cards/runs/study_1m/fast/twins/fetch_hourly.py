@@ -2,14 +2,14 @@
   TWINS_CACHE=DIR VENV_PYTHON twins/fetch_hourly.py      -> DIR/hourly_USDT.pkl, DIR/hourly_BTC.pkl (float32: close, value; hour x coin)
 A coin's price in dollars is its USDT pair's; before that pair exists, its BTC pair x BTCUSDT (most coins of 2017 to 2019 traded against BTC only).
 Left out: the 4 final coins, dollars and other currencies, gold, copies of a coin (WBTC, BETH...), leveraged tokens.
-Why this can't leak: a bar holds its own hour, stamped at its start; pairs are listed whatever became of them; NO file after 2021-12 is asked for, except by final.py."""
+Why this can't leak: a bar holds its own hour, stamped at its start; pairs are listed whatever became of them; NO file after 2021-12 is asked for."""
 import io, os, re, sys, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2])); os.environ.setdefault("STUDY_CACHE", "/tmp")
 from fetch_binance_daily import ls, get
-CACHE = Path(os.environ["TWINS_CACHE"]); FIRST, LAST = os.environ.get("TWINS_FIRST", "2017-01"), os.environ.get("TWINS_LAST", "2021-12")      # later than 2021-12: only final.py sets it, once, after the study session's yes
+CACHE = Path(os.environ["TWINS_CACHE"]); FIRST, LAST = os.environ.get("TWINS_FIRST", "2017-01"), os.environ.get("TWINS_LAST", "2021-12")      # never later than 2021-12 without the study session's yes
 OUT = {"ICP", "CVX", "QNT", "MANA"} | set("USDC TUSD PAX USDP BUSD USDS USDSB SUSD DAI UST USTC FDUSD EUR GBP AUD BKRW IDRT NGN RUB TRY UAH BRL ZAR BIDR BVND PAXG WBTC RENBTC BETH BTCB WBETH WETH VAI TUSDB AEUR EURI XUSD USD1 USDE BFUSD RLUSD PYUSD GUSD FRAX LUSD USDD XAUT EURC USD0".split())
 def month(k):
     z = zipfile.ZipFile(io.BytesIO(get(f"https://data.binance.vision/{k}"))); d = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 4, 7])
