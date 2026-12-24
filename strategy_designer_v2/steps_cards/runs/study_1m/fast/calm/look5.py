@@ -41,7 +41,7 @@ def bets():
 def months():
     X, D, m, rel, at = pos(); X = X[X.st.notna() & X.mv.notna()]; me = (1 + m.mean(axis=1)).groupby(m.index.to_period("M")).prod() - 1; kd = pd.cut(me, [-1, -.05, .05, 99], labels=["fall", "flat", "rise"]).astype(object); X["k"] = X.day.dt.to_period("M").map(kd); R = []
     for e, a, b in (("2018-21", "2018-06", "2021-12"), ("2022-26", "2022-01", "2026-08")):
-        A = at[a:b]; ka = A.index.to_period("M").map(kd); rl = (rel > 2)[a:b].reindex(A.index); ab = m.abs()[a:b].reindex(A.index)
+        A = at[a:b]; ka = A.index.to_period("M").map(kd); rl = (rel > 2).where(rel.notna()).astype(float)[a:b].reindex(A.index); ab = m.abs()[a:b].reindex(A.index)
         for w in ("fall", "flat", "rise"):
             z = X[(X.k == w) & (X.era == e)]; p = A[ka == w].stack(); r = {"years": e, "months": w, "number": int((kd[a:b] == w).sum()), "average |move| a day bps": round(1e4 * float(ab[ka == w].stack().mean())), "large days %": round(100 * float(rl[ka == w].stack().mean()), 1), "bot, all: bps": "{} +- {}".format(*cell(z)[:2])}
             for j in range(3): r |= {f"{N[j]} % of coin-days": round(100 * float((p == j).mean())), f"{N[j]} bps": "{} +- {}".format(*cell(z[z.st == j])[:2])}
