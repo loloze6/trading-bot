@@ -224,3 +224,12 @@ Money-weighted, one coin trades 4.1 % of the account a day: orders reach 250 USD
 
 **The costs themselves** (`spread_check.py`; 60 moments drawn before any answer, own book from the raw order events, 58 answered): 250 USD 11.7 bps against the study's 11.9 for the same coin-years, difference -0.1, error 1.0; 2,500 USD 14.5 against 15.1, -0.6, error 1.3. They hold, to about 1 bp; 1 bp more or less makes +43.4 % a year +38.4 or +49.2 %.
 Not checked: the 5 bps fee in 2022 and 2023; the 82 % for the 4h and 1h strategies; the study's coin-years without a figure (it takes the next year's).
+
+**The first day of each window has no line** (`window_days.py`; asked by the study session). The figures above count 365 over the 1,690 days present; the calendar has 1,704.
+| 250 USD, mark, 82 % | A year since 2022 | A year from 2025 |
+|---|---|---|
+| As above, days present | +43.4 | +13.0 |
+| **On the calendar** | **+43.0** | **+12.9** |
+| And the opening trades of those days charged (they have no line: 0.5 point in all) | +42.8 | +12.8 |
+
+The day's gain is not lost from a position: the engine ends each window flat and starts the next one flat, so nothing is held on that day. A bot that runs on would have held: guessed from the last day's positions, +4 points of sum over the 13 changes (about +1 point a year), so the omission makes the replay slightly low, not high. A guess on 13 days, not to be added.
