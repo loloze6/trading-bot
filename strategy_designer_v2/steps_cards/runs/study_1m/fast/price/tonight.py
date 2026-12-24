@@ -43,4 +43,4 @@ K_t = (K.x.traded * K.T.SENT).groupby([K.x.day, K.x.coin]).sum().groupby(level=0
 g = out["the whole bot"]; assert abs(g["% a day, error, by cost"]["Kraken's own"][0] - .115) < .002, "not two_factors.json"
 turn = {"the whole bot": g["accounts traded a day"], "learning, in the state": out["learning, in the state"]["accounts traded a day"]}; out["Kraken's fee steps: 30-day volume USD, fee bps, bps saved, {line: account that reaches it USD, saved % a year of the account}"] = [[v, f, 5 - f, {k: [round(v / 30 / t, -3), round((5 - f) * 1e-2 * t * 365, 2)] for k, t in turn.items()}] for v, f in STEPS]
 print(json.dumps(out["Kraken's fee steps: 30-day volume USD, fee bps, bps saved, {line: account that reaches it USD, saved % a year of the account}"]))
-(HERE / "tables/tonight.json").write_text(json.dumps(out, indent=1) + "\n")
+if __name__ == "__main__": (HERE / "tables/tonight.json").write_text(json.dumps(out, indent=1) + "\n")
