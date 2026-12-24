@@ -51,3 +51,35 @@ The 10: SPY QQQ IWM EWJ EWG EWU EWZ FXI EWY EWA. The 21: 13 raw materials (GLD S
 - Limits: funds are not the perpetuals (hours, funding, roll); funds alive today; opens of the 1990s are less sure than closes.
 
 Why this can't leak: every rule was fixed by its publication; a size decided at a close reads closes to that day and is filled later, or reads the calendar only; `second_book.py test` changes the future and checks that no earlier size moves; nothing after 2021-12-31 is fetched.
+
+## First reading, to 2021-12-31 (2026-12-24, evening): two of 13 pass marks 1 to 3, none helps the bot on these years
+Full table: `second_book.md`. All after 9 bps a side; error of a Sharpe about 0.19 over 29 years, 0.25 over 16.
+
+| Idea | Sharpe | t | t before costs | After its publication | On the listed markets | t left once holding is out | Marks |
+|---|---|---|---|---|---|---|---|
+| **5 trend, 26 markets** | 0.52 | **2.77** | 2.92 | 0.51 | 0.51 | 2.6 | **1, 2, 3** |
+| **8 stocks in winter** | 0.49 | **2.62** | 2.69 | 0.47 | 0.45 | 1.4 | **1, 2, 3** |
+| 6 less when it swings | 0.54 | 2.88 | 3.09 | **-0.17** | 0.61 | 1.9 | 1, 3 |
+| 1 short fall in a rising index | 0.44 | 2.35 | 3.02 | 0.27 | 0.44 | 1.6 | 2, 3 |
+| 3 turn of the month | 0.34 | 1.84 | 3.14 | 0.34 | 0.22 | 1.0 | 2, 3 |
+| 11 before the Fed | 0.21 | 1.12 | 3.43 | -0.09 | 0.21 | 0.7 | 3 |
+| 10 last year's winners | 0.17 | 0.78 | 0.99 | -0.25 | 0.26 | 0.8 | 3 |
+| 7 gold in autumn | -0.02 | -0.07 | 0.11 | -1.13 | -0.02 | -1.1 | none |
+| 12 carry (3 currencies) | -0.30 | -1.20 | -1.12 | -0.17 | not listed | -1.2 | none |
+| 9 same month of past years | -0.60 | -2.44 | -1.68 | -0.57 | -0.26 | -2.7 | none |
+| 2 weak or strong close | -0.83 | -4.46 | 2.99 | -1.10 | -0.43 | -4.6 | none |
+| 4 night against day | -2.98 | -16.0 | 5.09 | -2.93 | -2.98 | -20.9 | none |
+| 13 the whole book | -0.70 | -3.76 | | | | -6.3 | none |
+
+- **Against what was expected: wrong on the count.** Three pass mark 1 (one at most was expected). Idea 4 is dead by cost, as expected.
+- **What kills most of them is the cost, not the idea:** before costs, ideas 1, 2, 3, 4, 6 and 11 have a t of 3 to 5. The night (4) earns 2.2 bps a dollar traded and pays 9. The three that pass mark 1 trade 0.8 to 3 % of the account a day.
+- **The 13th fails because it holds the dead ones too**, at equal risk; it was written so and is not made again without them.
+- Two factors: trend 175 bps a dollar traded x 3.0 % of the account traded a day = 0.05 % a day; winter 342 bps x 0.8 % = 0.03 %, at size 1.
+- **Links with the bot, 2018-09 to 2021: 0.10 (trend), -0.01 (winter).** Unlinked, as hoped.
+- **But too weak to help it.** `size/mix.py`'s rule, 2018-11 to 2021: the bot 2.97, with the trend 2.76, with winter 2.68. With the bot counted 2 parts, an unlinked bet leaves the Sharpe where it is only if its own is 0.24 times the bot's: 0.70 on these years, about 0.4 since 2022 (the bot near 1.75);
+  for the +0.2 of mark 4 it needs about 0.85. An idea truly worth 0.5 shows 0.85 or more over 4.7 years about 1 time in 4.
+- **Winter is mostly holding stocks half the year:** once holding is out, t 1.4. The trend is not (2.6).
+- **Checked:** `check.py`, separate code day by day from the raw prices: same Sharpes, largest daily gap 5e-7. No size sees the future (3 dates). Fed dates: 8 a year, 7 in 2020.
+- Seen after, not used: idea 2 filled at the same close it reads would have 0.46 for -0.83; one cannot know the close and trade on it, except with a price a few minutes before.
+
+**Next:** the one reading of 2022-01 to 2026-08 for ideas 5 and 8, marks unchanged, is asked of the study session. Already known of these years: the near cousin of idea 5 on the 8 listed markets gave -0.05 (finding 21), and stocks rose.
