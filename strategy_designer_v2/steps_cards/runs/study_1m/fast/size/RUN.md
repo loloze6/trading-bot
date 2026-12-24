@@ -1,7 +1,7 @@
 # Direction 8, size (started 2026-12-23, 23:58 Paris)
 Question: the size of a move is easier to forecast than its way: can it be turned into money? Everything below stops at 2021-12-31; nothing later was fetched or read.
 
-## State (2026-12-24, 00:58 Paris)
+## State (2026-12-24, 01:35 Paris): the final mix was run once and FAILS its mark; nothing of this direction is running
 **The finding of this direction, corrected 2026-12-24 00:46 Paris: the state (calm or agitated) says what follows a FALL, nothing after a rise.**
 
 **Variants tried: 117. FALLS IN AGITATION (`falls.py`) passes the bar on our 25 coins (t 4.40) and misses it on the 25 most traded at the time (t 3.08 with a quantity bought once, 3.6 asked).** Not found: the checker has not rebuilt it, and 2022 on has not been read (waits for the study session's yes).
@@ -251,5 +251,26 @@ A smaller reserve is only a smaller bet: gain and loss shrink alike. **What cost
 
 Every hour, before placing: orders = the smaller of R and what the bot's positions leave of the account. Then a reserve costs the bot nothing. Limits: positions read at midnights; the bot could buy in the same hour the purchases fill, so its own new orders must look at the same room.
 
+## THE FINAL MIX, 2022-01-02 to 2026-08-31, run once (`mix_final.json`, rule 0a49a39778d): NOT KEPT
+limits failed its reading; learning_trees_4h passed, weakly, and is the only new bet (Kraken Futures' mark price, from 2022-03-22, chosen by the study session before the run).
+| | Bot alone | Bot + learning | Mark accepted before |
+|---|---|---|---|
+| Sharpe | 1.77 | 1.86 | +0.2 asked, **+0.09: missed** |
+| A day | 0.0696 % | 0.0755 % | at least as much: met |
+| Worst fall; worst day | 11.5; -6.5 % | 13.3; -7.7 % | |
+| Sharpe 2022, 23, 24, 25, 26 (to Aug) | 1.57, 2.62, 3.02, 0.99, 0.09 | 1.38, 2.91, 3.60, 0.87, -0.11 | |
+
+Beside, deciding nothing (`mix_report.py`, same days, the bot at 0 on the 13 days its file has no row):
+| | Sharpe | Over the bot | A day | Worst fall | **A day at a 20 % fall** |
+|---|---|---|---|---|---|
+| Bot alone | 1.77 | | 0.069 % | 11.5 % | **0.120 %** |
+| learning at 9.5 bps | 1.86 | +0.09 | 0.076 | 13.3 | 0.113 |
+| 12 bps | 1.72 | -0.05 | 0.069 | 15.0 | 0.092 |
+| 15 bps | 1.54 | -0.23 | 0.062 | 17.3 | 0.071 |
+
+- Its extra gain a day is paid by a deeper fall: at the same 20 % fall the mix earns LESS than the bot. All its help is in 2023 and 2024; it hurts in 2022, 2025 and 2026.
+- The difference of Sharpe is uncertain: -0.13 to 0.33 (5 to 95 of 100 draws), 0.2 or more in 23 draws of 100. The days do not show it helps; nor that it cannot.
+- Link of learning with the bot 0.32 by day from 2022 (0.14 to 2021).
+
 ## Next
-The readings of the candidates (the study session), then `mix.py final`. FALLS keeps its reading unspent. No variant of this direction is left to try.
+Nothing is left to run. FALLS keeps its reading unspent. No variant of this direction is left to try.
