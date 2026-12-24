@@ -156,6 +156,16 @@ Fails. Not for the reason written before (the price leaving): on a tick, 4.4 bps
 **16. Running since 2026-12-24 01:22 Paris: how often is an order at the best price really filled on Kraken?** (`live/`; asked by the study session). `record.py` writes Kraken Futures' public stream for the 25 coins, `paper.py` follows a paper order of 25 USD on each coin at each full hour, behind the size shown. No order is sent, no key is used. Rules in `paper.py`'s header, written before any figure; result in `live/table.json`. First table due 08:00 Paris, a fuller one 16:00. After a container restart: `STUDY_CACHE=/root/study_cache setsid nohup limits/live/keep.sh &`; the hours missed stay missing, the orders already counted are in `live/orders.csv.gz`.
 
 ## Corrections
+- **Fills made by trades older than the order** (2026-12-24; fault found by direction 11, count asked by the study session; `first_minute.py`). Kraken Futures' trade candles open at the close of the candle before. So the first candle with a trade after an order can show as its low a trade made before it; on a thin coin that candle may come minutes later, not only in the first minute. The right rule: a low counts only if it is under its candle's open, in every minute. The final reading's `Kraken trades`, same orders:
+  | | Fills | After costs, bps a fill | Sharpe | One hour late | 20 bps beyond |
+  |---|---|---|---|---|---|
+  | as read | 6,882 | 20.7 | 0.83 | 0.44 | -0.25 |
+  | first minute only | 6,880 | 20.6 | 0.82 | 0.42 | -0.25 |
+  | **every minute (the right one)** | **6,808** | **17.5** | **0.65** | **0.36** | **-0.37** |
+  | no fill at all in the first minute | 6,861 | 19.7 | 0.78 | 0.39 | -0.29 |
+
+  Conditions 5 and 6 are still met, 1 to 4 do not use these candles: **the verdict, FAILS, does not move.** The reading's own file is left as it came out.
+  My fills checks used the same candles (`fills_check.py ... fresh`). How often Kraken filled, by how far Binance went beyond (2022): under 2 bps 21 % (I had said 29), 2 to 5: 34 (41), 5 to 10: 59 (64), 10 to 20: 85 (87), 20 to 30: 96 (96). In 2026: 45 (46), 64 (65), 81 (81), 94, 96. **The 20 bps bar stands.** The column "as Kraken filled", drawn from the first figures, is a little too kind; it passed nothing and is not run again.
 - **Worst fall and largest use of money were too low** in my first messages (5 % and 45 %): midnight values hide what happens inside a day, and I had divided by the 20 coins of 2021 on days that had fewer. Valued by the minute: 11 to 13 %, and 67 %. The size for a 20 % fall was 3 to 4, it is 1.6 to 1.8. Sharpe and t (daily returns) do not move.
 - `fills_check.py` had been broken by a change of mine and was not rerun; fixed. The 2022 figures move by 0.1 at most (a position still held when the candles end is now counted); with the old behaviour the file is identical.
 - A short receives no funding where no rate is on file (as `fast.py` now). No change for the candidate, which never sells short. The way in and the way out were both charged from the start.
