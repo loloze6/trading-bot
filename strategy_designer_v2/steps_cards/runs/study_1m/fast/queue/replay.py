@@ -4,7 +4,7 @@ RULES, written before any cost (2026-12-24). Sample: plan.py. Order: 25 USD at t
 FILLED, reading `queue`, the one that decides, at the first of:
  a. a trade against a resting order of our side at a price worse than P (we would have come first);
  b. a trade against a resting order of our side at P that came to P after us (we stood before it). An order ahead that is made larger at the same price is still counted ahead: the dear side;
- c. an order of the other side ready to trade at P or beyond (type Limit, or IoC with a part left unfilled) reaches our price: it would have met us. A POST-ONLY order that does so would have been REFUSED: no fill, counted apart. This is what the live record could not tell.
+ c. an order of the other side ready to trade at P or beyond (type Limit, IoC, any but post-only) comes with a part that the orders before ours did not take: it would have met us. A POST-ONLY order that does so would have been REFUSED: no fill, counted apart. This is what the live record could not tell.
 Beside, on the same orders, direction 5's own two readings by its own code: `touch` (its first rule: the other side's best price reaches ours) and `traded` (trades only, all the size shown first).
 Not filled after W = 5, 15, 30, 60 minutes: at market at the other side's best price then. ALL-IN COST in bps against the middle at T: 2 (fee, waiting) or 5 (at market) + the price got. At once: 5 + half the spread. SAVING = at once minus patient.
 AVERAGE over days: agitated days count for one fifth, the others for four fifths, as in a year. Error: the orders of one clock hour are one reading; calm and agitated errors joined with those weights.
@@ -47,7 +47,7 @@ def grab(j, ex):
     tmp.replace(f); return len(O)
 def fetch(n=None):
     D.mkdir(parents=True, exist_ok=True); J = json.loads((HERE / "plan.json").read_text())[:n]; w, tot = time.time(), 0
-    with ThreadPoolExecutor(16) as ex, ThreadPoolExecutor(2) as two:
+    with ThreadPoolExecutor(24) as ex, ThreadPoolExecutor(3) as two:
         for i, k in enumerate(two.map(lambda j: grab(j, ex), J), 1): tot += k; print(i, len(J), "coin-hours,", round(tot / 1e6, 2), "M events,", round((time.time() - w) / 60, 1), "min", flush=True)
 def book(X):
     """Best prices after each millisecond that changed them: rows (time, buyers' price, size, sellers' price, size); ghosts taken out, times counted. An order first seen already there is there from the start."""
@@ -70,7 +70,7 @@ def book(X):
         t = O[i][0]
         while i < len(O) and O[i][0] == t:
             _, _, k, u, s, ty, p, q, *_, why, _ = O[i]; i += 1
-            if k in ("OrderRejected", "OrderEditRejected") or p is None or ty == "IoC": continue
+            if k in ("OrderRejected", "OrderEditRejected") or p is None or ty not in ("Post", "Limit"): continue
             if k == "OrderCancelled" or why == "full_fill" or not q: out(u)
             else: out(u); put(u, s, p, q, t)
         while best[1] is not None and best[-1] is not None and best[1] >= best[-1]:      # the older of two that cross is dead
@@ -85,9 +85,13 @@ def arrivals(X):
     for t, p, q, s, u, v in X["trades"]: done[v] = done.get(v, 0) + q
     for t, _, k, u, s, ty, p, q, op, oq, _, why, err in X["orders"]:
         if p is None: continue
-        if ty == "IoC":
-            if (k == "OrderPlaced" and q and done.get(u, 0) < q * (1 - 1e-9)) or (k == "OrderRejected" and err and "ioc" in str(err).lower()): A.append((t, 1, -s, p, u))
-        elif k == "OrderPlaced" or (k == "OrderUpdated" and op is not None and p != op): A += [(t, 2 if ty == "Post" else 1, -s, p, u), (t, 3, s, p, u)]
+        rest = q and done.get(u, 0) < q * (1 - 1e-9)      # a part of it was not taken by the orders before ours
+        if ty not in ("Post", "Limit"):
+            if (k == "OrderPlaced" and rest) or (k == "OrderRejected" and err == "ioc_would_enter_book"): A.append((t, 1, -s, p, u))
+        elif k == "OrderPlaced" or (k == "OrderUpdated" and op is not None and p != op):
+            A.append((t, 3, s, p, u))
+            if ty == "Post": A.append((t, 2, -s, p, u))
+            elif rest: A.append((t, 1, -s, p, u))
     A.sort(key=lambda r: (r[0], r[1] != 3)); return A
 def fill(A, at, T, s, P, end):
     """our order of side s at P, placed at T -> time of the fill (nan), rule (a, b, c), post-only orders refused before it"""

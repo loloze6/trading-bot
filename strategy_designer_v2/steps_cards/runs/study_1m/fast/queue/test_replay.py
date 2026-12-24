@@ -19,6 +19,8 @@ def test_other_sides_trades_do_not_count(): assert np.isnan(go(X([], [(70, 98.5,
 def test_limit_meets_us_post_is_refused():
     t, w, n = go(X([ev(40, "OrderPlaced", "p", -1, "Post", 99., 1.), ev(50, "OrderPlaced", "l", -1, "Limit", 99., 1.)])); assert (t, w, n) == (50, "c", 1)
     t, w, n = go(X([ev(40, "OrderUpdated", "p", -1, "Post", 98.9, 1., 101.5, 1., 5, "edited_by user")])); assert np.isnan(t) and n == 1
+def test_limit_taken_whole_by_those_ahead_does_not_reach_us():
+    o = [ev(50, "OrderPlaced", "l", -1, "Limit", 99., 3.)]; assert np.isnan(go(X(o, [(50, 99., 3., 1, "b1", "l")]))[0]); assert go(X([ev(50, "OrderPlaced", "l", -1, "Limit", 99., 6.)], [(50, 99., 5., 1, "b1", "l")]))[:2] == (50, "c")
 def test_ioc_left_over():
     o = [ev(40, "OrderPlaced", "i", -1, "IoC", 98., 5.)]; assert np.isnan(go(X(o, [(40, 99., 5., 1, "b1", "i")]))[0]); assert go(X(o, [(40, 99., 4., 1, "b1", "i")]))[:2] == (40, "c")
 def test_sale_is_the_mirror():
