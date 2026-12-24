@@ -21,8 +21,10 @@ from __future__ import annotations
 
 import csv
 import datetime
+import gc
 import gzip
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -228,6 +230,7 @@ def p1_replay(run_dir, portfolio):
                          "engine_bars": len(theirs), "identical": ours == theirs,
                          "first_difference": None if first is None else {"ours": ours[first][:200] if first < len(ours) else None,
                                                                          "engine": theirs[first][:200] if first < len(theirs) else None}})
+            gc.collect()      # an engine's objects refer to each other: without it v28's nightly check reached 1 GB
     return rows
 
 
@@ -235,9 +238,16 @@ BALANCES = ("balances.", "postRebalance_balances.")
 DECISION = ("timestamp", "close", "forecast", "postRebalance_current_allocation", "postRebalance_total_value")
 
 
+def _moment(cell):
+    """A date alone is that day's midnight, written as such; any other cell as it is."""
+    return cell + " 00:00:00" if re.fullmatch(r"\d{4}-\d\d-\d\d", cell) else cell
+
+
 def _on_our_columns(ours, theirs):
     """A running record's lines and the engine's, both on the columns both have but the balances, in our order, by
-    name (see p1_replay); a decision column missing from either shows as `<absent>`, a difference."""
+    name (see p1_replay); a decision column missing from either shows as `<absent>`, a difference. A moment is compared
+    as a moment: a column of dates is written without the hour when all of it is at midnight, and the open last bar is
+    in one of the two only (found 2026-12-24: v28's hourly strategy that trades at 00:00, 4 of 864)."""
     o, t = list(csv.reader(ours)), list(csv.reader(theirs))
     if not o or not t:
         return ours, theirs
@@ -247,7 +257,7 @@ def _on_our_columns(ours, theirs):
     def view(rows):
         at = {c: i for i, c in enumerate(rows[0])}
         head = ",".join(c if c in at else "<absent>" for c in cols)
-        return [head] + [",".join(r[at[c]] if c in at and at[c] < len(r) else "<absent>" for c in cols)
+        return [head] + [",".join(_moment(r[at[c]]) if c in at and at[c] < len(r) else "<absent>" for c in cols)
                          for r in rows[1:]]
     return view(o), view(t)
 
