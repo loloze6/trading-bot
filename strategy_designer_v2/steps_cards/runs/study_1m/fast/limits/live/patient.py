@@ -87,6 +87,7 @@ if __name__ == "__main__":
     rows = [pd.concat(rows).drop_duplicates(["t", "coin", "side"])]; thrown = len(asked) - len(rows[0])
     O = pd.concat(rows, ignore_index=True); D = HERE / "patient"; D.mkdir(exist_ok=True); had = [pd.read_csv(f) for f in D.glob("*.csv.gz")]
     if had: H = pd.concat(had); O = pd.concat([H[~H.t.isin(O.t.unique())], O], ignore_index=True)
+    if not len(O): sys.exit(f"no order without a hole yet; thrown away: {thrown}")
     O = O.sort_values(["t", "coin", "side"])
     for y, q in O.groupby(pd.to_datetime(O.t, unit="s").dt.strftime("%Y%m%d")): q.round({k: 3 for k in q if k not in ("t", "coin", "side")}).to_csv(D / f"{y}.csv.gz", index=False)
     T = table(O, thrown); (HERE / "patient.json").write_text(json.dumps(T, indent=1) + "\n"); print({k: T[k] for k in ("from", "last decision", "thrown away for a hole")})
