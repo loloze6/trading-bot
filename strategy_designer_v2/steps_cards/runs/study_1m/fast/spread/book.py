@@ -3,7 +3,10 @@
 HOW. An event carries the order before and after it (price, quantity, time of its last change). An order was in the book at the instant T if
   (after T)  the first event seen on it after T shows it already there, last changed at or before T: its price and quantity were then the ones before that event;
   (before T) or its last event before T placed or changed it, and nothing after T contradicts it.
-Pages of 1,000 events are read forward and backward from T. An order nobody touched in that window is NOT seen: the true book holds at least what is rebuilt, so the cost found is, if wrong, too HIGH.
+Pages of 1,000 events are read forward and backward from T. An order nobody touched in that window is NOT seen: the true book holds at least what is rebuilt, so the cost found is, for that reason, too HIGH if wrong.
+GHOSTS (found 2026-12-24, 18 of the first 326 instants of 2022, 1 of 807 in 2023 and 2024): the history sometimes lacks the event that ends an order, which then seems alive and crosses the other side. A resting order
+  cannot be placed across a live one, so of two that cross the OLDER is dead: it is taken out (uncross). A ghost that crosses nothing is not seen and makes the cost too LOW: so beside it, `strict`: only the orders
+  a LATER event proves alive (forward alone). The truth is between the two.
 Makers change their best prices every few seconds, which is why a short window is enough near the price: `check` measures it.
 COST of an order of z USD: walk the book, average price paid beyond the middle of best buy and best sell, both sides averaged, in bps, fee apart (the definition of sample_depth.py). None: the book seen is too small."""
 import json, sys, time, calendar, urllib.request, random
@@ -46,8 +49,10 @@ def rebuild(fwd, bwd, T):
     side = {"Buy": [], "Sell": []}
     for o in live.values():
         q = float(o["quantity"])
-        if q > 0 and o.get("limitPrice"): side[o["direction"]].append((float(o["limitPrice"]), q))
-    return sorted(side["Buy"], reverse=True), sorted(side["Sell"])
+        if q > 0 and o.get("limitPrice"): side[o["direction"]].append((float(o["limitPrice"]), q, o["lastUpdateTimestamp"]))
+    b, a = sorted(side["Buy"], key=lambda x: -x[0]), sorted(side["Sell"], key=lambda x: x[0])
+    while b and a and b[0][0] >= a[0][0]: (b if b[0][2] <= a[0][2] else a).pop(0)      # uncross: the older is a ghost
+    return [x[:2] for x in b], [x[:2] for x in a]
 def walk(L, usd, mid):
     left, qty = usd, 0.0
     for p, q in L:
@@ -58,13 +63,13 @@ def costs(b, a, sizes=SIZES):
     mid = (b[0][0] + a[0][0]) / 2; r = {"mid": mid, "half": (a[0][0] - b[0][0]) / 2 / mid * 1e4}
     for z in sizes: x, y = walk(b, z, mid), walk(a, z, mid); r[z] = None if x is None or y is None else (x + y) / 2
     return r
-def at(c, T, pages=1, back=1, span=60000): return costs(*rebuild(events(c, T, 1, pages, span), events(c, T, -1, back, span) if back else [], T))
+def at(c, T): f, w = events(c, T, 1), events(c, T, -1); return costs(*rebuild(f, w, T)), costs(*rebuild(f, [], T))      # the book, and the strict one
 if __name__ == "__main__":
     if sys.argv[1] == "test":
         o = lambda u, d, p, q, t, l: {"uid": u, "direction": d, "limitPrice": str(p), "quantity": str(q), "timestamp": t, "lastUpdateTimestamp": l, "orderType": "Post"}; E = lambda t, k, **v: {"timestamp": t, "event": {k: v}}
         f = [E(1010, "OrderCancelled", order=o("a", "Buy", 99, 1, 500, 900)), E(1020, "OrderPlaced", order=o("b", "Buy", 99.9, 1, 1020, 1020)), E(1030, "OrderUpdated", oldOrder=o("b", "Buy", 99.9, 1, 1020, 1020), newOrder=o("b", "Buy", 99.8, 1, 1020, 1030), reason="edited_by user"), E(1040, "OrderUpdated", oldOrder=o("c", "Sell", 101, 2, 800, 950), newOrder=o("c", "Sell", 100.1, 2, 800, 1040), reason="edited_by user")]
         w = [E(990, "OrderCancelled", order=o("d", "Sell", 100.2, 5, 100, 100), reason="x"), E(980, "OrderPlaced", order=o("e", "Buy", 98, 3, 980, 980), reason="new_user_order"), E(970, "OrderUpdated", oldOrder=o("g", "Buy", 99.5, 1, 1, 1), newOrder=o("g", "Buy", 99.5, 0, 1, 970), reason="full_fill"), E(960, "OrderPlaced", order=o("d", "Sell", 100.2, 5, 960, 960), reason="new_user_order")]
-        b, a = rebuild(f, w, 1000); assert b == [(99.0, 1.0), (98.0, 3.0)] and a == [(101.0, 2.0)], (b, a); print("placed after, cancelled before, filled before: left out; changed after: its price before. ok")
+        b, a = rebuild(f, w, 1000); assert b == [(99.0, 1.0), (98.0, 3.0)] and a == [(101.0, 2.0)], (b, a); g = [E(1010, "OrderCancelled", order=o("n", "Sell", 97, 1, 990, 990))]; assert rebuild(g, w, 1000) == ([], [(97.0, 1.0)]), rebuild(g, w, 1000); print("placed after, cancelled before, filled before: left out; changed after: its price before; an old order crossed by a newer one: out. ok")
     if sys.argv[1] == "check":
         L = [json.loads(l) for l in (HERE.parents[1] / "depth.jsonl").open()]; L = [q for q in L if q.get("bps")]; t = sorted({q["t"][:16] for q in L}); print(len(L), "live books,", len(t), "rounds", flush=True); ms = lambda s: calendar.timegm(time.strptime(s, "%Y-%m-%dT%H:%M:%S")) * 1000
         # the live line is stamped, to the second, when the answer had come: the book is of up to a second before; taken 300 ms before the stamp's middle
