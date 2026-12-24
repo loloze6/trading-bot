@@ -295,6 +295,9 @@ Dig `rise`: 20 signals made of price, volume, positions and options' fear saw no
 - **(5) How large** (same session): on the 3 to 6 coins that move most for their cost instead of 24; the worst case at each size.
 - When a rule is frozen: written for a paper watch from that day (no order, nothing on the host).
 
+### Dig 8: `crowd`, why does the market do worse when most accounts are long?
+The best attested sign of the register (A14): the more of the accounts are long, the less the average coin gains next, one sign each year from 2021 to 2026, at 4 and at 24 hours; small. Beside it: A3 (the crowd sells what rises), A4 (coins against coins, only in months of rise). Observe, each year apart, 2022 first: WHO the crowd is (all accounts, large accounts, the size of their positions: three different files), WHEN it goes long (after which move, at which hours, in shared falls?), and what is left of the sign once the price's last moves are taken out: is it a fact about people, or the trend turned round? How long does it last (1 hour to 10 days), is it stronger at its extremes, when open contracts are high, when funding is dear (they pay to stay), in agitation or in calm, in the falls of A23 (do falls go on when the crowd buys them)? Coins against coins as well as the market. Then the two factors. Judges: coins not among our 25, and 2020-09 to 2021 for bitcoin. Each event one vote.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
