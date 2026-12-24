@@ -9,7 +9,7 @@ RULES, written before any figure of this file or of paper.py (2026-12-24, 02:50 
 - Beside: at market at once: half the spread + 5. GAIN = that minus the patient cost.
 - Apart: orders the way the price just moved (`with`: a purchase after a rise) and the other way (`against`), over the last hour, and over the last 5 minutes. Finding 5's reason (the price goes on) would show in `with`.
 - An order with a hole in the recording of its coin during its 60 minutes is thrown away and counted.
-  Two recorders run: the first one without a hole for that order is used.
+  Two recorders run; one covers the other's cuts (stitch.py; written at 03:10 Paris, still before any figure): a hole is a time that neither has.
 - Error: all orders of one clock hour are ONE reading (coins move together, waits overlap); a gain is told from 0 only beyond 2 errors AND with 24 hours or more. The night of 24 December is quiet: not a normal market.
 - Expected: `stay` 60 minutes: 80 to 90 of 100 filled, gain 0 to 3 bps; larger where the spread is wide; `with` worse than `against`; `follow` fills more and gains less on each fill.
 - The study session expects the opposite (02:36 Paris, still before any figure): patient is NOT cheaper. Finding 5: resting 2, 5, 15 minutes then paying cost 11.2, 12.6, 14.4 bps against 8.4 at once, the unfilled orders having run away. That was the bot's own trades, which follow the move, on
@@ -20,7 +20,7 @@ import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from numba import njit
-sys.path.insert(0, str(Path(__file__).resolve().parent)); import paper, sim
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import paper, sim, stitch
 HERE, WAITS, MIN, USD = Path(__file__).resolve().parent, (5, 15, 30, 60), 60000, 25.
 @njit(cache=True)
 def walk(t, k, a, b, c, d, i0, T0, s, follow, own_usd, end):
@@ -71,22 +71,13 @@ def table(O, thrown):
     b = lambda q: {W: round(float((5 + q.half - cost(q, "stay", W)[1]).mean()), 1) for W in WAITS}
     return {"from": str(pd.to_datetime(O.t.min(), unit="s")), "last decision": str(pd.to_datetime(O.t.max(), unit="s")), "thrown away for a hole": thrown, "all": lines(O), "with the last hour": lines(O[O.m60 > 0]), "against the last hour": lines(O[O.m60 < 0]), "with the last 5 minutes": lines(O[O.m5 > 0]), "against the last 5 minutes": lines(O[O.m5 < 0]),
             "by coin": {c: {"orders": len(q), "half spread": round(float(q.half.mean()), 2), "in front, USD": int(q.front.median()), "at once": round(float(5 + q.half.mean()), 1)} | {f"stay {W}: filled": round(100 * float((q["stay min"] <= W).mean())) for W in WAITS} | {f"stay {W}: cost": round(float(cost(q, "stay", W)[1].mean()), 1) for W in WAITS} for c, q in O.groupby("coin")}}
-def stream(name):
-    import io
-    d = [pd.read_csv(io.StringIO(paper.salvage(f)), names=["t", "coin", "k", "a", "b", "c", "d"], low_memory=False) for f in sorted((sim.CACHE.parent / name).glob("*.csv.gz"))]; return pd.concat(d, ignore_index=True)
 if __name__ == "__main__":
-    rows, asked = [], set()
-    for src in ("stream", "stream2"):
-        if not list((sim.CACHE.parent / src).glob("*.csv.gz")): continue
-        X = stream(src); grid = np.arange(-(-X.t.min() // (5 * MIN)) * 5 * MIN, X.t.max() - 60 * MIN, 5 * MIN)
-        for c, g in X.groupby("coin"):
-            r = pd.DataFrame(coin(c, g, grid)); G = np.sort(g.t[g.k == "G"].to_numpy()) / 1000
-            if not len(r): continue
-            asked |= set(zip(r.t, r.coin, r.side))
-            if len(G):
-                r = r[np.append(G, np.inf)[np.searchsorted(G, r.t)] > r.t + 3600]; last = np.append(-np.inf, G)[np.searchsorted(G, r.t)]; q = np.sort(g.t[g.k == "Q"].to_numpy()) / 1000; r = r[q[np.maximum(np.searchsorted(q, r.t, side="right") - 1, 0)] > last]     # and best prices written since the last hole
-            rows.append(r)
-    rows = [pd.concat(rows).drop_duplicates(["t", "coin", "side"])]; thrown = len(asked) - len(rows[0])
+    rows, asked = [], 0
+    for c, g in stitch.coins(paper.salvage).items():
+        grid = np.arange(-(-g.t.min() // (5 * MIN)) * 5 * MIN, g.t.max() - 60 * MIN, 5 * MIN); r = pd.DataFrame(coin(c, g, grid)); G = np.sort(g.t[g.k == "G"].to_numpy()) / 1000; asked += len(r)
+        if len(r) and len(G): i = np.searchsorted(G, r.t); r = r[(np.append(G, np.inf)[i] > r.t + 3600) & (i % 2 == 0)]      # holes are pairs of rows: from, to
+        rows.append(r)
+    thrown = asked - sum(map(len, rows))
     O = pd.concat(rows, ignore_index=True); D = HERE / "patient"; D.mkdir(exist_ok=True); had = [pd.read_csv(f) for f in D.glob("*.csv.gz")]
     if had: H = pd.concat(had); O = pd.concat([H[~H.t.isin(O.t.unique())], O], ignore_index=True)
     if not len(O): sys.exit(f"no order without a hole yet; thrown away: {thrown}")
