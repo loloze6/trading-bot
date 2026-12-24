@@ -1,5 +1,5 @@
 # Delay: how fast each gain goes (direction 13; started 2026-12-24, 01:38 Paris)
-**State (2026-12-24, 02:15 Paris): the three parts are measured.** The bot loses almost nothing by its delay. Of the 68 shared ideas that show a gain to 2021, 51 can be held by an hourly bot. Waiting never pays enough to use.
+**State (2026-12-24, 02:00 Paris): the three parts are measured.** The bot loses almost nothing by its delay. Of the 68 shared ideas that show a gain to 2021, 51 can be held by an hourly bot. Waiting never pays enough to use.
 Rules in each script's header, committed before its result. A measure: 0 variant. Days to 2024-12-31 for the bot (known already); to 2021 for the ideas. Prices: `fetch.py`, one-minute.
 
 ## The bot itself (`bot.py`, `bot.json`): its delay costs it almost nothing
