@@ -404,4 +404,4 @@ Net at the mark, our coins: **0.84 % (0.47) a fall, 0.053 % a day** of an accoun
 | Falls of half of the coins, over 48 h from any design moment, 2018 to 2026 | 2.95, 23 | 1.41, 41 | 1.55 (1.5) |
 | Kraken 2016 to 2017, its own middle | 4.12, 8 | 7.02, 8 | -2.90 (-0.8) |
 
-**To say beside it:** since 2022 the shaken falls gain and the others do not, whatever the coins; but the size was found on these very moments, with the one measure that shows it best, and on 85 new ones the gap is not told from 0.
+**To say beside it:** since 2022 the shaken falls gain and the others do not, whatever the coins; but the size was found on these very moments, with the one measure that shows it best, and on some 90 new ones (13, 64 and 16; the first two may share some) the gap is not told from 0.
