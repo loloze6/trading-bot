@@ -185,9 +185,21 @@ same-coin comparison was added after 5 hours. 24 full hours, 23 half hours, 25 c
 - Past days, from Kraken's order history (`holes.py`, rules before): 12 holes on 40 days at 22 UTC, 0 on 40 at 21 UTC, 1 on 40 at other hours. All 12 are the 12 days drawn from 10 June 2026 on.
 - That date was seen after, so asked again on 30 days not drawn (`holes_again.py`, rule before: daily if over 9 in 10): **19 of 20 days since 10 June. Daily.** 2 of 10 before: it began in the first days of June
   2026. Earlier the same minute was dearer too, 1.1 to 1.8 times, without a hole.
-- Cause not known. Not looked at: September to 23 December 2026, the other 18 coins in the past, what the live bot paid at that hour.
+- **On the live bot's 24 coins** (`hole_width.py`, rules before; the 32 days since 10 June already drawn), average cost a side, bps:
+
+| | 60 s before | 20 s | 60 s | 2 min | 3 min | 4 min | 5 min |
+|---|---|---|---|---|---|---|---|
+| average of coins and days | 10.3 | 26.3 | 22.2 | 12.2 | 11.7 | 11.1 | 10.9 |
+| middle | 8.8 | 21.0 | 16.3 | 9.5 | 9.5 | 9.3 | 9.2 |
+| coin-days over 2 x their own usual, of 100 | 0 | 59 | 35 | 3.4 | 2.3 | 1.2 | 1.0 |
+
+- **The wait that is enough by the written rule: 4 minutes** (average within 1 bp, at most 1 day of 32 with the middle coin over 1.5 times). 2 minutes already spare 14 of the 16 bps. Expected 3: wrong. What stays
+  dear after 2 minutes is GRT, ATOM, ALGO, INJ, LDO. At 20 s BTC 5.7, ETH 6.7, SOL 12.3, BCH 51.8, GRT 67.9. The price's own move during the wait is not measured.
+- Cause: not found. Kraken's status page (May, June 2026) and its developers' change notes show nothing at 22:00 UTC. Binance's books do not empty at that minute (`hole_binance.py`: 0.98 of the usual money, 5 days, 6
+  coins): it is Kraken's own, or that of a maker who works there. Hyperliquid not looked at.
+- Not looked at: 1 September to 23 December 2026 (days kept, only the operator can open them); what the live bot paid at that hour. Coming evenings recorded live to 2 January (`evening.py`).
 - A rebuilt book misses orders nobody touched, so the past figures may be somewhat high; on 24 December the method and the live books agree on AAVE, CRV, DOGE and DOT; the rebuild is higher on FIL (149 against 109) and ATOM (3,280 against 253), and has no figure for GRT.
-- **What follows for a strategy: no market order between 22:00 and 22:03 UTC; send it 3 minutes later, or with a limit.** The live bot's orders leave 16 to 28 s after the hour, in the middle of the hole.
+- **What follows for a strategy: no market order between 22:00 and 22:04 UTC; send it 4 minutes later, or with a limit.** The live bot's orders leave 16 to 28 s after the hour, in the middle of the hole.
 
 ### After a large trade, when is the money back?
 - 23,638 trades of 1,000 USD or more that ate the best price, 23 coins, 17.6 hours. Extra distance for a 5,000 USD order on that side: 2.8 bps at once, 1.6 after 1 s, 0.5 after 5 s, 0.25 after 10 s, 0 after 20 s.
