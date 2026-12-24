@@ -342,6 +342,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 56. **A small bet of fixed size on shared falls adds little to the bot** (`fast/falls/RUN.md`): +0.07 of Sharpe since 2022 (error 0.06), 0.0066 % a day, nothing at equal worst fall; at the live size 18 dollars of 100 are new money. Four years of new falls to prove it: not written down as a rule.
 
+57. **Bot and learning together, even with trades at 5 bps: not kept** (`fast/price/mixed.py`, rule of `size/mix.py`, filled a minute late): +0.12 of Sharpe at 5 bps, +0.02 at 6.5, -0.29 at Kraken's cost; +0.2 asked. Finding 55's learning figures are at the price of the signal; a minute late they are smaller.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
