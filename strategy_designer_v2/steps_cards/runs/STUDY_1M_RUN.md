@@ -241,6 +241,15 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 35. **No way of choosing ideas beats another, nor beats keeping them all, by more than its error** (direction 17, `fast/choose/RUN.md`; 748 ideas, unseen years 2020 to 2025; only the comparison counts, the ideas were written knowing these years). Sharpe of the book of kept ideas at equal risk: today's bar (t of 2) 1.44; the same with the market's part taken out 1.62, a lead that is 2022 alone; earning in falling months too 0.98; no choice 1.34; one per family 1.40 to 1.47. One idea alone gives 0.5 to 0.8 whatever the rule: **the book of many makes the result, not the choice.** Telling the two best apart would take about 24 years. Proposed to the operator, nothing changed: keep the bar; SHOW beside each idea its t without the market's part and its gain in falling months, to know what kind of bet it is. In the weak years as unseen years: taking the market out gave +37 points in 2022 (today's bar -0.5) and +5 in 2025 (today's bar +8): one says yes, one says no.
 
+36. **The learning model's reading, recounted by checker B with its own code: the figures hold, the gain does not** (`fast/checker_b/FINAL.md`). Sharpe from 2022 after 9.5 bps:
+| Filled at | Sharpe (t) | From 2025 |
+|---|---|---|
+| Kraken's mark at the signal (published 1.13) | 1.13 (2.4) | 0.12 |
+| the mark 1 minute later | **0.71 (1.5)** | -0.17 |
+| Kraken's first minute with trades | **0.70 (1.5)** | -0.05 |
+
+    The mark is the right value but not a price one could have had at the signal: it moves 2.2 bps against us in the first minute. Two thirds is one common bet on the market; shorts pay nothing (0.20); 2023 and 2024 carry all of it. **Not to be counted as money.** The letter of rule 16 is still met (0.5, above 0 one hour late), so the rule was too kind on the fill: from now on a final reading is filled one minute after the signal (rule 16). For the bot itself one minute costs 0.4 bps of 42 (finding 32).
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
