@@ -78,3 +78,27 @@ It does not help in the months when coins fall: it loses there too.
 value after the move (oil fund, 2020-03-09, -25 %). The exact formula is now used on all days; what is left is the rounding of the files (largest 5.4e-05, on accounts almost emptied), so the limit is 1e-4 a day and 0.01 % of the costs in all.
 The results do not use the engine's return, only its positions. `check_judge.py`, separate code from the engine's own returns: -0.70 and 0.21 before costs for the 11, -0.40 and 0.42 for the 26: the same.
 **Not covered:** the 17 strategies left out, the bot's other bars than daily, settings made for these markets, the perpetuals themselves.
+
+## Variant 2: a rule added before any of its figures is read (2026-12-24, 11:15 Paris)
+The judge's test stopped it: on 2015-01-15 (Swiss franc set free, fund +17 %, times the largest factor, 20) 7 strategies short of FXF lost more than their whole account; the engine goes on with a negative account and its days mean nothing from there.
+**Rule, every market, both variants: an account that loses everything counts that day's loss in full, then holds nothing to the end.** No account of variant 1 is in this case.
+
+## Second table, variant 2 (prices stretched to the coins' daily swing) (2026-12-24, 11:25 Paris): worse
+| | as is, the 11 | coins' swing, the 11 | as is, all 26 | coins' swing, all 26 |
+|---|---|---|---|---|
+| **Sharpe** (error about 0.2) | -0.70 | **-1.39** | -0.40 | -0.93 |
+| stretches above 0, of 4 | 0 | 0 | 1 | 0 |
+| before costs | 0.21 | 0.20 | 0.42 | 0.41 |
+| gain a dollar traded before costs, bps (cost: 9) | 2.1 | 1.1 | 4.6 | 2.7 |
+| strategies above 0, of 58 | 12 | 9 | 13 | 7 |
+| beside the bot 2022-24, a quarter of the risk | -0.62 | -0.85 | -0.73 | -0.86 |
+| months when the average coin falls, 2018-24, % (error) | -1.20 (0.53) | -2.31 (0.56) | -1.12 (0.49) | -1.94 (0.51) |
+
+- Showing the strategies bars as wide as a coin's does not wake them up: the same small gain before costs, on more money traded, so more cost.
+- So the smaller moves of these markets are not what stops the strategies from finding something there; they find little, at either size.
+- The 7 accounts lost on the Swiss franc in 2015 are counted in full.
+- Two variants were announced, two were run. `tables/judge.json` holds both.
+
+## Reading
+The daily strategies chosen on coins do not carry over to these markets: 0.2 to 0.4 before costs, under 0 after. This says nothing against them on coins, and nothing about strategies made for gold, oil or indices. **2025 and 2026 stay unread: there is no candidate.**
+The 116 files of days (98 MB) are not in git; `run.py fetch`, `data`, `run` make them again in about 4 hours, the calendar of the prices being fixed to the end of 2024. `check_judge.py` covers variant 1 only; variant 2 rests on the judge's own tests.
