@@ -59,8 +59,8 @@ Why this can't leak: strategies and weights were chosen on coins; a bar holds th
 | beside the bot 2022-24, a quarter of the risk (bot alone 2.12) | -0.62 | -0.69 | -0.73 |
 
 - **By market, the 11:** above 0 only copper 0.27, Nasdaq 0.26, S&P 0.18; below: gas -0.29, gold -0.38, franc -0.43, WTI -0.50, silver -0.57, Brent -0.59, pound -1.02, euro -1.11.
-- **Why:** the strategies trade as often as on coins, for moves that are much smaller. Even at no cost at all the 11 stay under the mark (0.21 against 0.4).
-- **Against what was expected** (0 to 0.4): worse. The indices are above 0, as expected, but no better than holding them would suggest; the rest loses.
+- **Why:** a dollar traded earns 2.1 bps before costs and costs 9. Whether the smaller moves of these markets explain it is what variant 2 asks. Even at no cost at all the 11 stay under the mark (0.21 against 0.4).
+- **Against what was expected** (0 to 0.4): worse. The two US indices are above 0, as expected; holding them was not compared one by one. Of the nine others only copper is above 0.
 
 **Months by what the average coin did, 2018 to 2024** (gain a month in %, at a 10 % yearly swing; error; months above 0):
 
