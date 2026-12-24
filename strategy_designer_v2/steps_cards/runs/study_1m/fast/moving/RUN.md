@@ -60,3 +60,17 @@ Same session and branch as directions 6 and 14. The engine runs from a private c
 - **Checks:** fixed looks like the replay on Kraken's prices (correlation 0.90; the replay, all 70 strategies, 2.31). The two main lines made again by other code (`check_judge.py`) agree to the second decimal, year by year. The treatment of coins that stop is the
   same as in direction 1's corrected judge (code read side by side). The judge stopped on an error at its first start, before any figure: FTT, on no list, added an empty column to the table of members; corrected, and the coin-windows asked for were right (none extra, none missing).
 - `days/`: the coin-days of each strategy, for the checker; `days/names.json` says which file is which strategy.
+
+## Ours against the others, inside list (a): rules written before any of these figures (2026-12-24, 05:00 Paris)
+Asked by the study session after the partial table (known by then: inside (a), ours 1.51, the others 0.85, daily and 4-hour strategies). To 2021 direction 1 found the two equal. Script: `others.py`, all 70 strategies, 2022 to 2024.
+- **Each line is a book of its own:** equal shares over its coins of the day, entering and leaving paid, costs and funding as in the main table. Beside it: **gain per dollar traded before costs**, all money added up (direction 1's formula), which does not depend on how many
+  coins the book spreads over; it is the figure read below.
+- **Errors:** 30-day blocks drawn again, both sides on the same blocks, 2,000 draws; 5 to 95 of 100.
+- **1. Ours against the others:** by year; by bar (1 day, 4 hours, 1 hour).
+- **2. Known at the time,** on the first day of each quarter. **Age:** days since the coin's first day on Binance, spot or perpetual, under its ticker, in the archive: under 2 years (730 days) or not. **Traded money:** the 12 most traded of the quarter before, or places 13 to 25.
+  (The first 12 also pay the lower cost: read before costs.)
+- **Youth, or not being picked?** The same two splits are made of OUR coins inside (a). Read on the old coins alone, gain per dollar, others against ours: at least three quarters: **youth**; less than half: **not being picked**; between: both. "Uncertain" is added if 0 is within the 5 to 95 of
+  the difference. The same reading on places 1 to 12 alone, for size. A cell of fewer than 20 coin-quarters is shown, not read.
+- **3. Our 25 themselves** (the fixed list): first day on Binance before 2020-01-01, or later.
+- **What it cannot tell apart:** a coin picked because it was alive in 2026, and a strategy confirmed on that coin. Both are "being picked".
+- **Expected:** the others below ours at every age and size, by less among the large; errors wide enough that most splits say "uncertain".
