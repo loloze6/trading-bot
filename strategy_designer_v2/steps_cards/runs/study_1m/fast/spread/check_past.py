@@ -8,7 +8,7 @@ TEST 2, TRADES (another feed, `executions`): the makers of the trades of the nex
   how often one is BETTER than the narrow book's best price on its side (then the spread was overstated, by how much).
 RULE, fixed: a year's cost stands if the wide strict book's average for 250 USD is within 1 bp of the narrow one's; otherwise the year's figure is corrected by the difference and said so.
 Why this can't leak: costs only, no gain, no signal; what comes after the instant serves to know what was in the book at it."""
-import json, random; from concurrent.futures import ThreadPoolExecutor
+import json, os, random; from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, book
 RAW = "/root/spread/check_past.jsonl"
 def one(k):
@@ -28,8 +28,10 @@ def trades(c, T):
     raise RuntimeError((c, T))
 if __name__ == "__main__":
     R = [json.loads(l) for l in open("/root/spread/sample.jsonl")]; R = [q["k"] for q in R if q.get("20")]; r = random.Random(181); J = [k for y in range(2022, 2027) for k in r.sample([k for k in R if k[1][:4] == str(y)], 300)]
-    with ThreadPoolExecutor(24) as ex: X = list(ex.map(one, J))
-    with open(RAW, "w") as f: f.writelines(json.dumps(x) + "\n" for x in X)
+    J = [J[300 * y + i] for i in range(300) for y in range(5)]; had = {tuple(json.loads(l)["k"]) for l in open(RAW)} if os.path.exists(RAW) else set()     # the years in turn, written as it goes, resumes
+    with ThreadPoolExecutor(32) as ex, open(RAW, "a") as f:
+        for x in ex.map(one, [k for k in J if tuple(k) not in had]): f.write(json.dumps(x) + "\n"); f.flush()
+    X = [json.loads(l) for l in open(RAW)]
     out = {}
     for y in range(2022, 2027):
         x = [q for q in X if q["k"][1][:4] == str(y)]; o = {}
