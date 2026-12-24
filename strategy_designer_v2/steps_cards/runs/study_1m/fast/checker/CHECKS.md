@@ -538,4 +538,4 @@ Before costs, bps a dollar: learning in agitation 15.3 (2.6), all states 8.1 (1.
 | 6 h (353) | 8.2 (6.9) | 5.6 | 11.2 (13.7) | 39 | 23 |
 | 12 h (177) | 15.1 (15.0) | 12.8 | 25.7 (27.5) | 81 | 23 |
 
-**To say beside it:** "EMPTY" follows the rule written, but only the 2-hour falls are shown to hold less than a trade costs. At 4, 6 and 12 hours the sample is too small to tell nothing from something: write "not shown". And learning at 5 bps, a price Kraken does not give, is half 2024: without that year it is not told from 0.
+**To say beside it:** "EMPTY" follows the rule written, but only the 2-hour falls are shown to hold less than a trade costs. At 4, 6 and 12 hours the sample is too small to tell nothing from something: write "not shown". And learning at 5 bps, a price Kraken does not give, is more than half 2024 (59 of 100): without that year it is not told from 0.
