@@ -127,3 +127,23 @@ Eight of 12 have a t over 2.5 before costs. "Left" = Sharpe before costs to the 
 
 **The lesson:** patterns of these markets are often true, and worth 2 to 40 bps a dollar when they trade often; at 9 bps a side they are for whoever pays 1. Those that trade rarely survive the cost and are worth 0.2 to 0.5, which a bot at 1.77 cannot use.
 **Not looked at:** the real cost of the bot's exchange on its index and metal perpetuals (9 bps is assumed; ideas 1, 3 and 11 hang on it); ideas inside the day; carry of raw materials; a smaller share than 1 part for 2.
+
+# Variant 14, the book of what is true (reopened at the design session's request, 2026-12-24, 18:45 Paris; frozen and committed before any figure of it)
+Question: one idea at a time is too weak; is a BOOK of all the true ones enough? The number asked of an unlinked book: Sharpe 0.86 alone, to add 0.2 to the bot.
+- **Lines, no choice among them:** the 8 of 12 with t over 2.5 before costs to 2021. Six trade: 1 short fall, 3 turn of the month, 5 trend, 6 less when it swings, 8 winter, 11 before the Fed. Two only say WHEN an order already decided is sent:
+  - **Night against day (4), on its own markets, SPY and QQQ:** the calendar lines (3, 8, 11) know their dates before; they buy at the close as before, and sell at the NEXT OPEN instead of the close: one night more. Orders that read the day's close cannot be sent before the next open; nothing changes for them.
+  - **Weak or strong close (2), on its 10 stock funds, for orders due at an open:** if the day before closed strong (0.8 or more) a purchase waits one day; if it closed weak (0.2 or less) a sale waits one day. One day at most, then it is sent whatever the close.
+- **Equal risk:** each line over its own usual swing (`size/mix.py`'s `swing`, of its gains alone after 9 bps, known the day before), over the number of lines that have one (3 at least); the scale is refreshed at month ends only, so as not to trade every day for nothing.
+- **Orders netted:** at each moment (a close, an open) all lines' wants in a market make one order; the cost is on that order.
+- **Costs:** (a) 9 bps everywhere. (b) for S&P 500, Nasdaq 100, gold, silver, copper, WTI, Brent, gas: 5 bps of fee + what the public book costs beyond the middle at 250 and at 2,500 USD (median of the samples, `costs.py`) + funding less the bill rate, paid by longs, received by shorts (median of
+  the hourly rates to 2026-08-31, contracts with 30 days of history or more; the others get the middle of those); 9 bps on the funds not listed. Nasdaq: the cheaper of its two contracts. `PF_SPXUSD` is a coin of that name (0.27 USD), not the index: not used.
+  **Funding can only cost** (added after the rates were seen and before any figure of the book): these contracts are 1 to 8 months old and their rates wild (a year, middle day: S&P 500 -6 %, silver +31 %, copper +100 %). Laid on 28 years, a rate that pays the holder would make a gain that is not the ideas'.
+  The side that would receive gets nothing; the side that pays, pays. The version with both is shown beside, and the one without funding.
+- **The mark: 0.86 to 2021 under (b) at 2,500 USD** (the harder of the two). Reached: one reading of 2022-01 to 2026-08, the trend's part apart. Not reached: closed for good, and the number of such ideas needed: N = 0.86^2 (1 - link) / (Sharpe^2 - 0.86^2 link), from their mean Sharpe and mean link.
+- **Beside it, the honest twin:** the same book built each 1 January from the ideas, of all 12, whose t before costs was over 2.5 to the year before (at least a year of days); 2 and 4 then act as above, only in the years they are in. The frozen book was picked after seeing these years: its figure is flattered; the twin's is not.
+- **Shown:** without the two timing rules; without netting; only on listed markets; by stretch; links between lines and with the bot; beside the bot by mix.py's rule; what is left once holding stocks is out.
+- **Expected:** mean Sharpe of the six 0.42 after costs, mean link about 0.2: (a) 0.6 to 0.8, (b) 0.05 more at best, the twin 0.3 to 0.5; the timing rules worth under 0.05. The mark not met.
+- **Provisional:** the books are sampled on Christmas Eve, stock markets closing at 18:00 UTC; medians are to be made again on ordinary days. Funding history: 8 months at most.
+- Count: variant 14 (the twin and the other lines shown decide nothing).
+
+Why this can't leak: sizes and scales as in `second_book.py`; the wait reads the close before the open it delays; the twin picks on years before; today's order books are a cost laid on all years, not a signal; no price after 2021-12-31 is read.
