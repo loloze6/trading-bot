@@ -1,5 +1,5 @@
 """A38, second count, written AFTER fact_high.py's figures and after reading failed_rise/look.py: there a high is new when none came in the 3 days before (fact_high.py: 20), it holds when no close is UNDER the level, perpetuals serve from 2021, and stocks, funds and metals are no coins
-(my first lists of 2026 held some: a fault of mine). Same tests, own code, on that definition; and my first definition on the cleaned lists.   CACHE=DIR VENV_PYTHON fact_high2.py   -> fact_high2.json   (CACHE/not_coins.json: the names in look.py that are no coins)
+(my first lists of 2026 held some: a fault of mine). Same tests, own code, on that definition; and my first definition on the cleaned lists.   CACHE=DIR VENV_PYTHON fact_high2.py   -> fact_high2.json   (not_coins.json: the names in look.py that are no coins)
 Why this can't leak: as fact_high.py."""
 import json, warnings; warnings.filterwarnings("ignore")
 from pathlib import Path
@@ -8,7 +8,7 @@ import fact_high as H, fact_season as F
 from fact_hot import C
 from moving_lists import base
 from itertools import combinations
-BAD = set(json.loads((C / "not_coins.json").read_text())); ix = pd.date_range("2020-06-01", "2026-08-31"); X = {p: x for p, x in F.X.items() if base(p) not in BAD}; PC = pd.DataFrame({p: x.close.reindex(ix) for p, x in X.items()}).astype(float); PV = pd.DataFrame({p: x.dollars.reindex(ix) for p, x in X.items()}).fillna(0.); S, SV = H.spot(); HARD = H.HARD
+BAD = set(json.loads((Path(__file__).with_name("not_coins.json")).read_text())); ix = pd.date_range("2020-06-01", "2026-08-31"); X = {p: x for p, x in F.X.items() if base(p) not in BAD}; PC = pd.DataFrame({p: x.close.reindex(ix) for p, x in X.items()}).astype(float); PV = pd.DataFrame({p: x.dollars.reindex(ix) for p, x in X.items()}).fillna(0.); S, SV = H.spot(); HARD = H.HARD
 class Side(H.Side):
     def signal(s, look=20, quiet=3, held=3):
         top = s.P.shift(1).rolling(look, min_periods=look).max(); new = s.P > top; f = new & ~(new.shift(1).rolling(quiet, min_periods=1).max().fillna(0) > 0) if quiet else new; ok = pd.DataFrame(True, s.P.index, s.P.columns)
