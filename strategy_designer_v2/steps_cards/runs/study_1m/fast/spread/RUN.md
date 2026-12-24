@@ -20,6 +20,21 @@ Coins above 9.5 by more than 2 errors, 250 USD (all coins: by_coin.csv):
 - 2025: 4 of 25: ALGO, ZEC, LDO, GRT
 - 2026: 8 of 25: ATOM, ALGO, XMR, INJ, LDO, ONDO, FIL, GRT
 
+## At the moments the bot really trades (at_trades.py, rule before the result)
+5,300 of the bot's own orders (net of its strategies, their hour, their side), drawn by money traded, each beside the same coin at the same hour on a random day of the same year.
+
+| Bps a side, bot's moments / random | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| 250 USD | 12.9 / 12.7 | 13.4 / 13.1 | 9.7 / 9.6 | 8.6 / 8.8 | 9.1 / 9.0 |
+| ratio | 1.02 ± 0.03 | 1.02 ± 0.03 | 1.01 ± 0.02 | 0.97 ± 0.04 | 1.02 ± 0.04 |
+| 2,500 USD, ratio | 1.01 ± 0.03 | 1.01 ± 0.03 | 1.02 ± 0.02 | 0.98 ± 0.05 | 1.01 ± 0.04 |
+
+**The bot's moments are not dearer: the rule (over 1.1) is met in no year, the random table stands.** Expected 1.05 to 1.15: wrong. Same for midnight and other hours, purchases and sales (0.95 to 1.07); the side it trades is not thinner (0.2 bps at most).
+- Pairs read: 1,130 of 1,500 in 2022 (the other coins had no book yet, on one of the two days), 1,473 in 2023, all in 2024 and 2026, 397 of 400 in 2025 (3 minutes Kraken's server could not serve).
+- Not in the draw: the hourly orders of ALGO ATOM BCH CRV DOT FIL GRT LDO PEPE (17 % of the money; their records do not hold them). Not in the cost: the run of the price in the 20 seconds before the order leaves (fast/delay).
+- The levels differ from the first table (2022: 12.9 against 14.6) because the coins drawn differ: these are net orders, without those hourly ones, and only coins already listed. Use the ratio, not these levels.
+- For whoever uses bot_positions files for hours: a daily trade in the row of day D is done at 00:00 of D+1.
+
 ## Can the rebuilt books be believed?
 - December 2026, 510 live books: 3.63 bps against 3.61 live (check.json).
 - Past years, 300 moments a year, 15 minutes each way in place of 60 seconds (check_past.py, rule before the result: within 1 bp for 250 USD). All pass: -0.30 ± 0.54 in 2022, -0.25 ± 0.08 in 2023, -0.07 or less after. For 2,500 USD the first table is about 0.65 too high in 2022 and 2023, 0.1 after.
@@ -28,11 +43,11 @@ Coins above 9.5 by more than 2 errors, 250 USD (all coins: by_coin.csv):
 
 ## What is not checked
 - The fee: 5 bps is today's first level; no page of 2022 or 2023 was found.
-- Ordinary days drawn at random, not the moments the bot trades: when prices move fast its cost can be higher. 2025 and 2026 rest on 4 days each.
+- 2025 and 2026 rest on 4 days each in the first table (about 400 of the bot's orders each in the second).
 - January to March 2022: this market did not exist; the bot's bill uses the year's cost for them.
 - The bot's bill reads turnover only (bot_positions_from_2022.csv.gz, columns day, coin, traded); nothing was chosen on it.
 
 ## Files
-book.py (rebuild, live check) · sample.py (sample, tables) -> sample.json, by_coin.csv · check_past.py -> check_past.json · drag.py -> drag.json. Raw rows outside git: /root/spread.
-## Next, for the study session
-Judge the bot with the cost of each coin and year (by_coin.csv) in place of 9.5 everywhere, then the cost at the bot's own trade hours.
+book.py (rebuild, live check) · sample.py (sample, tables) -> sample.json, by_coin.csv · check_past.py -> check_past.json · drag.py -> drag.json · at_trades.py -> at_trades.json, at_trades_by_coin.csv. Raw rows outside git: /root/spread.
+## Next
+Nothing open here except the fee of 2022 and 2023, if an old fee page can be found.
