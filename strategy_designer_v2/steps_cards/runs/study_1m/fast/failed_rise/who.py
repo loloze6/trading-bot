@@ -28,6 +28,19 @@ def fetch():
     d = pd.DataFrame.from_dict({k: v for k, v in R.items() if v}, orient="index", columns=["oi", "all", "large"]); d.index = pd.MultiIndex.from_tuples(d.index); d = {k: d[k].unstack(0) for k in d}
     for k in d: d[k].index = pd.to_datetime(d[k].index)
     pd.to_pickle(d, MF)
+def check(D):
+    vote = lambda s: s.groupby(level=0).mean(); f = lambda v: f"{v.mean():+.0f} ({v.mean() / err(v):+.1f})" if len(v) > 9 else ""
+    Q = {"hard": {}, "others": {}, "others, 2018 to 2021": {}}; parts = []
+    for c_, m_, a_, z_ in times(*D).values():
+        r = c_.ffill().pct_change(fill_method=None); o1 = r.sub(r.where(m_).mean(axis=1), axis=0); _, _, N_ = events(c_, m_)
+        for d in range(1, 9): parts.append((d, vote(o1.shift(-d).where(N_)[a_:z_].stack())))
+    for d in range(1, 9): v = pd.concat([s for k, s in parts if k == d]) * 1e4; Q["hard"][d] = f(v[v.index.year.isin(HARD)]); Q["others"][d] = f(v[~v.index.year.isin(HARD)]); Q["others, 2018 to 2021"][d] = f(v[v.index.year < 2022])
+    tot = {}
+    for lab, (i, j_) in {"days 1 to 3": (1, 3), "days 4 to 8": (4, 8)}.items():
+        v = []
+        for c_, m_, a_, z_ in times(*D).values(): fz = c_.ffill(); w = fz.shift(-j_) / fz.shift(-(i - 1)) - 1; w = w.sub(w.where(m_).mean(axis=1), axis=0); v.append(vote(w.where(events(c_, m_)[2])[a_:z_].stack()))
+        v = pd.concat(v) * 1e4; tot[lab] = {**{k: f(v[v.index.year.isin(y)]) for k, y in {"hard": HARD, "others": (2018, 2019, 2020, 2021, 2023, 2024)}.items()}, **{str(y): f(v[v.index.year == y]) for y in range(2018, 2027)}}
+    return Q, tot
 def read():
     D = data(); c, m, a, z = times(*D)["perp"]; P, S = D[1], D[0]; Mx = pd.read_pickle(MF); Fd = pd.read_pickle(L0 / "funding.pkl"); g = lambda d: d.reindex(index=c.index, columns=c.columns); val, buy = g(P["value"]), g(P["buy"]); spot = pd.DataFrame({p: S["value"][q] if (q := base(p) + "USDT") in S["value"] else np.nan for p in c.columns}, index=S["value"].index).reindex(c.index).fillna(0).where(val.notna()); oi, al, la = (np.log(g(Mx[k])) for k in ("oi", "all", "large")); fu = g(Fd)
     now = lambda x: x.rolling(4, min_periods=3).mean(); use = lambda x: x.rolling(20, min_periods=15).mean().shift(4); lv = np.log(val); sh = spot / (spot + val); hb = buy / val
@@ -39,16 +52,7 @@ def read():
             j = pd.concat([e, own.where(G)[a:z].stack()], axis=1, keys=["x", "y"]).dropna()
             for k in ("hard", "others"): w = j[j.index.get_level_values(0).year.isin(kind[k])]; r = float(w.rank().corr().iloc[0, 1]); b = [g_ for _, g_ in w.groupby((w.index.get_level_values(0) - pd.Timestamp("2018-01-01")).days // 20)]; rg = np.random.default_rng(0); se = np.std([pd.concat([b[i] for i in rg.integers(0, len(b), len(b))]).rank().corr().iloc[0, 1] for _ in range(300)]); q[f"link, {k}"] = f"{r:+.2f} ({r / se:+.1f})"; q[f"_{k}"] = r / se
             q["WHO"] = bool(abs(q["hard less others, errors"]) >= 2.5 and q["_hard"] * q["_others"] > 0 and min(abs(q["_hard"]), abs(q["_others"])) >= 2)
-    Q = {"hard": {}, "others": {}, "others, 2018 to 2021": {}}; parts = []
-    for c_, m_, a_, z_ in times(*D).values():
-        r = c_.ffill().pct_change(fill_method=None); o1 = r.sub(r.where(m_).mean(axis=1), axis=0); _, _, N_ = events(c_, m_)
-        for d in range(1, 9): parts.append((d, vote(o1.shift(-d).where(N_)[a_:z_].stack())))
-    for d in range(1, 9): v = pd.concat([s for k, s in parts if k == d]) * 1e4; Q["hard"][d] = f(v[v.index.year.isin(HARD)]); Q["others"][d] = f(v[~v.index.year.isin(HARD)]); Q["others, 2018 to 2021"][d] = f(v[v.index.year < 2022])
-    tot = {}
-    for lab, (i, j_) in {"days 1 to 3": (1, 3), "days 4 to 8": (4, 8)}.items():
-        v = []
-        for c_, m_, a_, z_ in times(*D).values(): fz = c_.ffill(); w = fz.shift(-j_) / fz.shift(-(i - 1)) - 1; w = w.sub(w.where(m_).mean(axis=1), axis=0); v.append(vote(w.where(events(c_, m_)[2])[a_:z_].stack()))
-        v = pd.concat(v) * 1e4; tot[lab] = {**{k: f(v[v.index.year.isin(y)]) for k, y in {"hard": HARD, "others": (2018, 2019, 2020, 2021, 2023, 2024)}.items()}, **{str(y): f(v[v.index.year == y]) for y in range(2018, 2027)}}
+    Q, tot = check(D)
     O["A38 without choosing: own move by day after the first high, bps"] = Q; O["A38 without choosing: sums"] = tot
     cols = ["hard", "others", "hard less others, errors", "link, hard", "link, others", "2021", "2022", "2023", "2024", "2025", "2026"]; md = ["| less the average coin | " + " | ".join(cols) + " |", "|" + "---|" * (len(cols) + 1)] + [f"| {n}{' **WHO**' if q.get('WHO') else ''} | " + " | ".join(str(q.get(k, "")) for k in cols) + " |" for n, q in O.items() if n[:3] != "A38"] + [""] + [f"- {k}: {json.dumps(v)}" for k, v in O.items() if k[:3] == "A38"]; print("\n".join(md)); (HERE / "who.md").write_text("\n".join(md) + "\n"); (HERE / "who.json").write_text(json.dumps(O) + "\n")
-if __name__ == "__main__": {"fetch": fetch, "read": read}[sys.argv[1]]()
+if __name__ == "__main__": {"fetch": fetch, "read": read, "check": lambda: print(json.dumps(check(data()), indent=0))}[sys.argv[1]]()
