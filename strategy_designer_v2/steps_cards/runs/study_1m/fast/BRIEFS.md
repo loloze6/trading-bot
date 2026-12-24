@@ -155,6 +155,14 @@ Question: **the same entry can win or lose by its exit: which exits pay, measure
 - Then the Turtle rule exactly as written: in at the 55-bar high or low, stop at 2 average ranges, out at the opposite 20-bar extreme, at 15 min, 1 h, 4 h, 1 d. Check first what our breakout strategies already hold.
 - Stops fill at the worse of their level and the next price; inside a bar, the stop before the target. Minutes where the order of events matters (`limits/share/` when it is there).
 
+## Direction 11: `lag`, Kraken Futures behind the other markets
+Question: **when Binance's price moves, does Kraken Futures' tradable price follow late enough, and by enough, for a bot that trades on Kraken only?** It is an effect of OUR venue, not a pattern of the coins: it need not have faded with the others.
+- Data: Kraken Futures' one-minute candles, trades and mark (from 2022-03), Binance's perpetual one-minute candles (public archive). It starts after 2021, so rule 6 holds: 2022-03 to 2024-12 choose, 2025-01 to 2026-08 is read once.
+- First a measure, no rule: after Binance has moved by x bps in 1, 5, 15 minutes, how far is Kraken's last trade, then its mark, from Binance (less their usual gap), and how much of it closes in the next 1, 2, 5, 15, 60 minutes? By year: if it is gone by 2024, stop there. By coin and by traded value.
+- **The trap:** a last trade is not a price one can have. An old trade far from Binance is not a gain: the quotes have moved already. Judge on the mark price and on the first Kraken trade that comes AFTER the decision, never on the last one before it. The live bot's orders leave 16 to 28 seconds after the hour: assume one full minute.
+- Then, only if the measure shows more than 15 bps left after a minute: one or two rules, written before, 9.5 and 15 bps a side, a bar by rule 4, one minute late.
+- Not a race for speed: what needs less than a minute is not for this bot.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.

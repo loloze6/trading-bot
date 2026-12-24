@@ -270,6 +270,8 @@ Between them the links are 0.4 at most (8 with 5; 5 with 7); 2 and 9 hardly touc
 | Waiting orders (5) | Sharpe 2.28 on the strict fill | -0.24 on Binance, -0.82 on Kraken's mark | **fails**, 4 conditions of 6 not met |
 | Learning (2) | 3.03 on Kraken, 3.82 on Binance | **1.13 on Kraken's mark (t 2.4), 1.16 on Binance; one hour late 0.47 and 0.36** | **passes, weakly**; checker B's recount under way |
 
+**The frozen mix, run once: NOT KEPT** (`size/mix_beside.py`, rule 0a49a39778d, commit bb50b9e8798). Bot + learning: Sharpe 1.86 against 1.77 (+0.09; 0.2 asked), 0.0755 % a day against 0.0696 %; but a deeper fall, so at the same 20 % fall it earns LESS (0.113 against 0.120 % a day). It helped in 2023 and 2024, and took away in 2022, 2025 and 2026, the bot's weak years. At 12 bps a side 1.72, at 15 1.54. The difference is uncertain: between -0.13 and +0.33 in 90 draws of 100.
+
 Learning, plainly: 2022 -0.24, 2023 2.29, 2024 3.48, 2025 0.37, 2026 -0.61 (mark); from 2025 0.12. At 12 bps a side 0.69, at 15 0.16, at 20 -0.73. At Kraken's first trade after the signal 0.46. Without its 20 best days of 1,624: -0.09. Worst fall 42 % at full size; alone 0.049 % a day at a 20 % fall, 2.5 % of the way to 2 %. Link with the bot 0.32 (0.14 to 2021). **Not worth money today: the real cost of the first minute on Kraken must be known, then days nobody has read.**
 
 **The distance to 2 % a day** (the operator's compass; compounded gain a day, sizes chosen knowing these days: flattering). Only what survives the checker enters.
@@ -282,6 +284,25 @@ Learning, plainly: 2022 -0.24, 2023 2.29, 2024 3.48, 2025 0.37, 2026 -0.61 (mark
 Crossings of the directions, written before being measured: `study_1m/fast/CROSSINGS.md`.
 
 Set aside: a pre-trained price model (Kronos): its training years very likely contain ours, almost no day is left to judge it. How much to bet: half of the size that grows fastest is the ceiling to use in the final report.
+
+## Step back, 2026-12-24 01:40 Paris (after the two readings and the mix)
+**What the night shows.** About 870 variants, ten directions, five candidates, two readings, one weak pass, nothing kept.
+| Lesson | Evidence |
+|---|---|
+| **The years to 2021 flatter every idea, by three to five times** | waiting orders 92 bps a fill to 19; learning Sharpe 3.0 to 1.1; coin against coin 1.16 to -0.16; the bot itself 2.6 to 1.8, then 0.7 from 2025 |
+| Effects seen in prices of one market fade together | 2025 and 2026 are weak for the bot (0.99, 0.09) AND for learning (0.37, -0.61) |
+| The cost decides at every fast scale | under 4 hours the gain is 5 to 28 bps a dollar traded, against 9.5 paid |
+| The checks work | 3 of 5 candidates were stopped before their reading, each for a different reason |
+
+**Which aspects were measured, which not**
+| Aspect | State |
+|---|---|
+| Patterns in the prices and volumes of 25 to 400 coins, 15 min to 1 day | measured widely |
+| Crowd, attention, events, funding, gap to spot | measured, nothing; news: one measure left |
+| Exits, entries, choice of the bot's bets, sizes | measured, nothing |
+| **The years on which ideas are chosen** | NOT questioned until now: 2016 to 2021 no longer look like today. To be asked: may new ideas be chosen on 2022 to 2024 and read once on 2025 to 2026-08? |
+| **What is special to our venue: Kraken Futures' prices behind the others'** | NOT looked at. Its last trades lag (2022: no trade in most minutes); learning gives 1.13 at the mark and 0.46 at the first trade. Direction 11 |
+| The real cost and the real fill on Kraken | being recorded (directions 5 and 10) |
 
 ## Child sessions (opened from 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Session | Id | Branch |
