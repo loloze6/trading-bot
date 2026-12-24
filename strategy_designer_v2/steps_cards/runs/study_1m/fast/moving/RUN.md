@@ -74,3 +74,10 @@ Asked by the study session after the partial table (known by then: inside (a), o
 - **3. Our 25 themselves** (the fixed list): first day on Binance before 2020-01-01, or later.
 - **What it cannot tell apart:** a coin picked because it was alive in 2026, and a strategy confirmed on that coin. Both are "being picked".
 - **Expected:** the others below ours at every age and size, by less among the large; errors wide enough that most splits say "uncertain".
+
+## (c) settled coins only: rule written before its figures (2026-12-24, 05:05 Paris)
+**The idea comes from a second look at these same years** (the checker, `checker/CHECKS.md`, after the partial table: 1.61 against 1.54 on such coins inside (a), but 7 and 4 seats). It measures how far the bot's figure can be trusted; it is not a proposal.
+- **Rule, given by the study session:** a coin is in if it was among the 25 of list (a) in each of the 4 quarters before, and is still alive when the quarter starts; for 2022 the lists of 2021 are made by the same rule. Every such coin, ours or not, whether or not it is
+  among the 25 of the quarter itself; equal shares; the dead with their loss.
+- **Shown:** seats a quarter, ours and the others; Sharpe by year; the others against ours with error, read as the other splits (gain per dollar traded; fewer than 20 coin-quarters on a side: shown, not read).
+- Coins that fell out of the 25 are run by the same engine, on the same prices and windows.
