@@ -1,6 +1,7 @@
 """Do the stand-in market's minutes fill the same orders as Kraken Futures' own? (the one exception to rule 2: 2022-03-24 to 2022-12-31, fills only, NO gain computed or shown)
   STUDY_CACHE=DIR VENV_PYTHON runs/study_1m/fast/limits/fills_check.py
   ... fills_check.py fills26      the same questions on 2026-06-01 to 2026-08-31 (the study session's yes of 2026-12-24, fills only)
+  ... add `fresh`: without the trades older than the order (first_minute.py)
 Orders, the same on both markets: every hour, one purchase and one sale at 0 (the best price on our side), 0.25, 0.5, 1, 2, 3 usual hourly moves (30 days) from each market's own last price, 60 minutes, filled through by a tick.
 Written before the result: Binance spot may stand in if (a) at every distance from 0.5 on, Kraken fills at least 85 % of the orders Binance fills, and (b) the share filled differs by less than 5 points.
 If Kraken fills fewer, results are also read with the stricter rule (through by N bps) whose share filled on Binance is no more than Kraken's.
@@ -14,11 +15,15 @@ import numpy as np, pandas as pd, sim
 from sim import HERE
 import fast
 W = sys.argv[1] if len(sys.argv) > 1 else "fills"      # fills: 2022; fills26: 2026-06 to 08
+FRESH = "fresh" in sys.argv      # Kraken's trade candles open at the close before (direction 11): a low or high counts only beyond its candle's open, in every minute
 K, TH = (0, .25, .5, 1, 2, 3), (0, 2, 10, 20, 30, 50)
 def walk_(*q): return sim._walk(*q[:14], np.zeros(len(q[6])) + q[14], np.zeros(len(q[6])) + q[14], q[15])
 def one(c):
     try: b, k = sim.load(c, W + "_binance"), sim.load(c, W + "_kraken")
     except FileNotFoundError: return [], None
+    if FRESH:
+        m_ = sim.load(c, W + "_kraken_mark"); q_ = np.clip(np.arange(len(k["l"])) + k["t0"] - m_["t0"], 0, len(m_["o"]) - 1); k["near l"], k["near h"] = k["l"], k["h"]
+        k["l"], k["h"] = np.where(k["l"] < k["o"] * (1 - 1e-12), k["l"], np.inf), np.where(k["h"] > k["o"] * (1 + 1e-12), k["h"], -np.inf); k["o"] = m_["o"][q_]      # already beyond when it arrives: said by the mark price, not by an old trade
     out = []; R = {}; mark = sim.load(c, W + "_kraken_mark") if (sim.CACHE / f"{W}_kraken_mark/{c}.npz").exists() else None; far = []
     for n, a in (("b", b), ("k", k), ("m", k)):
         if n == "m" and mark is None: continue
@@ -28,7 +33,7 @@ def one(c):
         T = B["i"] + a["t0"]; r = pd.Series(np.log(B["c"])).diff(); s = r.rolling(720, min_periods=600).std().to_numpy()
         for d in K:
             for w in (1, -1):
-                lim = sim.near(a, B["i"], np.full(len(T), w)) if d == 0 else B["c"] * (1 - w * d * s)
+                lim = sim.near(a | ({"l": a["near l"], "h": a["near h"]} if "near l" in a else {}), B["i"], np.full(len(T), w)) if d == 0 else B["c"] * (1 - w * d * s)
                 if n == "b" and d >= .5:
                     H, L_ = (np.concatenate([B[q_][1:], [np.nan]]) for q_ in ("h", "l")); far.append(pd.DataFrame({"d": d, "w": w, "far": 1e4 * ((lim - L_) if w > 0 else (H - lim)) / lim}, index=T))
                 for th in TH:
@@ -48,4 +53,4 @@ if __name__ == "__main__":
     S = T.groupby(["level from", "d", "th"])[["n", "b", "k", "both"]].apply(f).round(1); C = T[(T.d == 1) & (T.th == 0) & (T["level from"] == T["level from"].max())].set_index("coin").assign(b=lambda x: 100 * x.b / x.n, both=lambda x: 100 * x.both / (x.b * x.n / 100), k=lambda x: 100 * x.k / x.n, empty=lambda x: 100 * x["empty"])[["b", "k", "both", "empty"]].astype(float).round(1)
     print(S.to_string()); print("at 1 usual move, by coin: filled on Binance, on Kraken, share of Binance's that Kraken fills, Kraken minutes without a trade"); print(C.to_string())
     far = far[far.far > 0]; big = far.coin.isin(["BTC", "ETH"]); far["beyond, bps"] = pd.cut(far.far, [0, 2, 5, 10, 20, 30, 50, 100, 1e5]); Y = pd.concat({"all": far.groupby("beyond, bps", observed=True).k.mean(), "BTC, ETH": far[big].groupby("beyond, bps", observed=True).k.mean(), "others": far[~big].groupby("beyond, bps", observed=True).k.mean(), "share of Binance's": far.groupby("beyond, bps", observed=True).size() / len(far)}, axis=1).mul(100).round(1); print("how often Kraken fills, by how far Binance went beyond the limit in the hour, %"); print(Y.to_string())
-    (HERE / f"{W}_check.json").write_text(json.dumps({"by distance and through (bps, Binance only)": S.reset_index().to_dict("records"), "by coin at 1": C.reset_index().to_dict("records"), "beyond": Y.reset_index().astype({"beyond, bps": str}).to_dict("records")}, indent=0) + "\n")
+    (HERE / f"{W}_check{'_fresh' if FRESH else ''}.json").write_text(json.dumps({"by distance and through (bps, Binance only)": S.reset_index().to_dict("records"), "by coin at 1": C.reset_index().to_dict("records"), "beyond": Y.reset_index().astype({"beyond, bps": str}).to_dict("records")}, indent=0) + "\n")

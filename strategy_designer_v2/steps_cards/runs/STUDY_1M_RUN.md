@@ -219,6 +219,46 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 **30. One strategy that trades live hangs on midnight, and has earned nothing since 2023: 074-01.b1.d2, "first up day in a fall, sold"** (daily, only sells short; weight 0.2 in v8, 7 to 9 % of the replay's weights, held 13 windows of 14). Direction 1, to 2021, on the bot's own engine: Sharpe 0.90 on days closing at midnight, 0.45 at 6 h, 0.02 at 12 h, 0.26 at 18 h (error about 0.4 each). The independent years (`one_live.py`, `noon/`, 2022 to 2026-08, traded prices, paid costs): **-0.10 at midnight, 0.08 at noon**; 2022 +0.86 (the falling year), 2023 -1.09, 2024 -0.17, 2025 -0.65, 2026 -0.92. In the book it is worth nothing either way: Sharpe 1.77 with it, 1.79 without, and it does not protect on the rest's 20 worst days (+0.16 of its usual day). Not a fault and not urgent; not removed by hand (a portfolio is built by step 10's rules). To do by the operator's go: a rule for ALL daily strategies, "it must also earn at another closing hour", tested as a rule of admission. The other daily strategies held long enough do as well at noon as at midnight (23 strategies, middle Sharpe 0.67 and 0.64).
 
+31. **The bot's fall is a smaller gain per dollar traded, in every strategy** (direction 12, first table, `fast/fade/tables/by_strategy.md`; the 15 live strategies at the live weights, spot, 9.5 bps and funding; not the replay without hindsight). Before costs, a dollar traded gave 117 bps in 2018-21, 71 in 2022-24, 15 from 2025; the bot trades as much as before and costs stay at 3 points a year; all 15 bring less than in 2018-21, 9 of 15 are above 0. Not a steady slope: 2018 and 2022 were weak and it came back. **A correction to "chosen on the years to 2021":** these 15 were chosen on 2018 to 2025 together, so the choice of years alone cannot explain a fall inside 2018-2025. The Sharpe of 2025-26 on 20 months is known to about +/- 0.8. Causes: being measured.
+
+32. **The bot's own delay costs it almost nothing** (direction 13, `fast/delay/RUN.md`; 92 strategies the replay held, one-minute prices of Binance, 2018-09 to 2024-12, before costs). In 2022-24 a dollar it trades gives 41.7 bps at once, and loses 0.4 when 1 minute late, 0.2 at 15 minutes, 2.2 at an hour, 2.0 at 4 hours. Hourly strategies keep 15 of 18 bps an hour late. Exception: the openings of the 4-hour strategies lose 4.2 bps in the first minute (t 8.3), a tenth of the dollars, about 0.15 % a year: not worth a change. On Kraken's mark the same: 41.5 bps, 0.4 lost after 1 minute, 0.4 after 5, 2.6 after 60. Of the night's 182 shared ideas (to 2021), 68 have t 2 at once and 51 of these could be held by an hourly bot: what follows a move keeps its gain for hours, bets on a return lose half in 25 to 60 minutes. Speed is not what holds the bot back. Direction 13 closed. Waiting never pays. So delay is not why the bot fades, and large orders can be spread. (In contrast the night's fast ideas lost half their gain one bar late.) Positions from 2022 are those decided on spot prices.
+
+33. **Why the bot fell from 24.9 points a year (2018-21) to 1.6 (from 2025)** (direction 12, `fast/fade/RUN.md`; same 15 strategies, spot, size 1):
+| Cause | Points a year | How sure |
+|---|---|---|
+| The coins rose less, and the bot earns only in months when they rise | -11.2 (48 %) | fairly: a line fitted to 2021 said 18.3 for 2022-24, 19.1 came |
+| Coins listed after 2018-05 stopped paying, beyond their market | -4.7 (20 %) | 90 draws of 100 |
+| The old coins pay less, beyond their market | -4.2 (18 %) | not sure |
+| More of the money on the later coins (71 %) | -2.8 (12 %) | arithmetic |
+| Costs, funding, number of trades | about 0 | sure |
+
+    - **The 15 strategies are largely one bet: coins rise.** Net points 2016 to 2026: 22, 48, 9, 16, 40, 36, 4, 25, 29, 1, 3; the weak years are the years coins fell. From 2025 it did about 9 points a year worse than its market line, but so it did in 2018 (-4) and 2022 (-8): in weak years even the rising months pay little. **About three quarters of the fall is the kind of year; what is left (3 points, +/- 6) is inside the error.** Rising signals came as often and failed: 10 days after a rise began the coins had lost 3.9 % (2025), 2.4 % (2026), 3.4 % (2022).
+    - **Luck?** If the true Sharpe had stayed 2.0, a stretch this poor comes about 1 time in 100; at 1.45, what the market leaves, 7 in 100. "It comes back" or "worn out" cannot be settled: by results alone it takes about 22 months. No early sign was found. Always-long and the plain 20-day trend faded as well.
+    - **A record promises twice what the first unseen year gives:** ideas with t of 2 on their past, Sharpe 1.21, then 0.50; every idea without choice, 0.75, then 0.59 (748 ideas, 6 starting years; many cousins, all written knowing these years). So choosing on a good past did no better than not choosing. How to choose instead: direction 17, `fast/choose/`.
+    - The 7 old coins alone earn from 2025 (Sharpe 1.37): choosing them now would be a choice made after the fact.
+
+34. **Kraken Futures' prices are not behind enough to earn from, and its trade candles have a fault** (direction 11, `fast/lag/RUN.md`, 0 variants, 2022-03 to 2024-12). After Binance moves 40 to 80 bps in 5 minutes, what is left an hour later, entering a minute after, is -0.5, 0.1, -1.1 bps (2022, 2023, 2024): subject closed. **The OPEN of a Kraken Futures trade candle is the close of the candle before** (100 of 100, minutes and our hourly files), and it can be the hour's high or low (5 to 55 hours of 100 in 2024). Kraken spot, so results to 2021, not touched. Touched: learning's line "first trade after" (0.46) and limits' reading on Kraken's trades, both being redone, neither decided anything alone. Whether it touches the live strategies that read open, high or low: asked of the checker. For the operator: a line in `trading-bot/local_data/README.md` (shared, not changed here).
+
+35. **No way of choosing ideas beats another, nor beats keeping them all, by more than its error** (direction 17, `fast/choose/RUN.md`; 748 ideas, unseen years 2020 to 2025; only the comparison counts, the ideas were written knowing these years). Sharpe of the book of kept ideas at equal risk: today's bar (t of 2) 1.44; the same with the market's part taken out 1.62, a lead that is 2022 alone; earning in falling months too 0.98; no choice 1.34; one per family 1.40 to 1.47. One idea alone gives 0.5 to 0.8 whatever the rule: **the book of many makes the result, not the choice.** Telling the two best apart would take about 24 years. Proposed to the operator, nothing changed: keep the bar; SHOW beside each idea its t without the market's part and its gain in falling months, to know what kind of bet it is. In the weak years as unseen years: taking the market out gave +37 points in 2022 (today's bar -0.5) and +5 in 2025 (today's bar +8): one says yes, one says no.
+
+36. **The learning model's reading, recounted by checker B with its own code: the figures hold, the gain does not** (`fast/checker_b/FINAL.md`). Sharpe from 2022 after 9.5 bps:
+| Filled at | Sharpe (t) | From 2025 |
+|---|---|---|
+| Kraken's mark at the signal (published 1.13) | 1.13 (2.4) | 0.12 |
+| the mark 1 minute later | **0.71 (1.5)** | -0.17 |
+| Kraken's first minute with trades | **0.70 (1.5)** | -0.05 |
+
+    The mark is the right value but not a price one could have had at the signal: it moves 2.2 bps against us in the first minute. Two thirds is one common bet on the market; shorts pay nothing (0.20); 2023 and 2024 carry all of it. **Not to be counted as money.** The letter of rule 16 is still met (0.5, above 0 one hour late), so the rule was too kind on the fill: from now on a final reading is filled one minute after the signal (rule 16). For the bot itself one minute costs 0.4 bps of 42 (finding 32).
+
+37. **The outlook in money, with the strategies held today** (direction 19, `fast/outlook/RUN.md`; 20,000 draws of the replay's days, brought to the live bot's swing). Won by 2027-12-31, USD, at today's size: middle (1 in 10 worst; best):
+| Start | Like 2022-26 | Half of it | Like 2025-26 |
+|---|---|---|---|
+| 538 | 171 (31; 378) | 72 (-49; 249) | 46 (-33; 158) |
+| 10,000 | 3,185 (575; 7,019) | 1,336 (-909; 4,635) | 849 (-609; 2,928) |
+| 100,000 | 28,126 (2,918; 65,049) | 10,278 (-11,427; 42,100) | 5,576 (-8,515; 25,686) |
+
+    1,000,000 USD: 0 draws of 20,000 at a size with a bearable fall. More size does not help in the two weaker worlds: at half of the fastest size the middle fall is 44 to 56 % for 971 to 3,031 USD won on 10,000. Not counted: taxes, dollar against euro, falls inside a day. It says nothing of strategies not yet found.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
@@ -239,6 +279,8 @@ They measure **the strategies found so far**: simple price patterns, mostly dail
 | 8. size | 117 | **Falls in agitation: holds for the checker as a rebuild, misses the bar on the coins of the time** (t 3.17 to 3.23, 3.6 asked); same bet as direction 5's; no reading. **What the state of a coin says (corrected 2026-12-24 00:50): only what follows a FALL.** After a fall in calm it goes on (-58 bps in 24 h beside the average day), in agitation it comes back (+105); after a rise, nothing. Standing aside in agitation helps no follow rule on the coins of the time (4 tried; the gain seen on direction 4's rules was our 25 on Kraken). **The bot earns 59 % of its gain on the 28 % of its money held in agitated coins, about nothing in calm:** nothing to drop; a new bet that lives on those days adds less than its Sharpe says. Leaving direction 2's bets sooner: worse Falls that go on in calm, sold short: fails (t 1.05) **After direction 5's failed reading its own reading is not spent: the same bet, flattered by the same days** | closed; it runs the combination after the readings |
 | 9. twins | 101 | The published pairs rule fails; following the coin that left fails. **The first-hour bet: BROKEN by checker C for a bot that trades perpetuals; no reading.** A coin far from the others comes back a little within the hour (t 7.7 in the checker's own rebuild), but 31 % of its bets are on coins that had no dollar pair then, and 62 % of its shorts on coins nobody could sell; on coins with a perpetual at that date t 2.71 (bar 3.6), 0.46 when 15 minutes late. "Twins" is not the reason either: 5 coins at random do as well. Its author checked and agrees (t 2.07 with a perpetual). **Any rule that sells short can be judged only from 2020 on the 25 most traded coins, from 2021 on the 50** (no perpetuals before) | closed |
 | 10. exits | 67 | No candidate (bar t 3.3). **The bot's exits are not its problem:** 11 others tried on its own trades and on 720 ideas (149 not confirmed): cutting a trade sooner hurts (t -2.7 to -3.3), holding it longer changes nothing, no failed idea is saved by its exit. Turtle: t 2.6 at 1 day and 4 h, adds nothing. Why stops hurt: after a fall of 1 usual daily range the next hour gives +74 bps Entering later does not help either (4 rules, t -0.4 to 0.9): the bot's best entries come after a move AGAINST it (+129 bps in 24 h) and it takes them at once | direction 5's candidate: many fills together in a crash |
+| 14. positions (2022-24) | 21 | No candidate. Against the crowd, and with the large accounts against all: Sharpe 1.69 and 1.94 after costs (t 2.93, 3.36), each year above 0, beside the bot 2.10 to 2.5. **Both fail a test written before: nothing left (-0.43, -0.06) while the price is in an ordinary state.** The crowd sells what rises, so it is mostly the trend, and all the gain is in longs. Open contracts, sudden closures, options' swing: little | the same data coins against coins, the market taken out (at most 4) |
+| 16. filter (2022-24) | 6 | **CLOSED, none passes the mark fixed before.** A model given all that is known at a bet's start sizes the bot's own bets: +0.19 of Sharpe at best (+0.2 asked, and worse than the bot in two years of three), the five others -0.08 to +0.02. It finds the days when bets are LARGER (gain and swing up together), not the bets that are better: among bets of the same day the link is 0.026 at most. The mark was fair: a skill of 0.05 would pass 93 times in 100, no skill 3 | 2 variants left unspent, on its own advice |
 
 **One thing seen from four sides (2026-12-24, 00:30 Paris; days to 2021): sharp falls in agitated markets come back in part, rises do not.** Directions 3 (panic), 5 (orders waiting under the price), 8 (falls in agitation), and 10 (why stops hurt). They are ONE bet, not four: only the best version went to a final reading, **and it failed (2022 to 2026-08): a fall still comes back, but by about a fifth of what it did.** Its danger is the same everywhere: the coins that never came back, the cost in a panic.
 
@@ -321,7 +363,7 @@ Given by the design session on the autonomy the operator gave for the night; the
 
 So a pass means something, and **a fail does not say the idea is worth nothing**: a true Sharpe of 1 fails four times in five. Readings of 2025-26 under this exception so far: **0**.
 
-**Third wave (from 02:45 Paris):** 12 `fade`, why the bot itself earns less each year (no new strategy); 13 `delay`, how each gain fades 1, 5, 15, 60 minutes late; 14 `positions`, who holds what (open interest, long against short, options' expected swing), data that exists only since about 2021; 15 `recent`, the simple families already written, chosen on 2022-24. Sizing the bot's trades by a forecast of the move's size, also suggested, was measured in direction 1: it does not choose the bot's better trades.
+**Third wave (from 01:40 Paris):** 12 `fade`, why the bot itself earns less each year (no new strategy); 13 `delay`, how each gain fades 1, 5, 15, 60 minutes late; 14 `positions`, who holds what (open interest, long against short, options' expected swing), data that exists only since about 2021; 15 `recent`, the simple families already written, chosen on 2022-24. Sizing the bot's trades by a forecast of the move's size, also suggested, was measured in direction 1 with a simple forecast (2 variants): it does not choose the bot's better trades. 16 `filter` asks it once more generally, with everything known at the bet's start.
 
 ## Child sessions (opened from 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Session | Id | Branch |
@@ -337,6 +379,15 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 9. twins | session_012maTgXfygdtF4AZuM1BzeQ | study-1m-twins-20261224 |
 | 10. exits | session_012maTgVBPv9rigumcEfkYe4 | study-1m-exits-20261224 |
 | the checker | session_012maTgWFevxQa85MUmHS56Q | study-1m-checker-20261223 |
+| 12. fade | the size session (8) | its branch |
+| 13. delay | the twins session (9) | its branch |
+| 14. positions | the events session (6) | its branch |
+| 15. recent | the patterns session (4) | its branch |
+| 20. insurance: selling the swing that options expect | the twins session (9) | its branch |
+| 19. outlook: the money at the end of 2027 | the size session (8) | its branch |
+| 18. spread: the true cost on Kraken by coin and year | the premium session (7) | its branch |
+| 17. choose: how should an idea be chosen | the size session (8) | its branch |
+| 16. filter | the learning session (2) | its branch |
 | checker B (direction 2) | session_012maTgUCEVpcSKpzg5VLf72 | study-1m-checkerb-20261224 |
 
 ## Variants tried (every one is counted)
