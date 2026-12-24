@@ -362,6 +362,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 66. **Kraken does not follow Binance by seconds** (dig 13, `fast/follow/follow.md`; first reading, 734 moves on BTC, ETH, GRT, CRV; not checked): 86 to 99 of 100 of a move is there when it is complete on Binance. Taken 2 s after it loses 9 to 114 bps a dollar; 0 of 32 cells pass.
 
+67. **Being paid for waiting, with Binance as the true price: no** (dig 14, `fast/quote/RUN.md`; 7 coins, 242 proven windows; not checked): -7 to -17 bps a round, 0 of 7 coins pass. The first instant is positive, nothing is left after one second.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
