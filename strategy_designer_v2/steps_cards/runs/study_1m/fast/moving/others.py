@@ -42,6 +42,9 @@ def judge(partial):
     for y in (2022, 2023, 2024): out[f"others less ours, {y}"] = less(bh, bo, days.year == y)
     for b in ("1d", "4h") + (() if partial else ("1h",)): pair(f"bar {b}", yes, (x.bar == b).to_numpy())
     for n, c in (("2 years or older", old), ("under 2 years", ~old), ("first 12", big), ("places 13 to 25", ~big), ("old and first 12", old & big)): pair(n, c)
+    Mc = m.member("c"); pair("(c) settled", pd.DataFrame(True, days, Mc.columns), base=Mc); b = book(Mc); out["(c) settled: all"] = show(b); out["(c) settled, coins alive by quarter: ours, others"] = {str(q.date()): [int((Mc & ours).loc[q].sum()), int((Mc & ~ours).loc[q].sum())] for q in qd}
+    for y in (2022, 2023, 2024): out[f"(c) settled: others less ours, {y}"] = less(book(Mc & ~ours), book(Mc & ours), days.year == y)
+    out["(c) settled less (a)"], out["(c) settled less fixed"] = less(b, book(Ma)), less(b, book(Mf))
     out["ANSWER, on the old coins"] = {"three": "youth", "less ": "not being picked", "betwe": "both"}.get(out["2 years or older: others less ours"]["reading"][:5], "cannot say") + (", uncertain" if "uncertain" in out["2 years or older: others less ours"]["reading"] else "")
     was = pd.DataFrame({c: F.get(c, "9") < "2020" for c in Mf}, days); a, b = book(Mf & was), book(Mf & ~was); out["fixed: before 2020"], out["fixed: later"] = show(a) | {"coins": [c for c in m.OURS if F[c] < "2020"]}, show(b) | {"coins": [c for c in m.OURS if F[c] >= "2020"]}; out["fixed: later less before 2020"] = less(b, a)
     (HERE / f"tables/others{'_partial' if partial else ''}.json").write_text(json.dumps(out, indent=1) + "\n"); [print(k, "|", json.dumps(v)) for k, v in out.items()]

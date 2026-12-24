@@ -13,7 +13,7 @@ def rows(partial):
         t = W[s]["test"]
         for k, w in jr.weights(held[str(s)], None, "erc", frozenset(range(1, s + 1)), alls).items():
             if partial and bar[k] == "1h": continue
-            d = pd.read_csv(m.OUT / f"{m.name(k)}.csv.gz", parse_dates=["day"]); d = d[d.day.between(t["start"], t["end"]) & (d.window == f"w{s + 1}")].fillna(0); P.append(d.assign(k=k, ret=d.ret * w, prev_pos=d.prev_pos * w, turn=d.turn * w))
+            d = pd.concat([pd.read_csv(f, parse_dates=["day"]) for f in (m.OUT / f"{m.name(k)}.csv.gz", m.D / "days_c" / f"{m.name(k)}.csv.gz") if f.exists()]); d = d[d.day.between(t["start"], t["end"]) & (d.window == f"w{s + 1}")].fillna(0); P.append(d.assign(k=k, ret=d.ret * w, prev_pos=d.prev_pos * w, turn=d.turn * w))
     x = pd.concat(P, ignore_index=True); x["coin"] = x.coin.str.removesuffix("USD"); q = x.day.dt.to_period("Q").dt.start_time.dt.strftime("%Y-%m-%d"); L = m.lists(); key = lambda d: {str(pd.Timestamp(k).date()): set(v) for k, v in d.items()}
     T = key(L["top12"]); cost = np.array([9.5e-4 if c in T[k] else 15e-4 for c, k in zip(x.coin, q)]) * .82; e = x.coin.map({c: rd.bt.engine_cost(c) for c in x.coin.unique()})
     fd = pd.read_pickle("/root/pos_data/perps.pkl")["funding"].resample("D").sum(min_count=1); fd.columns = [m.base(p) for p in fd]; f = fd.stack().reindex(pd.MultiIndex.from_frame(x[["day", "coin"]])).to_numpy(); net_pos = x.groupby(["day", "coin"]).prev_pos.transform("sum"); f = np.where(np.isnan(f), np.where(net_pos > 0, .000237, 0), f)
