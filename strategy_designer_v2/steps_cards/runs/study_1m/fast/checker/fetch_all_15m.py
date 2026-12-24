@@ -25,6 +25,6 @@ def pair(p):
     with ThreadPoolExecutor(6) as ex: x = pd.concat(ex.map(one, ks))
     x.index = pd.to_datetime(x[0], unit="ms"); x = x[~x.index.duplicated()].sort_index()[[4, 7]].set_axis(["close", "dollars"], axis=1); x.to_pickle(D / f"{p}.pkl")
 if __name__ == "__main__":
-    P = [k.split("/")[-2] for k in ls("data/spot/monthly/klines/", "Prefix")]; P = [p for p in P if p.endswith("USDT") and p[:-4] not in NOT and not re.search(r"(UP|DOWN|BULL|BEAR)USDT$", p) or p in ("JUPUSDT",)]; print(len(P), "pairs", flush=True)
+    P = [k.split("/")[-2] for k in ls("data/spot/monthly/klines/", "Prefix")]; P = [p for p in P if p.isascii() and p.endswith("USDT") and p[:-4] not in NOT and not re.search(r"(UP|DOWN|BULL|BEAR)USDT$", p)]; print(len(P), "pairs", flush=True)
     with ThreadPoolExecutor(8) as ex: list(ex.map(pair, P))
     print(len(list(D.glob("*.pkl"))), "with days to 2021")

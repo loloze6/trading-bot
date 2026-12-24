@@ -42,7 +42,7 @@ if __name__ == "__main__":
     A = ("alike_own", "1h"); T = ("turn_month", "1d"); near = [(A, {"N": 16}), (A, {"N": 36}), (A, {"F": 4}), (A, {"F": 9}), (A, {"K": 133}), (A, {"K": 300}), (T, {"before": 2, "after": 3}), (T, {"before": 1, "after": 2}), (T, {"before": 1, "after": 4})]
     J = [(A, "binance", {}), (A, "kraken", {}), (T, "binance", {}), (T, "kraken", {})] + [(w, "kraken", k) for w, k in near] + [((n, "1h"), "binance", {}) for n in ("engulfing", "inside", "round_cross", "breakout_vol")] + [((k, b), "binance", {}) for k, b in (("alike_all", "1h"), ("groups", "1h"), ("alike_own", "4h"), ("alike_all", "4h"), ("groups", "4h"), ("alike_all", "1d"))]
     with ProcessPoolExecutor(4) as ex: O = list(ex.map(job, J)); D = list(ex.map(dates, ("kraken", "binance")))
-    (HERE / "results/checks.json").write_text(json.dumps({"checks": O, "dates": D}, indent=0) + "\n")
+    (HERE / "tables/checks.json").write_text(json.dumps({"checks": O, "dates": D}, indent=0) + "\n")
     for o in O:
         print(o["what"], o["prices"], o["changed"] or "", *(f"| {k} {o[k]}" for k in ("sharpe", "t", "late", "double cost", "right", "bps before", "after", "timing t", "passes")), "|", list(o["years"].values()))
         if "from 2017-11-15" in o: q = o["from 2017-11-15"]; print("     kraken, the same days:", {k: q[k] for k in ("sharpe", "t", "late", "bps before", "after")})
