@@ -21,6 +21,7 @@
 | 20 | finding 63, the 19 coins the live bot trades | HOLDS: +35.6 % a year against +46.8; at the mark +31.8 against +43.0 | `live_19.py` |
 | 21 | C16's two lines on the 106 effects | HOLDS; 14 ways of trading them less, none pays | `fact_effects.py` |
 | 22 | finding 65, variant 14, the book of six true ideas | HOLDS (0.61 for 0.54, equal from 1996); even the best weights read afterwards stay under 0.86 | `fact_book14.py` |
+| 23 | findings 66 and 67 (C17, C18): Kraken by seconds, waiting orders | both HOLD on CRV (36 windows); on ETH C17 holds, C18 rests on few rounds | `seconds_fetch.py`, `fact_seconds.py`, `fact_seconds2.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -619,3 +620,24 @@ None is told from 0; in 2025-26 it is -0.7 to 3.4. **Two limits:** I looked for 
 **The defect of 1994 is there:** the short-fall line's scale reaches 21.8 on 23 March 1994 (2.8 usually); two of the three worst days are 29 and 30 March (-11.0, -7.8 %). My first figure is 0.07 above theirs; from 1996 the two are equal, from 2004 mine is 0.05 above: small differences of build I did not trace. Correcting it does not change the answer.
 **A hidden yes?** Without any one line 0.61 to 0.70; trend and winter alone 0.73, 0.68, 0.57. The ceiling itself is under the 0.86 asked.
 **To say beside it:** an error of 0.19 means a true 0.86 is not excluded by the 0.57 alone (1.5 errors); the ceiling is the stronger argument.
+
+## 23. Findings 66 and 67 (C17, C18): Kraken by seconds, and waiting orders on Kraken
+**Both HOLD.** (`seconds_fetch.py`, `fact_seconds.py`, conditions written before; `fact_seconds2.py`.) Raw order events and trades of Kraken Futures, Binance's perpetual trades, my own order book: CRV, all 36 windows of an hour; ETH, 12 windows of ten minutes of their 36. The windows are theirs. My book holds the right best price for 99.5 (CRV) and 99.6 (ETH) of 100 trades.
+
+| C17, Kraken behind Binance | CRV claimed | CRV mine | ETH claimed | ETH mine |
+|---|---|---|---|---|
+| Clock shift: middle; smallest, largest | 0.1; -0.1, 0.2 s | 0.1; -0.1, 0.2 | 0.1; 0.0, 0.1 | 0.1; 0.0, 0.1 |
+| Share of a 10 bps move done after 0.5 s, 2 s | 95, 95 of 100 | **80, 80** (1,173 moves) | 100, 103 | 101, 103 (46) |
+
+CRV: 80 where they have 95: I count every move of the windows, from the price 30 s before; they draw some and take out the usual distance. The share does not grow from 0.5 to 5 s: what is missing is not late, it never comes.
+**A hidden yes?** They looked after drawn moves only. I looked at every second: when Binance's price stands 0, 5, 10, 15, 20 or 30 bps beyond the price to be paid on Kraken 2 s later, take it, out after 10, 60 or 300 s. **CRV: 18 of 18 lose, -13.6 to -20.7 bps, all by about 4 errors or more.** ETH: 5 of the 6 that occur lose (-4.0 to -12.8); the sixth, +9.2 (4.7), is 7 cases.
+
+| C18, bps a round, all fees (error; rounds) | Claimed | Mine, fills proven | Mine, always FIRST in the queue | The same, no fee |
+|---|---|---|---|---|
+| CRV, 6 bps each side | -13.4 (0.9) | **-13.6 (0.8; 883)** | -13.1 (0.8) | -7.3 (0.7) |
+| CRV, 3 bps; 12 bps | -14.1 (0.8); -12.5 (1.2) | -14.2 (0.7); -12.3 (1.1) | -13.5 (0.7); -12.4 (1.1) | -8.0; -6.2 |
+| ETH, 6 bps | -7.0 (1.4) | -9.4 (3.1; 9 rounds) | the same | -3.3 (2.8) |
+| ETH, 3 bps | -8.6 (0.9) | -11.6 (1.8; 66) | -11.8 (1.8) | -5.9 (1.8) |
+
+**A hidden yes?** Their fear was the fills they could not prove. First in the queue, more than anyone can have, still loses, and on CRV with no fee at all.
+**To say beside it:** C17: four coins; a thin contract nobody watches is not excluded. C18: one rule (one second late, one unit, out at market after 60 s); it does not judge a professional next to the engine. On ETH 9 rounds prove little at 6 bps.
