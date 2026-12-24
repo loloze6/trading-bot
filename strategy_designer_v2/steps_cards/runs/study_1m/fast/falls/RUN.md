@@ -84,6 +84,29 @@ First way read, as written: the whole bot at half for 3 days from the first midn
 - Why the 8 worst falls do not hurt it: they are the average coin's losses; the bot had 2.2 % of the account net long, and part of it short.
 - **Its worst day, 2022-11-09 (-116), is one of them:** the second day after the quiet fall of 7 November 2022 14:00; the day before it (-70) the first. Of its 10 worst days since 2022, 4 follow a quiet fall within 3 days, 2 a shaken one, 4 none. To 2021: 0, 2 and 8.
 
+## 1b. A fight or a slide? (`fight.py`) How much prices swing, not how they went down
+Read on two lists: design's moments, and **the coins of the time** (each quarter the 25 most traded on Binance spot, 137 coins in all, dead ones in; the same sign made and paid on them): 75 moments to 2021, 109 since. My own rebuild of the checker's list: next 24 h +1.17 (1.4) and +0.94 (2.0); the checker has +1.15 and +1.02.
+
+**The shaken market holds on the coins of the time**, cut known at the time, next 24 h %:
+| | More agitated | Less | Link (errors) |
+|---|---|---|---|
+| 2018-21 | +3.31 (2.2); 26 | -0.65 (-0.5); 29 | +0.24 (2.1) |
+| **2022-26** | **+3.65 (4.8); 34** | **-0.28 (-0.5); 75** | +0.33 (3.4) |
+| Both | | | **+0.32 (4.3)** |
+More less less by year from 2019: +1.5, +4.4, +4.5, +6.2, +1.4, +7.1, +4.1, -1.0. Of the 12 worst, 2 were in the more agitated half (22 May 2021, 26 November 2020). But 159 of the 184 moments lie within 48 h of a design moment: other coins, dead ones in, mostly the same days. On the 25 that are not, too few to tell: +2.55 (6) and +1.53 (16).
+
+| Known at the sign | Link: design, both periods | Coins of the time, both | Reading |
+|---|---|---|---|
+| Swing of the average coin | +0.27, +0.11 | +0.17, +0.29 (all 3.5) | the same thing as agitation (0.85 alike) |
+| **Dollars traded over 30-day usual** | +0.19, +0.14 (all 2.5) | +0.20, +0.25 (all **3.5**) | **named**: much traded +2.10 (3.1), little +0.13 since 2022 |
+| **Straight** (distance over the sum of moves) | 0.00, -0.05 | +0.07, -0.13 | **nothing** |
+| Up hours, in usual hours | +0.09, +0.09 | -0.02, +0.24 | not in both |
+| Biggest hour's share | +0.02, -0.13 | +0.07, 0.00 | nothing |
+
+- **So not a fight against a slide.** (In a fall the up hours' share IS (1 - straight) / 2: one reading, not two.) The one place where a fight looks better: much swing since 2022 on the coins of the time, +3.12 against +0.36; to 2021 it is the other way, +1.35 against +2.46. Not in both: not kept.
+- Dollars traded and agitation go together (0.61): put side by side, neither passes 2 errors in every case. One fact with two faces: a fall in which much is moved and much is traded comes back.
+- 32 things read in all, 2 named; by luck 0.3.
+
 ## Three counts of falls: one line each, so that nobody mixes them
 | Whose | A coin is in it when | The market falls when | One entry | Prices | How many |
 |---|---|---|---|---|---|
@@ -111,6 +134,7 @@ First way read, as written: the whole bot at half for 3 days from the first midn
 | **In agitation the bot's bets against the last day are the steady ones**: 72 bps a unit held (4.2 errors), above 0 every year; those that follow it 52 (2.1), made in 2024 (186), about 0 in 2025-26 | 2022-26; 2018-21: 213 (6.0) and 49 (1.5) | the market's day is partly undone then (A30) | before costs; no family of followers is proven to lose | less weight on followers in agitation: a question, not a rule | `follow.csv`, `follow_strategies.csv` |
 | **The bot is twice as large in the agitated half of the shared falls, but its fall family is not**: 4.6 % against 2.2; the family 1.3 against 1.6 | 2022-26; 2018-21: 4.5 and 2.5, family 1.9 and 1.6 | measured; the rest of the bot grows there | the split is not yet confirmed (checker asked) | tried (2b): sizing it down after quiet falls costs in both periods | `size.csv` |
 | **The bot does not lose after quiet falls, so holding less there does not help**: +1.0, +2.6, +1.5 bps on the 3 days after, an ordinary day 1.3; at half for 3 days Sharpe 1.77 to 1.79 and worst fall 214 to 280 bps | 2022-26, 70 falls; 2018-21: 2.93 to 2.82 | measured: its side is small and mixed there | its worst day (2022-11-09, -116) does follow one | leave its size alone | `less.csv`, `less_after.csv`, `less_worst_days.csv` |
+| **The shaken market holds on the coins of the time, dead ones in**: +3.65 % (4.8) against -0.28; link +0.32 (4.3) over all years | 2022-26, 109 moments; 2018-21 +3.31 and -0.65, 75 | measured: it is swing, with dollars traded (3.5 errors), not the straightness of the fall (0.00 to -0.13) | 159 of 184 moments are the same days as design's; 2026 the other way (4 moments) | the split does not come from choosing today's coins | `fight.csv`, `fight_inside.csv` |
 | **A fall that goes lower after the buy is not a loser**: lower after 4 h, then +1.89 (3.3); higher, +0.27 | 2022-26; no difference to 2021 | - | the worst still lose 14 to 18 % | no stop in the first hours | `why_early.csv` |
 
 ## The next questions
