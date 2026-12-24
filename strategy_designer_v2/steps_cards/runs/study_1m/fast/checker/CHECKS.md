@@ -107,3 +107,26 @@ All correlations within rounding (0.005), all Sharpes equal: bot 2.62, half in l
 | twins on the 25 coins the bot trades; 15 minutes late | 2.52 (under the bot alone); 2.78 |
 
 By week the bot alone is 2.22, with learning 3.93, with twins 3.35. The bot's 2.62 to 2021 is 1.77 from 2022: at that level, learning at half of its Sharpe gives 2.44, twins at half 2.45 (correlations kept).
+
+## 9. Kraken Futures' candles open at the old trade: does it touch what trades today?
+**The fault: CONFIRMED** from the trades themselves (`candle_check.py`, 12 days 2023 to 2026, hours with a trade; BTC 2 hours a day only):
+| Of 100 hours | BTC | GRT | CRV | ZEC |
+|---|---|---|---|---|
+| Open = the close before | 100 | 100 | 100 | 100 |
+| Open = the hour's first trade | 4 | 1 | 8 | 3 |
+| Low, high = its own trades' | 100, 100 | 61, 67 | 88, 86 | 80, 84 |
+| Low, high = with the old close added | 100, 100 | 98, 99 | 100, 99 | 99, 99 |
+| First trade from the open, middle, bps | 1 | 39 | 12 | 12 |
+
+**The live portfolio (v8_24coins): the fault alone hardly moves it.** No strategy of the 15 reads an open; two, both daily, read a high and low (weights 0.333 and 0.1 of 1.969 in all). A day's high or low is the old trade on at most 8 days of 100 (TRX, GRT 19 to 21, BTC 1, ETH under 1).
+`live_high_low.py`: 19 of the 24 live coins (the research coins; LINK, SHIB, SOL, UNI, XLM left out), Futures' first day to 2026-08-31, equal money a coin; my rebuild gives the engine's position on 6,954 of 6,954 coin-days (279 held).
+| | Held coin-days | Positions that differ | Money placed otherwise | Gain, points, as read / corrected |
+|---|---|---|---|---|
+| 077-01.b1 (0.333), the fault alone | 257 | 15 (6 %) | 0.9 % | -1.5 / -1.7 |
+| 030-03 d1 (0.1), the fault alone | 2,149 | 291 (14 %) | 2.3 % | +11.7 / +12.3 |
+| 077-01.b1, all bars from the mark, paid at the mark | 280 | 121 (43 %) | 17 % | -1.3 / -0.6 |
+| 030-03 d1, the same | 2,233 | 1,474 (66 %) | 17 % | +10.3 / +9.8 |
+
+The mark set before the result (1 held day in 20, or a tenth of the gain) is passed on the count by both, and on the gain by the first alone, on 0.2 points in four and a half years. Two replay strategies that read them: 4 and 9 % of positions differ, gain unchanged to +0.5 points.
+Against the mark, most of the difference is not this fault: it is the mark's own highs, lows and closes, another price than the last trade.
+**Not measured:** the other readers of a high, low or open: 23 of the replay's 76 strategies in all (21 daily, 2 at 4h), 10 of v28's 36 (weight 0.22 of 1; 2 at 4h). A 4h bar meets the fault six times a day where a daily bar meets it once.
