@@ -1,4 +1,4 @@
-# What makes the months in which many coins soar (2026-12-24, 12:00 Paris)
+# What makes the months in which many coins soar (2026-12-24, 11:49 Paris)
 The bot, any basket of coins, and the loss of who sells them all come from those. Observation: 2022-01 to 2026-08 apart from 2018-09 to 2021. Proves nothing alone.
 
 ## Written before any figure
@@ -15,10 +15,10 @@ Known: coin-quarters that doubled are 8, 14, 13 in 2023-Q1, 2023-Q4, 2024-Q1, 6 
 **Expected (guesses):** coins soar in months when BTC rises, after it has risen for 90 days; the gain sits in a few common days; the restless and fallen coins soar; half is lost a month later; beforehand, BTC's 90 days and the share above the 200-day average speak a little; money traded rises with it, not before.
 **Why this can't leak:** lists and signs end the evening before the month; looks 1 to 4 and 6 describe months that are over; nothing after 2026-08-31 is read.
 
-## Seventh look, written before its figure (12:05 Paris): once the first large day has been seen, is anything left?
+## Seventh look, written before its figure (11:51 Paris): once the first large day has been seen, is anything left?
 Seen: three days make nine tenths of a soaring coin's gain, and they are largely the same days for all. **First large day:** at least a quarter of the coins of the month rise 10 % or more that day, and no such day in the 20 days before. From its close: the average coin and BTC over the next 5, 10, 20 days, beside the average of all days of the same year; each case shown. One definition, no other tried.
 
-# What was seen (12:15 Paris). Proves nothing alone; not rebuilt by a checker
+# What was seen (11:52 Paris). Proves nothing alone; not rebuilt by a checker
 **Many coins soar only in months when BTC itself rises by more than 5 %. It is one move of the market, made in three or four days, and it is where the bot earns 70 % of its money. Nothing known the evening before announced it since 2022, and following its first large day has not paid.**
 
 | | 2018-09 to 2021 | 2022 to 2026-08 |
@@ -64,7 +64,7 @@ The 11 seasons since 2022: 2022-03, 2022-07, 2023-01, 2023-12, 2024-02, 2024-03,
 **What does the bot do on and after those first large days?** Since 2022 the average coin gave back 4 % in 5 days; if the bot buys there, its entries of those days can be measured apart, year by year, on its own trades. Second: what separates the 11 months when BTC rose over 5 % and coins soared from the 13 when they did not.
 Not looked at: hours inside those days, news behind them, seasons before 2018-09.
 
-# Second part: who leads a season, and the doublings one by one (written before any of its figures, 12:20 Paris; two links asked by the study session)
+# Second part: who leads a season, and the doublings one by one (written before any of its figures, 11:54 Paris; two links asked by the study session)
 **A. Does a season come after BTC has led?** (fact A21: since 2022, agitated rises BTC led went on.) One new sign, the ninth: BTC's gain less the average coin's over the 30 days before the month. Link with the share that soars, 2018-21 and 2022-26 apart; and the 24 months since 2022 in which BTC rose over 5 %: the 11 with a season against the 13 without. Then inside: BTC less the average coin over the 10 and 30 days before the season's central day (the day that is most often among the soaring coins' 3 best), against all days.
 **B. The doublings.** The coin-months in which a coin of the 60 closed at twice its price of the month's start or more, 2022-01 to 2026-08 (106, those that cost the seller). *Judge:* the same in places 101 to 160 (105 cases).
 - **How:** days from the month's start to the double; part of the gain (logs) made on the best day and on the best 3; **with the market** if the average other coin's gain over the same days makes a third or more of the double (logs), **alone** if not. By year.
@@ -75,7 +75,7 @@ Not looked at: hours inside those days, news behind them, seasons before 2018-09
 **Expected (guesses):** A: BTC ahead before a season, weakly. B: more than half of the doublings since 2025 are alone, before that with the market; a third or more of the gain on the best day; young, small, restless coins; after an alone doubling the coin falls; the first jump comes back; openings explain under one in ten.
 **Why this can't leak:** as above; "after" starts at a close already known; the first day on another exchange is a description, not a signal.
 
-# Second part: what was seen (13:05 Paris). Proves nothing alone; not rebuilt by a checker
+# Second part: what was seen (12:05 Paris). Proves nothing alone; not rebuilt by a checker
 **A doubling is mostly the coin's own affair (73 of 106; 37 of 38 since 2025), made in a few days spread over two to three weeks. What announces it is only "a restless, young coin". Timing the market does not catch most of them, yet the bot, which follows each coin's price, gained in all 33 that happened to its coins: a third of its money.**
 
 ## A. Does BTC lead before a season? Not shown
