@@ -68,7 +68,21 @@ Net side at the midnight after, % of the account; gain in the 24 hours after the
 - The bot is already the right way round: 669 of the 800 bps it made after these falls since 2022 came in the agitated half.
 - **It is the OTHER strategies that make it so.** The fall family is as large or larger where falls go on (1.6 against 1.3 since 2022; link of its size with agitation -0.09), and its worst day of all, -75 bps, is there.
 - By year since 2022 the whole bot gained in every year in the agitated half: 7, 5, 34, 20, 19 bps a moment; in the other 7, 2, -8, 1, 4.
-- So the question for the fall family is its size by agitation, beside its hour. A question: the split was found on these same years.
+- Sizing the fall family by it was then tried: see 2b, it does not pay.
+
+## 2b. Should the bot hold less after the quiet falls? (`less.py`) No
+**It would have cost gain in both periods and made the worst fall deeper, not shallower.** The bot after a quiet fall is not a loser: +1.0, +2.6, +1.5 bps on the three days after (70 falls since 2022), like an ordinary day (1.3); +5.8, +3.0, +2.1 to 2021. It holds 2.3 % there, long and short.
+First way read, as written: the whole bot at half for 3 days from the first midnight after a quiet fall, true costs.
+| | Change, bps of the account a day (errors) | Sharpe | Worst fall, bps | Gain a day at the same worst fall | Worst day |
+|---|---|---|---|---|---|
+| 2018-21 | -0.15 (-2.6) | 2.93 to 2.82 | 185 to 187 | 2.59 to 2.41 | -80, same |
+| 2022-26 | -0.11 (-1.7) | 1.77 to 1.79 | 214 to **280** | 1.30 to **0.91** | -116 to -74 |
+
+- 36 ways a period were tried (whole bot, its longs, its fall family; half or none; 1 or 3 days; three kinds of falls): **none passes the mark** (0.05 of Sharpe in both periods and a smaller worst fall). The best since 2022, longs only at half, 1.77 to 1.88, is 2.93 to 2.87 to 2021. The same done at random midnights changes Sharpe by -0.04 in the middle, +0.10 at the 95th of 100 since 2022.
+- The fall family at half: 1.77 to 1.71 and 2.93 to 2.87. **This answers the question left open above: do not size the fall family down after quiet falls.**
+- After SHAKEN falls, holding less costs more (2.93 to 2.70; 1.77 to 1.68): the split is seen in the bot too, but as gain on one side, not as loss on the other.
+- Why the 8 worst falls do not hurt it: they are the average coin's losses; the bot had 2.2 % of the account net long, and part of it short.
+- **Its worst day, 2022-11-09 (-116), is one of them:** the second day after the quiet fall of 7 November 2022 14:00; the day before it (-70) the first. Of its 10 worst days since 2022, 4 follow a quiet fall within 3 days, 2 a shaken one, 4 none. To 2021: 0, 2 and 8.
 
 ## Three counts of falls: one line each, so that nobody mixes them
 | Whose | A coin is in it when | The market falls when | One entry | Prices | How many |
@@ -95,7 +109,8 @@ Net side at the midnight after, % of the account; gain in the 24 hours after the
 | **A shared fall comes back when the market is already shaken**: next 24 h +3.47 % (4.7 errors) in the more agitated half, -0.08 (-0.1) in the other; link +0.28 (2.9) | 2022-26, 109 moments; 2018-21 +2.84 and +1.93, link +0.27 (2.5) | guess: its sellers are done | two other lists, same way, smaller since 2022 (1.42 and 1.08; 1.82 and 1.03); 2026: 2 moments; one of 27 things read | the condition to freeze beside the plain rule | `agitated.csv`, `why_splits.csv`, `agitated_check.csv` |
 | **A third of the bot's gain comes in the 24 hours after shared falls**, on 6 % of days | 2022-26 33 %; 2018-21 35 % | measured at its midnight positions | what it does inside the day is not seen | being out on those days is the dear mistake; the new part is small | `bot.csv` |
 | **In agitation the bot's bets against the last day are the steady ones**: 72 bps a unit held (4.2 errors), above 0 every year; those that follow it 52 (2.1), made in 2024 (186), about 0 in 2025-26 | 2022-26; 2018-21: 213 (6.0) and 49 (1.5) | the market's day is partly undone then (A30) | before costs; no family of followers is proven to lose | less weight on followers in agitation: a question, not a rule | `follow.csv`, `follow_strategies.csv` |
-| **The bot is twice as large in the agitated half of the shared falls, but its fall family is not**: 4.6 % against 2.2; the family 1.3 against 1.6 | 2022-26; 2018-21: 4.5 and 2.5, family 1.9 and 1.6 | measured; the rest of the bot grows there | the split is not yet confirmed (checker asked) | size the fall family by agitation: to be tried once the split holds | `size.csv` |
+| **The bot is twice as large in the agitated half of the shared falls, but its fall family is not**: 4.6 % against 2.2; the family 1.3 against 1.6 | 2022-26; 2018-21: 4.5 and 2.5, family 1.9 and 1.6 | measured; the rest of the bot grows there | the split is not yet confirmed (checker asked) | tried (2b): sizing it down after quiet falls costs in both periods | `size.csv` |
+| **The bot does not lose after quiet falls, so holding less there does not help**: +1.0, +2.6, +1.5 bps on the 3 days after, an ordinary day 1.3; at half for 3 days Sharpe 1.77 to 1.79 and worst fall 214 to 280 bps | 2022-26, 70 falls; 2018-21: 2.93 to 2.82 | measured: its side is small and mixed there | its worst day (2022-11-09, -116) does follow one | leave its size alone | `less.csv`, `less_after.csv`, `less_worst_days.csv` |
 | **A fall that goes lower after the buy is not a loser**: lower after 4 h, then +1.89 (3.3); higher, +0.27 | 2022-26; no difference to 2021 | - | the worst still lose 14 to 18 % | no stop in the first hours | `why_early.csv` |
 
 ## The next questions
