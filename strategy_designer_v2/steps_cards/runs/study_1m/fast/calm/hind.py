@@ -34,17 +34,17 @@ def split(E, Q):
 def tim(e, M, a, b): z = e[a:b].dropna(); return (z - z.mean()) * M.reindex(z.index)
 def tw(x): u, e = ratio(x, pd.Series(1., x.index), x.index.to_period("W")); return u / e if e > 0 else 0.
 def hind():
-    K, Q, M = market(); S = pd.read_pickle(CA); I = pd.read_pickle(Path.home() / "fade_cache/ideas_clean.pkl"); inbot = set(json.loads((HERE.parent / "bot_held_by_window.json").read_text())["names"].values()); q = {}; P = {}
+    K, Q, M = market(); S = pd.read_pickle(CA); I = pd.read_pickle(Path.home() / "fade_cache/ideas_clean.pkl"); inbot = set(json.loads((HERE.parent / "bot_held_by_window.json").read_text())["names"].values()); inbot = {n.split("_run__")[-1] for n in inbot}; q = {}; P = {}
     for k, e in S.items():
         old = e[:"2021"].reindex(Q[:"2021"].index).dropna()
         if (old != 0).sum() < 100 or (e["2022":] != 0).sum() < 20: continue
         f, r = split(e, Q); sd = (old * M.reindex(old.index)).std()
         if not sd > 0: continue
-        n = I[k].net[:"2021"].dropna(); P[k] = (f / sd, r / sd); q[k] = {"bar": k.rsplit("_", 1)[1], "bot": k in inbot, "tg": n.mean() / n.std() * len(n) ** .5, "tr": tw(tim(r, M, None, "2021"))}
+        n = I[k].net[:"2021"].dropna(); P[k] = (f / sd, r / sd); q[k] = {"bar": k.rsplit("_", 1)[1], "bot": k in inbot, "tg": n.mean() / n.std() * len(n) ** .5, "tr": tw(tim(r, M, None, "2021")), "depth": k.split("_")[1:] and k.count(".")}
     q = pd.DataFrame(q).T; print("ideas kept", len(q), q.bar.value_counts().to_dict(), "in the bot", int(q.bot.sum()), "of", len(inbot)); bt = q.bot.astype(bool); R = []; sh = lambda x: float(x.mean() / x.std() * 365 ** .5)
     for bar in ("1d", "4h", "1h"):
         o = q.bar == bar
-        for lab, s in {"all": o, "failed": o & ~bt, "bot (hindsight)": o & bt, "past gain": o & (q.tg >= 2), "past gain, failed": o & (q.tg >= 2) & ~bt, "past rest": o & (q.tr >= 2)}.items():
+        for lab, s in {"all": o, "failed": o & ~bt, "bot (hindsight)": o & bt, "past gain": o & (q.tg >= 2), "past gain, failed": o & (q.tg >= 2) & ~bt, "past rest": o & (q.tr >= 2), "first ideas (no parent)": o & (q.depth == 0), "children, 1 or 2 deep": o & q.depth.isin([1, 2]), "children, 3 or deeper": o & (q.depth >= 3)}.items():
             ks = list(q.index[s])
             if len(ks) < 3: continue
             r = {"bar": bar, "ideas": lab, "number": len(ks)}
@@ -53,6 +53,23 @@ def hind():
                 for p, (a, b) in PS.items(): x = tim(B, M, a, b); r[f"{w} {p}"] = f"{sh(x):.2f} ({tw(x):+.1f})"
             one_ = [tw(tim(P[k][1], M, "2022", "2026-08")) for k in ks]; r["single ideas, rest 2022-26: share above 0 %, middle t"] = f"{100 * np.mean(np.array(one_) > 0):.0f}, {np.median(one_):+.2f}"; R.append(r)
     save(R, "hind"); q.to_csv(T / "hind_ideas.csv")
+def control():
+    """Added after hind's table was seen (every daily idea together: t 5.6 in 2022-26, failures in: too good to be believed as it is), before this one's result.
+    1. SLID: the same book's rest slid in time by 60 days or more, 500 times: is a t of 5.6 rare?   2. MECH, written by nobody: the day's move of the average coin over its usual one, as a straight sum of the ten things, the weekday, and the last day's fall and rise times agitation, least squares on days before 2022 only;
+    its TIMING on later days. If it has the same gain, the days could be told from the past alone; if not, the ideas' writers, who had read these years, are the likelier source.   3. link of the ideas' rest with MECH, and with each of its new things: what the rest is made of."""
+    K, Q, M = market(); S = pd.read_pickle(CA); P = []
+    for k, e in S.items():
+        o = e[:"2021"].reindex(Q[:"2021"].index).dropna()
+        if k.endswith("_1d") and (o != 0).sum() >= 100 and (e["2022":] != 0).sum() >= 20 and (sd := (o * M.reindex(o.index)).std()) > 0: P.append(split(e, Q)[1] / sd)
+    B = pd.concat(P, axis=1).mean(axis=1); rng = np.random.default_rng(2); z = B["2022":"2026-08"].dropna(); t0 = tw(tim(z, M, "2022", "2026-08")); sl = [tw(tim(pd.Series(np.roll(z, int(rng.integers(60, len(z) - 60))), z.index), M, "2022", "2026-08")) for _ in range(500)]; print("t seen", round(t0, 2), "| slid: 5, 50, 95, 99.8 of 100", np.round(np.quantile(sl, [.05, .5, .95, .998]), 2))
+    vol = M.abs().rolling(30).mean().shift(1); m1 = K.m1 / vol; ag = Q.ag + .5; W = pd.get_dummies(pd.Series(Q.index.dayofweek, Q.index)).astype(float).iloc[:, 1:]; W.columns = [f"weekday {c}" for c in W]; new = pd.concat([W, pd.DataFrame({"fall": m1.clip(upper=0).clip(lower=-4), "fall x agitation": m1.clip(-4, 0) * ag, "rise x agitation": m1.clip(0, 4) * ag})], axis=1); A = pd.concat([Q, new], axis=1).dropna(); y = (M / vol).clip(-4, 4).reindex(A.index); R = []
+    for lab, X, tr in (("ten things", A[list(Q)], A.index < "2022"), ("ten + weekday + falls in agitation", A, A.index < "2022"), ("weekday + falls in agitation only", A[list(new)], A.index < "2022")):
+        U = np.c_[np.ones(len(X)), X]; b = np.linalg.lstsq(U[tr], y[tr], rcond=None)[0]; f = pd.Series(U @ b, X.index) / vol.reindex(X.index); r = {"written by nobody": lab}
+        for p, (a, c) in PS.items(): x = tim(f, M, a, c); r[p] = f"{float(x.mean() / x.std() * 365 ** .5):.2f} ({tw(x):+.1f})"
+        r["link with the ideas' rest, 2022-26"] = round(float(f["2022":].corr(B["2022":])), 2); R.append(r)
+    save(R, "hind_control"); C = pd.concat([new, Q], axis=1); B_ = B.dropna(); X = np.c_[np.ones(len(B_)), C.reindex(B_.index).fillna(0)]; tr = np.asarray(B_.index < "2022"); g = pd.Series(X @ np.linalg.lstsq(X[tr], B_[tr], rcond=None)[0], B_.index); R = []
+    for lab, e in (("ideas' rest", B_), ("of it, weekday and falls in agitation", g), ("what is left", B_ - g)): R.append({"part": lab, "swing": round(float(e["2022":].std() / B_["2022":].std()), 2)} | {p: f"{100 * float(tim(e, M, a, c).mean() / tim(B_, M, '2022', '2026-08').mean()):.0f} ({tw(tim(e, M, a, c)):+.1f})" for p, (a, c) in PS.items()})
+    print("gain, in % of the rest's own mean of 2022-26"); save(R, "hind_made_of")
 def what():
     K, Q, M = market(); K = K["2018-09":]; Q = Q["2018-09":]; X = pd.concat([pd.read_csv(HERE.parent / f"bot_by_strategy_{f}.csv.gz", parse_dates=["day"]) for f in ("to_2021", "from_2022")]); n = X.groupby("day").coin.nunique(); nm = json.loads((HERE.parent / "bot_held_by_window.json").read_text())["names"]; X = X[X.bar == "1d"]; E = (100 * X.pivot_table(index="day", columns="strategy", values="held", aggfunc="sum").div(n, axis=0)).reindex(K.index).fillna(0)
     Q.index.name = None; tr = np.asarray(Q.index < "2022"); A = np.c_[np.ones(len(Q)), Q]; B = np.linalg.lstsq(A[tr], E.sum(axis=1)[tr], rcond=None)[0]; tot = E.sum(axis=1); rest = tot - A @ B; R = []; mean = {p: rest[a:b].mean() for p, (a, b) in PS.items()}
