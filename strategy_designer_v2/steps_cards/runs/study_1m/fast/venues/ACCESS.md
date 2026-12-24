@@ -1,4 +1,4 @@
-# Venues: who may open an account, and what happens to the money (read 2026-12-24, 07:15 to 08:40 Paris)
+# Venues: who may open an account, and what happens to the money (read 2026-12-24, 07:10 to 07:35 Paris)
 For **an individual living in France**. Facts and their addresses only; no advice, and none to go round a rule. "Not known" where I did not find it. [P] = read on the place's or the authority's own page from here; [S] = only seen as an extract in a search result, the page itself not read.
 **A place that does not list France as excluded has not said it is allowed to serve it.** ESMA (24 Feb 2026) [P]: contracts sold as "perpetual futures" on crypto are likely to fall under the national rules on CFDs (limited borrowing, risk warning, loss limited to the account),
 whatever their name: esma.europa.eu, ESMA35-243228190-8024.
