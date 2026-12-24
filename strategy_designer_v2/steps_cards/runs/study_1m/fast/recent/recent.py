@@ -203,9 +203,9 @@ if __name__ == "__main__":
         for f in sorted(KEEP.glob("*.npz")):
             z = np.load(f); n = str(z["name"])
             if n not in own or "D1" not in z.files: continue
-            s = []; names.append(n); L = NB * B
+            s = []; names.append(n); L = NB * B; first = int(np.argmax(np.abs(z["D0"]).sum((1, 2)) > 0)) * B
             assert np.allclose(z["D0"][np.arange(NB), np.arange(NB)].reshape(L), z["G0"][:L], atol=1e-5), n      # each block on its own days: the real gain
-            for late in (0, 1): g = z[f"D{late}"][np.arange(NB)[None], perm].reshape(1000, L).astype(float); d = g - z[f"K{late}"][:L]; first = int(np.argmax(np.abs(z[f"D{late}"]).sum((1, 2)) > 0)) * B; d, g = d[:, first:], g[:, first:]; s.append((d, g))
+            for late in (0, 1): g = z[f"D{late}"][np.arange(NB)[None], perm].reshape(1000, L).astype(float); d = g - z[f"K{late}"][:L]; d, g = d[:, first:], g[:, first:]; s.append((d, g))
             (d, g), (l, _) = s; q = lambda x: x.mean(1) / np.where(x.std(1, ddof=1) > 0, x.std(1, ddof=1), np.inf) * x.shape[1] ** .5; y = yr[first:]; m = z["M"][:L].reshape(NB, B)[perm].reshape(1000, L)[:, first:].astype(float); e = m - m.mean(1, keepdims=True); own_g = g - ((g * e).sum(1) / (e ** 2).sum(1))[:, None] * m
             t = q(d); ST.append({"t": t, "tg": q(g), "tm": q(own_g), "ok": (l.mean(1) > 0) & np.all([d[:, y == k].mean(1) > 0 if (y == k).any() else np.zeros(1000, bool) for k in (2022, 2023, 2024)], 0)})
         S = {k: np.stack([x[k] for x in ST]) for k in ST[0]}; best = np.where(S["ok"], S["t"], -9).max(0); real = [own[n] for n in names]; np.savez_compressed(CACHE / "shuffled.npz", names=names, **S)
