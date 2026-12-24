@@ -22,7 +22,7 @@ More buyers' money than usual within 1 % of the price comes before a FALL, mostl
 | 4 market, 120 h, buys only (best t) | 2.52 | 1.85 | 1.72 | 1.95 | 1.87 | 1.74 | 2.12 | -1.9 |
 | 8 market, own moves out, 120 h | 2.32 | 1.75 | 1.18 | 2.11 | 1.80 | 1.55 | 2.25 | +6.3 |
 | 9 coins against coins, 24 h | -3.92 | -2.84 | -2.24 | -3.29 | -2.74 | -5.61 | -3.97 | -4.7 |
-- 9 of the 12 are above 0 in both years, on Kraken, and one hour late. Rule 4 is mostly being long in two rising years (link with the market 0.83). Rule 2 is the honest one: no link with the bot (0.01) or with rises, and it earns in falling months; but two years cannot show a Sharpe of 1.3 (its t is 1.73, the mark is 2.9).
+- 10 of the 12 (all but 9 and 10, coins against coins) are above 0 in both years, on Kraken, and one hour late. Rule 4 is mostly being long in two rising years (link with the market 0.83). Rule 2 is the honest one: no link with the bot (0.01) or with rises, and it earns in falling months; but two years cannot show a Sharpe of 1.3 (its t is 1.73, the mark is 2.9).
 - Expected before: 120 h between 0 and 1.2, t under 2. Found a little better, same verdict.
 
 ## Why? Three guesses, none holds (why.json)
