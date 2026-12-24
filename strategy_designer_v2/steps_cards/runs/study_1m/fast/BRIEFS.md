@@ -31,6 +31,7 @@ Known at the start (finding 27; the design session's table):
 16. **A final candidate is read from 2022 only after**: the checker has rebuilt it to 2021; its neighbouring settings are shown (rule 11); and the reading, in ONE run, covers the prices the bot would trade (Kraken Futures' own from 2022-03) beside the source it was chosen on. It holds only if both give Sharpe 0.5 or more after costs and both still earn one bar late. **Kraken Futures is judged on its MARK price** (`https://futures.kraken.com/api/charts/v1/mark/PF_<COIN>USD/<bar>`, BTC is XBT), made from quotes: its last-trade candles are stale (measured 2026-12-24 on 10 hours of April 2022: no trade in 72 % of BTC's minutes, 95 % or more on ADA and LTC; in June 2026 2, 25 and 54 %), while the mark price repeats itself in 0 to 4 % of them. The figure on last trades is shown beside.
 
 17. **Our 25 coins flatter the years to 2021** (direction 1, 2026-12-24: they were picked as coins alive in 2026; inside the 25 most traded of each day, ours earned about 1.2 to 2 times more a dollar than the others). So a candidate chosen on them is also run, unchanged, to 2021, on **the 25 coins most traded at the time**, dead ones in (`scales/at_the_time.py`, `merged` and `members`). It goes to its final reading only if there its Sharpe after costs is at least 0.5 and it still earns one bar late. Not a new variant. (A rule on 15-minute bars: the same list, its own candles.)
+18. **The recent-years mode, for new ideas only** (exception of 2026-12-24, `../../STUDY_1M_RUN.md`): choose on 2022-01-01 to 2024-12-31, with rule 4's bar for t by number of variants, gain one bar late, and each of the 3 years above 0; show the result to 2021 where data exists. Then the checker rebuilds it, and only after my yes it is read once on 2025-01-01 to 2026-08-31: Sharpe 1.0 or more on Binance and on Kraken's mark, above 0 one bar late and without its 20 best days. Never the 28-day ranking, the waiting orders, the learning model, nor their close variants. **Never print, plot or load into a choice a result from 2025 on.** A coin is in only from the day it was listed, and rule 17's list of coins most traded at the time comes beside our 25.
 
 ## Boundaries (the operator's, through the design session)
 - Work only on your branch, named in your launch message. Commit and push often: containers restart. Nothing goes into the working branch or master. No pull request.
@@ -162,6 +163,33 @@ Question: **when Binance's price moves, does Kraken Futures' tradable price foll
 - **The trap:** a last trade is not a price one can have. An old trade far from Binance is not a gain: the quotes have moved already. Judge on the mark price and on the first Kraken trade that comes AFTER the decision, never on the last one before it. The live bot's orders leave 16 to 28 seconds after the hour: assume one full minute.
 - Then, only if the measure shows more than 15 bps left after a minute: one or two rules, written before, 9.5 and 15 bps a side, a bar by rule 4, one minute late.
 - Not a race for speed: what needs less than a minute is not for this bot.
+
+## Direction 12: `fade`, why the bot itself earns less each year
+Question: **the bot's Sharpe went from 2.6 (to 2021) to 1.8 (2022-24), then 0.7 (from 2025): what of the fall is ideas chosen on flattering years, what is the market, what is cost, what is coins?** No new strategy, no choice, no portfolio: a measure, by strategy and by year.
+- Read first `../../WHY_V8_STOPPED_EARNING_RUN.md`: what is there is known, do not redo it. The late years may be shown for the bot (they are already known), never used to choose.
+- For each of the 15 strategies and each year: gain before costs a dollar traded, costs, funding, dollars traded, share of winning trades, size of the average win and loss. So: does the gain a trade shrink, or the number of trades, or do costs weigh more?
+- The years the strategy was CHOSEN on against those it never saw (its record's folds): how large is the fall on the first unseen year? That part is the choice, not the market. Compare with simple untouched yardsticks over the same years (always long; the plain trend at 5, 20, 60 days; hour-to-hour and day-to-day follow-through; the average swing; how alike the coins move): did they fade alike?
+- By coin: the same coins all along, or the ones listed later? By hour and day of week?
+- End with a table that shares the fall among the causes, with how sure each line is, and what each implies for how the next strategies should be chosen.
+
+## Direction 13: `delay`, how fast each gain goes
+Question: **how much of each idea's gain is left when the order goes 1, 5, 15, 60 minutes after the bar closes?** It says which ideas an hourly bot can ever hold, and whether the bot loses by its own delay.
+- One-minute prices (Binance's public archive; Kraken's mark from 2022-03). First the bot itself: its changes of position (`bot_positions*.csv.gz`), executed at 0, 1, 2, 5, 15, 30, 60, 240 minutes: gain before costs in bps a dollar traded, by strategy speed (1 h, 4 h, 1 d), 2016-21 and 2022-24. The live orders leave 16 to 28 seconds after the hour.
+- Then each family of ideas of the night, failed ones too, from the shared signals (rule 15), to 2021 only for those already read later.
+- The reverse too: does waiting ever pay (a better price some minutes later)? If so, by how much, in how many years, and does it survive 15 bps?
+- End with one table: idea, gain at once, half-life in minutes, what is left after a minute less 9.5 bps.
+
+## Direction 14: `positions`, who holds what
+Question: **do the number of open contracts, the share of accounts long, and the swing that options expect say where the price goes in the next 4 hours to 5 days?** This data hardly exists before 2021: no session could judge it. Rule 18 holds.
+- Free data: Binance's public archive `data/futures/um/daily/metrics/<COIN>USDT/` (every 5 minutes: open contracts, long against short of the large accounts and of all, buyers' share of trades); Deribit's public volatility index (`get_volatility_index_data`, BTC and ETH, no key). Check from which day each is complete, and at what time each row is really known: assume at least 5 minutes later. Rows revised or filled in later: say so. A "why this can't leak" note for each.
+- Ideas, written before with their reason: price up with contracts up (new buyers) against price up with contracts down (sellers closing); the crowd far to one side; large accounts against small ones; a sudden fall of open contracts (forced closures seen directly, which direction 3 could only guess); options expecting more or less swing than what comes.
+- As a signal alone, and as a condition on simple entries. At most 30 variants.
+
+## Direction 15: `recent`, the simple families chosen on recent years
+Question: **which of the simple ideas already written work in 2022-24, though they were set aside on the years to 2021?** Rule 18 holds.
+- The families of directions 1, 4, 6, 7, 8 and 9 as they are written, with their settings, no new one: trends and reversals from 1 hour to 5 days, patterns, hours and days, gaps to spot, breaks after calm. Not those read after 2022 already. Leave out what a brief excluded for a fault.
+- Write the list and its count BEFORE running. Many are tried at once: the bar for t follows the count, and add this check: how many would pass on the same list with the days shuffled in blocks of 20?
+- Say for each kept one whether it also held to 2021. Say too whether, over the whole list, what worked to 2021 still works in 2022-24 (the link between the two t values): that alone tells how much the old years are worth for choosing.
 
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.

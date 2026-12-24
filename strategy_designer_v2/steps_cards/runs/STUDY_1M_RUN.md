@@ -304,6 +304,25 @@ Set aside: a pre-trained price model (Kronos): its training years very likely co
 | **What is special to our venue: Kraken Futures' prices behind the others'** | NOT looked at. Its last trades lag (2022: no trade in most minutes); learning gives 1.13 at the mark and 0.46 at the first trade. Direction 11 |
 | The real cost and the real fill on Kraken | being recorded (directions 5 and 10) |
 
+## An exception to data_use.md, for this study only (2026-12-24 01:40 Paris)
+Given by the design session on the autonomy the operator gave for the night; the operator is told in the morning and may take it back. `common/data_use.md` is unchanged.
+**New ideas may be chosen on 2022-01-01 to 2024-12-31 and read ONCE on 2025-01-01 to 2026-08-31.** Conditions:
+1. New ideas only: not the 28-day ranking, the waiting orders, this learning model, nor a close variant (their results by year are known; a changed one is judged only on days nobody has seen).
+2. The result to 2021 is shown where the data exists; an idea that clearly loses there says why the market changed.
+3. A higher mark: Sharpe 1.0 or more on both price sources after costs, above 0 one bar late, and above 0 without its 20 best days.
+4. All readings of 2025-26 are counted together, and the count stands beside each pass.
+5. A pass is a candidate, not a find: it comes with its forward run on paper in words (no order, no key, public prices), its first day, and after how many days it says something.
+
+**How likely the mark is to be passed** (`study_1m/short_reading.py`, random gains, 607 days; written before any such reading):
+| True Sharpe | 0 | 0.5 | 1 | 1.5 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| Sharpe 1.0 or more | 10 % | 26 % | 50 % | 74 % | 90 % | 99 % |
+| and above 0 without its 20 best days | 1 % | 5 % | 18 % | 41 % | 68 % | 96 % |
+
+So a pass means something, and **a fail does not say the idea is worth nothing**: a true Sharpe of 1 fails four times in five. Readings of 2025-26 under this exception so far: **0**.
+
+**Third wave (from 02:45 Paris):** 12 `fade`, why the bot itself earns less each year (no new strategy); 13 `delay`, how each gain fades 1, 5, 15, 60 minutes late; 14 `positions`, who holds what (open interest, long against short, options' expected swing), data that exists only since about 2021; 15 `recent`, the simple families already written, chosen on 2022-24. Sizing the bot's trades by a forecast of the move's size, also suggested, was measured in direction 1: it does not choose the bot's better trades.
+
 ## Child sessions (opened from 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
 | Session | Id | Branch |
 |---|---|---|
