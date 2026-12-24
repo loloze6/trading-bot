@@ -29,6 +29,21 @@ Rules and readings were committed before any figure (`choose.py`'s header). 748 
 5. Picked at random, as many ideas as (a): 1.23 to 1.47 (90 of 100). (a) is inside, (b) above all 300 picks; but (b) keeps fewer ideas than these picks and its lead is one year, so this is no proof.
 6. At this mean and this swing from year to year, telling (b) from (d) would take about 24 starting years. **Six cannot settle such questions:** a rule for choosing must rest on its reason, not on this kind of test.
 
+## The weak years apart, as the unseen year (`weak_years.py`; points of the year, the book sized to 20 % a year on its past swing; 5 to 95 of 100)
+| Rule | 2022 (727 ideas) | 2025 (743) | 2018 (95 ideas only) | 2026 to August (171 only) |
+|---|---|---|---|---|
+| (a) | -0.5 (-10 to 13) | 8.0 (-11 to 31) | -1.2 | 9.7 (-14 to 21) |
+| (b) | **37.1 (8 to 74)** | 4.8 (-11 to 25) | 3 ideas kept | 13 ideas kept: 13.2 |
+| (c) | **39.1 (8 to 79)** | -0.1 (-26 to 30) | none kept | none kept |
+| (d) | -6.5 (-17 to 9) | 2.1 (-15 to 26) | 4.7 (-8 to 15) | 14.6 (-5 to 23) |
+| (e1) | -3.5 (-14 to 11) | 4.3 (-15 to 28) | -2.5 | 9.9 |
+| (e2) | 21.1 (-3 to 51) | 4.5 (-14 to 23) | 3 kept | 9 kept: 15.1 |
+
+- **2022: choosing on what is left without the market, or on falling months, paid** (37 and 39 points against -0.5 and -6.5): the only gains here whose error excludes 0.
+- **2025: no rule did**, all between -0.1 and 8.0, all inside the error; today's bar is the highest.
+- 2018 and 2026 test almost nothing: few ideas have a record there (2018: a past of two rising years only), another and narrower pool than the other years', and (b), (c) keep 13 ideas or fewer. They are shown, not counted.
+- So one weak year says yes and one says no. "Ask new ideas to earn in weak years" is reasonable for what the portfolio lacks; **these data do not show that it works.**
+
 ## Proposed to the operator (nothing is changed)
 Keep the bar as it is. Beside each idea's t, SHOW two figures: the t once the market's line is taken out, and the gain in falling months. They do not choose better; they say what kind of bet it is, which is what a portfolio lacking weak-year earners needs to know.
 

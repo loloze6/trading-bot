@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent), str(HERE.parents[1])]; import fast; from cross_section import cn
 T = HERE / "tables"; YS = range(2020, 2026); WEAK = (2022, 2025); NAMES = {"a": "t of 2 on the past", "b": "t of 2, market taken out", "c": "t of 2, and falling months half as good", "d": "no choice, every idea", "e1": "a, best of each family", "e2": "b, best of each family"}
-def prices(): C = pd.DataFrame({c: pd.read_csv(fast.cs.LOCAL / f"kraken_{c}USD_1d.csv", usecols=["timestamp", "close"], index_col=0, parse_dates=True).close for c in cn.common_record_coins()}); C.index = pd.to_datetime(C.index).tz_localize(None).normalize(); C = C[~C.index.duplicated()].asfreq("D")["2015":"2025-12-31"]; C = C.where(C.notna().cumsum() > 90); r = C.pct_change(fill_method=None).clip(-.9, 3); p = np.sign(C / C.shift(20) - 1).shift(1); return r.mean(axis=1).fillna(0), (p * r).mean(axis=1).fillna(0)
+def prices(): C = pd.DataFrame({c: pd.read_csv(fast.cs.LOCAL / f"kraken_{c}USD_1d.csv", usecols=["timestamp", "close"], index_col=0, parse_dates=True).close for c in cn.common_record_coins()}); C.index = pd.to_datetime(C.index).tz_localize(None).normalize(); C = C[~C.index.duplicated()].asfreq("D")["2015":"2026-08-31"]; C = C.where(C.notna().cumsum() > 90); r = C.pct_change(fill_method=None).clip(-.9, 3); p = np.sign(C / C.shift(20) - 1).shift(1); return r.mean(axis=1).fillna(0), (p * r).mean(axis=1).fillna(0)
 def tval(x): return x.mean() / x.std() * len(x) ** .5 if len(x) > 2 and x.std() > 0 else 0.
 def keep(past, on, m, tr):
     """one row an idea: what the rules read, past days only"""
