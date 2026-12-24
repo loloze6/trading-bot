@@ -198,3 +198,4 @@ The verdict holds in each of them. But "no cost can change it" is true of the fr
 
 `PF_SPXUSD` is a coin (0.27 USD), not the index. The volumes are a holiday's too. Seven samples fell before New York's early close (19:00 Paris), 13 after. The sampler was stopped by its own time limit, nothing lost.
 
+Not measured again on an ordinary day: the study session dropped it (24 December), no price can change the verdict. The costs above stay Christmas Eve's: do not reuse them as ordinary ones.
