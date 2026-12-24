@@ -57,9 +57,10 @@ SUNK as a rule by the mark written before, both ways. It was no longer blind: `r
 | Signals of the common move stopped in January 2025, the book's nine months later | average of 21 signals: 0.046 in 2024, 0.004 since; the book's best cut 2025-10-18, luck does as well 28 times in 100 | 2024-26 | unknown | dates not proven | a rule on the common move must show itself after 2025-01 | `book/change.md` |
 | In 2026 the money near the price is thinner beside the far money | within 1 %, of that within 5 %: 35 to 25 % | 21 coins | unknown | Binance only | cost of large orders: look again at 2026 | `book/change.md` |
 | After a fall of 5 % in 5 days, the next 5 to 10 days are the year's, not the dip's | the dip's part -72 and -40 bps (1.0 and 0.4 errors); years follow their own average at 0.69 and 0.83; same after a rise | 2018-26, 167 events, our coins | the common drift | nine years, nine cases | no rule on "buy the dip" or "sell the dip" at this size | `book/dips.md` |
+| The two exchanges' books lean each their own way | link -0.02 (-0.17 to 0.13), 117 moments; coin by coin 0.01 | 2023-24, 25 coins, Kraken rebuilt at 0.83 of the live book | each place has its own makers (guess) | a single instant of Kraken against Binance's hour | a signal from a book is that exchange's only | `depth/kraken_a.json` |
 | Binance's book archive is frozen 2025-04-16 to 05-19 and broken 2025-10-10 to 10-15 | all coins; 82 % of coins | Binance | its recorder | - | leave these hours out | `book/faults.md` |
 
-Kraken against Binance (depth/kraken_a.py): still being fetched; 2,553 of 2,739 books in, not read before it is complete.
+**Kraken's own book says nothing of the kind** (depth/kraken_a.json): on 117 moments of 2023-24 the two exchanges' signals have a link of -0.02 (0.5 needed). Who waits near the price is a matter of the exchange.
 
 ## Is it the dip or the calendar? The calendar (dips.md, one look, prices alone, 2018-01 to 2026-08)
 167 times the average coin lost 5 % or more in 5 days (one vote an event, 10 days apart).
