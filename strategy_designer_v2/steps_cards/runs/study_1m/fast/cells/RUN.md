@@ -1,4 +1,4 @@
-# Dig 3, `cells`: the net gain a dollar, cell by cell, and why (2026-12-24, first map 12:30 Paris)
+# Dig 3, `cells`: the net gain a dollar, cell by cell, and why (2026-12-24, first map 11:55 Paris)
 Observation of 2022-01 to 2026-08 (rules 19 to 21): facts, not verdicts. **These years prove nothing alone**: what is named here was seen first. Prices: Binance spot, hourly; each coin's own cost of each year (`spread/by_coin.csv`); 2.8 million
 trades of 118 effects (the 106, learning, the bot's 11 hourly strategies). Proof of the build: the 106 give back their published Sharpe of 2022-24 within 0.01 (`tables/proof.json`). Each step's questions were committed before its figures.
 
@@ -43,7 +43,7 @@ trades of 118 effects (the 106, learning, the bot's 11 hourly strategies). Proof
   seen. (Learning's published line, 1/25 a coin at 9.5 bps, is another account: more spread out, so not to be compared.)
 - One hour late: 0.07 and 0.09 % a day instead of 0.15 and 0.13.
 - Room: in 2025 and 2026 its middle order is 1 % of the coin's hour on Kraken Futures for an account of 11,000 to 17,000 USD.
-- 0.01 % left on a trade and 100 trades a day would be 1 % a day only if each trade used the whole account. With the money shared, 100 trades a day of a fifth are 20 accounts: here no cell keeps a net gain above 0 at more than 3 a day.
+- 0.01 % left on a trade and 100 trades a day would be 1 % a day only if each trade used the whole account. With the money shared, 100 trades a day of a fifth are 20 accounts: of the four things watched here, the one that trades 6 accounts a day loses, those that earn trade 0.6 to 2.6.
 
 ## The trap I fell in, and what it taught
 Counted by coin-hour, buying after a fall gave +90, +94, +110, +65, -25 bps; the account made -7, +68, +33, -13, +5. An hour with 20 coins counts 20 times in the first, once in the second. The difference WAS the fact: the gain is in the shared falls.
