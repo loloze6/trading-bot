@@ -358,6 +358,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 64. **Why the market comes back after a shared fall: not because of forced sales, as far as can be seen** (dig 12, `fast/falls/forced/RUN.md`; 158 falls; not checked): forced sales are 30 times more frequent in these falls, but the return does not grow with their part (-0.06, error 0.08). The fact (B19, A23) stands without a reason.
 
+65. **The eight true ideas of other markets held as one book: not enough, closed** (dig 11, variant 14, one frozen reading, `fast/second_book/RUN.md`; not rebuilt). Sharpe to 2021: 0.79 at no cost, 0.57 at Kraken Futures' costs of that evening (0.86 asked); chosen only on the years before each: 0.35; 2018-21 alone -0.03; beside the bot 2.62 to 2.47. Their links (mean 0.16) are what stops them: 6 such ideas would do if truly unlinked. 2022 on not read. (Volumes of finding 21: the S&P 500's contract is PF_SPYXUSD; PF_SPXUSD is a coin.)
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 

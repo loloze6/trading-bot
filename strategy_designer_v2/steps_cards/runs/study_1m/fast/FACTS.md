@@ -181,7 +181,7 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | G11 | A coin that rose looks well chosen afterwards | ours against alike coins +21 euros of 36; random sets of coins still living only 3 | measured | compare any choice of coins with coins that looked the same THEN | `later/choice/` |
 
 ## H. Other markets: 12 published ideas, read as published (dig 11, `second_book/`; not rebuilt by the checker)
-Before costs, years to 2021. After 9 bps a side two passed to 2021 (trend 0.52, winter 0.49); the trend, read once on 2022-26: 0.18 (0.47), beside the bot 1.77 to 1.60. No second book.
+Before costs, years to 2021. After 9 bps a side two passed to 2021 (trend 0.52, winter 0.49); the trend, read once on 2022-26: 0.18 (0.47), beside the bot 1.77 to 1.60. No second book. The eight held together (variant 14, frozen): 0.79 at no cost, 0.57 at Kraken Futures' costs, 0.35 when chosen only on the years before; 0.86 was asked: their links (mean 0.16) leave too little spreading.
 | # | Fact | Size and error (before costs) | Years, markets | Left after publication | Why | Where it stops | What it can serve |
 |---|---|---|---|---|---|---|---|
 | H1 | **The night pays, the day does not need to** (4) | Sharpe 0.95, t 5.1; 2.2 bps a dollar traded | 1993-2021, SPY QQQ; every stretch above 0 | all: 0.91 then 0.99 | guess: paid for news one cannot trade | 9 bps a side: -2.98 | when to hold an index held anyway: enter before the close, not after the open |
