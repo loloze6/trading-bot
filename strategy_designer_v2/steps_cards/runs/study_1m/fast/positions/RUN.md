@@ -1,0 +1,30 @@
+# Direction 14: `positions`, who holds what (started 2026-12-24, 01:40 Paris)
+
+Question: do the number of open contracts, the share of accounts long, and the swing options expect say where the price goes in the next 4 hours to 5 days?
+**Years: 2022-01-01 to 2024-12-31 choose (rule 18). Nothing after 2024-12-31 is fetched by any script here.** Same session as direction 6 (events).
+
+## Rules and ideas, committed before any price was put beside this data
+**Data.** Binance's archive, a row every 5 minutes (`fetch_metrics.py`): a row counts 10 minutes after its stamp, and dies after 70. Deribit's volatility index, hourly closes. Whether Binance filled in or corrected rows later cannot be seen.
+It is Binance's crowd; the bot trades Kraken: a signal, not a price it can have.
+**Usual** = the coin's own last 30 days (at least 20). "z of a change" = the change over its usual swing; "z of a level" = distance to its 30-day mean over its usual swing.
+**Position** = the last signal, kept for its length, a newer one replaces it; size 1. Ranks: once a day at 00:00 UTC, long the third at one end, short the third at the other, at least 9 coins.
+**Judge.** `fast.py`, hourly bars, `panel("1h", late=True)`: 25 coins, Kraken's prices, 9.5 bps, funding. **Bar for 21 variants: t 2.9; still earning one hour late; Sharpe above 0 in each of 2022, 2023, 2024.**
+A variant that passes is then shown on Binance's own perpetual prices, on the 25 perpetuals most traded at the time (dead ones in; needs Sharpe 0.5 and a gain an hour late), its neighbours a third shorter and longer, at double cost.
+
+| # | Name | Rule | Way, and why |
+|---|---|---|---|
+| 1-3 | new_4, new_24, new_72 | over 4, 24, 72 h: price moved by z over 1 either way AND open contracts rose by z over 1; kept as long | **follow the move**: new money pays to take that side |
+| 4-6 | closing_4, _24, _72 | the same move, open contracts FELL by z over 1 | **against the move**: it was made by people leaving, not arriving |
+| 7, 8 | crowd_24, crowd_120 | share of all accounts long, z of its level over 2 (either way); kept 24, 120 h | **against the crowd**: small accounts are late |
+| 9 | crowd_rank | the same z ranked across coins, daily | long the least crowded, short the most |
+| 10, 11 | large_24, large_120 | large accounts' long share by size less all accounts' share (logs), z over 2; kept 24, 120 h | **with the large** |
+| 12 | large_rank | the same z ranked across coins, daily | long where the large are longer than the small |
+| 13-15 | forced_1_4, forced_1_24, forced_4_24 | open contracts fall by z over 4 within 1 h (kept 4, 24 h) or 4 h (kept 24 h) | **against the price's move of those hours**: forced closures push it too far |
+| 16 | full | value of open contracts, z of its level over 2, and price up over 30 days | short 120 h: too many borrowed longs |
+| 17 | fear_jump | BTC's volatility index up by z over 2 in 24 h | long every coin 24 h: fear overshoots |
+| 18 | fear_paid | index less BTC's own swing of the last 30 days, above its middle value of the last 180 days | long every coin while it lasts: protection is dear, those who bear the risk are paid |
+| 19 | high_alone | close at a 20-day high: long until a 10-day low; the mirror for shorts | the plain entry, to compare |
+| 20 | high_new | 19, entered only if open contracts rose over the last 5 days | new money confirms |
+| 21 | high_uncrowded | 19, entered only if the crowd's long share is under its 30-day mean (for a long; above, for a short) | nobody is in yet |
+
+**Expected:** most fail on cost; the best chances are forced closures and the crowd ranks. Known beforehand from this study: falls stopped coming back enough after 2021, so 13 to 15 may fail too; 19 is close to what the bot holds.
