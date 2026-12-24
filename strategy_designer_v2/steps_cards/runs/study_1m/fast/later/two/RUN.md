@@ -19,3 +19,28 @@ v8 and v28 are only read, from their branch, with `git show`. Nothing of them is
 **Why this can't leak:** the alike coins are chosen on days before each quarter; the portfolios themselves know the period, on purpose, both of them; no price after 2026-08-31 (asserted).
 
 **Added 00:06 Paris, before any gain is read: two readings.** The run is slower than I said (28 of 42 complete, none failed). The study session asks for what is there, for the checker. So: a FIRST reading now, on the 28 complete strategies (95 % of v8's weight, 84 % of v28's), and the FULL one when all 42 are in (about 05:00 Paris), same code. The full one is the line that decides; the first is said as partial, whatever it shows. The 28 were ordered by weight for the time taken, before any gain.
+
+## First reading, PARTIAL (00:15 Paris, 28 strategies of 42)
+In: 95 % of v8's weight (daily 75, 4-hour 5, hourly 15), 84 % of v28's (62, 4, 18). 385 coin-quarters matched, 63 without an alike coin; 22 of the bot's 24 coins have some; 148 alike coins. No coin-window failed.
+**Net euros a year on 1,000 euros given to one coin, v28 at v8's swing (error by coins and quarters together):**
+
+| | 2022-26 | 2022-24 | 2025-26 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| **v28 less v8, ALIKE coins (decides)** | **43 (30)** | 35 (44) | 59 (34) | 170 (39) | -118 (33) | 63 (62) | 77 (46) | 34 (44) |
+| v28 less v8, the bot's coins | 14 (36) | -1 (52) | 43 (40) | 174 (41) | -145 (55) | -18 (70) | 63 (49) | 15 (60) |
+| v8, bot's / alike | 123 / 24 | 215 / 69 | -53 / -61 | 2 / -18 | 257 / 148 | 372 / 70 | -53 / -51 | -52 / -74 |
+| v28, bot's / alike | 137 / 67 | 214 / 103 | -10 / -2 | 176 / 152 | 112 / 30 | 353 / 133 | 10 / 26 | -37 / -40 |
+| v8, bot's less alike | 99 (58) | 147 (81) | 8 (51) | | | | | |
+| v28, bot's less alike | 70 (49) | 111 (67) | -8 (49) | | | | | |
+| v28's less v8's | -29 (25) | -36 (32) | -16 (35) | | | | | |
+
+- **By the rule said before: above 0, under 2 errors (1.4): "v28 not shown better on the alike coins"; the line that would change the choice (at or under 0) is not met.**
+- **Is the flattering the same? Not told apart.** It is, if anything, larger for v8 (29 less for v28, error 25). My guess was the other way.
+- **The lead hangs on 2022.** Without 2022 it is 10 (32) on the alike coins and -27 (37) on the bot's. In 2022 v28 made 144 on days held short on the alike coins, v8 71, and v8 lost 86 on days held long, where v28 made 9. In 2023 it is the reverse: v8 led by 118. Without 2023 the lead is 90.
+- Without the equal swing: 33 (27) on the alike coins, -15 (37) on the bot's. Before costs, equal swing: 95 (30) and 77 (36): v28 trades more (13.4 % of the coin's money a day against 7.9 on the alike coins, 29 bps a dollar traded against 26), costs take half of its lead.
+- Sharpe, alike coins: v28 0.77, v8 0.26 (difference 0.51, error 0.33); bot's coins 1.18 and 1.03 (0.15, error 0.32). In 2025-26 v8 is under 0 on both groups; v28 is about 0.
+- The lead on the alike coins is not one coin's: above 0 for the alike ones of 20 of 22 of the bot's coins (they share the same quarters, so this is not 20 proofs).
+**Expected:** 10 on the bot's, 4 on the alike (error 8). Found 14 and 43, errors 4 times what I guessed: this test sees only very large differences.
+**Checked:** the deciding line made again by other code from the committed day files (`again.py`): 43.0.
+**Limits:** 14 strategies out (5 % of v8, 16 % of v28); the 12-month match not run yet; the account limit and stops left out; both portfolios were chosen knowing these years; amounts are not the bot's exact ones (one scalar for all coins). Nothing after 2026-08-31.
+Files: `tables/judge_first.json`, `again_first.json`; day-by-coin `days_v8.csv.gz`, `days_v28.csv.gz` (amounts already at each portfolio's weights, not at equal swing: multiply v28 by 1.267 on the bot's coins, 1.186 on the alike ones).
