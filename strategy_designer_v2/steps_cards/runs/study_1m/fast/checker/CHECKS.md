@@ -11,7 +11,7 @@
 | 10 | direction 21, the moving list | the partial and the full table HOLD, the settled coins too; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py`, `moving_hourly.py`, `moving_settled.py` |
 | 11 | finding 42, each coin's and year's own cost | HOLDS (+47.3 %); at the mark as well +43.4 %; from 2025 +13.0 %, not told apart from zero | `cost_mark.py`, `spread_check.py` |
 | 12 | facts A21, F1, A12, B11 of the register | F1 and B11 HOLD; A21 and A12 hold more weakly | `fact_hot.py`, `fact_hot_kraken.py`, `fact_middle.py`, `fact_days.py`, `facts_fetch.py` |
-| 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py` |
+| 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py`, `falls_moments.py`, `falls_costs.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -332,3 +332,25 @@ The bar moved (24 ways): from 6 of 100 coins gaining 40 % up, at most one season
 
 By year: -0.14, 0.11, **0.41**, 0.11, 0.02 % a day. Its best month (March 2024) is 51 of its 183 points; without it 0.08, without the 3 best 0.03, without the 10 best days 0.00. 26 months of 56 up; worst fall 54 %. The state slid in time does as well 0.8 times in 100.
 **To say beside it:** 2024 alone is 151 of the 183 points; without that year 0.02 % a day.
+
+### A23 on the design session's definition (`design_check/`), other prices, coins of the time, costs of those hours
+**HOLDS, more weakly on the coins of the time since 2022 (2.2 errors above an ordinary day). The hindsight of today's coins is there and small: 0.24 of 1.24 points.** (`falls_moments.py`, `falls_costs.py`; one entry a moment, bought an hour after the sign, 24 h, average coin; mean % (error), up of moments)
+| | 2018-21 | 2022 to 2026-08 |
+|---|---|---|
+| Claimed, Kraken, today's 24 | 1.77 (0.77), 86 | 1.19 (0.48), 109 |
+| Mine, the same | 1.71 (0.72), 55 of 83 | 1.19 (0.48), 72 of 109 |
+| Same moments paid on Binance | 1.63 (0.68), 53 of 83 | 1.24 (0.47), 72 of 109 |
+| Kraken's mark a minute after each order, 19 coins, from 2022-04 (last trades, same coins: 1.28) | - | 1.29 (0.47), 71 of 103 |
+| **The 25 most traded of the time, dead in: sign and gain on them** | **1.15 (0.74), 55 of 85** | **1.02 (0.49), 63 of 107** |
+| The same, none of our coins | 1.47 (0.87), 45 of 67 | 0.93 (0.55), 55 of 96 |
+| An ordinary 24 h of the coins of the time | 0.15 | -0.06 |
+| **Hindsight: today's 24 less the coins of the time, same moments** | 0.23 (0.16) | **0.24 (0.11)** |
+
+Before 2019-07 fewer than 25 coins were listed long enough (2 to 19). By year, coins of the time: 0.64, 1.87, 0.52, 1.67, 1.95, 1.80, **-0.04 (2024)**, 1.18, **-0.52 (2026)**; today's 24 gave 1.75 and 0.61 in those two.
+Coins that have stopped since gave 0.58 (193 coin-moments), those off today's 40 1.19, today's 40 0.97. LUNA lost 58.6 and 97.0 in two of them, counted.
+Neighbours on the coins of the time: 12 of 12 above 0; half of the coins 0.2 to 0.4, 3 in 4 1.2 to 1.8, 9 in 10 1.9 to 2.4. Four hours late 0.93, 48 h 1.04.
+
+**Costs of those hours:** 369 books of 412 asked, at the buying and selling hours of 103 moments, orders of 250 USD: buying 12.3 bps against 10.6 for the year (x 1.16), selling 10.7 against 10.4 (x 1.03). In and out 0.23 %.
+**Net at the mark, today's coins: 1.05 % (0.47) a moment, 0.067 % a day of an account wholly in it; 2,500 USD 1.01 and 0.064.** By year from 2022-04: 1.75, 0.91, 1.44, 0.86, 0.36. Without its 5 best 0.41 (0.38); without the 5 best and 5 worst 1.00 (0.28).
+**Worst:** -17.1 % net in one day (the coins of the time: -15.7 on 2022-05-09, -15.3 on 2022-11-07, -13.4 on 2024-07-04). Inside the 24 hours the lowest point is -2.0 % in the middle case, -7.3 one time in 10, -19.6 at worst. The best, +18.9, is 2022-05-12, three days after the worst.
+**To say beside it:** without its 5 best moments of 107 it is 0.47 (0.43) on the coins of the time: about a moment a year pays for the rest.
