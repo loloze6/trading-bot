@@ -1,0 +1,30 @@
+"""Dig 7, falls: the shared list of moments.   VENV_PYTHON falls/moments.py   -> falls/moments.csv (known at the hour, nothing later), falls/moments_after.csv (what followed; never a condition)
+TWO LISTS in one file, column `list`: "cells" = cells/tables/shared.csv, THE list (the 25 coins most traded at the time, dead ones in, 96 falls from 2019-02); "design" = design_check/falls2.py's (24 live coins, Kraken; over 67 % agitated and down over 24 h; next one 72 h later at least). `other` = hours to the nearest moment of the other list, when under 48.
+A row is one moment, stamped by `known at`: the UTC hour at which its figures are all closed. Buy one hour after that. Prices for the figures: the 24 live coins on Kraken's joined hourly closes, equal parts, one source for both lists and all years. By columns:
+ share: coins agitated and down; fall 24 h, last 4 h, last 1 h %; part 4 h: the last 4 h's share of the 24 h's fall (both in %, empty if the coins did not fall); from 7-day high %; market 30 d %; bitcoin less coins 24 h and 30 d %; agitation: mean ratio 24 h over 30 days; fall in usual days: the 24 h over the middle |24 h move| of 30 days; hour, weekday (0 = Monday); days since last of the same list; past falls 10 d.
+ funding: mean of the coins' rate of the day before, bps a day. From rise/share/market_signals.csv.gz (2022 on; ranks -1 to 1 among 180 days): contracts, takers, crowd, book, us, fear.
+AFTER: the average coin from one hour later, after 1, 4, 12, 24, 72, 120 h, and its lowest point within 24 and 72 h, %, before costs.
+Why this can't leak: every known column ends at `known at`; the rank file is stamped by the hour it may be used from."""
+import sys, json, warnings; warnings.filterwarnings("ignore")
+from pathlib import Path
+import numpy as np, pandas as pd
+HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent)]; import fast; ROOT = HERE.parents[5]
+def prices():
+    C = json.loads((ROOT / "trading-bot/portfolios/v8_24coins/portfolio.json").read_text())["coins"]; C = [c for c in C if c[:-3] not in ("ICP", "CVX", "QNT", "MANA")]; return pd.concat({c[:-3]: pd.read_csv(ROOT / f"trading-bot/local_data/joined/kraken_{c}_1h.csv", usecols=[0, 4], index_col=0, parse_dates=True).iloc[:, 0] for c in C}, axis=1)[:"2026-08-31"].ffill(limit=6)
+def state(P):
+    r = P.pct_change(fill_method=None); a = r.abs(); X = a.rolling(24).mean() / a.rolling(720, min_periods=600).mean(); q = {}
+    for m in pd.period_range("2018-01", "2026-08", freq="M"): z = X[m.start_time - pd.DateOffset(years=1):m.start_time - pd.Timedelta("1h")].iloc[::6].to_numpy().ravel(); z = z[~np.isnan(z)]; q[m] = np.quantile(z, .8) if len(z) > 2000 else np.nan
+    Q = pd.Series(X.index.to_period("M").map(q), X.index).astype(float); return X, X.gt(Q, axis=0), P.notna() & Q.notna().to_numpy()[:, None]
+if __name__ == "__main__":
+    P = prices(); X, hot, alive = state(P); d = lambda h: P / P.shift(h) - 1; m = lambda z: 100 * z.mean(axis=1); d24 = d(24); share = (hot & (d24 < 0)).sum(axis=1) / alive.sum(axis=1); k = []
+    for u in share.index[(share > .67).to_numpy()]:
+        if not k or u - k[-1] > pd.Timedelta("72h"): k.append(u)
+    H1 = pd.Timedelta("1h"); L = pd.read_csv(HERE.parent / "cells/tables/shared.csv", parse_dates=["known at (UTC)"]); lists = {"cells": pd.DatetimeIndex(L["known at (UTC)"]), "design": pd.DatetimeIndex(k) + H1}     # both stamped by the hour everything is closed
+    lm = np.log1p(P.pct_change(fill_method=None).mean(axis=1)).cumsum(); oth = [c for c in P if c != "BTC"]; F = pd.DataFrame({"share": share, "fall 24 h %": m(d24), "last 4 h %": m(d(4)), "last 1 h %": m(d(1)), "from 7-day high %": m(P / P.rolling(168, min_periods=120).max() - 1), "market 30 d %": m(d(720)), "bitcoin less coins 24 h %": 100 * d24["BTC"] - m(d24[oth]), "bitcoin less coins 30 d %": 100 * d(720)["BTC"] - m(d(720)[oth]), "agitation": X.mean(axis=1), "fall in usual days": (d24 / d24.abs().rolling(720, min_periods=600).median()).mean(axis=1)}); F["part 4 h"] = np.where(F["fall 24 h %"] < 0, F["last 4 h %"] / F["fall 24 h %"], np.nan); F.index += H1
+    fu = 1e4 * fast.cs.funding(pd.date_range("2018-01-01", "2026-08-31"), list(P.columns)).mean(axis=1); S = pd.read_csv(HERE.parent / "rise/share/market_signals.csv.gz", index_col=0, parse_dates=True); O, A = [], []; Ps = P.copy(); Ps.index += H1     # price at the stamp
+    for n, ts in lists.items():
+        other = lists["design" if n == "cells" else "cells"]
+        for j, t in enumerate(ts):
+            g = np.abs((other - t) / H1); r = {"list": n, "known at": t} | F.loc[t].round(3).to_dict() | {"hour": t.hour, "weekday": t.dayofweek, "days since last": round((t - ts[j - 1]) / pd.Timedelta("1D"), 1) if j else None, "falls in the 10 days before": int(((ts < t) & (ts >= t - pd.Timedelta("10D"))).sum()), "funding, bps a day": round(float(fu.get(t.normalize() - pd.Timedelta("1D"), np.nan)), 2), "other": int(g.min()) if g.min() < 48 else None}; r |= {c: (S.at[t, c] if t in S.index else None) for c in ("contracts", "takers", "crowd", "book", "us", "fear")}; O.append(r)
+            b = Ps.loc[t + H1] if t + H1 in Ps.index else P.iloc[0] * np.nan; w = Ps[t + H1:t + pd.Timedelta("121h")] / b; y = 100 * (w.mean(axis=1) - 1); A.append({"list": n, "known at": t} | {f"after {h} h %": round(float(y.get(t + H1 * (h + 1), np.nan)), 2) for h in (1, 4, 12, 24, 72, 120)} | {f"lowest within {h} h %": round(float(y[:t + H1 * (h + 1)].min()), 2) for h in (24, 72)})
+    O, A = pd.DataFrame(O), pd.DataFrame(A); O.to_csv(HERE / "moments.csv", index=False); A.to_csv(HERE / "moments_after.csv", index=False); print(O.list.value_counts().to_dict(), "both lists within 48 h:", O.groupby("list").other.count().to_dict()); z = A.groupby([A.list, np.where(A["known at"] < "2022", "2018-21", "2022-26")])["after 24 h %"]; print(z.agg(["size", "mean", "sem"]).round(2)); print(A.groupby(["list", A["known at"].dt.year])["after 24 h %"].agg(["size", "mean"]).round(2).unstack(0).to_string()); print(O.isna().mean().round(2)[lambda x: x > 0].to_dict())
