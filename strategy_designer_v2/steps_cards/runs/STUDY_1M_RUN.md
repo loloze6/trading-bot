@@ -404,6 +404,8 @@ Given by the design session on the autonomy the operator gave for the night; the
 
 So a pass means something, and **a fail does not say the idea is worth nothing**: a true Sharpe of 1 fails four times in five. Readings of 2025-26 under this exception so far: **0**.
 
+**Fifth wave (07:50 Paris), after the design session's reading of the night: two walls, one source (coins rising) and the cost. Closed: one more price pattern on old years; variants of what is closed.** 25 `falling` (the gain in falling months is the target), the cost for real (patient orders over full days, 23 `venues` with what one may use from France), 26 `record`, 22 `elsewhere`, 27 `savings`.
+
 **Third wave (from 01:40 Paris):** 12 `fade`, why the bot itself earns less each year (no new strategy); 13 `delay`, how each gain fades 1, 5, 15, 60 minutes late; 14 `positions`, who holds what (open interest, long against short, options' expected swing), data that exists only since about 2021; 15 `recent`, the simple families already written, chosen on 2022-24. Sizing the bot's trades by a forecast of the move's size, also suggested, was measured in direction 1 with a simple forecast (2 variants): it does not choose the bot's better trades. 16 `filter` asks it once more generally, with everything known at the bet's start.
 
 ## Child sessions (opened from 2026-12-23 23:43 Paris; this session checks and merges them, and archives only these)
@@ -424,6 +426,10 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 13. delay | the twins session (9) | its branch |
 | 14. positions | the events session (6) | its branch |
 | 15. recent | the patterns session (4) | its branch |
+| 25a. falling, the market taken out | the patterns session (4) | its branch |
+| 25b, c. falling: the pool, the half book | the size session (8) | its branch |
+| 26. record: what to record from today | the learning session (2) | its branch |
+| 27. savings: money added and time | checker C | study-1m-checkerc-20261224 |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies | the events session (6) | its branch |
 | 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
 | 24. dear: leaving out the dearest coins | the premium session (7) | its branch |
