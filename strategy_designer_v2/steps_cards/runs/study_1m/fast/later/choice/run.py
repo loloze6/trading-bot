@@ -20,8 +20,8 @@ def want(j, k):
     return out
 def link(): folder = D / "prices"; folder.mkdir(exist_ok=True); LINK.is_symlink() and LINK.unlink(); (not LINK.exists()) or LINK.rename(LINK.with_name("local_data_2025")); LINK.symlink_to(folder)
 def data():
-    link(); m.LAST = D / "last_day.json"; m.HERE = D if per == "25" else m.HERE; m.lists = lambda: {"a": L0["a"], "b": {q: sorted(coins(q, "match") | coins(q, "rest") | set(L0["b"].get(q, []))) for q in QQ}}
-    P = H.parent / "more/tables/prices_2025.json"; keep = P.read_bytes(); m.data(); (D / "prices.json").write_bytes(P.read_bytes() if per == "25" else (D / "prices.json").read_bytes()); P.write_bytes(keep); R25.m.B.DATA = LINK; R25.anew()
+    folder = D / "prices"; folder.mkdir(exist_ok=True); m.B.DATA = folder; m.LAST = D / "last_day.json"; m.HERE = D if per == "25" else m.HERE; m.lists = lambda: {"a": L0["a"], "b": {q: sorted(coins(q, "match") | coins(q, "rest") | set(L0["b"].get(q, []))) for q in QQ}}
+    P = H.parent / "more/tables/prices_2025.json"; keep = P.read_bytes(); m.data(); (D / "prices.json").write_bytes(P.read_bytes() if per == "25" else (D / "prices.json").read_bytes()); P.write_bytes(keep); R25.m.B.DATA = folder; R25.anew()
 def run(k, only=None, limit=None):
     link(); cr, bt = m.B.engine(); out = D / ("days_" + k); out.mkdir(exist_ok=True); t0 = time.time(); todo = [(j, only or want(j, k)) for j in J if not (out / f"{m.name(j['k'])}.csv.gz").exists()][:limit]; print(len(todo), "to run,", sum(len(w) for _, a in todo for w in a.values()), "coin-windows", flush=True)
     with ThreadPoolExecutor(4) as pool:
