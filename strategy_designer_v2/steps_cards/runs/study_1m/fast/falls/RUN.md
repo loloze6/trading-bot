@@ -55,11 +55,31 @@ What a bet added at each moment would bring, 2022-26 (0.19 % in and out), beside
 
 Withdrawn: a line "had the bot moved at the buy" (its midnight position held from the buy on). That position is chosen knowing which coins are still low; it was printed once and used nowhere.
 
+## Three counts of falls: one line each, so that nobody mixes them
+| Whose | A coin is in it when | The market falls when | One entry | Prices | How many |
+|---|---|---|---|---|---|
+| `cells` (96) | down over 24 h, and its next 4 hours are expected in the largest fifth of its year | 2 in 3 or more of the 25 coins most traded AT THE TIME, dead ones in, at an hour | after 48 h without | Binance spot | 49 to 2021 (from 2019-02), 47 since |
+| design session (195) | agitated (24 h of hourly moves over 30 days, highest fifth), and down over 24 h, however little | over 67 % of the 24 live coins, at an hour | the next one 72 h later at least | Kraken joined | 86 to 2021 (from 2018-01), 109 since |
+| `calm` (169) | agitated (same), and down over 24 h by MORE than its usual day | 2 in 3 or more of 25 research coins, at a minute | after 24 h without | Binance, by minute | 64 to 2021 (from 2018-09), 105 since |
+
+## Does the bot follow a day's move in agitation? (`follow.py`, after fact A30 of `cells`)
+**Half of its money does, and it earns less there than the half that goes against the day; but it is not on the wrong side: it still gains.** Shaken day = the coins' agitation in the highest fifth of the year before, at midnight. Before costs, bps a unit held a day (errors):
+| On shaken days | Follow the day: money | gain | Go against it: money | gain | Followers by year 2022 to 26 | The others |
+|---|---|---|---|---|---|---|
+| 2018-21 | 43 % | 49 (1.5) | 57 % | **213 (6.0)** | | |
+| 2022-26 | 50 % | 52 (2.1) | 50 % | **72 (4.2)** | 19, 40, 186, -13, 17 | 94, 80, 46, 99, 33 |
+- **The side against the day is the steady one, every year; the followers live on 2024.** No family's followers are under 0 in both periods or by 2 errors: "wrong side" is not said of any (mark written before).
+- Weakest: followers of the fall family 18 (0.5) on 29 % of its money, of the other daily ones 31 (0.9) on 60 %. The weekend family's followers 86 (2.0): 111 and 253 in 2023 and 2024, -36 in 2026.
+- 18 strategies of 92 follow 60 times in 100 or more in each period they were held: 17 % of the money, 83 bps (2.6) since 2022, but 10 and 20 in 2025 and 2026.
+- A30 on this measure: on shaken days a day's link with the next is -0.17 to 2021 and -0.09 since; following the average coin loses 57 (1.5) and 35 (1.6) bps; on other days 0. By year since 2022: -107, -56, +34, -38, +15.
+- So a strategy that follows is not the market's day followed: its coins and hours carry it. Costs are not in this table.
+
 ## Facts for the register
 | Fact, size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|
 | **A shared fall comes back when the market is already shaken**: next 24 h +3.47 % (4.7 errors) in the more agitated half, -0.08 (-0.1) in the other; link +0.28 (2.9) | 2022-26, 109 moments; 2018-21 +2.84 and +1.93, link +0.27 (2.5) | guess: its sellers are done | two other lists, same way, smaller since 2022 (1.42 and 1.08; 1.82 and 1.03); 2026: 2 moments; one of 27 things read | the condition to freeze beside the plain rule | `agitated.csv`, `why_splits.csv`, `agitated_check.csv` |
 | **A third of the bot's gain comes in the 24 hours after shared falls**, on 6 % of days | 2022-26 33 %; 2018-21 35 % | measured at its midnight positions | what it does inside the day is not seen | being out on those days is the dear mistake; the new part is small | `bot.csv` |
+| **In agitation the bot's bets against the last day are the steady ones**: 72 bps a unit held (4.2 errors), above 0 every year; those that follow it 52 (2.1), made in 2024 (186), about 0 in 2025-26 | 2022-26; 2018-21: 213 (6.0) and 49 (1.5) | the market's day is partly undone then (A30) | before costs; no family of followers is proven to lose | less weight on followers in agitation: a question, not a rule | `follow.csv`, `follow_strategies.csv` |
 | **A fall that goes lower after the buy is not a loser**: lower after 4 h, then +1.89 (3.3); higher, +0.27 | 2022-26; no difference to 2021 | - | the worst still lose 14 to 18 % | no stop in the first hours | `why_early.csv` |
 
 ## The next questions
