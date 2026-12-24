@@ -2,7 +2,7 @@
 2026-12-24, 23:00 Paris. Rules, mark and expected outcome committed before any figure (`lasting.py`). 3 variants. **From 2022 on nothing here is blind: these years were read with this model before.**
 
 ## The answer
-**The mark fails, and the idea behind the dig is wrong to 2021.** The model did not learn first what vanishes in a minute: the signals of the last one or two hours weighed 3 to 6 of 100 in it, whichever price it was taught from. What it reads is the market's last day (bitcoin and all coins together) and the hour of the week: 50 of 100 in 2018-21 on average, 70 from 2022.
+**The mark fails, and the idea behind the dig is wrong to 2021.** The model did not learn first what vanishes in a minute: the signals of the last one or two hours weighed 3 to 6 of 100 in it, whichever price it was taught from. What it reads is the market's last day (bitcoin and all coins together) and the hour of the week: 55 of 100 in 2018-21 on average, 72 from 2022.
 - To 2021 teaching from the 5th minute changes nothing: 2.78 against 2.96 at 4 hours, 0.99 against 1.22 at 12, -0.30 against -0.14 at 24 (differences of 0.8 to 1.2 errors, all three on the wrong side).
 - Looking further ahead leaves less, not more: only the 4-hour variant passed to 2021, so only it was read after.
 - From 2022, at each coin's own cost: 0.29 on Binance, 0.64 on Kraken's mark. Beside the bot it takes away: 1.77 -> 1.57 and 1.74 -> 1.67, where +0.20 was asked. 2025-26 together are above 0 (0.41 and 0.39), carried by 2025; 2026 is under.
