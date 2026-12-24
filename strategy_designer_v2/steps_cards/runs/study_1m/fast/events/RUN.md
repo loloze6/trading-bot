@@ -168,3 +168,5 @@ Tables: `judged/` (until 2026-12-24 00:38 Paris they were in `results/`, a folde
 1. The poll of the notices page runs until about 20:00 Paris on 2026-12-24: the delay it measures goes here.
 2. Upbit openings (C): the one sign that repeats. More cases could come only from other exchanges' openings (KuCoin, Bithumb); each is a new variant, so the bar goes to 3.3.
 3. `share/`: every event with its publication time (signals/, common format), the calendar, the size ranks.
+
+**Watch, second gap (2026-12-24):** the watcher was found stopped at 09:13 Paris, moment and cause unknown (the machine restarted at 07:05 Paris), and started again at 09:14. No new notice had been recorded until then.

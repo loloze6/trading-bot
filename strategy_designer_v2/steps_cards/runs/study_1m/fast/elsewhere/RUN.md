@@ -41,3 +41,40 @@ Why this can't leak: strategies and weights were chosen on coins; a bar holds th
   2018 to 2024 (one number, for reading only), so that books of different sizes compare.
 - It decides nothing about the mark. It replaces the simpler split first written in `judge.py` (mean of our own 25 coins).
 - Counted before any figure: 84 months: 38 falling, 15 flat, 31 rising; 46 end under their start, 20 of them in 2022 to 2024 (as Direction 25 says). Few coins at the beginning: 2 to 8 until 2018-08, 12 to 21 until 2019-05, 25 after.
+
+## First table, variant 1 (as is) (2026-12-24, 09:20 Paris): the mark is NOT met
+58 strategies, 26 markets, 2005 to 2024, after 9 bps a dollar traded. Variant 2 (coins' swing) is still running.
+
+| | the 11 (the mark) | the 15 more | all 26 |
+|---|---|---|---|
+| **Sharpe** (error about 0.2) | **-0.70** | -0.16 | -0.40 |
+| 2005-09 / 2010-14 / 2015-19 / 2020-24 | -0.47 / -0.77 / -0.71 / -0.90 | 0.72 / -0.27 / -0.82 / -0.54 | 0.29 / -0.49 / -0.87 / -0.73 |
+| before costs | 0.21 | 0.49 | 0.42 |
+| gain a dollar traded before costs, bps (cost: 9) | 2.1 | 6.8 | 4.6 |
+| orders filled at the next open | -0.87 | -0.39 | -0.62 |
+| with 5 % a year more on longs | -0.98 | -0.36 | -0.65 |
+| strategies above 0, of 58 | 12 | 19 | 13 |
+| holding every market always | 0.13 | 0.28 | 0.25 |
+| left once the link with holding is out (t) | -4.9 | -2.2 | -3.9 |
+| beside the bot 2022-24, a quarter of the risk (bot alone 2.12) | -0.62 | -0.69 | -0.73 |
+
+- **By market, the 11:** above 0 only copper 0.27, Nasdaq 0.26, S&P 0.18; below: gas -0.29, gold -0.38, franc -0.43, WTI -0.50, silver -0.57, Brent -0.59, pound -1.02, euro -1.11.
+- **Why:** the strategies trade as often as on coins, for moves that are much smaller. Even at no cost at all the 11 stay under the mark (0.21 against 0.4).
+- **Against what was expected** (0 to 0.4): worse. The indices are above 0, as expected, but no better than holding them would suggest; the rest loses.
+
+**Months by what the average coin did, 2018 to 2024** (gain a month in %, at a 10 % yearly swing; error; months above 0):
+
+| average coin | book, the 11 | book, all 26 | holding the 11 | the bot (from 2018-09) |
+|---|---|---|---|---|
+| falls | -1.20 (0.53), 12 of 38 | -1.12 (0.49), 9 of 38 | -0.51 (0.48), 21 of 38 | +0.70 (0.42), 21 of 33 |
+| within 5 % | -1.15 (0.67), 4 of 15 | -1.25 (0.81), 5 of 15 | +0.07 (0.68), 9 of 15 | +1.67 (0.46), 12 of 14 |
+| rises | +0.15 (0.47), 15 of 31 | +0.43 (0.37), 19 of 31 | +1.28 (0.47), 20 of 31 | +4.19 (0.60), 28 of 29 |
+| under its start | -1.23 (0.48), 14 of 46 | -1.22 (0.47), 12 of 46 | -0.60 (0.43), 24 of 46 | +0.91 (0.37), 27 of 40 |
+| falls, 2022 to 2024 | -1.34 (0.82), 4 of 17 | -1.58 (0.73), 2 of 17 | -0.29 (0.59), 10 of 17 | +0.26 (0.35), 11 of 17 |
+
+It does not help in the months when coins fall: it loses there too.
+
+**Checks.** Every trading day once and only once. The engine's day against position x move less its cost: the test first stopped the judge, at 2.2e-06 for a limit of 2e-06, before any figure of the book was seen. Cause: the engine counts its cost on the
+value after the move (oil fund, 2020-03-09, -25 %). The exact formula is now used on all days; what is left is the rounding of the files (largest 5.4e-05, on accounts almost emptied), so the limit is 1e-4 a day and 0.01 % of the costs in all.
+The results do not use the engine's return, only its positions. `check_judge.py`, separate code from the engine's own returns: -0.70 and 0.21 before costs for the 11, -0.40 and 0.42 for the 26: the same.
+**Not covered:** the 17 strategies left out, the bot's other bars than daily, settings made for these markets, the perpetuals themselves.
