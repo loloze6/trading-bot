@@ -156,6 +156,29 @@ The daily series correlate at 0.9999. Largest gaps: 12 and 13 March 2020 (-522 a
 - Not in the table: funding, an exchange that closes the account first (at 5 and 10 without a cap it may), the 25 coins most traded at the time, the price our own larger orders would move. The best cells are
   read knowing March 2020 and May 2021: a description, not a choice.
 
+## 8. What does the first minute after the hour cost on Kraken Futures? (`first_minute/`, state at 16:08 Paris on 2026-12-24, recording until 00:10)
+Costs only: these days are after 2026-08-31, no return and no strategy result is read on them. Rules written before the first hour (`cost.py`) and before the refill recording (`refill_read.py`); the
+same-coin comparison was added after 5 hours. 16 full hours, 15 half hours, 25 coins, 0 hole, 0 call failed. By coin: `cost.md`; refill: `refill.md`.
+
+| Bps a side, 250 USD, 20 s after the hour, 5 bps fee in | |
+|---|---|
+| the 25 coins, each hour the same weight | **9.1** |
+| minute 30, the quiet moment | 9.1 |
+| calm hours / agitated hours (last hour at least 1 usual move) | 8.8 / 9.9 |
+| a coin's agitated hours against its own calm ones (85 cases, 24 coins) | +0.4 (each coin the same weight: +0.24 ± 0.19) |
+| very agitated (2 usual moves or more) | 11.4, on 15 cases only |
+| dearest hour so far (16:00 Paris) / cheapest | 10.4 / 8.2 |
+| over 15 bps, to leave out | GRT 19.9, ATOM 17.5 |
+
+- **The first minute is not dearer than the rest of the hour, and 9.5 bps a side is right on average**; as direction 18 found from Kraken's order history (8.6 to 9.6). For ATOM the two differ (12.0 there).
+- Expected and wrong: agitated hours 10 to 50 % wider; measured, 3 to 4 % for a same coin.
+- **The cost leaves out the run of the price**: in the first 20 s the middle price moves by 6.3 bps, either way (7.9 in agitated hours). Whether a strategy pays it or wins it depends on its signals, not read here.
+- After a trade of 1,000 USD or more that ate the best price (10,295 trades, 21 coins, 9.5 hours): the extra distance paid by a 5,000 USD order on that side is 2.8 bps at once, 1.1 after 1 s, 0.2 after 10 s.
+  **Half back in 1 s, back in about 10 s.** After trades over 25,000 USD: 2 s and 60 s, on 5 coins only.
+- But at the OLD price the money is back in 38 % of cases after 20 s, against 64 % from a random moment: often the price has moved. Parts of a cut order sent 10 to 20 s apart each find a full book, at a price
+  that may be less good: what cutting wins in all is not measured here.
+- Not covered: a violent day, a normal working day (24 December is thin), GRT and ATOM after large trades of all sizes.
+
 ## Notes
 - Funding corrected on 2026-12-24 as in `fast.py`: a short receives nothing where no rate is on file. Sections 1, 2 and 5 were rerun: Sharpe moves by 0.02 at most, no verdict changes. Section 4 is longs only. The first messages to the study session carry the figures before it.
 - Not charged: the small trades that keep positions equal (about 0.9 % of the account a year on daily bars, the checker's figure); the same with and without an exit rule, so the differences stand.
