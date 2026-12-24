@@ -365,6 +365,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 13. delay | the twins session (9) | its branch |
 | 14. positions | the events session (6) | its branch |
 | 15. recent | the patterns session (4) | its branch |
+| 19. outlook: the money at the end of 2027 | the size session (8) | its branch |
 | 18. spread: the true cost on Kraken by coin and year | the premium session (7) | its branch |
 | 17. choose: how should an idea be chosen | the size session (8) | its branch |
 | 16. filter | the learning session (2) | its branch |

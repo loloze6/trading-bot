@@ -199,6 +199,14 @@ Question: **the learning model's direction is not tuned again; can a model inste
 - The mark, fixed now: beside the bot as it is, at equal worst fall, Sharpe +0.2 or more, in each of 2022, 2023, 2024 not worse, still +0.1 with trades one bar late. Then the checker, then my yes, then once on 2025 to 2026-08: Sharpe at least +0.1, and not from one coin or one strategy. Say how likely a truly useful filter is to pass.
 - The strategies were chosen on 2016 to 2021: their gains there are flattered, so say how the model does when it is taught only from 2022 on.
 
+## Direction 19: `outlook`, the money at the end of 2027
+Question: **what will the bot most likely have won on 2027-12-31, from which start and at which size?** For the operator's final report; no strategy, no choice.
+- Days: the replay at paid costs, funding in (`bot_daily.csv.gz`, from 2022, already read), and 2018-21 beside (flattered). Draw blocks of 1 to 3 months. Three worlds, shown apart, never averaged into one figure: like all of 2022 to 2026-08; like 2025-26 only; the Sharpe halved (what a first unseen year gives, finding 33). A mix by kind of year may be added, its weights said (4 weak years of the last 9).
+- Starts: 538, 5,000, 10,000, 50,000, 100,000 USD; and 538 with 500 or 2,000 USD added a month (money added is not a gain: count it apart). Gain falls with size as finding 9's capacity table says.
+- Sizes: the live one, the size of a 20 % worst fall, half of the size that grows fastest (the ceiling), and that size itself to show why not.
+- For each: the middle result, 1 in 10 worst and best, the worst fall on the way, the chance of losing half, the chance of 1,000,000 USD won. And the reverse: which start wins 1,000,000 with 1 chance in 2, in each world.
+- One page of plain words and two tables. Test: with gains drawn at zero the middle result is no gain.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
