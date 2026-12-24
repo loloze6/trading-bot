@@ -21,9 +21,9 @@ def bfx(q):
     while cur <= z:
         r = get(f"https://api-pub.bitfinex.com/v2/liquidations/hist?start={cur}&end={z}&limit=500&sort=1"); r = [y[0] for y in r]
         for y in r: R[(y[1], y[2], y[5], y[8])] = (y[2], y[4], y[5], y[6], y[8], y[9], y[11])
-        if len(r) < 500: break
+        if not r: break      # a page can hold a few under 500 before the end (seen: 496, 498): only an empty one ends the month
         cur = r[-1][2] if r[-1][2] > cur else cur + 1
-        time.sleep(1)
+        time.sleep(.3)
     d = pd.DataFrame(R.values(), columns=["t", "symbol", "amount", "price", "match", "sold", "got"]); d["t"] = pd.to_datetime(d.t, unit="ms"); d.to_pickle(f); print(q, len(d), flush=True); return d
 def candles(s):
     o, cur = [], ms("2019-07-01")
@@ -52,7 +52,7 @@ def mon(a):
 if __name__ == "__main__":
     w = sys.argv[1]
     if w == "bitfinex":
-        with ThreadPoolExecutor(2) as ex: X = pd.concat(ex.map(bfx, pd.period_range("2019-07", "2026-08", freq="M")), ignore_index=True)
+        with ThreadPoolExecutor(3) as ex: X = pd.concat(ex.map(bfx, pd.period_range("2019-07", "2026-08", freq="M")), ignore_index=True)
         X.to_pickle(D / "bitfinex.pkl"); pd.concat([candles(s) for s in ("tBTCUSD", "tETHUSD", "tBTCF0:USTF0", "tETHF0:USTF0")], axis=1).to_pickle(D / "bitfinex_volume.pkl"); print("done", len(X), X.t.min(), X.t.max())
     if w == "kraken":
         C = [c for c in "BTC LTC XRP BCH ETH ADA ATOM ALGO TRX DOT AVAX NEAR SUI ZEC XMR CRV AAVE INJ LDO ONDO FIL GRT TAO DOGE LINK SOL UNI XLM".split()]; x = lambda c: {"BTC": "XBT"}.get(c, c); J = [(f"PI_{x(c)}USD", k, "2020-02-26", "2023-01-01") for c in ("BTC", "ETH", "LTC", "XRP", "BCH") for k in ("liquidation-volume", "trade-volume")] + [(f"PF_{x(c)}USD", k, "2022-03-01", "2026-09-01") for c in C for k in ("liquidation-volume", "trade-volume")]
