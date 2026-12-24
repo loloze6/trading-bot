@@ -16,6 +16,7 @@ import fetch as F
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; OTHER = "BNB SOL UNI LINK ETC XLM NEO IOTA DASH VET QTUM EOS COMP SUSHI".split(); K = F.D / "coins_old_other.pkl"; F.HALF = ["2018-07-03", "2018-11-23", "2018-12-24", "2019-07-03", "2019-11-29", "2019-12-24", "2020-11-27", "2020-12-24", "2021-11-26"] + F.HALF; rng = np.random.default_rng(8)
 def fetch():
+    if K.exists(): d = F.yahoo("SPY", "1d", "2017-06-01"); d.to_pickle(F.D / "spy_long.pkl"); print("SPY", len(d), d.index[0], d.index[-1], d.isna().sum().to_dict()); return
     jobs = [(c + "USDT", str(m)) for c in F.COINS for m in pd.period_range("2017-12", "2021-10", freq="M")] + [(c + "USDT", str(m)) for c in OTHER for m in pd.period_range("2017-12", "2026-08", freq="M")]
     with ThreadPoolExecutor(24) as ex: got = [g for g in ex.map(F.month, jobs) if g[1] is not None]
     o = pd.DataFrame({s: pd.concat([x for k, x in got if k == s]).groupby(level=0).last() for s in sorted({g[0] for g in got})})[:F.END]; o.columns = [c[:-4] for c in o]; o.to_pickle(K); d = F.yahoo("SPY", "1d", "2017-06-01"); d.to_pickle(F.D / "spy_long.pkl"); print(o.shape, o.index[0], o.index[-1], len(d), o.apply(lambda s: str(s.first_valid_index())[:7]).to_dict())
