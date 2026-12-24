@@ -13,6 +13,7 @@
 | 12 | facts A21, F1, A12, B11 of the register | F1 and B11 HOLD; A21 and A12 hold more weakly | `fact_hot.py`, `fact_hot_kraken.py`, `fact_middle.py`, `fact_days.py`, `facts_fetch.py` |
 | 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py`, `falls_moments.py`, `falls_costs.py` |
 | 14 | facts B19, B26 of the register | B19 HOLDS, on the coins of the time too; B26 is not broken on its moments, but new moments do not show it | `fall_hour.py`, `fall_shaken.py`, `fall_shaken_when.py`, `falls_more_fetch.py` |
+| 15 | fact B29, against or with the last day on shaken days | HOLDS MORE WEAKLY: made again on the market's day, gap between the sides not told from 0 | `fact_sides.py`, `fact_sides2.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -417,3 +418,41 @@ Net at the mark, our coins: **0.84 % (0.47) a fall, 0.053 % a day** of an accoun
 Only the reading at the sign goes the same way in both periods, on both sets of coins; its link is 0.28 in all four. Coins of the time, quiet 3 days before but shaken at the sign: 3.55 (17 moments) and 2.60 (11); shaken before but no longer at the sign: -0.85 and 0.81.
 Coins of the time by year, the gap: 2019 **-1.70**, 2020 5.01, 2021 4.53, 2022 3.36, 2023 2.91, 2024 4.30, 2025 3.22, 2026 1.37: 7 years of 8.
 **So "already shaken" is the wrong word:** what counts is how violent the 24 hours of the fall are beside the month, hour by hour, not that the market was shaken before.
+
+## 15. B29, the bot's bets against the last day on shaken days
+**HOLDS MORE WEAKLY.** The figure is made again and is above 0 every year, but it needs "the day" to be the MARKET's day, and the gap between the two sides is not told from 0.
+Two counts. `fact_sides.py`, figured before reading the author's code: each bet beside ITS OWN coin's last day. `fact_sides2.py`, after reading it: each strategy's net side beside the AVERAGE coin's last day, which is what the fact means. Shaken days: 351 since 2022 (theirs 348).
+| Bps a unit held a day, before costs (error by day) | All since 2022 | 2022 | 2023 | 2024 | 2025 | 2026 | One vote a day | One vote, 2025-26 |
+|---|---|---|---|---|---|---|---|---|
+| Claimed, against (by money, error by week) | 72 (17) | 94 | 80 | 46 | 99 | 33 | | |
+| **Against the market's day** | **74 (25; by week 18)** | 70 | 92 | 69 | 84 | 44 | **81 (37)** | 52 (33) |
+| Claimed, follow | 52 (25) | 19 | 40 | 186 | -13 | 17 | | |
+| **Follow the market's day** | **47 (26)** | 32 | 35 | 150 | 5 | -4 | **8 (21)** | 1 (34) |
+| Against each coin's own day | 50 (22) | 58 | 74 | 39 | 57 | 12 | 32 (19) | 11 (28) |
+| Follow each coin's own day | 65 (25) | 44 | 42 | 176 | 28 | 23 | 15 (19) | 22 (29) |
+
+Against less follows, the market's day: by money 27 (43), one vote a day 69 (51). The bets against, year by year, pass 2 errors in 2023 (3.2) and barely in 2025 (2.0).
+
+**After costs** (each coin's and year's own, 82 % of the trades) **and funding**, market's day: against **64 (26)** a unit held; by year 61, 80, 59, 76, 36. Follow **33 (26)**; 18, 17, 133, -5, -15. At Kraken's mark 62 and 32.
+
+**Two factors** at the bot's 20 % worst-fall size (9.47), last trade:
+| | Since 2022: net bps a dollar x % traded a day = % a day (error) | From 2025 |
+|---|---|---|
+| **Against, shaken days** | 71.3 x 7.3 = **0.052 (0.021)** | 66.1 x 7.0 = **0.046 (0.027)** |
+| **Follow, shaken days** | 32.2 x 8.3 = **0.027 (0.021)** | -10.2 x 7.5 = **-0.008 (0.033)** |
+| The whole bot, all days | 19.8 x 58.0 = 0.115 | 7.3 x 61.7 = 0.045 |
+
+The whole bot is the study's figure to the digit. At the mark (size 9.14) 19.1 x 56.0 = 0.107 and 6.8 x 59.5 = 0.040; against 0.048 and 0.042, follow 0.026 and -0.006.
+From 2025 the bets against on shaken days are the whole of the bot's gain, on 7 % of the account traded a day out of 62.
+
+**What moves it** (market's day, by money; one vote a day)
+| | Against | Follow |
+|---|---|---|
+| Highest fifth | 74 (25); 81 (37) | 47 (26); 8 (21) |
+| Highest quarter | 78 (22); 77 (31) | 35 (23); 1 (18) |
+| Highest third | 69 (18); 62 (25) | 38 (20); 8 (15) |
+| **Without its 10 best days** | **23 (21); 20 (21)** | -13 (20); -27 (19) |
+| The other days | 15 (9); 2 (8) | 22 (8); 25 (9) |
+
+**To say beside it:** 10 days of 337 make two thirds of it, and beside each coin's own day the order turns round (50 against 65 by money).
+Rule for the trades: one that opens is charged to the bet after it, one that closes to the bet before, half each between two. The first day of each 4-month window has no line, as everywhere in the replay. 2018-21 not rebuilt.
