@@ -31,7 +31,7 @@ Every trade of Binance around the orders that open or add (700 of the 4-hour str
 | Daily, to 2021 | -0.2 | 0.1 | 0.1 | 0.1 | 0.3 | 2.9 | 0.2 (0.3) |
 | Daily, 2022 to 2024 | 0.2 | 0.5 | 0.1 | -0.4 | -0.3 | 0.3 | -0.6 (-0.9) |
 
-After the close of a 4-hour bar the price goes on in the way of the breakout for about 30 seconds; the live orders leave at 16 to 28 seconds, when most of it is gone. Over the bar written before (1.5 bps, t 3, both periods).
+After these orders are decided the price goes on their way for about 30 seconds; the live orders leave at 16 to 28 seconds, when most of it is gone. Over the bar written before (1.5 bps, t 3, both periods).
 **What it is worth: little.** These openings are 6 % of the dollars the bot sends in 2022 to 2024: 2.6 bps x 0.06 = 0.15 bps a dollar, of the 42 it earns. Not a reason to rebuild the clock by itself.
 Whether Kraken's own quotes move within these seconds was not measured (its mark price is known by the minute).
 
@@ -54,11 +54,28 @@ Whether Kraken's own quotes move within these seconds was not measured (its mark
 | events, Friday | 44.4 | 3.2 | 43.8 | 43.3 | 44.6 | 42.1 | 36.2 | over 240 | 34.2 |
 | events, a listing announced | 5,284 | 3.4 | 33 | -375 | -475 | 149 | -53 | 0.5 | 24 (144 orders) |
 
-- **Two kinds.** What follows a move (trends, breakouts, falls that go on) loses nothing in an hour, little in four. What bets on a return (panic, twins) loses half in 25 to 60 minutes. Learning is between: a tenth to a quarter gone
-  in the first minute, then steady for an hour.
+- **Two kinds.** What follows a move (trends, breakouts, falls that go on) loses nothing in an hour, little in four. What bets on a return (panic, twins) loses half in 25 to 60 minutes. Learning is between: 8 to 28 % gone
+  in the first minute, then steady for an hour (the simple 1-hour model goes on losing).
 - **An hourly bot can hold 51 of the 68** (three quarters left at 5 minutes, half at 60); 61 earn over 9.5 bps after a minute; 48 do both.
 - **Does waiting pay?** By the rule written before, for 2 of 182: two bets at 1 hour on Fibonacci levels, where a minute's wait adds 3 bps. Both are bets against the last move; neither passes its own bar (direction 4). Not usable.
-- **One thing under all this:** in the minute after the hour the last move goes on by a few bps. So what follows loses by waiting a minute, what goes against gains by it (Bollinger and RSI bets lose 3 to 6 bps less). It explains the
-  4-hour strategies' first minute.
+- What bets against an extreme (Bollinger, RSI) loses 4 to 10 bps less when it waits one minute, and still loses.
+
+**Does the last move simply go on for a minute?** (`first_minute.py`, all bars of the 25 coins, `first_minute.json`; I had written yes before measuring: wrong.) Move in the way of the bar just closed, first minute, bps (t):
+| | On the hour, all bars | On the hour, the fifth that moved most | At half past, the same fifth |
+|---|---|---|---|
+| 1-hour bar, to 2021 | -0.5 (-2.3) | -1.3 | -2.2 (-5.3) |
+| 1-hour bar, 2022 to 2024 | -0.7 (-9.1) | -1.6 (-5.0) | -2.2 (-10.3) |
+| **4-hour bar, to 2021** | 2.1 (1.9) | **6.0 (11.6)** | -1.2 (0.2) |
+| 4-hour bar, 2022 to 2024 | 0.2 (1.6) | 0.2 (2.6) | -0.9 (-1.3) |
+| 4-hour bar, 2022 to 2024, Kraken's mark | 0.6 (4.5) | 1.2 (4.9) | -0.7 (-0.2) |
+
+No: a move comes back a little in the next minute, except at the close of a 4-hour bar, where it goes on. At half past the hour it does not: so it is the clock, probably others who decide on 4-hour bars at the same second (not proven).
+It was 6 bps after large bars to 2021 and is about 1 since: it has mostly faded. The bot's own 4-hour openings still lose 4 bps there: they are choicer than "a large bar".
 
 Limits: strategies confirmed on all years; from 2022 the positions are those decided on spot prices.
+
+## Not looked at
+Seconds on Kraken itself; the ideas after 2021 (the brief stops them there); orders larger than the first trades; delays other than a fixed one.
+
+## Answer for direction 13
+Speed is not what holds the bot back, and an hourly clock is fast enough for what it holds. What an hourly bot cannot hold is a bet on a return: half is gone in 25 to 60 minutes. Nothing here is a rule to build.
