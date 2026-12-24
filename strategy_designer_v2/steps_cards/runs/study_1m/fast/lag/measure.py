@@ -1,8 +1,10 @@
 """Direction 11, the measure: after Binance's price has moved, how far behind is Kraken Futures, and what is left for a bot that needs one full minute?
   STUDY_CACHE=DIR VENV_PYTHON measure.py    -> measure.json     (first: fetch_lag.py perp, trade, mark)
 Written and committed before the run (2026-12-24). No rule, no trade chosen. Days 2022-03-25 to 2024-12-31 (rule 6); nothing from 2025 is on the disk.
-THE THREE PRICES, by minute: B = Binance's perpetual, close; M = Kraken Futures' MARK, close (made from quotes); T = Kraken's first TRADE after the decision: the open of the first later minute that has a
-  volume. The last trade BEFORE the decision is never used as a price: it can be hours old. (Its distance is shown once, to say how large the trap is.)
+CORRECTED after a first run (2026-12-24), the marks unchanged: T was the OPEN of the first later minute with a volume. candle_open.py shows that on Kraken Futures the open is the close of the candle before
+  (100 of 100 minutes), an old trade: it made entering look 4 to 34 bps too good. T is now that minute's CLOSE: its last trade, a trade made after the decision (up to a minute later than the first one).
+THE THREE PRICES, by minute: B = Binance's perpetual, close; M = Kraken Futures' MARK, close (made from quotes); T = Kraken's first TRADE after the decision: the close of the first later minute that has a
+  volume (corrected, above). The last trade BEFORE the decision is never used as a price: it can be hours old. (Its distance is shown once, to say how large the trap is.)
 AN EVENT: at the close of minute t, B has moved by x over the last 1, 5 or 15 minutes; |x| from 10 to 20, 20 to 40, 40 to 80, 80 to 160, 160 bps or more. Every minute counts; what follows is signed by the move.
 SHOWN by length, size and year:
   behind   how far M is behind B at t: B / M less its usual (average of the 24 hours before the move)
@@ -27,7 +29,7 @@ def ahead(x, k): r = np.full(N, np.nan); r[:N - k] = x[k:]; return r
 def one(c):
     b = np.log(grid(C / "lag_perp" / f"{'1000PEPE' if c == 'PEPE' else c}.npz", "c")); m = np.log(grid(C / "lag_mark" / f"{c}.npz", "c")); o, v, tc = (grid(C / "lag_trade" / f"{c}.npz", k) for k in ("o", "v", "c")); on = np.nan_to_num(v) > 0
     if c == "PEPE": b = b - np.log(1000)
-    nx = np.where(on, np.arange(N), N); nx = np.minimum.accumulate(nx[::-1])[::-1]; lo = np.append(np.log(np.where(on, o, np.nan)), np.nan); gap = pd.Series(b - m); us = gap.rolling(1440, min_periods=720).mean().to_numpy(); at = np.full(N, N); at[:N - 2] = nx[2:]; T = lo[at]; wait = np.where(at < N, at - np.arange(N) - 1, np.nan)
+    nx = np.where(on, np.arange(N), N); nx = np.minimum.accumulate(nx[::-1])[::-1]; lo = np.append(np.log(np.where(on, tc, np.nan)), np.nan); gap = pd.Series(b - m); us = gap.rolling(1440, min_periods=720).mean().to_numpy(); at = np.full(N, N); at[:N - 2] = nx[2:]; T = lo[at]; wait = np.where(at < N, at - np.arange(N) - 1, np.nan)
     after = {"first": ahead(m, 1) - m, **{f"left {k}": ahead(m, 1 + k) - ahead(m, 1) for k in K}, **{f"B {k}": ahead(b, 1 + k) - ahead(b, 1) for k in K}, **{f"had {k}": np.where(wait <= k, ahead(m, 1 + k) - T, np.nan) for k in (5, 15, 60)}}; ok = np.isfinite(m) & np.isfinite(b); R = []
     def add(kind, h, s, size, edges, far):
         for i in range(len(edges) - 1):
@@ -42,7 +44,7 @@ def one(c):
     for yr in (2022, 2023, 2024):
         q = YEAR == yr; k = np.isfinite(r1) & np.isfinite(r2) & q
         if k.sum() < 50000: continue
-        cc = lambda e: round(float(np.corrcoef(r1[k & np.isfinite(ahead(r2, e))], ahead(r2, e)[k & np.isfinite(ahead(r2, e))])[0, 1]), 2); H = np.flatnonzero(q & (np.arange(N) % 60 == 59) & ok & (at < N)); H = H[H > 60]; e = at[H]; e = np.where(e < N, e, N - 1); far = lo[e] - m[np.maximum(e - 1, 0)]; own = lo[e] - (m[e] + m[np.maximum(e - 1, 0)]) / 2; s = np.sign(b[H] - b[H - 60]); last = pd.Series(np.where(on, tc, np.nan)).ffill().to_numpy()
+        cc = lambda e: round(float(np.corrcoef(r1[k & np.isfinite(ahead(r2, e))], ahead(r2, e)[k & np.isfinite(ahead(r2, e))])[0, 1]), 2); H = np.flatnonzero(q & (np.arange(N) % 60 == 59) & ok & (at < N)); H = H[H > 60]; e = at[H]; e = np.where(e < N, e, N - 1); far = lo[e] - m[np.maximum(e - 1, 0)]; own = lo[e] - m[e]; s = np.sign(b[H] - b[H - 60]); last = pd.Series(np.where(on, tc, np.nan)).ffill().to_numpy()
         y[yr] = {"minutes with a trade, of 100": round(100 * float(on[q].mean()), 1), "traded value a day, USD": float(np.nansum((v * tc)[q]) / q.sum() * 1440), "minute moves, B with M same minute, next": [cc(0), cc(1)], "minutes to the first trade: middle, average": [float(np.median(wait[H])), round(float(wait[H].mean()), 1)],
                  "first trade from the mark of its minute, size bps": round(1e4 * float(np.nanmedian(np.abs(own))), 1), "the same, signed by the last hour's move": round(1e4 * float(np.nanmean(s * own)), 2), "mark's move while waiting, signed": round(1e4 * float(np.nanmean(s * (m[e] - m[H]))), 2), "THE TRAP: last trade before, from the mark, size bps": round(1e4 * float(np.nanmean(np.abs(np.log(last[H]) - m[H]))), 1)}
     return c, pd.concat(R, ignore_index=True), y
