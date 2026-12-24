@@ -129,4 +129,11 @@ By week the bot alone is 2.22, with learning 3.93, with twins 3.35. The bot's 2.
 
 The mark set before the result (1 held day in 20, or a tenth of the gain) is passed on the count by both, and on the gain by the first alone, on 0.2 points in four and a half years. Two replay strategies that read them: 4 and 9 % of positions differ, gain unchanged to +0.5 points.
 Against the mark, most of the difference is not this fault: it is the mark's own highs, lows and closes, another price than the last trade.
-**Not measured:** the other readers of a high, low or open: 23 of the replay's 76 strategies in all (21 daily, 2 at 4h), 10 of v28's 36 (weight 0.22 of 1; 2 at 4h). A 4h bar meets the fault six times a day where a daily bar meets it once.
+**The two 4h strategies of v28 that read a high** (`v28_4h_high.py`, same coins and days, asked before v28 goes live): **they can be left as they are.** Both read the highest high of the 6 or 12 bars before; an old trade can only matter in the first bar of that stretch. 6,756 such bars corrected from the trades. My rebuild gives the engine's position on 2,904 of 2,904 coin-days (467 held), and bar by bar on 56,916 of 56,916 for the first.
+| | Held coin-bars | Positions that differ | Money placed otherwise | Gain, points, as read / corrected |
+|---|---|---|---|---|
+| 133-01 g2 (weight 0.030 of 1) | 12,331 | 363 (2.9 %) | 0.6 % | +1.3 / +1.1 |
+| 019-03 b1 (0.008) | 39,583 | 1,358 (3.4 %) | 0.4 % | +65.8 / +65.9 |
+
+Both are under 1 held bar in 20. The first's gain moves by more than a tenth of itself, but on 0.2 points: it earns next to nothing here (Sharpe 0.05).
+**Not measured:** the other daily readers: 19 of the replay's 21, and v28's (8 of its 10 readers are daily). The study session judged the samples enough.
