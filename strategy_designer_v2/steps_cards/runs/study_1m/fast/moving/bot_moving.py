@@ -1,5 +1,5 @@
 """The bot's strategies on a list of coins that moves, 2022 to 2024 (RUN.md, rules written before).   python = /root/venv/bin/python -W ignore, from fast/
-  moving/bot_moving.py data | jobs | run [1d 4h | 1h] | judge [partial]     -> /root/moving/days/<strategy>.csv.gz (coin-days), moving/tables/judge[_partial].json
+  moving/bot_moving.py data | jobs | run [1d 4h | 1h] | extra | judge [partial]     -> /root/moving/days/<strategy>.csv.gz (coin-days), moving/tables/judge[_partial].json
 From direction 1's bot_at_the_time.py (same private copy of the engine, ~/replica); changed: years, perpetual prices, quarterly lists, dead coins carried, two costs. `run` is resumable; never two at once.
 Why this can't leak: finished plans on past windows; who is held was decided on the windows before; a quarter's list and costs come from the quarter before; no price after 2024-12-31 is in the folder (asserted)."""
 import gzip, io, json, os, shutil, subprocess, sys, time, zipfile
@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent / "scale
 D = Path("/root/moving"); OUT = D / "days"; OUT.mkdir(parents=True, exist_ok=True); JOBS = D / "jobs.json"; LAST = D / "last_day.json"; END = pd.Timestamp("2024-12-31 23:59"); A0 = "2022-01-01"; W19, W27 = 18, 26; name = B.name
 COLS = ["open", "high", "low", "close", "volume", "quote_asset_volume", "number_of_trades", "taker_buy_base_asset_volume", "taker_buy_quote_asset_volume"]
 OURS = "BTC LTC XRP BCH ETH ADA ATOM ALGO TRX DOT AVAX NEAR SUI ZEC XMR CRV AAVE INJ LDO ONDO FIL GRT TAO DOGE 1000PEPE".split(); base = lambda p: p[:-4]
-def lists(): L = json.loads((HERE / "tables/lists.json").read_text()); return {k: {q: [base(p) for p in v] for q, v in d.items()} for k, d in L.items()}
+def lists(): L = json.loads((HERE / "tables/lists.json").read_text()) | {"c": json.loads((HERE / "tables/settled.json").read_text())["c"]}; return {k: {q: [base(p) for p in v] for q, v in d.items()} for k, d in L.items()}
 def data():
     import prices as P; from fetch_binance_daily import ls
     L = lists(); names = sorted({c for k in "ab" for v in L[k].values() for c in v} | set(OURS)); assert not {"ICP", "CVX", "QNT", "MANA"} & set(names); EX = ThreadPoolExecutor(32)
@@ -61,24 +61,32 @@ def jobs():
         for s in steps: assert A0 <= W[s]["test"]["start"] and W[s]["test"]["end"] <= "2024-12-31"; m = M[W[s]["test"]["start"]:W[s]["test"]["end"]].any(); [C.setdefault(c, []).append(s + 1) for c in m[m].index]
         J.append({"k": k, "plan": str(cr.find_plan(r["run"], r["id"])[0]), "bar": r["bar"], "coins": C})
     J.sort(key=lambda j: ({"1d": 0, "4h": 1, "1h": 2}[j["bar"]], j["k"])); JOBS.write_text(json.dumps(J)); print(len(J), "strategies; coin-windows", {b: sum(len(w) for j in J if j["bar"] == b for w in j["coins"].values()) for b in ("1d", "4h", "1h")})
-def one(j, cr, bt, pool, W):
-    t = time.time(); plan = Path(j["plan"]); cfg = plan.with_name(plan.stem + "_config.json"); dest = D / "raw" / name(j["k"]); shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True); (dest / "config.json").write_bytes(cfg.read_bytes()); coins = list(j["coins"])
+def one(j, cr, bt, pool, W, want=None, out=OUT):
+    t = time.time(); plan = Path(j["plan"]); cfg = plan.with_name(plan.stem + "_config.json"); dest = D / "raw" / name(j["k"]); shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True); (dest / "config.json").write_bytes(cfg.read_bytes()); want = want or j["coins"]; coins = list(j["coins"] | want)
     per = cr.coin_windows(W, coins, cr.coins.usable, cr.coins.plan_warmup(sys.executable, cfg, j["bar"]), None, j["bar"]); left = {}
     for c in coins:
-        for why, ks in per[c][1].items(): n = len(set(ks) & set(j["coins"][c])); left[why.split(":")[0][:45]] = left.get(why.split(":")[0][:45], 0) + n
+        for why, ks in per[c][1].items(): n = len(set(ks) & set(want.get(c, []))); left[why.split(":")[0][:45]] = left.get(why.split(":")[0][:45], 0) + n
     def call(c):
-        keep = [w for w in per[c][0] if w in j["coins"][c]]
+        keep = [w for w in per[c][0] if w in want.get(c, [])]
         if not keep: return 0, []
         s = f"{c}USD"; ok, bad = cr.rb.run_part(sys.executable, cfg, cr.rb.protocol(sys.executable, s, j["bar"], None, [W[w - 1] for w in keep], [f"{x}USD" for x in coins]), keep, dest / s, dest / s / "windows"); return len(ok), [(c, *b) for b in bad]
     R = list(pool.map(call, coins)); n, bad = sum(a for a, _ in R), [b for _, x in R for b in x]; d = pd.DataFrame(columns=["day", "coin", "window", "ret", "prev_pos", "turn"])
     if n: subprocess.run([sys.executable, str(B.RS / "04_backtest/helper/chart_files.py"), str(dest)], check=True, capture_output=True); d = bt.book_days(dest, coins); assert d.day.max() <= pd.Timestamp("2024-12-31") and d.day.min() >= pd.Timestamp(A0)
-    f = OUT / f"{name(j['k'])}.csv.gz"; tmp = f.with_suffix(".tmp"); d.to_csv(tmp, index=False, float_format="%.7g", compression="gzip"); tmp.replace(f); shutil.rmtree(dest); return n, sum(len(w) for w in j["coins"].values()), bad, {k: v for k, v in left.items() if v}, time.time() - t
+    f = out / f"{name(j['k'])}.csv.gz"; tmp = f.with_suffix(".tmp"); d.to_csv(tmp, index=False, float_format="%.7g", compression="gzip"); tmp.replace(f); shutil.rmtree(dest); return n, sum(len(w) for w in want.values()), bad, {k: v for k, v in left.items() if v}, time.time() - t
 def run(bars, limit=None):
     cr, bt = B.engine(); W = json.loads(cr.WINDOWS.read_text()); todo = [j for j in json.loads(JOBS.read_text()) if j["bar"] in bars and not (OUT / f"{name(j['k'])}.csv.gz").exists()][:limit]; t0 = time.time(); print(len(todo), "to run", flush=True)
     with ThreadPoolExecutor(4) as pool:
         for i, j in enumerate(todo, 1):
             try: n, asked, bad, left, s = one(j, cr, bt, pool, W); print(i, len(todo), j["bar"], j["k"][:50], f"{n} of {asked} coin-windows, {s:.0f} s, failed {len(bad)}", [b[:3] for b in bad[:2]], bad[0][3][-200:] if bad else "", "left out", left, f"| {(time.time() - t0) / 60:.0f} min", flush=True)
             except Exception as e: print(i, "FAILED", j["k"][:60], type(e).__name__, str(e)[:300], flush=True)
+def extra():
+    """The coin-windows only list (c) needs, kept apart (days_c/): the coins that had fallen out of the 25."""
+    cr, bt = B.engine(); W = json.loads(cr.WINDOWS.read_text()); M = member("c"); o = D / "days_c"; o.mkdir(exist_ok=True)
+    with ThreadPoolExecutor(4) as pool:
+        for j in json.loads(JOBS.read_text()):
+            want = {}
+            for s in sorted({w for v in j["coins"].values() for w in v}): m = M[W[s - 1]["test"]["start"]:W[s - 1]["test"]["end"]].any(); [want.setdefault(c, []).append(s) for c in m[m].index if s not in j["coins"].get(c, [])]
+            if want and not (o / f"{name(j['k'])}.csv.gz").exists(): n, asked, bad, left, s = one(j, cr, bt, pool, W, want, o); print(j["bar"], j["k"][:50], want, f"{n} of {asked}, {s:.0f} s, failed {len(bad)}", bad[:1], left, flush=True)
 def judge(partial):
     os.environ["PRICE_SERIES"] = "spot"; sys.path[:0] = [str(HERE.parent), str(HERE.parents[1])]; import fast, replay_days as rd; jr, bt = rd.jr, rd.bt; J = {j["k"]: j for j in json.loads(JOBS.read_text())}; use = {k for k, j in J.items() if (OUT / f"{name(k)}.csv.gz").exists() and (not partial or j["bar"] != "1h")}
     must = {k for k, j in J.items() if not partial or j["bar"] != "1h"}; assert use == must, f"{len(must - use)} strategies not run"
@@ -112,4 +120,4 @@ def judge(partial):
     out["(a) less fixed"] = diff(BK["(a) most traded"][0], BK["fixed"][0]); out["(a) less fixed, only the seats that could work"] = diff(SA[0], SF[0]); out["(b) less fixed, from 2022-04"] = diff(Bb[0], Fb[0]); worse = [y for y in (2022, 2023, 2024) if out["(a) most traded"]["years"][y] < out["fixed"]["years"][y]]; out["years where (a) is lower"] = worse
     out["ANSWER"] = "not judged: fixed does not look like the replay" if out["fixed here against the replay, correlation"] < .8 and not partial else ("worth a proposal" if out["(a) less fixed"]["sharpe, difference"] >= .2 and len(worse) <= 1 else "not worth a proposal") + (" (PARTIAL)" if partial else "")
     n = "judge" + ("_partial" if partial else ""); (HERE / f"tables/{n}.json").write_text(json.dumps(out, indent=1) + "\n"); pd.DataFrame({k: v[0] for k, v in BK.items()} | {"(b)": book(Mb)[0]}).to_csv(HERE / f"{n}_daily.csv.gz", float_format="%.7g"); [print(k, "|", json.dumps(v)) for k, v in out.items()]
-if __name__ == "__main__": a = sys.argv; {"data": data, "jobs": jobs, "run": lambda: run([x for x in a[2:] if not x.isdigit()] or ["1d", "4h", "1h"], next((int(x) for x in a[2:] if x.isdigit()), None)), "judge": lambda: judge("partial" in a)}[a[1]]()
+if __name__ == "__main__": a = sys.argv; {"data": data, "jobs": jobs, "extra": extra, "run": lambda: run([x for x in a[2:] if not x.isdigit()] or ["1d", "4h", "1h"], next((int(x) for x in a[2:] if x.isdigit()), None)), "judge": lambda: judge("partial" in a)}[a[1]]()
