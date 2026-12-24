@@ -23,6 +23,7 @@
 | 22 | finding 65, variant 14, the book of six true ideas | HOLDS (0.61 for 0.54, equal from 1996); even the best weights read afterwards stay under 0.86 | `fact_book14.py` |
 | 23 | findings 66 and 67 (C17, C18): Kraken by seconds, waiting orders | both HOLD on CRV (36 windows); on ETH C17 holds, C18 rests on few rounds | `seconds_fetch.py`, `fact_seconds.py`, `fact_seconds2.py` |
 | 24 | finding 64 (B35), forced sales and the return after a shared fall | HOLDS: link -0.04 for -0.06; a third gauge, positions closed on Binance, says no too | `forced_fetch.py`, `fact_forced.py` |
+| 25 | C20, Kraken's books empty at 22:00 UTC | HOLDS: 8 evenings of 8 since June, 0 of 4 before; 26.5 bps a side for 9.4, back in two minutes | `fact_evening.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -668,3 +669,19 @@ CRV: 80 where they have 95: I count every move of the windows, from the price 30
 
 Bitfinex since 2022 is the best a yes can show, and it is one of 30 links read: luck.
 **To say beside it:** the error of a link is about 0.08 and the gauges agree badly (0.42, 0.23, 0.09), so a true link up to about 0.15 could hide, as they say. Positions gone counts those closed in fear as well as by force. "No reason known" is right; "forced sales are not the reason" is not shown: nearly every fall has some.
+
+## 25. Fact C20: Kraken Futures' books empty for one to two minutes at 22:00 UTC since June 2026
+**HOLDS.** (`fact_evening.py`, conditions and draw written before.) Raw order events, my own book, evenings I drew: 8 from 12 June to 30 August 2026, 4 in April and May (all four fell in May), and 21:00 UTC on 4 of the 8. Eight coins: ADA DOT LINK ATOM GRT CRV UNI FIL. All 128 stretches read whole.
+
+| 250 USD, bps a side, fee in, middle case | 1 min before | 5 s | 20 s | 40 s | 60 s | 120 s | 180 s | Evenings twice as dear at 20 s |
+|---|---|---|---|---|---|---|---|---|
+| Claimed since June (7 coins) | 10.0 | 31.5 | 31.3 | 27.5 | 21.9 | 11.2 | | 19 of 20 |
+| **Mine, since 12 June** | **9.4** | **27.9** | **26.5** | 23.8 | 22.4 | 10.8 | 10.4 | **8 of 8** |
+| Mine, May | 10.4 | 12.3 | 16.0 | 11.6 | 14.7 | 11.1 | 10.8 | 0 of 4 |
+| Mine, 21:00 UTC, same evenings | 8.4 | 8.9 | 8.6 | 8.6 | 8.7 | 9.0 | 8.8 | 0 of 4 |
+
+- Money waiting within 20 bps of the middle: 72,000 USD a minute before, none 20 s after, 45,000 two minutes after (middle case).
+- **A reading that owes nothing to my book, the trades done:** one in ten is over 30.6 bps from the mark in the first minute, 9.3 in the ten minutes before.
+- By coin 20 s after: LINK 18, UNI 19, ADA 20, DOT 30, CRV and FIL 33, ATOM 37, GRT 42. Worst single: CRV 99 bps on 26 August. Nothing like the 1,900 of GRT on 24 December.
+
+**To say beside it:** it is a hole of price, not of trading: 250 USD could always be done, for about three times the usual cost. An order nobody touched in 20 minutes is missed by a rebuilt book, so these are a little high. Nothing read after 31 August.
