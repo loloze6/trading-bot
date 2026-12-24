@@ -55,7 +55,7 @@ def fetch(most=None):
 def ols(y, X, days):
     k = np.isfinite(y) & np.isfinite(X).all(axis=1); y, X, days = y[k], X[k], days[k]; X = np.column_stack([np.ones(len(y)), X]); A = np.linalg.pinv(X.T @ X); b = A @ X.T @ y; u = (y - X @ b)[:, None] * X; G = pd.DataFrame(u).groupby(days).sum(); full = G.reindex(range(int(days.min()), int(days.max()) + 1)).fillna(0).to_numpy()
     S = full.T @ full; S1 = full[1:].T @ full[:-1]; V = A @ (S + .5 * (S1 + S1.T)) @ A; return b[1], b[1] / V[1, 1] ** .5, len(y), len(np.unique(days))
-def measure():
+def measure(name="news.json"):
     import crowd as K
     fast = K.fast; N = pd.concat([pd.read_csv(f, index_col=0, parse_dates=True) for f in sorted(CACHE.glob("*.csv"))]).sort_index(); assert N.index[-1] < pd.Timestamp("2022"); H = N.resample("h").sum(min_count=1); full = H["all"].notna(); X = K.extra(); C = X["close"].reindex(columns=fast.COINS).dropna(axis=1, how="all").asfreq("h").ffill(limit=6); V = X["value"].reindex(index=C.index, columns=C.columns); lr = np.log(C).diff(); m = lr.mean(axis=1)
     g = lambda s, n: s.rolling(n, min_periods=int(.9 * n)).sum(); wk = lambda s: g(s, 168).shift(24); H = H.reindex(pd.date_range(H.index[0], H.index[-1], freq="h"))
@@ -69,5 +69,5 @@ def measure():
         for h in (4, 24): show(nm, h, m.rolling(h).sum().shift(-h).reindex(s.index).to_numpy(), s.to_numpy(), P, dn(s.index), way)
     cc = [c for c in NAMES if c in C]; a = pd.DataFrame({c: np.log((1 + g(H[c], 24)) / (1 + wk(H[c]) / 7)).where(wk(H[c]) >= 7) for c in cc}).where(C[cc].reindex(H.index).notna()); a = a.where(a.notna().sum(axis=1) >= 4); less = lambda x: x.sub(x.where(a.notna()).mean(axis=1), axis=0); st = lambda x: x.reindex(a.index)[cc].to_numpy().T.ravel(); P = [st(less(x[cc].reindex(a.index))) for x in controls(lr, V)]; days = np.tile(dn(a.index), len(cc))
     for h in (4, 24): show("attention, coin", h, st(less(lr[cc].rolling(h).sum().shift(-h).reindex(a.index))), st(less(a)), P, days, 1)
-    q = [v["t in the way written"] for k, v in out.items() if isinstance(v, dict) and "t in the way written" in v]; out["GO ON"] = bool(max(q) >= 1.5); print({k: v for k, v in out.items() if "next" not in k}); (Path(__file__).resolve().parent / "news.json").write_text(json.dumps(out, indent=1) + "\n")
+    q = [v["t in the way written"] for k, v in out.items() if isinstance(v, dict) and "t in the way written" in v]; out["GO ON"] = bool(max(q) >= 1.5); print({k: v for k, v in out.items() if "next" not in k}); (Path(__file__).resolve().parent / name).write_text(json.dumps(out, indent=1, default=float) + "\n")
 if __name__ == "__main__": fetch(int(sys.argv[2]) if len(sys.argv) > 2 else None) if sys.argv[1] == "fetch" else measure()

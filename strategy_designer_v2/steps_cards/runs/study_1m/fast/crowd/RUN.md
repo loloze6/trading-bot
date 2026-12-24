@@ -180,3 +180,12 @@ The bot rebuilt bet by bet: 29,089 bets of its daily, 4-hour and hourly strategi
 
 ## News: a trial running (measures 34 to 39; `news.py`)
 GDELT's 15-minute files, 8 whole months (January and July, 2018 to 2021), only counts kept. Its ready timelines refuse this host; the raw files answer (8 seconds for a day of news: about 35 minutes for the trial, 3 hours for the four years).
+
+**The trial's answer (2026-12-24, 23,472 files, 199 days with every look-back):** crypto is 2.4 of 1,000 articles, 270 to 950 a day.
+| Measure, t in the way written before | Next 4 h | Next 24 h |
+|---|---|---|
+| Attention of the press, whole market (more articles, then a rise) | 1.17 | **1.71** (2.69 without the price terms; 48 bps for a usual change) |
+| Tone, whole market (bad tone, then a rise) | -0.01 | -0.12 |
+| Attention on one coin against the others | -0.32 | -0.42 |
+
+Above the 1.5 written, so the rest is read; by luck alone that happens about 1 time in 3. Tone says nothing. **The clean test is the 40 other months** (`news_all.py`, committed before they were fetched): the same measure, t 2.5 asked.
