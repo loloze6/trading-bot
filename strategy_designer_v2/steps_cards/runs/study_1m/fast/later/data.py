@@ -7,7 +7,7 @@ from pathlib import Path
 os.environ.setdefault("STUDY_CACHE", "/root/study_cache"); HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent / "events"), str(HERE.parent), str(HERE.parents[1])]
 import numpy as np, pandas as pd, prices as P, cross_section_wide as CW
 from fetch_binance_daily import ls, get
-O = Path("/root/later"); O.mkdir(exist_ok=True); A, Z = "2020-10", "2026-08"; NEVER = {"ICP", "CVX", "QNT", "MANA"}; EX = ThreadPoolExecutor(40); U = "https://data.binance.vision/"
+O = Path(os.environ.get("LATER_DIR", "/root/later")); O.mkdir(exist_ok=True); A, Z = os.environ.get("LATER_FROM", "2020-10"), os.environ.get("LATER_TO", "2026-08"); NEVER = {"ICP", "CVX", "QNT", "MANA"}; EX = ThreadPoolExecutor(40); U = "https://data.binance.vision/"
 def base(p): return p[:-4].removeprefix("1000000").removeprefix("1000")
 def pairs(root): return [p for p in (x.split("/")[-2] for x in ls(root, "/")) if re.fullmatch(r"[A-Z0-9]+USDT", p) and base(p) not in NEVER and CW.ok(p)]
 def table(k):
@@ -23,7 +23,7 @@ def bars():
             for n in out: out[n][p] = d[n]
         out = {n: pd.DataFrame(v).asfreq("D") for n, v in out.items()}; assert out["close"].index.max() <= pd.Timestamp("2026-08-31"); pd.to_pickle(out, O / f"{kind}.pkl"); print(kind, out["close"].shape, flush=True)
 def funding():
-    root = "data/futures/um/monthly/fundingRate/"; L = pairs(root); J = [(p, k) for p, ks in zip(L, EX.map(lambda p: ls(f"{root}{p}/"), L)) for k in ks if k.endswith(".zip") and "2021-06" <= k[-11:-4] <= Z]; print(len(J), "files", flush=True); R = {}
+    root = "data/futures/um/monthly/fundingRate/"; L = pairs(root); J = [(p, k) for p, ks in zip(L, EX.map(lambda p: ls(f"{root}{p}/"), L)) for k in ks if k.endswith(".zip") and os.environ.get("LATER_FROM", "2021-06") <= k[-11:-4] <= Z]; print(len(J), "files", flush=True); R = {}
     for (p, _), x in zip(J, EX.map(lambda a: table(a[1]), J)): R.setdefault(p, []).append(pd.Series(x[:, 2], when(x[:, 0])))
     d = pd.DataFrame({p: pd.concat(x).resample("D").sum() for p, x in R.items()}); assert d.index.max() <= pd.Timestamp("2026-08-31 23:59"); d.to_pickle(O / "funding.pkl"); print(d.shape)
 def supply():
