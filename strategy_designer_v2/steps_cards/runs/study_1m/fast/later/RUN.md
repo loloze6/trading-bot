@@ -55,7 +55,7 @@ Checked a second way (`check.py`: spot prices, own code, lists of 30, 60 and 100
 
 ## 3. When
 - The middle later coin lost to BTC in 15 quarters of 19. Worst: 2022-Q2 (-50, logs x 100), 2025-Q1 (-50), 2025-Q4 (-46), 2024-Q2 (-41). It won only in 2022-Q3, 2023-Q4, 2024-Q4, 2025-Q3: short stretches.
-- Highest price counted in BTC, since 2022: 11 of the 18 in 2022 or early 2023; INJ at the end of 2023; SUI, ONDO, TAO, PEPE between 2024-10 and 2025-01; only TRX in 2026. The others have lost 72 to 99 % against BTC since.
+- Highest price counted in BTC, since 2022: 12 of the 18 in 2022 or early 2023; INJ at the end of 2023; SUI, ONDO, TAO, PEPE between 2024-10 and 2025-01; only TRX in 2026. The others have lost 72 to 99 % against BTC since.
 - **Month by month, seen beforehand? Hardly.** Four things tried on 56 months. Best: share of coins above their own 200-day average, link -0.27 (t -2.0; luck alone gives 2.3 one time in 10), the same sign in all five years: after months when few were above it, the average coin kept up with BTC (-0.3 % a month); after the others, about -6 %.
 
 ## 4. New coins on sale
@@ -116,7 +116,7 @@ Right: ZEC; the fall is general and starts at the turn of 2025. Wrong: I expecte
 | Age, new supply, open contracts say mostly "swings much" | t 4 to 5 alone; among coins of like swing 1.4 % a quarter or less (t under 0.7) | same | measured | age and new supply keep t 2.9 on ranks | one sign, not four | `later/` |
 | Rises of the later coins do not last in weak years | 10 days after crossing the 20-day average: -5.9 % (0.8) in 2025, -4.3 (1.2) in 2022; about 0 in 2023, 2024, 2026 | 18 later coins | with A11: unknown | - | the bot's loss there is this | `later/` |
 
-**The two factors (rule 21):** this dig ends in facts, not in a trade. The slow book would be about 9.9 % a quarter between thirds before all costs for about 1 dollar traded a day per 45 of account: far from 2 % a day whatever its truth.
+**The two factors (rule 21):** this dig ends in facts, not in a trade. The slow book would be about 9.9 % a quarter between thirds before all costs and, if half of its coins change each quarter (not measured), about 1/45 of the account traded a day: far from 2 % a day whatever its truth.
 
 ## Next question
 **What makes the quarters in which many coins double** (2023-Q1, 2023-Q4, 2024-Q1), and is it the same thing as "rises last"? The bot, the basket and the later coins all live from those. Second: BTC held and the middle coin sold, month by month, at real costs and funding, on coins not used here.
