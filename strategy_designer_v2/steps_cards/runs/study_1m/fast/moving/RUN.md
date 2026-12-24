@@ -25,3 +25,10 @@ Same session and branch as directions 6 and 14. The engine runs from a private c
 - **8 coins end before the file does**, sold at their last price: LUNA 0.008 (82 a week before), FTT 1.59 (22), UNFI 1.73 (2.89), BLZ 0.068 (0.148), and WAVES, MATIC, RNDR, TOMO within 17 % of the week before (the last three swapped for a new coin: a fair sale).
 - LUNA stops on 2022-05-12; the new coin that took its ticker is another name here (LUNA2) and is not joined to it. FIL has no spot part before its perpetual (prices 23 % apart where they met).
 - Whole days absent from the archive's monthly files (2022-02-26 to 28, 2022-04-01 and 02) were taken from its daily files; none is still absent.
+
+## Corrections and additions made before any figure (2026-12-24, about 03:05 Paris; from the checker, `checker/CHECKS.md` part 10)
+- **A dead coin took a seat.** (a) for 2023-Q1 held FTT, whose last trade was on 2022-11-14: the archive goes on with empty bars. General rule now, every quarter and both lists: a coin is alive only if money was traded in it the day before the quarter. CRV takes
+  the seat; nothing else changes. The checker's own lists, made from the archive, differ then only by ENA in 2024-Q3, listed 90 days before to the day (mine wants 90 full days).
+- **"Dead coins with their loss" rests on LUNA alone.** Only LUNA (2022-05-12) and TOMO (2023-11-14, a swap: no fall) end while on list (a), none on (b). FTT falls when it is on no list.
+- **Young coins work less.** 64 of the 300 seats of (a) had under 475 days of history, too few for the strategies that look at a year of agitation. Shown beside each Sharpe: the part of (strategy, window, coin) that could not be run, by year, for (a) and fixed.
+  A second line for both: each strategy's money spread only over the coins it could be run on. **The mark stays on the main line**, where those seats sit idle.
