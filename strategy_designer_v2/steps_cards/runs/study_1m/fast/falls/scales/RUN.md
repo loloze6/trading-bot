@@ -42,5 +42,15 @@ Worst single fall: -15.5 % at the sale, -20.8 % on the way. From 2 accounts on, 
 
 The same idea, three honest ways: 60 to 160 bps. The settings weigh as much as the fact.
 
+## Is the 4-hour shared fall the real one, and the 24-hour one its shadow? No, the other way round (`shadow.py`)
+Next 24 h, bought an hour later, before cost, at the first hour of each kind (an ordinary day: +19 to 2021, -11 since):
+| | 2018-21 | 2022-26 | All |
+|---|---|---|---|
+| 4 hours shared, 24 hours not | +24 ± 42 | +1 ± 27 | **+10 ± 23** (419 events) |
+| 24 hours shared, 4 hours not | +192 ± 67 | +92 ± 60 | **+137 ± 45** (138) |
+| both at once | +248 ± 98 | +121 ± 67 | +182 ± 58 (118) |
+
+A sharp fall of 4 hours inside a day that is not down does nothing. A day's fall comes back with or without a sharp end; the sharp end adds +45 bps, within the error. The last two lines share falls (one fall can give an event to each), so they are not two proofs.
+
 ## Not looked at
 Scales under an hour (`calm` B16: the bounce within the hour since 2022); falls longer than a day; waiting orders inside the fall (`limits`).
