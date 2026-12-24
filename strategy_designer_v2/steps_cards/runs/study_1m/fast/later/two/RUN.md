@@ -20,7 +20,7 @@ v8 and v28 are only read, from their branch, with `git show`. Nothing of them is
 
 **Added 00:06 Paris, before any gain is read: two readings.** The run is slower than I said (28 of 42 complete, none failed). The study session asks for what is there, for the checker. So: a FIRST reading now, on the 28 complete strategies (95 % of v8's weight, 84 % of v28's), and the FULL one when all 42 are in (about 05:00 Paris), same code. The full one is the line that decides; the first is said as partial, whatever it shows. The 28 were ordered by weight for the time taken, before any gain.
 
-## First reading, PARTIAL (00:15 Paris, 28 strategies of 42)
+## First reading, PARTIAL (00:07 Paris, 28 strategies of 42)
 In: 95 % of v8's weight (daily 75, 4-hour 5, hourly 15), 84 % of v28's (62, 4, 18). 385 coin-quarters matched, 63 without an alike coin; 22 of the bot's 24 coins have some; 148 alike coins. No coin-window failed.
 **Net euros a year on 1,000 euros given to one coin, v28 at v8's swing (error by coins and quarters together):**
 
