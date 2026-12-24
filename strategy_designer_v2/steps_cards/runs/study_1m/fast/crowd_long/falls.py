@@ -1,0 +1,34 @@
+"""Dig 8, first question, for `falls`: DO SHARED FALLS GO ON WHEN THE CROWD BUYS THEM? AN OBSERVATION; 2022-26 proves nothing alone; no rule.   VENV_PYTHON crowd_long/falls.py -> crowd_long/falls.json, crowd_long/falls.md
+Written before any figure was computed (2026-12-24). THE FALLS: cells/tables/shared.csv, as they are: 96 starts, known at their hour, one vote each. What came after: their own columns (+4, +24, +72, +120 h).
+THE CROWD: accounts long over accounts short, all accounts, our 25 perpetuals (log, average over the coins that have it, 8 at least), as known at the fall's hour; from 2021-12. From 2020-09 to 2021-11 bitcoin's accounts alone: shown apart, few falls.
+FIVE SIGNS, no more:
+ level      how long the accounts are against their last 30 days (z, coin by coin, averaged)
+ bought     change of the log ratio over the 24 hours of the fall: up = more accounts went long as it fell
+ bought more than usual   the same less what falls of that size bring (one line on the size of the 24-hour move, learned on all hours of the YEAR BEFORE the fall where the average coin fell over 24 h)
+ large bought   the large accounts' change by size over the 24 h, less all accounts' change
+ fled       change of the open contracts, in coins, over the 24 h (down = bets closed)
+READ: falls sorted by the sign, high half against low half: middle and average of what came after, share up; link of ranks; LUCK: the signs dealt again among the falls, 5,000 times: how often as strong a link. 5 signs x 4 horizons = 20 readings: one passes 5 of 100 by luck.
+Each year apart: the sign of the high-less-low gap at 24 h. Beside it: how often the crowd buys a shared fall at all.
+WHILE IT LASTS: TAKEN OUT after its first run (2026-12-24): I had kept the falls whose length is 12 hours or more, which is known only later (it keeps the falls that went on); its figures were wrong for that reason and are not used.
+GUESS: the accounts buy nearly every shared fall; falls go on more when they buy more than usual; within luck, for there are about 70 falls.
+Why this can't leak: figures known at the fall's hour (fetch.py's 10 minutes), the ratio by size learned on the year before."""
+import json; from pathlib import Path
+import numpy as np, pandas as pd
+import fetch as F
+HERE = Path(__file__).resolve().parent; HZ = ("+4 h %", "+24 h %", "+72 h %", "+120 h %"); rng = np.random.default_rng(12); O = {}
+S = pd.read_csv(HERE.parent / "cells/tables/shared.csv", parse_dates=[0]).rename(columns=lambda c: c.strip()); S["t"] = S.iloc[:, 0]; IX = pd.date_range("2021-12-01", "2026-08-31 23:00", freq="h"); R = Path("/root/cache/rise")
+M = {k: pd.DataFrame({c: pd.read_pickle(R / f"metrics_{c}.pkl")[k].reindex(IX) for c in F.OURS}) for k in ("all_n", "top_size", "oi")}; lg = lambda k: np.log(M[k].where(M[k] > 0)).ffill(limit=3); avg = lambda x: x.mean(axis=1).where(x.notna().sum(axis=1) >= 8)
+al, to, oi = lg("all_n"), lg("top_size"), lg("oi"); z = lambda x, n=720: ((x - x.rolling(n, min_periods=n // 2).mean()) / x.rolling(n, min_periods=n // 2).std()).clip(-3, 3); d = lambda x, n=24: x - x.shift(n); P = pd.read_pickle(R / "spot.pkl").reindex(IX).ffill(limit=3); mv = avg(P / P.shift(24) - 1)
+sg = pd.DataFrame({"level": avg(z(al)), "bought": avg(d(al)), "large bought": avg(d(to) - d(al)), "fled": avg(d(oi).clip(-1, 1))}); more = pd.Series(np.nan, IX)
+for t in S.t[S.t >= "2022-03-01"]:
+    w = (IX < t - pd.Timedelta("1h")) & (IX >= t - pd.Timedelta("365D")) & (mv < 0) & sg.bought.notna(); b = np.polyfit(mv[w], sg.bought[w], 1); more[t] = sg.bought[t] - np.polyval(b, mv[t])
+sg["bought more than usual"] = more; sg = sg[["level", "bought", "bought more than usual", "large bought", "fled"]]; K = S[S.t.isin(IX)].copy(); K = K.join(sg, on="t"); K = K[K.bought.notna()]; K["year"] = K.t.dt.year
+def read(x, y):
+    q = x.notna() & y.notna(); x, y = x[q], y[q]; a, b = x.rank().to_numpy(), y.rank().to_numpy(); r = np.corrcoef(a, b)[0, 1]; luck = np.mean([abs(np.corrcoef(rng.permutation(a), b)[0, 1]) >= abs(r) for _ in range(5000)]); hi = x > x.median(); f = lambda v: [round(float(v.mean()), 2), round(float(v.median()), 2), round(100 * float((v > 0).mean())), len(v)]
+    return {"link of ranks": round(float(r), 2), "as strong by luck, of 100": round(100 * float(luck), 1), "high half: average, middle, up, falls": f(y[hi]), "low half": f(y[~hi]), "error of the gap": round(float((y[hi].var() / hi.sum() + y[~hi].var() / (~hi).sum()) ** .5), 2)}
+O["falls"] = len(K); O["falls the accounts bought, of 100"] = round(100 * float((K.bought > 0).mean())); O["any falling day, of 100"] = round(100 * float((sg.bought[(mv < 0) & (IX >= "2022")] > 0).mean())); O["signs"] = {s: {h: read(K[s], K[h]) for h in HZ} for s in sg}; O["by year at 24 h, high less low"] = {s: {str(y): [round(float(g["+24 h %"][g[s] > K[s].median()].mean() - g["+24 h %"][g[s] <= K[s].median()].mean()), 1), len(g)] for y, g in K.groupby("year")} for s in sg}
+bt = pd.read_pickle(F.D / "BTC_2020.pkl") if (F.D / "BTC_2020.pkl").exists() else None
+if bt is not None:
+    b = np.log(bt.all_n).reindex(pd.date_range("2020-09-01", "2021-12-31", freq="h")).ffill(limit=3); e = S[(S.t >= "2020-10-01") & (S.t < "2021-12-01")].copy(); e["bought"] = (b - b.shift(24)).reindex(e.t).to_numpy(); e["level"] = z(b).reindex(e.t).to_numpy(); O["before, 2020-10 to 2021-11, bitcoin's accounts"] = {s: {h: read(e[s], e[h]) for h in ("+24 h %", "+72 h %")} for s in ("bought", "level")}
+(HERE / "falls.json").write_text(json.dumps(O, indent=1) + "\n"); f = lambda v: f"{v['link of ranks']:+.2f} (luck {v['as strong by luck, of 100']:.0f}); {v['high half: average, middle, up, falls'][0]:+.1f}, {v['high half: average, middle, up, falls'][1]:+.1f}, {v['high half: average, middle, up, falls'][2]} / {v['low half'][0]:+.1f}, {v['low half'][1]:+.1f}, {v['low half'][2]}"
+T = f"Observed: proves nothing alone. {len(K)} shared falls from {K.t.min()} to {K.t.max()}. Accounts bought {O['falls the accounts bought, of 100']} of 100 of them; any falling 24 hours: {O['any falling day, of 100']}.\n\nLink of ranks (as strong by luck, of 100); then average %, middle %, up of 100: high half of the sign / low half\n\n| Sign | " + " | ".join(HZ) + " |\n|---|---|---|---|---|\n" + "\n".join(f"| {s} | " + " | ".join(f(v[h]) for h in HZ) + " |" for s, v in O["signs"].items()) + "\n\n**By year, next 24 h, high half less low half, % (falls)**\n\n| Sign | " + " | ".join(str(y) for y in sorted(K.year.unique())) + " |\n|" + "---|" * (K.year.nunique() + 1) + "\n" + "\n".join(f"| {s} | " + " | ".join(f"{v[0]:+.1f} ({v[1]})" for v in o.values()) + " |" for s, o in O["by year at 24 h, high less low"].items()) + "\n\n" + "\n\n".join(f"{k}: {v}" for k, v in O.items() if k.startswith(("still", "the same", "before"))) + "\n"; (HERE / "falls.md").write_text(T); print(T); K.drop(columns=["t"]).round(3).to_csv(HERE / "falls.csv", index=False)

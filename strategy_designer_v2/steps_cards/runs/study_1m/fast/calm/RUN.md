@@ -66,6 +66,8 @@ Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the 
 | **The bot's fall strategies see the days, not the coins**: 59 bps (2.3) the day after when they hold much, 9 when little; the coins they hold more do worse, -35 (-2.3). Of what they read only the share of coins that fell says the next day: link +0.10 (2.0) | 2022-26; 2018-21: +0.13 (2.1), coins +4 | measured | strategies written knowing these years | after a fall, one bet on the average coin may do as well as many on coins: to be tried | `bounce_sees.csv`, `bounce_reads.csv` |
 | **Shared falls make a third of the fall family's gain on 5 % of days** | 2022-26: 29 %; 2018-21: 40 % | measured | `cells`' stricter state is not the same days | the rest comes from falls of a few coins: 58 % | `bounce_bot.csv` |
 | **Saturday goes the way of the last 7 days**: link +0.14 (2.1), 32 bps before costs (1.9) | 2022-26; 2018-21: +0.22 (2.9), 87 (3.1); 2025: -56 | guess: fewer traders against the week's way | about 22 bps of cost; no other weekday repeats | what the weekend family lives on; a reason to hold a weekly bet over Saturday, not to open one | `bounce_week.csv` |
+| **When two thirds of the coins fall together, the market comes back within the day: buy 1 to 4 hours after, not the next day**: kept 24 h, 130 bps (2.7 errors) an hour after, 16 (0.4) a day after; net 104 (2.2) | 2022-26, 105 falls; 2018-21, 64 falls: 314 (3.6), 32 (0.5), net 293 (3.3); above 0 before costs every year | not known why; common to all coins | 2024 net 28, 2026 net -4; worst -18.5 % after a day, -27 % on the way (2020: -48 %); level and hour chosen among 24, luck 3 in 100 | about 6.6 bps of an account a day, on 22 days a year: a part, not the whole | `curve.csv`, `curve2_two.csv`, `curve2_worst.csv` |
+| **2026 is not told from bad luck for shared falls**: as few falls do as badly 17 times in 100; they were fewer and none came with stocks | 2026, 22 falls at a third, 10 at two thirds | - | few cases | do not drop the fact for 2026, nor trust it | `curve_broke.csv`, `curve2_stocks.csv` |
 | **A bet begun in calm is as good as another once calm ends**: 40 ± 12 bps before costs, 30 net, against 34 ± 7 and 22 for bets begun between. While calm lasts: 11 ± 9, -1.5 net | 2022 to 2026; 2018-21: 120 ± 37 after, 14 ± 26 during | measured: what counts is the state today, not the day of entry | the position of a bar on a coin stands for a bet | do not refuse the bets begun in calm; leaving out only their calm days gives about 0.04 bps of the account a day: nothing | `bets.csv`, `ticket.csv`, `factors.csv` |
 | **Flat months are not calm**: calm 20 % of coin-days (22 in falling, 18 in rising months), average move a day 308 bps (359, 310), large days 20 % (21, 23). The bot earns 25 ± 20 before costs in agitation there, against 112 ± 22 in rising months | 12 flat months of 56 (average coin within 5 %); 2018-21: 6 months, 66 ± 44 against 184 ± 40 | measured: prices move as much, but the moves cancel out | the month is named after it ends; few months | a cure for flat months must work on coins that MOVE and go nowhere, not on quiet ones | `months.csv` |
 | **Calm lasts 18 to 20 hours (middle one), 1 in 10 over 58 to 90; the older, the longer it goes on**: chance to end within 24 h 57 % when under 12 h old, 37 % at 4 to 7 days, 31 % after 7 days | 2022 to 2026, 1,300 to 1,800 spells a year | guess: part comes from the 30-day yardstick, which falls slowly | spells by coin; coins go calm together | no spring that tightens: waiting longer does not bring the move nearer | `spells.json` |
@@ -311,6 +313,52 @@ Yes. Orders netted by coin, true costs, funding, from 01:00 to 01:00 UTC; the bo
 - Against the compass: 5 bps a day is 0.05 % a day, a fortieth of the 2 % asked.
 - It needs 573 ideas to be computed each night, on every coin of each: not built, not asked.
 - The version with the trend out has its constants saved: `tables/frozen_vote_trend_out.csv` (each idea's coefficients) and `frozen_vote_plain_things.csv.gz` (the values the ranks are read against).
+
+## Shared falls bought within hours (tenth part; `curve.py`, `curve2.py`, `min1.py`)
+**When two thirds of the coins have fallen, buying one to four hours later and keeping a day has paid in both periods, after costs. A day later it is over. When fewer coins fall, little is left after costs.** A curve, not a rule.
+*Line*: an agitated coin down more than one usual day over 24 hours, read every minute. *A fall* is counted once: the first minute the share of coins under their line reaches a level, none in the 24 hours before.
+
+**1. The curve.** Kept 24 h from the buy, before costs, bps (errors), one fall one vote:
+| Coins fallen | Falls | 1 min | 15 min | 1 h | 2 h | 4 h | 8 h | 24 h |
+|---|---|---|---|---|---|---|---|---|
+| 2022-26: one | 307 | 48 (1.8) | 44 | 35 (1.3) | 38 | 27 | 34 | 9 (0.3) |
+| a tenth | 271 | 63 (2.4) | 56 | 66 (2.4) | 53 | 50 | 58 | 41 (1.5) |
+| a third | 177 | 94 (2.3) | 89 | 75 (2.1) | 75 | 72 | 72 | 34 (1.0) |
+| **two thirds** | 105 | 97 (2.0) | 92 | **130 (2.7)** | **125 (2.8)** | 107 (2.4) | 80 | **16 (0.4)** |
+| 2018-21: a third | 105 | 83 (1.3) | 94 | 85 (1.4) | 75 | 62 | 125 | 102 (2.0) |
+| **two thirds** | 64 | 199 (2.5) | 203 | **314 (3.6)** | 269 (3.6) | 318 (5.4) | 287 | **32 (0.5)** |
+
+- No hurry within the hour: the first hour's wait costs nothing at two thirds. **By a day it is gone, in both periods:** the bot's daily strategies, at midnight, come on average half a day late.
+- One hour after, by year: 2019 229, 2020 125, 2021 636; 2022 222, 2023 133, 2024 50, 2025 144, 2026 18: above 0 every year.
+- It is the whole market: buying all coins alike gives the same (295 and 134).
+- **A price one can have:** at Kraken's mark, 174 falls at a third or more, the gain is within 2.3 bps of Binance's at every delay.
+- **Luck of choosing the best** level and delay (4 x 6, dates slid 300 times, on the average coin): the best cell is as high 0 times in 100 in 2018-21 and **3 in 100** in 2022-26.
+
+**2. The two factors**, two thirds, an hour after, true costs and funding, one whole account a fall:
+| | Falls | Net bps a fall (errors), up | Net bps a dollar x traded a day | Gain a day, bps | Without the 3 best |
+|---|---|---|---|---|---|
+| 2018-21 | 64 | 293 (3.3), 46 | 146 x 10.6 % | 15.5 | 221 |
+| **2022-26** | 105 | **104 (2.2), 64** | 52 x 12.6 % | **6.6** | 68 |
+By year net: 189, 104, 28, 125, **-4**. About 24 % a year of a whole account in 2022-26: 0.07 % a day, a thirtieth of the 2 % asked, with the money at work one day in 16.
+Cheapest coins for their moves (at a third): 62 net (0.9) against 69 (2.0) for the others: **nothing to gain there**, the whole market moves.
+
+**3. What broke in 2026?** Perhaps nothing.
+- Fewer: 10 falls in 8 months, where 2022 to 2025 had 22, 25, 18, 30 a year. Shallower at a third: -4.4 % against -4.8 to -6.6.
+- At a third, 22 falls with a mean of -3 bps: as few drawn from 2022-25 do as badly **17 times in 100**. Not told from luck.
+- They go on more often: after 72 h -105 bps on average; 2025 was already -80; 2022 to 2024 -16, 220, 382. So in the hard years the bounce lasts a day and is then lost.
+- Led by whom: bitcoin fell less than the coins in every year, 2026 no more than others (1.2 points against 1.7 to 2.9). No link with what follows.
+- Stocks: in 2026 none of the 10 came on a day when the S&P 500 fell over 0.5 %. Falls with stocks came back more since 2022: 231 (2.3) on 19 falls, against 92 (1.6) on 67; to 2021 no such difference (253 and 295). Stocks' close can come after the buy: a description.
+
+**4. The falls that went on.** Bought an hour after, a whole account in it:
+| % of the account | 2018-21: middle, worst tenth, worst | 2022-26 |
+|---|---|---|
+| Lowest point within 24 h | -2.9, -10.9, **-48** | -2.1, -8.1, **-27** |
+| Kept 24 h | 2.8, -2.8, -27 | 1.8, -3.8, -18.5 |
+| Held to its end (the coins back over their price of a day before, or 10 days) | 1.4, -1.4, -24 | 1.3, -1.4, -6.8 |
+| Lowest point within 10 days | -7, -26, -56 | -7, -23, -46 |
+The worst: 12 March 2020 (-48 % on the way, -24 % at its end); 12 April 2024 (-18.5 % after a day); 4 July 2024 (-12 %). With twice the account borrowed, March 2020 ends it. Holding on to the end does not cost more than leaving after a day.
+
+**Against it:** four levels and seven delays were seen before two thirds and one hour were named; 2024 and 2026 pay nothing after costs; the coins are today's 25; part of the bot already lives on the same falls (its fall family), so it is not a new bet by its whole size.
 
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.

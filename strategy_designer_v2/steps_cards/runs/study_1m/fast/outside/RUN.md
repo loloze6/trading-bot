@@ -10,6 +10,9 @@ An observation (BRIEFS.md rules 19 to 21), 2022-01 to 2026-08, our 25 coins, eac
 | `observe.py` | `table.md`: hours, tie, who is first, week-ends, announced figures |
 | `night.py` | `night.md`: two findings put to years and coins where they had not been seen |
 | `hour.py` | `hour.md`: the hour after the close, taken apart |
+| `four.py` | `four.md`: rise's four signals on 2018 to 2021 |
+| `kraken.py` | `kraken.md`: the hour after the close on Kraken's mark, by the minute, and the bot's orders near it |
+| `money.py` | `money.md`: money coming into crypto |
 
 ## The clock, tested before any table
 - 2025-04-09, tariffs paused at 13:18 New York: the S&P +6.7 % and the coins +8.1 % in the same hour, the one that must move.
@@ -44,6 +47,34 @@ An observation (BRIEFS.md rules 19 to 21), 2022-01 to 2026-08, our 25 coins, eac
 8. **Week-ends.** The coins' week-end move goes with the index's jump at the reopening in four years of five (0.57 to 0.63; 2023 none). After it, nothing keeps one sign beyond error in every year.
 9. **Announced figures.** Large, short and without a way: the hour and a half from inflation was 6 % of 2022's swing in 0.2 % of the time, then 2, 1, 1, 0 %. The 24 hours from it: -18, +15, +22, +22, +14 % (under 1.8 errors each).
 
+10. **The four signals of rise R2, put to 2018-21, next 4 hours.** Marks written before: the same sign, 2 errors, 3 years of 4.
+
+| Signal | 2018 | 2019 | 2020 | 2021 | joined (errors) | mark |
+|---|---|---|---|---|---|---|
+| agitation | -0.013 | +0.021 | +0.040 | +0.056 | +0.031 (2.5) | passes |
+| coins just fallen | -0.017 | -0.022 | +0.006 | +0.066 | +0.014 (1.3) | fails: 2021 only |
+| the crowd, against (BTC's accounts only, about a year) | | | | -0.055 | -0.050 (2.9) | passes |
+| model (built on these years: no mark) | +0.071 | +0.115 | +0.125 | +0.094 | +0.104 (10.8) | - |
+
+   In money agitation is nothing: +1 bp after its highest fifth. The crowd: -24 bps after its highest fifth.
+11. **The hour after the close is the same on Kraken's mark.** +6.7 bps (2.5) against Binance's +6.6 on the same days, 25 coins of 25 over 0. By the minute it is a slope, not a jump: 40 minutes of 60 are over 0, the largest gives 1 bp. Five minutes late, BTC keeps 3.7 of 4.9. The rise begins about 16:20 (from 16:00 to 18:00: +10.8, 3.0 errors) and stops at 18:00.
+    **The bot has nothing to win there.** From 2022-03 to 2024-12, 0.5 % of its dollars were sent in the hour from 17:00 New York and 0.5 % in the next, Monday to Thursday; 72 % are sent at 00:00 and 01:00 UTC. Its buys of 00:00 UTC put at 17:00 New York would have cost 27 bps more, not less (2.7 errors): it buys after the price came down.
+12. **Money coming into crypto does not part the good years from the weak ones.** 2025 took in as much as 2024, and the coins fell.
+
+| | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|
+| middle coin of ours, % | -78 | +98 | +47 | -63 | -23 |
+| dollars held as stablecoins, change, bn $ | -25 | -7 | +72 | +100 | -4 |
+| into the US bitcoin and ether funds, bn $ | - | - | 38 | 31 | -1 |
+| traded a day on Binance, our coins, spot, bn $ | 5.7 | 4.0 | 5.7 | 5.8 | 2.8 |
+| dollars held for each dollar perpetual of Binance, January, bn $ | 1.3 | 1.0 | 0.6 | 0.6 | 0.5 |
+| open contracts counted in coins, change, % | +91 | -11 | +6 | +30 | +20 |
+
+   - 2023, the best year, began with money leaving: dollars held fell in each of its first three quarters.
+   - **Known at the time, it said nothing.** Last 30 days' growth against the average coin's next 30: dollars held -0.12 in 2018-21 and +0.03 in 2022-26; traded -0.01, -0.03; on chains -0.10, -0.12; all within 1 error. The three marks fail.
+   - **The money follows the price.** Funds: the price's last week goes with the same week's flow (+0.46, 5.8 errors) and with the NEXT week's (+0.30, 3.6); the flow with the next week's price: 0.00. Dollars traded on chains: +0.45 (4.1) after the price.
+   - One line parts all three hard years from both good ones: contracts counted in coins grew in 2022, 2025, 2026 and hardly in 2023-24. With 11 lines looked at, luck does this easily; as a sign beforehand it gives +0.06 (0.5). A lead for a description (more and more coins bet as prices fall), no more.
+
 ## Facts, in the register's columns
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|---|
@@ -53,10 +84,16 @@ An observation (BRIEFS.md rules 19 to 21), 2022-01 to 2026-08, our 25 coins, eac
 | O4 | The tie with the index did not grow | session 0.64, 0.44, 0.46, 0.54, 0.43; ratio 1.3 to 2.0 | 2022 to 2026-08 | - | - | "crypto now follows stocks" is not what is seen | `outside/table.md` |
 | O5 | The hard years' falls come at no hour in particular | no block beyond the largest luck gives | 2022, 2025, 2026 | - | - | staying out at fixed hours avoids nothing | `outside/table.md` |
 | O6 | Coins turning back the index's night: an accident of 2022 | 2022-26 -0.118 (3.8); 2018-21 -0.019 (0.5) | 2018 to 2026-08; same on 14 other coins | - | outside 2022 | closed; five years of one sign, all looked at together, were not a proof | `outside/night.md` |
+| O7 | Of rise's four signals at 4 hours, two hold on the old years: agitation and the crowd (against); "coins just fallen" does not | +0.031 (2.5), -0.050 (2.9), +0.014 (1.3) | 2018-21; the crowd: BTC's accounts, about a year | - | agitation gives +1 bp in money; the crowd's old years are one coin and one kind of market | the crowd is the best attested of the four: one sign in 2021 to 2026 | `outside/four.md` |
+| O8 | O1 holds on Kraken's mark and is a slope of an hour and a half, not a jump | +6.7 bps (2.5), Binance +6.6 on the same days; 16:00 to 18:00 +10.8 (3.0) | 2022-03 to 2026-08, 25 of 25 coins | - | the bot sends 0.5 % of its dollars in that hour | nothing for the bot as it is; closed | `outside/kraken.md` |
+| O9 | Money coming into crypto does not part 2023-24 from 2025-26 | stablecoins +72 and +100 bn $ in 2024 and 2025, funds 38 and 31; the middle coin +47 and -63 % | 2022 to 2026-08 | guess: the money went to bitcoin and to new coins (F1) | 2026: money stopped too | "money is coming in" is no reason to hold our coins | `outside/money.md` |
+| O10 | The money follows the price, it does not lead | funds: next week's flow after the price +0.30 (3.6), next week's price after the flow 0.00; stablecoins, dollars traded: 30 days ahead within 1 error, 2018-21 and 2022-26 | 2018 to 2026-08; funds from 2024 | measured: order in time | funds' 5 days against the next 30 days less BTC +0.19 (2.2): seen once, no old years to test it | do not buy a flow as a signal | `outside/money.md` |
 
 ## Limits
-- Looked at: 293 cells in `table.md`, about 200 in `night.md`, about 180 in `hour.md`. O1 was picked among 8 blocks and 24 hours on 2022-26; its proof is 2018-21, one of two marks tested there.
-- Prices are Binance spot's closes, not Kraken's; the hour was not checked on Kraken nor minute by minute.
+- The stablecoins' and the chains' histories are rebuilt by their site: what was on the page on a given day is not on file. Funds are counted from two days after, a little late.
+- The bot's orders are the replay's (`delay/`), to 2024-12 only.
+- Looked at: 293 cells in `table.md`, about 200 in `night.md`, about 180 in `hour.md`. O1 was picked among 8 blocks and 24 hours on 2022-26; its proof is 2018-21, one of two marks tested there. Then three marks in `four.md` (two pass) and three in `money.md` (none).
+- Prices are Binance spot's closes, not Kraken's, but for `kraken.md`.
 - Yahoo keeps 730 days by the hour: 2022-24 are seen by half days only. The S&P's part is taken out with one ratio a year, learned on that year.
 - 35 % of 2025's swing lies in the week-end block, which begins on Friday at 17:00 New York: the crash of 2025-10-10 is in it.
 - SPY's opens and closes are without dividends (about 1.3 % a year).

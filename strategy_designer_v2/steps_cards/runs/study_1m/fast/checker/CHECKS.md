@@ -11,7 +11,8 @@
 | 10 | direction 21, the moving list | the partial and the full table HOLD, the settled coins too; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py`, `moving_hourly.py`, `moving_settled.py` |
 | 11 | finding 42, each coin's and year's own cost | HOLDS (+47.3 %); at the mark as well +43.4 %; from 2025 +13.0 %, not told apart from zero | `cost_mark.py`, `spread_check.py` |
 | 12 | facts A21, F1, A12, B11 of the register | F1 and B11 HOLD; A21 and A12 hold more weakly | `fact_hot.py`, `fact_hot_kraken.py`, `fact_middle.py`, `fact_days.py`, `facts_fetch.py` |
-| 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py` |
+| 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py`, `falls_moments.py`, `falls_costs.py` |
+| 14 | facts B19, B26 of the register | B19 HOLDS, on the coins of the time too; B26 is not broken on its moments, but new moments do not show it | `fall_hour.py`, `fall_shaken.py`, `fall_shaken_when.py`, `falls_more_fetch.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -332,3 +333,87 @@ The bar moved (24 ways): from 6 of 100 coins gaining 40 % up, at most one season
 
 By year: -0.14, 0.11, **0.41**, 0.11, 0.02 % a day. Its best month (March 2024) is 51 of its 183 points; without it 0.08, without the 3 best 0.03, without the 10 best days 0.00. 26 months of 56 up; worst fall 54 %. The state slid in time does as well 0.8 times in 100.
 **To say beside it:** 2024 alone is 151 of the 183 points; without that year 0.02 % a day.
+
+### A23 on the design session's definition (`design_check/`), other prices, coins of the time, costs of those hours
+**HOLDS, more weakly on the coins of the time since 2022 (2.2 errors above an ordinary day). The hindsight of today's coins is there and small: 0.24 of 1.24 points.** (`falls_moments.py`, `falls_costs.py`; one entry a moment, bought an hour after the sign, 24 h, average coin; mean % (error), up of moments)
+| | 2018-21 | 2022 to 2026-08 |
+|---|---|---|
+| Claimed, Kraken, today's 24 | 1.77 (0.77), 86 | 1.19 (0.48), 109 |
+| Mine, the same | 1.71 (0.72), 55 of 83 | 1.19 (0.48), 72 of 109 |
+| Same moments paid on Binance | 1.63 (0.68), 53 of 83 | 1.24 (0.47), 72 of 109 |
+| Kraken's mark a minute after each order, 19 coins, from 2022-04 (last trades, same coins: 1.28) | - | 1.29 (0.47), 71 of 103 |
+| **The 25 most traded of the time, dead in: sign and gain on them** | **1.15 (0.74), 55 of 85** | **1.02 (0.49), 63 of 107** |
+| The same, none of our coins | 1.47 (0.87), 45 of 67 | 0.93 (0.55), 55 of 96 |
+| An ordinary 24 h of the coins of the time | 0.15 | -0.06 |
+| **Hindsight: today's 24 less the coins of the time, same moments** | 0.23 (0.16) | **0.24 (0.11)** |
+
+Before 2019-07 fewer than 25 coins were listed long enough (2 to 19). By year, coins of the time: 0.64, 1.87, 0.52, 1.67, 1.95, 1.80, **-0.04 (2024)**, 1.18, **-0.52 (2026)**; today's 24 gave 1.75 and 0.61 in those two.
+Coins that have stopped since gave 0.58 (193 coin-moments), those off today's 40 1.19, today's 40 0.97. LUNA lost 58.6 and 97.0 in two of them, counted.
+Neighbours on the coins of the time: 12 of 12 above 0; half of the coins 0.2 to 0.4, 3 in 4 1.2 to 1.8, 9 in 10 1.9 to 2.4. Four hours late 0.93, 48 h 1.04.
+
+**Costs of those hours:** 369 books of 412 asked, at the buying and selling hours of 103 moments, orders of 250 USD: buying 12.3 bps against 10.6 for the year (x 1.16), selling 10.7 against 10.4 (x 1.03). In and out 0.23 %.
+**Net at the mark, today's coins: 1.05 % (0.47) a moment, 0.067 % a day of an account wholly in it; 2,500 USD 1.01 and 0.064.** By year from 2022-04: 1.75, 0.91, 1.44, 0.86, 0.36. Without its 5 best 0.41 (0.38); without the 5 best and 5 worst 1.00 (0.28).
+**Worst:** -17.1 % net in one day (the coins of the time: -15.7 on 2022-05-09, -15.3 on 2022-11-07, -13.4 on 2024-07-04). Inside the 24 hours the lowest point is -2.0 % in the middle case, -7.3 one time in 10, -19.6 at worst. The best, +18.9, is 2022-05-12, three days after the worst.
+**To say beside it:** without its 5 best moments of 107 it is 0.47 (0.43) on the coins of the time: about a moment a year pays for the rest.
+
+## 14. B19 and B26 (own code; conditions written before each result, in the files)
+**B19, two thirds of the coins down by a usual day, bought an hour later, kept 24 h: HOLDS, on the coins of the time too** (`fall_hour.py`; mean % (error), up of falls)
+| | 2018-21 | 2022 to 2026-08 |
+|---|---|---|
+| Claimed | 3.14 (0.87), 64 | 1.30 (0.48), 105 |
+| Mine, our 25 | 3.22 (0.97), 46 of 64 | 1.26 (0.48), 64 of 104 |
+| **The 25 most traded of the time, dead in** | **2.27 (0.85), 54 of 74** | **1.14 (0.46), 64 of 94** |
+| None of our coins | 2.31 (0.81), 55 of 74 | 1.04 (0.52), 60 of 95 |
+| An ordinary 24 h of the coins of the time | 0.23 | -0.03 |
+| Our 25 less the coins of the time, same falls | -0.07 (0.20) | 0.29 (0.10) |
+| Kraken's mark a minute after each order (Binance, same: 1.16) | - | 1.10 (0.47), 64 of 102 |
+
+Falls counted at each quarter of an hour; 148 of their 169 found within an hour. Their minute, on 25 drawn: 24 to the minute, one an hour apart.
+Coins of the time by year since 2022: 1.03, 2.48, 0.75, 0.99, -0.24.
+| Kept 24 h, bought after | 15 min | 1 h | 2 h | 4 h | 8 h | 24 h |
+|---|---|---|---|---|---|---|
+| Our 25, since 2022 | 1.27 | 1.26 | 1.23 | 1.05 | 0.77 | 0.26 |
+| Coins of the time, since 2022 | 1.21 | 1.14 | 1.13 | **0.58** | **0.22** | -0.28 |
+| Coins of the time, 2018-21 | 2.46 | 2.27 | 2.35 | 2.15 | 2.06 | 0.12 |
+
+Room on the coins of the time, since 2022: half of the coins 0.31, 0.6 0.66, 3 in 4 1.89, 9 in 10 2.26; no usual day asked 0.73, half of one 0.76, 1.5 1.25, 2 1.49; **without asking for agitation 0.15**. All above 0 in both periods.
+Costs of those hours (115 books of 120, 30 falls): 250 USD, buying 13.9 bps against 11.1 for the year (x 1.26), selling 11.4 against 11.0; 2,500 USD, buying 19.3 against 12.8 (x 1.5).
+Net at the mark, our coins: **0.84 % (0.47) a fall, 0.053 % a day** of an account wholly in it (claimed 1.04 and 0.07); 2,500 USD 0.76 and 0.048. By year from 2022-04: 0.88, 1.29, 0.62, 1.00, -0.26. Worst day -18.9; lowest point inside the 24 h, coins of the time: -2.2 middle, -7.0 one in 10, -22.9.
+**To say beside it:** without its 5 best falls it is 0.33 % net (0.42), not told from 0; and it must be done within two hours.
+
+**B26, it comes back when the market is already shaken: NOT BROKEN on these moments, WEAKER as a fact: moments nobody had used do not show it** (`fall_shaken.py`)
+| Since 2022, next 24 h, % | More shaken | Less | Gap (errors) |
+|---|---|---|---|
+| Claimed | 3.47, 39 | -0.08, 70 | 3.55 |
+| Mine | 3.47 (0.74), 31 of 39 up | -0.08 (0.57), 41 of 70 | 3.55 (3.8) |
+| One vote an episode (10 days) | 3.18, 24 | -0.31, 39 | 3.49 (3.4) |
+| First moment of an episode; the later ones | 2.07; 4.26 | -0.66; 0.49 | 2.72 (2.2); 3.77 (3.1) |
+| **Coins of the time, dead in** | 3.08, 39 | -0.16, 68 | **3.24 (3.2)** |
+| Kraken's mark, an hour late | 3.28, 37 | 0.13, 66 | 3.15 (3.3) |
+
+- **Not the size of the fall:** agitation's link 0.28 (3.0) stays 0.29 (3.2) once depth is taken out, 0.27 (2.9) with the last 4 hours and the market's month too. The same split on depth gives 0.54 (0.4), on the last day's swing alone 2.04 (1.3).
+- **Not luck of 27 looks, on these moments:** states dealt again by episode never do as well in 20,000; the best of 27, 0.1 of 100.
+- **2018-21 is thin:** 0.66 (0.4) cut at the middle one, though the link is the same (0.28, 2.6); on the coins of the time 3.08 (1.7).
+- **Room: the size hangs on "24 hours over 30 days".** Nine measures (12, 24, 48 h over 15, 30, 60 days), since 2022: 0.3 to 3.6, middle 1.3 (1.3 errors); 12 h over any: 0.3 to 1.1. Above 0 in 17 of 18.
+- **Costs of those hours:** more shaken, buying 14.4 bps against 10.9 for the year (x 1.32), selling 11.2 against 10.7; less shaken 11.2 and 10.3. About 0.26 % in and out for the shaken ones: it changes nothing.
+
+| Moments not used before | More shaken | Less | Gap (errors) |
+|---|---|---|---|
+| Places 26 to 75 of the time, since 2022 (mostly the same hours) | 3.46, 37 | 1.41, 64 | 2.05 (1.6) |
+| Of them, over 48 h from any design moment | 1.06, 5 | 2.43, 8 | -1.38 (-0.7) |
+| Falls of half of the coins, over 48 h from any design moment, 2018 to 2026 | 2.95, 23 | 1.41, 41 | 1.55 (1.5) |
+| Kraken 2016 to 2017, its own middle | 4.12, 8 | 7.02, 8 | -2.90 (-0.8) |
+
+**To say beside it:** since 2022 the shaken falls gain and the others do not, whatever the coins; but the size was found on these very moments, with the one measure that shows it best, and on some 90 new ones (13, 64 and 16; the first two may share some) the gap is not told from 0.
+
+**B26, when must the market be shaken?** (`fall_shaken_when.py`; the cut each time at the middle one of all earlier moments; gap more less less, %, errors)
+| State read | Today's 24: 2018-21; since 2022 | Coins of the time: 2018-21; since 2022 |
+|---|---|---|
+| **At the sign, over the 24 h of the fall** | 0.66 (0.4); **3.55 (3.8)** | **3.08 (1.7); 3.24 (3.2)** |
+| 24 h earlier | 1.69 (1.1); 1.12 (1.2) | 0.29 (0.2); 1.84 (1.9) |
+| 3 days earlier | -1.57 (-0.9); 2.44 (2.6) | -0.65 (-0.3); 2.14 (2.3) |
+| 7 days earlier | -1.87 (-1.0); 1.36 (1.4) | 0.36 (0.2); 1.32 (1.4) |
+
+Only the reading at the sign goes the same way in both periods, on both sets of coins; its link is 0.28 in all four. Coins of the time, quiet 3 days before but shaken at the sign: 3.55 (17 moments) and 2.60 (11); shaken before but no longer at the sign: -0.85 and 0.81.
+Coins of the time by year, the gap: 2019 **-1.70**, 2020 5.01, 2021 4.53, 2022 3.36, 2023 2.91, 2024 4.30, 2025 3.22, 2026 1.37: 7 years of 8.
+**So "already shaken" is the wrong word:** what counts is how violent the 24 hours of the fall are beside the month, hour by hour, not that the market was shaken before.

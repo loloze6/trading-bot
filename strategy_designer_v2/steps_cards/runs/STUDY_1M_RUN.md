@@ -6,7 +6,7 @@ Branch `study-1m-20261223`. Scripts and outputs: `runs/study_1m/`. No live file,
 | Lead | State |
 |---|---|
 | The arithmetic | done, below |
-| 1. Capacity | done on 15 samples of the books (finding 13); sampling goes on |
+| 1. Capacity | done on 15 samples of the books (finding 13); 19 taken in all, stopped 2026-12-24: the machine restarts when idle, and direction 18 measures the cost better |
 | 2. One coin against another | failed on 35 coins, and by a little on the 50 most traded of every pair Binance ever listed (finding 9); read once on 2022 on: failed (finding 29) |
 | 3. Outside information | nothing found in 14 variants |
 | 4. What limits the return | maker orders, skipping small trades, sizing by swing, more coins: no gain; netting: our costs are over-counted |
@@ -470,7 +470,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 27. savings: money added and time (done, finding 45) | checker C | study-1m-checkerc-20261224 |
 | 30. crash: what the worst hours would really have cost (done, finding 52) | the learning session (2) | its branch |
 | 22. elsewhere: the bot's own daily strategies on gold, oil, indices, currencies (done, finding 51) | the events session (6) | its branch |
-| 23. venues: the same trade on other exchanges | the twins session (9) | its branch |
+| 23. venues: the same trade on other exchanges (first table: FACTS.md C14) | the twins session (9) | its branch |
 | 24. dear: leaving out the dearest coins (done, finding 47) | the premium session (7) | its branch |
 | 21. moving: the bot on the 25 coins most traded at each date, 2022-24 (done, finding 43) | the events session (6) | its branch |
 | 20. insurance: selling the swing that options expect | the twins session (9) | its branch |

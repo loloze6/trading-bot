@@ -6,7 +6,7 @@ MARK, written before any book is fetched: link of the two coins' averages, Krake
   The mark is on the link found, its likely range (days redrawn, 5 to 95 of 100) beside it. The two moments of a day averaged, each year, the coins one by one: shown, decide nothing.
 EXPECTED: 0.2 to 0.4: arbitrage ties the prices of the two places, not who waits in their books. I expect a stop, 2 chances in 3.
 CAN'T LEAK: no price move and no gain is read or computed; nothing after 2024-12-31 (asserted)."""
-import json, sys; from concurrent.futures import ThreadPoolExecutor; from pathlib import Path
+import json, sys; from concurrent.futures import ThreadPoolExecutor, as_completed; from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent / "spread"), str(HERE)]; import book, measure as M; from kraken_tool import imb, WIN
 F = Path("/root/depth/kraken_a.jsonl")
@@ -22,8 +22,8 @@ def fetch():
         try: return {"c": c, "H": str(H), "x": imb(*book.rebuild(book.events(c, t, 1, pg, sp), book.events(c, t, -1, pg, sp), t))}
         except RuntimeError: return {"c": c, "H": str(H), "error": 1}
     with ThreadPoolExecutor(20) as ex, F.open("a") as f:
-        for i, r in enumerate(ex.map(one, W)):
-            f.write(json.dumps(r) + "\n"); f.flush()
+        for i, q in enumerate(as_completed([ex.submit(one, w) for w in W])):
+            r = q.result(); f.write(json.dumps(r) + "\n"); f.flush()
             if i % 100 == 0: print(i, pd.Timestamp.now("UTC").strftime("%H:%M"), flush=True)
 def read():
     Q = [json.loads(l) for l in F.open()]; K = pd.DataFrame([{"H": pd.Timestamp(q["H"]), "c": q["c"], "k": q["x"][0]} for q in Q if q.get("x")]).pivot(index="H", columns="c", values="k"); B = {k: v.reindex(index=K.index, columns=K.columns) for k, v in binance().items()}; ok = K.notna() & B["mean"].notna() & B["last"].notna(); half = K.index.year * 10 + (K.index.month > 6)

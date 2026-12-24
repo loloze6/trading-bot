@@ -1,5 +1,5 @@
 # Direction 29, depth: does the order book say where the price goes? (2026-12-24)
-**Answer so far: a small link, real enough to survive its attack, but no rule passes. No candidate. 12 variants used of 12; nothing after 2024 fetched.**
+**Closed: a small link in 2023-24 on Binance only, no rule passes, rule 2 sunk on 2025-26 (`../book/`). 13 variants.**
 
 Data: Binance futures' archive, money waiting within 1 to 5 % of the price, 25 coins, 2023-24, 98.7 % of coin-hours; stamps right to the minute (fetch.py clock).
 
@@ -29,7 +29,14 @@ More buyers' money than usual within 1 % of the price comes before a FALL, mostl
 The guess: a crowd that waits to buy the dip leans against a move not finished. It said: buyers' side weighs more than sellers' (weights -0.21 and +0.16: about the same); stronger after a fall (2024 yes, 2023 the reverse); stronger in agitated hours (no).
 So the link has no reason we could confirm: one more cause for care.
 
-## Not measured
-- As a condition on the bot's own bets (lighter when the market has more buyers' money than usual): asked by the study session, would be the 13th variant: waits for its word.
-- BTC and ETH alone, at their own cost of 5 to 6 bps. Other exchanges' books. More years: the archive starts in 2023, so time alone can settle it (direction 26, `record`).
-Files: fetch.py, measure.py (test, read), attack.py, rules.py (test, run), why.py. Data outside git: /root/depth.
+## On the bot's own bets, variant 13 (on_the_bot.json, on_the_bot_attack.json): passed by a hair, fell to its attack
+Purchases lighter and sales heavier when buyers' money is unusual: Sharpe 2.34 to 2.44 (+0.104, 0.10 needed), then above 0 in 92 redraws of 100 (95 needed) and in 4 quarters of 8 (5 needed); without its 20 best days -0.087. Nothing to propose. 13 variants used.
+
+## Does Kraken Futures' own book say the same? No (kraken_tool.json, kraken_a.json)
+- The past book can be rebuilt with 60 minutes of order events each way: 0.83 with 150 live books (0.8 needed; 1 minute 0.50, 15 minutes 0.73).
+- 60 days drawn in 2023-24, 117 moments, 2,691 books: link of the coins' average on the two exchanges **-0.02** (likely -0.17 to 0.13; 0.5 needed); coin by coin 0.01. Times agree (15 books: price within 28 bps of Binance's at that minute). Binance's side falls after a rise of the last hour (-0.15), Kraken's does not (0.00).
+- So who waits near the price is a matter of the exchange, not of the coin: a signal read in one book is not in the other. Rule 2 cannot be tried on Kraken's 2022; step (B) dropped.
+- 2 of the 2,739 books never came and 46 in all could not be used.
+
+**What followed, 2025-26 and the inside of the link: `../book/RUN.md`.** Rule 2 sunk there. The errors above are flattering: by sliding the signal, 2.3 (2023) and 2.0 (2024).
+Files: fetch.py, measure.py (test, read), attack.py, rules.py (test, run), why.py, on_the_bot.py, on_the_bot_attack.py, kraken_tool.py, kraken_a.py. Data outside git: /root/depth.

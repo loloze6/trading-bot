@@ -17,3 +17,15 @@ Own code, Kraken joined hourly closes, the 24 live coins, 2018-01 to 2026-08-31.
 - Splits (4 read, so a difference of 2 errors is ordinary): market up over 30 days +1.96 against +0.60 since 2022, no difference in 2018-21; bitcoin ahead +1.37 against +0.91, and +2.71 against +0.95 in 2018-21; a repeated fall (another in the 10 days before) +2.06 against +0.12 since 2022, the other way in 2018-21; the fall's depth says nothing since 2022.
 - Two factors since 2022, 0.19 % in and out: 23 times a year x +1.00 % net = +23 % of the account a year, 0.064 % a day, in the market 1 day in 16. Worst -18.6 %. Without its 5 best moments +0.38 %.
 **Limits:** the 24 coins are today's; three years of nine under 0.8 % (2018, 2019, 2026); found on 2022-26 by the study, so only 2018-21 is a second look, and only days to come will prove it.
+
+## Is it a market ALREADY shaken (B26)? (`falls3.py`, same moments, cut at the middle value of the moments before)
+| Agitation read over | 2018-21 more / less, next 24 h % | errors | 2022-26 more / less | errors |
+|---|---|---|---|---|
+| the last 24 h, the fall included (the study's) | +2.72 / +0.81 | 1.2 | **+3.47 / -0.08** | **3.8** |
+| the 24 h before the fall began | +1.93 / +1.50 | 0.3 | +1.71 / +0.55 | 1.2 |
+| the 3 days before | +2.50 / +0.90 | 1.1 | +2.32 / +0.11 | 2.4 |
+| the 7 days before | +2.14 / +1.25 | 0.6 | +2.24 / -0.05 | 2.4 |
+
+- The study's figures are found again to the digit since 2022. Best of 27 readings by luck: 3.1 errors in 95 of 100; it is at 3.8.
+- The more agitated half is above 0 in nine years of nine on these coins (alive today: to be redone with dead ones in): 2022 +4.77 (7 moments), 2025 +3.94 (7), 2026 +0.39 (2).
+- **The name is half right.** Shaking BEFORE the fall says something since 2022 and nearly nothing to 2021; what holds in both periods is the violence of the last 24 h, the fall itself in it. Yet the fall's depth alone says nothing since 2022: it is how much prices swing, not how far they went.
