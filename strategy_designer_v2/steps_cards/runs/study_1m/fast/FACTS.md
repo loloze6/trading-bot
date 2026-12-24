@@ -17,6 +17,8 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | A10 | People expect more swing than comes | BTC 65 % expected, 57 came; seller paid 69 months of 100, and 10 of the bot's 11 losing months | 2021-04 to 2024 | measured: the dear part is protection against ruin | nothing at real prices | calm months pay someone else | `insurance/` |
 | A11 | Rises did not last in the weak years | 10 days after a rise began: -3.9 % (2025), -2.4 % (2026), -3.4 % (2022) | ours | unknown | - | what differs on those days? | `fade/` |
 
+| A12 | **Rises go on when coins are agitated AND already up over 30 days, not in calm** | long such a coin, net bps a day: agitated 64 (t 2.9), calm -21 (-1.2); 2018-21 98 (3.1) and 17; **on 14 OTHER coins of the time to 2021, an hour late: agitated 72 net a dollar traded x 12 % of the account a day (t 2.1), calm -4 (-0.2)**; ours 46 x 10.4 (t 2.0) | 2022-26: -41, 92, 133, 19, 18 by year | guess: a crowd at work keeps going | fails in 2022, nearly in 2025-26; link with the bot 0.52; one of 48 cells | the first condition to try in `rise`; no new strategy by itself | `calm/` |
+
 ## B. What the bot is, where its gain comes from
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|---|
@@ -45,6 +47,9 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | E8 | The loss since 2025 is in the state BETWEEN, 55 % of the money | net 35, 16, 38, 0, -9 bps by year 2022-26; its longs 51 (11) then 6 (14) before costs, shorts 17 then 10 | about half is the market (average coin-day +11 then -10) | the cut at 2025 was chosen after seeing | what chose the good longs to 2024? | `calm/` |
 | E9 | Bets begun in calm pay like any other once calm ends | 40 (12) against 34 (7) bps before costs | measured | - | do not refuse them | `calm/` |
 | E10 | The two factors of the bot, by state | net bps a dollar traded x % of the account traded a day: calm -3.3 x 1.27; between 9.1 x 4.15; agitated 43.9 x 2.09 | since 2018-21 the first fell (26.7 to 9.1; 115 to 44), not the second | - | the gain per dollar is what was lost, not the activity | `calm/` |
+
+| E11 | **The bot times the market, it does not pick coins** | in agitation, bps a unit held a day: longer on days when these coins rise 44 (t 2.7), long on average 20, inside the day 14 (2.1), this coin rather than another agitated one -1 (-0.2); 2018-21 88, 66, 18, 7 | measured | 61 days of 1,222 make all of it | its question is dig `rise`'s question | `calm/` |
+| E12 | Being in sooner is not shown to pay | bought an hour after agitation begins, kept 24 h: 24 bps (1.4); the bot takes 24 % of its gain that first day | measured | 2018-21: 104 (2.7) | - | `calm/` |
 
 ## C. Effects that are true and small, and what a trade costs
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
