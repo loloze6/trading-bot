@@ -28,3 +28,21 @@ A variant that passes is then shown on Binance's own perpetual prices, on the 25
 | 21 | high_uncrowded | 19, entered only if the crowd's long share is under its 30-day mean (for a long; above, for a short) | nobody is in yet |
 
 **Expected:** most fail on cost; the best chances are forced closures and the crowd ranks. Known beforehand from this study: falls stopped coming back enough after 2021, so 13 to 15 may fail too; 19 is close to what the bot holds.
+
+## First table (2022 to 2024): 2 of 21 pass the bar; `tables/ideas.json`
+| Idea | Sharpe | t | 2022, 2023, 2024 | An hour late | bps a trade after costs |
+|---|---|---|---|---|---|
+| **large_24** | 1.94 | 3.36 | 0.96, 2.42, 2.16 | 1.85 | +87 |
+| **crowd_24** | 1.69 | 2.93 | 1.69, 1.95, 1.62 | 1.43 | +82 |
+| large_120, crowd_120 | 1.65, 1.54 | 2.86, 2.66 | above 0 | 1.53, 1.42 | +186 |
+| the 17 others | -2.50 to 0.78 | under 1.4 | | | |
+
+The large accounts' share is on file for only 19 of 100 hours of 2022 (`tables/coverage.json`): that year says little for large_24.
+
+## What the two must stand, written before it is run (no new variant; nothing here may replace them)
+1. **Is it only the price?** The crowd sells what rises, so "against the crowd" may be plain trend following. The twin: the same rule on the price itself (z of the price's level over 2, kept 24 h, following). The idea says something of its own only if its
+   daily result, with the twin's and the bot's taken out (a straight line through the days), still earns with **t 2 or more**; and if, on the hours when the price's z is under 1 either way, it still earns after costs.
+2. **On Binance's own perpetual prices**, same 25 coins; and **on the 25 perpetuals most traded over the 30 days before, dead ones in**: Sharpe 0.5 or more and a gain an hour late.
+3. Neighbours (every length a third shorter, a third longer; threshold 1.5 and 2.5), double cost, without its 20 best days: shown; most must earn.
+4. The two against each other: if their days move together by 0.6 or more they are one bet, and only the better on test 2's list goes on.
+Expected: a good part is the price's trend.
