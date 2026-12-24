@@ -53,8 +53,10 @@ def run():
             if n: subprocess.run([py, str(B.RS / "04_backtest/helper/chart_files.py"), str(dest)], check=True, capture_output=True); d = bt.book_days(dest, have); assert d.day.max() <= pd.Timestamp(END)
             else: d = pd.DataFrame(columns=["day", "coin", "window", "ret", "prev_pos", "turn"])
             f = OUT / f"{B.name(j['k'])}.csv.gz"; d.to_csv(f.with_suffix(".tmp"), index=False, float_format="%.7g", compression="gzip"); f.with_suffix(".tmp").replace(f); shutil.rmtree(dest); print(i, len(todo), j["k"][:60], f"{n} coin-windows, {time.time() - t:.0f} s, not run {len(bad)}", bad[:1], f"| {(time.time() - t0) / 60:.0f} min", flush=True)
+def _w(q): return _JR.weights(list(q[1]), None, "erc", frozenset(range(1, q[0] + 1)), _ALLS)      # one book's weights, in a process of the pool
 def judge():
-    os.environ["PRICE_SERIES"] = "spot"; sys.path.insert(0, str(ST)); import traded as T, replay_days as rd, joined_replay as jo; from concurrent.futures import ProcessPoolExecutor
+    global _JR, _ALLS
+    os.environ["PRICE_SERIES"] = "spot"; sys.path.insert(0, str(ST)); import traded as T, replay_days as rd, joined_replay as jo; from concurrent.futures import ProcessPoolExecutor; import functools; T.cs.read_rate = functools.lru_cache(None)(T.cs.read_rate)      # each funding file read once: same numbers
     jr, STEPS = T.jr, T.STEPS; J = {j["k"]: j for j in json.loads(JOBS.read_text())}; assert all((OUT / f"{B.name(k)}.csv.gz").exists() for k in J), "not all run"
     H = {int(s): h for s, h in json.load(gzip.open(STEPS / "orchestration/combine/portfolios/v28/honest.held.json.gz"))["distinct_bets"].items()}; W = json.loads((STEPS / "04_backtest/windows/research_2016.json").read_text()); win = pd.Series({d: i + 1 for i, w in enumerate(W) for d in pd.date_range(w["test"]["start"], w["test"]["end"])}); jr._dw = win; alls = sorted(k for k, r in jr.ROWS.items() if jr.up.has_common_record(r))
     rd_ = lambda f: pd.read_csv(f, parse_dates=["day"]); fmt = lambda d: d.drop_duplicates(["day", "coin"]).set_index(["day", "coin"])[["ret", "prev_pos", "turn"]].astype(float).fillna(0).sort_index().set_axis(["r", "p", "t"], axis=1)
@@ -72,7 +74,7 @@ def judge():
         a = nn[k]; a = a[win.reindex(a.index).to_numpy() <= s]; b = mm[k]; b = b[win.reindex(b.index).to_numpy() <= s]; c = a.index.intersection(b.index)
         if not len(a) or not (a != 0).any(): return True
         return a.mean() > 0 if rule == "A" else sh(a[c]) >= .5 * sh(b[c])
-    wmemo = {}
+    wmemo = {}; _JR, _ALLS = jr, alls
     def weights(s, ks): q = (s, tuple(ks)); wmemo[q] = wmemo.get(q) or jr.weights(list(ks), None, "erc", frozenset(range(1, s + 1)), alls); return wmemo[q]
     def sums(F):      # each strategy's day, summed over the coins, over the number of coins of the whole book that day: a book is then a weighted sum
         G = {}
@@ -91,8 +93,9 @@ def judge():
     out["without the rule"]["yearly at a 20 % fall"] = out["without the rule"].pop("a day at a 20 % fall, %"); rng = np.random.default_rng(1)
     for r in "AB":
         x, xj = book(S, lambda s: kept[r][s]), book(SJ, lambda s: kept[r][s]); gone = {s: [k for k in H[s] if k not in kept[r][s]] for s in H}; d, dj = sh(x) - sh(base), sh(xj) - sh(bj); C, CJ = [], []
-        for _ in range(200):
-            pick = {s: set(rng.choice([k for k in H[s] if k in J], len(gone[s]), replace=False)) if gone[s] else set() for s in H}; q = lambda s: [k for k in H[s] if k not in pick[s]]; C.append(sh(book(S, q)) - sh(base)); CJ.append(sh(book(SJ, q)) - sh(bj))
+        P = [{s: set(rng.choice([k for k in H[s] if k in J], len(gone[s]), replace=False)) if gone[s] else set() for s in H} for _ in range(200)]; Q = sorted({(s, tuple(k for k in H[s] if k not in pick[s])) for pick in P for s in H} - set(wmemo)); Q = [z for z in Q if z[1]]
+        with ProcessPoolExecutor(4) as ex: wmemo.update(zip(Q, ex.map(_w, Q, chunksize=8)))
+        for pick in P: q = lambda s: [k for k in H[s] if k not in pick[s]]; C.append(sh(book(S, q)) - sh(base)); CJ.append(sh(book(SJ, q)) - sh(bj))
         out[f"rule {r}"] = {"sharpe": round(sh(x), 2), "by year": yr(x), "from 2022, traded prices": round(sh(xj), 2), "yearly at a 20 % fall": T.cp.show(x * T.cp.at20(lambda m: x * m))["yearly"], "difference": round(d, 2), "5 to 95": diff(x, base), "difference from 2022, traded prices": round(dj, 2), "5 to 95, from 2022": diff(xj, bj), "strategy-windows left out, of the daily ones held": [sum(map(len, gone.values())), sum(k in J for v in H.values() for k in v)], "left out by window": {W[s]["test"]["start"][:7]: len(v) for s, v in gone.items()},
             "as many at random, median and 5 to 95": [round(float(v), 2) for v in np.nanpercentile(C, [50, 5, 95])], "the rule does better than, of 100 random": round(100 * float(np.mean(np.array(C) < d))), "same from 2022, traded prices": round(100 * float(np.mean(np.array(CJ) < dj))),
             "left out most": {k.split("__")[1]: n for k, n in pd.Series([k for v in gone.values() for k in v], dtype=object).value_counts().head(8).items()}, "READING": "WORTH PROPOSING" if d >= .1 and dj >= 0 else "COSTS" if d < -.1 else "CHANGES NOTHING"}
