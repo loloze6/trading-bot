@@ -318,6 +318,23 @@ From 2025 the bot's gain a dollar fell from 0.41 to 0.01 %, not by cost, number 
 - Observation first, no rule. State what you expect before you look; count every cut. Two factors at the end.
 - Why this can't leak: the failure is known at the close that goes back under; entry one minute later at the mark where it exists.
 
+### Dig 11: `second_book`, does anything written FOR other markets pay, unlinked to the bot? (24 December, evening)
+A second book as good as the bot and unlinked is worth more than any other lever (finding 45), and none exists. Tried: the published trend rule on 8 markets (finding 21: 0.46 to 2021, -0.05 since) and the bot's own coin strategies (finding 51: -0.70). **Never tried: ideas written for those markets.** Owner: `scales`' session. Folder `fast/second_book/`.
+- **Ideas, a closed list of at most 12, each with its published source and its reason, written before any price:** for instance stock indices bought after sharp falls or weak closes and held a few days, turn of the month, night against day, trend over many markets at several lengths, carry where it can be read, commodity seasons. The rule as published, no setting tuned. Every one counted.
+- **Prices:** `elsewhere/`'s 26 funds and its rules (days without trade, rate paid), free data only.
+- **Years:** chosen on what exists to 2021; read once 2022-01 to 2026-08. An idea older than its publication is judged on the years AFTER it as well.
+- **Marks, before:** to 2021 after 9 bps a side t 2.5 or more counting the 12; then from 2022 above 0 and link with the bot under 0.2; beside the bot by `size/mix.py`'s rule +0.2 of Sharpe.
+- **Can it be held?** which of these markets the bot's exchange lists (finding 21: gold, silver, copper, oil, gas, S&P 500, Nasdaq 100), their real cost and funding, and the size they bear. An idea that only lives on markets one cannot trade there is a fact, not a candidate.
+- Two factors for each. Why this can't leak: rules fixed by their publication; each day's decision reads closes to that day only, filled at the next open (the same close shown beside).
+
+### Dig 12: `forced`, WHY does the market come back after a shared fall?
+The best fact (A23, B19) has a guess for a reason: sales that must be made. If true it can be SEEN, and it would lead to other moments of the same kind. Owner: `cells`' session. Folder `fast/falls/forced/`.
+- **Look at the forced sales themselves:** which free archives give them (exchanges' liquidation files, market orders sold in bursts, open contracts by 5 minutes, prices of the perpetual far under spot for minutes)? Say first what exists, by exchange and from which date.
+- **The prediction of the guess, written before:** the more of the fall made by forced sales, the more it comes back, and the sooner. Its rivals: (a) anything that falls that much comes back (size alone); (b) buyers who wait for 24 h closes; (c) luck of few cases. What would each show?
+- One list of moments (`falls/moments.csv`), one vote each, 2018-21 where data exists, 2022-26, by year. Known already and not to redo: open contracts, funding, crowd, order book, depth of the fall, slide or fight: nothing told them apart (A29, `falls/RUN.md`); violent ones come back more (B26); it comes back where dollars keep being traded (B25).
+- **If the guess holds:** where else do forced sales happen without two thirds of the coins falling (one coin, one exchange, an hour)? How often, how much, two factors. If it does not: say so, the fact stays without a reason.
+- Observation, no rule.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.

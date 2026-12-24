@@ -165,4 +165,4 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12, B19, B26, B29, A38 (withdrawn), C15, C16, F16 (`checker/CHECKS.md` parts 12 to 19), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
-**Being dug now:** whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session).
+**Being dug now:** whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); ideas written for other markets (dig 11, `second_book`); why the market comes back after a shared fall (dig 12, `forced`).
