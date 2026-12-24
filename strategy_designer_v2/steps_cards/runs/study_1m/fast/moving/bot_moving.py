@@ -24,6 +24,13 @@ def data():
     def frame(ks): d = pd.concat([got[k] for k in ks]); d.index = pd.to_datetime(d[0].astype("int64"), unit="ms"); d = d[~d.index.duplicated()].sort_index()[:END]; return d[[1, 2, 3, 4, 5, 7, 8, 9, 10]].set_axis(COLS, axis=1)
     for c in names:
         h = frame(K[c, "p"]); h = h[h.close > 0]; t0 = h.index[0]; note[c] = {"perpetual from": str(t0.date())}; real = h[h.number_of_trades > 0].index[-1]; h = h[:real]
+        want = pd.date_range(t0, real, freq="h").difference(h.index); lost = sorted({x.strftime("%Y-%m-%d") for x in want})      # the monthly files miss whole days (2022-02-26 to 28, 2022-04-01 and 02): the daily files have them
+        if lost:
+            b = [(y, P._z(f"https://data.binance.vision/data/futures/um/daily/klines/{c}USDT/1h/{c}USDT-1h-{y}.zip")) for y in lost]; ok = []
+            for y, z in b:
+                if z: assert y <= "2024-12-31"; z = zipfile.ZipFile(io.BytesIO(z)); d = pd.read_csv(z.open(z.namelist()[0]), header=None, low_memory=False); ok.append(d[pd.to_numeric(d[0], errors="coerce").notna()].astype(float))
+            if ok: got["days", c] = pd.concat(ok); x = frame([("days", c)]); h = pd.concat([h, x[x.index.isin(want)]]).sort_index()
+            note[c]["days asked again, of them still without a file"] = [len(lost), sum(z is None for _, z in b)]
         if K[c, "s"]:
             s = frame(K[c, "s"]); m = spot(c)[1]; s = s[s.number_of_trades > 0]; s[COLS[:4]] *= m; s[["volume", "taker_buy_base_asset_volume"]] /= m; both = s.index.intersection(h.index[:72]); r = float((s.close[both] / h.close[both]).median()) if len(both) else np.nan; s = s[:t0 - pd.Timedelta("1h")]
             if len(s): g = np.flatnonzero(np.diff(np.append(s.index.values, t0.to_datetime64())) > np.timedelta64(72, "h")); s = s.iloc[(g[-1] + 1 if len(g) else 0):]
