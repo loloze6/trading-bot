@@ -384,6 +384,7 @@ So a pass means something, and **a fail does not say the idea is worth nothing**
 | 13. delay | the twins session (9) | its branch |
 | 14. positions | the events session (6) | its branch |
 | 15. recent | the patterns session (4) | its branch |
+| 21. moving: the bot on the 25 coins most traded at each date, 2022-24 (mark, fixed before: Sharpe +0.2 at equal fall, not less in more than one year; 2025-26 cannot be its check, the idea comes from those years) | the events session (6) | its branch |
 | 20. insurance: selling the swing that options expect | the twins session (9) | its branch |
 | 19. outlook: the money at the end of 2027 | the size session (8) | its branch |
 | 18. spread: the true cost on Kraken by coin and year | the premium session (7) | its branch |
