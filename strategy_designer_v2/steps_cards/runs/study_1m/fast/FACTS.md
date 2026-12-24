@@ -32,7 +32,8 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | B3 | Its fall is a smaller gain per dollar, not cost nor number | 117, 71, 15 bps a dollar traded | 2018-21, 2022-24, 2025-26 | measured: 48 % coins rose less; about 3/4 the kind of year | what is left, 3 points a year (6) | the kind of year is the question | `fade/` |
 | B4 | It is not slow | 0.4 of 42 bps lost in 1 minute, 2.6 in 60 | 2022-24, Kraken's mark | measured | 4-hour openings lose 4 bps in 20 s | orders can be spread: 0.2 bps over 15 minutes | `delay/` |
 | B5 | Its strategies do as well on coins of the time to 2021 | 2.99 against 2.85 | 2018-21 | measured | from 2022: equal on the 12 most traded (25.9 bps each), less on places 13 to 25 (22.9 / 38.4) | trade large, settled coins | `scales/`, `moving/` |
-| B6 | Later coins stopped paying | old 37 bps a dollar traded, later about 5; old coins +76 %, later -62 % | 2025-26 | unknown | - | dig `later` | `fade/` |
+| B6 | **"The later coins stopped paying" was mostly two coins** (corrected 2026-12-24) | the old coins' +76 % in 2025 is ZEC (+814 %); without ZEC and XMR +2 %. The bot, bps a dollar before costs, 2025-26: later 8.8 (5.9), five other old 17.2 (6.6), ZEC and XMR 45 (16); in 2023-24 the later paid MORE (39.7 against 25.7) | 2023-26 | measured: rises did not last: 10 days after a coin crosses its 20-day average -5.9 % (0.8) in 2025, -4.3 (1.2) in 2022, about 0 else | - | no reason to drop the later coins | `later/` |
+| B11 | **What chose its good longs was the choice of DAYS; what stopped in 2025 is the plain trend part and the hourly strategies** | bps of the account a day, 2018-21, 2022-24, 2025-26: ten plain things of the market 0.56, 0.33, -0.31 (0.21); the rest of the daily strategies 0.96, 1.09, **0.90 (0.34)**; of the hourly 0.27, 0.37, -0.22 (0.29); the coin held 0 | 2018-26 | what the rest reads: unknown | strategies chosen on all these years: flattered by an unknown amount | what is "the rest", and does it survive without hindsight? (files by strategy made for it) | `calm/` |
 | B7 | It does not hang on its clock | 1.32 at midnight, 1.38 to 1.54 at other hours | five most held, to 2021 | measured | weekend rules | - | `scales/` |
 | B8 | A trade cut sooner earns less; its best entries come after a move against it | cutting t -2.7 to -3.3; +129 bps in 24 h | to 2021 | measured: after a fall of 1 usual range the next hour gives +74 bps | - | leave exits alone | `exits/` |
 | B9 | What is known at a bet's start says which DAYS are large, not which bets are good | link 0.026 within a day | 2022-24 | measured | - | sizing by day adds swing as much as gain | `filter/` |
@@ -56,6 +57,10 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | E11 | **The bot times the market, it does not pick coins** | in agitation, bps a unit held a day: longer on days when these coins rise 44 (t 2.7), long on average 20, inside the day 14 (2.1), this coin rather than another agitated one -1 (-0.2); 2018-21 88, 66, 18, 7 | measured | 61 days of 1,222 make all of it | its question is dig `rise`'s question | `calm/` |
 | E12 | Being in sooner is not shown to pay | bought an hour after agitation begins, kept 24 h: 24 bps (1.4); the bot takes 24 % of its gain that first day | measured | 2018-21: 104 (2.7) | - | `calm/` |
 
+| E13 | **That a stretch goes nowhere is chance: it cannot be told, nor does it last** | distance over sum of hourly moves, 5 to 20 days: 0.95 of random ways; link with the next stretch -0.07 (2018-21 -0.06 to -0.12) | measured | after much swing, or coins moving alike, a little LESS straight | do not look for a sign of flat months | `calm/` |
+| E14 | The bot is hurt by the lack of a rise, not by flatness | 10-day stretches from straight down to straight up: -7, 3, 18, 51, 119 bps a unit held a day (link 0.53, 7.5 errors; 2018-21 0.51) | measured | it does not lose in falls | replaces E7 as the cause | `calm/` |
+| E15 | Agitation is not easier to READ, it only rises more | there the last day says nothing of the next, any year (-0.12 to +0.09) | measured | - | the gain is in being there | `calm/` |
+
 ## C. Effects that are true and small, and what a trade costs
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|---|
@@ -70,6 +75,14 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | C9 | Kraken follows the other markets within a minute | under 3 bps left | 2022-24 | measured | - | nothing to take there | `lag/` |
 | C10 | After a trade that eats the best price the money is back in about 20 s | 613 trades | 5 large coins, one quiet morning | measured | thin coins unknown | a large order can be cut | `exits/first_minute/` |
 
+## F. Coins against each other (dig `later`, 2022 to 2026-08; proves nothing alone; not rebuilt by a checker)
+| # | Fact | Size and error | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| F1 | **The middle coin loses to bitcoin every year** | 59 most traded of each 1 January, dead ones in, middle coin / BTC: 2022 -84/-64, 2023 56/156, 2024 -11/121, 2025 -74/-6, 2026 -27/-10 %; 7 to 25 of 100 beat it | guess: more coins for the same money (134 perpetuals in 2022-01, 698 in 2026-08, 42 and 45 bn USD a day); new supply about a tenth of the fall | the AVERAGE is made by a few coins that double: 18, 7, 0 in 2023 to 2025 | bitcoin held against the others, at true costs: next | `later/` |
+| F2 | It comes for all coins at once | 17 of 18 behind BTC in 2025-Q1 and Q4; 72 of 100 of the daily move is common in 2025, 54 in 2024 | measured | by month hardly seen beforehand | - | `later/` |
+| F3 | The coins that swing least do better the next quarter | rank link 0.26 (t 4.9), above 0 in 16 quarters of 19, 2022 as 2025 | guess: restless coins are bought dear | in money 9.9 % a quarter between thirds, t 1.7, before costs; the bot earns a little MORE on restless coins (t 2.2) | which coins to hold long, not which to trade | `later/` |
+| F4 | Many coins doubled in 3 quarters only | 8 in 2023-Q1, 14 in 2023-Q4, 13 in 2024-Q1, almost none since | unknown | - | the bot lives from those quarters: what makes them? | `later/` |
+
 ## D. How to look, learnt from our own mistakes
 | # | Fact | Size | File |
 |---|---|---|---|
@@ -80,6 +93,6 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | D5 | A gain in falling months finds a side, not a skill | shorts so chosen +2.7 a month, plain short +3.2 | `falling/pool/` |
 | D6 | The spread price of twin coins closes within the hour, on coins one could not sell short | t 7.7, 2.7 with a perpetual | `twins/` |
 
-**None of section E has been rebuilt by a checker yet.**
+**None of sections E and F has been rebuilt by a checker yet.**
 
-**Being dug now:** `rise` (A), `calm` (E7, then E8), `cells` (C1, C2, C6), `later` (B6), `book` (A2).
+**Being dug now:** `rise` (A), `calm` (B11), `cells` (C1, C2, C6), `later` (F1, F4), `book` (A2).
