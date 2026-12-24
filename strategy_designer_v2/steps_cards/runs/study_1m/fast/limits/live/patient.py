@@ -12,6 +12,8 @@ RULES, written before any figure of this file or of paper.py (2026-12-24, 02:50 
   Two recorders run: the first one without a hole for that order is used.
 - Error: all orders of one clock hour are ONE reading (coins move together, waits overlap); a gain is told from 0 only beyond 2 errors AND with 24 hours or more. The night of 24 December is quiet: not a normal market.
 - Expected: `stay` 60 minutes: 80 to 90 of 100 filled, gain 0 to 3 bps; larger where the spread is wide; `with` worse than `against`; `follow` fills more and gains less on each fill.
+- The study session expects the opposite (02:36 Paris, still before any figure): patient is NOT cheaper. Finding 5: resting 2, 5, 15 minutes then paying cost 11.2, 12.6, 14.4 bps against 8.4 at once, the unfilled orders having run away. That was the bot's own trades, which follow the move, on
+  Kraken's trade candles (they open at an old trade: its level is in doubt, its warning is not). `with` is the line closest to it.
 Not seen: our order's own effect; the delay of a real order; sizes above 25 USD.
 Why this can't leak: an execution measure; each order reads what came after only to know its own price."""
 import json, sys
