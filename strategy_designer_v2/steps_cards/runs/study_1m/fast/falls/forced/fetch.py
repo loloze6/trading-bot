@@ -21,7 +21,10 @@ def bfx(q):
     while cur <= z:
         r = get(f"https://api-pub.bitfinex.com/v2/liquidations/hist?start={cur}&end={z}&limit=500&sort=1"); r = [y[0] for y in r]
         for y in r: R[(y[1], y[2], y[5], y[8])] = (y[2], y[4], y[5], y[6], y[8], y[9], y[11])
-        if not r: break      # a page can hold a few under 500 before the end (seen: 496, 498): only an empty one ends the month
+        if not r:      # neither a page under 500 nor an empty one proves the end (seen: 496, 498; empty with 19 days still to come): the month is over when the page read from its END holds nothing later
+            e = [y[0] for y in get(f"https://api-pub.bitfinex.com/v2/liquidations/hist?start={cur}&end={z}&limit=500&sort=-1")]
+            if not e: break
+            cur += 3600000; time.sleep(.3); continue      # an hour on, and again
         cur = r[-1][2] if r[-1][2] > cur else cur + 1
         time.sleep(.3)
     d = pd.DataFrame(R.values(), columns=["t", "symbol", "amount", "price", "match", "sold", "got"]); d["t"] = pd.to_datetime(d.t, unit="ms"); d.to_pickle(f); print(q, len(d), flush=True); return d
