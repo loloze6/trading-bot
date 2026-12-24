@@ -3,7 +3,7 @@
 THE TWO BOOKS, unchanged, 9.5 bps a side and funding in: the bot (../../bot_daily.csv.gz, its replay without hindsight; cut at 2024-12-31 as it is read) and `all24` (recent/together.py: 106 effects, spread over 24 hours).
 THE HEDGE, one opposite position, 2 variants for each book = 4, no other:
   btc      bitcoin               basket   the 25 coins most traded at the time (at_the_time.members, dead ones in), equal shares, the list of that Monday
-- Size: every Monday 00:00 UTC, minus the slope of the book's daily gain on the hedge's own daily move over the last 60 days (all 60 there, the last one Sunday). Kept until the next Monday. No setting of mine: 60 days and a
+- Size: every Monday 00:00 UTC, minus the slope of the book's daily gain on the hedge's own daily move over the last 60 days (55 there at least, the last one Sunday: see REPAIR). Kept until the next Monday. No setting of mine: 60 days and a
   week are the brief's. If the slope is negative the hedge is a purchase.
 - Its cost: 9.5 bps on every dollar of it traded (its size, and the coins that enter or leave the basket), funding as fast.py (a short receives the coin's rate where one is on file, else nothing; a long pays 0.0237 % a day).
 THE MONTHS (fixed by the brief): 25 coins most traded at the month's start, bought in equal parts and kept to its end. FALLING: they end under their start. Shown apart: fell more than 5 %, flat (within 5 % either way), rose more
@@ -15,6 +15,9 @@ THE HEDGE GIVES A BOOK THAT EARNS WHEN COINS FALL if, in 2022-24: in falling mon
 all months is not lower than the bare book's. All three also with the hedge one day late. (2.5: rule 4 for 4 variants; `all24` carries besides its 437: a pass there is a question for the checker, never a find.)
 EXPECTED: the bot's link with the market is small and changes sign (it sells too), so the hedge moves little and mostly late: no pass. `all24` leans to purchases (0.29 with the bot; -0.67 in falling months): the hedge should
 take its falling months from a loss to about 0, and take as much from the rising ones. A hedge moves gain between months; it makes none.
+REPAIR after a first run (2026-12-24, 07:45 Paris), before any figure was sent: the bot's file holds no line for the first day of each 4-month window (18 days), and `all 60 days there` left it without a hedge, and the hedged
+book without a day at all, on half of 2022-24 (550 days of 1,087 kept). The two accounts did not agree, which showed it. Now 55 days are enough, a day the book has no line for is left out of both, and `run` stops if the hedged
+book does not have the bare book's days. `all24` has every day: its figures did not change. No other rule changed.
 Why this can't leak: the slope uses days closed before the Monday; the lists are made from the days before; `test` changes the days after a date and finds the same hedge before it; nothing after 2024-12-31 is kept in memory."""
 import json, sys
 from pathlib import Path
@@ -47,7 +50,7 @@ def sizes(book, unit):
     s = pd.Series(np.nan, unit.index)
     for t in unit.index[unit.index.weekday == 0]:
         x = pd.concat([book, unit], axis=1).loc[t - pd.Timedelta("60D"):t - pd.Timedelta("1D")].dropna()
-        if len(x) == 60 and x.iloc[:, 1].var() > 0: s[t] = -x.iloc[:, 0].cov(x.iloc[:, 1]) / x.iloc[:, 1].var()
+        if len(x) >= 55 and x.iloc[:, 1].var() > 0: s[t] = -x.iloc[:, 0].cov(x.iloc[:, 1]) / x.iloc[:, 1].var()
     return s.ffill(limit=6)
 def hedge(book, C, M, kind, late=0):
     """the hedge's daily gain, cost, funding paid, size, traded"""
@@ -71,7 +74,7 @@ if __name__ == "__main__":
             for e, a, z in (("2022-24", NEW, LAST), ("before", "2018-11-01", "2021-12-31")):
                 base = (b * k)[a:z].resample("MS").sum()
                 for v, (d, h) in V.items():
-                    d = d[a:z] * k; m = d.resample("MS").sum(); eq = (1 + d).cumprod(); mk = u[d.index]; o = {"sharpe": fast.sh(d), "worst fall %": round(100 * float(1 - (eq / eq.cummax()).min()), 1), "link with the basket": round(float(d.corr(mk)), 2)}
+                    d = d[a:z] * k; assert d.index.equals(b[max(d.index[0], pd.Timestamp(a)):z].index) and (e != '2022-24' or len(d) == len(b[a:z])), (n, v, e, len(d)); m = d.resample("MS").sum(); eq = (1 + d).cumprod(); mk = u[d.index]; o = {"sharpe": fast.sh(d), "worst fall %": round(100 * float(1 - (eq / eq.cummax()).min()), 1), "link with the basket": round(float(d.corr(mk)), 2)}
                     for q, w in kinds.items(): x = m[w.reindex(m.index)]; y = (m - base)[w.reindex(m.index)]; se = lambda s: float(s.std() / len(s) ** .5); o[q] = {"months": len(x), "gain a month %": round(100 * float(x.mean()), 2), "error": round(100 * se(x), 2), "up": int((x > 0).sum())} | ({"beside bare": round(100 * float(y.mean()), 2), "its error": round(100 * se(y), 2)} if h is not None else {})
                     if h is not None: q = h[a:z]; o["hedge"] = {"size, share of the account": round(k * float(q["size"].mean()), 3), "its range": [round(k * float(q["size"].quantile(p)), 3) for p in (.05, .95)], "traded a day": round(k * float(q.traded.mean()), 4), "a year, %: gain, cost, funding received": [round(36500 * k * float(x), 2) for x in (q.gain.mean(), q.cost.mean(), -q.fund.mean())]}
                     O.setdefault(n, {}).setdefault(e, {})[v] = o; D[f"{n} {v}"] = V[v][0] * k
