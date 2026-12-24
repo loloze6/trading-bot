@@ -1,0 +1,29 @@
+# Direction 22: `elsewhere`, the bot's own daily strategies on markets that are not coins (started 2026-12-24, 07:10 Paris)
+
+Question: **do the bot's daily strategies, unchanged, earn on gold, oil, gas, stock indices, currencies?** The engine runs from the private copy (direction 1's method); not one line of shared code is changed. Days: 2005 to 2024; nothing later is fetched.
+
+## Rules, committed before any price is fetched
+- **Markets, by funds listed in New York** (open, high, low, close, volume, free, Yahoo). **The 11:** gold GLD, silver SLV, copper CPER, WTI USO, Brent BNO, gas UNG, S&P 500 SPY, Nasdaq 100 QQQ, euro FXE, pound FXB, Swiss franc FXF. **15 more, chosen by name:** US small companies IWM,
+  Japan EWJ, Germany EWG, United Kingdom EWU, Brazil EWZ, China FXI, Korea EWY, Australia EWA; platinum PPLT, palladium PALL, corn CORN, wheat WEAT, soy SOYB, petrol UGA, base metals DBB. A market enters when its history allows; one that cannot be fetched is said, not replaced.
+  All are funds alive today: funds that closed are missing. For an index or a raw material this matters little (the market did not die), unlike for coins.
+- **Prices:** adjusted for dividends and splits (open, high, low by the same factor as the close; volume in shares). What is earned: the close to close move, less the 3-month US rate (long pays it, short receives it), as on borrowed money.
+- **Missing days: a clock of trading days.** The engine wants a bar every day. Bar n of New York's calendar (the days SPY traded) is given the n-th day of a made-up calendar without holes. No price is invented, no flat bar is added; "20 days" means 20 trading days, and Friday's
+  close to Monday's close is one move, earned once. A day a fund did not trade while SPY did: the last price is kept with no volume, and counted.
+- **Tests before any figure:** every trading day after a market's start appears once and only once; the engine's own day-by-day return, its cost added back, equals position of the day before x price move; the moves multiplied together give last price / first price.
+- **Strategies** (`tables/strategies.json`): the 75 daily ones the replay held from 2018-09 to 2024-12. **Left out: 17.** 16 need the day of the week (their signal or position is about Saturday, Sunday, or the Friday that leads to them), 1 reads the number of trades. **Run: 58, which carry 78 % of the
+  daily weight.** None of them reads another coin or funding. Code and settings untouched, sizes in the market's own swing included (cap 2, as set).
+- **The book.** Weights: the mean of the replay's own weights over its 19 windows of 2018-09 to 2024-12, one fixed book for all years. They were chosen on coins: no year of these markets had a say. Equal shares over the markets of the day. One run per market from its first allowed day (the engine's
+  rule: 90 days and the plan's warm-up) to the end of 2024, not cut in 4-month windows.
+- **Cost:** 9 bps of the money traded. Beside: 5 % a year of extra funding on longs. Also beside: orders filled at the next open instead of the close.
+- **Two variants, no more.** (1) As is. (2) **Same swing as coins:** each bar's moves (open, high, low, close against the last close, in logarithm) are multiplied by S / (the market's daily swing over the 250 trading days before, at least 60; factor at most 20), S = the middle of our 25 coins' daily
+  swing in 2022 to 2024. The strategies read those bars; the money is counted on the true price, with the position times the factor, and the cost on that larger position.
+- **The mark, from the brief, read on variant 1 and the 11 markets:** true elsewhere if Sharpe is at least 0.4 over 2005 to 2024 and above 0 in 3 of the 4 stretches 2005-09, 10-14, 15-19, 20-24. Variant 2 and the 26 markets are shown beside; they do not pass it in its place.
+  With 20 years the error of a Sharpe is about 0.22.
+- **For the bot:** beside it, a quarter of the risk (swings of the 90 days before, as in `other_markets.py`), 2022 to 2024, with the replay's weights of each window: +0.1 of Sharpe or more.
+- **Shown:** Sharpe by stretch; share of the 58 above 0; by market; days in the market and size (how many hardly ever trade: under 1 % of days with a position); link with the bot; months when our coins fall.
+- **Not to be fooled by stocks that rose:** beside it, holding every market always, equal shares, and what is left of the book once its link with that is taken out (with t).
+- **Expected:** Sharpe between 0 and 0.4, close to the plain trend rule (0.46 to 2021, -0.05 since); strategies that buy falls earn on the indices; the mark not met.
+- **Limits:** a fund is not the perpetual (hours, roll, fee of the fund); trades at the close itself.
+
+Why this can't leak: strategies and weights were chosen on coins; a bar holds that day's prices only; the scale of variant 2 uses the days before; nothing after 2024-12-31 is fetched.
+**On the record:** a first test request to Yahoo (2026-12-24, before these rules) printed the header of its answer, with the gold fund's price of today and its range over the last year. No result and no choice uses it. The fetch reads the header no more.
