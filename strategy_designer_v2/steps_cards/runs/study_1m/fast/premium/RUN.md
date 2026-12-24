@@ -1,5 +1,7 @@
 # Direction 7, premium: the perpetual against spot, and funding (started 2026-12-23)
-**State (2026-12-24, 00:40 Paris):** one candidate, `us_buyers`, reached the bar to 2021 and passed rule 17. Its single reading (`final_us.py read`) waits for the checker, then the study session's yes. Nothing after 2021 was fetched or read.
+**State (2026-12-24, 00:45 Paris):** no candidate left; the direction's single reading is not used. Nothing after 2021 was read (the mark price: dates and counts only).
+- `us_buyers` reached the bar and passed rule 17, but **the checker turned it back**: no error in it, but beyond the market t 1.90 where 2 was asked (mine: 2.12; 2.35 with my choice for Kraken's empty hours), holding every coin on the same days gives t 3.65, and one day decides. It stays a signal for direction 2.
+- Crossing 8: the gap tells which of direction 8's falls come back (large), but **not** which of direction 5's fills gain (below).
 **Variants: 87** (wave 1: 44; the look: 6; wave 2: 13; the attack's neighbours: 6; wave 3: 8; wave 4: 10). Bar at 31 to 100 variants: t 3.3. All days to 2021, after 9.5 bps a side and funding.
 **Everything was rerun on the corrected `fast.py`:** no t of a result moved by more than 0.08; the gains a trade "after costs" fell by about 9 bps (the exit's cost was missing). The figures below are the corrected ones where they concern the candidate; in the table of signals t can differ by 0.04.
 
@@ -87,7 +89,28 @@ The falls of direction 8's candidate (`size/falls.py`, unchanged), days to 2021.
 - It leans on the crash of May 2021 (30 % of the cheap half's gain in one week) but does not hang on it: without the 5 best weeks of each half, 189 against 94.
 - **The falls that are not cheap still pay** (140 bps): leaving them out would throw gains away.
 - Weak point: Deribit's BTC and ETH, the only look before 2020, show nothing in 2019.
-**The one variant proposed, NOT judged** (sent to the study session first): `falls.py` unchanged, a piece counted in full when the coin's gap (4 hours) is under 0, at half when it is not or is unknown.
+**No variant was made of it:** direction 8's candidate is held back (study session, 2026-12-24).
+
+## Crossing 8 on direction 5's fills, a measure (`crossing8_fills.py`): does not hold
+The fills of `C k4 half`, unchanged, split by the gap when the order was PLACED. 2020 and 2021, gain a fill before costs, bps.
+| Minutes, fill | Cheap perpetual | Not cheap | Difference, 5 to 95 of 100 | Draws on the other side of 0 (asked 5 or fewer) | 2020, 2021 | Once the order's distance is taken out |
+|---|---|---|---|---|---|---|
+| Spot, a tick | 167 (636 fills) | 102 (1,890) | 65 (12 to 112) | 2.1 | 78, 53 | 12 |
+| Spot, 20 bps beyond | 140 (563) | 82 (1,677) | 58 (0 to 107) | 5.0 | 75, 42 | 4 |
+| Perpetual, a tick | 165 (524) | 110 (1,795) | 54 (-12 to 121) | **9.6** | 62, 45 | 6 |
+| Perpetual, 20 bps beyond | 144 (460) | 90 (1,565) | 55 (-27 to 129) | **13.4** | 68, 43 | -1 |
+
+- The marks asked all four; the two on the perpetual's minutes fail on the spread.
+- **Why the halves differ:** the gap is under 0 in agitated times, when 4 usual moves are farther (6.0 % under the price, against 4.8 %). A farther order gains more, cheap or not. At equal distance the gap says almost nothing.
+- So the gap is not an improvement for direction 5's rule: its distance already holds what the gap would say.
+
+**Why did Deribit show nothing in 2019?** (BTC and ETH, from May)
+| 2019 | Cheap: cases, weeks | Not | Difference and its error | Smallest true difference that many could show |
+|---|---|---|---|---|
+| Direction 8's falls | 133 in 21 weeks | 130 in 21 | -6 ± 75 | 187 |
+| Direction 5's fills | 57 in 18 weeks | 119 in 29 | +86 ± 38 | 94 |
+
+Too few falls: 2019 cannot say yes or no for direction 8's (the difference to find was about 180). It is not a sign against, nor one for.
 
 ## Shared (`share/`, to 2021; what each is and why it can't leak: the header of `share_signals.py`)
 | File | What |
@@ -100,4 +123,4 @@ The falls of direction 8's candidate (`size/falls.py`, unchanged), days to 2021.
 Forced closures entered by a limit order (direction 5); the US gap by hour of the day (left until the reading); Korea and lending at other lengths; the bot's hourly bets under condition; BitMEX (refuses us).
 
 ## Next
-The checker rebuilds `us_buyers`; then the single reading, on Binance's closes and Kraken Futures' mark price in one run. The mark price's fetch works (`mark_dates.py`, counts and dates only): 25 coins, 0 holes, to 2026-08-31 23:00.
+Nothing is running and nothing waits for a reading. Open, in the order I would take them: the gap at the FILL (not before it) as a reason to add or to leave, on minutes; the US gap inside direction 2's model; forced closures (rule 6, from 2022).

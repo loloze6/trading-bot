@@ -1,6 +1,6 @@
 # Direction 4: patterns and popular trading beliefs (started 2026-12-24)
 **Purpose:** find whether a figure or a belief many traders act on (or its opposite) pays after costs, and is unlike what the bot holds.
-**State (2026-12-24, 00:40 Paris):** four rounds done: 172 variants. **No candidate; nothing after 2021 read.** The table for the operator: `FOR_THE_OPERATOR.md`.
+**State (2026-12-24, 01:00 Paris): closed.** Five rounds, 175 variants. **No candidate; nothing after 2021 read.** The table for the operator: `FOR_THE_OPERATOR.md`.
 
 | Round | Variants | Rules (written before) | Results |
 |---|---|---|---|
@@ -10,6 +10,7 @@
 | 2. Shapes, only the trades worth their cost | 4 | `shapes2.py` | `tables/shapes2.json` |
 | 3. Shapes, the past of about 300 coins | 1 | `shapes3.py` | `tables/shapes3.json` |
 | 4. Shapes, coin against coin, traded slowly | 2 | `shapes4.py` | `tables/shapes4.json` |
+| 5. rel24 with orders that wait | 3 | `rel24_fills.py` | `tables/rel24_fills.json`, `tables/rel24_fills_kraken.json` |
 
 Bar: t 3.6 (up to 300 variants). Tests on made-up prices: cutting later bars changes no earlier signal; random prices give the machine nothing, a planted pattern is found.
 
@@ -60,14 +61,27 @@ Written before: it helps if it ranks better AND earns more. It ranks a little be
 | rel6 | 2.94, -4.39 (-8.1), 4.7 bps | 4.26, -0.16 (-0.3), 8.3 bps | no |
 | **rel24** | **3.04, -0.48 (-0.9), 9.1 bps** | 2.93, 1.15 (2.5), 15.7 bps | no |
 
-rel24 is worth 9.1 bps a dollar traded where 9.5 is paid. It keeps its strength an hour late (timing t 5.6, then 5.4), so it can wait for its price: at the maker cost, if every order were filled, Sharpe 2.25 on Binance. **For direction 5.** Unlike the bot (correlation 0.11).
+rel24 is worth 9.1 bps a dollar traded where 9.5 is paid. It keeps its strength an hour late (timing t 5.6, then 5.4), so it can wait for its price: at the maker cost, if every order were filled, Sharpe 2.25 on Binance. Tried in round five. Unlike the bot (correlation 0.11).
+
+## Round five: rel24 with orders that wait: no (`rel24_fills.py`; the 25 coins most traded at the time, 2018-08 to 2021; asked: t 3.6 on both fills)
+At market: 10.0 bps a dollar traded, 9.5 paid, t 0.0.
+| Each hour an order waits | t, a tick beyond | t, 20 bps beyond | t, as Kraken filled in 2022 (for information, one draw) | Filled, a tick / 20 bps | 24 h later, a tick: filled / missed |
+|---|---|---|---|---|---|
+| near: at the best price; if not filled, waits again | 2.41 | -8.14 | -2.84 | 91 / 73 % | -3 / +126 bps |
+| near2: the same, at market the third hour | 2.43 | -7.28 | -2.64 | 91 / 75 % | -3 / +124 bps |
+| half: half a usual hourly move away | **4.45** | -4.50 | 0.54 (one hour late -0.13) | 41 / 31 % | -72 / +58 bps |
+
+- **None passes on both fills.** `half` passes on the kind fill alone; with the fills Kraken would likely have given it earns nothing.
+- Why: the orders not filled are the good ones. What the market lets us have goes on against us; what it refuses leaves in our way. The fee saved (about 7 bps) is lost there.
+- Being patient is not enough: rel24 is as good an hour later on average, but not on the orders that filled.
+- The 20 bps fill is severe by construction (about 20 bps a fill on prices nobody can predict): the truth is between the two, near the Kraken column. Only real small orders would measure it better.
 
 ## Step back
 | Aspect | Measured? |
 |---|---|
 | The way the beliefs say, and the opposite, at 1 h, 4 h, 1 day | yes |
 | Shapes: which are taken, how often, how much past, alone or against the others | yes: real, 9 to 13 bps a dollar traded, the cost takes it |
-| The cost: limit orders on rel24 | no: direction 5 |
+| The cost: limit orders on rel24 | yes: the missed orders take back the fee saved |
 | Shapes beside the other signals | no: direction 2 (`share/shape_gain.py`) |
 | Figures inside a larger-scale state (crossing 10); figures of volume alone; 15 minutes | no |
 

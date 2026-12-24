@@ -11,6 +11,7 @@ Question: do the confirmed daily patterns also exist at 4 h, 1 h and 15 minutes,
 | Scales together | brings nothing that lasts |
 | The same patterns with their HOURS kept, decided every hour | as good as on their usual clock, a little better at best: not a new bet |
 | A large 4-hour rise, followed 16 hours | real as a bet on the whole market's rise, which the bot already makes; nothing left against the other coins on new coins |
+| Choosing the bot's trades by the size forecast | no gain on the whole bot (section 9) |
 | Our 25 coins | flatter these results: on coins never chosen the same rules earn a quarter to three quarters as much |
 
 **Variants tried: 200** = 72 cells read before choosing rules + 70 (`patterns.py`) + 24 (`together.py`) + 16 (the checks of OWN16) + 16 (`clocks.py`) + 2 (`wait.py`); **226** for the 4-hour rise, with crowd's 26. Bar: t 3.6.
@@ -100,6 +101,16 @@ Lengths kept in hours do carry over to any clock, as the scale table predicted; 
 - The first 4 hours after a large rise partly come back, so waiting helps: seen on two lists, in line with the scale table. It matters for crossing 5.
 - Long only holds on new coins, on the four clocks (3.8 to 5.7) and on 4 of 4 neighbours at double cost. **But it is the rise of the market after a coin has jumped**, not of that coin; on our 25 it adds nothing to the bot (2.65 to 2.64). 3 of its 5 checks fail: not sent.
 
+## 9. Does the size forecast say which of the bot's trades to take? No (`choose_trades.py`; a new question, 2 variants, bar t 2.5)
+The replay to 2021, trade by trade (29,054 trades, 77 strategies; the days rebuilt match the replay's: correlation 0.9997, Sharpe 2.97 for 2.95).
+| Trades taken | Sharpe: all / chosen / same number at random | Beats, of 100 draws | t of the difference at one swing | A day at a 20 % fall: all / chosen |
+|---|---|---|---|---|
+| A, expected size in the upper half | 2.97 / 3.00 / 2.76 | 96.2 | **0.11: fails** | 0.283 / 0.363 % |
+| B, in the upper fifth | 2.97 / 2.40 / 2.56 | 19.8 | **-1.38: fails** | 0.283 / 0.240 % |
+
+- The size sorts trades better than chance (A), but holding fewer trades costs as much as it brings. A's gain at a 20 % fall hangs on one worst fall.
+- Looked at beside, no proof (6 looks by bar, 3 tables by fifth): only the hourly strategies gain, 1.72 to 2.16 (t 1.22, over 99.9 of 100 draws). Their trades by fifth of expected size, small to large: Sharpe 0.09, 0.58, 0.82, 1.82, 1.73. **An hourly trade taken when little movement is expected earned next to nothing.** To be tested on new days or new coins only.
+
 ## Distance to 2 % a day (alone, at a 20 % worst fall, sizes chosen knowing these days)
 | | A day | Of the way | Money borrowed |
 |---|---|---|---|
@@ -127,5 +138,5 @@ A defect of `fast.py` (the way out missing in a trade's net) was found here and 
 ## Not looked at
 The own part with something beside the price (volume, funding, attention); groups of coins that move together (one leads, the others follow); the size forecast to set the size of the bot's own trades; the short side alone; anything after 2021.
 
-## Next step I would take
-The size forecast on the bot's own trades: it is the piece that is sure, and it needs no new bet. Finding 6 tried sizing by the recent swing without gain; choosing WHICH trades to take was not tried.
+## Running
+The bot's own strategies on the 25 coins most traded at the time (`bot_at_the_time.py`): how much our 25 coins flatter the replay to 2021. Rules and judging committed before any result.
