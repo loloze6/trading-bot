@@ -1,6 +1,19 @@
 # Direction 2, learning: state
 
-**2026-12-24, 00:45 Paris. `learning_trees_4h` passes the bar to 2021, at prices one could have had, on the coins most traded at the time and on coins it never saw; 17 of 17 neighbours pass. No result after 2021 has been read; the data for it is fetched, counts only. Waits for the checker (`FOR_THE_CHECKER.md`) and the study session's yes, then `final.py read`, once.**
+**2026-12-24, 01:30 Paris. The one final reading is done (2022-01-01 to 2026-08-31): `learning_trees_4h` HOLDS by the two conditions written before, and weakly. It dies at 15 bps a side, lost a little in 2022 and 2026, and earned nearly everything in 2023 and 2024. These years are now used: nothing is tried on them again, `keep` included.**
+
+## The final reading (`final.py read`, once, exit 0; `tables/final.json`)
+Condition: Sharpe at least 0.5 at 9.5 bps with funding, and above 0 one hour late, on BOTH of the first two lines.
+| | 9.5 bps (t) | One hour late | 12 bps | 15 bps | 20 bps | 2022, 23, 24, 25, 26 to Aug |
+|---|---|---|---|---|---|---|
+| **Kraken Futures, mark price** (from 2022-03-22) | **1.13 (2.4)** | **0.47** | 0.69 | 0.16 | -0.73 | -0.24, 2.29, 3.48, 0.37, -0.61 |
+| **Binance, closes** | **1.16 (2.5)** | **0.36** | 0.69 | 0.13 | -0.80 | -0.14, 2.70, 3.53, 0.38, -0.60 |
+| Beside: Kraken, last trades | 0.53 (1.1) | 0.33 | 0.06 | -0.49 | -1.43 | -1.19, 0.84, 3.22, 0.26, -0.66 |
+| Beside: Kraken, first trade after the signal | 0.46 (1.0) | 0.29 | -0.01 | -0.56 | -1.50 | -1.33, 0.74, 3.07, 0.26, -0.66 |
+| Beside: signals from Kraken's own hours, at the mark | 0.95 (2.0) | 0.30 | 0.52 | 0.00 | -0.87 | -0.84, 1.48, 3.27, 0.50, -0.43 |
+
+From the saved daily series, computed after the result, deciding nothing: worst fall at full size 42 % (mark), 43 % (Binance); without its 20 best days Sharpe -0.09 and 0.02 (to 2021 the same test left 3.11); link with the bot 0.32 a day; beside the bot, a quarter of the risk: 1.49 -> 1.68 (mark), 1.59 -> 1.73 (Binance). Longs and shorts apart: not in the output, not computed.
+**Reading:** the gain per dollar traded fell from about 25 bps to 16, against 9.5 paid. The bet is probably real and much smaller than to 2021; whether it pays depends on a cost nobody has measured yet on Kraken Futures.
 
 ## What it is
 Every hour, for each coin, a model taught on the past only weighs 40 signals made from prices and volumes, and says how large the move of the next 4 hours will be and which way. The bot enters when the expected gain passes the 19 bps of going in and out, and leaves when the expected way changes. Rules and settings: `walk.py`'s header, committed before the results. No number was tuned.
@@ -76,7 +89,7 @@ Asked before: +0.3 on both venues. Sharpe on Binance's minute 1 / Kraken's first
 
 **Events and state (variant 23; 11 dated-event files and direction 8's 3 state files), `luck.py`: just under the condition.** With seed 1: +0.35 / +0.43. Because the margin was thin, a second condition was written before: the mean of 4 seeds, +0.3 on both. It gives +0.26 / +0.28 (3.78 -> 4.04; 3.37 -> 3.65): no. But each of its 4 seeds is above each of the candidate's 4: probably a small real gain, mostly from the state files by their weight. A first run, thrown away, left each event on for good (their files write no end): 3.91 / 3.46. The other four sets were judged on one seed only.
 
-## Ready for the reading
+## How the reading was prepared
 `final.py fetch` has been run (2026-12-24, about 00:40 Paris; allowed by the study session): Binance's hours and Kraken Futures' mark price to 2026-08-31 are on this container's disk, outside git. Only dates and counts were printed, no price was shown or used. If the container restarts: about 3 minutes to fetch again. Known from the dates alone: the mark starts between 2022-03-22 and 2024-06-27, by coin; XMR has no signal after 2024-02-20 (it left Binance), ONDO none before mid-2025: those coins are then out of the market, their part of the money idle.
 
 ## What the bot would need to run it (in words; no build)
