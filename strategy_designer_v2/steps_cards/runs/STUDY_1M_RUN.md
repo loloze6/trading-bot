@@ -250,6 +250,15 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
     The mark is the right value but not a price one could have had at the signal: it moves 2.2 bps against us in the first minute. Two thirds is one common bet on the market; shorts pay nothing (0.20); 2023 and 2024 carry all of it. **Not to be counted as money.** The letter of rule 16 is still met (0.5, above 0 one hour late), so the rule was too kind on the fill: from now on a final reading is filled one minute after the signal (rule 16). For the bot itself one minute costs 0.4 bps of 42 (finding 32).
 
+37. **The outlook in money, with the strategies held today** (direction 19, `fast/outlook/RUN.md`; 20,000 draws of the replay's days, brought to the live bot's swing). Won by 2027-12-31, USD, at today's size: middle (1 in 10 worst; best):
+| Start | Like 2022-26 | Half of it | Like 2025-26 |
+|---|---|---|---|
+| 538 | 171 (31; 378) | 72 (-49; 249) | 46 (-33; 158) |
+| 10,000 | 3,185 (575; 7,019) | 1,336 (-909; 4,635) | 849 (-609; 2,928) |
+| 100,000 | 28,126 (2,918; 65,049) | 10,278 (-11,427; 42,100) | 5,576 (-8,515; 25,686) |
+
+    1,000,000 USD: 0 draws of 20,000 at a size with a bearable fall. More size does not help in the two weaker worlds: at half of the fastest size the middle fall is 44 to 56 % for 971 to 3,031 USD won on 10,000. Not counted: taxes, dollar against euro, falls inside a day. It says nothing of strategies not yet found.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
