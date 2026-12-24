@@ -17,3 +17,5 @@ v8 and v28 are only read, from their branch, with `git show`. Nothing of them is
 **Expected (guesses):** on the bot's coins v28 leads by about 10 euros at equal swing; on the alike coins by about 4 with an error near 8: above 0, not proven. The coins flatter both, v28 a little more (its strategies were found later, on these coins).
 **It cannot tell** the choice of coins from the fit of the strategies to them, and says nothing of days after 2026-08-31.
 **Why this can't leak:** the alike coins are chosen on days before each quarter; the portfolios themselves know the period, on purpose, both of them; no price after 2026-08-31 (asserted).
+
+**Added 00:06 Paris, before any gain is read: two readings.** The run is slower than I said (28 of 42 complete, none failed). The study session asks for what is there, for the checker. So: a FIRST reading now, on the 28 complete strategies (95 % of v8's weight, 84 % of v28's), and the FULL one when all 42 are in (about 05:00 Paris), same code. The full one is the line that decides; the first is said as partial, whatever it shows. The 28 were ordered by weight for the time taken, before any gain.
