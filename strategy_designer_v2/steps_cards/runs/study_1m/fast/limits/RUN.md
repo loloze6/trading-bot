@@ -2,7 +2,7 @@
 
 Question: does a strategy whose entry is an order waiting for the price pay, counted on the orders really filled? Rules and bar: `../BRIEFS.md`. Days to 2021-12-31 only; **nothing from 2022 read except fills** (no gain computed).
 
-## State (2026-12-24, about 01:00 Paris)
+## State (2026-12-24, about 01:15 Paris)
 | Step | Result |
 |---|---|
 | Fill simulator and its tests | done: 13 tests pass |
@@ -16,9 +16,34 @@ Question: does a strategy whose entry is an order waiting for the price pay, cou
 | Rule 17, the 25 coins most traded at the time | **the candidate stands** (Sharpe 3.19 / 2.05) |
 | Rule 11, its 12 neighbours | all above 0.9 on the 20 bps fill |
 | Crossing 1, panic x waiting orders | fails: t 3.14 / 2.94 for 3.3 |
-| **Candidate: `C k4 half`** | **sent to the study session; 2022 on not read, not downloaded** |
+| **The one reading of 2022-01-01 to 2026-08-31 of `C k4 half`** | **FAILS: 4 of its 6 conditions not met. The rule is closed** |
 
 **Variants counted: 40** (6 distances of the random entries, 6 of A, 12 of B, 8 of C, 4 of D, 4 of crossing 1; crossing 1 is judged on 63, crowd's 23 included). Bar: t 3.3 (2.9 when B was read, at 24).
+
+## The final reading: it fails (2026-12-24 01:10 Paris, `final.py read`, once)
+| # | Condition, after costs | Asked | Found | |
+|---|---|---|---|---|
+| 1 | Binance's minutes, 20 bps beyond: Sharpe | 0.5 | **-0.24** | fails |
+| 2 | the same one hour late | above 0 | **-0.66** | fails |
+| 3 | Kraken's mark price, 20 bps beyond: Sharpe | 0.5 | **-0.82** | fails |
+| 4 | the same one hour late | above 0 | **-0.76** | fails |
+| 5 | filled by Kraken's own trades, a tick beyond | above 0 | 0.83 | met |
+| 6 | the same one hour late | above 0 | 0.44 | met |
+
+| | To 2021, our coins, Binance | 2022 on, Binance | 2022 on, Kraken's trades |
+|---|---|---|---|
+| Sharpe, a tick / 20 bps | 3.29 / 2.28 | 0.95 / -0.24 | 0.83 / -0.25 |
+| t, a tick | 6.69 | 2.06 | 1.68 |
+| Right, of 100 | 76 | 69 | 69 |
+| Gain a fill after costs, a tick | +92 bps | +19 | +21 |
+| Fills a day | 2.6 | 4.6 | 4.2 |
+| By year, a tick | 2.0, 2.2, 2.6, 5.1 | 1.4, 1.3, 1.3, -0.1, 1.9 | -0.9, 0.4, 1.3, 1.3, 2.9 |
+| Worst hour / worst fall, size 1 | -11.5 / 11.3 % | -21.1 / 19.7 % (2025-10-10) | -7.6 / 8.7 % |
+| With the bot, a quarter of the risk | 2.65 to 3.15 | 1.60 to 1.39 | 1.46 to 1.70 |
+
+**What the years show.** Large hourly falls still come back more often than not, but by much less: a fill is right 69 times in 100 against 76, and earns about 20 bps against 92. That is no more than the doubt on the fill: ask that the market goes 20 bps beyond the order and nothing is left (0.3 in 2026, 0.0 or less in the four other years, on Binance). What is left on a tick is within the doubt: t 2.1 at best, 0.4 at Kraken's mark price. The falls are also more often everybody's at once: 59 fills in 100 come with 10 coins or more in the same hour, 33 before (the study session's count). No year from 2022 is like 2021, which carried the choice.
+Not tried again, not adjusted, on these years. The figures on a tick are not a pass: the bar was the 20 bps fill, set before.
+Said for the reader: on Kraken the rule starts 90 days after each coin's first candle, so 2022-07; Monero has no Binance candle after 2024-02-20; the last date printed, 2026-09-01, is an empty day of the account, no candle of it was loaded. More detail: `final_reads/limits_k4_half.json`, `final_figures.json` (its "a day" for 2026 divides by 365: it is 4.9, not 3.3).
 
 ## Findings
 **1. The simulator** (`sim.py`, `test_sim.py`). Prices nobody can predict give 0 before costs at every distance (error 1 to 4 bps). On the real minutes with the hours in disorder, orders 2 and 3 usual moves away still earned 6 and 30 bps: my control was wrong, not the fills. A shuffled minute keeps its own fall and return; without them every distance loses 10 to 37 bps.
@@ -128,14 +153,12 @@ The worst hour is 2021-05-19 at 12:54 UTC, the worst day ends on 2020-03-13. The
 - In a fall every coin's order fills together: up to 67 % of the money at once, with no protection. The bot may be long at that moment too.
 - Kraken's own spreads during a fall are not known here; 19 bps a market order was tried, not more.
 
-## The last reading, ready and not run
-`final.py`: the rule, the pass mark and the code are fixed; rehearsed on the days to 2021, it gives the published figures (6 of 6). Its pass mark, six conditions: on the 20 bps fill, Sharpe at least 0.5 and still earning one hour late, on Binance's minutes and on Kraken's mark price; and filled by Kraken's own trades only, above 0, on time and one hour late. **The fetch alone is allowed and running (it counts candles, shows no price); the reading is not: the study session said "not yet", a third checker rebuilds the rule first.** It refuses to run without the yes on file, and a second time.
-
-## What the bot would need (words only, no build)
+## What the bot would need (words only, no build; the rule failed, so nothing to build)
 Every hour, for each flat coin, cancel the last waiting order and place one at the new level; learn at once when it fills; then place the exit at a limit, and a market order at the 4th hour; count the money these orders could need. The market version needs only a look at the prices every minute.
 
 ## Next
-1. The third checker rebuilds the candidate from raw minutes (rules: `sim.py`'s header, `c_falls.py`; daily series: `daily/C k4 half.csv.gz`). 2. The study session's answer. 3. Crossing 3 (the 15-minute return), then direction 1's three hourly patterns, direction 4's engulfing candle, and direction 8's agitation as a condition: each a variant.
+1. Direction 2's entries as waiting orders (a new count). 2. Crossing 3, the 15-minute return. 3. Direction 1's hourly patterns, direction 4's engulfing candle.
+A lesson for each: 2018 to 2021 flatter a return after a fall; a gain a fill of 90 bps there was 20 later. Ask for each candidate what is left if its gain a trade is divided by four.
 
 ## Not looked at
 Quoting both sides of thin coins; our own reversal strategies apart from the trend ones; forced closures (rule 6); a protection under the entry.
