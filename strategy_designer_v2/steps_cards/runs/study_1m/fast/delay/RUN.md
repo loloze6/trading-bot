@@ -17,7 +17,7 @@ Rules in each script's header, committed before its result. A measure: 0 variant
 - By the rule written before (over 1 bps at 1 minute, t 2, in both periods) the bot as a whole does not lose by its delay. The strategies on 4 hours do: orders that open or add lose 8.6 bps (t 7.3) to 2021 and 4.2 (t 8.3)
   in 2022 to 2024 in the first minute; those that close nothing (0.9, -0.4). Every year from 2019: 4.0, 4.6, 6.2, 1.2, 1.8, 2.2.
 - Even the hourly strategies keep their gain: 15 of 18 bps are left an hour late in 2022 to 2024, all of it to 2021.
-- **Waiting never pays:** no delay gains with |t| 3 in any line. Orders that close gain 3 to 6 bps after an hour in three lines of eight (best t -2.3): not enough.
+- **Waiting never pays:** no delay gains with |t| 3 in any line. Orders that close gain 3 to 6 bps after an hour in four lines of eight (best t -2.3): not enough.
 - Wrong in what I expected: I expected 6 bps lost in an hour by the daily ones and most of the hourly gain gone in 4 hours. Neither.
 
 Limits: strategies confirmed on all years; from 2022 the positions are those decided on spot prices.
