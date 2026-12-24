@@ -39,7 +39,7 @@ Of the 70 bps a day between agitated and calm, 64 come from the large days, 6 fr
 | Large days begun in calm go the way of the day before | 56 ± 2 % | 2018-21: 55 ± 3 %, so it repeats; but once the day shows itself it is spent (next 24 h: 5 and 1 bps in 2022-26; 42 and 35 in 2018-21, all of it from 2018 and 2019) |
 | In calm, falls go on (my finding to 2021, `size/`) | | 2022-26: -27 ± 15 beside the average day, 4 years of 5 under 0: same sign, weaker, not proven |
 
-Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the surplus is 15-minute returns and agitation), 48 (after bursts; 1), 240 (which way; 17, luck 14, 95th 21), 48 a period (crossings, two periods of 24 and 24). Tables by state and by coin besides. For the way of the next move, calm shows what luck shows.
+Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the surplus is 15-minute returns and agitation), 48 (after bursts; 1), 240 (which way; 17, luck 14, 95th 21), 24 a period (crossings, two periods). Tables by state and by coin besides. For the way of the next move, calm shows what luck shows.
 
 ## Facts for the register
 | Fact, size and error | Years, coins | Why | Where it stops | What it can serve | File |
@@ -55,7 +55,7 @@ Cells looked at: 210 (go on or come back; 33 at 2 errors, luck 12, 95th 19; the 
 | **Bursts out of calm have hours**: 00-01 UTC 1.5 to 1.6 times their share, 13-15 UTC 1.5 to 1.8, Monday 1.7, Saturday 0.4; 19 to 29 a coin a year | 2022 to 2026 | guess: the daily close and the American opening | says nothing of the way | when not to leave a resting order in the book | `burst.md` |
 
 ## Corrected on the way
-- I had called calm "the bot's real enemy" and tied it to flat months. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
+- The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
 - The first form of the months table counted missing coins as days without a large move (2018-21 showed 8 to 11 % of large days; it is 19 to 25). Rerun.
 
 ## What was not done
