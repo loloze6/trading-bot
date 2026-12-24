@@ -1,0 +1,65 @@
+# What makes the months in which many coins soar (2026-12-24, 12:00 Paris)
+The bot, any basket of coins, and the loss of who sells them all come from those. Observation: 2022-01 to 2026-08 apart from 2018-09 to 2021. Proves nothing alone.
+
+## Written before any figure
+**Words.** *Coins of the month:* the 60 most traded over the 90 days before (Binance spot to 2021, perpetuals from 2022), listed 90 days, dead ones in, BTC out. *A coin soars:* it gains 50 % or more over the month. *Season:* a month in which one coin in ten or more soars.
+Known: coin-quarters that doubled are 8, 14, 13 in 2023-Q1, 2023-Q4, 2024-Q1, 6 in 2024-Q4, few since; many in 2021.
+**Looks.**
+1. **The calendar:** share that soars, month by month; do seasons follow each other (link of a month with the next)?
+2. **BTC beside:** in the same month, and in the 90 days before: do coins soar WITH BTC, or after it?
+3. **Inside a season:** how many days make the gain, are they the same days for all, what is left 30 days after.
+4. **Which coins soar:** chance to soar, by third of six signs known before: swing of 90 days; gain of 30 days; distance under the highest of 365 days; age; money traded; gain on BTC of 90 days. In seasons and out of them.
+5. **Seen beforehand?** Eight signs, known the evening before the month, no more: BTC's gain of 30 days; of 90 days; BTC over its 200-day average (%); share of coins above their 200-day average; average coin's gain of 30 days; money traded in the coins, 30 days against 180; BTC's part of the money traded, 30 days; BTC's swing of 30 days.
+   Link of ranks with the share that soars, 2018-21 and 2022-26 apart: **a sign speaks only if it has the same sign in both and t of 2.7 or more over all** (8 signs). Luck: the months' order is kept and the signs slid along the calendar, all shifts: how often does the best of the eight reach what is seen? (Seasons come in groups: plain t is too kind.)
+6. **Is it "rises last"?** Link of the month's share with the bot's month, and with the 10 days after a coin crosses its 20-day average.
+**Expected (guesses):** coins soar in months when BTC rises, after it has risen for 90 days; the gain sits in a few common days; the restless and fallen coins soar; half is lost a month later; beforehand, BTC's 90 days and the share above the 200-day average speak a little; money traded rises with it, not before.
+**Why this can't leak:** lists and signs end the evening before the month; looks 1 to 4 and 6 describe months that are over; nothing after 2026-08-31 is read.
+
+## Seventh look, written before its figure (12:05 Paris): once the first large day has been seen, is anything left?
+Seen: three days make nine tenths of a soaring coin's gain, and they are largely the same days for all. **First large day:** at least a quarter of the coins of the month rise 10 % or more that day, and no such day in the 20 days before. From its close: the average coin and BTC over the next 5, 10, 20 days, beside the average of all days of the same year; each case shown. One definition, no other tried.
+
+# What was seen (12:15 Paris). Proves nothing alone; not rebuilt by a checker
+**Many coins soar only in months when BTC itself rises by more than 5 %. It is one move of the market, made in three or four days, and it is where the bot earns 70 % of its money. Nothing known the evening before announced it since 2022, and following its first large day has not paid.**
+
+| | 2018-09 to 2021 | 2022 to 2026-08 |
+|---|---|---|
+| Months; seasons (one coin in ten gains 50 %) | 40; 15 | 56; **11** |
+| Seasons in months when BTC rose over 5 % | 13 of 15 (19 such months) | **11 of 11** (24 such months) |
+| Seasons in the other months | 2 of 21 | **0 of 32** |
+| A season after a season; after none, of 100 | 40; 36 | 10; 22 |
+| The coin's 3 best days, % of its gain (logs) | 89 | 91 |
+| 30 days after, the coins that soared; the others | +22.6 %; +14.3 % | **-9.2 %; -11.3 %** |
+| Bot's month in seasons; in others, % | 1.28; 0.49 | **1.42; 0.14** |
+| Part of the bot's gain made in seasons | 61 % (38 % of the months) | **70 % (20 % of the months)** |
+| 10 days after a coin crosses its 20-day average: in seasons; in others | +14.9; -4.9 % | **+11.4; -5.6 %** |
+
+The 11 seasons since 2022: 2022-03, 2022-07, 2023-01, 2023-12, 2024-02, 2024-03, 2024-05, 2024-09, 2024-11, 2025-04, 2026-08.
+
+- **It is "rises last":** link of the share that soars with what follows a crossing: 0.80 and 0.77. In part this is the same thing measured twice (same months, same coins); what counts is the size: +11 against -6 %.
+- **Shared days:** in 33 months with 3 soaring coins or more, 3 to 6 days hold half of all their best days in most (9 at most).
+- **Which coins:** in a season nearly any: thirds by swing, past gain, age, distance under the top or money traded soar 16 to 33 times in 100, and high beats low about half of the time. Outside seasons, few soar (1 to 5 of 100), rather the restless and the young.
+- **Seen the evening before the month?** Eight signs. BTC's gain of the 30 days before is the only one that passes the rule as written (t 3.2, same sign in both parts, best of eight by luck 4 times in 100), **but all of it is 2018-21: link 0.49, then 0.07 since 2022.** I do not count it as a sign for today. Money traded, BTC's part of it, BTC's swing, the 200-day averages: nothing.
+- **After the first large day** (a quarter of the coins up 10 %; `first_day.py`, 44 cases):
+
+| From that day's close | 2018-21 (19) | 2022-26 (25) |
+|---|---|---|
+| Average coin, 5 days: gain; beside the year's average (error); above 0 | +2.7; +1.2 (2.0); 11 | **-4.0; -3.8 (2.3); 7** |
+| 10 days | +8.0; +4.8 (2.8); 14 | -4.7; -4.2 (2.9); 11 |
+| 20 days | +14.4; +7.5 (4.9); 14 | -2.7; -1.8 (3.8); 11 of 24 |
+
+  It went on in 2018-21; since 2022 it has come back more often than not. Not proven either way (1.7 errors at most).
+
+**Against what I expected.** Right: with BTC, in a few common days, money does not come first. Wrong: BTC's 90 days and the 200-day average say nothing; the kind of coin hardly matters; what is lost after is not half but, since 2022, a tenth.
+
+## Facts for the register
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| **F4 completed: coins soar only when BTC rises over 5 % in the month** | 11 seasons of 11 since 2022, 13 of 15 before; 0 of 32 other months | 60 most traded, dead in | measured: one common move; the why of BTC's rise unknown | 13 of the 24 months when BTC rose had no season | the question is BTC's month, not which coin: dig `rise` | `later/double/` |
+| **The bot earns 70 % of its money in 11 months of 56** | 1.42 % a month in seasons, 0.14 in others | 2022 to 2026-08 | measured: only there do crossings go on (+11.4 against -5.6 %) | 2018-21: 61 % in 38 % of the months | size, patience between seasons; judge an idea on both kinds of month | `later/double/` |
+| Nothing known the evening before announces a season since 2022 | 8 signs, links -0.12 to 0.23 | 56 months | measured | BTC's last 30 days did in 2018-21 (0.49) | do not wait for a signal by month | `later/double/` |
+| Following the first large day has not paid since 2022 | average coin -4.0 % in 5 days, 7 of 25 above 0; -3.8 (2.3) beside the average day | 25 cases | guess: the move is over when seen | +8.0 % in 10 days in 2018-21 | the bot's entries on such days: worth a look | `later/double/` |
+| In a season which coin hardly matters | thirds of six signs soar 16 to 33 of 100 | 26 seasons | measured | outside, the restless and young | hold few, cheap coins | `later/double/` |
+
+## Next question
+**What does the bot do on and after those first large days?** Since 2022 the average coin gave back 4 % in 5 days; if the bot buys there, its entries of those days can be measured apart, year by year, on its own trades. Second: what separates the 11 months when BTC rose over 5 % and coins soared from the 13 when they did not.
+Not looked at: hours inside those days, news behind them, seasons before 2018-09.
