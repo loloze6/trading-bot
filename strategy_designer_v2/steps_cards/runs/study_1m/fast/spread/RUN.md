@@ -51,3 +51,17 @@ Coins above 9.5 by more than 2 errors, 250 USD (all coins: by_coin.csv):
 book.py (rebuild, live check) · sample.py (sample, tables) -> sample.json, by_coin.csv · check_past.py -> check_past.json · drag.py -> drag.json · at_trades.py -> at_trades.json, at_trades_by_coin.csv. Raw rows outside git: /root/spread.
 ## Next
 Nothing open here except the fee of 2022 and 2023, if an old fee page can be found.
+
+## What a trade costs in the shared falls (at_falls.py, .md, _by_coin.csv; 2026-12-24)
+Asked by the study session for facts A23 and B26. List "design" of `falls/`, 103 moments from 2022-04, all the live coins Kraken Futures had (22 a moment), bought one hour after, sold 24 h later, 20 s late, against the same coin and hour on an ordinary day of the same year. 2,287 coin-moments; 173 without a book (coin not listed or empty), 1 not served.
+| bps a side, fee in, 250 USD | purchase | sale | ordinary | in and out / ordinary | more than ordinary, in and out | net gain a fall (error) |
+|---|---|---|---|---|---|---|
+| Agitated half, 36 moments, without the crash hour | 14.0 | 11.4 | 10.9 | 1.16 ± 0.05 | 3.6 | **+335 (75)** |
+| The other half, 66 | 10.4 | 10.6 | 10.3 | 1.02 ± 0.03 | 0.5 | -3 (57) |
+| Agitated half WITH the crash hour, 37 | 49.1 | 11.4 | 10.9 | 2.77 ± 1.55 | 38.7 | +306 (78) |
+At 2,500 USD: 16.5, 13.1, 12.7 (1.16); net +330 (75).
+- **The ordinary cost flatters the agitated half a little, and it does not matter:** 3.6 bps of 362 before costs.
+- **One hour is another world:** 2025-10-10 22:00. The purchase costs 13 % of the price on average (bitcoin 0.07 %, Solana 0.4 %, Curve 55 %, The Graph 116 %): the book is empty. Bought at any price, that fall alone loses 7 %; it takes a tenth of the half's gain. This result was split off after it was seen; both are shown.
+- **By coin, purchase in the agitated half** (crash hour out): bitcoin 6.7, Ethereum 7.0, XRP 10.4, Litecoin 10.7, Dogecoin 11.0, Chainlink 11.1, Solana 11.9; dearest The Graph 20.6, Aave 19.3, Algorand 18.2, Lido 18.1, Near 17.0. Worst rises over their ordinary cost: Aave 1.50, Uniswap 1.49, Solana 1.46.
+- **The six cheap ones (BTC ETH XRP SOL LTC LINK) keep most of it:** +253 (60) before funding, up 78 times of 100, against +336 (75) and 81 for all, +371 (86) for the others: what the dear coins cost more (about 10 bps) is far less than what they bring back more.
+- Not seen: others buying at the same second; how far the price runs before the order is there. B26's split was named after these years were read: this proves the cost, not the gain.
