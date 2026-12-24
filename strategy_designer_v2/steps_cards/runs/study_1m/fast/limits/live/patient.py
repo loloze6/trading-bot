@@ -14,6 +14,8 @@ RULES, written before any figure of this file or of paper.py (2026-12-24, 02:50 
 - Expected: `stay` 60 minutes: 80 to 90 of 100 filled, gain 0 to 3 bps; larger where the spread is wide; `with` worse than `against`; `follow` fills more and gains less on each fill.
 - The study session expects the opposite (02:36 Paris, still before any figure): patient is NOT cheaper. Finding 5: resting 2, 5, 15 minutes then paying cost 11.2, 12.6, 14.4 bps against 8.4 at once, the unfilled orders having run away. That was the bot's own trades, which follow the move, on
   Kraken's trade candles (they open at an old trade: its level is in doubt, its warning is not). `with` is the line closest to it.
+- ADDED AFTER THE FIRST FIGURES (2026-12-24, 05:10 Paris; 1,084 orders, 3 clock hours): the same 8 lines `proven`: the third way of being filled (the other side's best price reaches ours, no trade) no longer counts. It made 825 of the 980 fills and most of the gain (60 minutes, not moved: 4.2 bps with it, 0.9 without).
+  Neither is the truth: a seller who comes to our price would have met our order, or, if he only accepts to wait, been refused and gone a tick higher. The truth lies between the two; the record cannot say where, only a real order can. A conclusion must hold in BOTH.
 Not seen: our order's own effect; the delay of a real order; sizes above 25 USD.
 Why this can't leak: an execution measure; each order reads what came after only to know its own price."""
 import json, sys
@@ -21,9 +23,9 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from numba import njit
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import paper, sim, stitch
-HERE, WAITS, MIN, USD = Path(__file__).resolve().parent, (5, 15, 30, 60), 60000, 25.
+HERE, WAITS, MIN, USD = Path(__file__).resolve().parent, (5, 15, 30, 60), 60000, 25.; WAYS = {"stay": (False, True), "follow": (True, True), "stay proven": (False, False), "follow proven": (True, False)}       # follows?, filled when the other side's price reaches ours?
 @njit(cache=True)
-def walk(t, k, a, b, c, d, i0, T0, s, follow, own_usd, end):
+def walk(t, k, a, b, c, d, i0, T0, s, follow, own_usd, end, touch=True):
     """events from i0 (first after the decision): k 0 trade (price, size, side), 1 best prices (buyers' price, size, sellers' price, size). The state before i0 is in event i0-1 of kind 1 (given as the first row). -> minute of the fill, price"""
     B0, F0, S0, G0 = a[i0], b[i0], c[i0], d[i0]; P = B0 if s > 0 else S0; ahead = F0 if s > 0 else G0; left = own_usd / P; eps = 1e-12; move = -1.0
     for j in range(i0 + 1, len(t)):
@@ -39,7 +41,7 @@ def walk(t, k, a, b, c, d, i0, T0, s, follow, own_usd, end):
                 if left <= 1e-12: return (t[j] - T0) / 60000, P
         else:
             B0, F0, S0, G0 = a[j], b[j], c[j], d[j]
-            if (S0 <= P * (1 + eps) if s > 0 else B0 >= P * (1 - eps)): return (t[j] - T0) / 60000, P
+            if touch and (S0 <= P * (1 + eps) if s > 0 else B0 >= P * (1 - eps)): return (t[j] - T0) / 60000, P
             away = B0 > P * (1 + eps) if s > 0 else S0 < P * (1 - eps)
             if follow and away and move < 0: move = t[j] + 1000.0
             if not away: move = -1.0
@@ -54,7 +56,7 @@ def coin(c, g, grid):
         i = at(T0); M = (a[i] + cc[i]) / 2; past = lambda m: (M / ((a[j] + cc[j]) / 2) - 1) * 1e4 if T0 - m * MIN >= qt[0] and (j := at(T0 - m * MIN)) >= 0 else np.nan; m60, m5 = past(60), past(5)
         for s in (1, -1):
             r = {"t": int(T0 // 1000), "coin": c, "side": s, "half": 1e4 * (cc[i] - a[i]) / 2 / M, "front": round((b[i] * a[i] if s > 0 else d[i] * cc[i])), "m60": s * m60, "m5": s * m5}
-            for n, f in (("stay", False), ("follow", True)): z, p = walk(t, k, a, b, cc, d, i, float(T0), s, f, USD, T0 + 60. * MIN); r[f"{n} min"], r[f"{n} at"] = z, 1e4 * s * (p / M - 1)
+            for n, (f, x) in WAYS.items(): z, p = walk(t, k, a, b, cc, d, i, float(T0), s, f, USD, T0 + 60. * MIN, x); r[f"{n} min"], r[f"{n} at"] = z, 1e4 * s * (p / M - 1)
             for W in WAITS: j = at(T0 + W * MIN); r[f"out{W}"] = 1e4 * s * ((cc[j] if s > 0 else a[j]) / M - 1)
             R.append(r)
     return R
@@ -62,7 +64,7 @@ def cost(O, way, W): f = (O[f"{way} min"] <= W).to_numpy(); return f, np.where(f
 def lines(O):
     if not len(O): return None
     h = (O.t // 3600).to_numpy(); once = 5 + O.half; out = {"orders": len(O), "clock hours": int(len(np.unique(h))), "at market at once, bps": round(float(once.mean()), 2)}
-    for way in ("stay", "follow"):
+    for way in WAYS:
         for W in WAITS:
             f, c = cost(O, way, W); g = pd.Series(once.to_numpy() - c).groupby(h).mean(); u = ~f
             out[f"{way} {W}"] = {"filled, of 100": round(100 * float(f.mean())), "all-in cost": round(float(c.mean()), 2), "of the filled": round(float(c[f].mean()), 2) if f.any() else None, "of the unfilled": round(float(c[u].mean()), 2) if u.any() else None, "gain": round(float((once - c).mean()), 2), "its error, by hours": round(float(g.std() / len(g) ** .5), 2) if len(g) > 2 else None}
@@ -70,7 +72,7 @@ def lines(O):
 def table(O, thrown):
     b = lambda q: {W: round(float((5 + q.half - cost(q, "stay", W)[1]).mean()), 1) for W in WAITS}
     return {"from": str(pd.to_datetime(O.t.min(), unit="s")), "last decision": str(pd.to_datetime(O.t.max(), unit="s")), "thrown away for a hole": thrown, "all": lines(O), "with the last hour": lines(O[O.m60 > 0]), "against the last hour": lines(O[O.m60 < 0]), "with the last 5 minutes": lines(O[O.m5 > 0]), "against the last 5 minutes": lines(O[O.m5 < 0]),
-            "by coin": {c: {"orders": len(q), "half spread": round(float(q.half.mean()), 2), "in front, USD": int(q.front.median()), "at once": round(float(5 + q.half.mean()), 1)} | {f"stay {W}: filled": round(100 * float((q["stay min"] <= W).mean())) for W in WAITS} | {f"stay {W}: cost": round(float(cost(q, "stay", W)[1].mean()), 1) for W in WAITS} for c, q in O.groupby("coin")}}
+            "by coin": {c: {"orders": len(q), "half spread": round(float(q.half.mean()), 2), "in front, USD": int(q.front.median()), "at once": round(float(5 + q.half.mean()), 1)} | {f"stay {W}: filled": round(100 * float((q["stay min"] <= W).mean())) for W in WAITS} | {f"{y} {W}: cost": round(float(cost(q, y, W)[1].mean()), 1) for y in ("stay", "stay proven") for W in WAITS} for c, q in O.groupby("coin")}}
 if __name__ == "__main__":
     rows, asked = [], 0
     for c, g in stitch.coins(paper.salvage).items():

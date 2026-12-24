@@ -43,3 +43,6 @@ def test_one_recording_covers_the_others_cut():
     A = S(q(0, 100), tr(10), tr(20), G(50), q(60, 103), tr(70)); B = S(q(5, 100), tr(10), tr(20), q(25, 101), tr(30), tr(55), q(58, 103), G(65)); a, b = stitch.stretches(A, A.t[A.k != "G"].to_numpy()), stitch.stretches(B, B.t[B.k != "G"].to_numpy())
     assert a == [(0, 20), (60, 70)] and b == [(5, 58)]; r = stitch.stitch([(A, a), (B, b)]); assert r[r.k == "T"].t.tolist() == [10, 20, 30, 55, 70] and r[r.k == "G"].t.tolist() == [58, 60]       # each trade once; the one stretch neither has is a hole
     b2 = stitch.stitch([(A, a), (B, [(5, 66)])]); assert not (b2.k == "G").any()
+def test_proven_by_trades_only():
+    x = np.array([(0, 1, 100, 5, 101, 3), (M, 1, 98, 4, 100, 1), (2 * M, 0, 99, 1, -1, np.nan)], float); w = lambda touch: patient.walk(x[:, 0], x[:, 1].astype(np.int64), x[:, 2], x[:, 3], x[:, 4], x[:, 5], 0, 0., 1, False, 25., 60. * M, touch)
+    assert w(True) == (1, 100) and w(False) == (2, 100)                     # the seller at our price does not fill; the trade beyond does
