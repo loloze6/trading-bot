@@ -163,6 +163,21 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | D10 | How long new days need to judge a rule | a Sharpe of 1: 6.2 years; 1.15: 4.7; 2: 1.5 years; a rule of 4 cases a year: about 2041 | `calm/frozen_vote.md`, `learning/PAPER_TEST.md` |
 | D11 | A signal read in one exchange's order book is that exchange's only: Kraken's book does not follow Binance's | link -0.02 (-0.17 to 0.13), 117 moments of 2023-24, 2,691 books | `depth/` |
 
+## G. What the failures taught about the market
+| # | Fact | Size | Why | What it can serve | File |
+|---|---|---|---|---|---|
+| G1 | **An order waiting under the price in a fall is filled where the fall goes on and missed where it turns** | 0 lines of 36 beat the market order since 2022, -12 to -36 bps; at an ordinary hour, saving 0.5 (0.5) on busy coins, -0.5 (0.9) on quiet ones | measured: the price chooses against who waits | send at market; never count a fee saved without counting the orders missed | `falls/wait/`, `queue/`, `limits/` |
+| G2 | Taking the market out of the bot moves its gain from rising months to falling ones, it adds none | falling months +0.70 to +2.93 %, months of rise +10.36 to +6.63; over all years no better | measured | the bot is paid for being in the market on chosen days | `falling/hedge/` |
+| G3 | **In a shared fall, who leaves on the way leaves just before being paid** | lower 4 h after the buy: then +1.89 % (3.3 errors); higher: +0.27 | measured | no stop there | `falls/` |
+| G4 | Best and worst days live in the same weather: being out except in agitation gives fewer of both | best / worst days lived 32/30, 32/19, 51/24, 22/19, 32/40 by year 2022-26 | measured | no shield from the state of the market | `rise/limit.md` |
+| G5 | Money follows the price, not the other way | funds' next week after the price +0.30 (3.6 errors), the price after the funds 0.00 | measured | flows are no signal | `outside/` |
+| G6 | The crowd buys every fall, the good and the bad: it cannot tell them apart | long in 70 of 100 shared falls and in 69 of any falling day | measured | do not ask it which fall to buy | `crowd_long/` |
+| G7 | What the bot's strategies know is about coins | 2.1 bps a dollar before 9 of cost on 11 other markets | measured: not the size of the moves | another market needs ideas of its own (dig 11) | `elsewhere/` |
+| G8 | Much of a fast signal is gone before one can buy | learning, Sharpe 1.13 at the signal, 0.71 a minute later; in agitation the minute takes 2.7 of 15.7 bps | measured | judge a fast idea a minute late, always | `checker_b/`, `price/` |
+| G9 | A true effect can be worth nothing to who trades it, and still tell what not to do | new 20-day lows: 13.8 bps a day before costs on other coins, 2.0 after | measured: half the money changes hands each day | keep the fact, drop the trade | `failed_rise/` |
+| G10 | A finding seen on the half of the cases that went well is not a finding | new highs that HELD: -150 bps in the hard years; all new highs: -1 | measured | ask what the other half did before writing it | `failed_rise/` |
+| G11 | A coin that rose looks well chosen afterwards | ours against alike coins +21 euros of 36; random sets of coins still living only 3 | measured | compare any choice of coins with coins that looked the same THEN | `later/choice/` |
+
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12, B19, B26, B29, A38 (withdrawn), C15, C16, F16 (`checker/CHECKS.md` parts 12 to 19), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
-**Being dug now:** whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); ideas written for other markets (dig 11, `second_book`); why the market comes back after a shared fall (dig 12, `forced`).
+**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); ideas written for other markets (dig 11, `second_book`); why the market comes back after a shared fall (dig 12, `forced`).
