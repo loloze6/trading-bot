@@ -348,6 +348,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 59. **A coin at a new 20-day low keeps falling behind: true before costs on coins that did not find it (+13.8 bps a day, 2.6 errors), nothing after (+2.0, 0.4)** (`fast/failed_rise/RUN.md` section 7, 1 rule judged once, missed).
 
+60. **A cheaper exchange is a small saving for the bot (about 5 points a year at Hyperliquid's price, 20 % worst fall), not a door to frequent trading** (`fast/price/RUN.md`, fact C16): what trades often is stopped by cost, and in 2025-26 is not shown to pay at any of the three places.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
