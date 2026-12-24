@@ -284,6 +284,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
     So 9.5 is right today for the bot's small orders, was too low in 2022-23, and is too low for orders ten times larger. The mark price takes about 2 points more (finding 40). Not checked: the fee of 2022-23 (taken as 5); the cost in the fast minutes when the bot really trades; 2025 and 2026 rest on 4 days each. The outlook (finding 37) was drawn with 9.5 everywhere: its first column is a little high.
 
+43. **From 2022 the bot does worse on coins we did not pick** (direction 21, `fast/moving/`, PARTIAL: 60 daily and 4-hour strategies of 70, 2022-24, same strategies and weights; being checked). Sharpe: the 25 most traded at each date, dead ones in, 1.22; our fixed 25 1.78 (difference -0.56, -0.97 to -0.24; +0.2 was the mark): **a moving list is not worth a proposal.** But inside the moving list ours give 1.51 and the others 0.85, where to 2021 they were equal (finding 41). Not the costs, nor the young coins, hardly LUNA. **So part of the bot's figure from 2022 may come from having picked coins alive in 2026; how much is not measured.** A reason to trust the lower world of the outlook (finding 37) more.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
