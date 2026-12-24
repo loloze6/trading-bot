@@ -1,5 +1,5 @@
 """In how many seconds is the money back after a large trade, on Kraken Futures? Reads refill.py's records.   VENV_PYTHON refill_read.py   -> refill.json, refill.md      ONLY COSTS ARE READ (days after 2026-08-31).
-RULES, written before the recording began (2026-12-24, about 06:45 Paris; only a trial of 100 seconds, 10 trades, had been looked at, to see that the program works):
+RULES, written before the recording began (2026-12-24, 06:34 Paris; only a trial of 100 seconds, 10 trades, had been looked at, to see that the program works):
 - EXTRA COST at a moment after the trade = the distance paid on the eaten side by an order of 250, 1,000 or 5,000 USD, less the same distance before the trade, less the same difference in the control moments
   of that coin (what a book does by itself). Each from its own moment's middle price: the price's own move is not in it.
 - Averaged coin by coin, then each coin the same weight; coins with 10 trades or more. The error = between coins.
