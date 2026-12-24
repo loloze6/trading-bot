@@ -12,6 +12,7 @@ READING: ratio by year = mean cost of the drawn orders / mean cost of their rand
   small are left out and counted. Beside: against by_coin.csv; midnight and the other hours; purchases and sales; the coin's move over the hour before is not read.
 RULE, fixed: over 1.1 at 250 USD in a year: the bot's moments ARE dearer there, and the table by coin and year is given for the replay (coins with under 30 pairs in a year take the year's ratio). Under 1.1: the random table stands.
 EXPECTED: 1.05 to 1.15 at 250 USD, 1.1 to 1.25 at 2,500: makers step back when prices move.
+ADDED after 274 pairs (their partial table was printed by mistake, nothing was changed for it): a minute Kraken's server cannot serve (504 on four tries; the first was ETH, 2025-01-01 01:00) leaves its pair out, counted apart.
 NOT SEEN: how far the price ran in the 20 seconds before the order leaves (the delay's cost, measured in fast/delay); orders cut in pieces.
 Why this can't leak: the orders come from finished records of the past; nothing is chosen on what is found."""
 import gzip, json, os, random, sys, time; from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor; from pathlib import Path
@@ -40,24 +41,26 @@ def plan():
         for i in r.choice(len(g), n, p=w / w.sum()): q = g.loc[i]; a = first[q.coin]; d = a + pd.Timedelta(days=int(r.integers(0, (end - a).days + 1))); J.append((q.coin, str(q.t), str(d + pd.Timedelta(hours=q.t.hour)), "buy" if q.tr > 0 else "sell", round(float(abs(q.tr)), 5)))
     random.Random(1818).shuffle(J); return J
 def cost(c, t, side):
-    T = int(pd.Timestamp(t).timestamp()) * 1000 + 20000; b, a = book.rebuild(book.events(c, T, 1), book.events(c, T, -1), T)
+    T = int(pd.Timestamp(t).timestamp()) * 1000 + 20000
+    try: b, a = book.rebuild(book.events(c, T, 1), book.events(c, T, -1), T)
+    except RuntimeError: return "not served"
     if not b or not a: return None
     m = (b[0][0] + a[0][0]) / 2; return [book.walk(L, z, m) for L in ((a, b) if side == "buy" else (b, a)) for z in (250, 2500)]      # own side 250, 2,500; the other side 250, 2,500
 def fetch():
     had = sum(1 for _ in RAW.open()) if RAW.exists() else 0; J = plan()[had:]; print(had, "done,", len(J), "to do", flush=True); s = time.time()
-    with ThreadPoolExecutor(24) as ex, RAW.open("a") as f:
+    with ThreadPoolExecutor(16) as ex, RAW.open("a") as f:
         for i, (j, x) in enumerate(zip(J, ex.map(lambda j: (cost(j[0], j[1], j[3]), cost(j[0], j[2], j[3])), J))):
             f.write(json.dumps({"j": j, "bot": x[0], "random": x[1]}) + "\n"); f.flush()
             if i % 250 == 249: print(i + 1, round((time.time() - s) / 60, 1), "min", flush=True)
 def read():
-    R = [json.loads(l) for l in RAW.open()]; T = pd.DataFrame([{"coin": q["j"][0], "t": q["j"][1], "u": q["j"][2], "side": q["j"][3], **{f"{n}{z}": (q[n][i] if q[n] else None) for n in ("bot", "random") for i, z in enumerate((250, 2500, "250o", "2500o"))}} for q in R]); T[[c for c in T if c[-1] in "0o"]] = T[[c for c in T if c[-1] in "0o"]].astype(float)
+    R = [json.loads(l) for l in RAW.open()]; lost = [q["j"][1][:4] for q in R if "not served" in (q["bot"], q["random"])]; R = [q for q in R if "not served" not in (q["bot"], q["random"])]; T = pd.DataFrame([{"coin": q["j"][0], "t": q["j"][1], "u": q["j"][2], "side": q["j"][3], **{f"{n}{z}": (q[n][i] if q[n] else None) for n in ("bot", "random") for i, z in enumerate((250, 2500, "250o", "2500o"))}} for q in R]); T[[c for c in T if c[-1] in "0o"]] = T[[c for c in T if c[-1] in "0o"]].astype(float)
     T["year"] = T.t.str[:4].astype(int); T["hour"] = pd.to_datetime(T.t).dt.hour; T["d"], T["e"] = T.t.str[:10], T.u.str[:10]; C = pd.read_csv(book.HERE / "by_coin.csv", index_col=0); rng = np.random.default_rng(1)
     def ratio(g, z, fee=5):
         g = g.dropna(subset=[f"bot{z}", f"random{z}"]); a, b = g[f"bot{z}"], g[f"random{z}"]; v = lambda x, k: (x + fee).groupby(k).agg(["sum", "size"]).to_numpy(); A, B = v(a, g.d), v(b, g.e); m = lambda M, i: M[i, 0].sum() / M[i, 1].sum()
         s = [m(A, rng.integers(0, len(A), len(A))) / m(B, rng.integers(0, len(B), len(B))) for _ in range(1000)]; return len(g), float(a.mean() + fee), float(b.mean() + fee), float((a.mean() + fee) / (b.mean() + fee)), float(np.std(s))
     out = {}; say = lambda r: f"{r[3]:.2f} ± {r[4]:.2f}"
     for y, g in [*T.groupby("year"), ("2022-24", T[T.year < 2025]), ("2025-26", T[T.year > 2024])]:
-        o = {"drawn": len(g), "no book, bot and random": [int(g.bot250.isna().sum()), int(g.random250.isna().sum())]}
+        o = {"drawn and served": len(g), "pairs Kraken did not serve": sum(str(y) in (v, "2022-24" if v < "2025" else "2025-26") for v in lost), "no book, bot and random": [int(g.bot250.isna().sum()), int(g.random250.isna().sum())]}
         for z in (250, 2500): r = ratio(g, z); o |= {f"{z}: pairs": r[0], f"{z}: bot's moments, random, bps": [round(r[1], 1), round(r[2], 1)], f"{z}: RATIO": say(r), f"{z}: ratio, fee apart": say(ratio(g, z, 0))}
         if isinstance(y, (int, np.integer)): o["250: by_coin.csv for the same coins, bps"] = round(float(g.dropna(subset=["bot250"]).coin.map(pd.to_numeric(C[str(y)].astype(str).str.split(" ").str[0], errors="coerce")).mean()), 1)
         o |= {f"250: ratio, {n}": say(ratio(h, 250)) for n, h in (("midnight", g[g.hour == 0]), ("other hours", g[g.hour != 0]), ("purchases", g[g.side == "buy"]), ("sales", g[g.side == "sell"]))}; p = g.dropna(subset=["bot250", "bot250o", "bot2500", "bot2500o"]); o["2,500: own side less the other, bps"] = round(float((p.bot2500 - p.bot2500o).mean()), 2)

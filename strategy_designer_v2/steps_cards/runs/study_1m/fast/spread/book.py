@@ -15,12 +15,12 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; SIZES = (25, 250, 2500, 10000); URL = "https://futures.kraken.com/api/history/v3/market/PF_{}USD/orders?"
 def page(c, q):
-    for i in range(6):
+    for i in range(4):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(URL.format("XBT" if c == "BTC" else c) + q, headers={"User-Agent": "research-client"}), timeout=60).read())
         except urllib.error.HTTPError as e:
             if e.code == 404: return {"elements": []}
-            time.sleep(2 ** i + random.random())
-        except Exception: time.sleep(2 ** i + random.random())
+            time.sleep(min(2 ** i, 60) + random.random())
+        except Exception: time.sleep(min(2 ** i, 60) + random.random())
     raise RuntimeError((c, q))
 def events(c, T, way, pages=1, span=60000):
     """way +1: from T on, at most `span` ms; -1: before T, newest first."""
