@@ -65,6 +65,8 @@ The 10 most held that can be scaled (weekend and weekday ones cannot). **They we
 
 On the 25 of the time it holds without its 10 best days (2.6), without any of its 10 best coins (3.6 at least), and adds 0.34 to the bot's Sharpe. It failed one check of four: 3 of its 6 neighbours reach t 2.5 (4.0, 2.7, 2.6, 2.4, 2.2, 1.7), 4 were asked. **The honest figure is the average, Sharpe about 1.6, not the 2.2 of the peak.** All its gain comes from the coins over the average; those under it earn nothing. In 2019 it earns nothing (0.05).
 
+**It lives on agitated days** (measured by direction 8, not rebuilt here): standing aside in agitation takes it from Sharpe 2.16 to 0.26 on the coins of the time. The bot does the same, so OWN16 is less unlike it than its correlation of 0.22 says.
+
 ## 6. Our 25 coins flatter the results to 2021
 They were picked as coins still alive and traded in 2026. Per dollar traded, bps, Binance, 2018-08 to 2021:
 | Rule | On the 25 most traded of the time: t | Our coins there | The others there | Difference, 5 to 95 of 100 |
@@ -110,6 +112,17 @@ The replay to 2021, trade by trade (29,054 trades, 77 strategies; the days rebui
 
 - The size sorts trades better than chance (A), but holding fewer trades costs as much as it brings. A's gain at a 20 % fall hangs on one worst fall.
 - Looked at beside, no proof (6 looks by bar, 3 tables by fifth): only the hourly strategies gain, 1.72 to 2.16 (t 1.22, over 99.9 of 100 draws). Their trades by fifth of expected size, small to large: Sharpe 0.09, 0.58, 0.82, 1.82, 1.73. **An hourly trade taken when little movement is expected earned next to nothing.** To be tested on new days or new coins only.
+
+## 10. The strategy the replay holds most hangs on midnight (`midnight.py`)
+"First up day in a fall, sold" (074-01.b1.d2), its own plan and the bot's engine, our 25 coins, Kraken spot, to 2021, 9.5 bps, no funding. At midnight it gives the committed record (17,998 coin-days of 17,998, largest gap 5e-8).
+| Days closing at (UTC) | Sharpe | t | Per dollar traded, bps (cost 9.5) |
+|---|---|---|---|
+| **00 h (the bot's)** | 0.90 | 2.19 | 51.1 |
+| 06 h | 0.45 | 1.10 | 33.1 |
+| 12 h | 0.02 | 0.05 | 5.4 |
+| 18 h | 0.26 | 0.62 | 11.6 |
+
+The three others average 0.27 of midnight's Sharpe; under half was the line written before. Each Sharpe has an error of about 0.4, so one clock alone would not settle it. Its years from 2022 were not read here.
 
 ## Distance to 2 % a day (alone, at a 20 % worst fall, sizes chosen knowing these days)
 | | A day | Of the way | Money borrowed |
