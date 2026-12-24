@@ -46,11 +46,11 @@ def hour(T0, X):
             for W in WAITS: j = np.searchsorted(qt, T0 + W * MIN, side="right") - 1; e = (top if j < 0 else Q.iloc[j][["a", "b", "c", "d"]].astype(float).tolist()); r[f"out{W}"] = round(1e4 * s * ((e[2] if s > 0 else e[0]) / M - 1), 3)       # the other side's price at the end of the wait
             R.append(r)
     return R
-def read(T0):
+def read(T0, src="stream"):
     """the rows from the hour to 61 minutes later"""
     d = []
     for h in (T0 - HOUR, T0, T0 + HOUR):
-        for f in sorted(glob.glob(str(sim.CACHE.parent / "stream" / f"{pd.to_datetime(h, unit='ms'):%Y%m%d_%H}_*.csv.gz"))):
+        for f in sorted(glob.glob(str(sim.CACHE.parent / src / f"{pd.to_datetime(h, unit='ms'):%Y%m%d_%H}_*.csv.gz"))):
             x = pd.read_csv(io.StringIO(salvage(f)), names=["t", "coin", "k", "a", "b", "c", "d"], low_memory=False)
             d.append(x[(x.t >= T0) & (x.t <= T0 + 61 * MIN)])
     return pd.concat(d).sort_values("t", kind="stable") if d else None
@@ -77,6 +77,8 @@ if __name__ == "__main__":
     f = HERE / "orders.csv.gz"; O = pd.read_csv(f) if f.exists() else pd.DataFrame({"hour": []}); had = set(O.hour); now = int(pd.Timestamp.now("UTC").timestamp() * 1000); S = sorted({x.name[:11] for x in (sim.CACHE.parent / "stream").glob("*.csv.gz")}); new = []
     for h in S:
         T0 = int(pd.Timestamp(h[:8] + " " + h[9:11] + ":00").timestamp() * 1000)
-        if T0 not in had and T0 + 61.5 * MIN < now: X = read(T0); r = hour(T0, X); new += r; print(h, "orders", len(r), "with a hole", sum(q["hole"] for q in r))
+        if T0 in had or T0 + 61.5 * MIN > now: continue
+        r = pd.DataFrame([q for src in ("stream", "stream2") if (X := read(T0, src)) is not None for q in hour(T0, X)])
+        if len(r): r = r.sort_values("hole", kind="stable").drop_duplicates(["coin", "side"]); new += r.to_dict("records"); print(h, "orders", len(r), "with a hole in both recorders", int(r.hole.sum()))
     if new: O = pd.concat([O, pd.DataFrame(new)]) if len(O) else pd.DataFrame(new); O.to_csv(f, index=False, float_format="%.8g")
     if len(O): t = table(O.reset_index(drop=True)); (HERE / "table.json").write_text(json.dumps(t, indent=1) + "\n"); print(json.dumps({k: v for k, v in t.items() if k != "by coin, both sides"}, indent=1)); print(pd.DataFrame(t["by coin, both sides"]).T.to_string())
