@@ -12,7 +12,7 @@
 | 11 | finding 42, each coin's and year's own cost | HOLDS (+47.3 %); at the mark as well +43.4 %; from 2025 +13.0 %, not told apart from zero | `cost_mark.py`, `spread_check.py` |
 | 12 | facts A21, F1, A12, B11 of the register | F1 and B11 HOLD; A21 and A12 hold more weakly | `fact_hot.py`, `fact_hot_kraken.py`, `fact_middle.py`, `fact_days.py`, `facts_fetch.py` |
 | 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py`, `falls_moments.py`, `falls_costs.py` |
-| 14 | facts B19, B26 of the register | B19 HOLDS, on the coins of the time too; B26 is not broken on its moments, but new moments do not show it | `fall_hour.py`, `fall_shaken.py`, `falls_more_fetch.py` |
+| 14 | facts B19, B26 of the register | B19 HOLDS, on the coins of the time too; B26 is not broken on its moments, but new moments do not show it | `fall_hour.py`, `fall_shaken.py`, `fall_shaken_when.py`, `falls_more_fetch.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -405,3 +405,15 @@ Net at the mark, our coins: **0.84 % (0.47) a fall, 0.053 % a day** of an accoun
 | Kraken 2016 to 2017, its own middle | 4.12, 8 | 7.02, 8 | -2.90 (-0.8) |
 
 **To say beside it:** since 2022 the shaken falls gain and the others do not, whatever the coins; but the size was found on these very moments, with the one measure that shows it best, and on some 90 new ones (13, 64 and 16; the first two may share some) the gap is not told from 0.
+
+**B26, when must the market be shaken?** (`fall_shaken_when.py`; the cut each time at the middle one of all earlier moments; gap more less less, %, errors)
+| State read | Today's 24: 2018-21; since 2022 | Coins of the time: 2018-21; since 2022 |
+|---|---|---|
+| **At the sign, over the 24 h of the fall** | 0.66 (0.4); **3.55 (3.8)** | **3.08 (1.7); 3.24 (3.2)** |
+| 24 h earlier | 1.69 (1.1); 1.12 (1.2) | 0.29 (0.2); 1.84 (1.9) |
+| 3 days earlier | -1.57 (-0.9); 2.44 (2.6) | -0.65 (-0.3); 2.14 (2.3) |
+| 7 days earlier | -1.87 (-1.0); 1.36 (1.4) | 0.36 (0.2); 1.32 (1.4) |
+
+Only the reading at the sign goes the same way in both periods, on both sets of coins; its link is 0.28 in all four. Coins of the time, quiet 3 days before but shaken at the sign: 3.55 (17 moments) and 2.60 (11); shaken before but no longer at the sign: -0.85 and 0.81.
+Coins of the time by year, the gap: 2019 **-1.70**, 2020 5.01, 2021 4.53, 2022 3.36, 2023 2.91, 2024 4.30, 2025 3.22, 2026 1.37: 7 years of 8.
+**So "already shaken" is the wrong word:** what counts is how violent the 24 hours of the fall are beside the month, hour by hour, not that the market was shaken before.
