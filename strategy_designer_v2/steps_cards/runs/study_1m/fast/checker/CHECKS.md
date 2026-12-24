@@ -17,6 +17,7 @@
 | 16 | fact A38, the rise that holds falls behind in the hard years | HOLDS MORE WEAKLY: the split is there on its definition, its hard side rests on 2026 | `fact_high.py`, `fact_high2.py` |
 | 17 | fact C16, the exchange's value to the bot | HOLDS: +0.0144 % a day at Hyperliquid's price, +0.0074 at Deribit's | `fact_venues.py` |
 | 18 | facts C15 and C16 (table 1), what cost kills | C15 HOLDS; C16 HOLDS for the lines rebuilt, its two lines on the 106 effects NOT CHECKED; "empty" is shown for falls of 2 hours only | `fact_cost.py`, `minute_fetch.py` |
+| 19 | fact F16, our coins against coins that looked the same at the time | HOLDS on its definition (25 euros, 12); but a match on a longer past brings it to 14 to 18, not told from 0: "up to 21 of 36" is the top of the range | `fact_choice.py`, `fact_choice2.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
