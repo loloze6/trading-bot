@@ -33,7 +33,7 @@ Saving against the market at once, bps, by the queue; at market at once costs 10
 Why: a post-only order would have met our price on 1,056 of 1,896 orders before a fill or the hour's end. The exchange refuses such an order; it is no fill. So its live figure "4.6 by touch, 7.4 by trades" should be read near 7.4.
 
 ## The crash hour (2025-10-10, 22:00 UTC): one case, not a measure
-At market at once: about 2,400 bps on ALGO, 3,700 on LDO, 1,800 on ONDO: the books were nearly empty, and the exchange refused some orders because the market was post-only at times. A market order of the bot in such an hour could lose a fifth to a third of what it trades. **Worth a look apart: does the bot check the distance between buyers and sellers before it sends?** I have not checked.
+At market at once: about 2,400 bps on ALGO, 3,700 on LDO, 1,800 on ONDO: the books were nearly empty, and the exchange refused some orders because the market was post-only at times. If the bot sent a market order in such an hour and it were filled at those prices, it would lose about a fifth to a third of what it trades. **Read in the code of this branch: `trading-bot/live/kraken.py`, `send_market_order`, sends with no price limit, and no live file looks at the distance between buyers and sellers.** Not known: whether Kraken itself limits how far a market order may go (it may), and whether the host runs this same code. To be checked apart; nothing changed here.
 Also there: 2,762 "trades" in the public history have no order behind them (LDO: 105 in one millisecond, 41 % from the price). Probably positions given over by the exchange. Whoever reads lows and highs of trades on that day should leave them out.
 
 ## Limits
