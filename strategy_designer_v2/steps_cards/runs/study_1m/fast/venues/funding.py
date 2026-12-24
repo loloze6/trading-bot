@@ -38,7 +38,7 @@ def rates(p, n):
     if p == "dYdX":
         import datetime as d; z = Z
         while True:
-            x = tries(f"https://indexer.dydx.trade/v4/historicalFunding/{n}?limit=1000&effectiveBeforeOrAt={d.datetime.utcfromtimestamp(z / 1000).isoformat()}.000Z")["historicalFunding"]; t = [int(d.datetime.fromisoformat(r["effectiveAt"].replace("Z", "+00:00")).timestamp() * 1000) for r in x]; out += [(a, float(r["rate"])) for a, r in zip(t, x)]; time.sleep(.3)
+            x = tries(f"https://indexer.dydx.trade/v4/historicalFunding/{n}?limit=1000&effectiveBeforeOrAt={time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(z // 1000))}")["historicalFunding"]; t = [int(d.datetime.fromisoformat(r["effectiveAt"].replace("Z", "+00:00")).timestamp() * 1000) for r in x]; out += [(a, float(r["rate"])) for a, r in zip(t, x)]; time.sleep(.3)
             if len(x) < 2 or t[-1] < A or t[-1] >= z: return out      # the last: a page that does not go back is the end
             z = t[-1] - 1000
     if p == "Deribit":
