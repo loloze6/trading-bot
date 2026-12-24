@@ -14,6 +14,7 @@
 | 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py`, `falls_moments.py`, `falls_costs.py` |
 | 14 | facts B19, B26 of the register | B19 HOLDS, on the coins of the time too; B26 is not broken on its moments, but new moments do not show it | `fall_hour.py`, `fall_shaken.py`, `fall_shaken_when.py`, `falls_more_fetch.py` |
 | 15 | fact B29, against or with the last day on shaken days | HOLDS MORE WEAKLY: made again on the market's day, gap between the sides not told from 0 | `fact_sides.py`, `fact_sides2.py` |
+| 16 | fact A38, the rise that holds falls behind in the hard years | HOLDS MORE WEAKLY: the split is there on its definition, its hard side rests on 2026 | `fact_high.py`, `fact_high2.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -456,3 +457,30 @@ From 2025 the bets against on shaken days are the whole of the bot's gain, on 7 
 
 **To say beside it:** 10 days of 337 make two thirds of it, and beside each coin's own day the order turns round (50 against 65 by money).
 Rule for the trades: one that opens is charged to the bet after it, one that closes to the bet before, half each between two. The first day of each 4-month window has no line, as everywhere in the replay. 2018-21 not rebuilt.
+
+## 16. A38, the rise that holds falls behind in the hard years
+**HOLDS MORE WEAKLY.** On its exact definition the split by kind of year is there; the hard side rests on 2026, a stricter "new high" loses it, and places 51 to 100 show the opposite.
+Two counts. `fact_high.py`, before reading `failed_rise/`: a high is new when none came in the 20 days before. `fact_high2.py`, after: none in the 3 days before, as there; stocks, funds and metals out (my first lists of 2026 held some: my fault, put right in both lines below).
+**When the 5 days begin:** at the close of the third day after the high, when the holding is known. Same in its author's code: no look ahead.
+| Own part over 5 days, bps (error) | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Hard three | Six others |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Claimed (920 days) | 233 | 179 | 179 | 75 | -85 | -24 | 68 | -67 | -294 | -150 (68) | 97 (37) |
+| **Mine, its definition (927 days)** | 233 | 183 | 159 | 69 | **-16** | -17 | 70 | -90 | -282 | **-128 (62)** | **93 (40)** |
+| Mine, none in 20 days (472) | 217 | 64 | -30 | -151 | 65 | 78 | -8 | 38 | -238 | -57 (101) | -5 (54) |
+
+No hard year alone passes 2 errors (0.2, 0.9, 1.9).
+| What moves it | Hard three | Six others |
+|---|---|---|
+| Without the 10 best and the 10 worst days | -128 (42) | 65 (35) |
+| Without its 10 worst; without their 10 best | 3 (50) | 28 (38) |
+| Hard years without 2026 | -51 (59) | |
+| One day later | -87 (78) | 50 (41) |
+| **Places 51 to 100** (from 2020) | **189 (131)** | -21 (55) |
+| Places 1 to 25; 26 to 50 | -111 (65); -118 (84) | 192 (45); -51 (66) |
+| A high of 10 days; of 40 days | -43 (51); -121 (67) | 51 (35); 138 (50) |
+| None in 5, 10 days before; every high | -113 (73), -84 (86); -188 (82) | 116 (46), 86 (51); 81 (48) |
+| 75 neighbours, middle (2 errors in 11; in 27 of 100) | -74 | 80 |
+
+**Against the same day's coin with the nearest 20-day gain and no new high:** the high less the like: hard -45 (92), others 119 (54). Many highs have no close like (middle gap 4.9 points); with the 937 cases of 2,227 within 5 points: hard -137 (100), others 142 (73). So the good years' half is the high and not strength; the hard years' half is not told from strength.
+**Could the split by year be luck?** Blocks of 14 days dealt among the years 10,000 times: a gap as large as 227 bps for SOME three years of nine, named afterwards: **4.5 of 100**; for these three named beforehand 0.1. The years differ more than by luck (3.2 of 100). It was also one of 180 cells looked at.
+**To say beside it:** the solid half is the other one: in good years the 25 largest coins' new highs go on (+192, 4.3 errors). In the hard years, take 2026 out and nothing is told from 0.
