@@ -1,6 +1,7 @@
-"""Raw prices for the checks of the facts register (A21, F1, A12): Binance's public archive, no key.   CACHE=DIR VENV_PYTHON facts_fetch.py hourly|daily
+"""Raw prices for the checks of the facts register (A21, F1, A12): Binance's public archive, no key.   CACHE=DIR VENV_PYTHON facts_fetch.py hourly|daily|every
 hourly: 1h closes of the perpetuals of our 25 coins (2020-10 to 2026-08) and of the 40 most traded spot pairs of December 2021 that are not ours (2021-11 to 2026-08), to their last traded hour -> CACHE/fh/COIN.pkl
 daily: 1d closes and dollars of the perpetuals, 2025-01 to 2026-08: 2025-10 to 12 of every pair (the list of 2026-01), then every month of the coins of the lists of 2025-01 and 2026-01 -> CACHE/fd/PAIR.pkl
+every: 1d of EVERY perpetual, 2025-01 to 2026-08, dead ones in (the lists of each month) -> CACHE/fd/PAIR_2025-01.pkl
 Why this can't leak: finished candles; nothing after 2026-08 is asked for; the 4 final coins are left out."""
 import json, os, re, sys; from concurrent.futures import ThreadPoolExecutor; from pathlib import Path
 import pandas as pd, fetch_all_15m as A
@@ -28,6 +29,9 @@ if __name__ == "__main__":
     if sys.argv[1] == "hourly":
         o = others(); print(o, flush=True); (C / "others40.json").write_text(json.dumps(o))
         with ThreadPoolExecutor(12) as ex: list(ex.map(hour, [(c, "2020-10") for c in OURS] + [(c, "2021-11") for c in o]))
+    elif sys.argv[1] == "every":
+        P = [k.split("/")[-2] for k in A.ls("data/futures/um/monthly/klines/", "Prefix")]; P = [p for p in P if re.fullmatch(r"[A-Z0-9]+USDT", p) and base(p) not in FINAL | NOT]
+        with ThreadPoolExecutor(32) as ex: list(ex.map(day, [(p, "2025-01") for p in P]))
     else:
         P = [k.split("/")[-2] for k in A.ls("data/futures/um/monthly/klines/", "Prefix")]; P = [p for p in P if re.fullmatch(r"[A-Z0-9]+USDT", p) and base(p) not in FINAL | NOT]
         with ThreadPoolExecutor(16) as ex: list(ex.map(day, [(p, "2025-10") for p in P]))

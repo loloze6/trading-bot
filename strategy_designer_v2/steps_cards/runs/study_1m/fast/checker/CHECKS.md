@@ -11,6 +11,7 @@
 | 10 | direction 21, the moving list | the partial and the full table HOLD, the settled coins too; the gap sits in coins just arrived on the list or low on it, below | `moving_lists.py`, `moving_dead.py`, `moving_young.py`, `moving_positions.py`, `moving_book.py`, `moving_hourly.py`, `moving_settled.py` |
 | 11 | finding 42, each coin's and year's own cost | HOLDS (+47.3 %); at the mark as well +43.4 %; from 2025 +13.0 %, not told apart from zero | `cost_mark.py`, `spread_check.py` |
 | 12 | facts A21, F1, A12, B11 of the register | F1 and B11 HOLD; A21 and A12 hold more weakly | `fact_hot.py`, `fact_hot_kraken.py`, `fact_middle.py`, `fact_days.py`, `facts_fetch.py` |
+| 13 | facts F4, F6, A23, C12 of the register | F4 HOLDS; F6 HOLDS but is the same thing twice; A23 holds on its definition, more weakly around it; C12 holds more weakly | `fact_season.py`, `fact_shared.py`, `fact_learn.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -283,3 +284,51 @@ Others, agitated, by year: -23, 97, 129, -50, -18.
 
 2025-26: slid in time, 0.9 of 100 do as well; without its 10 best days 0.24, without its 10 best and 10 worst 0.70.
 **To say beside it:** taken whole, these strategies' choice of days did fall (1.35 to 0.65, 1.6 errors from zero): "as before" is true only of the part left once a trend that turned bad is removed, and the strategies were chosen on all these years.
+
+## 13. Three more facts of the register (own code, raw prices; conditions written before each result)
+**F4, coins soar only in months when bitcoin rises over 5 %: HOLDS** (`fact_season.py`). The same 11 months, 11 of 11.
+| | Seasons | Of them bitcoin over 5 % | Bot's gain in them, of 100 |
+|---|---|---|---|
+| Calendar months | 11 of 56 | 11 | 70 |
+| 30 other ways to cut the days in 30s: least, middle, most | 7, 10, 12 | 77, 96, 100 of 100 | 56, 78, 85 |
+| Every start day | 300 of 1,675 | 282 (94 of 100) | 77 |
+| Seasons named only by coins that are not ours | 10 | 10 | 70 |
+
+The bar moved (24 ways): from 6 of 100 coins gaining 40 % up, at most one season falls outside bitcoin's rises; lower bars let 2 to 9 out. The exceptions on other days: December 2023, April 2024, late November 2024: bitcoin had just risen, the others followed.
+**To say beside it:** it goes one way only: 45 of 100 such rises of bitcoin are a season.
+
+**F6, the bot earns 70 % of its money in those months: HOLDS, and it IS the same thing twice** (same file)
+- The average coin's month, its rises and falls apart, explains all of the bot's extra there (1.27 % a month seen, 1.38 explained, -0.11 left, 0.8 errors) and 74 of 100 of the swing of its months.
+- The 11 best months of our average coin hold 76 % of its gain, the 11 best of bitcoin 69 %, its own 11 best 86 %; 11 months at random 19 % (95th of 100: 41).
+- Three months had as large a rise of our coins without a season: the bot made 1.12 % in them, against 1.42.
+
+**To say beside it:** "the bot lives on large rises of its coins"; the word season adds nothing. What is its own: in the 45 other months our coins lost 7.8 % a month on average and it did not lose (+0.14).
+
+**A23, a fall comes back when nearly all coins fall together: HOLDS on its own definition, MORE WEAKLY on its neighbours** (`fact_shared.py`; perpetuals from 2022, from one hour later, each fall counted once)
+| Next 24 h of the average coin, bps | Falls | Mean (error) | Up |
+|---|---|---|---|
+| Claimed: every hour in it (63 blocks of 3 days; the "7" of the register is 2026 alone) | - | 236 (68) | - |
+| Its definition: every hour (70 blocks) | - | 276 (64) | - |
+| **Its definition, each fall once** | 41 | **242 (73)** | 31 |
+| By year 2022, 23, 24, 25, 26 | 4, 0, 15, 18, 4 | 594, -, 340, 122, 56 | 4, -, 13, 12, 2 |
+| Without its 3 best falls | 38 | 152 (57) | 28 |
+| The same without the condition on cost | 68 | 77 (59) | 45 |
+| Mine: agitated and falling, 2 coins in 3 | 87 | 93 (52) | 57 |
+| Mine, at Kraken's mark: at once; 1 h; 4 h late | 84 | 65 (48); 94 (53); 59 (46) | 54; 55; 49 |
+| **Mine, 2018-21** | 59 | **226 (69)** | 40 |
+
+540 neighbours, over any hour's gain: above 0 in 84 of 100 in 2022-26 (2 errors in 19), 91 of 100 in 2018-21 (38). The more coins, the more it comes back, in both periods: 6, 12, 45, 95 bps by share in 2022-26; 27, 19, 85, 204 in 2018-21.
+**To say beside it:** its size since 2022 comes from the condition "moves 13 times its cost", a line drawn on 2022-26 itself, which leaves 2023 empty; without it, about a third of the size. Its list of 41 is in `fact_shared.json`.
+
+**C12, learning only in that state: HOLDS MORE WEAKLY** (`fact_learn.py`; Binance's perpetuals, study: spot)
+| | Net bps a dollar | Accounts a day | % a day (error) |
+|---|---|---|---|
+| Everything (claimed -4.3, 6.3, -0.27) | -4.7 | 6.3 | -0.30 (0.09) |
+| **In the state (claimed +5.7, 2.6, +0.15)** | **+4.1** | 2.6 | **+0.11 (0.07)** |
+| Purchases in the state (claimed +8.9, 1.4, +0.13) | +7.7 | 1.4 | +0.11 (0.05) |
+| In the state at Kraken's mark; one hour late | +4.5; +1.3 | 2.6 | +0.12 (0.07); +0.03 (0.07) |
+| The line of 13 known beforehand (365 days before) | +3.9 | 2.7 | +0.11 (0.07) |
+| Not in the state | -6.5 | 4.6 | -0.30 (0.07) |
+
+By year: -0.14, 0.11, **0.41**, 0.11, 0.02 % a day. Its best month (March 2024) is 51 of its 183 points; without it 0.08, without the 3 best 0.03, without the 10 best days 0.00. 26 months of 56 up; worst fall 54 %. The state slid in time does as well 0.8 times in 100.
+**To say beside it:** 2024 alone is 151 of the 183 points; without that year 0.02 % a day.
