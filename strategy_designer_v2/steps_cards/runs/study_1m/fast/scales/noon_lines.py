@@ -14,7 +14,7 @@ os.environ.setdefault("STUDY_CACHE", os.path.expanduser("~/study_cache")); from 
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; ST = HERE.parents[1]; sys.path.insert(0, str(ST)); import traded as T, joined_replay as jo
 jr, STEPS = T.jr, T.STEPS; END = pd.Timestamp("2026-08-31"); wk = lambda s: s.resample("7D", origin="2022-01-01").sum(); sh = lambda y: y.mean(0) / y.std(0) * (365 / 7) ** .5
-def read(d, k): x = pd.read_csv(ST / d / f"{jo.name(k)}.csv.gz", parse_dates=["day"]).set_index(["day", "coin"])[["ret", "prev_pos", "turn"]].fillna(0); assert x.index.get_level_values(0).max() <= END; return x.set_axis(["r", "p", "t"], axis=1)
+def read(d, k): x = pd.read_csv(ST / d / f"{jo.name(k)}.csv.gz", parse_dates=["day"]).set_index(["day", "coin"])[["ret", "prev_pos", "turn"]].fillna(0).sort_index(); assert x.index.get_level_values(0).max() <= END; return x.set_axis(["r", "p", "t"], axis=1)
 def pair(m, n):
     """two daily series -> Sharpes, difference, its 5 to 95 of 100"""
     A = pd.concat([m, n], axis=1).dropna(); w = A.groupby((A.index - pd.Timestamp("2022-01-01")).days // 7).sum(); Y = w.to_numpy(); g = (w.index // 4).to_numpy(); B = [np.flatnonzero(g == u) for u in np.unique(g)]; rng = np.random.default_rng(0); s = sh(Y); D = []
