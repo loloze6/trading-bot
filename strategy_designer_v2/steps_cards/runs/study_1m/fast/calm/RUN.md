@@ -299,6 +299,19 @@ Two or three usual days down: about the same (61 and 92 an hour after), and wors
 
 **Withdrawn:** the two "entry" lines of `tables/bounce_falls.csv` (145 and 67 bps inside the fall). They shared a day's vote among the coins of the whole day, which is not known when buying. Point 3 counts it again without that.
 
+## Could the bot hold the vote? (ninth part; `hold_vote.py`; the frozen file is untouched)
+Yes. Orders netted by coin, true costs, funding, from 01:00 to 01:00 UTC; the book sized to a swing of 20 % a year on the days before 2022:
+| 2022 to 2026-08 | Net Sharpe (t) | 2022, 23, 24, 25, 26 | Net bps a dollar x traded a day | Gain a day, bps of the account | Held |
+|---|---|---|---|---|---|
+| **The frozen vote**, one position in the average coin | 1.16 (2.6) | 0.88, 1.66, 2.38, -0.17, 1.00 | 50 x 10 % | 5.1 | 18 % |
+| The same voices heard coin by coin | 1.30 (3.3) | 1.33, 1.06, 2.14, 0.53, 1.62 | 47 x 12 % | 5.9 | 32 % |
+
+- Coin by coin is above 0 in all five years; the difference between the two is not tested. **The judge stays the frozen one:** this table came after.
+- In dollars, 2024-25: an account of 538 USD trades 65 USD a day in 24 orders, the middle one 2 USD; 10,000 USD trades 1,211 a day, middle order 38. Kraken's smallest order in value is 0.01 USD, so 2 USD passes; but a coin's smallest STEP (0.0001 BTC is several dollars) is larger than some of these orders: not simulated.
+- Against the compass: 5 bps a day is 0.05 % a day, a fortieth of the 2 % asked.
+- It needs 573 ideas to be computed each night, on every coin of each: not built, not asked.
+- The version with the trend out has its constants saved: `tables/frozen_vote_trend_out.csv` (each idea's coefficients) and `frozen_vote_plain_things.csv.gz` (the values the ranks are read against).
+
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
 - The first form of the months table counted missing coins as days without a large move (2018-21 showed 8 to 11 % of large days; it is 19 to 25). Rerun.
