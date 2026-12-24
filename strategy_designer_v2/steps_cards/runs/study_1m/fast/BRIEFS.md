@@ -258,6 +258,13 @@ Question: **is there more money waiting to buy than to sell, near and far from t
 - Then at most 12 variants, written before with their reason; coins against coins included (no bet on the market). At 9.5 bps a side, and 15.
 - When is a row known? Count it one minute after its stamp; say so in a "why this can't leak" note; holes counted.
 
+## Direction 30: `crash`, what the worst hours would really have cost the bot
+Question: **in the most violent hours since 2022, what would the bot's own orders have been filled at on Kraken Futures, and how much of the account is that?** The operator must decide on a check before sending an order (finding 50): this says what it is worth.
+- Hours, fixed before looking: the 12 hours since 2022-03 with the largest fall of the average coin and the 6 with the largest rise (2025-26 included: a cost and a safety, no strategy is chosen). For each, the bot's orders of that hour and of the next (the strategies' bar-by-bar records, as in `spread/`), at the size of a 20 % worst fall.
+- From Kraken's past order events, at +20 s: what is filled under the order type's real limits (1 % from the best price, the second barrier at 20 % from the mark), at what distance from the mark, what is left unfilled and what it costs an hour later. In % of the account, hour by hour, against what the replay charged.
+- Then the same with a check, three plain versions written before: no order when the best price is over 1, 2 or 5 % from the mark, tried again each minute for the hour. Entries and exits apart: an exit not made is a risk kept.
+- End for the operator: is it worth building, for an account of 540, 10,000, 100,000 USD? Nothing built, no order.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
