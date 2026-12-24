@@ -141,7 +141,7 @@ More less less by year from 2019: +1.5, +4.4, +4.5, +6.2, +1.4, +7.1, +4.1, -1.0
 | **The shaken market holds on the coins of the time, dead ones in**: +3.65 % (4.8) against -0.28; link +0.32 (4.3) over all years | 2022-26, 109 moments; 2018-21 +3.31 and -0.65, 75 | measured: it is swing, with dollars traded (3.5 errors), not the straightness of the fall (0.00 to -0.13) | 159 of 184 moments are the same days as design's; 2026 the other way (4 moments) | the split does not come from choosing today's coins | `fight.csv`, `fight_inside.csv` |
 | **A fall that goes lower after the buy is not a loser**: lower after 4 h, then +1.89 (3.3); higher, +0.27 | 2022-26; no difference to 2021 | - | the worst still lose 14 to 18 % | no stop in the first hours | `why_early.csv` |
 | **Taking the bot's own fall bets soon after the shared fall does not pass**: Sharpe 1.76 to 1.89 since 2022 (+0.13, error 0.07), 2.95 to 2.43 before (-0.52, error 0.45) | 2022-26, 98 falls; 2018-21, 61 | measured: 12 March 2020 alone costs 282 bps, the 60 others gain 82; since 2022 the gain sits in the first hour (+3.8 bps a fall, 2.3 errors; later +0.5) | 1.6 % of the account more a fall: 0.09 bps a day | leave the fall bets at midnight | `early_3h.csv`, `early_late_3h.csv` |
-| **B19 as its own bet of fixed size gains but does not improve the bot**: +0.66 bps a day since 2022 (2.2 errors), Sharpe 1.75 to 1.79 (+0.04, error 0.26); 2.94 to 2.90 before; worst fall 214 to 447 bps and 185 to 623 | 2022-26, 105 falls; 2018-21, 64; days already read | measured: one fall moves the account 48 bps, a day of the bot 14; the hour is right (random hours -0.54) | one size, 10.58 % of the account; 80 new falls for even odds of 2 errors, 3.8 years | not worth writing down at this size; 60 of 100 dollars are new to the bot | `own_bet.csv`, `own_bet_split.csv` |
+| **B19 as its own bet of fixed size adds a little to the bot at its live size**: +0.66 bps a day on 8.0 since 2022 (2.2 errors), Sharpe 1.75 to 1.82 (+0.07, error 0.06), worst fall 13.4 to 14.4 %; before 2.94 to 3.05 (+0.12, error 0.12), 11.6 to 15.9 % | 2022-26, 105 falls; 2018-21, 64; days already read; second reading, the unit corrected after the first | measured: the hour is right (random hours as good 0.5 times in 100); 63 of 100 dollars double what the bot holds, 18 are new | one size, 10.58 % of the account; 80 new falls for even odds of 2 errors, 3.8 years; nothing gained at an equal worst fall | no rule to write down; more of the bot's own bet at a better hour | `own_bet_live.csv`, `own_bet_x20.csv`; first unit `own_bet.csv` |
 
 ## The next questions
 1. Freeze two rules side by side, every moment and the more agitated ones, cut as here, for a paper watch? 8 moments a year: about how long until told from 0 must be said first. 2. Is a shaken market the same thing as "a second leg": how many days since the shaking began? 3. Does agitation tell the other scales `cells` reads?
@@ -192,7 +192,39 @@ Other years, exits unchanged: 2018 2.84 > 2.84, 2019 2.68 > 2.74, 2021 3.04 > 3.
 **Read again how:** the mark was judged once, on way A with every fall in. Seen besides: way B, 4 lateness lines a period, the 4-clock grid (2.95 > 2.75 and 1.76 > 1.88, same answer). Files: `early.py`, `early_read.py`, `proof.py`; `tables/early*_3h.csv`, `early*_6h.csv`.
 **Next question:** the bet at the hour is largest when the fall is deepest (9.4 % on 12 March 2020). Is a bet of the same size at every fall, bought within the hour, worth its worst day? A new rule, seen after the fact: to be written and judged on days not yet read.
 
-## B19 as its own small bet of fixed size beside the bot: not worth writing down at this size
+## B19 as its own small bet of fixed size beside the bot: small and real beside the bot at its live size, too slow to prove
+### Second reading: the bot at the size it is held (the one to use)
+**In short: Sharpe 1.75 > 1.82 since 2022 (+0.07, error 0.06) and 2.94 > 3.05 before (+0.12, error 0.12); +0.66 bps a day on 8.0. The mark is still missed, and 3.8 years of new falls are needed: no rule to write down.**
+Second reading of the same days, made AFTER the first result because its unit was wrong: a bet in % of the account was laid beside the bot at its natural size (14 bps a usual day), at which nobody holds it. Same bet, only the bot is multiplied: x 6.25 brings its days to the live bot's swing (0.88 % a day, `outlook/RUN.md`; it is v28's replay, the live bot is v8), x 9.47 to a 20 % worst fall (`two_factors.json`).
+
+| | 2018-21, live size | at the 20 % worst fall | 2022-26, live size | at the 20 % worst fall |
+|---|---|---|---|---|
+| Bot, then bet, bps a day | 16.2; +1.51 | 24.6; +1.51 | 8.03; +0.66 | 12.18; +0.66 |
+| **Sharpe** | **2.94 > 3.05** | 2.94 > 3.02 | **1.75 > 1.82** | 1.75 > 1.80 |
+| Its change: error, 5 to 95 of 100 | +0.12: 0.12, -0.07 to +0.31 | +0.09: 0.08, -0.04 to +0.21 | +0.07: 0.06, -0.02 to +0.17 | +0.05: 0.04, -0.01 to +0.12 |
+| Worst fall, % of the account | 11.6 > 15.9 | 17.5 > 21.9 | 13.4 > 14.4 | 20.2 > 20.9 |
+| Gain a day at the bot's worst fall, bps | 16.2 > 12.9 | 24.6 > 20.9 | 8.03 > 8.05 | 12.18 > 12.47 |
+| Same bet at random hours: middle, 95th; as good, of 100 | -0.05, +0.06; 0 | -0.03, +0.05; 0 | -0.06, +0.02; 0.5 | -0.04, +0.02; 0.5 |
+| 10 Oct 2025 bought 13 % dearer | | | 1.80 | 1.79 |
+| **Of 100 dollars: double a long, cancel a short, new** | 51, 9, 40 | 54, 10, 35 | **63, 19, 18** | 66, 21, 13 |
+
+| Year | Sharpe, live size | Worst fall, % | Sharpe, 20 % size | Worst fall, % |
+|---|---|---|---|---|
+| 2019 | 2.67 > 2.75 | 9.2 > 8.6 | 2.67 > 2.73 | 13.9 > 13.3 |
+| 2020 | 3.34 > 3.23 | 11.6 > 15.9 | 3.34 > 3.28 | 17.5 > 21.9 |
+| 2021 | 3.03 > 3.62 | 10.5 > 7.0 | 3.03 > 3.45 | 16.0 > 12.4 |
+| 2022 | 1.57 > 1.71 | 13.4 > 14.0 | 1.57 > 1.67 | 20.2 > 20.9 |
+| 2023 | 2.61 > 2.71 | 11.4 > 12.5 | 2.61 > 2.68 | 17.2 > 18.3 |
+| 2024 | 3.01 > 2.92 | 11.9 > 14.4 | 3.01 > 2.96 | 18.0 > 20.6 |
+| 2025 | 0.99 > 1.16 | 7.9 > 8.8 | 0.99 > 1.10 | 12.0 > 12.9 |
+| 2026 | -0.05 > -0.03 | 9.1 > 8.8 | -0.05 > -0.04 | 13.8 > 13.4 |
+
+- **The first reading's "60 of 100 dollars are new" was wrong by the same unit:** at its live size the bot already holds most of these coins: 18 new. The bet is mostly more of what the bot has, at a better hour.
+- The gain a fall, the two factors, the split by the fall family and the number of new falls do not depend on the bot's size: tables below.
+- **Mark at the live size:** +0.1 of Sharpe in both periods: NO (+0.12 and +0.07); not less in more than one year of each: yes (2020, 2024); 63 new falls or fewer: NO (80).
+- 12 March 2020 still takes the worst fall from 11.6 to 15.9 %: at an equal worst fall the bet loses before 2022 and gives nothing since.
+
+### First reading, kept as it was: the bot at its natural size (wrong unit for the Sharpe, the worst fall and the new money)
 **In short: the bet gains (+0.66 bps of the account a day since 2022, half of what the bot makes), but it doubles the worst fall and leaves the Sharpe where it was: 1.75 > 1.79 since 2022, 2.94 > 2.90 before.** All these days had been read: it could not be a pass. Terms, size and mark written and pushed before the result (`own_bet.py`): the average coin bought one hour after the fall, kept 24 h, 10.58 % of the account each time (2 % of the account at -18.9 %), Kraken's mark (94 coins of 100 since 2022), costs x 1.07. One correction made before any result: the first day of each window is missing in the bot's record (23 days), counted 0.
 
 | | 2018-21 | 2022-26 |
