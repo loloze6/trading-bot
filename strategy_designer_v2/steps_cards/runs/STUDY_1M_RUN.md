@@ -264,12 +264,20 @@ Between them the links are 0.4 at most (8 with 5; 5 with 7); 2 and 9 hardly touc
 
 **Money is the limit, not risk.** Limits keeps 67 % of the account ready and uses 0.4 % on average. Sharing the room with the bot instead (the orders get what its positions leave free): 0.165 % a day against the bot's 0.144, Sharpe 3.09 against 2.97, orders cut on 8 days of 100. That is SHOWN beside the final run and decides nothing: if it is wanted, it is a new rule with its own test. The best mix is 12 % of the way to 2 % a day at half gains, 15 % with learning at 9.5 bps, 22 % at whole gains.
 
+**The two readings of 2022-01 to 2026-08 (each made once, conditions written before)**
+| Candidate | To 2021 | From 2022 | Verdict |
+|---|---|---|---|
+| Waiting orders (5) | Sharpe 2.28 on the strict fill | -0.24 on Binance, -0.82 on Kraken's mark | **fails**, 4 conditions of 6 not met |
+| Learning (2) | 3.03 on Kraken, 3.82 on Binance | **1.13 on Kraken's mark (t 2.4), 1.16 on Binance; one hour late 0.47 and 0.36** | **passes, weakly**; checker B's recount under way |
+
+Learning, plainly: 2022 -0.24, 2023 2.29, 2024 3.48, 2025 0.37, 2026 -0.61 (mark); from 2025 0.12. At 12 bps a side 0.69, at 15 0.16, at 20 -0.73. At Kraken's first trade after the signal 0.46. Without its 20 best days of 1,624: -0.09. Worst fall 42 % at full size; alone 0.049 % a day at a 20 % fall, 2.5 % of the way to 2 %. Link with the bot 0.32 (0.14 to 2021). **Not worth money today: the real cost of the first minute on Kraken must be known, then days nobody has read.**
+
 **The distance to 2 % a day** (the operator's compass; compounded gain a day, sizes chosen knowing these days: flattering). Only what survives the checker enters.
 | | At a 20 % worst fall | Share of 2 % | At the size that grows most (its worst fall) |
 |---|---|---|---|
 | Today's bot, 2022 to 2026-08 | +0.12 % | 6 % | +0.44 % (89 %) |
 | Today's bot, from 2025 | +0.04 % | 2 % | +0.06 % (50 %) |
-| Survivors of their reading of 2022 on | none yet (waiting orders: failed; learning: under way) | | |
+| 2. learning alone, 2022-03 to 2026-08 (passed weakly) | +0.05 % | 2.5 % | +0.18 % (87 %) |
 
 Crossings of the directions, written before being measured: `study_1m/fast/CROSSINGS.md`.
 
