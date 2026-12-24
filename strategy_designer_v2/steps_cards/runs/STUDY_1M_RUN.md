@@ -344,7 +344,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 57. **Bot and learning together, even with trades at 5 bps: not kept** (`fast/price/mixed.py`, rule of `size/mix.py`, filled a minute late): +0.12 of Sharpe at 5 bps, +0.02 at 6.5, -0.29 at Kraken's cost; +0.2 asked. Finding 55's learning figures are at the price of the signal; a minute late they are smaller.
 
-58. **In the hard years a coin's new high no longer holds its promise; a failed rise says nothing; the bot's shorts are not its weak side** (`fast/failed_rise/RUN.md`, facts A37, A38, B33; observation, 28 cells of 180 beyond 2 errors).
+58. **In good years the new highs of large coins go on; in the hard years they stop doing so, and whether they turn against is only a hint (checker); a failed rise says nothing; the bot's shorts are not its weak side** (`fast/failed_rise/RUN.md`, facts A37, A38, B33; observation, 28 cells of 180 beyond 2 errors).
 
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
