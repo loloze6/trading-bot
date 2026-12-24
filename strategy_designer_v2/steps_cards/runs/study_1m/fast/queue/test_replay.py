@@ -26,3 +26,4 @@ def test_ioc_left_over():
 def test_sale_is_the_mirror():
     assert go(X([ev(30, "OrderPlaced", "a2", -1, "Post", 101., 1.)], [(61, 101., 1., -1, "a2", "x")]), s=-1, P=101.)[:2] == (61, "b"); assert go(X([], [(70, 101.5, 1., -1, "z", "x")]), s=-1, P=101.)[:2] == (70, "a")
 def test_later_events_change_nothing_before(): x = X([], [(70, 98.5, 1., 1, "z", "x")]); y = X([ev(80, "OrderPlaced", "l", -1, "Limit", 90., 1.)], [(70, 98.5, 1., 1, "z", "x")]); assert go(x) == go(y)
+def test_a_trade_without_an_order_is_left_out(): x = X([], [(70, 60., 1., 1, "nobody", "x"), (71, 99., 1., 1, "b1", "x")]); assert R.market(x) == 1 and [t[4] for t in x["trades"]] == ["b1"]

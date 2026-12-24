@@ -79,6 +79,9 @@ def book(X):
             top = (best[1], sum(S[1][best[1]].values()), best[-1], sum(S[-1][best[-1]].values()))
             if top != last: rows.append((t, *top)); last = top
     return np.array(rows, float), ghosts
+def market(X):
+    """Keeps the trades whose resting order is in the history of orders; the others (found before any cost: 105 in one millisecond of 2025-10-10, 41 % away from the price, no order on either side: positions given over by the exchange) are no market trade. -> how many were left out"""
+    known = {r[3] for r in X["orders"]}; n = len(X["trades"]); X["trades"] = [t for t in X["trades"] if t[4] in known]; return n - len(X["trades"])
 def arrivals(X):
     """Everything that can fill a resting order, in time: (time, kind, side of the resting order it meets, price, uid). kind: 0 a trade; 1 a Limit of the other side, or an IoC left with an unfilled part; 2 a post-only of the other side; 3 an order of our side coming to a price (it stands behind those already there)."""
     A = [(t, 0, s, p, u) for t, p, q, s, u, _ in X["trades"]]; done = {}
@@ -113,7 +116,7 @@ def fill(A, at, T, s, P, end):
 def one(f):
     """-> orders of a coin-hour, proof of the rebuild"""
     import patient
-    X = pickle.load(gzip.open(f)); j = X["job"]; h = int(pd.Timestamp(j["hour"]).timestamp() * 1000); B, ghosts = book(X); bt = B[:, 0]; pr = {"hour": j["hour"], "coin": j["coin"], "day": j["day"], "events": len(X["orders"]), "trades": len(X["trades"]), "ghosts": ghosts}; good = n = 0
+    X = pickle.load(gzip.open(f)); off = market(X); j = X["job"]; h = int(pd.Timestamp(j["hour"]).timestamp() * 1000); B, ghosts = book(X); bt = B[:, 0]; pr = {"hour": j["hour"], "coin": j["coin"], "day": j["day"], "events": len(X["orders"]), "trades": len(X["trades"]), "ghosts": ghosts, "not of the market": off}; good = n = 0
     for t, p, q, s, *_ in X["trades"]:
         i = np.searchsorted(bt, t) - 1      # the book just before that millisecond
         if t >= h and i >= 0: n += 1; v = B[i, 1] if s > 0 else B[i, 3]; good += s * (v - p) >= -1e-9 * p and (abs(v - p) <= 1e-9 * p or any(t2 == t and s2 == s and abs(p2 - v) <= 1e-9 * v for t2, p2, _, s2, *_ in X["trades"]))      # at the best price, or beyond it in a sweep that began there
@@ -152,7 +155,7 @@ def costs():
     F = sorted(D.glob("*.pkl.gz"))
     with Pool(4) as p: G = p.map(one, F, chunksize=2)
     V = pd.DataFrame([g[1] for g in G]); V["ok"] = (V["at the best price"] >= .95 * V["trades checked"]) & (V.ghosts <= .01 * 92); O = pd.concat([g[0] for g, k in zip(G, V.ok) if k and len(g[0])], ignore_index=True)
-    proof = {"coin-hours": len(V), "thrown away": int((~V.ok).sum()), "trades checked": int(V["trades checked"].sum()), "at the best price, of 100": round(100 * float(V["at the best price"].sum() / V["trades checked"].sum()), 1), "ghosts": int(V.ghosts.sum()), "events, millions": round(V.events.sum() / 1e6, 1)}; print(proof, flush=True); V.to_csv(HERE / "proof.csv", index=False)
+    proof = {"coin-hours": len(V), "thrown away": int((~V.ok).sum()), "trades checked": int(V["trades checked"].sum()), "at the best price, of 100": round(100 * float(V["at the best price"].sum() / V["trades checked"].sum()), 1), "ghosts": int(V.ghosts.sum()), "trades with no order behind them, left out": int(V["not of the market"].sum()), "events, millions": round(V.events.sum() / 1e6, 1)}; print(proof, flush=True); V.to_csv(HERE / "proof.csv", index=False)
     m = O["hour move"]; Y = O.hour.str[:4]; S = {"all": O, "calm days": O[O.day == "calm"], "agitated days": O[O.day == "agitated"], "with the last hour": O[m > 0], "against the last hour": O[m < 0], **{y: O[Y == y] for y in ("2024", "2025", "2026")}}; T = {"proof": proof} | {k: lines(q) for k, q in S.items()}
     a = T["all"]["queue 15"]; T["MAIN"] = {"saving": a["saving"], "error": a["error"], "answer": "under 1 bp: closed, nothing is recorded" if a["saving"] < 1 else "1 bp or more, told from chance" if a["saving"] >= 2 * a["error"] else "1 bp or more, NOT told from chance"}; T["fills by rule (stay, 60 minutes)"] = O.why.replace("", "not filled").value_counts().to_dict(); T["orders whose price a post-only order would have met, refused"] = int((O.refused > 0).sum())
     T["by coin"] = {c: {"orders": len(q), "at once": round(float(5 + q.half.mean()), 1), **{f"{l} 15": round(float(cost(q, l, 15)[1].mean()), 1) for l in ("queue", "touch", "traded")}, "filled 15": round(100 * float(cost(q, "queue", 15)[0].mean()))} for c, q in O.groupby("coin")}
