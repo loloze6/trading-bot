@@ -28,3 +28,15 @@ If one fails: said, and only what survives a shift of 1 second either way is wri
 ## What an error of 1 second does, reasoned before
 - Kraken's clock really LATE (its true times are earlier): what we call "1 second after" is sooner than that; the price shown is staler than the one to be had: the gain is too kind by up to a whole move, 5 to 50 bps. This is the dangerous side.
 - Kraken's clock really EARLY: the lag looks shorter than it is; the gain is too harsh.
+
+## What the test says (2026-12-24, 22:15 Paris; `clocks.md`)
+| | BTC | ETH | GRT | CRV |
+|---|---|---|---|---|
+| random windows that count | 33 | 36 | 34 | 32 |
+| Kraken behind Binance, middle | 0.1 s | 0.1 s | 0.1 s | 0.1 s |
+| smallest, largest | 0.0, 0.2 | 0.0, 0.1 | -0.6, 0.6 | -0.1, 0.2 |
+| 2024, 2025, 2026 | 0.1, 0.1, 0.1 | 0.1, 0.0, 0.1 | 0.1, 0.1, 0.1 | 0.1, 0.0, 0.1 |
+
+**All marks pass: trusted to a second, and on this evidence to about a tenth or two.** Third clock, middle day: Kraken behind Bitfinex 0.0 s, Bitfinex behind Binance 0.1 s. It is weak alone: 13 BTC and 9 ETH pairs of windows with Bitfinex do not count (too few trades), and 7 of 26 on BTC fall outside 0 to 1 s.
+What stays unproven: a constant error common to every day. It would have to be small: 0.1 s is already about the time a signal needs between the two cities, if Binance is in Tokyo. The three readings (as stamped, 1 s earlier, 1 s later) are kept.
+Changed while running: one division by zero (a window with no likeness at all); no rule touched.
