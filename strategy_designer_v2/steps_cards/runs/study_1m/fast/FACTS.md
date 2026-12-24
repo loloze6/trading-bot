@@ -146,6 +146,7 @@ What was SEEN, and why, whether or not a rule paid. One line a fact. bps = hundr
 | D8 | One sign in five years of five is no proof when hundreds of cells are looked at; the old years are a cheap second test | "coins turn back the index's night": -0.11 to -0.15 in 2022-26, -0.02 in 2018-21 | `outside/` |
 | D9 | A day's or an hour's vote may be divided only by what is known at that hour | the same count gave 145 and 67 bps, true ones 90 and less | `calm/` |
 | D10 | How long new days need to judge a rule | a Sharpe of 1: 6.2 years; 1.15: 4.7; 2: 1.5 years; a rule of 4 cases a year: about 2041 | `calm/frozen_vote.md`, `learning/PAPER_TEST.md` |
+| D11 | A signal read in one exchange's order book is that exchange's only: Kraken's book does not follow Binance's | link -0.02 (-0.17 to 0.13), 117 moments of 2023-24, 2,691 books | `depth/` |
 
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12 (`checker/CHECKS.md` parts 12, 13), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
