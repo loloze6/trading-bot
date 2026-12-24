@@ -27,3 +27,8 @@ Question: **do the bot's daily strategies, unchanged, earn on gold, oil, gas, st
 
 Why this can't leak: strategies and weights were chosen on coins; a bar holds that day's prices only; the scale of variant 2 uses the days before; nothing after 2024-12-31 is fetched.
 **On the record:** a first test request to Yahoo (2026-12-24, before these rules) printed the header of its answer, with the gold fund's price of today and its range over the last year. No result and no choice uses it. The fetch reads the header no more.
+
+## Prices checked, and one rule added, before any figure (2026-12-24, 07:15 Paris)
+- 26 funds of 26 fetched, no day missing against SPY's calendar.
+- **False prices on days without a trade:** copper CPER shows 13.05 on 2014-12-04, volume 0, between days near 19.5 (-33 %, then +50 %), and again on 2015-02-02. General rule, every market: **a day with no volume has no price of its own; the last close is kept**, as for a missing day.
+- Other moves of over 6 % half undone the next day (21 cases) fall in real shocks (autumn 2008, 2011-08, 2015-08, 2020-03, gas 2018-11) or thin days of SOYB, CPER, DBB; left as they are.
