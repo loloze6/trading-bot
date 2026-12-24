@@ -202,4 +202,4 @@ Before costs, years to 2021. After 9 bps a side two passed to 2021 (trend 0.52, 
 
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12, B19, B26, B29, A38 (withdrawn), C15, C16, F16, F17 (`checker/CHECKS.md` parts 12 to 20), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
-**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); dig 13's last coins (LDO, INJ, ATOM).
+**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); patient orders on BTC, ETH, XRP only, one last reading in the night (limits session); dig 13's last coins (LDO, INJ, ATOM); whether families of strategies have a memory (dig 15); what the learning model reads that lasts (dig 16).

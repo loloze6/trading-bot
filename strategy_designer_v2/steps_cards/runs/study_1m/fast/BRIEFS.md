@@ -350,6 +350,22 @@ All that was tried asks where the price will go; it is either rare or dies of co
 - **Kraken's limits, from its public pages:** messages a second, minimum order, minimum time, conditions of a maker programme: could such quoting be done at all from an ordinary account, and from how far away (the host's distance in milliseconds, from public knowledge)?
 - **Expected (the design session, before):** 13 eaten by the 10 bps of fees on large coins, something left on small ones in agitated minutes; 14 positive before the queue, small in dollars. The owner writes its own beside it. Say which happened.
 
+### Dig 15: `families`, does a FAMILY of strategies have a memory, when one strategy has none? (from the design session, 24 December 22:35)
+Known: one strategy's past says nothing of its next (-0.21, B12); yet since 2025 the families that buy falls and the week-end ones kept their gain while the trend part and the hourly ones lost it (B11, B12). The portfolio's rules see strategies one by one. Owner: `calm`'s session. Folder `fast/families/`.
+- **Families written before looking, from what each strategy's RULE says**, not its name nor its result: follows a move, buys a fall, sells a rise, weekday, hourly, other. The judge is the 573 daily ideas ever tried (B13), not the held ones alone; the hourly ones beside, as far as they exist.
+- **Observation:** gain a year by family, 2018 to 2026, costs in, one hour late as in B13; the link of a family's last 6, 12 and 24 months with its next 12, one vote a family-year, its error (few votes: families move together; say how many are truly separate).
+- **The answer to 2024 alone comes first:** the families were noticed on 2025-26, said beside every figure with those years in.
+- What each answer means: a link above 0 = weights by family can use it; none = the split of 2025-26 is luck or a change nobody could see, and equal weights stay.
+- **Only if the link to 2024 passes 2 errors:** ONE variant, frozen, weights each year from the past only, against today's rules, 2018-26, better in both periods. It would be a question for step 10's rules, never a portfolio made by hand.
+- Danger: ideas were WRITTEN and confirmed knowing 2018-25 (B13): a family that did well may have received more ideas later. Count ideas by date of writing if the files say it.
+
+### Dig 16: `lasting`, what does the learning model read that is still there minutes later? (same source)
+G8: the first minute takes 2.7 of 15.7 bps. The model was taught from the signal's own price, so it learns first what vanishes. Owner: `learning`'s session. Folder `fast/learning/lasting/`.
+- Same model, same 40 signals, same way of teaching, no setting changed. Only the TARGET: from the price 5 minutes after the signal, over the next 4, 12 and 24 hours. **3 variants, counted.**
+- Is what is left larger, does it turn less money over, which signals carry it (shares, by year)?
+- Judged filled 5 minutes late, each coin's own cost, by year 2022 to 2026; two factors; beside the bot by `size/mix.py`. **Mark, before: +0.2 of Sharpe beside the bot, and 2025-26 above 0.** Also on the coins of the time, dead ones in.
+- To 2021 first, as the model was: a variant that does not pass there is not read later. **The years from 2022 have been read with this model already** (once at its final reading, then by state and cost): these three are not blind, say it beside each figure; a pass would be a candidate for days to come only.
+
 ## The checker
 A session that produced none of the results. For each result that passes its bar, and any large number, it tries to break it: something known too early; a price or a fill that could not be had; coins or dates chosen after the fact; one coin, one month or a few days carrying it all; variants not counted; costs missing. It rebuilds the result from raw prices with its own code, without `fast.py`. Its answer: HOLDS or BROKEN, why, with the numbers of both.
 It also checks rule 11: neighbouring settings, double cost, one bar late.
