@@ -79,7 +79,7 @@ Yes in direction, and it says more, for a reason: list (a) there still held 125 
 **Against what I expected.** Right: about 25 left in 2022-24, told from 0; 2025-26 not told from 0. Not expected: 2024 alone makes most of it, and nothing is left without ZEC since 2025.
 
 # Complete (18:15 Paris): the coins by rule of 2022-24 are in
-**Of the gap between ours and a coin taken by rule, length of history and money traded explain nothing told from 0: 0 euros of 20 net in 2022-24 (error 5), 0 of 9 in 2025-26 (6).** 56 strategies, none failed; 16 of 1,140 coin-quarters by rule left out by the engine (too young), their money idle.
+**Of the gap between ours and a coin taken by rule, length of history and money traded explain nothing told from 0: 0 euros of 20 net in 2022-24 (error 5), 0 of 9 in 2025-26 (6).** 56 strategies, none failed; 16 of 792 coin-quarters by rule, 2022 to 2026, left out by the engine (too young), their money idle.
 
 | 1,000 euros on one coin for a year, net, one cost scale | Ours | By rule | GAP | of it visible | of it LEFT | of it unmatched |
 |---|---|---|---|---|---|---|
