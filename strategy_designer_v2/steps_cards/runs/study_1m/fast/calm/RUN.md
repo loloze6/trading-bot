@@ -245,6 +245,22 @@ By the mark written before (chosen on the past, or all, t of 2): **it exists wit
 - **Few days:** the best 5 % of days make more than all of it (122 to 171 %).
 - The families are read from the ideas' names, by words I chose: rough.
 
+## The bitcoin rule, frozen, and what it would take to judge it (seventh part; `frozen_bitcoin_leads.md`, `frozen_bitcoin.py`)
+The rule was committed before any figure with its cut at 0. Its record on days already seen, net of true costs and funding, one unit in the average coin for 5 days:
+| Net bps in 5 days (errors), up | Bitcoin leads | The others lead |
+|---|---|---|
+| **The rule, 2022 to 2026-08** | **474 (3.3), 15 of 18** | -184 (-1.3), 7 of 23 |
+| The rule, 2018-21 | 64 (0.3), 12 of 22 | 269 (1.6), 17 of 30 |
+| Companion: days NOT hot, 2022 to 2026-08 | 1 (0.0), 95 of 186 | -75 (-1.1), 60 of 137 |
+| Companion, 2018-21 | 123 (1.3), 66 of 113 | 45 (0.4), 65 of 124 |
+
+- **It is about agitation:** without the hot state bitcoin's lead gives nothing (1 bps).
+- By year with bitcoin leading: 383, 567, 212, 581, 678 (2, 5, 5, 2, 4 stretches).
+- **New days cannot judge it in useful time.** A stretch swings by 611 bps and there are 3.9 a year with bitcoin leading. To tell 200 bps from 0: **58 stretches, about 2041.** To tell the size seen (474), which is flattered: 11, about April 2029. The four months since September hold one or two.
+- (2018-21 has 52 stretches here and 46 in the table before: that one dropped the days on which its swing could not be computed.)
+
+**Does "the rest" hold more when bitcoin leads? No.** Yearly gain over swing, all daily ideas, 2022-26: 2.01 on days when bitcoin leads, 3.13 when the others do (difference -1.3 errors); the bot's own daily strategies 1.60 and 2.97 (-1.6). In 2018-21 the other way (0.9 and 2.8 errors). No sign that holds. They are two different things: what the rest earns does not need bitcoin's lead.
+
 ## Corrected on the way
 - The brief ties calm to flat markets and calls it the bot's real enemy. Calm does pay nothing, but it holds 15 % of the money and costs almost nothing, and flat months are something else.
 - The first form of the months table counted missing coins as days without a large move (2018-21 showed 8 to 11 % of large days; it is 19 to 25). Rerun.
