@@ -390,6 +390,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 77. **A standard pull towards the average of its kind would have refused no strategy** (dig 18, `fast/pull/RUN.md`; one variant, no race: the two portfolios are the same at 24 dates of 24). Hourly ideas are bad on average (yearly Sharpe -0.6, 104 ideas) but so unlike one another that the formula believes a good record. **The reason, read:** Sharpe before being picked, announced by the pull, and over the next 4 months: daily 1.13 / 0.90 / 0.65 (0.19), hourly 1.05 / 0.91 / 0.34 (0.26): hourly ones did worse once picked by 0.32, 1.3 error, not shown; the pull announces the same for both, so it foresees nothing.
 
+**On the record (25 December, 08:57):** while comparing with committed records, the events session's search was too wide and printed 4 window results of the four final coins (strategies 092-01 4h and 026-04 1h, windows w16 and w18, 2021). Used for nothing; the search was narrowed. Committed files, no price read.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
