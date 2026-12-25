@@ -1,7 +1,7 @@
 """F16 settled? Ours less alike with the money traded over 12 (24) months close too (later/choice/LONG.md).
   CACHE=DIR LONG=DIR_of_later_choice_tables VENV_PYTHON -W ignore fact_choice3.py    -> fact_choice3.json
 Theirs: the engine's coin-days, summed over the daily strategies (all_coins_quarters.csv.gz, and all_coins_long_quarters.csv.gz if there), taken as given. Mine: the match, the line, the error (coins and quarters redrawn together, 2,000 times).
-ROWS FIRST: of the nearest coins, how many have a row. A nearest coin without a row is dropped from its group and counted ("complete groups" = only groups whose nearest all have one).
+ROWS FIRST: of the nearest coins, how many have a row. Once the long file is there, a coin the engine left out as too young counts as 0, as theirs (3 of them). A nearest coin without a row is dropped from its group and counted ("complete groups" = only groups whose nearest all have one).
 Written before the line: HOLDS if on the full rows my 2022-24 net is within half an error of 17 and under 2 errors, and 24 months lies under 12 months. If rows are missing: said as "not settled by me", with the range the missing coins leave open.
 Why this can't leak: the match reads the days before each quarter; finished days to 2026-08-31."""
 import json, os; from pathlib import Path
@@ -9,7 +9,7 @@ import numpy as np, pandas as pd
 import fact_choice as F
 X = Path(os.environ["LONG"]); K = [pd.read_csv(X / "all_coins_quarters.csv.gz")]; f = X / "all_coins_long_quarters.csv.gz"
 if f.exists(): K.append(pd.read_csv(f))
-K = pd.concat(K).drop_duplicates(["q", "coin"]); K = K[K.state == "run"] if "state" in K else K; Nt, Gr = [K.pivot(index="q", columns="coin", values=k) for k in ("net", "gross")]; DQ = K.groupby("q").days_of_quarter.max(); T = {q: t.set_index("coin") for q, t in F.table().groupby("q")}; V = F.raw()[1]; g = np.random.default_rng(3); L = json.loads((X / "match_long.json").read_text()); L["first"] = json.loads((X / "match.json").read_text())["match"]
+K = pd.concat(K[::-1]).drop_duplicates(["q", "coin"]); ZERO = K.state != "run"; K = K if f.exists() else K[~ZERO]; K.loc[K.state != "run", ["net", "gross"]] = 0.; Nt, Gr = [K.pivot(index="q", columns="coin", values=k) for k in ("net", "gross")]; DQ = K.groupby("q").days_of_quarter.max(); T = {q: t.set_index("coin") for q, t in F.table().groupby("q")}; V = F.raw()[1]; g = np.random.default_rng(3); L = json.loads((X / "match_long.json").read_text()); L["first"] = json.loads((X / "match.json").read_text())["match"]
 def mine(m):
     R = {}
     for q, t in T.items():
