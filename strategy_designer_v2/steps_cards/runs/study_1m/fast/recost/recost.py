@@ -91,4 +91,13 @@ def read():
         if x["bar"] != "1d" and not x["file"].is_dir(): d = load(x, .5); o["pays with PEPE halved"] = " ".join(str(not judge(d, w, x["trades"])[1]) for w in "12"); o["PEPE matters"] = o["pays with PEPE halved"] != f"{o['pays 1']} {o['pays 2']}"
         L.append(o)
     T = pd.DataFrame(L); T.round(4).to_csv(H / "recost.csv", index=False); print(len(T), "records read")
-if __name__ == "__main__": {"prove": prove, "engine": engine, "read": read}[sys.argv[1]]()
+def stress():
+    """after the answers (added 2026-12-25): the records that turn, at 1.0 to 1.5 times our cost (way 1): where do they fall back? Not a second reading: nothing is counted from it"""
+    T = pd.read_csv(H / "recost.csv"); K = set(T.key[~T["pays E"] & (T["pays 1"] | T["pays 2"])]); L = []
+    for x in records():
+        if x["key"] not in K: continue
+        d = load(x); o = {"record": x["key"].split("__")[1]}
+        for m in (1, 1.05, 1.1, 1.15, 1.2, 1.3, 1.5): d["x"] = d["0"] - m * (d["0"] - d["1"]); o[f"x {m}"] = ", ".join(NAME[b] for b in judge(d, "x", x["trades"])[1]) or "pays"
+        L.append(o)
+    print(pd.DataFrame(L).to_string()); (H / "stress.json").write_text(json.dumps(L, indent=1) + "\n")
+if __name__ == "__main__": {"prove": prove, "engine": engine, "read": read, "stress": stress}[sys.argv[1]]()
