@@ -23,7 +23,7 @@ def main():
     for i in sorted(set(g.id) | set(g.parent)):
         if i in M and (M[i][0] / f"{M[i][1]}.after.csv.gz").exists(): m, n = M[i]; out[i] = {"to": rd(m / f"{n}.bets.csv.gz"), "after": rd(m / f"{n}.after.csv.gz")}; where[i] = m.name
         elif F[i]:
-            f = sorted(F[i], key=lambda f: ("/common/" not in f, "replay_" in f, f))[0]; pl = S / "03_test_plan" / f.split("/")[1] / "plans" / f"{i}.md"; J.append((i, str((S / f).parent), str(pl))); where[i] = "common" if "/common/" in f else "own"
+            f = sorted(F[i], key=lambda f: ("/common/" not in f, "replay_" in f, f))[0]; pl = S / "03_test_plan" / f.split("/")[1] / "plans" / f"{i}.md"; pl = pl if pl.exists() else sorted(S.glob(f"03_test_plan/*/plans/{i}.md"), key=lambda q: "replay_" in str(q))[0]; J.append((i, str((S / f).parent), str(pl))); where[i] = "common" if "/common/" in f else "own"
         else: where[i] = "missing"
     with ProcessPoolExecutor(4) as ex:
         for i, n, o in ex.map(job, J): out[i] = o; where[i] += f" {n} coins" if where[i] == "own" else ""
