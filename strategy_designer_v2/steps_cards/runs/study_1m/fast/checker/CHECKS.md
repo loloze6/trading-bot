@@ -32,6 +32,7 @@
 | 31 | finding 82: on whole records today's rules do not choose v28 | HOLDS, the same 33 found from other machines' records; but v28 less 3 strategies is a largest set too: the 8 other changes are the tie-break's | `choice_again.py`, `choice_again2.py` |
 | 32 | finding 83, v28 against v8 on "whole" records (test 3) | the figures come back, but its day files are not December's prices: on the bot's prices December's own +9.5 (3.2) comes back; it had no hole. Since 2023 still nothing: +2.0 (5.4) | `test3_again.py` |
 | 33 | finding 84 (3), gains in falls to 2021 and since | HOLDS as measured (0.78 and 0.01); "nothing else" is too strong: what a strategy pays in costs persists too; nothing to choose on | `fall_again.py`, `fall_again2.py` |
+| 34 | finding 82, the walk: today's rules again at 24 dates | HOLDS: 43.7 % a year, Sharpe 1.956, for 43.6 and 1.957; between tied choices 36.5 to 51.0 % and 1.88 to 2.09 | `walk_again.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -903,3 +904,30 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 - **It is worth nothing as a choice.** The fifth of the strategies best on it to 2021 loses in the falls since: -3.0 points a stretch (1.1), 2 above 0 of 14; all of them -4.0 (1.0).
 
 **To say beside it:** "a past gain in falls tells how long a strategy is, what it pays in costs, and little more; none of it protects." Their limit stands: these records were kept knowing all the years.
+
+## 34. Finding 82, second part: the walk through 24 dates
+**HOLDS.** (`walk_again.py`, conditions committed before any figure, ee652f4ba69.) My own code from step 6 on the research records cut at each date to the weights; whole records of the other machines; every program solved to a gap of 0.
+
+| At a 20 % worst fall | % a year | Sharpe | 2018-21 | 2022-24 | 2025-26 |
+|---|---|---|---|---|---|
+| Committed records, mine | 67.6 | 2.119 | 2.879 | 1.894 | 0.514 |
+| Whole, claimed | 43.6 | 1.957 | 2.85 | 1.71 | -0.02 |
+| **Whole, mine** | **43.7** | **1.956** | **2.848** | **1.712** | **-0.021** |
+| Same strategies kept, whole (part 29) | 36.5 | 1.939 | 2.839 | 1.763 | -0.094 |
+
+- On the committed records v28's replay comes back at 24 dates of 24, twins as one, and its daily series to 0.000000002.
+- On the whole ones, admitted 132.8 and held 29.2 on average, and the number held is theirs at every date. Their names by date are not in git: not compared.
+
+**How far do the figures move between tied choices?** 20 walks each, whole records:
+
+| | Names other than the rule's, a date, of 29 | % a year: lowest, middle, highest | Sharpe | 2025-26 |
+|---|---|---|---|---|
+| Any largest set, the tie-break drawn | 9 | 36.5, 41.0, 51.0 | 1.88, 1.97, 2.09 | -0.07 to +0.28 |
+| Same number and a score within 2 % | 4 | 40.2, 45.4, 48.7 | 1.92, 2.02, 2.10 | -0.12 to +0.18 |
+
+- **The yearly figure is good to about 7 points either way, Sharpe to about 0.1,** from the tie-break alone, before any luck of the market. Say "about 45 % a year, Sharpe about 2", not 43.6.
+- **"Choosing again gives back 7 points":** the spread among equal choices (14 points; 8 among near ties) is wider than those 7, so the SIZE of the gain is not told from the luck of the tie-break. The direction is: 39 walks of 40 do better than the strategies kept. But it is one worst fall in place of another: in all 40 the deepest is 2023's, with the strategies kept it is 2025-26's. In Sharpe there is nothing: 1.94 kept, and 6 walks of 40 at or under it.
+- The tie-break earns nothing that shows: the rule's own walk is 16th of 21 against any largest set, 5th of 21 against near ties, counted from the lowest.
+- 2025-26 stays about 0 whatever is drawn. The days of the drawn walks go with the rule's at 0.98 to 0.99.
+
+**Limits.** In 77 of the 480 near-tie draws the solver found no set in 30 seconds and the rule's own was kept: the second line is a little too narrow. Step 5's answers are the committed ones. Everything was chosen knowing these years.
