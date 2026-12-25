@@ -1,5 +1,6 @@
 """v8 and v28 on the bot's own 24 coins: what they would have made at each coin's and year's own cost, the opposite trades of a portfolio netted, Kraken's funding, each coin at ITS size (portfolio.json) or at one size for all.
-  CACHE=DIR TWO=DIR_of_later_two VENV_PYTHON -W ignore two_live.py [own]    -> two_live.json, two_live_own.json     (own: my own engine run on the joined prices the bot decides on, two_engine.py; else the author's coin-days, on Binance's perpetual prices. two_costs.py first; two_engine.py: hours of the 4h and 1h strategies, used when there)
+  CACHE=DIR TWO=DIR_of_later_two VENV_PYTHON -W ignore two_live.py [own|mix]    -> two_live.json, two_live_own.json, two_live_mix.json     (own: my own engine run on the joined prices the bot decides on, two_engine.py; else the author's coin-days, on Binance's perpetual prices. two_costs.py first; two_engine.py: hours of the 4h and 1h strategies, used when there)
+mix: from 2025 my own run; before, the author's coin-days, and my own run (CACHE/two_early) for the strategies the author's files lack; hour-by-hour netting from 2025 only: before it "true" is the MOST trading.
 THE LIVE SIZE (trading-bot/live/portfolio.py on the bot's branch): size x the coin's scalar x the correlation factor x weight x account / 24. The author left the correlation factor out (1.563 for v8, 1.605 for v28): "each coin its size" has it, "one size" is as the author.
 MARK: the account is valued at Kraken's mark: each held day is moved by the mark's return less the return of the price used (from the coin's first Kraken Futures day; 4h and 1h strategies by the position they begin the day with, or bar by bar where the bars are there).
 UNIT: euros a year on 1,000 euros of account, each coin the same share of it (days without a record of a coin count 0).
@@ -10,17 +11,21 @@ import json, os; from pathlib import Path
 import numpy as np, pandas as pd
 import sys, hashlib
 import rebuild_traded as T; from cost_mark import B as BC, num; from my_judge import DATA; from mark_reprice import join_day, futures_rows
-OWN = "own" in sys.argv
+OWN = "own" in sys.argv; MIX = "mix" in sys.argv; CUT = pd.Timestamp("2025-01-01")
 W2 = Path(os.environ["TWO"]); C = T.CACHE; g = np.random.default_rng(0); PF = {v: json.loads((W2 / f"pf_{v}.json").read_text()) for v in ("v8", "v28")}; nm = lambda k: hashlib.md5(k.encode()).hexdigest()[:12]
-if OWN: D = pd.concat([pd.read_pickle(f).assign(strategy=f.name[:12]) for f in sorted((C / "two").glob("*.days.pkl"))]); D["coin"] = D.coin.str.removesuffix("USD"); D["day"] = pd.to_datetime(D.day); D = D.fillna({"ret": 0, "prev_pos": 0, "turn": 0})[["strategy", "day", "coin", "ret", "prev_pos", "turn"]]; D = D[D.day >= "2022-01-01"]; assert not D.duplicated(["strategy", "coin", "day"]).any()
-else: D = pd.read_csv(W2 / "tables/by_strategy_bot.csv.gz", parse_dates=["day"]); D["coin"] = D.coin.str.replace("1000", "")
+if OWN or MIX: D = pd.concat([pd.read_pickle(f).assign(strategy=f.name[:12]) for d in (("two", "two_early") if MIX else ("two",)) for f in sorted((C / d).glob("*.days.pkl"))]); D["coin"] = D.coin.str.removesuffix("USD"); D["day"] = pd.to_datetime(D.day); D = D.fillna({"ret": 0, "prev_pos": 0, "turn": 0})[["strategy", "day", "coin", "ret", "prev_pos", "turn"]]; D = D[D.day >= "2022-01-01"]; assert not D.duplicated(["strategy", "coin", "day"]).any()
+if not OWN: A = pd.read_csv(W2 / "tables/by_strategy_bot.csv.gz", parse_dates=["day"]); A["coin"] = A.coin.str.replace("1000", "")
+if MIX: E0 = D[D.day < CUT]; E0 = E0[~E0.strategy.isin(A.strategy)]; D = pd.concat([D[D.day >= CUT], E0, A[A.day < CUT][D.columns]]); assert not D.duplicated(["strategy", "coin", "day"]).any()
+elif not OWN: D = A
 assert D.day.max() <= pd.Timestamp("2026-08-31")
 EC = {k.replace("1000", ""): v for k, v in json.loads((W2 / "tables/engine_cost.json").read_text()).items() if k != "1000PEPE"}
-BAR = {nm(s["research"]["key"]): s["bar"] for p in PF.values() for s in p["strategies"]}; WT = {v: {nm(s["research"]["key"]): s["weight"] for s in p["strategies"]} for v, p in PF.items()}; O = {"weight there, of 100": {v: round(100 * sum(w for k, w in d.items() if k in set(D.strategy)) / sum(d.values()), 1) for v, d in WT.items()}}
+BAR = {nm(s["research"]["key"]): s["bar"] for p in PF.values() for s in p["strategies"]}; WT = {v: {nm(s["research"]["key"]): s["weight"] for s in p["strategies"]} for v, p in PF.items()}; O = {"weight there before 2025, of 100": {v: round(100 * sum(w for k, w in d.items() if k in set(D.strategy[D.day < CUT])) / sum(d.values()), 1) for v, d in WT.items()}, "weight there, of 100": {v: round(100 * sum(w for k, w in d.items() if k in set(D.strategy)) / sum(d.values()), 1) for v, d in WT.items()}}
 D = D.sort_values(["strategy", "coin", "day"]); G = D.groupby(["strategy", "coin"]); D["next"] = np.where(G.day.shift(-1) == D.day + pd.Timedelta("1D"), G.prev_pos.shift(-1), 0.); D["next"] = D.next.fillna(0); D["gross"] = D.ret + D.turn * D.coin.map(EC)
 jn = lambda c, b: pd.read_csv(DATA / f"kraken_{c}USD_{b}.csv", usecols=["timestamp", "close"]).pipe(lambda d: pd.Series(d.close.to_numpy(), pd.to_datetime(d.timestamp))).pipe(lambda x: x[~x.index.duplicated()][:"2026-08-31 23:59"])
-if OWN: R1 = pd.concat({c: jn(c, "1d").pct_change() for c in D.coin.unique()})
+J1 = pd.concat({c: jn(c, "1d").pct_change() for c in D.coin.unique()}) if OWN or MIX else None
+if OWN: R1 = J1
 else: import fact_choice as FC; R1 = FC.raw()[0].rename(columns=lambda c: c.replace("1000", "")).pct_change(fill_method=None); R1 = pd.concat({c: R1[c] for c in D.coin.unique()})
+if MIX: R1 = pd.concat([R1[R1.index.get_level_values(1) < CUT], J1[J1.index.get_level_values(1) >= CUT]]).sort_index()
 def mark_ret(c, b):
     j0 = pd.Timestamp(join_day(futures_rows(f"{c}USD", T.ROOT / "trading-bot/local_data")[0])); m = pd.read_pickle(C / "mark" / f"{c}.pkl").close; L = jn(c, b)[j0:]; k = {"1h": 0, "4h": 3, "1d": 23}[b]; M = m.reindex(L.index + pd.Timedelta(hours=k)); M.index = L.index; return M.pct_change(fill_method=None), L.pct_change()
 MK = {c: mark_ret(c, "1d") for c in D.coin.unique()}; FX = pd.concat({c: (m - R1[c].reindex(m.index)).fillna(0) for c, (m, _) in MK.items()}); O["mark less price used, all coins: days that have it, middle size bps"] = [int((FX != 0).sum()), round(1e4 * float(FX[FX != 0].abs().median()), 1)]
@@ -42,7 +47,7 @@ def coin_days(v, own, only=None):
     x = pd.DataFrame({"day": z.day, "coin": z.coin, "gross": z.gross * w, "held": z.prev_pos * w, "alone": z.turn * w, "daily": z.signed * w * one, "slow": z.signed * w * ~one, "mark": z.prev_pos * FX.reindex(pd.MultiIndex.from_arrays([z.coin, z.day])).fillna(0).to_numpy() * w, "rest": (z.turn - z.signed.abs()).clip(lower=0) * w * ~one, "intra": z.turn * w * ~one}).groupby(["day", "coin"]).sum(); x["most"] = x.daily.abs() + x.intra; x["least"] = (x.daily + x.slow).abs() + x.rest
     i = [k for k in z.strategy.unique() if BAR[k] != "1d"]
     if i and all(k in Hr for k in i):
-        q = pd.concat([hours(k) * WT[v][k] for k in i]).reset_index(); q["x"] *= q.coin.map({c: S(c) for c in D.coin.unique()}); dy = x.daily.reset_index(); dy["t"] = dy.day + pd.Timedelta("1D"); a = pd.concat([q[["coin", "t", "x"]], dy.rename(columns={"daily": "x"})[["coin", "t", "x"]]]).groupby(["coin", "t"]).x.sum().abs().reset_index(); a["day"] = (a.t - pd.Timedelta("1s")).dt.normalize(); x["true"] = a.groupby(["day", "coin"]).x.sum().reindex(x.index).fillna(0)
+        q = pd.concat([hours(k) * WT[v][k] for k in i]).reset_index(); q["x"] *= q.coin.map({c: S(c) for c in D.coin.unique()}); dy = x.daily.reset_index(); dy["t"] = dy.day + pd.Timedelta("1D"); a = pd.concat([q[["coin", "t", "x"]], dy.rename(columns={"daily": "x"})[["coin", "t", "x"]]]).groupby(["coin", "t"]).x.sum().abs().reset_index(); a["day"] = (a.t - pd.Timedelta("1s")).dt.normalize(); x["true"] = a.groupby(["day", "coin"]).x.sum().reindex(x.index).fillna(0); x.loc[x.index.get_level_values(0) < CUT, "true"] = x.most if MIX else x["true"]
     ix = x.index; x["c"] = [K[c, d.year] * 1e-4 for d, c in ix]; x["f"] = FU.reindex(pd.MultiIndex.from_arrays([ix.get_level_values(1), ix.get_level_values(0)])).to_numpy(); x["base"] = x.gross - x.held * x.f; return x
 def mat(s): return s.unstack("coin").reindex(days).fillna(0)
 PER = {"2022-26": days.year > 0, "2022-24": days.year < 2025, "2025-26": days.year > 2024, "without 2022": days.year > 2022, **{str(y): days.year == y for y in Y}}
@@ -75,6 +80,6 @@ if __name__ == "__main__":
     for v in PF:
         y = pd.read_csv(W2 / f"tables/days_{v}.csv.gz", parse_dates=["day"]); y["coin"] = y.coin.str.replace("1000", ""); y = y[y.coin.isin(D.coin.unique())]; Th = mat(y.set_index(["day", "coin"]).net); x = XX[v]; m = PER["2025-26"]; q = days.to_period("Q").start_time.strftime("%Y-%m-%d"); has = pd.DataFrame({c: [bool(MT[a].get(b, [])) for a in q] for c in Th for b in ["1000SHIB" if c == "SHIB" else c]}, index=days); e = lambda M: round(365e3 * float(M[m].mean(axis=1).mean()), 1)
         yc = y.set_index(["day", "coin"]); th = (yc.gross - yc.net); fu = x.held * x.f; PA[v] = {"their net, only coin-quarters with an alike coin": round(365e3 * float(Th[m].where(has[m]).stack().mean()), 1), "their net, all 24 coins every day": e(Th), "Kraken's funding and own costs, not netted": e(mat(x.base - x.alone * x.c)), "daily trades netted": e(mat(x.base - x.most * x.c)), "netted by day": e(mat(x.base - x.least * x.c)), "for scale: paid in funding and costs, theirs; funding, costs, mine (most)": [e(mat(th)), e(mat(fu)), e(mat(x.most * x.c))]}; no = (~has)[m]; PA[v]["coin-days without an alike coin, of 100, and their level"] = [round(100 * float(no.to_numpy().mean())), round(365e3 * float(Th[m].where(no).stack().mean()), 1)]
-    O["from their level to mine, 2025-26"] = PA; O["LEVELS"] = AC; Path(__file__).with_name("two_live_own.json" if OWN else "two_live.json").write_text(json.dumps(O, indent=1) + "\n")
+    O["from their level to mine, 2025-26"] = PA; O["LEVELS"] = AC; Path(__file__).with_name("two_live_own.json" if OWN else "two_live_mix.json" if MIX else "two_live.json").write_text(json.dumps(O, indent=1) + "\n")
     f = lambda d: {k: (f(v) if isinstance(v, dict) and not all(isinstance(z, (int, float, list)) for z in v.values()) else json.dumps(v)) for k, v in d.items()}
     print(json.dumps(f(O), indent=1).replace("\\", ""))
