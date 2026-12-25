@@ -1074,3 +1074,17 @@ Clean = root born since 24 November, parent not confirmed. The replay alone: 1.5
 - Looked at after, information: the split by bar, the before-cost lines, the reconciling.
 
 **To say beside it:** "Held together, the ideas our loop grows are the bot again, less well." These are plans drawn at random, refused ones in, not the few the loop would keep; and with an error of 0.45 to 0.6 a small addition could not be seen. The ideas were written by readers of all years, so 2022 on is not unseen, which flatters them.
+
+# Part 40. Dig 21 `breadth`: what could make the count wrong, sent before the author counts (25 December, about 23:00 Paris)
+No figure of the author exists; I read no market data. `breadth_madeup.py`, `.json`: usual counts on made-up moves whose count is known (one market, 11 sectors; five draws each).
+
+| Made-up, 252 days | True: held all long; mixed long and short | Counted: long | mixed as it comes | mixed, half of days x other half | directions for 90 % |
+|---|---|---|---|---|---|
+| 24 coins, whole | 1.5; 2.2 | 1.5 | 2.3 | 2.3 | 14 |
+| 24 coins, average out | no meaning; 21.8 | 13,016 | 20.2 | 22.0 | 19 |
+| 500 stocks, whole | 3.8; 13.6 | 3.8 | 13.4 | 14.0 | 141 |
+| 500 stocks, average out | no meaning; 171 | 192,521 | **102** | **169** | 158 |
+
+- "How many equal unlinked bets swing as this list does" is lost once the average is out: the equal list no longer swings, the count goes to infinity. The mixed count, N^2 / sum of squared links, keeps a meaning.
+- Noise makes that one too LOW with many stocks and few days (102 for 171), not too high; the calmest mix is too high (1,484 for 3.8). Half of the days times the other half mends it.
+- Two days of crisis in 252, whole: 14.1 falls to 1.9 (stocks), 2.3 to 1.3 (coins). One split left in, in one stock of ten: 14.1 to 16.7.
