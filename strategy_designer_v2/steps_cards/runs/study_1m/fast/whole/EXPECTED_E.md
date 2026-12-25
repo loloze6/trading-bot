@@ -1,4 +1,4 @@
-# Work 19, part A, group 3: expected, before any of its new answers is opened (2026-12-25, morning)
+# Work 19, part E (group 3 of part A): expected, before any of its new answers is opened (2026-12-25, morning)
 18 records, each failed one step then: 1 on 4-hour bars (189 of 465 windows missing), 17 on daily bars (4 to 89 missing).
 
 | | Step 5 will turn | Step 6 will turn |
