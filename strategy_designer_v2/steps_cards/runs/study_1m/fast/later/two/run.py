@@ -1,4 +1,4 @@
-"""The missing coin-windows of v8's and v28's strategies.   STUDY_CACHE=/root/study_cache VENV_PYTHON -W ignore later/two/run.py prices | main | twelve   -> /root/two/days/<strategy>.<22|25>.<main|twelve>.csv.gz
+"""The missing coin-windows of v8's and v28's strategies.   STUDY_CACHE=/root/study_cache VENV_PYTHON -W ignore later/two/run.py prices | main | twelve | mend   -> /root/two/days/<strategy>.<22|25>.<main|twelve>.csv.gz
 later/choice/run.py's set-up (moving/bot_moving.py's own code). Order: weight for the time taken. Resumable; never two at once.
 Why this can't leak: finished plans, each coin alone; no price after 2024-12-31 (22) or 2026-08-31 (25), asserted there."""
 import json, shutil, subprocess, sys, time; from concurrent.futures import ThreadPoolExecutor; from pathlib import Path
@@ -17,10 +17,10 @@ def prices():
                 elif f.stat().st_size != t.stat().st_size: print("differs", s.parent.name, f.name)
         (d / "coverage.yaml").write_text(yaml.safe_dump({"files": cov})); print(per, len(list(d.glob("*_1h.csv"))), "coins")
 def run(kind):
-    todo = json.loads((O / "todo.json").read_text()); jobs = []; speed = {"1d": 70, "4h": 60, "1h": 25}; tot = {p: sum(s["weight"].get(p, 0) for s in todo) for p in ("v8", "v28")}
+    todo = json.loads((O / ("mend.json" if kind == "mend" else "todo.json")).read_text()); jobs = []; speed = {"1d": 70, "4h": 60, "1h": 25}; tot = {p: sum(s["weight"].get(p, 0) for s in todo) for p in ("v8", "v28")}
     for s in todo:
         w = {}
-        for g in (("alike", "ours") if kind == "main" else ("alike 12",)):
+        for g in (("alike", "ours") if kind == "main" else ("mend",) if kind == "mend" else ("alike 12",)):
             for c, v in s["want"][g].items(): w.setdefault(c, []).extend(v)
         n = sum(map(len, w.values())); worth = sum(s["weight"].get(p, 0) / tot[p] for p in tot); jobs.append((worth / max(n / speed[s["bar"]], .5), n, s, w))
     M = {}; t0 = time.time(); jobs.sort(key=lambda j: -j[0]); print(len(jobs), "strategies,", sum(j[1] for j in jobs), "coin-windows", flush=True)
@@ -35,4 +35,4 @@ def run(kind):
                 try: k, asked, bad, left, sec = m.one({"k": s["k"], "plan": str(m.B.RS / s["plan"]), "bar": s["bar"], "coins": {}}, cr, bt, pool, WI, a, tmp); (tmp / f"{m.name(s['k'])}.csv.gz").replace(f); print(i, len(jobs), per, s["bar"], s["k"][:55], f"{k} of {asked} coin-windows, {sec:.0f} s, failed {len(bad)}", bad[:1], "left out", left, f"| {(time.time() - t0) / 60:.0f} min", flush=True)
                 except Exception as e: print(i, "FAILED", per, s["k"][:60], type(e).__name__, str(e)[:300], flush=True)
     print("END", kind, flush=True)
-{"prices": prices, "main": lambda: run("main"), "twelve": lambda: run("twelve")}[what]()
+{"prices": prices, "main": lambda: run("main"), "twelve": lambda: run("twelve"), "mend": lambda: run("mend")}[what]()

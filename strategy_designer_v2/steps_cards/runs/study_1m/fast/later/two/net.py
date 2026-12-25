@@ -7,14 +7,14 @@ import importlib.util as iu; sys.path[:0] = [str(H), str(H.parent / "held"), str
 left = {l["k"] for l in json.loads((T / "judge.json").read_text())["left out"]}; P = {}
 for s in todo:
     if s["k"] in left: continue
-    n = hashlib.md5(s["k"].encode()).hexdigest()[:12]; D = [pd.read_csv(f, parse_dates=["day"]).fillna({"ret": 0, "prev_pos": 0, "turn": 0}) for per, old in (("22", "/root/moving"), ("25", "/root/more")) for f in (Path(old, "days", n + ".csv.gz"), C / per / "days_match" / (n + ".csv.gz"), C / per / "days_rest" / (n + ".csv.gz"), C / (per + "L") / "days_long" / (n + ".csv.gz"), O / "days" / f"{n}.{per}.main.csv.gz") if f.exists()]
+    n = hashlib.md5(s["k"].encode()).hexdigest()[:12]; D = [pd.read_csv(f, parse_dates=["day"]).fillna({"ret": 0, "prev_pos": 0, "turn": 0}) for per, old in (("22", "/root/moving"), ("25", "/root/more")) for f in (Path(old, "days", n + ".csv.gz"), C / per / "days_match" / (n + ".csv.gz"), C / per / "days_rest" / (n + ".csv.gz"), C / (per + "L") / "days_long" / (n + ".csv.gz"), O / "days" / f"{n}.{per}.main.csv.gz", O / "days" / f"{n}.{per}.mend.csv.gz") if f.exists()]
     d = pd.concat(D).drop_duplicates(["coin", "day", "window"]); d["coin"] = d.coin.astype(str).str.removesuffix("USD"); d = d[(d.day >= "2022-01-01") & (d.day <= "2026-08-31")].sort_values(["coin", "day"]); g = d.groupby("coin"); nx = g.prev_pos.shift(-1).where(g.day.shift(-1) == d.day + pd.Timedelta("1D"), 0.); d["move"] = nx - d.prev_pos; d["inside"] = (d.turn - d.move.abs()).clip(lower=0); sl = s["bar"] != "1d"
     for p in SC:
         if p in s["weight"]: w = s["weight"][p] * SC[p]; P.setdefault(p, []).append(pd.DataFrame({"day": d.day, "coin": d.coin, "alone": d.turn * w, "daily": 0. if sl else d.move * w, "hours": d.turn * w if sl else 0., "all": d.move * w, "inside": d.inside * w, "in_d": 0. if sl else d.inside * w}))
 R = []
 for p, x in P.items():
     x = pd.concat(x).groupby(["day", "coin"], as_index=False).sum(); x["most"] = x.daily.abs() + x.in_d + x.hours; x["least"] = x["all"].abs() + x.inside; x["most"] = x[["most", "alone"]].min(axis=1); x["least"] = x[["least", "most"]].min(axis=1)
-    k = pd.read_csv(T / f"days_{p}.csv.gz", parse_dates=["day"]); y = k.merge(x[["day", "coin", "alone", "most", "least"]], on=["day", "coin"], how="left"); assert np.allclose(y.traded, y.alone, atol=2e-4), float((y.traded - y.alone).abs().max()); R.append(y.assign(p=p))
+    k = pd.read_csv(T / f"days_{p}.csv.gz", parse_dates=["day"]); y = k.merge(x[["day", "coin", "alone", "most", "least"]], on=["day", "coin"], how="left"); bad = y[(y.traded - y.alone).abs() > 2e-4]; len(bad) and print(p, len(bad), bad.head(8).to_string()); assert np.allclose(y.traded, y.alone, atol=2e-4), float((y.traded - y.alone).abs().max()); R.append(y.assign(p=p))
 R = pd.concat(R); assert R.day.max() <= pd.Timestamp("2026-08-31")
 m = pd.read_csv(FA / "spread/by_coin.csv", index_col=0)[["2022", "2023", "2024", "2025", "2026"]].map(lambda v: float(str(v).split("±")[0]) if isinstance(v, str) else np.nan).bfill(axis=1)
 v = pd.read_csv(FA / "venues/by_coin.csv"); v = np.log(v[v.place.isin(["Hyperliquid", "OKX", "Kraken Futures", "Bitget", "Gate", "KuCoin"])].pivot(index="coin", columns="place", values="250").astype(float)); near = {}
