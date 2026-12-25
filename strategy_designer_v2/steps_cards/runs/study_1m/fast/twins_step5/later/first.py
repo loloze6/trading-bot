@@ -19,7 +19,7 @@ def kinds(keys):
         if "/ideas/" in f and f.endswith(".md"): p = Path(f); I.setdefault(p.stem, []).append(p)
     def one(k):
         run, i = k.split("__", 1); i = i.rsplit("_", 1)[0]
-        if re.search(r"^\d+-\d+[^.]*\.[a-z]\d", i): return "child"
+        if re.search(r"\.[a-z]\d+(?=[_.]|$)", i): return "child"
         c = [p for p in I.get(i, []) if run in p.parts] or I.get(i, [])
         if not c: return "unknown"
         t = (S / c[0]).read_text().split("---")[1]; m = re.search(r"^source: (.*)$", t, re.M); return "pattern" if (m and "backtest" in m[1]) or "source-idea:" in t else "brief"
@@ -47,3 +47,4 @@ def firsts():
         o["gap first less child"] = {"gap": round(gap, 2), "error by family": round(float(np.nanstd(B)), 2), "labels dealt at random: as large, share": float(np.mean(np.array(P) >= gap))}; O[nm] = o
     O["kinds"] = pd.crosstab(d.kind, d.half).to_dict(); s = json.dumps(O, indent=1); (L / "first.json").write_text(s + "\n"); print(s)
 if __name__ == "__main__": firsts()
+# Changed after the first run (told in RUN.md): the chain is read anywhere in the id, so that N2-04.e1 is a child.
