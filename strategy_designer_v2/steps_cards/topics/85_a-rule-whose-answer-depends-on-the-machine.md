@@ -10,6 +10,7 @@ Should the same records and the same rule always give the same portfolio, on any
 ## Seen
 - The rule searches the largest set of strategies that are different bets, with a time limit of 900 seconds (`combine.largest_set`, `time_limit`). On a loaded machine, at one date of 24, the limit was hit and the best set found so far was kept: the honest figure read +65.4 % a year instead of the published +67.6 (the judge does say "not solved to optimality").
 - v28's own judge run was solved at every date.
+- **The last tie of the same function is not applied** (2026-12-25, the 1M study's checker, part 31). 22 of the 283 candidates are another candidate under a second name (the same gain every day, 16 groups). Between two such names the rule says "the first by key"; `combine.largest_set` takes the second in all three groups v28 holds, because the term meant to decide (1e-9 a rank) is far below the solver's tolerance. Harmless for the gains, the books being the same; but the names chosen are not what the rule says.
 
 ## Why it matters
 Two runs of one rule can choose two portfolios, and the difference looks like a finding.
