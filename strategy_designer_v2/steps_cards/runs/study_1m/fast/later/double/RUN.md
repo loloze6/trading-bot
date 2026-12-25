@@ -171,3 +171,5 @@ Then the money it ADDED: a coin and bar's position after the day is cut in two: 
 |---|---|---|---|---|---|---|
 | The bot is in before the first large day, and gains that day | +0.22 (0.05) points beside ordinary days, 22 of 25 | 2022-26; 2018-21 +0.31 (0.09) | measured | nothing over the 5 days after since 2022 (-0.06, 0.10) | leave its entries alone | `later/double/` |
 | A season cannot be told early in a way that pays | day 10: 76 of 100 ranked right, but +2.2 % (5.1) left in the high third | 96 months | measured: by the time it shows, false ones look the same | two thirds of a true season is still ahead at day 10 | none | `later/double/` |
+
+**2026-12-25: run again with exchanged tokens mended (`../RUN.md`, last part): 72 doublings alone of 105 (36 of 37 since 2025), 88 % on the 3 best days, middle coin -23 % in the 30 days after; first large day -3.7 (2.3). A few cells by year or by day move by one or two points (the largest: coins up 20 % by day 15, what is left to the month's end, +2.4 to +0.2, error 4). The tables hold the new figures.**
