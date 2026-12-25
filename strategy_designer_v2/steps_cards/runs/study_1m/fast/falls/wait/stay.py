@@ -14,7 +14,8 @@ FROZEN BEFORE ANY FIGURE (2026-12-24, 12:20 Paris). Seen before: who.py and who_
 - WHAT LUCK DOES WITH SO FEW: about 50 of 109 moments would be left; the return of 12 hours spreads by about 3.9 % between moments; so the figure's error is about 390 x sqrt(50) / 109 = 25 bps a moment: the moments left must have lost 110 bps on average for it to be told. On my coins the lowest third lost 48 (63).
   So the rule will most probably NOT be told even if the sign is true: a "no" says little about the sign, the branches' difference (error about 75 bps, against some 200 expected) says more.
 - EXPECTED: the rule equal to always stay within 25 bps, with less time in the market; the difference of the branches +150 to +250 bps on TIME.
-Why this can't leak: V uses hours that ended by T + 12 h and the 30 days before T; the middle is of earlier moments, all over by then (72 h apart); the coins of the time are chosen on days before T's."""
+MENDED 2026-12-25 (told by the events session): Binance's monthly files miss whole days (2022-02-26 to 28, 2022-04-01 and 02, for 48 coins); the daily files have them. `fetch` now puts them in, wherever a day or an hour is missing between a coin's first and last, before the 30-day average and before hours.pkl. Rule, coins and conditions as frozen; first figures in git (ede45d2dcef).
+Why this can't leak: a filled day holds its own trades, at its own date; V uses hours that ended by T + 12 h and the 30 days before T; the middle is of earlier moments, all over by then (72 h apart); the coins of the time are chosen on days before T's."""
 import json, os, sys, warnings
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -23,11 +24,23 @@ import numpy as np, pandas as pd, wait, sim
 sys.path[:0] = [str(wait.FAST / "later")]; warnings.filterwarnings("ignore")
 FIVE = ["SOLUSDT", "XLMUSDT", "UNIUSDT", "LINKUSDT", "1000SHIBUSDT"]; NOT = {"BTCDOMUSDT", "DEFIUSDT", "BLUEBIRDUSDT", "FOOTBALLUSDT", "USDCUSDT"} | {x + "USDT" for x in "BZ CL CRCL DRAM EWY INTC KORU MRVL MU MUU QQQ SAMSUNG SKHYNIX SKHY SNDK SNXX SOXL SOXS SPCX XAG XAU".split()}; ROOT = "data/futures/um/monthly/klines/"; HOUR = 3600000; SIDE = 9.5e-4
 def times(): M = wait.moments(); return pd.DatetimeIndex(M["T"]), (M["T"].astype("datetime64[s]").astype("int64") // 3600).to_numpy()
+def one_day(L, p, bar, day):
+    """the DAILY file of a day the monthly file misses; None if Binance has none (the coin did not trade)"""
+    import io, zipfile
+    b = L.P._z(f"{L.U}data/futures/um/daily/klines/{p}/{bar}/{p}-{bar}-{day}.zip")
+    if not b: return None
+    z = zipfile.ZipFile(io.BytesIO(b)); d = pd.read_csv(z.open(z.namelist()[0]), header=None, low_memory=False); return d[pd.to_numeric(d[0], errors="coerce").notna()].astype(float).to_numpy()
+def told(what, J, got):
+    n = pd.Series([d for (_, d), x in zip(J, got) if x is not None and len(x)], dtype=object).value_counts().sort_index(); print(what, len(J), "coin-days missing in the monthly files;", int(n.sum()), "filled from the daily files, coins by day:", n.to_dict(), flush=True)
 def fetch():
     import data as L
     mine = {c for c in wait.COINS} | {L.base(p) for p in FIVE}; ps = [p for p in L.pairs(ROOT) if p not in NOT and L.base(p) not in mine]; ks = dict(zip(ps, L.EX.map(lambda p: [k for k in L.ls(f"{ROOT}{p}/1d/") if k.endswith(".zip") and "2020-01" <= k[-11:-4] <= "2026-08"], ps))); J = [(p, k) for p in ps for k in ks[p]]; print(len(ps), "pairs", len(J), "daily files", flush=True); R = {}
     for (p, _), x in zip(J, L.EX.map(lambda a: L.table(a[1]), J)): R.setdefault(p, []).append(x)
-    V = pd.DataFrame({p: (lambda x: pd.Series(x[:, 7], L.when(x[:, 0]).normalize()))(np.concatenate(x)).groupby(level=0).last() for p, x in R.items()}).asfreq("D"); V = V.where(V > 0); assert V.index.max() <= pd.Timestamp("2026-08-31"); m = V.rolling(30, min_periods=30).mean().shift(1); T, _ = times(); G = {}
+    V = pd.DataFrame({p: (lambda x: pd.Series(x[:, 7], L.when(x[:, 0]).normalize()))(np.concatenate(x)).groupby(level=0).last() for p, x in R.items()}).asfreq("D")
+    J = [(p, str(d.date())) for p in V for g in [V[p][V[p].first_valid_index():V[p].last_valid_index()]] for d in g.index[g.isna()]]; X = list(L.EX.map(lambda a: one_day(L, a[0], "1d", a[1]), J)); told("days:", J, X)
+    for (p, d), x in zip(J, X):
+        if x is not None and len(x): V.at[pd.Timestamp(d), p] = x[-1, 7]
+    V = V.where(V > 0); assert V.index.max() <= pd.Timestamp("2026-08-31"); m = V.rolling(30, min_periods=30).mean().shift(1); T, _ = times(); G = {}
     for t in T[T >= "2020-02-15"]: r = m.loc[t.normalize()].dropna().nlargest(30); G[str(t)] = list(r.index)
     (D / "members.json").write_text(json.dumps(G)); need = sorted({(p, str(q)) for t, l in G.items() for p in l + FIVE for q in pd.period_range(pd.Timestamp(t) - pd.Timedelta(days=31), pd.Timestamp(t) + pd.Timedelta(hours=26), freq="M")}); print(len(need), "hourly files", flush=True); R = {}
     def one(a):
@@ -38,6 +51,13 @@ def fetch():
     for (p, _), x in zip(need, L.EX.map(one, need)):
         if x is not None: R.setdefault(p, []).append(x)
     for p in R: x = np.concatenate(R[p]); x[:, 0] = np.where(x[:, 0] > 1e14, x[:, 0] // 1000, x[:, 0]) // HOUR + 1; R[p] = pd.DataFrame(x[:, 1:], x[:, 0].astype("int64"), ["c", "usd"]).groupby(level=0).last()
+    J = []
+    for p, q in need:       # the hours of the needed months, between the coin's first and last, that the monthly file misses (an hour is named by its end)
+        if p not in R: continue
+        a = pd.Period(q, "M"); a, z = (int(t.timestamp()) // 3600 for t in (a.start_time, (a + 1).start_time)); i = R[p].index; m = np.setdiff1d(np.arange(max(a + 1, i[0]), min(z, i[-1]) + 1), i); J += [(p, str(d)) for d in sorted({pd.Timestamp((int(h) - 1) * 3600, unit="s").date() for h in m})]
+    X = list(L.EX.map(lambda a: one_day(L, a[0], "1h", a[1]), J)); told("hours:", J, X)
+    for (p, _), x in zip(J, X):
+        if x is not None and len(x): x = pd.DataFrame(x[:, [4, 7]], (np.where(x[:, 0] > 1e14, x[:, 0] // 1000, x[:, 0]) // HOUR + 1).astype("int64"), ["c", "usd"]); R[p] = pd.concat([R[p], x[~x.index.isin(R[p].index)]]).sort_index()
     pd.to_pickle(R, D / "hours.pkl"); print(len(R), "coins", flush=True)
 def group(R, G, T, h):
     """-> a row a moment: V, returns D to T+12, to T+13, to T+25, T+12 to T+25, T+13 to T+25 (average of the coins), coins"""
