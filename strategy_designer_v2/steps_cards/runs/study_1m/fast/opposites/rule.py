@@ -71,9 +71,10 @@ def table(u, v, block=30):
     return out
 def highs_of(D, ups):
     """Day's high over the close before, less 1: the exchange's mark where the traded high was 30 % or more up, the traded one elsewhere."""
-    G = pd.read_pickle(O / "highs.pkl"); PC = o.tables()[0].ffill(); H, need = {}, []
+    HI = pd.concat([h.EX.read("perp", "/root/later/before")["high"], h.EX.read("perp")["high"]]).groupby(level=0).last(); G = pd.read_pickle(O / "highs.pkl"); PC = o.tables()[0].ffill(); H, need = {}, []
     for c, m, x in G:
         if (c, m) not in ups: continue
+        v = HI[c][m:m + pd.offsets.MonthEnd(0)].dropna(); lost = v.index.difference(x.index); x = pd.concat([x, pd.DataFrame({"h": v[lost], "c": PC[c][lost]})]).sort_index()
         if c in o.SPLIT["perp"]: x = x.copy(); x.loc[:pd.Timestamp(o.SPLIT["perp"][c][0]) - D1] *= o.SPLIT["perp"][c][1]
         c0 = PC[c].at[m - D1]; prev = np.r_[c0, x.c.to_numpy()[:-1]]; s = pd.Series(x.h.to_numpy() / prev - 1, x.index); H[c, m] = (s, pd.Series(prev, x.index)); need += [(c, m)] if s.max() >= .3 and c not in o.SPLIT["perp"] else []        # around an exchange of tokens the mark is still in the old coin: the traded high is kept
     with ThreadPoolExecutor(16) as ex: M = dict(zip(need, ex.map(lambda a: mark_high(*a), need)))

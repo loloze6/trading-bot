@@ -2,7 +2,7 @@
 Why this can't leak: a day's high is only used to say what a short lost at the worst moment of that day; it chooses nothing."""
 import io, json, urllib.request, zipfile; from concurrent.futures import ThreadPoolExecutor; import numpy as np, pandas as pd, one_coin as o
 from pathlib import Path
-D, PC, SC = o.lists(); A = pd.concat([d.assign(list=n) for n, d in D.items() if "spot" not in n]); need = A[["coin", "month"]].drop_duplicates(); K = Path("/root/opposites/highs.pkl")
+D, PC, SC = o.lists(); HI = o.h.EX.read("perp")["high"]; HI = pd.concat([o.h.EX.read("perp", "/root/later/before")["high"], HI]).groupby(level=0).last(); A = pd.concat([d.assign(list=n) for n, d in D.items() if "spot" not in n]); need = A[["coin", "month"]].drop_duplicates(); K = Path("/root/opposites/highs.pkl")
 def get(a):
     p, m = a; q = o.real(p); u = f"https://data.binance.vision/data/futures/um/monthly/klines/{q}/1d/{q}-1d-{str(m)[:7]}.zip"
     for k in range(4):
@@ -18,6 +18,7 @@ if not K.exists() or {(p, m) for p, m, _ in pd.read_pickle(K)} != set(need.itert
 G = pd.read_pickle(K); none = [(p, str(m)[:7]) for p, m, x in G if x is None]; bad = [(p, str(m)[:7]) for p, m, x in G if isinstance(x, str)]; print(len(G), "coin-months,", len(none), "no file,", len(bad), "failed", none[:5], bad[:5]); assert not bad; X = {}
 for p, m, x in G:
     if x is None: continue
+    v = HI[p][m:m + pd.offsets.MonthEnd(0)].dropna(); lost = v.index.difference(x.index); x = pd.concat([x, pd.DataFrame({"h": v[lost], "c": PC[p][lost]})]).sort_index()      # days the monthly files miss
     if p in o.SPLIT["perp"]: x = x.copy(); x.loc[:pd.Timestamp(o.SPLIT["perp"][p][0]) - o.D1] *= o.SPLIT["perp"][p][1]
     x = x[~x.index.duplicated()].sort_index()[:o.END]; c0 = PC[p].ffill().at[m - o.D1]; prev = np.r_[c0, x.c.to_numpy()[:-1]]; hi = x.h.to_numpy() / prev - 1; r = x.c.to_numpy() / prev - 1; lost = np.r_[0, np.cumsum(r)[:-1]]; j = int(np.argmax(hi)); gap = abs(x.c.iloc[-1] / PC[p].ffill().at[x.index[-1]] - 1)
     X[p, m] = (float(x.c.max() / c0 - 1), float(x.h.max() / c0 - 1), float((lost + hi).max()), float(hi.max()), str(x.index[j].date()), float(r.sum()), gap)
