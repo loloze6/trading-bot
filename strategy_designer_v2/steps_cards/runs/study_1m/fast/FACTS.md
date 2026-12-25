@@ -206,4 +206,4 @@ Before costs, years to 2021. After 9 bps a side two passed to 2021 (trend 0.52, 
 
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12, B19, B26, B29, B35, A38 (withdrawn), C15, C16, C17, C18, C20, F16, F17, the book of section H (`checker/CHECKS.md` parts 12 to 25), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
-**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); v28 against v8, all 42 strategies, on the bot's own prices (checker).
+**Being dug now:** whether v8 and v28 are flattered alike by our coins (first of the night, events session); whether money traded over 12 months explains our coins' lead (F16; events session); v28 against v8 on alike coins, files mended (finding 74 is the verdict); whether a pull towards the average of its kind would have weighed hourly ideas right (dig 18).
