@@ -4,3 +4,23 @@
 Not used: "above holding" (a comparison on the same days), "above 0 with any window out" (steadiness), the box rule (t above -2: throws out what is shown to lose), step 5's yes (read on the whole record: the judge does not cut it).
 **What follows from it:** the pull can only refuse. An hourly strategy is refused when its own record is too short or too noisy to stand against its kind's average. So the kind's average, failures in, decides.
 Terms, mark, reading of the reason, and what is expected: head of `pull.py`.
+
+## Names only (06:00 Paris): the pull refuses nobody, at any date
+229 books, 24 dates; today's rule found again exactly what v28's replay without hindsight held, 24 dates of 24. With the pull: **the same strategies let in, the same held, the same weights, 24 dates of 24.** So there is no race: both portfolios are one.
+| Kind | Ideas ever tried | Average Sharpe of the kind at the first and last dates | Spread between ideas |
+|---|---|---|---|
+| Hourly | 104 | -0.73, -0.57 | 1.2 rising to 2.3 |
+| 4-hour | 42 | +0.73, +0.97 | 1.2 falling to 0.4 |
+| Daily | 541 to 602 | +0.68, +0.77 | 0.8 falling to 0.2 |
+
+**Why:** the hourly kind is bad on average, but its ideas differ so much from one another that a good record is believed: the usual formula hardly pulls. The lowest pulled Sharpe let in is +0.18 (from 1.19, September 2018). Three books in all, over the 24 dates, go from above 0 to under it; none was let in by the other rules.
+
+## The completeness check found holes in the common records, before any gain was read
+3,757 of 80,325 coin-windows asked for have no row and no reason that holds today ("the dates were not fetched", or a longer warm-up of that time). They sit in the hourly strategies. Of what v28's replay HELD:
+| Missing, of 100 coin-windows | Hourly | 4-hour | Daily |
+|---|---|---|---|
+| 2018-21 | 28 | 8 | 3 |
+| From 2022 | **43** | 14 | 2 |
+
+The runs on the joined prices from 2022 (`joined/`) are whole: 10,725 asked, 1,357 without a row, all with a reason. The holes are in the spot records: what the choice of v28 and its honest figure read.
+`fill.py` runs them now (proof: windows of a record run again, gap 0 in returns and positions, daily, 4-hour and hourly). No gain is read before `complete.py spot` passes.
