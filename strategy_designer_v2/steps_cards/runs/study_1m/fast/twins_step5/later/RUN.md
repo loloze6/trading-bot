@@ -206,3 +206,41 @@ Net Sharpe by year, mean over books (the error does not hold the luck of a year,
 - **The money is thin.** Net +0.26 (0.10) a year of Sharpe for one book held on its own; near 0 in 2025 and 2026 for the grown as a whole. The net holds each coin's rise and fall, A does not.
 
 Counted: 13 groups, two figures and five years each, one look, all named before; nothing chosen. Changed after the first run: 2026 came out empty by a rule of 250 days; no other figure moved.
+
+
+# The grown ideas held together, and what kind of bet they are (held.py; held_book.json, held_kind.json; information, no mark; definitions and expectations committed before, 35e5dce157d)
+**Held as one book:** equal swing a family, all sizes from days to the end of 2021, refused ones in, our cost, no netting of orders. Brought to the swing of the bot's replay at its 20 % worst fall, so that bps a day compare.
+
+| From 2022 to Aug 2026 | Books (families) | Sharpe | Written before | bps a day | Worst fall | Link with the replay | Sharpe without the replay |
+|---|---|---|---|---|---|---|---|
+| Grown, all | 86 (64) | 0.20 (0.49) | 0.5 | +1.1 | 32 % | **0.77** | **-1.20 (0.43)** |
+| Saw the least | 25 (20) | 0.94 (0.38) | 0.6 | +5.0 | 20 % | 0.50 | 0.27 (0.39) |
+| From a brief | 94 (69) | -3.65 (0.41) | -0.9 | -15.9 | 94 % | 0.28 | -4.34 (0.42) |
+| The bot's replay, beside | | 1.50 (0.47) | | +7.0 | 18 % | | |
+
+| bps a day | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|
+| Grown, all | -7.8 | +5.7 | +11.8 | -3.1 | -2.4 |
+| Saw the least | +3.4 | +9.6 | +8.0 | +3.0 | -1.2 |
+| From a brief | -21.0 | -23.2 | -12.1 | -10.7 | -11.1 |
+| Replay | +7.1 | +5.5 | +15.8 | +3.3 | +1.1 |
+
+- **Holding them together adds nothing for the grown as a whole:** 0.20, against a mean book of 0.12. It is the bot over again (0.77), less well: without the replay nothing is left, below 0.
+- **For those that saw the least it adds much** (0.94 against a mean book of 0.26), but once the replay is taken out 0.27 (0.39) is left: too small to see. 25 books, 20 families; one group of 13 in the look before, the best of them.
+- The weight on the replay is fitted to 2021; the replay itself was run without hindsight.
+
+**What kind of bet, before cost, from 2022:**
+
+| Mean book | Grown | From a brief |
+|---|---|---|
+| Share held long | 0.63 (0.06) | 0.55 (0.05) |
+| Follows the last 30 days' move (+1) or fades it (-1) | **+0.19 (0.06)** | **-0.02 (0.05)** |
+| Held when the coin is agitated | 0.37 (0.03) | 0.40 (0.03) |
+| Held when it is rising | 0.29 (0.03) | 0.32 (0.03) |
+| Median hold, days | **3** | **5** |
+
+- **"Trend, long, agitated" is one word right of three.** The grown follow the trend more and hold shorter; long a little more, within the errors; not more agitated (I had written 0.60 against 0.45: wrong).
+- **The gap in A after 2021, 0.35 (0.06), is still 0.25 (0.06) with the five held equal** (0.22 written before). So the kind of bet, in these five words, is under a third of it.
+- The plain bet (long when rising, agitated and up over 30 days) earned nothing beyond drift from 2022 (-0.25 (0.52)). The grown as one, before cost and beyond drift, have 1.23 (0.45), linked 0.41 with it, and 1.43 (0.44) without it. So they are not that plain bet.
+- **Both are true: not explained by five plain words, and yet the bot over again** for the grown as a whole. The bot is itself made of grown ideas. What stays before cost is not "a better way of searching" shown: these five words cannot name every bet.
+- **Cost is what takes it:** 1.23 beyond drift and before cost, 0.20 after cost and with the drift in. The two changes are not separated here.
