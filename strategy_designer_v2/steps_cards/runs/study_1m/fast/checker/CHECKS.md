@@ -33,6 +33,7 @@
 | 32 | finding 83, v28 against v8 on "whole" records (test 3) | the figures come back, but its day files are not December's prices: on the bot's prices December's own +9.5 (3.2) comes back; it had no hole. Since 2023 still nothing: +2.0 (5.4) | `test3_again.py` |
 | 33 | finding 84 (3), gains in falls to 2021 and since | HOLDS as measured (0.78 and 0.01); "nothing else" is too strong: what a strategy pays in costs persists too; nothing to choose on | `fall_again.py`, `fall_again2.py` |
 | 34 | finding 82, the walk: today's rules again at 24 dates | HOLDS: 43.7 % a year, Sharpe 1.956, for 43.6 and 1.957; between tied choices 36.5 to 51.0 % and 1.88 to 2.09 | `walk_again.py` |
+| 35 | dig 19 (the bot and its opposite), before its rule | my own lists and worst jumps, and the ways it could pass falsely; no result of the pair computed | `opposites_lists.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -931,3 +932,35 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 - 2025-26 stays about 0 whatever is drawn. The days of the drawn walks go with the rule's at 0.98 to 0.99.
 
 **Limits.** In 77 of the 480 near-tie draws the solver found no set in 30 seconds and the rule's own was kept: the second line is a little too narrow. Step 5's answers are the committed ones. Everything was chosen knowing these years.
+
+## 35. Dig 19 `opposites`, written BEFORE its rule and before any number of the pair
+(`opposites_lists.py`; `opposites_lists.csv.gz`, `opposites_lists_spot.csv.gz`, `opposites_jumps.json`.) Known already: `later/held/`, 2022-26, eight versions. Nothing here is a result of the pair, of a rule or of the bot.
+
+**My lists.** Each month's first day, September 2020 to August 2026, Binance's dollar perpetuals by dollars traded over the 90 days before, dead ones in, places 1 to 200: 590 coins, 11,129 rows; 25 coins in the thinnest month. On spot, 2018 to 2021: 2 coins in January 2018, 7 in July 2018, 17 in January 2019, 70 in January 2020, 200 in July 2021.
+
+**What one coin can take from a seller, as many times the share sold at 00:00 UTC**
+
+| Places | A month held in units | Set again each day, summed over the month | Worst day, close to close | Worst moment inside a day, on Binance's mark price | Share that keeps that moment under 3 % of the account |
+|---|---|---|---|---|---|
+| 2 to 60 | 8.3 (1000SHIB, Oct 2021) | 4.8 (DOGE, Jan 2021) | 3.9 (DOGE) | 4.6 (SIREN, April 2026) | 0.65 % |
+| 61 to 100 | 5.1 (MATIC, Feb 2021) | 3.2 (SIREN, March 2026) | 2.3 (JELLYJELLY) | 3.7 (SIREN) | 0.81 % |
+| 101 to 160 | 12.4 (LAB, May 2026) | 5.8 (RAVE, April 2026) | 4.5 (UNFI, June 2022) | **11.3 (UNFI)**; HIFI 9.4 | **0.27 %** |
+
+- **RAVE, April 2026:** place 113 that month. At one part in 60 set again each day it takes 9.6 % of the account, at one in 100 5.8 %; 3 % asks for a share of 0.52 % or less. Setting it again more often helps little: 3.3 times the share every hour, 4.1 every 8 hours, 5.8 every day. Its worst hour closed 58 % up.
+- **A trade price is not the mark.** BABY traded at 100 times its price for a moment (5 June 2026); its mark rose 84 %. A stop order set on trades would have been filled up there; a margin account would not have been closed.
+- **Funding in a squeeze is paid by the seller,** and comes every hour then: DEXE 88 % of what was sold in a month, SOON 77, H 71, LAB 58, RAVE 52 (17 % on 14 April alone).
+- **On Kraken Futures at the time: 9 of the 65 worst coin-months** (XRP, ALGO, XLM, JASMY, MOODENG twice, ORDI, SOON, DEXE). RAVE, UNFI and HIFI have no contract there. Contracts Kraken has removed since cannot be seen: its list is of survivors.
+
+**Ways it could pass falsely, and what I will ask of each**
+1. **Daily closes only.** The worst fall and "no coin takes over 3 %" must be read inside the day, on the mark, by hours at least.
+2. **The 3 % judged by the worst day instead of the sum of a squeeze.** RAVE took nine days. Both must be shown.
+3. **A share chosen after seeing RAVE.** The number of coins or the share must come from a rule known then; my table above is hindsight, and so is any share read from it.
+4. **2022-26 is not a test.** With version 1 beside it the bot already went from 1.59 to 1.94 there. The weight of a pass is on 2018-21 and on places 101 to 160.
+5. **2018-19 cannot carry a book.** Too few coins, and no perpetual to sell before September 2019: those years are paper, and should be shown apart, with and without.
+6. **"The coins Kraken lists" read from today's list.** Survivors only: that list can only flatter the seller less or more, not known which; it is not a third proof.
+7. **Dead coins at their last price.** 67 coin-months stop inside a month. A seller gains when a coin dies: the last price must be one that traded, and the money must be shown with those months taken out.
+8. **Funding left at zero before 2020, or at a mean in a squeeze.** It must be each day's own.
+9. **The bot's size and "equal swing" fixed on all the years.** Both legs' sizes from their past only; the comparison at equal swing beside, said to be hindsight.
+10. **The bot itself is flattered:** its replay chose knowing step 5's answers. A hedge that pays in its bad years may only be repairing that.
+11. **0.2 of Sharpe is about one error** on eight years for two books that go together at 0.9 or so (a rough reckoning, to be made from their days). A pass by 0.2 on each list is one fact seen three times, not three.
+12. **Costs of setting it again each day,** on small coins at the year's own spread, and the reset filled at the very close it is computed from: one hour later beside.
