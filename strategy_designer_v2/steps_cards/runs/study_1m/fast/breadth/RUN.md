@@ -81,6 +81,19 @@ Right: 100 coins above 24 by three; the rule missed against 100 coins; stocks at
 **Limits:** links are read inside a year and change within it; the count is for one always in the market whose errors are as alike as the moves; the 100 coins ask for a whole year of prices, so those that died in the year are out.
 **Sources:** Yahoo's public prices, Wikipedia's two pages, Binance's files; client "research-client". Wikipedia's data interface refused twice (too many requests) and was left alone; Yahoo refused often, asked again at 12 seconds. One small public list (today's members) was read once from another GitHub repository before I saw that they are out of bounds here: not used.
 
+## The checker's points, put to the count (read after it was pushed; 23:40 Paris; `attack.py`, `tables/attack.json`)
+The checker, on made-up data of its own and without having seen this, proposed the same count and the same remedy. What could still have moved the answer, 2021 to 2026 put together:
+| 500 stocks over | 24 coins, out; in | 100 coins, out; in |
+|---|---|---|
+| As counted (error, months left out in turn) | 2.5 (0.2); 4.2 (0.5) | 0.7 (0.1); 3.3 (0.4) |
+| Each move over its own swing of 60 days, capped at 3 | 2.3; 4.6 | 0.7; 3.6 |
+| Without the 5 % of days of largest common move | 2.5; 4.8 | 0.7; 3.4 |
+| **Moves of 5 days** (closing hours) | 2.7; 4.5 | 0.9; 3.7 |
+
+**Under 5 everywhere.** One share class a company here (Alphabet, Fox and News Corp had two). Stock moves over 30 %: 118; none looks like a split left in: the seven largest are events (for instance KDP -82 % on 2018-07-10, a merger's special payment; Moderna +177 % on 2026-08-19, cause not looked at). The names counted, by year: `tables/names_by_year.csv.gz`.
+**A trap found on the way:** at five days the 100 coins first fell from 63 to 11. LUNA collapsed in May 2022 and its name was given on the 31st to a new coin: a "move" of 177,000 times. Capped as the daily moves are (-50, +100 %), 54. The daily count never had it.
+**Still true, and not answered by a count:** it counts separate moves, not separate forecasts; "needed" is not "available". The stocks are today's members, not each year's 500 largest.
+
 ## Facts for the register
 | Fact | Size and error | Years, things | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
