@@ -44,5 +44,5 @@ Liquidation fee and one-leg fills; taxes; the exchange itself failing while it h
 | Kraken's own less the bill | | | **-7.8 or -5.5** (from 22 March; the bill of the whole year) | +3.9 | +10.8 | **+1.5** | **-1.0** |
 
 **The mark (+2 in each of 2022, 2025 and 2026) is missed in all three, on both sources, before any cost.**
-- **Not settled, and it changes nothing here:** to 29 September 2022 Kraken's rows are 4 hours apart. Per hour, 2022 sums to -5.8 %; per 4 hours, -3.4 %. For the same gap of price those rows are 2.3 to 3.4 times the later hourly ones (`unit.py`): nearer to a rate per 4 hours, not proven. Whoever uses these months must say which.
+- **Settled later the same evening: per hour (`../live_funding/RUN.md`), so -5.8 % and -7.8.** As first written: to 29 September 2022 Kraken's rows are 4 hours apart. Per hour, 2022 sums to -5.8 %; per 4 hours, -3.4 %. For the same gap of price those rows are 2.3 to 3.4 times the later hourly ones (`unit.py`): nearer to a rate per 4 hours, not proven. Whoever uses these months must say which.
 - **2022 was ETH's:** the seller paid, most of all in August and September (ETH's change of system, 15 September 2022). On Kraken the seller paid in 77 weeks of 100 that year, 31 in 2026, 4 to 9 between.

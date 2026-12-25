@@ -1,0 +1,9 @@
+# Checker B: the bot's funding at Kraken's own rates (2026-12-25, 20:35 Paris, before any figure of mine)
+Asked by the study session. Claimed: v8 -0.21 point a year (+23.8 to +23.5 % a year), v28 -0.12 (+34.0 to +33.8); the 4-hour rows to 2022-09-29 are rates PER HOUR. The tables of `carry/KRAKEN_FUNDING.md` are not opened. I did see its text (figures hidden), so its counting is known to me.
+
+**Unit, three tests, coins named (the bot's 24):** (1) the older contracts PI_XBTUSD and PI_ETHUSD, 4-hour rows since 2018, against Binance by year, both readings; (2) all PF_ coins, 2022-03-23 to 09-28: slope of Kraken's day on Binance's day, both readings, against the same slope in the hourly time after; (3) the ceiling: does the largest rate a row can have stay the same number when rows go from 4 hours to 1?
+**Positions:** `later/two/tables/days_v8, days_v28.csv.gz` (held = position at the close before x weight x size x one common scale) put at live size: x the coin's own scale / the common one x the correlation factor. The bot's 24 coins, 1/24 of the account each, 2022-01-02 to 2026-08-31. Second count for 2025-26, hour by hour, from checker A's `two_positions.csv.gz`.
+**Rates:** Kraken's export, then its API from February 2026 to August; before a coin's first Kraken rate, the file's. The file = what is charged today (`local_data/krakenfutures_<COIN>USD_funding_1h.csv`), a rate per hour x hours to the next row.
+**Change** = -(position x (Kraken's day - the file's day)), points of the account a year, by year, longs and shorts apart.
+**Expected:** 2022 plus for longs, minus for shorts; 2023-25 minus for longs (BTC and ETH were dearer on Kraken in 2023-24); all between -0.6 and +0.1 a year for v8. Unit: I leaned to "per 4 hours" from the price gap (`carry_check/unit.py`): these tests may overturn it.
+**Holds if:** my changes are within 0.1 point of the claimed ones and the unit is the same.
