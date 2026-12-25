@@ -14,3 +14,12 @@ All six were "confirmed" and "profitable enough". Written from `jobs.csv` alone,
 - Why step 6 more than step 5: these were kept because they paid with the holes; the windows back are mostly 2021 to 2026, the weaker years, and on short bars nine coins never in them.
 - **Old days:** the same; at most LTC's first window differs, in the forecast only.
 - **What would surprise me:** all six keeping both answers; a position that changes on an old day.
+
+## Three more, from part A group 2 (added 2026-12-25 09:55 UTC, before any answer of D4 was opened)
+All hourly, "confirmed" and "profitable enough" then.
+| | Missing | Step 5: loses "confirmed" | Step 6: loses "profitable enough" |
+|---|---|---|---|
+| 002-01, t 7.36 | 167 of 436 | no | yes |
+| 018-02, t 5.26 | 176 of 464 | no | yes |
+| 018-06, t 5.90 | 176 of 464 | no | even chance |
+| **All 3** | | **0** | **about 2** |
