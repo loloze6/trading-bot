@@ -17,14 +17,15 @@ Known already: the design session's funding by year, 2020 to 2026: 22, 34, 2.5, 
 | % a year (2026 to 08-31, at its yearly pace) | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | all |
 |---|---|---|---|---|---|---|---|---|
 | Funding received, BTC and ETH half each (Binance) | 22.3 | 34.1 | 2.5 | 8.1 | 12.4 | 5.0 | 2.1 | 12.9 |
-| Kraken's own | | | | | | | 2.3 | |
+| Kraken's own, from 2022-04 | | | **-7.6** | 9.2 | 15.9 | 5.8 | 2.3 | 6.0 |
 | US 3-month Treasury bill | 0.4 | 0.0 | 2.0 | 5.2 | 5.1 | 4.2 | 3.7 | 2.9 |
-| **Left above the bill** | +21.9 | +34.0 | **+0.4** | +2.9 | +7.3 | **+0.9** | **-1.6** (Kraken -1.4) | +10.0 |
+| **Left above the bill** | +21.9 | +34.0 | **+0.4** | +2.9 | +7.3 | **+0.9** | **-1.6** | +10.0 |
+| **Left above the bill, Kraken's own** | | | **-10.2** | +4.0 | +10.8 | **+1.6** | **-1.4** | +1.8 |
 - **The mark asked +2 points in 2022, 2025 and 2026: all three miss, with no cost charged.** Costs can only lower it. The +10 "over all" is 2020 and 2021.
 - Expected: +22, +34, +0.5, +3, +7.5, +1, -1.5. Right on all seven. The study session expected 2023 and 2025 under 0: they are a little over, before costs.
-- The seller PAYS on 27 days of 100 in 2022 and 31 in 2026 (Kraken 34), 5 or 6 in the other years. Worst 30 days: -0.8 % of the pair.
+- The seller PAYS on 27 days of 100 in 2022 and 31 in 2026, 5 or 6 in the other years; on Kraken 72 in 2022, 34 in 2026, 6 to 12 between. Worst 30 days: -0.8 % of the pair; Kraken -2.7 %.
 - Why: funding is what buyers pay to hold more than their money. It is high when many want to (2020, 2021, early 2024) and near the interest of the dollar or under it otherwise. So it pays most in the years when the bot does well, least in the hard ones.
-- Kraken's own rates exist in public only from 2025-11-26: 2.3 % against Binance's 2.1 on the same days of 2026. Its 2022 to 2025 is not known; the stand-in is.
+- **Corrected the same evening:** I first wrote that Kraken's own rates exist in public only from 2025-11-26. Wrong: checker B found its public export, from 2022-03-22. It makes the verdict harder: on Kraken the seller would have PAID 7.6 % a year in April to December 2022. To 2022-09-29 its rows are 4 hours apart, and the file does not say if they are per hour (used above) or per 4 hours (then -7.2 above the bill instead of -10.2).
 
 ## Part 1: can the coins be the bot's margin? By the rules, yes (`margin.py`, `tables/margin.csv`)
 Kraken's pages for European clients, read today: bitcoin and ether count for 99 % of their value; to open 10 %, to keep 5 %; the coin held is not set against the perpetual sold; a loss not covered by dollars bears 0.0025 % an hour (**21.9 % a year**); paid by turning coins into dollars at 0.2 %.
@@ -39,13 +40,13 @@ Kraken's pages for European clients, read today: bitcoin and ether count for 99 
 - **One obstacle outside Kraken's rules:** the live bot reads every position of its account and brings each coin to ITS target. A BTC or ETH short held beside it is the same contract as its own: it would trade it away. It would need a change of the live bot, or a separate account, and then the margin is no longer shared.
 
 ## The other question: dollars that must stay as margin and earn nothing
-Against 0 instead of the bill, the pair gives 2.1 to 2.5 % a year in 2022 and 2026, 5 in 2025, before costs: on 540 USD with three quarters in coins, **about 9 USD a year at 2026's rate**; on 10,000 USD, about 170.
+Against 0 instead of the bill, the pair gives on Kraken 2.3 % a year in 2026 and 5.8 in 2025, before costs, and loses 7.6 in 2022: on 540 USD with three quarters in coins, **about 9 USD a year at 2026's rate**; on 10,000 USD, about 170.
 - Kraken's dollar rewards (USDC, USDG: 2 % for all, more for subscribers) are not offered in the European Economic Area by its own page. Whether it pays anything on idle euros or dollars there: not found.
-- But few dollars must stay: the bot at its worst size asks 22 % of the account to open and 11 % to keep. The rest can leave Kraken and earn the bill (3.7 % in 2026) with no pair at all, at the price of more losses in proportion on what stays. That beats the pair in 2026, and equals it nearly in 2022 and 2025.
+- But few dollars must stay: the bot at its worst size asks 22 % of the account to open and 11 % to keep. The rest can leave Kraken and earn the bill (3.7 % in 2026) with no pair at all, at the price of more losses in proportion on what stays. That beats the pair in 2022 and 2026, and nearly equals it in 2025.
 
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
-| **What funding pays by itself is hardly more than a dollar's interest, but for the years of rush** | above the 3-month bill, points a year, before costs: +21.9, +34.0, +0.4, +2.9, +7.3, +0.9, -1.6 | 2020 to 2026-08, BTC and ETH, Binance's rates (Kraken's own in 2026: -1.4) | guess: it is the price of borrowed longs, and falls to the dollar's rate when few want them | before every cost; sums of rates, no pair run; no error given: 7 years are 7 cases | do not open the pair; at most a watch: funding more than 10 points above the bill | `carry/above.py` |
+| **What funding pays by itself is hardly more than a dollar's interest, but for the years of rush** | above the 3-month bill, points a year, before costs: +21.9, +34.0, +0.4, +2.9, +7.3, +0.9, -1.6 | 2020 to 2026-08, BTC and ETH, Binance's rates; Kraken's own from 2022-04: **-10.2**, +4.0, +10.8, +1.6, -1.4 | guess: it is the price of borrowed longs, and falls to the dollar's rate when few want them | before every cost; sums of rates, no pair run; no error given: 7 years are 7 cases | do not open the pair; at most a watch: funding more than 10 points above the bill | `carry/above.py` |
 | **Kraken lets coins stand as the bot's margin nearly whole; what lacks after a rise is dollars, at 22 % a year** | 99 % counted; three quarters in coins bears +20 % and a bot 10 % down with no debt | rules read 2026-12-25 | measured on the rules | rules change; one page (general, not European) gives 2 to 3 % instead of 1 | any idea that would hold coins on the bot's account | `carry/margin.py` |
 
 **Not covered:** the gap between spot and perpetual, all costs, a tax, two exchanges against each other (part 5): not needed once the mark is missed before costs. Smaller coins: the brief names one form, and the design session saw that the best payers do no better since 2022.
