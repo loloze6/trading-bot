@@ -267,3 +267,36 @@ Their figures were committed before held.py was opened. With my families and mem
 2. **"+0.27 left" leans on missing days:** the roots of 24 November itself and those whose day I did not have date from 24 November to 3 December on GitHub. With them in, the checker finds **-0.21 (0.45)** left without the bot. Neither differs from 0: nothing is shown beyond the bot. For the level itself they change little: 38 books, 0.36 (0.08) after 2021, net +0.30 (0.08).
 3. **Cost is not the reason nothing is left:** before any cost on either side the checker finds -0.96 (0.41) left for all, -0.53 (0.39) for those that saw the least. Cost does sink the book itself: 11 hourly plans alone have -1.93.
 The families of "First ideas against grown ones" (first.py) and of the level table have the same fault for the patterns; their errors by family are, if anything, too small.
+
+## The grown by their PARENT'S own A after 2021 (read once, 2026-12-25 21:45 Paris; `held.py parents`, held_parents.json)
+Asked by the study session. **Question: did the grown ideas do well after 2021 because their parents were picked for doing well after 2021?** Step 7 always read the parent's verdict on all years, so this is the door hindsight had left.
+How to read it, and what I expected, stood in held.py before the look: hindsight needs parents PICKED for a good after, so their mean must be above the children's. A link between parent and child alone proves nothing: a child is like its parent.
+Read: 82 parents (39 from their own chart files, 43 made again on three machines, none missing), 86 grown books (85 in the level table, which needs a figure on both sides of 2021), 49 first ideas. Errors by first idea.
+
+| A a year after 2021 | Expected | Found |
+|---|---|---|
+| Parents | 0.45 | **0.33 (0.06)** |
+| Their children | | **0.38 (0.05)** |
+| Parents less children | | -0.05 (0.06) |
+| Rank link, parent and child | 0.45 | 0.25 (0.13) |
+| Child of a parent at 0 (line) | 0.2 | 0.29 (0.07) |
+| Child per 1 of the parent (line) | | 0.28 (0.12) |
+
+| Children by the parent's A after | Books | Expected | A a year after | Net a year |
+|---|---|---|---|---|
+| Parent at or under 0 | 18 | 0.15 | **0.29 (0.14)** | +0.17 |
+| Parent above 0 | 68 | 0.45 | 0.40 (0.05) | +0.11 |
+| Lowest third | 29 | | 0.36 (0.10) | +0.02 |
+| Middle | 29 | | 0.33 (0.07) | +0.20 |
+| Highest third | 28 | | 0.44 (0.06) | +0.16 |
+
+- **The parents are no better after 2021 than their children, so picking parents on those years does not show as what lifts the grown.** By the rule written before: at most 0.28 x 0.33 = about 0.09 of the 0.38 could come through the parent, if an unpicked idea is worth 0 like the briefs.
+- Children of parents that failed after 2021 still have 0.29, at 2.1 errors: under our 2.6, so not SEEN. The gap to the others, 0.11, is inside the errors.
+- **Those that saw the least do not add to it:** their parents have 0.19, they 0.34 (25 books); but the 8 with a parent at or under 0 have 0.06 only. With the roots of 24 November and of unknown day: 0.16 and 0.36 (39 books), and 0.25 for the 14 with such a parent. Too few to tell.
+- I expected a stronger tie and better parents: both came out lower.
+
+**Limits.**
+- Parent and child are not on the same ground: the parent on its own plan's coins and 2022 to 2025; the child on our 25 coins and to August 2026. The -0.05 can hold some of that.
+- Only the direct parent is read. What the step had learned from the rest of the line, from other lines, or from the bot is not.
+- The 0.09 is a line through noisy figures (0.12 on the 0.28), not a bound proven.
+- This is about the LEVEL of single books before cost. What stands on money is unchanged: held together, after cost, the grown are a bet the bot already holds.
