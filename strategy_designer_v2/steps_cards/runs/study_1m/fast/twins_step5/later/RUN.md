@@ -300,3 +300,12 @@ Read: 82 parents (39 from their own chart files, 43 made again on three machines
 - Only the direct parent is read. What the step had learned from the rest of the line, from other lines, or from the bot is not.
 - The 0.09 is a line through noisy figures (0.12 on the 0.28), not a bound proven.
 - This is about the LEVEL of single books before cost. What stands on money is unchanged: held together, after cost, the grown are a bet the bot already holds.
+
+### Checked (checker C, blind, 2026-12-25: `../../checkerc/PARENTS.md`, study branch): HOLDS, with four additions
+Same 86 pairs, parents and first ideas; children equal, 72 of 86 parents equal to 0.001, nothing moves by more than 0.03. What it adds to my words, their figures:
+1. **My errors were too small:** by first idea only, while all share the same later months. With both: children 0.38 (0.15); parents less children -0.05 (0.11); children of failed parents 0.27 (0.21), so 1.3 errors and not 2.1.
+2. **"About 0.09 of the 0.38" goes with its width:** up to 0.24 at two errors. The parent's part is **neither shown nor excluded**: at these sizes a gap is seen from 0.28 only.
+3. **The most direct test of the verdict as the door:** children of confirmed parents less the others, 0.00 (0.09).
+4. **The level is two years:** the children's A is -0.05 in 2022, +0.90 in 2023, +0.78 in 2024, +0.11 in 2025, +0.07 (0.20) in 2026 to August. 2026, which no parent's verdict had seen, is too short to say and gives no support (read after their first print).
+
+This line is closed (study session, 2026-12-25).
