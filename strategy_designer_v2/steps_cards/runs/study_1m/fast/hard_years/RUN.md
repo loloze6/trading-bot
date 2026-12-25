@@ -81,16 +81,17 @@ A plan can count in several lines; 305 name no reason. Horizon: within a day 144
 | Coin against coin | `cross_section`, `patterns` | died after 2021 |
 | Learned model | `learning`, 23 tries | the cost eats it |
 | Other markets (gold, indexes) | 8 markets | not enough |
-| **On-chain** | **no line in the study's register** | **never tried, by anyone here** |
-| **Value (price against a holders' cost or use of the chain)** | **no line** | **never tried** |
+| On-chain: dollars held as stablecoins, dollars moved on chains (the whole market) | `outside`, facts A28, O9, O10 | nothing: the money follows the price |
+| **On-chain, coin by coin: how much a coin's own chain is used** (addresses, transactions) | no line found | **not tried, as far as the files say** |
+| **Value: the price against what holders paid** | no line found | **not tried, as far as the files say** |
 | **Months as a horizon** | 18 plans | hardly tried |
 
-The state column is read from the register's lines, not looked at again.
+The state column is read from the register's lines (`STUDY_1M_RUN.md`, `FACTS.md`), not looked at again. (My first text, 0586959f1ee, said on-chain was never tried by anyone: wrong, `outside/` had read the market-wide part.)
 
 ## What it says, together
 - Choosing better among these ideas cannot repair the hard years: there is no group of books that stand out in them to be chosen.
 - The hard years were asked 2,160 times nearly the same question. That it fails there says something about price, trend and reversal over days, **not about what else could earn.**
-- The holes that no one here has touched read something else than the price: the chain's own records, and value.
+- Most holes were tried by this study outside the workflow, and gave nothing. **Two are left as far as the files say:** the use of a coin's own chain, and its price against what holders paid.
 
 **Against what I expected.** Wrong: the count is above chance (24 against 13; I wrote "not more"). Right: before costs not shown; tail not beyond chance; good years beyond. Right on the holes, but emptier than I wrote: eight lines at 0, or 3.
 **Limits:** no funding; five live coins absent; b read inside each stretch; the drawn carry the weight, so 22 books make the 24; the sides of 1,426 plans are not written, so the table has no side.
@@ -105,4 +106,4 @@ The state column is read from the register's lines, not looked at again.
 | **2,116 of 2,160 plans read the price; none reads derivatives, the chain or news** | trend or reversal: 1,885 mentions | every plan judged | how briefs are drawn | the study tried some outside | where to look next | `hard_years/tables/kinds.json` |
 
 ## Next question
-**Does the chain's own record (coins sent to exchanges, holders' cost, active addresses, dollars minted as stablecoins) say anything of the next days or weeks, in 2022 and 2025-26 first?** To know before starting: which series are free, how far back, when each value was really known (they are revised), and for how many of our coins; most likely BTC and ETH alone, so few bets: it would have to be judged on weeks and months, as a statement about the whole market, not coin by coin.
+**Does the use of a coin's own chain, or its price against what holders paid, say anything of the next weeks, in 2022 and 2025-26 first?** `common/data_map.md` has the sources already: Coin Metrics, free, no key, active addresses for 16 coins (from 2009 to 2020-12), price against holders' cost for 15; daily, known 1 to 2 days late. **What weakens it before it starts:** the site rebuilds its history, so what was on the page on a given day is not on file; both series contain the price or follow it (money did, `outside/`); weeks as a horizon give few bets; and 8 of the 24 live coins have nothing. An observation, coin against coin and with the market out, one form each, would take under an hour of machine. I would not expect it to repair the hard years; it would close the last two holes.
