@@ -17,7 +17,7 @@ def prices():
                 elif f.stat().st_size != t.stat().st_size: print("differs", s.parent.name, f.name)
         (d / "coverage.yaml").write_text(yaml.safe_dump({"files": cov})); print(per, len(list(d.glob("*_1h.csv"))), "coins")
 def run(kind):
-    todo = json.loads((O / ("mend.json" if kind == "mend" else "todo.json")).read_text()); jobs = []; speed = {"1d": 70, "4h": 60, "1h": 25}; tot = {p: sum(s["weight"].get(p, 0) for s in todo) for p in ("v8", "v28")}
+    todo = json.loads((O / ("mend.json" if kind == "mend" else "todo12.json" if kind == "twelve" else "todo.json")).read_text()); jobs = []; speed = {"1d": 70, "4h": 60, "1h": 25}; tot = {p: sum(s["weight"].get(p, 0) for s in todo) for p in ("v8", "v28")}
     for s in todo:
         w = {}
         for g in (("alike", "ours") if kind == "main" else ("mend",) if kind == "mend" else ("alike 12",)):

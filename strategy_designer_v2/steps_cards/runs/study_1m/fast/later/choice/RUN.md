@@ -100,3 +100,5 @@ Prices alone: gap 26 (9) in 2022-24, visible 2 (5); 15 (7) in 2025-26, visible 4
 | Fact for the register | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
 | Our coins brought more than coins by rule, and neither history nor money traded says why | net, per 1,000 euros a year: 20 (8) in 2022-24, 9 (7) in 2025-26; visible 0 (5) and 0 (6) | 25 of ours, 241 by rule, 171 alike; daily strategies | measured: ours rose 16 and 12 points more a quarter than alike coins, and the bot follows rises | left falls to 11-15 with a longer look at money (checker), being settled | what a new coin should be expected to bring: about 15 in 2022-24, -2 since 2025, not 36 and 7 | `later/choice/` |
+
+**Settled on 2026-12-25 (`LONG.md`):** with the money close over 12 months too, LEFT in 2022-24 is 17 (error 10) net, 9 (10) with 24 months: not told from 0. 2025-26: 2 (15).
