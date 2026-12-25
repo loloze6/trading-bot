@@ -84,3 +84,7 @@ Right: no complete free prices, paid ones complete, minimum fee fatal at 250 USD
 - **The four final coins.** A first filter on Kraken's public list of contracts was too wide and printed TODAY'S spread and 24-hour volume of ICP, CVX, QNT and MANA (2026-12-25). No past price, no result; used for nothing. The committed script selects by named category.
 - **After 2026-08-31.** To see where two of Kenneth French's files end, their last line was printed: portfolio returns of one day, 2026-10-30 (12-month rise, last month's losers). Used for nothing.
 - Not found or not opened: Kraken's fee sheet for shares in Europe, a recent average spread, borrowing rates, Trade Republic's own page.
+
+## Second reading, Monday 28 December: Kraken's 28 contracts with New York open (asked by the study session, 2026-12-25)
+`tools/contract_costs.py`: each contract's public order book every 10 minutes, 15:30 to 17:30 Paris; the cost of 250 and 2,500 USD at once against the middle of the book, fee apart; and all funding since each opened.
+**Expected, written before (2026-12-25):** 250 USD: 1 to 3 bps for the six largest names, SPY and US100, 3 to 8 for the rest. 2,500 USD: at most twice that. Tighter than on Christmas evening for most. Funding: whoever is long pays, 5 to 15 % a year on average, more on the names in fashion: over a month it costs more than the order.
