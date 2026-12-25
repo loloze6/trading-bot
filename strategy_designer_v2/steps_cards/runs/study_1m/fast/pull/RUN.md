@@ -124,3 +124,23 @@ For the checker: `tables/held_filled.csv.gz` (19 held hourly and 4-hour strategi
 | The engine stopped (XLM, 2018) | 1 | 0 |
 
 By coin: LINK 33, SHIB 25, SOL 25, UNI 25, FET 23, XLM 17, DASH 15. So its hourly and 4-hour strategies had no 2026 on five of the seven coins. Whether the test's result moves is not known: running the missing ones is the design session's decision.
+
+## (b) Today's rules on whole records, first part: who is chosen (25 December, 13:50 Paris; `whole.py b`, `tables/whole_b_who.csv`)
+The same 283 candidates, the same rule to the date v28 was chosen; only the records change. Both choices solved to optimality.
+
+| | Committed records | Whole records |
+|---|---|---|
+| Chosen | 36: v28 exactly, weights to 0.0000 (PASS) | **33: not v28** |
+| Of these, in v28 | 36 | **24** (12 leave, 9 enter) |
+| Daily / 4h / hourly, count | 25 / 3 / 8 | 24 / 2 / 7 |
+| Daily / 4h / hourly, weight | 0.67 / 0.05 / 0.28 | 0.69 / 0.05 / 0.27 |
+| Refused at the entry, of 283 | 57 | 61 |
+
+- **Why 12 leave.** 10 are still admitted: they are the same bet as another candidate, and the largest set now holds that other one. 2 are no longer admitted, both hourly, shown to lose when the market falls calmly: `028-04 quiet-dip-in-uptrend-recovers` (t -3.3), `017-01 settlement-reversal-in-raised-volatility` (t -5.6).
+- **Who enters:** 9, all admitted before too and left out as a duplicate. Several are near kin of one that leaves (weekend runs, falls concentrated in a day, Saturday moves).
+- **What it says:** the choice among near copies turns on small differences in the records; the shape (number, bar, weight) hardly moves. The weights of the 24 kept move little (the largest: 0.038 to 0.047).
+- None of the three candidates holding windows too many (`001-01`, `010-03`, `011-01 percent-weekend-fall-rebound`) is chosen.
+- This other portfolio is not named and not proposed: it was chosen on these same years.
+- **Limits:** step 5's "confirmed" and step 6 are those of the committed records.
+
+**A fault of mine, mended:** the walk through the dates was started in the process that had just solved the choice; its three workers spun for an hour without finishing a date (easy ones: 51 candidates), and well past the solver's own limit of 900 s. Most likely the solver's threads do not survive the split into workers. Stopped, nothing read from it; the walk now runs in its own process (`whole.py walk`), where 12 dates took under two minutes. The choice above was finished before and is not touched.
