@@ -1,5 +1,5 @@
 """Work 19, part B: 50 incomplete common records made again in full.   VENV_PYTHON -W ignore whole/make_b.py GROUP|KEY...   -> whole/B.csv (a line a record), whole/days/B/<key>.csv.gz
-The making is common_record.py's own, unchanged, called in a COPY of the repository (/root/whole/repo, commit c9cf5cd059c), spot prices, today's warm-up; the key's old results are removed IN THE COPY only. This file only calls it, checks and sums up. The old record is read in this clone and never written.
+The making is common_record.py's own, unchanged, called in a COPY of the repository (/root/whole/repo, commit c9cf5cd059c), spot prices, today's warm-up; the key's old results are removed IN THE COPY only. This file only calls it, checks and sums up. The old record is read in this clone and never written: its own folder, by name, and the 25 coins of common_record_coins() only, never the final ones.
 COMPLETE: pull/complete.py's rule: 25 coins x 32 windows, each one has rows in chart_bars.csv.gz or a reason the engine's rule gives today (common_record.coin_windows, recomputed here). Else "complete" is no, and the hole is listed.
 SAME DAYS: on the coin-windows in both records, day by day (live_backtest.book_days): the gain after the engine's costs and the position at the previous close. A day is the same if both differ by under 1e-5 (the files keep 6 digits). Written: windows in both, windows with a day that differs, largest gap of gain and of position; and closes that differ (a price corrected since).
 DAYS: day, coin, ret (gain after the engine's costs), prev_pos (position at the previous close), traded (share traded, summed over the day's bars).
@@ -16,7 +16,7 @@ import common_record as cr; from live_backtest import book_days
 assert str(Path(cr.__file__)).startswith(str(COPY))
 W = json.loads(cr.WINDOWS.read_text()); COINS = cr.coins.common_record_coins(); assert W[-1]["test"]["end"] <= "2026-08-31"
 def parts(steps, run, i): f = cr.folders(run, steps); return f["backtests"] / i, f["verdicts"] / i, f["checks"] / i, f["result"] / f"{i}.json"
-def head(p): d = pd.read_csv(p, usecols=["coin", "window", "timestamp", "close"]); return d, set(zip(d.coin.str[:-3], d.window.str[1:].astype(int)))
+def head(p): d = pd.read_csv(p, usecols=["coin", "window", "timestamp", "close"]); d = d[d.coin.isin([c + "USD" for c in COINS])]; return d, set(zip(d.coin.str[:-3], d.window.str[1:].astype(int)))
 def answer(j): m = {x["measure"]: x for x in j["step6"]["measures"]}; v = lambda k: m.get(k, {}).get("value"); return {"step5": j["step5"]["status"], "t": j["step5"]["statistic"], "step6": j["step6"]["status"], "Sharpe": v("sharpe_min"), "minus holding": v("sharpe_vs_hold_min"), "Calmar": v("calmar_min"), "failed": " ".join(k for k, x in m.items() if not x["passed"])}
 def one(q):
     key = q["key"]; run, i = key.split("__", 1); new, old = parts(CS, run, i), parts(S, run, i)
