@@ -22,7 +22,7 @@ def seasons(d, need=.3):
     return [(d.index[a], d.index[b - 1], float(v[b] - v[a])) for a, b in out]              # first day of the rise, last day, size
 def hour_table():
     """Price at 01:00 of the NEXT day, set on the day whose close it follows: list A, 2022 to 2026-08."""
-    PC, PV, *_ = h.tables(); d = o.months(PC, PV, 0, 60, "2022-01-01", "2026-08-01"); need = {(c, m) for c, m in d[["coin", "month"]].itertuples(index=False)} | {("BTCUSDT", m) for m in d.month.unique()}; need |= {(c, m - pd.offsets.MonthBegin(1)) for c, m in need if m > pd.Timestamp("2022-01-01")}; need |= {(c, m + pd.offsets.MonthBegin(1)) for c, m in need if m < pd.Timestamp("2026-08-01")}
+    PC, PV, *_ = o.tables(); d = o.months(PC, PV, 0, 60, "2022-01-01", "2026-08-01"); need = {(c, m) for c, m in d[["coin", "month"]].itertuples(index=False)} | {("BTCUSDT", m) for m in d.month.unique()}; need |= {(c, m - pd.offsets.MonthBegin(1)) for c, m in need if m > pd.Timestamp("2022-01-01")}; need |= {(c, m + pd.offsets.MonthBegin(1)) for c, m in need if m < pd.Timestamp("2026-08-01")}
     def one(a):
         for k in range(4):
             try: x = o.hour_file(a[0], a[1], "perp"); return a, x[x.index.hour == 1].o
@@ -70,18 +70,19 @@ def table(u, v, block=30):
     return out
 def highs_of(D, ups):
     """Day's high over the close before, less 1: the exchange's mark where the traded high was 30 % or more up, the traded one elsewhere."""
-    G = pd.read_pickle(O / "highs.pkl"); PC = h.tables()[0].ffill(); H, need = {}, []
+    G = pd.read_pickle(O / "highs.pkl"); PC = o.tables()[0].ffill(); H, need = {}, []
     for c, m, x in G:
         if (c, m) not in ups: continue
-        c0 = PC[c].at[m - D1]; prev = np.r_[c0, x.c.to_numpy()[:-1]]; s = pd.Series(x.h.to_numpy() / prev - 1, x.index); H[c, m] = (s, pd.Series(prev, x.index)); need += [(c, m)] if s.max() >= .3 else []
+        if c in o.SPLIT["perp"]: x = x.copy(); x.loc[:pd.Timestamp(o.SPLIT["perp"][c][0]) - D1] *= o.SPLIT["perp"][c][1]
+        c0 = PC[c].at[m - D1]; prev = np.r_[c0, x.c.to_numpy()[:-1]]; s = pd.Series(x.h.to_numpy() / prev - 1, x.index); H[c, m] = (s, pd.Series(prev, x.index)); need += [(c, m)] if s.max() >= .3 and c not in o.SPLIT["perp"] else []        # around an exchange of tokens the mark is still in the old coin: the traded high is kept
     with ThreadPoolExecutor(16) as ex: M = dict(zip(need, ex.map(lambda a: mark_high(*a), need)))
     n = 0
     for k, x in M.items():
         if x is None: n += 1; continue
         s, prev = H[k]; y = (x[~x.index.duplicated()].reindex(s.index) / prev - 1); H[k] = (y.fillna(s), prev)
-    out = {}; [out.setdefault(c, []).append(s) for (c, m), (s, _) in sorted(H.items(), key=lambda a: a[0][1])]; print("marks read for", len(need), "coin-months,", n, "without a mark file"); return {c: (lambda x: x[~x.index.duplicated()])(pd.concat(v)) for c, v in out.items()}
+    out = {}; [out.setdefault(c, []).append(s) for (c, m), (s, _) in sorted(H.items(), key=lambda a: a[0][1])]; print("coin-months without a day's high:", len(ups - set(H)), sorted((c, str(m)[:7]) for c, m in ups - set(H))[:6]); print("marks read for", len(need), "coin-months,", n, "without a mark file"); return {c: (lambda x: x[~x.index.duplicated()])(pd.concat(v)) for c, v in out.items()}
 def run():
-    import costs; PC, PV, SC, SV, F = h.tables(); B = pd.read_csv(O / "bot_days.csv.gz", parse_dates=["day"]); q = B[B.book == "replay"].set_index("day").gain_our_cost; bot = q.reindex(pd.date_range(q.index[0], Z)).fillna(0); X = {}; out = {}; days = {}
+    import costs; PC, PV, SC, SV, F = o.tables(); B = pd.read_csv(O / "bot_days.csv.gz", parse_dates=["day"]); q = B[B.book == "replay"].set_index("day").gain_our_cost; bot = q.reindex(pd.date_range(q.index[0], Z)).fillna(0); X = {}; out = {}; days = {}
     names = {h.base(c) for c in o.months(PC, PV, 0, 60, "2022-01-01", "2026-08-01").coin}; K = costs.contracts(names); on = lambda c, m: K.get(h.base(c), (0, "9"))[1] <= str(m.date())
     both = lambda lo, hi, least, **k: pd.concat([p.daily(SC, SV, None, lo, hi, "2018-01-01", "2021-12-31", least, **{a: v[0] for a, v in k.items()}), p.daily(PC, PV, F, lo, hi, "2022-01-01", "2026-08-31", least, **{a: v[1] for a, v in k.items()})])
     X["A"], X["B"] = both(0, 60, 8), both(100, 160, 15); X["C"] = p.daily(PC, PV, F, 0, 60, "2022-01-01", "2026-08-31", 15, allowed=on); late = (SC.ffill().shift(-1), PC.ffill().shift(-1)); rows = []; rng = np.random.default_rng(1); eps = {}
@@ -96,7 +97,7 @@ def run():
         if n != "C":
             L = both(0 if n == "A" else 100, 60 if n == "A" else 160, 8 if n == "A" else 15, fill=late); a, b = pair(bot, d, g, run=L, days=2), pair(bot, d, run=L, days=2); r["filled one day late"] = {k: {i: x[i] for i in ("RULE LESS BOT", "plain less bot", "rule less plain")} for k, x in table(a, b).items() if k in ("all", "2018-21", "2022-26")}
             gone = {C is SC: {(c, m) for m in pd.date_range("2018-01-01", "2026-08-01", freq="MS") for c in C if m - D1 <= last[c] < min(m + pd.offsets.MonthEnd(0), pd.Timestamp("2021-12-31") if C is SC else Z)} for C in (SC, PC) for last in [C.apply(pd.Series.last_valid_index)]}; Q = both(0 if n == "A" else 100, 60 if n == "A" else 160, 8 if n == "A" else 15, allowed=(lambda c, m: (c, m) not in gone[True], lambda c, m: (c, m) not in gone[False])); gq = gate(Q); r["without the coin-months that stop"] = {k: {i: x[i] for i in ("RULE LESS BOT", "plain less bot")} for k, x in table(pair(bot, Q, gq), pair(bot, Q)).items() if k in ("all", "2022-26")}
-            D = o.months(PC, PV, 0 if n == "A" else 100, 60 if n == "A" else 160, "2022-01-01", "2026-08-01"); H = highs_of(D, set(zip(D.coin, D.month))); k20 = 0., 50.
+            D = o.months(PC, PV, 0 if n == "A" else 100, 60 if n == "A" else 160, "2022-01-01", "2026-08-01", 8 if n == "A" else 15, half=False); assert all(D.groupby("month").size().reindex(pd.date_range("2022-01-01", "2026-08-01", freq="MS")).fillna(0).to_numpy() == d.coins.reindex(pd.date_range("2022-01-01", "2026-08-01", freq="MS")).fillna(0).to_numpy()), "not the list held"; H = highs_of(D, set(zip(D.coin, D.month))); k20 = 0., 50.
             for _ in range(60): m = sum(k20) / 2; k20 = (m, k20[1]) if h.fall(u.pair * m) < .2 else (k20[0], m)
             k = k20[1]; z = pair(bot, d)["size"]; r["size for a 20 % worst fall"] = round(k, 2); r["sold side then, share of the account: middle, most"] = [round(float((z * k)["2022":].median()), 3), round(float((z * k)["2022":].max()), 3)]
             for name, size in (("held whether in or out", z * k), ("the rule's days only", u["size"] * k)): e = episodes(D, size, PC, F, H); e["was"] = ["in" if g.reindex([t]).iloc[0] == 1 else "out" for t in e.on]; r[f"most one coin takes, % of the account, {name}"] = [f"{h.base(c)} {100 * x:.2f} {t.date()} ({w})" for c, x, t, w in e.head(6).itertuples(index=False)]; r[f"coins over 3 %, {name}"] = int((e.taken > .03).sum())

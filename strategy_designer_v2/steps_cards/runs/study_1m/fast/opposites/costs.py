@@ -7,7 +7,7 @@ def contracts(names):
 def members(PC, PV):
     D = {n: o.months(PC, PV, lo, hi, "2022-01-01", "2026-08-01") for n, (lo, hi) in o.LISTS.items()}; return D
 def books():
-    PC, PV, *_ = h.tables(); d = members(PC, PV); z = pd.concat([d["places 1 to 60"].assign(l="1 to 60"), d["places 101 to 160"].assign(l="101 to 160")]); z = z[z.month == "2026-08-01"]; K = contracts({h.base(c) for c in z.coin}); R = []
+    PC, PV, *_ = o.tables(); d = members(PC, PV); z = pd.concat([d["places 1 to 60"].assign(l="1 to 60"), d["places 101 to 160"].assign(l="101 to 160")]); z = z[z.month == "2026-08-01"]; K = contracts({h.base(c) for c in z.coin}); R = []
     for k in range(3):
         def one(b):
             x = ask(f"https://futures.kraken.com/derivatives/api/v3/orderbook?symbol={K[b][0]}")["orderBook"]; bid, a = sorted(x["bids"], reverse=True), sorted(x["asks"]); assert a[0][0] > bid[0][0]; mid = (bid[0][0] + a[0][0]) / 2; need, got, cash = 250., 0., 0.
@@ -19,7 +19,7 @@ def books():
         if k < 2: time.sleep(300)
     q = pd.DataFrame(R, columns=["picture", "coin", "bps"]).groupby("coin").bps.agg(["mean", "count"]); z = z.assign(base=z.coin.map(h.base)).drop_duplicates("base").set_index("base").join(q, how="inner"); z["asked by the scale"] = 1e4 * z.rate; z["cost a side now, fee in"] = 5 + z["mean"]; z[["l", "place", "asked by the scale", "cost a side now, fee in", "count"]].round(1).to_csv(o.H / "tables/kraken_books.csv"); print(z.groupby("l")[["asked by the scale", "cost a side now, fee in"]].describe().round(1).T.to_string()); print(z.nlargest(8, "mean")[["place", "mean"]].round(1).to_string())
 def run():
-    PC, PV, SC, SV, F = h.tables(); D = members(PC, PV); full = PC.ffill(); out = {}
+    PC, PV, SC, SV, F = o.tables(); D = members(PC, PV); full = PC.ffill(); out = {}
     def side(d):
         """day x coin: funding received by the shorts, shares of the account."""
         P = []

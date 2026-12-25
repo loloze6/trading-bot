@@ -3,17 +3,24 @@ Why this can't leak: the list and the share of a month use the 90 days before it
 import io, json, sys, urllib.request, zipfile; from pathlib import Path; import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent; FA = H.parent; sys.path[:0] = [str(FA / "later/held"), str(FA / "failed_rise")]; import held as h
 NOT = set(__import__("ast").literal_eval("'''" + (FA / "failed_rise/look.py").read_text().split('NOT = set("""')[1].split('"""')[0] + "'''").split()) | h.NOT - {"CAT"}; D1 = pd.Timedelta("1D"); O = Path("/root/opposites"); END = pd.Timestamp("2026-08-31")
+SPLIT = {"spot": {"COCOSUSDT": ("2021-01-23", 1000.), "DREPUSDT": ("2021-04-02", 100.), "BTCSTUSDT": ("2021-03-19", .1), "SUNUSDT": ("2021-06-18", .001)}, "perp": {"BNXUSDT": ("2023-02-22", .01)}}      # one coin exchanged for another number of coins: trading stopped 4 days (BNX 21) and started again at exactly that price (BNX x 0.0165)
+def tables():
+    """held.tables with the prices before an exchange of tokens put in the new coin: nobody gained or lost by it."""
+    PC, PV, SC, SV, F = h.tables(); PC, SC = PC.copy(), SC.copy()
+    for C, k in ((PC, "perp"), (SC, "spot")):
+        for c, (d, x) in SPLIT[k].items(): C.loc[:pd.Timestamp(d) - D1, c] *= x
+    return PC, PV, SC, SV, F
 LISTS = {"places 1 to 60": (0, 60), "places 1 to 100": (0, 100), "places 1 to 200": (0, 200), "places 101 to 160": (100, 160)}
 S = pd.read_csv(FA / "spread/by_coin.csv", index_col=0)[["2022", "2023", "2024", "2025", "2026"]].map(lambda v: float(str(v).split("±")[0]) if isinstance(v, str) else np.nan).bfill(axis=1)
 def rate(p, k, d): b = h.base(p); return S.at[b, str(max(d.year, 2022))] * 1e-4 if b in S.index and pd.notna(S.at[b, str(max(d.year, 2022))]) else h.rate(p, k, d)
 def ways(x):
     """x: prices, the first is the one sold at. Gain of a short of 1, both ways, and the daily way's trades (closing in included, first entry too)."""
     x = np.asarray(x, float); r = x[1:] / x[:-1] - 1; return 1 - x[-1] / x[0], -r.sum(), np.abs(r).sum()
-def months(C, V, lo, hi, a, z, least=15):
+def months(C, V, lo, hi, a, z, least=15, half=True):
     C = C[[p for p in C if h.base(p) not in NOT]]; V = V[C.columns]; born = C.apply(pd.Series.first_valid_index); full = C.ffill(); R = []
     for s in pd.date_range(a, z, freq="MS"):
         d = s - D1; e = min(s + pd.offsets.MonthEnd(0), END); w = V[d - 89 * D1:d].sum(); ok = [p for p in C if pd.notna(born[p]) and born[p] <= d - 89 * D1 and pd.notna(C.at[d, p])]; rank = w[ok].sort_values(ascending=False, kind="stable").index; L = [(k, p) for k, p in enumerate(rank) if lo <= k < hi and p != "BTCUSDT"]
-        if len(L) < max(least, (hi - lo) * .5 if hi > 60 else least): continue
+        if len(L) < max(least, (hi - lo) * .5 if hi > 60 and half else least): continue
         X = full.loc[d:e, [p for _, p in L]].to_numpy(float); r = X[1:] / X[:-1] - 1
         for j, (k, p) in enumerate(L): m, g, t = ways(X[:, j]); ln = np.log(X[:, j]); R.append((s, p, k, 1 / len(L), X[-1, j] / X[0, j] - 1, m, g, t, rate(p, k, s), float(r[:, j].max()), abs(ln[-1] - ln[0]) / max(np.abs(np.diff(ln)).sum(), 1e-9), len(r)))
     return pd.DataFrame(R, columns=["month", "coin", "place", "s", "move", "month_way", "day_way", "turn", "rate", "worst_day", "steady", "days"])
@@ -23,7 +30,7 @@ def stretch(g):
     for x in v: cur = max(cur + x, 0.); best = max(best, cur)
     return best
 def lists():
-    PC, PV, SC, SV, _ = h.tables(); D = {n: months(PC, PV, lo, hi, "2020-01-01", "2026-08-01") for n, (lo, hi) in LISTS.items()}; D["spot, places 1 to 60, 2018-21"] = months(SC, SV, 0, 60, "2018-01-01", "2021-12-01", 8); return D, PC, SC
+    PC, PV, SC, SV, _ = tables(); D = {n: months(PC, PV, lo, hi, "2020-01-01", "2026-08-01") for n, (lo, hi) in LISTS.items()}; D["spot, places 1 to 60, 2018-21"] = months(SC, SV, 0, 60, "2018-01-01", "2021-12-01", 8); return D, PC, SC
 def table(D):
     out = {}
     for n, d in D.items():

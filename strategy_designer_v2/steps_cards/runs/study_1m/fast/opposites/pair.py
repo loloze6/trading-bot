@@ -31,7 +31,7 @@ def test():
 if __name__ == "__main__":
     test()
     if sys.argv[1] == "run":
-        PC, PV, SC, SV, F = h.tables(); B = pd.read_csv("/root/opposites/bot_days.csv.gz", parse_dates=["day"]); assert B.day.max() <= Z; bots = {k: g.set_index("day") for k, g in B.groupby("book")}; bot = {k: g.gain_our_cost.reindex(pd.date_range(g.index[0], Z)).fillna(0) for k, g in bots.items()}; out, keep = {}, {}
+        PC, PV, SC, SV, F = o.tables(); B = pd.read_csv("/root/opposites/bot_days.csv.gz", parse_dates=["day"]); assert B.day.max() <= Z; bots = {k: g.set_index("day") for k, g in B.groupby("book")}; bot = {k: g.gain_our_cost.reindex(pd.date_range(g.index[0], Z)).fillna(0) for k, g in bots.items()}; out, keep = {}, {}
         old = daily(SC, SV, None, 0, 60, "2018-01-01", "2021-12-31"); X = {}
         for n, (lo, hi) in {"60 most traded, each day": (0, 60), "places 1 to 200, each day": (0, 200), "places 101 to 160, each day": (100, 160)}.items(): X[n] = daily(PC, PV, F, lo, hi, "2022-01-01", "2026-08-31")
         main = pd.concat([old, X["60 most traded, each day"]]); m0, _ = h.book(SC, SV, None, "2018-01-01", "2021-12-31", least=8); m1, _ = h.book(PC, PV, F, "2022-01-01", "2026-08-31")
