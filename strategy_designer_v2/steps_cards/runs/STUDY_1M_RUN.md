@@ -374,6 +374,8 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 72. **Touches what trades live: Kraken Futures' books empty for one to two minutes at 22:00 UTC, every evening since about 10 June 2026** (`fast/exits/RUN.md` section 8, fact C20; checker: HOLDS, part 25). The middle coin costs 31 bps a side instead of 10, a thin coin up to 19 %. Only hourly strategies send orders then: little money on average, one bad order possible. The live fills of 9 to 23 December 2026 (336, read by the design session on the operator's word): none at 22:00 UTC, one order refused at that hour (SHIB, 18 December): v8 has not paid for it. Left: the orders a year of v28's hourly strategies at that hour; under 0.1 % of the account a year it is a note on the live card, no change. Nothing live was touched.
 
+73. **Patient orders: closed, nothing to gain on busy coins either** (`fast/limits/RUN.md` finding 16; 24 hours, 7,156 paper orders, proven fills): -0.03 bps (error 0.63) at 15 minutes; BTC, ETH, XRP asked once more on new hours: 1.05 (0.73), under the 2 errors asked. Christmas Eve only.
+
 ## What these findings cover, and what they do not
 They measure **the strategies found so far**: simple price patterns, mostly daily, on 25 coins. Looked at only a little: decisions within the day (9 simple hourly rules). **Not looked at: the same patterns at smaller scales, machine learning, the crowd's emotions and mental shortcuts, pattern recognition and popular trading beliefs, strategies built on limit orders.** So they say what today's bot can earn, not what is reachable. The second wave (the operator, 2026-12-23, 23:30 Paris) looks there.
 
