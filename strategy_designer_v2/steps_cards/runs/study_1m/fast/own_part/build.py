@@ -13,10 +13,12 @@ def load():
     import exchanges as EX; ok = names(); D = {}
     for k in ("spot", "perp"): x = EX.read(k, L0); D[k] = {n: v[[c for c in v if ok(c)]] for n, v in x.items()}
     D["funding"] = EX.read("funding", L0); D["premium"] = pd.read_pickle(O / "premium.pkl") if (O / "premium.pkl").exists() else pd.DataFrame(); D["supply"] = json.loads((L0 / "supply.json").read_text()) if (L0 / "supply.json").exists() else {}
+    D["hour"] = pd.read_pickle(O / "hour.pkl") if (O / "hour.pkl").exists() else pd.DataFrame()
     D["held"] = {f.stem: pd.read_pickle(f) for f in (O / "held").glob("*.pkl")} if (O / "held").exists() else {}
     for p, d in EX.RENAMED["perp"].items():      # a name given to another coin: positions and premium cut on the same day
         for t in (D["held"],):
             if p in t: v = t[p]; t[p[:-4] + "OLDUSDT"], t[p] = v[v.index < d], v[v.index >= d]
+        if p in D["hour"]: v = D["hour"][p]; D["hour"][p[:-4] + "OLDUSDT"], D["hour"][p] = v.where(v.index < d), v.where(v.index >= d)
         if p in D["premium"]: v = D["premium"][p]; D["premium"][p[:-4] + "OLDUSDT"], D["premium"][p] = v.where(v.index < d), v.where(v.index >= d)
     return D
 def lists(D, n=100):
@@ -92,18 +94,26 @@ def signals(D, X, kind, r, c, b, own, s):
     S["contracts: over worth"] = h["oi_usd"] / worth; S["contracts: over dollars"] = h["oi_usd"] / S["volume: 30"]; S["contracts: change 1"] = oi / oi.shift(1) - 1; S["contracts: change 7"] = oi / oi.shift(7) - 1
     S["accounts: large"] = h["top_size"]; S["accounts: all"] = h["all_n"]; S["accounts: large, change 7"] = h["top_size"] - h["top_size"].shift(7); S["accounts: buyers over sellers"] = h["taker"]
     assert len(S) == 61, len(S); return S
-def targets(X, use, b, s, h, late=0):
-    """own part over h days from d (late: from d + late), in usual own swings; coins of the day's list; a coin that stops keeps its last price"""
-    P = X["real"].ffill(); last = P.index[-1]; R = P.shift(-h - late) / P.shift(-late) - 1; R[P.index + pd.Timedelta(days=h + late) > last] = np.nan; C = R.where(X["in"]).mean(axis=1); raw = (R - b.mul(C, axis=0)).where(use); return raw, raw / (s * h ** .5)
-def rows(D, L, say=None):
+def stops(X): P = X["real"]; e = P.apply(pd.Series.last_valid_index); return e[(e < P.index[-1]).fillna(False).to_numpy()]
+def targets(X, use, b, s, h, late=0, start=None):
+    """own part over h days from d's close (late: from d + late, over h days; start: from these prices, had after d's close, to d + h), and the same in usual own swings. A coin that stops (its last day with a trade is before the tables' last): from that day its move and its common part are 0"""
+    P = X["real"].ffill(); last = P.index[-1]; A = P.shift(-late) if start is None else start.reindex(index=P.index, columns=P.columns); step = [(P.shift(-late - k) / A - 1) for k in range(h + 1)]; end = P.index + pd.Timedelta(days=h + late) > last
+    C = [x.where(X["in"]).mean(axis=1) for x in step]; raw = step[h] - b.mul(C[h], axis=0)
+    for p, e in stops(X).items():
+        for k in range(h):
+            d = e - pd.Timedelta(days=late + k)          # k days are left to live after the start
+            if d in P.index and k + late >= 0: raw.at[d, p] = step[k].at[d, p] - b.at[d, p] * C[k][d]
+    raw = raw.where(use); raw[end] = np.nan; return raw, raw / (s * h ** .5)
+def rows(D, L, say=None, book=None):
     """one line a coin and day of its list: 61 ranks, targets (raw own part, scaled, late), b, s, turn"""
     out = []
     for kind in ("spot", "perp"):
         if not (L.kind == kind).any(): continue
         X = panel(D, kind, L, say); r, c, b, own, s = share(X); use = X["in"] & b.notna() & (s > 0); S = signals(D, X, kind, r, c, b, own, s); m = use.to_numpy(); day, col = np.nonzero(m); d = {"day": P_(X)[day], "pair": np.asarray(X["in"].columns)[col], "b": b.to_numpy()[m], "s": s.to_numpy()[m], "kind": kind}
-        for n, v in S.items(): d[n] = v.replace([np.inf, -np.inf], np.nan).where(use).rank(axis=1, pct=True).to_numpy("float32")[m]
+        for n, v in S.items(): v = v.replace([np.inf, -np.inf], np.nan).where(use); v = v.where(v.notna().sum(axis=1) >= .8 * use.sum(axis=1), np.nan); d[n] = v.rank(axis=1, pct=True).to_numpy("float32")[m]      # a hole must not name a coin
         for h in HS:
-            raw, y = targets(X, use, b, s, h); d[f"raw {h}"], d[f"y {h}"] = raw.to_numpy()[m], y.to_numpy()[m]; raw, y = targets(X, use, b, s, h, 1); d[f"late {h}"] = y.to_numpy()[m]
+            raw, y = targets(X, use, b, s, h); d[f"raw {h}"], d[f"y {h}"] = raw.to_numpy()[m], y.to_numpy()[m]; raw, y = targets(X, use, b, s, h, 1); d[f"late {h}"] = y.to_numpy()[m]; y = targets(X, use, b, s, h, start=D["hour"])[1] if kind == "perp" and len(D.get("hour", [])) else use * np.nan; d[f"hour {h}"] = y.to_numpy("float64")[m]; P = X["real"].ffill(); d[f"common {h}"] = (P.shift(-h) / P - 1).where(X["in"]).mean(axis=1).to_numpy()[day]
+        if kind == "perp" and book is not None: book["own"] = own.where(X["real"].notna(), 0.); book["common"] = c; book["stops"] = {p: str(e.date()) for p, e in stops(X).items()}; book["real"] = X["real"]; book["in"] = X["in"]; book["b"] = b
         out.append(pd.DataFrame(d))
     return pd.concat(out, ignore_index=True)
 def P_(X): return X["in"].index
@@ -114,5 +124,5 @@ def main(what):
         C = pd.read_csv(F / "checker/opposites_lists.csv.gz"); C = C[(C.place <= 110)]; m = L[L.kind == "perp"]; gap = []
         for q, g in m.groupby("month"): a = {p.replace("OLDUSDT", "USDT")[:-4] for p in g.pair}; k = C[C.month == str(q.date())]; f = set(k.coin[k.place <= 100]); gap.append((str(q.date()), len(a), len(a - set(k.coin)), len(f - a), sorted(f - a)[:6], sorted(a - set(k.coin))[:6]))
         G = pd.DataFrame(gap, columns=["month", "mine", "mine not in the checker's 110", "checker's 100 not in mine", "which", "which mine"]); print(G.iloc[:, 1:4].describe().round(1).to_string()); print(G[(G.iloc[:, 2] > 2) | (G.iloc[:, 3] > 2)].to_string()); assert not any(base(p) in NEVER for p in L.pair); return
-    say = []; T = rows(D, L, say); T.to_pickle(O / "rows.pkl"); print(len(T), "rows; pairs without a spot twin accepted (prices apart or too few days):", say[:40]); f = [c for c in T if ": " in c]; print(T.groupby([T.kind, T.day.dt.year]).agg(rows=("day", "size"), days=("day", "nunique")).to_string()); print((100 * T.groupby(T.day.dt.year)[f].agg(lambda x: x.isna().mean())).round(0).T.to_string())
+    say, bk = [], {}; T = rows(D, L, say, bk); T.to_pickle(O / "rows.pkl"); pd.to_pickle(bk, O / "book.pkl"); inlist = L[L.kind == "perp"].groupby("pair").month.max(); print("coins that stopped, last day with a trade (in the list within 40 days before):", {p: e for p, e in bk["stops"].items() if inlist[p] >= pd.Timestamp(e) - pd.Timedelta("40D")}); print("rows by quarter", T.groupby([T.kind, T.day.dt.to_period("Q")]).size().to_dict()); print(len(T), "rows; pairs without a spot twin accepted (prices apart or too few days):", say[:40]); f = [c for c in T if ": " in c]; print(T.groupby([T.kind, T.day.dt.year]).agg(rows=("day", "size"), days=("day", "nunique")).to_string()); print((100 * T.groupby(T.day.dt.year)[f].agg(lambda x: x.isna().mean())).round(0).T.to_string())
 if __name__ == "__main__": main(sys.argv[1])
