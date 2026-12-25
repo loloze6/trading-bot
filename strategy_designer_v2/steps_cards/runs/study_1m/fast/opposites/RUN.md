@@ -79,3 +79,34 @@ Files: `one_coin.py`, `highs.py`, `moment.py`, `within.py`; `tables/one_coin.jso
 **Expected (guesses):** the pair less the bot, a quarter: about +0.3 of Sharpe in 2022-26 (the years where the opposite was found), -0.2 in 2018-21, near +0.1 over all. 2021 alone: the opposite loses heavily from January to April, the bot gains, the pair still earns, at about half of the bot's Sharpe. Setting it each day instead of each month changes the pair by less than 0.1. The worst days of the pair are days when small coins jump while bitcoin stands, and the days after the bot turned long.
 **What it cannot say:** 2022-26 was seen (8 versions in `later/held`, and part 1); 2018-21 is paper for the sold side.
 **Why this can't leak:** list from the 90 days before each month, sizes from the days before each day, the replay's strategies chosen on the windows before; nothing after 2026-08-31.
+
+## Part 2, read (16:52 Paris): the opposite helps since 2022, takes away in 2021, and over all the gain is not shown
+**Sharpe (error by 30-day blocks), our costs, the 60 most traded sold and set again each day, a quarter of the risk:**
+
+| | All (2018-11 to 2026-08) | 2018-21 | 2022-26 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bot (replay) | 1.83 (0.38) | 2.54 | 1.31 (0.53) | 1.86 | 2.36 | 3.23 | 2.21 | 1.37 | 0.34 | 3.04 | 0.65 | 0.72 |
+| Opposite | 0.26 (0.35) | -0.55 | 0.81 (0.43) | -0.86 | 0.98 | -0.35 | **-2.26** | 1.07 | 0.48 | 1.01 | 0.85 | 0.50 |
+| Pair | 1.97 (0.38) | 2.44 | 1.63 (0.53) | 1.72 | 2.64 | 3.23 | 1.58 | 1.68 | 0.52 | 3.66 | 1.05 | 0.84 |
+| **Pair less bot** | **+0.14 (0.10)** | **-0.10 (0.21)** | **+0.31 (0.13)** | -0.14 | +0.28 | 0.00 | **-0.63 (0.38)** | +0.31 | +0.18 | +0.62 | +0.39 | +0.12 |
+
+Worst fall, bot then pair, everything brought to 10 % a year of swing: 17.5 and 15.9 % over all, 7.6 and 7.9 to 2021, 18.0 and 16.4 since.
+
+| Pair less bot | All | 2018-21 | 2022-26 |
+|---|---|---|---|
+| 60 most traded, half of the risk | -0.04 (0.29) | -0.76 (0.55) | +0.48 (0.36) |
+| 60 most traded, held by the month, a quarter | +0.16 (0.10) | -0.12 (0.20) | +0.35 (0.13) |
+| places 1 to 200, each day, a quarter | - | - | +0.19 (0.14) |
+| places 101 to 160, each day, a quarter | - | - | **+0.09 (0.14)** |
+| v8 in place of the replay (information) | +0.15 (0.10) | -0.09 (0.18) | +0.30 (0.12) |
+
+- **Under the 0.2 that part 4 asks over 2018-26,** and under it on both other lists since 2022. The gain is on the list and in the years where the opposite was found.
+- **2021 costs what one good year brings:** from January to April the average coin beat bitcoin by 50, 25, 24 and 36 points a month; the opposite lost each month, the pair kept 2.3 of the bot's 8.9 points in those four. It stayed above 0 in 2021 at a quarter (1.58), not at a half (-0.04).
+- **The 20 worst days of the pair are the bot's own worst days:** market falls (bitcoin down on 15 of the 20). The opposite gains on 14 of them, but at a quarter it returns little (8 November 2022: -2.9 becomes -1.7). On the other 6 the opposite loses too; on 5 of them the small coins rise more than bitcoin.
+- **2023 is where the bot fell most** (19.5 % at that swing); the opposite takes 2 points off it.
+- Setting it each day in place of each month costs the pair 0.02 to 0.04: small beside what it saves (part 1).
+**Expected against found:** 2022-26 +0.3: +0.31. 2018-21 -0.2: -0.10. Over all +0.1: +0.14. 2021 "about half of the bot's Sharpe": 1.58 for 2.21, better than guessed. Each day or each month under 0.1: right. **Worst days "when small coins jump": wrong, 6 of 20 only.**
+**What the +0.31 is worth:** two errors, but read on the years and the list where the opposite was found; not a proof.
+**Checked:** the day-by-day book's moves against part 1's sold side plus bitcoin's own days, month by month, 96 months: gap 0; tests on made-up prices. No other remake yet.
+**Limits:** funding is in the opposite, not in the bot (it holds 2 % of the account net long on average at size 1, so little); to 2021 the sold side is paper.
+Files: `pair.py`; `tables/pair.json`, `months.csv` (every month of the three), `pair_days.csv.gz` (the opposite books' net days).
