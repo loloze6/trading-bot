@@ -54,15 +54,16 @@ def panel(D, kind, L, say=None):
     X["born"] = born; m = pd.DataFrame(0, ix, cols, dtype="int16")
     for mo, g_ in L[L.kind == kind].groupby("month"): m.loc[mo:mo + pd.offsets.MonthEnd(0), g_.pair] = 1
     X["in"] = (m == 1) & X["real"].notna(); return X
-def share(X):
+def share(X, before=None):
     """daily moves, common move, share b known at each close, daily own part (with the b of the evening before), usual own swing"""
-    r = X["close"].pct_change(fill_method=None); c = r.where(X["in"]).mean(axis=1); b_ = r.mul(0.).add(c, axis=0); a = r.where(b_.notna()); b_ = b_.where(a.notna()); ro = lambda x: x.rolling(120, min_periods=60).mean(); cov = ro(a * b_) - ro(a) * ro(b_); var = ro(b_ ** 2) - ro(b_) ** 2; b = 2 / 3 * cov / var + 1 / 3; own = r - b.shift(1).mul(c, axis=0); s = own.rolling(90, min_periods=45).std(); return r, c, b, own, s
+    r = X["close"].pct_change(fill_method=None); c = r.where(X["in"]).mean(axis=1); c = c if before is None else c.where(X["in"].any(axis=1), before.reindex(c.index)); b_ = r.mul(0.).add(c, axis=0); a = r.where(b_.notna()); b_ = b_.where(a.notna()); ro = lambda x: x.rolling(120, min_periods=60).mean(); cov = ro(a * b_) - ro(a) * ro(b_); var = ro(b_ ** 2) - ro(b_) ** 2; b = 2 / 3 * cov / var + 1 / 3; own = r - b.shift(1).mul(c, axis=0); s = own.rolling(90, min_periods=45).std(); return r, c, b, own, s
 def signals(D, X, kind, r, c, b, own, s):
     P, V = X["close"], X["value"].where(X["value"] > 0); ix, cols = P.index, P.columns; M = lambda x, n, k=None: x.rolling(n, min_periods=k or max(1, int(.7 * n))); S = {}; lp = np.log(P)
     for n in (1, 3, 7, 14, 30, 90): S[f"moves: own {n}"] = M(own, n).mean()
-    for n in (1, 7, 30, 90, 180, 365): S[f"moves: whole {n}"] = lp - lp.shift(n)
+    young = lp - lp.bfill().iloc[0].where(lp.notna().any())
+    for n in (1, 7, 30, 90, 180, 365): S[f"moves: whole {n}"] = (lp - lp.shift(n)) if n < 180 else (lp - lp.shift(n)).where(lp.shift(n).notna(), young)      # a coin younger than the stretch: since its first day
     btc = lp["BTCUSDT"] if "BTCUSDT" in lp else lp.mean(axis=1) * np.nan; S["moves: less BTC 30"] = (lp - lp.shift(30)).sub(btc - btc.shift(30), axis=0); S["moves: 30 before the last 7"] = lp.shift(7) - lp.shift(37); S["moves: largest rise 30"] = M(r, 30).max()
-    for n in (20, 90, 365): S[f"shape: under the high {n}"] = P / M(P, n).max() - 1
+    for n in (20, 90, 365): S[f"shape: under the high {n}"] = P / M(P, n, 60 if n == 365 else None).max() - 1
     for n in (20, 90): S[f"shape: over the low {n}"] = P / M(P, n).min() - 1
     S["shape: rising days 30"] = M((r > 0).where(r.notna()).astype(float), 30).mean(); S["shape: lean 30"] = M(r, 30).skew(); S["shape: straight 30"] = M(r, 30).sum().abs() / M(r.abs(), 30).sum()
     w = {n: M(r, n).std() for n in (7, 30, 90)}
@@ -72,7 +73,7 @@ def signals(D, X, kind, r, c, b, own, s):
     for n in (1, 7, 30): S[f"volume: buyers {n}"] = M(X["buy"], n).sum() / M(V, n).sum()
     S["volume: move a dollar 30"] = M(r.abs() / V, 30).mean()
     if kind == "perp":
-        q = lambda n: M(V, n).sum() / (M(V, n).sum() + M(X["spotv"].fillna(0), n).sum()); S["perp: part 30"] = q(30).where(X["spotv"].notna().cumsum() > 0); S["perp: part 30 less 90"] = (q(30) - q(90)).where(X["spotv"].notna().cumsum() > 0)
+        q = lambda n: M(V, n).sum() / (M(V, n).sum() + M(X["spotv"].fillna(0), n).sum()); S["perp: part 30"] = q(30); S["perp: part 30 less 90"] = q(30) - q(90)      # no pair on Binance's spot: all of it is perpetual
     else: S["perp: part 30"] = S["perp: part 30 less 90"] = P * np.nan
     S["size: age"] = pd.DataFrame({p: (ix - X["born"][p]).days if pd.notna(X["born"][p]) else np.nan for p in cols}, ix).where(lambda x: x >= 0)
     sup, mx = pd.DataFrame(np.nan, ix, cols), pd.DataFrame(np.nan, ix, cols); real = X["real"]
@@ -106,10 +107,10 @@ def targets(X, use, b, s, h, late=0, start=None):
     raw = raw.where(use); raw[end] = np.nan; return raw, raw / (s * h ** .5)
 def rows(D, L, say=None, book=None):
     """one line a coin and day of its list: 61 ranks, targets (raw own part, scaled, late), b, s, turn"""
-    out = []
+    out, before = [], None
     for kind in ("spot", "perp"):
         if not (L.kind == kind).any(): continue
-        X = panel(D, kind, L, say); r, c, b, own, s = share(X); use = X["in"] & b.notna() & (s > 0); S = signals(D, X, kind, r, c, b, own, s); m = use.to_numpy(); day, col = np.nonzero(m); d = {"day": P_(X)[day], "pair": np.asarray(X["in"].columns)[col], "b": b.to_numpy()[m], "s": s.to_numpy()[m], "kind": kind}
+        X = panel(D, kind, L, say); r, c, b, own, s = share(X, before); before = c; use = X["in"] & b.notna() & (s > 0); S = signals(D, X, kind, r, c, b, own, s); m = use.to_numpy(); day, col = np.nonzero(m); d = {"day": P_(X)[day], "pair": np.asarray(X["in"].columns)[col], "b": b.to_numpy()[m], "s": s.to_numpy()[m], "kind": kind}
         for n, v in S.items(): v = v.replace([np.inf, -np.inf], np.nan).where(use); v = v.where(v.notna().sum(axis=1) >= .8 * use.sum(axis=1), np.nan); d[n] = v.rank(axis=1, pct=True).to_numpy("float32")[m]      # a hole must not name a coin
         for h in HS:
             raw, y = targets(X, use, b, s, h); d[f"raw {h}"], d[f"y {h}"] = raw.to_numpy()[m], y.to_numpy()[m]; raw, y = targets(X, use, b, s, h, 1); d[f"late {h}"] = y.to_numpy()[m]; y = targets(X, use, b, s, h, start=D["hour"])[1] if kind == "perp" and len(D.get("hour", [])) else use * np.nan; d[f"hour {h}"] = y.to_numpy("float64")[m]; P = X["real"].ffill(); d[f"common {h}"] = (P.shift(-h) / P - 1).where(X["in"]).mean(axis=1).to_numpy()[day]
