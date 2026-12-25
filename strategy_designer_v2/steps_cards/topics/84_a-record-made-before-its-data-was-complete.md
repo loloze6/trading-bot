@@ -1,0 +1,39 @@
+# Topic 84: a record made before its data was complete
+
+Status: open (a proposal for the operator; nothing built, nothing merged)  
+Where: `orchestration/common_record/`, and every reader of its records: the honest replay, `combine`, `path_to_live`  
+Opened: 2026-12-25, by the 1M study (finding 76 of `runs/STUDY_1M_RUN.md`), asked by the design session
+
+## Question
+How do we know, when we read a strategy's record, that a coin is absent for a good reason, and not because it was never run?
+
+## Seen
+- **Finding 76 (2026-12-25).** 10,101 of the 127,882 coin-windows asked of the 291 books that chose or judged v28 have no row and no reason valid today: hourly 33 %, 4-hour 27 %, daily 4 %. All are in records made on or before 2026-12-05; the 52 books made since have none.
+- **Why:** 9 coins got their hourly and 4-hour prices on 2026-12-05 and only v8's 4 short-bar records were made again; most hourly prices stopped at 2025-12-31 then; the warm-up asked was longer before 2026-12-04 (topic 62). `common_record` does not call again a step whose output exists, whatever changed since.
+- **What it did:** an absent coin counts as a gain of 0. v28's committed honest figure falls from +67.6 to +36.5 % a year at a 20 % worst fall once the missing windows are run (first result, being checked). v8's records were whole, v28's were not.
+- **The same fault made by hand the same night** (finding 70): six strategies never run in 2025-26, counted as 0, because a list of jobs was trusted instead of the files.
+- `path_to_live.py` (line 185) asks whether a strategy has anything at all on a coin: it cannot see a hole inside.
+- **How many records are stale today, and the time to make them again:** being counted.
+
+## Why it matters
+A choice between two portfolios can rest on what was not run, and nothing says so.
+
+## Options
+| Option | Gain | Risk |
+|---|---|---|
+| A. One check, used by every reader: each coin-window asked is present, or absent with a reason the engine's own rule gives today; else the reader stops and lists what to run | the fault cannot pass unseen, whatever its cause | a reader that worked stops until the list is run; it costs a read of files at each call |
+| B. Each record says what it was made with (last day of each price file, warm-up asked, version of the engine), and what is stale is listed | says WHY before a reader asks; finds prices corrected since, which A cannot see | older records lack it: they are stale by definition, or trusted once by A |
+| C. Make all records again now and then, without a check | simple | the fault comes back with the next change, unseen |
+
+Recommended: **A first, then B.** A is small (the study's `later/two/complete.py` is a working draft of it), general, and would have stopped both faults of that night. B after, for prices that change under a record. A refusal is a gate, which our rules ask the operator to decide: it is proposed because a hole is not a risk taken, it is a wrong figure.
+
+## Decisions
+| Date | Decision | By | Why | Rejected, and why |
+|---|---|---|---|---|
+| | | | | |
+
+## Status and next
+Waiting for the operator, after the effect on v28's choice is known (2026-12-25, afternoon). On their go: A built in `common/`, with its card's line and a test holding a record with a hole; the stale records made again; v28's tests 2 and 3 read again.
+
+## Links
+`runs/STUDY_1M_RUN.md` findings 70, 74, 76; `runs/study_1m/fast/pull/RUN.md`; `runs/study_1m/fast/later/two/complete.py`; topics 62, 77, 81; `runs/V28_CHOICE_RUN.md`.
