@@ -57,7 +57,7 @@ def program(K, Cm, cmp, seeds=()):
     pad = lambda M: hstack([csr_matrix(M), csr_matrix((M.shape[0], m))]).tocsr(); cost = np.r_[np.zeros(n), [Cm[i, j] for i, j in pr]]; base = [L(pad(A_), -np.inf, 1), L(Z.tocsr(), -np.inf, 1), L(pad(sz), size, size)]; I = np.r_[np.ones(n), np.zeros(m)]; r = milp(cost, constraints=base, integrality=I, bounds=b1, options=op); st.append(r.status); H = lambda x: [K[i] for i in range(n) if x[i] > .5]; best = float(r.fun); out = {"rule": H(r.x)}
     for s in seeds:
         g = np.random.default_rng(1000 + s).random(n); q = milp(g, constraints=[L(A_, -np.inf, 1), L(sz, size, size)], integrality=np.ones(n), bounds=b1, options=op); out["any", s] = H(q.x); st.append(q.status)
-        q = milp(np.r_[g, np.zeros(m)], constraints=[*base, L(cost[None], -np.inf, best * 1.02 + 1e-9)], integrality=I, bounds=b1, options={"time_limit": 120, "mip_rel_gap": .001}); st.append(q.status if q.x is not None else 9); out["near", s] = H(q.x) if q.x is not None else out["rule"]
+        q = milp(np.r_[g, np.zeros(m)], constraints=[*base, L(cost[None], -np.inf, best * 1.02 + 1e-9)], integrality=I, bounds=b1, options={"time_limit": 30, "mip_rel_gap": .02}); st.append(q.status if q.x is not None else 9); out["near", s] = H(q.x) if q.x is not None else out["rule"]
     return out, size, best, st
 def date(a):
     kind, k, seeds = a; X = pd.read_pickle(C / f"walk_{kind}.pkl"); six = set(pd.read_pickle(C / "step6.pkl")[k]); B = {}
@@ -86,7 +86,7 @@ def walk():
     J["theirs, whole, shared with v28's replay"] = th; (O.H / "walk_again.json").write_text(json.dumps(J, indent=1) + "\n"); [print(k, json.dumps(v)) for k, v in J.items()]
 def tied():
     J = json.loads((O.H / "walk_again.json").read_text())
-    for kind in ("whole", "committed"):
+    for kind in sys.argv[2:] or ("whole",):
         r = go(kind, tuple(range(20))); rule = pd.concat([x[6]["rule"] for x in r]).sort_index()
         for n, lab in (("any", "any largest set"), ("near", "near tie, score within 2 %")):
             F = [fig(pd.concat([x[6][n, s] for x in r]).sort_index()) for s in range(20)]; q = lambda c: [round(float(np.quantile([z[c] for z in F], a)), 3) for a in (0, .1, .5, .9, 1)]; J[f"{kind}: {lab}, 20 walks: lowest, 1 in 10, middle, 9 in 10, highest"] = {c: q(c) for c in ("% a year", "size", "Sharpe", "2018-21", "2022-24", "2025-26")} | {"names other than the rule's, a date": round(float(np.mean([len(set(x[5][n, s]) - set(x[5]["rule"])) for x in r for s in range(20)])), 1), "the rule's own rank by % a year, of 20": int(sum(z["% a year"] < fig(rule)["% a year"] for z in F)), "solver": sorted({int(s) for x in r for s in x[4]})}
