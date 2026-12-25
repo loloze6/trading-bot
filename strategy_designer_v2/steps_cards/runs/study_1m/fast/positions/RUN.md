@@ -102,3 +102,8 @@ Ordinary-state test there: -0.20 and 0.37. The test was written for our 25 coins
 | Figure | open contracts, all accounts' and large accounts' side, options' swing (BTC) | buyers' share of trades from the same files; Kraken's own counts; ETH's options index |
 | Use | alone, on 20-day highs, coins against coins | as a condition on the bot's own bets (one reason to try: the crowd's side adds to the trend, and the bot follows trends; but it is the same bet on rises) |
 | Time | 4 h to 5 days | weeks |
+
+## The hole of 2022 (written 2026-12-25, before the rerun)
+Binance's monthly files miss 2022-02-26 to 28 and 2022-04-01 and 02 for 48 perpetuals. `universe.py` asks for 30 days of volume without a gap, so each of these coins left the list of the 25 most traded for a month after each hole:
+from 2022-02-26 to 05-16, on 68 days of 1,096, about 10 coins of 25 were not the right ones (LUNA, SOL, XRP, FTM, SAND, NEAR, WAVES were out). Our own 25 coins (Kraken's prices) are not touched. The lists by quarter of `moving/` do not change.
+Now `fetch_perps.py holes`, then `stands.py time` and `pairs.py` again; nothing else changes. **Expected:** no verdict moves; Sharpe of the whole within 0.3 of the first, 2022 within 0.8.
