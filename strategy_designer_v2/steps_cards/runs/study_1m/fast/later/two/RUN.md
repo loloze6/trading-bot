@@ -158,3 +158,5 @@ Traded a day, % of the coin's money: v8 10.6, netted 7.7 to 9.3; v28 31.0, nette
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
 | v28's lead over v8 is not proven on alike coins nor on the bot's; nothing shows our coins make it | net +18 (31) alike, -13 (37) the bot's; before costs +103 (28), +99 (33) | 2022-26, the bot's 24 coins, 148 alike | v28 trades 3 times as much and earns less a dollar traded: the cost takes the lead | without 2022: -13 (33), -45 (42); 2026: -69 (30), -112 (62) | the choice v8 / v28; netted or cheaper orders are worth more to v28 | `later/two/RUN.md` |
+
+**The 12-month match and the settling run, their lists checked (06:10 Paris):** both compared with the files, not the job lists: 4,429 and 2,871 coin-windows still to run, exactly what their runs will do; no hole besides. Their judges now stop on a missing one too.
