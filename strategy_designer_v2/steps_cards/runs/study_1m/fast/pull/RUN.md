@@ -76,9 +76,10 @@ A witness: the whole runs on the traded prices from 2022, made apart, give 1.76 
 ### Which of our figures read the incomplete records (listed, not remade)
 | Reads | Figures | How far off |
 |---|---|---|
-| The spot records in ALL periods | **B3** (117, 71, 15 bps a dollar traded, `fade/`), B13's ideas not in the bot, D1's book | B3 the most: on this replay, net a dollar, 2025-26 goes 9.6 to 5.1, 2018-21 47.4 to 45.3 |
+| The spot records in ALL periods | **B3** (117, 71, 15 bps a dollar traded, `fade/`) | B3 the most: on this replay, net a dollar, 2025-26 goes 9.6 to 5.1, 2018-21 47.4 to 45.3 |
 | The replay to 2021 (`bot_positions_to_2021`, `bot_by_strategy_to_2021`, `bot_daily` before 2022) | the "to 2021" side of B5, B11, B12, B14, B15, B27, B29, B31, B32, B33 and of the C-facts that read the bot | small: Sharpe about +0.07, link 0.99; the hourly line 0.60 to 0.76 bps a day |
 | The joined runs from 2022 | the "since 2022" side of the same | not touched |
+| Each idea's own research record, on its own coins | D1, the ideas of B13 | not these holes; whether research records have holes of their own was not checked |
 | Prices only | B16's price counts, B20 to B26 | not touched |
 
 Sorted by which files the scripts name, not by remaking each: a figure may move less or more than the line says.
