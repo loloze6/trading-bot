@@ -1,5 +1,5 @@
 # Dig 22 `own_part`: trees taught on a coin's own part of its move (from 2026-12-25, 23:45 Paris)
-Brief: `../BRIEFS.md`, "Dig 22". **State: design, nothing taught, nothing read.** Sent to the main checker before any computation.
+Brief: `../BRIEFS.md`, "Dig 22". **State: design, nothing taught, nothing read.** Sent to the main checker before any computation. (Premium, 3 signals, added at 23:58, forgotten in the first commit; nothing had been computed.)
 
 # Written before any figure
 ## The question, in plain words
@@ -11,6 +11,7 @@ On a day, about 63 of 100 of a coin's move is common to all. The rest is its OWN
 - **List of the time:** each month, Binance's dollar perpetuals ranked by dollars traded over the 90 days before; first traded 90 days before or more; traded the day before; places 1 to 100. Dead ones in. Out: stable coins, metals, stocks, funds, indexes, wrapped and leveraged tokens (`failed_rise/look.py` NOT, `cross_section_wide.py` OUT, `checker/not_coins.json`). ICP, CVX, QNT, MANA are never fetched, by name. Compared with the checker's own list (`checker/opposites_lists.csv.gz`), gaps said.
 - **To teach before September 2020** (few perpetuals): the same rule on Binance's spot pairs, 2018-01 to 2020-08. Never forecast there.
 - **Mended prices:** `later/exchanges.py` (exchanged tokens; LUNA, PUMP, LIT: the name given to another coin is cut in two; the days missing in early 2022 filled by `later/data.py holes`). It stops on an unknown case; a stop is looked at and said, never silenced.
+- **Older days of a perpetual:** its price before its first day is carried back with the moves of the same coin on spot (the pair is accepted if both prices agree within 5 % on their common days); used for signals, b and s only, never for a target.
 - **Common move** of a stretch: the average, equal parts, of the moves of the coins of the list on day d. **Share b** of a coin: the slope of its daily moves on the common one over the 120 days to d (60 needed), then 2/3 of it + 1/3 (the usual pull towards 1).
 - **Own part over h days** = its move from d to d+h, less b x the common move from d to d+h. A coin that stops keeps its last price.
 - **Usual own swing s:** spread of its daily own parts over the 90 days to d (45 needed).
@@ -21,7 +22,7 @@ LightGBM, 200 trees, step 0.03, 15 leaves, at least 1,000 rows a leaf, half the 
 **Walk:** a new model each quarter, first 2021-01-01, last 2026-07-01 (23). Taught on every day before (every 2nd day at h = 10, `walk.py`'s h // 4 rule) whose outcome ends 2 days or more before the quarter.
 **Signals enter as their rank among the coins of the list that day** (0 to 1; missing stays missing). Why: the target compares coins of one day; a raw level would tell the trees the date or the market. This is the design's main choice; it is made once.
 
-## What the model reads: 58 signals, all at the close of d
+## What the model reads: 61 signals, all at the close of d
 | Family | Signals | Delay |
 |---|---|---|
 | Past moves (15) | own part over 1, 3, 7, 14, 30, 90 days; whole move over 1, 7, 30, 90, 180, 365; the same less BTC's over 30; move of the 30 days before the last 7; largest daily rise of 30 days | none: closed days |
@@ -29,8 +30,9 @@ LightGBM, 200 trees, step 0.03, 15 leaves, at least 1,000 rows a leaf, half the 
 | Swing (7) | whole swing 7, 30, 90; own swing 30; 7 over 90; share b; the day's high over the close, mean of 7 | none |
 | Volume (9) | dollars 30; 1 over 30; 7 over 90; place change against 90 days ago; dollars a trade over its 90-day usual; buyers' share 1, 7, 30; move a dollar traded (30) | none |
 | Perpetual against spot (2) | perpetual's part of the dollars, 30 days; its change against 90 | none |
-| Age and size (5) | days since first listed on Binance; worth (coins in circulation x price); dollars traded over worth; growth of the coins in circulation over 12 months; share of the largest number of coins already out | the first Sunday's page of each month (CoinMarketCap as published then), used from the day after; missing before 2020-12 |
+| Age and size (5) | days since first listed on Binance; worth (coins in circulation x price); dollars traded over worth; growth of the coins in circulation over 12 months; share of the largest number of coins already out | the first Sunday's page of each month (CoinMarketCap as published then), used from the day after, a name accepted only if its page price is within 20 % of ours; missing before 2020-12 |
 | Funding (4) | paid the last day, 7, 30 days; 7 less 30 | prints of the day itself |
+| Premium (3) | the perpetual's gap to its index at the close; mean of 7, of 30 days | the day's own candle |
 | Open contracts (4) | dollars over worth; over dollars traded (30); change in coins over 1 and 7 days | last row stamped 23:50 or before; missing before about 2021-12 for most |
 | Accounts (4) | long over short: large by size, all accounts, change of the first over 7 days; buyers' over sellers' volume | the same |
 
