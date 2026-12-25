@@ -29,6 +29,7 @@
 | 28 | F16 settled (LONG.md): the money of 12 or 24 months close too | HOLDS: 16.8 (9.9) for 17.1 net in 2022-24, 9.5 (10.3) for 8.8; our coins' advantage is not shown | `fact_choice3.py` |
 | 29 | finding 76, v28's honest figure on whole records; test 3's records | HOLDS, rebuilt without the author's files: 67.6 % a year becomes 36.5 %, nearly all of it the size; test 3 had no hole for want of dates, but its own guard would not see one | `whole_own.py` |
 | 30 | v8's own final test (December), on whole records | HOLDS: passes the five checks, Sharpe 1.479 to 1.496; but it cannot see the last 20 months: v8 could have lost 16 % since January 2025 and still pass | `v8_final.py` |
+| 31 | finding 82: on whole records today's rules do not choose v28 | HOLDS, the same 33 found from other machines' records; but v28 less 3 strategies is a largest set too: the 8 other changes are the tie-break's | `choice_again.py`, `choice_again2.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -831,3 +832,38 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 
 **To say beside it:** these coins were new to v8 in December, no longer now. Same prices as December (Kraken spot, not the futures it trades), no stop, no account limit.
 **Files opened:** the test's record and `report.md` in `final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB`; the 15 strategies' records under that name (last bar checked: none after 31 August); the plans' configs; `kraken_<the 7 coins>USD` 1h, 4h, 1d; the author's `later/final_v8`; `rule.yaml` and the test's first record on GitHub. Not opened: days after 31 August, ICP, CVX, QNT, MANA.
+
+## 31. Finding 82: on whole records, today's rules do not choose v28
+**HOLDS: the same 33 strategies.** (`choice_again.py`; conditions committed before any choice, 6c10d1243f0.) My own reading of the days, boxes, evidence, links, integer programs and weights. Whole records: the 215 made again in full by other machines (212 of the 283 candidates), the rest as committed; none of the author's filled ones.
+
+| | Committed records | Whole records |
+|---|---|---|
+| Admitted, of 283: theirs; mine | 226; 226 | 222; 222 |
+| Chosen: theirs; mine, solved to optimality | 36; 36 | 33; 33 |
+| The same strategies, twins counted as one | **36 of 36: v28** | **33 of 33** |
+| Largest gap of weight | 0.00005 | 0.00006 |
+
+**Twins, not known before.** 22 of the 283 candidates are another candidate under a second name: the same gain on every day (16 groups on the committed records). By name, my committed choice differs from v28 by 2, my whole one from theirs by 2: all twins, with exactly the same score. So my condition "36 exactly" is met only with twins counted as one.
+- The rule's last tie, "then the first by key", is NOT applied: in the three groups v28 draws from, it holds the second name each time. The term that carries it (0.000000001 a rank) is far below the solver's own tolerance (1 in 10,000 of the score). Harmless on these coins, where twins earn the same; a fault in shared code all the same.
+
+**The reasons (3).** Right as stated, but one of the 12 who leave and one of the 9 who enter are twins: **11 leave, 8 enter.**
+- Two are shown to lose, both hourly, in falling calm: t -5.6 and -3.3. The same figures.
+- The nine others are still admitted, and each is the same bet as one now held (link 0.61 to 0.97). **But they were already the same bet on the committed records** (all but one link above 0.6 there too): nothing was learned about them. They go because the set was solved anew.
+- What did change: 189 pairs became the same bet with the missing days in, 36 stopped being so. That is why the largest set falls from 36 to 33.
+
+**Clear gap or near tie? (4) Both, one for each step of the rule.**
+
+| On whole records | Strategies | Score of the tie-break (lower wins) | Separate sources of gain held |
+|---|---|---|---|
+| v28 as it is | 36, not allowed: 2 lose, 3 pairs are the same bet | | 12.5 |
+| **v28 less 3** (the two, and `beed1e120a65`) | **33: a largest set too** | 82.0 | 12.7 |
+| The new choice | 33 | **73.7** (10 % less) | 14.4 |
+
+- **On the rule's first aim, the most distinct bets: a tie.** v28 less three strategies does as well as anything.
+- On its second, "move together least": the new choice wins by 10 %, beyond the 2 % I had set for a near tie. It wins by having fewer pairs that share a box (356 for 392), not by weaker links (0.21 on average in both).
+- **The names are fragile.** Leaving one window of 32 out of the committed records changes 3 to 11 of v28's members (nine windows tried, middle 5), and none changes the number, 36. The missing days changed 11: as many as the most fragile window, more than the usual one.
+- v28 and the new choice, as daily gains on the same whole records: link 0.97.
+
+**Step 5's answers.** The remade records turn seven candidates to "confirmed". With those answers 228 are admitted, still 33 chosen, 31 of them the same.
+
+**To say beside it:** "not chosen" is true and means little for eight of the eleven. What it says of v28 is narrow and solid: **three of its strategies would not be there** on whole records, two hourly ones because they are shown to lose, one 4-hour one because it repeats others. Nothing here compares gains, and no portfolio is proposed: these are the years everything was chosen on.

@@ -120,3 +120,37 @@ if __name__ == "__main__":
         five = {k: b for k, (a, b) in step5_now().items()}
         with ProcessPoolExecutor(3) as ex: r = dict(zip(("committed", "whole", "whole, step 5 of the remade records"), ex.map(one, [("committed", None, ()), ("whole", None, ()), ("whole", five, ())])))
         pd.to_pickle(r, C / "choose.pkl"); [print(k, v["admitted"], "admitted", v["size"], v["sum"], v["status"], "in v28", len(set(v["held"]) & set(V28))) for k, v in r.items()]
+def mat(r): i = {k: n for n, k in enumerate(r["K"])}; return i, r["C"], r["cmp"]
+def near():
+    r = pd.read_pickle(C / "choose.pkl"); w = pd.read_csv(os.environ["WHO"]); TH = {k: set(z[z.chosen].book) for k, z in w.groupby("records")}; o = {}; a, b = r["committed"], r["whole"]; ia, Ca, _ = mat(a); ib, Cb, cb = mat(b); E = cb & (Cb >= .6 - 1e-12); g = lambda i, M, x, y: round(float(M[i[x], i[y]]), 3) if x in i and y in i else None
+    Wa = weights(load("committed"), a["held"]); o["(1) committed: admitted, size, optimal, equals v28, largest gap of weight"] = [a["admitted"], a["size"], a["status"], set(a["held"]) == set(V28), round(max(abs(Wa.get(k, 0) - V28.get(k, 0)) for k in set(Wa) | set(V28)), 4)]
+    for n, z in (("whole", b), ("whole, step 5 of the remade records", r["whole, step 5 of the remade records"])): H = set(z["held"]); o[f"(2) {n}: admitted, size, sum, optimal; in v28; shared with the author's {len(TH['whole'])}"] = [z["admitted"], z["size"], z["sum"], z["status"], len(H & set(V28)), len(H & TH["whole"])]
+    o["mine not theirs; theirs not mine"] = [sorted(map(nm, set(b["held"]) - TH["whole"])), sorted(map(nm, TH["whole"] - set(b["held"])))]; t = [k for k in TH["whole"] if k in ib]; o["the author's set in my matrix: admitted, pairs that are the same bet, sum"] = [len(t), sum(bool(E[ib[x], ib[y]]) for i, x in enumerate(t) for y in t[i + 1:]), total(b["K"], Cb, cb, t)]
+    H = set(b["held"]); L = {}
+    for k in sorted(set(V28) - TH["whole"]):
+        if k not in ib: L[nm(k)] = [ROWS[k]["bar"], b["why"][k]]; continue
+        q = sorted(((g(ib, Cb, k, x), nm(x), "new" if x not in V28 else "v28", g(ia, Ca, k, x)) for x in TH["whole"] if x in ib and E[ib[k], ib[x]]), reverse=True); L[nm(k)] = [ROWS[k]["bar"], "admitted", "same bet as, link whole, link committed", q]
+    o["(3) the author's leavers"] = L; N = {}
+    for k in sorted(TH["whole"] - set(V28)): q = sorted(((g(ib, Cb, k, x), nm(x), g(ia, Ca, k, x)) for x in V28 if x in ib and E[ib[k], ib[x]]), reverse=True); N[nm(k)] = [ROWS[k]["bar"], "admitted on the committed" if k in ia else "refused there: " + a["why"][k], "v28's it is a copy of, link whole, committed", q]
+    o["(3) the author's newcomers"] = N; v = [k for k in V28 if k in ib]; bad = [(nm(x), nm(y), g(ib, Cb, x, y), g(ia, Ca, x, y)) for i, x in enumerate(v) for y in v[i + 1:] if E[ib[x], ib[y]]]; o["(4) v28 on whole records: members admitted; pairs now the same bet (link whole, committed)"] = [len(v), bad]
+    o["pairs within 0.02 of the bar, committed, whole, of pairs compared"] = [[int((np.abs(z["C"][np.triu(z["cmp"])] - .6) < .02).sum()), int(np.triu(z["cmp"]).sum())] for z in (a, b)]; both = [k for k in a["K"] if k in ib]; x, y = np.ix_([ia[k] for k in both], [ia[k] for k in both]), np.ix_([ib[k] for k in both], [ib[k] for k in both]); u = np.triu(np.ones((len(both),) * 2, bool), 1); ea, eb = (Ca >= .6 - 1e-12)[x] & a["cmp"][x], E[y]; o["pairs the same bet: on both, only committed, only whole"] = [int((ea & eb & u).sum()), int((ea & ~eb & u).sum()), int((~ea & eb & u).sum())]
+    f = canon(load("whole")); fa = canon(load("committed")); c_ = lambda z, f: {f[q] for q in z}; o["twins counted as one: committed, mine and v28 shared of 36; whole, mine and theirs shared of 33; v28 members out of theirs, newcomers"] = [len(c_(a["held"], fa) & c_(V28, fa)), len(c_(b["held"], f) & c_(TH["whole"], f)), len(c_(V28, f) - c_(TH["whole"], f)), len(c_(TH["whole"], f) - c_(V28, f))]; o["groups of twins, candidates in them: committed, whole"] = [[len(z), sum(map(len, z))] for z in (twins(load("committed")), twins(load("whole")))]
+    h, s, tot, st, k = solve(b["K"], Cb, cb, size=b["size"], want=set(V28)); o["(4) at the largest size, the set nearest v28: v28 members held, of those admitted; sum; more than the best, %; optimal"] = [k, len(v), tot, round(100 * (tot / b["sum"] - 1), 2), st]; pd.to_pickle(h, C / "nearest.pkl")
+    X = load("whole"); bk = lambda W_: pd.DataFrame({q: X[q][3] * z for q, z in W_.items()}).fillna(0).sum(axis=1)[np.isin(WIN, range(1, 33))]; Wb, Wh = weights(X, b["held"]), weights(X, h); d = {"v28": bk(V28), "new": bk(Wb), "nearest": bk(Wh), "theirs": bk(dict(zip(w[(w.records == "whole") & w.chosen].book, w[(w.records == "whole") & w.chosen].weight)))}; D = pd.DataFrame(d); o["daily link on whole records, v28 against: mine, the nearest, theirs; mine against theirs"] = [round(float(D.v28.corr(D[c])), 3) for c in ("new", "nearest", "theirs")] + [round(float(D.new.corr(D.theirs)), 3)]; o["weight by bar: v28, mine whole"] = [{q: round(sum(z for k, z in W_.items() if ROWS[k]["bar"] == q), 2) for q in ("1d", "4h", "1h")} for W_ in (V28, Wb)]
+    J = json.loads((O.H / "choice_again.json").read_text()) if (O.H / "choice_again.json").exists() else {}; J.update(o); (O.H / "choice_again.json").write_text(json.dumps(J, indent=1, default=str) + "\n"); [print(k, json.dumps(v, default=str)) for k, v in o.items()]
+def shake():
+    """the choice on the COMMITTED records with one window of 32 left out: how many of v28's 36 go"""
+    J = json.loads((O.H / "choice_again.json").read_text()); w = [2, 6, 10, 14, 18, 22, 26, 30, 32]
+    with ProcessPoolExecutor(4) as ex: r = list(ex.map(one, [("committed", None, (i,)) for i in w]))
+    f = canon(load("committed")); v = {f[k] for k in V28}; J["(4) committed records without one window, twins counted as one: window, admitted, size, v28 members out, newcomers, optimal"] = q = [[i, z["admitted"], z["size"], len(v - {f[k] for k in z["held"]}), len({f[k] for k in z["held"]} - v), z["status"]] for i, z in zip(w, r)]; (O.H / "choice_again.json").write_text(json.dumps(J, indent=1) + "\n"); print(q)
+def twins(X, tol=1e-6):
+    """groups of candidates whose own daily returns are the same to `tol` on every day: one strategy under several names"""
+    K = sorted(CAND); G = []
+    for k in K:
+        s = np.nan_to_num(X[k][3])
+        for q in G:
+            if np.abs(s - np.nan_to_num(X[q[0]][3])).max() <= tol: q.append(k); break
+        else: G.append([k])
+    return [q for q in G if len(q) > 1]
+def canon(X): f = {k: k for k in CAND}; [f.update({k: q[0] for k in q}) for q in twins(X)]; return f
+if __name__ == "__main__" and sys.argv[1] in ("near", "shake"): {"near": near, "shake": shake}[sys.argv[1]]()
