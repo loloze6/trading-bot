@@ -37,7 +37,7 @@ def proof():
             print(s["bar"], V.nm(s["k"]), m, "windows", flush=True)
     print("PROOF", ok, "of", n, "tables identical,", tr, "trades", bad); (H / "tables/proof.json").write_text(json.dumps({"tables compared": n, "identical": ok, "trades in them": tr, "different": bad, "last bar of the old records": str(last)}, indent=1) + "\n"); assert not bad
 def run():
-    assert json.loads((H / "tables/proof.json").read_text())["different"] == []; eng = V.engine(); t = time.time(); tot = 0
+    todo = {V.nm(k) for k in CNT[CNT.state == "ABSENT WITHOUT A REASON"].strategy}; assert not todo & {x[0] for x in json.loads((H / "tables/proof.json").read_text())["different"]}, "a strategy to run does not come back identical"; eng = V.engine(); t = time.time(); tot = 0
     with ThreadPoolExecutor(4) as pool:
         for s in B:
             z = CNT[(CNT.strategy == s["k"]) & (CNT.state == "ABSENT WITHOUT A REASON")]; want = {c: sorted(int(w) for w in g.window) for c, g in z.groupby("coin")}

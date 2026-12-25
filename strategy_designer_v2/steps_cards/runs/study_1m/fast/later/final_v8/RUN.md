@@ -11,3 +11,8 @@
 **Expected:** it still passes the five. Sharpe between 1.35 and 1.65, about 1.5: the most missing are two daily strategies that weigh a lot (077-01, a third; 067-02, a ninth) in the first year or so of each coin, which should add a little; the 40 of 2026 are hourly and 4-hour ones, which lost after costs on the bot's coins that year, and take a little away. Calmar is the closest to its line: between 1.1 and 1.5. Holding hardly moves (nearly all these coin-days already had another strategy).
 **What it cannot say:** whether v8 will gain. These coins are used, and I have already read v8 on five of them since 2022 (`../two/`), with another match and another cost scale: the guess above is not blind.
 **Why this can't leak:** finished plans; each window by the engine on data up to each bar; no day after 2026-08-31 in the folder it reads (asserted).
+
+## Before the reading (10:05 Paris)
+- **The count agrees:** remade here from the price files, the same windows asked for; 163 absent without a reason.
+- **The published answer comes back exactly** from the old records with the test's own code (the five figures, gap 0).
+- **Proof: 106 of 110 tables identical, bar by bar, 792 trades in them.** The 4 that differ are one strategy, 001-01 (RSI), by a rounding: position 0.2202 then, 0.2206 now, on some bars. Its warm-up is longer today, and an RSI remembers its first days. **It has no missing window, so nothing of it is run or changed;** the 14 strategies that are run all come back identical. (I had written "must come back identical" for all 15: it does not for that one.)
