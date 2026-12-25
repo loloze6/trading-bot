@@ -36,3 +36,22 @@ Ideas from a brief: nothing on average, before or after. Patterns and children: 
 **Not checked:** the 60 other books' files from the chart files; funding; the plan's t to the word; what an earlier campaign knew when the briefs were written.
 
 **Against my own plan:** I expected 0.15, not seen. Wrong.
+
+# After opening their figures (3d64e2c74c4; `second_compare.py`): HOLDS WITH CHANGES (the words, not the figures)
+| | theirs | mine |
+|---|---|---|
+| A, the question | 0.35 (0.13), 2.7 errors | 0.35 (0.13), 2.66 |
+| cost and long out | 0.41 (0.13), 3.0 | 0.41 (0.13), 3.1 with their "long" (share of what is held); 0.47, 3.9 with mine (share of all coin-days) |
+| past Sharpe | 0.74 (0.20) | 0.74 (0.21) |
+| the plan's own t | 0.11 (0.13) | 0.16 (0.13) by my reading of the plan, 0.20 (0.14) by the program's figure (56 books): not seen in any |
+| level, 177 books with both | | same figures to 4 decimals, same kinds |
+
+Book by book on the 61: A, B, average, slope, past Sharpe, cost, later net and gross equal to 4 decimals. The own t differs on 33 books (another reading of the plan's words).
+
+**Changes asked**
+1. "Seen" stays, by the rule. Add that it is seen on the larger of two errors; with both together it is 2.0 errors (2.2 once cost and long are out).
+2. "It is not the t the plan reads" is more than was shown: A's link less the own t's is 0.18, error 0.12, by families alone. Say: not seen on the plan's t; the difference is not shown.
+3. The level's errors draw families only. The later months are shared by all books: with months drawn again the error after 2021 is 0.12 for children (not 0.05) and 0.22 for patterns (not 0.15). Children 0.36 is still about 3 errors; patterns 0.51 is 2.3.
+4. Worth adding (post hoc): A to 2021 against A after 2021 is 0.54 (0.09, families) on the same 61. The t persists; what it gains is eaten by costs.
+
+Not read by me: what they wrote after the reading on the grown ideas (grown.py, held.py): seen in the same file, not checked.
