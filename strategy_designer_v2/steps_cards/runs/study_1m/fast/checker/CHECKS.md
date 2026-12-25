@@ -34,6 +34,7 @@
 | 33 | finding 84 (3), gains in falls to 2021 and since | HOLDS as measured (0.78 and 0.01); "nothing else" is too strong: what a strategy pays in costs persists too; nothing to choose on | `fall_again.py`, `fall_again2.py` |
 | 34 | finding 82, the walk: today's rules again at 24 dates | HOLDS: 43.7 % a year, Sharpe 1.956, for 43.6 and 1.957; between tied choices 36.5 to 51.0 % and 1.88 to 2.09 | `walk_again.py` |
 | 35 | dig 19 (the bot and its opposite), before its rule | my own lists and worst jumps, and the ways it could pass falsely; no result of the pair computed | `opposites_lists.py` |
+| 36 | finding 91, the bot's being right in the hard years | the figures HOLD; about 32 of the 50 bps of v8's fall is what choosing the worst years makes with a constant skill (5 in 100 as large); replay: 44 in 100. What fell is the timing of the market, not the choice of coins | `right_again.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -964,3 +965,41 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 10. **The bot itself is flattered:** its replay chose knowing step 5's answers. A hedge that pays in its bad years may only be repairing that.
 11. **0.2 of Sharpe is about one error** on eight years for two books that go together at 0.9 or so (a rough reckoning, to be made from their days). A pass by 0.2 on each list is one fact seen three times, not three.
 12. **Costs of setting it again each day,** on small coins at the year's own spread, and the reset filled at the very close it is computed from: one hour later beside.
+
+## 36. Finding 91: the bot's "being right" fell in 2022, 2025 and 2026
+**The figures HOLD. The fall is much smaller than it looks, because the hard years were chosen for being bad.** (`right_again.py`; my drift and the conditions committed before any figure, 43edac5f044.) My own positions: v8 at its filed weights; the replay's equal the confirmed walk's days exactly.
+**My drift, said first:** the average coin's mean daily move over ALL days since January 2016, up to the day before, the same for every coin.
+
+| Being right, bps a dollar held a day (error by months) | Good years | 2022, 25, 26 | Fall, in errors | 2025-26 |
+|---|---|---|---|---|
+| v8, claimed | 55 (12) | 4 (7) | 4.0 | |
+| v8, their drift, mine | 55 (11) | 4 (7) | 3.9 | -2 (8) |
+| **v8, my drift** | **46 (10)** | **-5 (7)** | **4.0** | **-9 (7)** |
+| Replay, claimed | 53 (14) | 23 (10) | 1.8 | 9 (10) |
+| Replay, their drift, mine | 53 (13) | 24 (9) | 1.8 | 9 (10) |
+| **Replay, my drift** | **45 (13)** | **13 (8)** | **2.1** | **2 (8)** |
+
+**THE TRAP.** The book's own 104 months (v8's) drawn again into nine years: the skill is then constant by construction. The three years with the lowest gain are called hard, as was done.
+
+| Gap of being right, six other years less the three | v8 | Replay |
+|---|---|---|
+| **By luck alone, middle (5 to 95 of 100)** | **32 (16 to 49)** | **33 (12 to 55)** |
+| Real gap, 2022, 25, 26 against the six others | 49 | 35 |
+| As large by luck, of 100 | **5.3** | **44** |
+
+- **v8: not told, by a hair** (I had asked under 5). About two thirds of its fall is what the choice of years makes by itself. "4 errors" must not be quoted: that test takes the years as given.
+- **Replay: mostly the choice of years.** Its own three lowest years are not even those: 2023, 2025, 2026.
+- **What owes less to a choice: now.** The last 20 months against all before: with a constant skill a gap as large at that place comes 0.5 time in 100 for v8 and 1.6 for the replay. But a stretch as low SOMEWHERE in such a history comes 16 and 40 times in 100. Before and after 2022: 51 to 16 for v8 (2.2 errors), 57 to 23 for the replay (1.7).
+
+**What fell: the timing of the market, not the choice of coins.** With each coin's link known at the date taken out:
+
+| bps a dollar held a day | v8, good | v8, hard | Replay, good | Replay, hard |
+|---|---|---|---|---|
+| **Coin choice** (position x the coin's move beyond its link x the market) | 9 (4) | **9 (3)** | 5 (3) | **5 (3)** |
+| **Market timing** | 36 (9) | **-13 (7)** | 39 (11) | **8 (9)** |
+
+Coin choice is small and the same in both kinds of years, 2025-26 included (8 (3) for v8). Being long on the days the market rises was four fifths of the money, and that is what went.
+
+**Who.** The longs, in 2022 as in 2025-26: v8's longs 46 (12) to -42 (22) in 2022 and -22 (10) in 2025-26. Its shorts did not fall: +117 (37) in 2022, 31 (17) since. All 15 strategies of v8 are lower a dollar held in the hard years; 3 make half of the fall (`cb9e472d5d4b` hourly, `0bc80c536cd5`, `9d13cf087af8`). In the replay 68 of 92 are lower, 6 make half.
+
+**To say beside it:** "v8 has been right less often since 2025; how much less than chance would show cannot be told from nine years. What stopped paying is being in the market on the right days; choosing among coins paid as before, little." v8 was chosen knowing all these years, which raises its good ones.
