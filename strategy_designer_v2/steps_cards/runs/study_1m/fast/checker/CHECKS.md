@@ -721,7 +721,7 @@ HOLDS MORE WEAKLY: the code is right, the days were not all there. Their conclus
 | Sentence | What the figures say |
 |---|---|
 | Switch | Not proven: v28 leads by +55 (52), and by nothing without its 10 best days |
-| Stay | Not supported either: v8 leads clearly in 2023 only, and has made nothing since January 2025 (-6 (90)) |
+| Stay | Not supported either: v8 leads in 2023 and in 2026 only, by under 2 errors each time, and has made nothing since January 2025 (-6 (90)) |
 | No difference shown | Supported. A true lead of v28 up to about 160 euros a year, or of v8 up to about 50, could hide |
 
 **What cannot be said.** Which will earn more from now on: both were chosen knowing these years and these coins, so every level is flattered. That v28 falls less: I said so from the partial files, and it was wrong. That dropping the hourly strategies would help: they were looked at after their loss was seen. Left out: stops, orders above 250 USD, the evening minute of C20.
