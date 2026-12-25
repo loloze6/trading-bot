@@ -32,3 +32,13 @@ Over the 291 books that were v28's candidates or its judge's: 10,101 coin-window
 3. Before 2026-12-04 a longer warm-up was asked (topic 62): young coins lost their first window (the daily holes).
 
 New records are whole. **What is not mended: nothing makes an old record again, nor tells it is incomplete, when data are added or the rule changes.**
+
+## The reason, years to 2024 alone (read 08:30 Paris, before 2025-26 was opened)
+Holes filled (3,757 of 3,757, none failed); `complete.py spot`: 80,325 asked, 0 holes. One vote a window, 19 windows.
+| Held by v28's replay, to 2024 | Sharpe before being picked | What the pull announces | Sharpe in the next 4 months (error) | Less the daily ones |
+|---|---|---|---|---|
+| Daily | 1.19 | 0.92 | 0.83 (0.22) | |
+| 4-hour | 1.61 | 1.44 | 1.16 (0.41) | +0.33 (1.0 error) |
+| Hourly | 1.10 | 0.92 | 0.60 (0.28) | -0.23 (0.9 error) |
+
+To 2024 nothing shows that the hourly ones fall more: they lose 0.50 of their record, the daily 0.36, and the gap is under its error. All those let in, held or not: the same (-0.23, 0.7 error). Their record before being picked was no better than the daily ones' (expected: 1.5 against 1.0; wrong).
