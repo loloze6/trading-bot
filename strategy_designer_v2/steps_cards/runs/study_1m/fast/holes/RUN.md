@@ -28,3 +28,48 @@ ICP, CVX, QNT and MANA are never asked for nor read.
 
 **Expected.** (a) to 2021 +3 bps a day, 1 error; after, 0 to 1 bp before costs, under 0 net: no. (b) to 2021 high bought (the reason refuted: it follows the price); after, nothing: no. (c) to 2021 +5 bps, 1 to 1.5 errors; after, under 0 in 2022 and 2025: no. Traded: 3 to 5 % of the account a day in (a), 1 to 2 in (b), 2 in (c).
 **Variants:** 3. Free data, client name "research-client", nothing private sent.
+
+# What came (25 December, 16:34 Paris; read once, after the sides were committed, ee7b9c330ab; `holes.py`, `tables/`)
+**None of the three meets its mark. The use of the chain: nothing. Months: under 0. The price against what holders paid: a little above 0 before and after, 1.1 errors each time, not told from luck.**
+The leak test holds (prices after a date changed: nothing before it moves).
+
+Net of our costs, market out, bps a day on an account of 1 (error):
+| | (a) Use of the chain | (b) Price against holders' cost | (c) Twelve months less one |
+|---|---|---|---|
+| Side, from the years to 2021 | **low bought: the reason refuted** | low bought, as the reason says | high bought, as the reason says |
+| To 2021 | +1.6 (5.6) | +5.5 (5.1) | +2.0 (2.9) |
+| **2022** | +5.6 (4.8) | +5.0 (4.1) | -7.1 (8.1) |
+| **2025** | -1.0 (3.8) | -2.3 (3.5) | -1.0 (2.3) |
+| **2026** | -1.1 (4.2) | +2.2 (5.8) | +2.1 (4.4) |
+| **The three hard years** | **+1.5 (2.6)** | **+1.6 (2.5)** | **-2.5 (3.4)** |
+| No-skill draws as good; asked under 0.8 of 100 | 22 | 25 | 77 |
+| Its line, 1 draw in 120 | +6.0 | +6.0 | +6.5 |
+| 2023; 2024 | -3.3; -6.2 | +1.2; +6.5 | -7.9; -3.0 |
+| 2022 to August 2026 | -1.2 (2.3) | +2.5 (2.3) | -3.8 (2.6) |
+| Before costs | -0.7 | +2.7 | -3.5 |
+| **Share of the account traded a day** | 3.5 % | 1.3 % | 1.3 % |
+| **Gain before costs a dollar traded; its cost, bps** | -21; 13 | +206; 13 | -279; 18 |
+| A day late, hard years | +1.8 | +1.6 | -2.7 |
+| Marks (i), (ii), (iii) | no, no, yes | no, no, yes | no, no, no |
+
+- **(a) closed.** Its side is the contrary of its reason, at 0.4 error; it earned in 2022 alone and lost in the four other years. The sign says nothing here.
+- **(b) is the only one above 0 in both periods:** seven years of the eight (2025 is not), each inside its error. At its Sharpe of 0.5 since 2022 it would take about 15 years to reach 2 errors. It is also the one whose history the site can rebuild most: **a ceiling.** Whether it is more than "buy what fell most over a long time" was not looked at. Not a candidate, no further form tried.
+- **(c) closed.** It earned in 2021 alone to 2021, and since then in 2026 alone.
+- Costs are not what stops them: 0.2 to 0.5 bps a day. There is no gain to pay for.
+
+**What a "no" says here:** only a large effect could pass (a Sharpe of about 1.5 on 2.7 hard years). These three are not large. A small one, like (b)'s, cannot be told with the years there are.
+
+**Against what I expected.** Right: three times no; (c) above 0 to 2021 under 1.5 errors, under 0 in 2022 and 2025. Wrong: (a) low bought, not high; (b) low bought to 2021, where I had written that the reason would be refuted, and above 0 since; (b) and (c) trade less than I wrote, 1.3 %.
+**Limits:** XLM, LINK and UNI pay the dearest coin's cost, having no line in the cost file (against them); between two renewals the small trades that keep the weights are not charged (for them); no funding; coins sold short that could not always be borrowed or traded as a perpetual, in (c) above all; (a) and (b) hold 11 to 16 coins, all alive today.
+**Coins read:** (a) and (b) as listed at the top. (c): 183 coins that were at some month's end among the 25 most traded, dead ones in, named in `tables/coins_c.txt`. ICP, CVX, QNT and MANA: not asked of the site, taken out of the price table before any use.
+**Variants:** 3, each read once.
+
+## Facts for the register
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| **A chain used more does not lead its coin** | high less low: under 0 to 2021 (0.4 error), low bought since 2022 -1.2 bps a day (2.3) | 2019 to 2026-08, 16 coins, held 28 days | - | a large effect only could be seen | closes the hole | `holes/` |
+| **Coins cheap against what their holders paid did a little better, not told from luck** | +5.5 bps a day (5.1) to 2021, +2.5 (2.3) since; hard years +1.6 (2.5) | the same, 15 coins | guess: holders at a loss have stopped selling | 2025; the history is rebuilt by the site: a ceiling | record the series daily from now if it is ever to be judged | `holes/` |
+| **The year's leaders do not go on leading for months** | since 2022 -3.8 bps a day (2.6); 2022 -7.1 | 2019 to 2026-08, 25 most traded, dead in | - | 2026 +2.1 (4.4) | closes months for this form | `holes/` |
+
+## Next question
+The table of holes is now filled, by this study or by the workflow, with one plain form at least for each kind, and none carries the hard years. **So the question turns from "which signal" to "how much is there to win at all": in 2022 and 2025-26, what did the best possible holder of these coins earn after costs at each speed (hours, days, weeks), and what share of it must one guess right to pay the bot's cost?** If the needed share is far above what any signal here ever showed, the honest answer for hard years is a smaller size, not another idea.
