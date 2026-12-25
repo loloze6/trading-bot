@@ -5,3 +5,13 @@
 **Checks before it is said done:** every coin and window has rows or a reason (`run.py write` stops if not); every window compared with the committed summary (`against.py`).
 **Said:** a first search over the committed summaries was too wide and showed 4 window results of the four final coins (2021); used for nothing. `against.py` opens the XLM-SOL-DASH-UNI-LINK-FET-SHIB folder only.
 **Why this can't leak:** finished plans, each coin alone, no price after 2021-12-31 in the folder the engine reads (asserted).
+
+## Done (09:35 Paris, 2026-12-25)
+| Asked for (42 strategies x 5 coins x 18 windows) | With rows | Without, with a reason | Without a reason |
+|---|---|---|---|
+| 3,780 | 702 | 3,078 | 0 |
+
+- **Coins with rows:** XLM from w8 (May 2018) to w18, LINK from w13 (January 2020), UNI w17 and w18. SOL and SHIB none (the first 90 days).
+- **Reasons:** first 90 days 2,856; history shorter than the warm-up 128; holes in XLM's spot prices 90 (46, 122 and 9 days: w5, w6, w7: May 2017 to April 2018); the engine stopped 4 (XLM w8, four daily strategies, not ready after the warm-up because of the same hole).
+- **Against the committed summaries:** 13 of the 42 strategies have one for these coins (13 of v8's 15); 177 windows are in both, 177 identical (trades and net return). 27 windows are here and not there (18 on LINK, 8 on XLM, 1 on UNI; all 13 strategies have at least one), the fault of finding 76. None is there and not here. The other 29 strategies have no committed summary on these coins: not compared, same code and same prices.
+- 84,893 rows in `days.csv.gz`. No gain was judged.
