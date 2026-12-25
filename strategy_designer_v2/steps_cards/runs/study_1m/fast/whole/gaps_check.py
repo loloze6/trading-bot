@@ -40,7 +40,7 @@ def scan():
             i = ours(c, b).index; full = pd.date_range(i.min().ceil("D" if b == "1d" else "h"), i.max(), freq="D" if b == "1d" else "h"); m = pd.Series(full.difference(i)); st = pd.Timedelta("1D" if b == "1d" else "1h")
             if m.empty: R.append((c, b, None, None, 0, "none missing")); continue
             for _, g in m.groupby((m.diff() != st).cumsum()):
-                a, z = g.iloc[0], g.iloc[-1] + st; whole = len(pd.date_range(a.ceil("D"), z.floor("D"), inclusive="left")) > 0
+                a, z = g.iloc[0], g.iloc[-1] + st; whole = z.floor("D") > a.ceil("D")
                 if not (whole or (b == "1h" and a >= pd.Timestamp("2018") and len(g) >= 6)): continue
                 r, _ = page(c, ns(a) - 1, 1000); time.sleep(1.05); t = [pd.to_datetime(float(x[2]), unit="s") for x in r]; k = sum(q < z for q in t); R.append((c, b, a, z, len(g), "none traded" if k == 0 else f"TRADED: {k}{'+' if k == len(t) else ''} trades, first {t[0]:%Y-%m-%d %H:%M:%S}"))
         print(c, [x[1:] for x in R if x[0] == c and x[2] is not None and x[2] >= pd.Timestamp("2016") and "TRADED" in x[5]][:6], flush=True)
