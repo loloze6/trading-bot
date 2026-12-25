@@ -26,7 +26,7 @@
 | LEFT without ZEC, 12 months | 18 (10) | -4 (14) | 6 (13) | 15 (16) | 31 (19) | -2 (13) | -6 (28) | 10 (9) |
 
 - **By the rule: 2022-24 is 1.8 errors, under 2: the choice and the fit of our coins are NOT SHOWN once the year's money is close too.** The range: 9 to 22, by how long one looks back at the money. Before costs it is 2.05 errors: at the line, no more; the rule was on the net figure.
-- **The longer the look, the smaller what is left:** 22, 17, 9. A part of the first gap goes with how much money the coins had traded over the past year, which could be seen beforehand. The fall from 22 to 9 is itself within the errors.
+- **By the length of the look, 22, 17, 9: three figures inside one error of each other. A direction, not a finding.**
 - **Most of what is left is 2024 (32); 2025-26: nothing seen** (2, error 15: it could hide a gap of 30 either way).
 - On these coins the strategies also gained on the alike ones: 20 net in 2022-24, a little over half of ours. In 2025-26 neither gains after this cost scale (0 and -1).
 **Expected:** about 12 (10 or 11) in 2022-24, 15 before costs, 0 to 5 in 2025-26. Found 17 (10), 20, 2: higher than guessed, same reading.
@@ -35,4 +35,6 @@
 
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
-| F16, settled: with the year's money close too, our coins' advantage over alike ones is not told from 0 | 17 (10) net in 2022-24, 9 to 22 by the length of the look; 2 (15) in 2025-26 | 25 coins, 371 coin-quarters, daily strategies | a part of the first gap was visible beforehand in the past year's money | 2024 makes most of it (32); BTC, ETH, XRP hardly matched | our past level is to be read as flattered by an unknown amount, somewhere from 0 to over 20 euros of 37 in 2022-24 | `later/choice/LONG.md` |
+| F16, settled: with the year's money close too, our coins' advantage over alike ones is not told from 0 | 17 (10) net in 2022-24, 9 to 22 by the length of the look; 2 (15) in 2025-26 | 25 coins, 371 coin-quarters, daily strategies | not known: 22, 17, 9 by the length of the look are inside one error of each other | 2024 makes most of it (32); BTC, ETH, XRP hardly matched | our past level is to be read as flattered by an unknown amount, somewhere from 0 to over 20 euros of 37 in 2022-24 | `later/choice/LONG.md` |
+
+**For the checker:** `all_coins_long.csv.gz` (day by coin) and `all_coins_long_quarters.csv.gz` (every coin-quarter of ours and of both longer matches; `new` = not in the first file), from `all_coins.py long`. The four main figures come back from the quarter file: 17.1, 1.9, 8.8, -4.0.
