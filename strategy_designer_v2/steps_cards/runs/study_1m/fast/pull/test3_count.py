@@ -10,4 +10,4 @@ for k in sorted(b["v8"] | b["v28"]):
         keep, left = z[c]; why = {i: str(t).split(":")[0] for t, l in left.items() for i in l}
         for i in range(1, 33): R.append((k, r["bar"], c, i, "2016-21" if C.W[i - 1]["test"]["end"] <= "2021-12-31" else "2022-26", "run" if i in keep else why.get(i, "NO REASON")))
 R = pd.DataFrame(R, columns="strategy bar coin window years answer".split()); assert len(R) == 42 * 24 * 32; g = R.groupby(["years", "bar", "answer"]).size().unstack("answer").fillna(0).astype(int); g.to_csv(C.HERE / "tables/test3_count.csv"); print(g.to_string()); print(R.groupby(["years", "answer"]).size().to_string())
-q = R[R.answer.str.contains("not fetched") | (R.answer == "NO REASON")]; print("for want of dates or no reason:", len(q)); print(q.groupby(["years", "coin", "bar", "window"]).size().head(40).to_string())
+R.to_csv("/root/pull/test3_runs.csv.gz", index=False); q = R[R.answer.str.contains("not fetched") | (R.answer == "NO REASON")]; print("for want of dates or no reason:", len(q)); print(q.groupby(["years", "coin", "bar", "window"]).size().head(40).to_string())

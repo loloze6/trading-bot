@@ -67,15 +67,24 @@ def b():
     for n in ("committed", "whole"):
         if n == "committed": bx.coin_days, bx.day_regimes = OLD, OLDR
         else: patch()
-        c, w, _, _, log = up.select(p["candidates"], rows, parts=PA); why = {l.split(": ")[-1]: l.rsplit(": ", 1)[0] for l in log}; o[n] = w; day, _ = cb.portfolio(w, rows, "common"); print(n, len(w), "chosen; in v28", len(set(w) & set(old)), "Sharpe on all windows", round(cb.sharpe(day), 3), f"{time.time() - t0:.0f} s", flush=True)
+        c, w, _, _, log = up.select(p["candidates"], rows, parts=PA); why = {l.split(": ")[-1]: l.rsplit(": ", 1)[0] for l in log}; void(not any("not solved" in l for l in log), n + " records, the choice"); o[n] = w; day, _ = cb.portfolio(w, rows, "common"); print(n, len(w), "chosen; in v28", len(set(w) & set(old)), "Sharpe on all windows", round(cb.sharpe(day), 3), f"{time.time() - t0:.0f} s", flush=True)
         for k in p["candidates"]: R.append({"records": n, "book": k, "bar": rows[k]["bar"], "in v28": k in old, "chosen": k in w, "weight": round(w.get(k, 0), 4), "v28 weight": old.get(k, 0), "why not": why.get(k, "")})
-    pd.DataFrame(R).to_csv(T / "whole_b_who.csv", index=False); patch(); keys = jr.universe(p["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 4); res, S = jr.judge(["distinct_bets"], keys, 0, None, 3); r = res["rules"]["distinct_bets"]; h = r.pop("held_by_step"); old_h = json.load(gzip.open(V / "honest.held.json.gz"))["distinct_bets"]
+    pd.DataFrame(R).to_csv(T / "whole_b_who.csv", index=False); patch(); keys = jr.universe(p["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 4); res, S = jr.judge(["distinct_bets"], keys, 0, None, 3); r = res["rules"]["distinct_bets"]; void(r["all_solved_to_optimality"], "the walk"); h = r.pop("held_by_step"); old_h = json.load(gzip.open(V / "honest.held.json.gz"))["distinct_bets"]
     out = {"committed": json.loads((V / "honest.json").read_text())["rules"]["distinct_bets"]["figures"], "whole": r["figures"], "held mean": r["held_mean"], "admitted mean": r["admitted_mean"], "same strategies held, by step": {k: f"{len(set(v) & set(old_h[str(k)]))} of {len(old_h[str(k)])} and {len(v)}" for k, v in h.items()}, "optimal": r["all_solved_to_optimality"]}; (T / "whole_b.json").write_text(json.dumps(out, indent=1, default=str) + "\n"); S[("distinct_bets", 0)].to_pickle(O / "whole_b_daily.pkl"); (O / "whole_b_held.json").write_text(json.dumps(h)); print(json.dumps(out, indent=1, default=str))
     ref = pd.read_csv(V / "honest.daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; print(table(ref, S[("distinct_bets", 0)]).to_string())
+def void(ok, where):
+    """a choice not solved to optimality makes the reading void (the study session, 09:06 Paris): the unsolved steps are thrown away, nothing is written"""
+    if ok: return
+    import pickle
+    for f in (jr.CACHE / "steps").glob("*.pkl"):
+        k, o_ = pickle.load(open(f, "rb"))
+        if not all(v[3] for v in o_.values()): print("not solved to optimality: step", k); f.unlink()
+    sys.exit(f"VOID: {where}: the largest set was not solved to optimality within its time limit; nothing is read")
 RU = {"new": "distinct_bets", "before": "today"}
 def rules(which):
     if which == "whole": assert "\nEND" in (O / "fill_all.log").read_text(); patch()
     keys = jr.universe(json.loads((V / "portfolio.json").read_text())["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 3); jr.day_window(); res, S = jr.judge(list(RU.values()), keys, 0, None, 3); out = {}
+    void(all(res["rules"][r]["all_solved_to_optimality"] for r in RU.values()), which)
     for n, r in RU.items():
         q = res["rules"][r]; o = []; print(which, n, json.dumps(q["figures"], default=str), "held", q["held_mean"], "optimal", q["all_solved_to_optimality"], flush=True)
         for k, hs in q["held_by_step"].items():
