@@ -111,3 +111,22 @@ The 336 books come back to 4 decimals, and the links, errors and "confirmed" wit
 - **The plan's own t hangs on a choice:** 0.15 (0.09) as the words ask, 0.20 (0.09) if the days are always pooled: from "too small to see" to "hinted".
 - **A lead, looked at afterwards, not a result:** A is 0.78 (0.12) on 47 first ideas (21 drawn, 26 recorded; the recorded ones alone 0.14) and 0.06 (0.11) on 289 ideas grown from another. More first ideas drawn at random would settle it.
 - **Past Sharpe to the end of 2024 against after: 0.07** (2022: 0.70, 2023: 0.55; 20 months only): the link was not there in the latest stretch.
+
+
+# First ideas against grown ones: the free check (first.py, first.json; definitions and expectations committed before, 17941b05a45)
+Checker C's lead: A's link 0.78 on first ideas, 0.06 on grown ones. **"First" was read from the id. The id does not say it all:** when step 7 finds a pattern in a record, the idea made from it takes a new number, and only its file's `source:` line names the backtest. Of the 45 "first" by the id, **31 are such patterns and 14 come from a brief**. (One child whose brief number is not a figure, `N2-04...e1`, was first put among the first ones; corrected after the first run, no figure moves by more than 0.02 on every book.)
+
+| Kind (every book, the reading's weights) | Books | Mean A | Spread of A | A's link | Expected |
+|---|---|---|---|---|---|
+| First by the id | 45 | 0.90 | 1.20 | 0.78 (0.12) | |
+| - from a brief | 14 | **0.05** | 0.68 | 0.90 (0.09), 14 books only | |
+| - from a pattern seen in a record | 31 | 1.77 | 0.97 | 0.35 (0.29) | +0.7 |
+| Child of an idea | 291 | 1.53 | 1.00 | 0.06 (0.11) | |
+
+**Does less spread explain it?** Not by itself: the children's A spreads as much (1.00) as the patterns' and more than the briefs'. At the first ones' spread their link is 0.07 by the usual correction. Weighted to the first ones' own A it is 0.35, but that leans on the 13 children of 291 that fall in the lowest fifth.
+**What the 0.78 is made of:** mostly two groups side by side. Brief ideas have a t near 0 and do badly later; patterns have a t near 1.8 and do better. Inside the patterns the link is not shown.
+**The part of the explanation that holds is the LEVEL:** whatever was seen on the same years, child or pattern, has a mean t of 1.5 to 1.8; ideas from a brief have 0.05. My expectation (patterns like the briefs) was wrong; they sit between, with an error too wide to say nearer to which.
+**The 14, looked at afterwards:** the four worst later are three short books (one of them hourly) and one hourly long book, and hourly costs are high. So part of their 0.90 may be side and cost, not the idea.
+Gap first less child: 0.72 (0.17); as large in 1 of 2,000 deals of the labels; recorded books alone 0.27 (0.23), 12 in 100. The lead was found by looking: this flatters it.
+**So the check does not settle it.** It says what the draw must be of: ideas from a BRIEF, by the source line, not by the id. Not removable: some later briefs were themselves written by people and models who had read earlier results.
+**What is left to draw from:** 1,605 books without a record and not among the 100: 251 from a brief (153 briefs), 229 from a pattern, 1,090 children, 35 under names of two kinds.
