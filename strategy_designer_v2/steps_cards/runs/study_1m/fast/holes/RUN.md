@@ -64,6 +64,8 @@ Net of our costs, market out, bps a day on an account of 1 (error):
 **Coins read:** (a) and (b) as listed at the top. (c): 183 coins that were at some month's end among the 25 most traded, dead ones in, named in `tables/coins_c.txt`. ICP, CVX, QNT and MANA: not asked of the site, taken out of the price table before any use.
 **Variants:** 3, each read once.
 
+**Added the same night:** the price table joins the LUNA that collapsed in May 2022 and the new coin given its name on the 31st; (c) could rank the new one by the old one's year. With the new one left out: hard years -1.9 (3.0) instead of -2.5 (3.4), 2022 to August 2026 -3.4 (2.4) instead of -3.8 (2.6). Same answer. (a) and (b) do not hold it.
+
 ## Facts for the register
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
