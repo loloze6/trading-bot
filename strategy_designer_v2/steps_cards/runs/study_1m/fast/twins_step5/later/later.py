@@ -11,7 +11,7 @@ FLATTERED, all of it: these books were kept because their own test passed on dat
 VARIANTS: 7 kinds of t and the past Sharpe x 4 dates x 2 samples; one of them is the reading.
 NAMES: v8's 15 and v28's 36, SIZED pooled on all years and to the end of 2021. Both were chosen in December 2026 on windows to 2026-08-31: "to the date it was chosen" is all years. Information.
 Why this can't leak: t and drift use windows ended by the date; the days after are only averaged."""
-import json, re, sys; from pathlib import Path
+import hashlib, json, re, sys; from pathlib import Path
 import numpy as np, pandas as pd
 L = Path(__file__).resolve().parent; sys.path.insert(0, str(L.parent)); import rule as Q; from groups import S, H, REG, CO, rec, js, ans
 sys.path.insert(0, str(S.parents[1] / "live_preparation/coin_choice/helper")); import backtest as bt
@@ -26,8 +26,8 @@ MISS = {r["key"]: r["missing"] / r["asked"] for r in pd.read_csv(FA / "whole/job
 full = FULL.get
 def plan_of(run, i, common): return S / js(S / "orchestration/common_record" / run / f"{i}.json")["plan"] if common else S / "03_test_plan" / run / "plans" / f"{i}.md"
 def make(a):
-    kind, run, i = a; f = C / kind / f"{run}__{i}"[:220]
-    if f.with_suffix(".pkl").exists(): return 0
+    kind, run, i = a; f = C / kind / (hashlib.md5(f"{run}__{i}".encode()).hexdigest() + ".pkl")
+    if f.exists(): return 0
     base = S / "04_backtest" / run / ("common/backtests" if kind == "common" else "backtests") / i; pl = plan_of(run, i, kind == "common")
     if not pl.exists(): return 1
     t = pl.read_text(); crit = t[t.index("Criterion:"):] if "Criterion:" in t else ""; h = re.search(r"Horizon: *(\d+)", crit); mm = re.search(r"Main measure: (.*)", crit); own = (re.search(r"^data-instruments: (.*)$", t, re.M) or [0, ""])[1].split(", ")
@@ -39,7 +39,7 @@ def make(a):
     if not X: return 1
     x = pd.concat(X, ignore_index=True); p = full(f"{run}__{i}") if kind == "common" else None; b = pd.read_csv(p, parse_dates=["day"]).rename(columns={"traded": "turn"}) if p else bt.book_days(base, coins); b["coin"] = b.coin.str.removesuffix("USD"); ec = b.coin.map({c: bt.engine_cost(c) for c in b.coin.unique()}); b["g"] = b.ret + b.turn * ec; y = b.day.dt.year.clip(2022, 2026); lk = COST.stack().to_dict(); b["n"] = b.g - b.turn * np.array([lk.get((c, q), .0012) for c, q in zip(b.coin, y)]); s = b.groupby("day")[["g", "n"]].mean()
     st = (r.get("main_measure") or {}).get("statistic"); words = (mm + " " + str(r.get("reading")) + str((r.get("main_measure") or {}).get("name")) + str(st)).lower()
-    pd.to_pickle({"x": x, "s": s, "kind": "slope" if ("slope" in mm or "regress" in mm) else "sized" if re.search(r"weight|forecast ?/ ?10|size", mm) else "average", "pooled": bool(re.search(r"cluster|same day|one day|by day|per day|a day|each day|of the day", words)), "answer": r.get("status"), "full": bool(p), "missing": MISS.get(f"{run}__{i}", 0) if kind == "common" and not p else 0, "h": h}, f.with_suffix(".pkl")); return 0
+    pd.to_pickle({"key": f"{run}__{i}", "x": x, "s": s, "kind": "slope" if ("slope" in mm or "regress" in mm) else "sized" if re.search(r"weight|forecast ?/ ?10|size", mm) else "average", "pooled": bool(re.search(r"cluster|same day|one day|by day|per day|a day|each day|of the day", words)), "answer": r.get("status"), "full": bool(p), "missing": MISS.get(f"{run}__{i}", 0) if kind == "common" and not p else 0, "h": h}, f); return 0
 def cases():
     from concurrent.futures import ProcessPoolExecutor
     [(C / k).mkdir(parents=True, exist_ok=True) for k in ("common", "own")]; A = [("common", REG[k]["run"], REG[k]["id"]) for k in pd.read_csv(H / "rule.csv").key]; A += [("own", p.parts[-4], p.parts[-2]) for p in sorted((S / "04_backtest").glob("*/backtests/*/chart_bars.csv.gz")) if (S / "05_verification" / p.parts[-4] / "verdicts" / p.parts[-2] / "result.json").exists()]
@@ -55,9 +55,9 @@ sh = lambda v: float(v.mean() / v.std() * 365 ** .5) if len(v) > 249 and v.std()
 def load(kind):
     g = pd.read_csv(H / "groups.csv").set_index("key").group; seen, R = set(), []
     for f in sorted((C / kind).glob("*.pkl")):
-        k = f.name[:-4]; o = pd.read_pickle(f)
+        o = pd.read_pickle(f); k = o["key"]
         if kind == "common":
-            k = next(q for q in REG if q[:220] == k); q = g.get(k)
+            q = g.get(k)
             if q == q and q is not None and (q, o["h"]) in seen: continue
             seen.add((q, o["h"]))
         R.append((k, o))
@@ -98,7 +98,7 @@ def names():
     R = []
     for v in ("v8", "v28"):
         for b in js(S / f"orchestration/combine/portfolios/{v}/portfolio.json")["books"]:
-            f = C / "common" / f"{b['key'][:220]}.pkl"
+            f = C / "common" / (hashlib.md5(b["key"].encode()).hexdigest() + ".pkl")
             if not f.exists(): R.append({"in": v, "key": b["key"], "note": "no horizon or too few case days"}); continue
             o = pd.read_pickle(f); t, u = ts(o["x"]), ts(o["x"], DATES[0]); own = o["kind"] + ("" if o["pooled"] else " loose"); R.append({"in": v, "key": b["key"], "sized, all years": t["sized"], "sized, to 2021": u and u["sized"], "own kind": own, "own, all years": t[own], "answer": o["answer"], "Sharpe net, all years": sh(o["s"].n), "holed": round(o["missing"], 2)})
     d = pd.DataFrame(R).sort_values(["in", "sized, all years"]); d.round(3).to_csv(L / "names.csv", index=False); print(d.assign(key=d.key.str.slice(-75)).round(2).to_string())
