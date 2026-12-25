@@ -74,7 +74,7 @@ Limits: my program reads each plan's test in three kinds, not to the word; costs
 | The plan's own t | +0.15 (0.09) | too small to see | +0.08 | +0.16 (0.10) | -0.27 (0.09) |
 | Average, no grid | +0.21 (0.10) | hinted | +0.10 | +0.22 (0.11) | +0.04 (0.14) |
 | Slope, no grid | +0.20 (0.12) | too small to see | +0.08 | +0.20 (0.13) | -0.28 (0.10) |
-| **Past Sharpe, net** | **+0.59 (0.22)** | **SEEN, just (2.7 errors)** | +0.40 | +0.58 (0.23) | +0.47 (0.21) |
+| **Past Sharpe, net** | **+0.59 (0.22)** | **on the line of SEEN** (2.7 errors here, 2.5 to 2.8 by the draws) | +0.40 | +0.58 (0.23) | +0.47 (0.21) |
 | (information) sized t on the grid | +0.22 (0.09) | hinted | | +0.22 (0.11) | -0.14 (0.11) |
 
 Every book = each drawn one stands for about 20 (1,705 / 86), each recorded one for itself: it weighs like 112 equal books, and is therefore mostly the drawn 86.
@@ -93,7 +93,7 @@ Every book = each drawn one stands for about 20 (1,705 / 86), each recorded one 
 - Whether the past Sharpe's link is larger than a t's was not a question written before; it is not tested here.
 
 ## Expected against found
-Every link came out higher than I wrote, all six. The largest misses: past Sharpe with cost and long side out (+0.20 written, +0.57 found), and "confirmed" (+0.1 written, -0.29 found). The later net Sharpe of the drawn is -0.01 on average (-0.2 written), of the recorded 0.48 (0.5 written). I have no measured reason for the past Sharpe's strength once cost and long side are out.
+Every link came out higher than I wrote, all six. The largest misses: past Sharpe with cost and long side out (+0.20 written, +0.57 found), and "confirmed" (+0.1 written, -0.29 found). The later net Sharpe of the drawn is -0.01 on average (-0.2 written), of the recorded 0.48 (0.5 written). The past Sharpe's strength once cost and long side are out: see the check below.
 
 ## What it cannot say
 - The ideas were written by people and models who knew 2016 to 2026, and later ideas grew from earlier ones that had passed on all years. An idea that works in both halves was more likely to be written: this can raise EVERY link here, and drawing among the ideas cannot remove it.
@@ -102,4 +102,12 @@ Every link came out higher than I wrote, all six. The largest misses: past Sharp
 - The plan's t to the word and our program's agree at 0.86 in rank (86 plans), and the word's own link with later is +0.13: the reading does not hang on the program.
 - Costs before 2022 are taken as 2022's; funding left out.
 
-Counted: 6 measures, one reading; the split in halves, the grid's t, the two further readings of the past Sharpe and "confirmed" are information, all written before. Not yet checked by another session.
+Counted: 6 measures, one reading; the split in halves, the grid's t, the two further readings of the past Sharpe and "confirmed" are information, all written before.
+
+## Checked (checker C, blind, 2026-12-25: `../../checkerc/LATER.md`, commit 6cf3e1c5987): HOLDS
+The 336 books come back to 4 decimals, and the links, errors and "confirmed" with them. Taken as given: the days and bets files of the 85 plans not made there. What it changes in my words:
+- **"Seen, just" is on the line**, corrected in the table: 2.5 to 2.8 errors by the draws alone, 2.5 with families and months drawn together.
+- **The large month error is the market:** the raw link by later year is -0.37, +0.66, +0.61, 0.00, +0.09. With the market taken out of the later days (measured on those days: an explanation, not something one could have traded): **0.58 (0.10), the same sign in all five years.** Why it remains is not known.
+- **The plan's own t hangs on a choice:** 0.15 (0.09) as the words ask, 0.20 (0.09) if the days are always pooled: from "too small to see" to "hinted".
+- **A lead, looked at afterwards, not a result:** A is 0.78 (0.12) on 47 first ideas (21 drawn, 26 recorded; the recorded ones alone 0.14) and 0.06 (0.11) on 289 ideas grown from another. More first ideas drawn at random would settle it.
+- **Past Sharpe to the end of 2024 against after: 0.07** (2022: 0.70, 2023: 0.55; 20 months only): the link was not there in the latest stretch.
