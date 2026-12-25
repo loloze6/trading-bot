@@ -9,7 +9,7 @@ def world(link, n=60, a="2019-06-01", z="2023-06-30", seed=0):
     q = {k: v.copy() for k, v in t.items()}; late = ix < "2020-01-01"
     for k in q: q[k].loc[late] = np.nan
     return {"spot": t, "perp": q, "funding": f(1e-4 * g.standard_normal((T, n))), "premium": f(1e-4 * g.standard_normal((T, n))), "supply": {str(d.date()): [{"symbol": x, "price": float(t["close"].at[d, x + "USDT"]), "circulatingSupply": 1e7, "maxSupply": None} for x in c] for d in ix[ix.day == 7]}, "held": {x: pd.DataFrame({"oi": 1e6 * (1 + g.random(T)), "oi_usd": 1e7 * g.random(T), "top_n": 1., "top_size": 1 + g.random(T), "all_n": 1 + g.random(T), "taker": 1 + g.random(T)}, ix) for x in p}}
-def cut(D, z): k = lambda x: x[x.index <= z]; return {"spot": {n: k(v) for n, v in D["spot"].items()}, "perp": {n: k(v) for n, v in D["perp"].items()}, "funding": k(D["funding"]), "premium": k(D["premium"]), "supply": {d: v for d, v in D["supply"].items() if pd.Timestamp(d) <= pd.Timestamp(z)}, "held": {p: k(v) for p, v in D["held"].items()}}
+def cut(D, z): k = lambda x: x[x.index <= z]; return {"spot": {n: k(v) for n, v in D["spot"].items()}, "perp": {n: k(v) for n, v in D["perp"].items()}, "funding": k(D["funding"]), "premium": k(D["premium"]), "supply": {d: v for d, v in D["supply"].items() if pd.Timestamp(d) <= pd.Timestamp(z)}, "held": {p: k(v) if len(v) else v for p, v in D["held"].items()}}
 def link(T, s, h): d = T.assign(s=s).dropna(subset=["s", f"y {h}"]); g = d.groupby("day"); x = g.apply(lambda q: q.s.rank().corr(q[f"y {h}"].rank())); return float(x.mean()), float(x.std() / len(x) ** .5)
 if __name__ == "__main__":
     q = K.Q[K.Q <= "2023-07-01"]

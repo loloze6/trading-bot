@@ -43,7 +43,8 @@ def twin(D, p, say=None):
 def panel(D, kind, L, say=None):
     """day x coin tables of one era: close (older days carried back), dollars, buyers, trades, high, own spot dollars, born"""
     T = D[kind]; cols = sorted(L[L.kind == kind].pair.unique()); ix = pd.date_range(min(D["spot"]["close"].index[0], T["close"].index[0]), max(T["close"].index[-1], D["spot"]["close"].index[-1])); g = lambda n, t=T: t[n].reindex(index=ix, columns=cols).astype("float64")
-    X = {n: g(n) for n in ("close", "high", "value", "buy", "trades")}; X["real"] = X["close"].copy(); X["spotv"] = pd.DataFrame(np.nan, ix, cols); born = X["close"].apply(pd.Series.first_valid_index)
+    X = {n: g(n) for n in ("close", "high", "value", "buy", "trades")}; X["real"] = X["close"].copy(); X["place"] = T["value"].reindex(ix).astype("float64").where(lambda v: v > 0).rolling(30, min_periods=21).mean().rank(axis=1, pct=True).reindex(columns=cols);      # among ALL pairs that trade that day, not those that will be in a list one day
+    X["spotv"] = pd.DataFrame(np.nan, ix, cols); born = X["close"].apply(pd.Series.first_valid_index)
     if kind == "perp":
         S = D["spot"]
         for p in cols:
@@ -69,7 +70,7 @@ def signals(D, X, kind, r, c, b, own, s):
     w = {n: M(r, n).std() for n in (7, 30, 90)}
     for n in w: S[f"swing: whole {n}"] = w[n]
     S["swing: own 30"] = M(own, 30).std(); S["swing: 7 over 90"] = w[7] / w[90]; S["swing: share b"] = b; S["swing: high over close 7"] = M(X["high"] / X["real"], 7).mean()
-    S["volume: 30"] = M(V, 30).mean(); S["volume: 1 over 30"] = V / S["volume: 30"]; S["volume: 7 over 90"] = M(V, 7).mean() / M(V, 90).mean(); pl = S["volume: 30"].rank(axis=1, pct=True); S["volume: place against 90 days ago"] = pl - pl.shift(90); tk = V / X["trades"].where(X["trades"] > 0); S["volume: dollars a trade over usual"] = tk / M(tk, 90).mean()
+    S["volume: 30"] = M(V, 30).mean(); S["volume: 1 over 30"] = V / S["volume: 30"]; S["volume: 7 over 90"] = M(V, 7).mean() / M(V, 90).mean(); pl = X["place"]; S["volume: place against 90 days ago"] = pl - pl.shift(90); tk = V / X["trades"].where(X["trades"] > 0); S["volume: dollars a trade over usual"] = tk / M(tk, 90).mean()
     for n in (1, 7, 30): S[f"volume: buyers {n}"] = M(X["buy"], n).sum() / M(V, n).sum()
     S["volume: move a dollar 30"] = M(r.abs() / V, 30).mean()
     if kind == "perp":
@@ -97,13 +98,10 @@ def signals(D, X, kind, r, c, b, own, s):
     assert len(S) == 61, len(S); return S
 def stops(X): P = X["real"]; e = P.apply(pd.Series.last_valid_index); return e[(e < P.index[-1]).fillna(False).to_numpy()]
 def targets(X, use, b, s, h, late=0, start=None):
-    """own part over h days from d's close (late: from d + late, over h days; start: from these prices, had after d's close, to d + h), and the same in usual own swings. A coin that stops (its last day with a trade is before the tables' last): from that day its move and its common part are 0"""
+    """own part over h days from d's close (late: from d + late, over h days; start: from these prices, had after d's close, to d + h), and the same in usual own swings. From a coin's last day with a trade inside the stretch on, its move and its common part are 0 (it stopped, or paused: which one is not known then)"""
     P = X["real"].ffill(); last = P.index[-1]; A = P.shift(-late) if start is None else start.reindex(index=P.index, columns=P.columns); step = [(P.shift(-late - k) / A - 1) for k in range(h + 1)]; end = P.index + pd.Timedelta(days=h + late) > last
-    C = [x.where(X["in"]).mean(axis=1) for x in step]; raw = step[h] - b.mul(C[h], axis=0)
-    for p, e in stops(X).items():
-        for k in range(h):
-            d = e - pd.Timedelta(days=late + k)          # k days are left to live after the start
-            if d in P.index and k + late >= 0: raw.at[d, p] = step[k].at[d, p] - b.at[d, p] * C[k][d]
+    C = [x.where(X["in"]).mean(axis=1) for x in step]; raw = step[h] - b.mul(C[h], axis=0); n = pd.Series(np.arange(len(P)), P.index); lived = (X["real"].notna().mul(n, axis=0)).where(X["real"].notna()).ffill().shift(-h - late).sub(n + late, axis=0)      # days from the start to the coin's last trade inside the stretch: nothing later is looked at
+    for k in range(h): m = (lived <= k) if k == 0 else (lived == k); raw = raw.mask(m, step[k] - b.mul(C[k], axis=0))
     raw = raw.where(use); raw[end] = np.nan; return raw, raw / (s * h ** .5)
 def rows(D, L, say=None, book=None):
     """one line a coin and day of its list: 61 ranks, targets (raw own part, scaled, late), b, s, turn"""

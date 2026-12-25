@@ -13,7 +13,7 @@ On a day, about 63 of 100 of a coin's move is common to all. The rest is its OWN
 - **Mended prices:** `later/exchanges.py` (exchanged tokens; LUNA, PUMP, LIT: the name given to another coin is cut in two; the days missing in early 2022 filled by `later/data.py holes`). It stops on an unknown case; a stop is looked at and said, never silenced.
 - **Older days of a perpetual:** its price before its first day is carried back with the moves of the same coin on spot (the pair is accepted if both prices agree within 5 % on their common days); used for signals, b and s only, never for a target.
 - **Common move** of a stretch: the average, equal parts, of the moves of the coins of the list on day d. **Share b** of a coin: the slope of its daily moves on the common one over the 120 days to d (60 needed), then 2/3 of it + 1/3 (the usual pull towards 1).
-- **Own part over h days** = its move from d to d+h, less b x the common move from d to d+h. **A coin that stops:** after its last day with a trade in Binance's daily file, its move AND its common part are 0; the last price is that day's close; each case is printed (checker, 5).
+- **Own part over h days** = its move from d to d+h, less b x the common move from d to d+h. **A coin that stops:** after its last day with a trade in Binance's daily file, its move AND its common part are 0; the last price is that day's close; each case is printed (checker, 5). The same for a coin that only pauses at the end of a stretch: at the time one cannot tell (mended by proof (b), 00:50 Paris: with the later days known, a coin that came back was taught otherwise than the cut data allowed).
 - **Usual own swing s:** spread of its daily own parts over the 90 days to d (45 needed).
 - **Target:** own part / (s x square root of h), less the average of the list that day, cut at +-4. **h = 1, 5, 10: three variants.**
 
@@ -49,6 +49,8 @@ LightGBM, 200 trees, step 0.03, 15 leaves, at least 1,000 rows a leaf, half the 
 6. **Which signals carry it:** weight in the trees by family, by year; and the link left when one family is hidden at reading (set to missing). Described, not used to choose.
 7. **The two sides apart:** the 20 coins best said and the 20 worst: own part in bps a day held, by year.
 8. **The two factors:** dollars traded a day by an account of 1, and gain a dollar, before and after cost.
+
+**A leak found by proof (b) and mended before any teaching counted (00:45 Paris):** the signal "place change against 90 days ago" ranked a coin among those that are in a list at any date, later dates included: 12,782 rows wrong to June 2023, by 0.125 at most. Now ranked among all pairs that trade that day. The made-up coins of `test.py` could not show it: there every coin is in a list.
 
 ## The link needed (finding 90's method, common move out)
 Position = forecast centred that day / s, sized to 1 account held. **Needed to pay** = cost of a dollar x dollars turned over a period / (own swing over h of one account so held). A fresh forecast turns 1.128 accounts a period; the forecast's own turnover is measured and used, both shown. **Needed for a Sharpe of 1** = needed to pay + 1 / root of (K x 365 / h), K = separate bets of a stretch of h days, common move out: `breadth/count.py`'s estimator on this list's own parts over h days end to end, by year (checker, 2: not the daily K; `breadth/` had 72, 73, 58, 51, 60 a day for 2022 to 2026).
