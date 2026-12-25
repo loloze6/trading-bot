@@ -147,3 +147,5 @@ Kraken's own spread and prices; which of these coins it listed at each date; oth
 
 ## The final reading
 Not granted, not run. Its script was written and proven on 2021 before the verdict arrived, then removed: it is in git at commit 68678313202 (`twins/final.py`), with how to find Kraken's closed contracts.
+
+**Exchanged coins in the 2022-24 run of `wide` (`../recent/`; asked 2026-12-25, dig 19): none was in a pair across its stop.** `twins.split()` cuts all nine names that stop and restart in 2020-12 to 2024-12 (BNX, COCOS, DREP, BTCST, SUN, VIDT, QUICK, STRAX, LUNA) into two coins. BNX was among the 50 most traded for the first half of 2023, but in none of the closest pairs. Checked on the prices fetched again (`recent/fetch.py all`), six base rules.
