@@ -144,3 +144,25 @@ The same 283 candidates, the same rule to the date v28 was chosen; only the reco
 - **Limits:** step 5's "confirmed" and step 6 are those of the committed records.
 
 **A fault of mine, mended:** the walk through the dates was started in the process that had just solved the choice; its three workers spun for an hour without finishing a date (easy ones: 51 candidates), and well past the solver's own limit of 900 s. Most likely the solver's threads do not survive the split into workers. Stopped, nothing read from it; the walk now runs in its own process (`whole.py walk`), where 12 dates took under two minutes. The choice above was finished before and is not touched.
+
+## (b), second part: the honest figure of today's rules on whole records (25 December, 14:05 Paris; `whole.py walk`, `tables/whole_b.json`)
+Every step of the walk made again on whole records: entry, choice, weights, on earlier windows only. **All 24 dates solved to optimality.** Engine's costs.
+
+| At a 20 % worst fall | Committed | (a) same strategies and weights, whole records | (b) rules run again, whole records |
+|---|---|---|---|
+| **% a year, 2018-26** | **67.6** | 36.5 | **43.6** |
+| Sharpe, 2018-26 | 2.12 | 1.94 | 1.96 |
+| 2018-21 | 2.88 | 2.84 | 2.85 |
+| 2022-24 | 1.89 | 1.76 | 1.71 |
+| 2025-26 | 0.51 | -0.09 | -0.02 |
+| Average day, bps, size 1 | 1.63 | 1.61 | 1.61 |
+| Worst fall, % at size 1 | 2.36 | see (a) | 3.36 |
+
+- **Choosing again on whole records gives back 7 of the 31 points lost, no more.** Sharpe less the committed: -0.16 (error 0.08) over all; -0.03 (0.11) to 2021, -0.18 (0.14) in 2022-24, -0.53 (0.22) in 2025-26.
+- **Why 43.6 and not 67.6:** not the average day (1.61 against 1.63), but the worst fall, the same one in both (April to October 2023), 3.36 against 2.36 % at size 1; the size allowed falls from 9.2 to 6.5. A yearly figure "at a 20 % fall" hangs on one stretch of six months; Sharpe says it more calmly.
+- The second deepest fall is the present one: from 22 July 2025, lowest 4 August 2026, not recovered on 31 August. The committed records do not have it among their three deepest.
+- **What was held** changes little at each date: 18 of 19 to 23 of 31 strategies in common; 29.2 held on average (29.9).
+- **By year, Sharpe, committed then whole:** 2018 2.70, 2.60; 2019 2.50, 2.68; 2020 3.35, 3.30; 2021 3.03, 2.79; 2022 1.40, 1.27; 2023 1.99, 1.28; 2024 2.47, 2.57; 2025 0.51, 0.20; 2026 0.53, -0.38.
+- **Limits:** those of the first part (steps 5 and 6 not made again).
+
+**To come (`third.py`, written before its figures):** the table of finding 74 for the 33, beside v8 and v28, on one footing.
