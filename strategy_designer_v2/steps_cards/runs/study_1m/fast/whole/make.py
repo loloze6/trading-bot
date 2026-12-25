@@ -1,5 +1,7 @@
 """Work 19: one part's incomplete common records made again in full, in a copy of the repository.   VENV_PYTHON -W ignore whole/make.py PART HOURS SIDE [KEYS]   -> whole/PART.csv, whole/days/PART/*.csv.gz
-The copy: ~/whole/repo (a worktree of c9cf5cd059c). Each record: its old files are set aside from the copy, common_record.py makes it again as it is (spot prices), then: complete (each coin-window asked by the engine's own rule is there), the old coin-windows give the same bars, answers then and now.
+The copy: ~/whole/lean, a worktree of c9cf5cd059c without the 1.8 million files of 04_backtest's records (the engine asks `git status` in every process: 10 s and 630 MB each in a full copy, 0.5 s here):
+  git worktree add --no-checkout --detach ~/whole/lean c9cf5cd059c; there: git sparse-checkout set --cone --sparse-index trading-bot live_preparation and, in steps_cards, common 03_test_plan 04_backtest/helper 04_backtest/windows 05_verification 06_profitability orchestration; git checkout
+Each record: its old files are read from the working clone (never written there), common_record.py makes it again as it is (spot prices), then: complete (each coin-window asked by the engine's own rule is there), the old coin-windows give the same bars, answers then and now.
 HOURS: no record is started that would not end within them. KEYS: a text file, one key a line: these records only, whatever their part; PART then only names the files written. SIDE: how many daily records are made side by side (hourly and 4-hour ones: 2). Why: the engine names a window's folder after the second it ends in; alone on this machine a daily window ends in under a second, two share a folder, and step 4 then makes the coin again one window at a time (same record, 6 times slower).
 No code changed, only how many run at once. A record already in PART.csv is not made again. Why this can't leak: the records' own rule, dates and warm-up; nothing decided."""
 import csv, gzip, json, os, shutil, subprocess, sys, threading, time
@@ -7,18 +9,20 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 os.environ.pop("PRICE_SERIES", None); [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]
 import numpy as np, pandas as pd
-H = Path(__file__).resolve().parent; HOME = Path.home() / "whole"; REPO = HOME / "repo"; S = REPO / "strategy_designer_v2/steps_cards"; MINE = H.parents[5]; assert not str(H).startswith(str(REPO))
+H = Path(__file__).resolve().parent; HOME = Path.home() / "whole"; REPO = HOME / "lean"; S = REPO / "strategy_designer_v2/steps_cards"; MINE = H.parents[5]; OLD = H.parents[3]; assert not str(H).startswith(str(REPO))
 sys.path[:0] = [str(S / p) for p in ("orchestration/common_record/helper", "common")] + [str(REPO / "live_preparation/coin_choice/helper")]
 import common_record as cr, backtest as bt; W = json.loads(cr.WINDOWS.read_text()); COINS = cr.coins.common_record_coins()
 LOCK = threading.Lock()
-def places(run, i): f = cr.folders(run, S); return {"record": f["backtests"] / i, "verdict": f["verdicts"] / i, "check": f["checks"] / i, "result": f["result"] / f"{i}.json"}
+def places(run, i, s=S): f = cr.folders(run, s); return {"record": f["backtests"] / i, "verdict": f["verdicts"] / i, "check": f["checks"] / i, "result": f["result"] / f"{i}.json"}
 def bars(p): return pd.read_csv(p / "chart_bars.csv.gz").set_index(["coin", "window", "timestamp"])
 def answers(p):
     r = json.loads(p.read_text()); m = {x["measure"]: x["value"] for x in r["step6"]["measures"]}; return [r["step5"]["status"], r["step5"]["statistic"], r["step6"]["status"], m.get("sharpe_min"), m.get("sharpe_vs_hold_min"), m.get("calmar_min")]
 def make(part, j):
     key = j["key"]; run, i = key.split("__", 1); P = places(run, i); old = HOME / "old" / key; t = time.time()
-    if not old.exists():      # the old files, set aside once
-        tmp = HOME / "old" / (key + ".part"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [shutil.copytree(p, tmp / n) if p.is_dir() else shutil.copy(p, tmp / f"{n}.json") for n, p in P.items()]; tmp.rename(old)
+    if not old.exists():      # the old files, copied once
+        tmp = HOME / "old" / (key + ".part"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [shutil.copytree(p, tmp / n) if p.is_dir() else shutil.copy(p, tmp / f"{n}.json") for n, p in places(run, i, OLD).items()]; tmp.rename(old)
+    c = Path("04_backtest") / run / "backtests" / i / "config.json"      # what find_plan looks for when the plan is in another run
+    if (OLD / c).exists() and not (S / c).exists(): (S / c).parent.mkdir(parents=True, exist_ok=True); shutil.copy(OLD / c, S / c)
     [shutil.rmtree(p, ignore_errors=True) if n != "result" else p.unlink(missing_ok=True) for n, p in P.items()]
     kf = HOME / f"key_{abs(hash(key))}.json"; kf.write_text(json.dumps([key])); log = HOME / "logs"; log.mkdir(exist_ok=True)
     with open(log / f"{key[:200]}.log", "w") as g: e = subprocess.run([sys.executable, "-W", "ignore", str(S / "orchestration/common_record/helper/common_record.py"), "--register", "--keys-file", str(kf), "--python", sys.executable], stdout=g, stderr=subprocess.STDOUT, cwd=S).returncode
