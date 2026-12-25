@@ -26,6 +26,7 @@
 | 25 | C20, Kraken's books empty at 22:00 UTC | HOLDS: 8 evenings of 8 since June, 0 of 4 before; 26.5 bps a side for 9.4, back in two minutes | `fact_evening.py` |
 | 26 | v28 against v8, full files and my own run of the 42 strategies | "no difference shown" is what the figures support: v28 +55 (52) euros a year at equal swing; the first files had a hole in 2025-26; mended, the claimed line (+18 (31) on alike coins, "not shown better") HOLDS | `two_engine.py`, `two_verdict.py`, `two_holes.py`, `two_mended.py`, `fact_two.py`, `fact_two_whole.py`, `two_falls.py`, `two_bars.py`, `two_fourteen.py` |
 | 27 | C20 for v8 and v28: orders at 22:00 UTC, 2025-01 to 2026-08 | v8 0.04 % of the account a year, under the mark of 0.1; v28 0.19 %, over it | `two_evening.py` |
+| 28 | F16 settled (LONG.md): the money of 12 or 24 months close too | HOLDS: 16.8 (9.9) for 17.1 net in 2022-24, 9.5 (10.3) for 8.8; our coins' advantage is not shown | `fact_choice3.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -754,3 +755,21 @@ All 24 coins; most money on ETH, TRX, LINK for v8, on TRX, BTC, SHIB for v28. Th
 **To say beside it:** the extra (17 bps a side in the middle case) is that of 250 USD on 8 coins and 8 evenings since June 2026, laid on 20 months of trades as if it had always been there. By C20 the cost is back near normal two minutes later.
 
 **The positions**, bar by bar, are in `two_positions.csv.gz` (425,689 rows, a row where a strategy trades; read the header of `two_positions.py` first: before any weight, and a window's restart is flagged).
+
+## 28. F16's settling run: our coins against alike ones once the money of the year before is close too
+**HOLDS.** (`fact_choice3.py`, conditions written before the full rows.) The engine's coin-days are the author's (8ef3f867b20), taken as given; the match, the line and the errors (coins and quarters redrawn together) are mine.
+- **Rows first.** The first files lacked about one nearest coin in eight; with the author's added file none is missing: 753 coin-quarters needed, 753 there. The quarters add up from the days (largest gap 0.000001). Three are idle by the engine's rule (too young) and count as 0.
+- **The match:** the same coins as theirs in 426 of our 432 coin-quarters (12 months), 422 (24 months).
+
+| Ours less alike, net euros a year on 1,000 (error) | 2022-24 | 2025-26 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|
+| Claimed, 12 months | 17.1 (9.5) | 1.9 (15.0) | 6 | 11 | 32 |
+| **Mine, 12 months** | **16.8 (9.9)** | **1.9 (16.0)** | 5 (11) | 11 (15) | 32 (17) |
+| Claimed, 24 months | 8.8 (9.9) | -4.0 (13.8) | 2 | 2 | 20 |
+| **Mine, 24 months** | **9.5 (10.3)** | **-4.0 (13.6)** | 3 (12) | 2 (14) | 21 (20) |
+| Claimed, first match, same coin-quarters | 22.4 (11.9) | 2.3 (14.0) | | | |
+| Mine | 22.4 (11.5) | 2.3 (14.6) | | | |
+
+Broken down, 12 months, 2022-24: without 2024, 8 (10); without ZEC 18 (10); without our 3 best 10 (10); without the 3 best and the 3 worst 16 (9). Before costs 19.4 (9.5): 2.0 errors, at the line. None tells it from 0 net.
+Part 19 gave 11 to 14 on 73 of 100 of the nearest coins: the missing ones moved it by a few euros, not the reading.
+**To say beside it:** "the longer the look, the smaller what is left" (22, 17, 9) is a direction: each step is well inside one error. And "not shown" is not "nothing": a true advantage of 20 a year would mostly go unseen here.
