@@ -20,3 +20,51 @@ Let r be the day's move. The daily way earns minus the SUM of r; the monthly way
 4. Fees of resetting: 6 to 10 points a year at 60 coins, twice that on places 101 to 160.
 5. Gain, the daily way less the monthly way: under it on the most traded 60 by 0 to 20 points a year in 2022-26, above it in the months that double; in steady falls above it by about a third.
 **Why this can't leak:** lists and s from the days before each month; every reset at a price after the close it reads; nothing after 2026-08-31.
+
+**Added 16:50 Paris, after a first look at the month ends and at the hours of 29 coin-months:** ranking by where a month ENDS misses what ruins: RAVE ended April 2026 at 2.7 times its start but stood near 100 times inside the month; UNFI rose more than 12 times inside one day. So the highest price of EACH DAY is read for every coin-month of the perpetual lists (Binance's daily bars), and three things are added: the worst close inside the month for the monthly way, the worst moment inside a day for both ways, and the error of the difference between the two ways (months drawn again). No rule, list or share changes.
+
+## Part 1, read (16:50 Paris): the ruin goes, the limit of 3 points does not hold
+**1. One coin, one part in 60 of the account, points lost** (month's end; worst close; worst moment inside a day)
+
+| | As it was (quantity held the month) | Each day (back to 1/60 at each close) | Each day, and cut back at any hour it has grown by a quarter: worst moment |
+|---|---|---|---|
+| RAVE, April 2026 | 2.9; **138**; 179 | 9.6 at closes, 11.3 one hour late; worst moment **12 to 14** | 10 |
+| UNFI, June 2022 | 1.0; 8.5; 22 | 6.2; worst moment **20 to 21** (x 12.9 in one day) | 12 |
+| HIFI, September 2025 | 0.2; 7.4; 15 | 5.9; worst moment **17** (x 11 in one day) | 5 |
+| DOGE, January 2021 | 11.5; 14.7; 30 | 8.1; 10 | 6.5 |
+| LAB, May 2026 | 20.7; 20.7; 21 | 5.8; 5.9 | 5.8 |
+| SIREN, March 2026 | 1.6; 12; 26 | 5.4; 9.5 | 6 |
+
+RAVE ended its month at 2.7 times its start: a table of month ends does not show it. `later/held` said 41 points: I read it as counted to 14 April, the day its account was lost; the price went on rising after.
+**One price is not counted:** BABY, 5 June 2026, x 101 for one minute ($3.7 million traded): the exchange's own mark, which closes positions by force, went to x 1.84. UNFI and HIFI are real: marks x 12.3 and x 10.4, 219 and 348 minutes wholly over 3 times, 2.5 and 1.1 thousand million dollars traded there (`moment.csv`).
+
+**2. The most one coin takes, each day way, 2022 to 2026-08, against 3 points**
+
+| Coins sold, equal parts | In a month, at closes | At the worst moment (BABY out) | Coin-months over 3 points at the worst moment | Same, as it was |
+|---|---|---|---|---|
+| 60 most traded | SIREN 5.0 | 6.3 | 11 of 3,304 | 35 |
+| 100 most traded | SIREN 3.3 | 5.8 | 5 of 5,527 | 21 |
+| 200 most traded (122 to 199 coins) | UNFI 2.9 | 9.4 (122 coins then); 5.1 with 199 | 4 of 9,686 | 15 |
+| places 101 to 160 | RAVE 9.6 | 17 to 20 | 32 of 2,730 | 64 |
+
+- **Not even 200 coins keep to 3 points.** With the daily way the worst coin takes 12 times its share at the worst moment (20.1 for 1.67): 3 points need a share of about 1 in 400. With the cut inside the day, 7 times (12 for 1.67): about 1 in 240.
+- **A second way to lose, slower:** a coin that rises month after month. Over any stretch in the list: PEPE 8.0, INJ 7.1, SOL 7.0 points at 60 coins (2022-26); BNB 19.5 to 2021. "No single coin over 3 % of the account" must say over which time.
+**3. What the daily way costs** (sold side alone, points a year for shorts of 1 in all; error by months drawn again)
+
+| 2022 to 2026-08 | As it was | Each day | Difference | Fees | Difference with fees |
+|---|---|---|---|---|---|
+| 60 most traded | 28 (35) | 24 (33) | -5 (6) | 2.3 | -7 (6) |
+| 100 | 31 (35) | 23 (33) | -8 (5) | 3.1 | -11 (5) |
+| 200 | 30 (36) | 20 (33) | -10 (6) | 3.6 | -13 (6) |
+| 101 to 160 | -6 (38) | -15 (34) | -9 (8) | 4.1 | -13 (8) |
+| **60, 2020 to 2021** | -251 (98) | -216 (77) | +34 (24) | 3.8 | +30 (24) |
+
+By what the coin did in the month (60 most traded, 2022-26; as it was / each day): fell over 50 % 11 / 15; fell 20 to 50 % 99 / 100; fell under 20 % 43 / 31; rose under 50 % -61 / -71; rose 50 to 100 % -34 / -30; at least doubled -29 / -21.
+- **A steady fall is not where it costs: it earns more there** (steadiest third of the falls over 20 %: 54 for 44 points a year), because it sells again after each step down. It costs in the jagged falls (25 for 30), and most in **the months where the coin ends not far from its start** (falls under 20 % and rises under 50 % together: -41 for -19, so 22 points a year). The brief and the message expected the opposite sign in steady falls.
+- So it is a trade: what it gives in quiet and jagged months (22 points a year) comes back only in part from the doublers (8), the rises of 50 to 100 % (4) and the big falls (5).
+**4. 2021 is not cured.** Each day, the 60 sold still lose 265 points a year in 2021 (315 as it was) and 78 in 2023: many coins rising together, not one. Part 2 decides.
+
+**Expected against found:** RAVE 8 (6 to 12): 9.6, right; the worst day alone 2 to 4: 4.3, a little low. Worst coin each day 10 to 12 at 60: right at closes (9.6), **wrong at the worst moment (20)**. 3 to 4 at 200: right at closes, 5 to 9 inside the day. Fees 6 to 10: **wrong, 2 to 4.** Gain given up on the 60, 0 to 20: 5. Steady falls earn a third more: a quarter more.
+**Limits:** funding is part 3; before 2022 only 19 months of perpetuals with few coins; nothing says a short of these coins could be opened at size, nor that an exchange would not close it by force: the account must hold money for the worst moment. The hourly cut was tried on the 20 worst coin-months only: what it costs elsewhere is not measured.
+**Checked:** daily closes of Binance's bars against the tables, gap 0; the daily way made again from them, gap 0; tests on made-up prices.
+Files: `one_coin.py`, `highs.py`, `moment.py`, `within.py`; `tables/one_coin.json`, `highs.json`, `worst.csv`, `highs_worst.csv`, `moment.csv`, `within.csv`.
