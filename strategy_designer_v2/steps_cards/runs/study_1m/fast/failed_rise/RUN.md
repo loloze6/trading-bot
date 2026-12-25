@@ -145,3 +145,17 @@ Days already read, 25 coins; expected outcome written first. One vote a day; bps
 
 Not looked at: highs of 50 or 100 days; hours; what the open contracts do at a high that holds.
 Scripts: look.py (test, read), shorts.py, why.py, days_split.py, plain.py, who.py (fetch, read, check), a38.py, large.py, low.py (count, fetch, judge), bot_low.py. Data outside git: /root/later (later/data.py, from 2017-08).
+
+## Run again on the mended daily files (2026-12-25)
+Two faults of the shared daily table, mended in `later/exchanges.py` and `later/data.py`: tokens exchanged for another count, and five days of 2022 missing for 48 perpetuals. The figures above are the FIRST ones. The first table still gives them back exactly; the mended one gives:
+| Figure | First | Now |
+|---|---|---|
+| Coins at a new 20-day low, own part, for their seller, bps a day: six good years, hard three | +19 (2.7), +16 (2.1) | +19 (2.7), **+13 (1.7)**; 2022 alone +26 (4.0) -> +19 (1.9) |
+| Coins that HELD, own part in 5 days, hard three; 2022 | **-150 (2.2)**; -85 | **-122 (1.7)**; -26 |
+| the same, six others | +97 (2.6) | +97 (2.6) |
+| Held coins that had run 10 % beyond the others; the rest | -453 (2.8), -56 (0.9) | -413 (2.6), -40 (0.7) |
+| Coins that FAILED, own part in 5 days, all years; hard three | +21 (0.7); +98 (1.7) | +23 (0.8); +103 (1.9) |
+| The average coin sold every day, net bps, 2022, 2025 | 34.9, 16.5 | 34.7, 15.9 |
+- **No verdict of the scripts changes** (a fact of its own: no; the same as A34: no; it is swing: no; a selection too: no; harder for any rule: yes). Two figures fall under 2 errors in the hard years: the held coins' fall, and the low's own part.
+- Run again: `look.py read`, `plain.py`, `shorts.py`, `large.py`, `a38.py`, `low.py count`. **Not run again:** `why.py` and `who.py read` (minute prices and open contracts are not on this machine), `low.py judge` (places 51 to 100, +13.8, minute prices): its list of coins comes from the same daily table, so its 2022 may move too. `bot_low.py` and `days_split.py` read our own coins' files, not this table.
+- To rerun: `LATER_DIR` = one folder with the tables of `/root/later/before` and `/root/later` joined (this note's page needs 2018 to 2020, and funding from 2020).

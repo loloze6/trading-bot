@@ -107,3 +107,17 @@ Ordinary-state test there: -0.20 and 0.37. The test was written for our 25 coins
 Binance's monthly files miss 2022-02-26 to 28 and 2022-04-01 and 02 for 48 perpetuals. `universe.py` asks for 30 days of volume without a gap, so each of these coins left the list of the 25 most traded for a month after each hole:
 from 2022-02-26 to 05-16, on 68 days of 1,096, about 10 coins of 25 were not the right ones (LUNA, SOL, XRP, FTM, SAND, NEAR, WAVES were out). Our own 25 coins (Kraken's prices) are not touched. The lists by quarter of `moving/` do not change.
 Now `fetch_perps.py holes`, then `stands.py time` and `pairs.py` again; nothing else changes. **Expected:** no verdict moves; Sharpe of the whole within 0.3 of the first, 2022 within 0.8.
+
+**Result (2026-12-25).** The first file gives `pairs.json` back exactly. With the hole filled, on the coins of the time:
+| | First | Now |
+|---|---|---|
+| crowd_24: Sharpe (t); 2022 | 1.95 (3.38); 2.42 | 1.92 (3.33); 2.34 |
+| large_24: Sharpe (t) | 1.72 (2.97) | the same |
+| pair_crowd_24: t; Sharpe; 2022 | 2.10; 1.21; 0.63 | 2.58; 1.49; 1.41: still fails on t, ours, ordinary |
+| **pair_crowd_120: t (2.9 asked); Sharpe; 2022** | 2.65; 1.53; 1.48 | **2.93**; 1.69; 1.95 |
+| pair_crowd_120, ordinary coins; a month when coins fell / rose | 0.08; -0.18 % / +3.57 % | 0.14; **+0.13 % (0.2 errors)** / +3.57 % |
+| pair_large_24, _120 | 1.74, 1.62 | the same (their figure is hardly on file in 2022) |
+- **My expectation was wrong: one verdict moves.** pair_crowd_120 now meets every mark written for it, by 0.03 of t.
+- **Read after the result, no new rule: it stands on very little.** Without LUNA t is 2.72; without the single day of 12 May 2022 (LUNA's collapse, traded here at 9.5 bps, which nobody got) 2.85. The gain over the first run is April 2022 (+7 % of the account), and WAVES is the largest coin of those weeks. It remains the best of 25 tries, and without its 20 best days its Sharpe is 0.63.
+- What A4 says stands: it earns when coins rise, and nothing that can be told from 0 when they fall. A35 (crowd_long) found the crowd's sign weaker since 2024 and failing on 15 other coins at 24 h.
+- **I do not call it a candidate.** Whether it deserves the days after 2024 is for the study session; no such day was read here.
