@@ -1,0 +1,9 @@
+"""Checker B, dig 20: the pair's own fall on Kraken's prices in dollars (spot kraken_<C>USD_1h.csv, perpetual's mark PF_<C>USD), 2022-03 to 2026-08-31.   VENV_PYTHON -W ignore gap.py"""
+from traps import *
+for c in ("BTC", "ETH"):
+    d = pd.read_csv(L / f"kraken_{c}USD_1h.csv", usecols=["timestamp", "close"]); s = pd.Series(d.close.to_numpy(float), pd.to_datetime(d.timestamp, utc=True, format="ISO8601").dt.tz_localize(None)).sort_index()[:END]; p = mark(c); j = pd.concat([p, s], axis=1, keys=["perp", "spot"]).dropna(); g = 1e4 * (j.perp / j.spot - 1); print("\n#", c, "hours", len(j), j.index[0], j.index[-1], "| hours missing", int((j.index[-1] - j.index[0]).total_seconds() / 3600 + 1 - len(j)))
+    q = g.groupby(g.index.year).agg(["mean", "std", "min", "max"]); print("mark over Kraken's spot, bps at the hour's close\n", q.round(1).to_string()); print("highest (the seller of the perpetual is down):", {str(t): round(v) for t, v in g.nlargest(4).items()}, "| lowest:", {str(t): round(v) for t, v in g.nsmallest(4).items()})
+    x = -g.diff() / 1e4; D = x.groupby(x.index.normalize()).sum(); print("a day's move of the pair by the gap alone, a share of one leg, in points: worst %.2f on %s; under -0.3: %d days; std %.3f" % (100 * D.min(), D.idxmin().date(), (D < -.003).sum(), 100 * D.std())); e = -g / 1e4; print("held from the first hour, the gap's deepest fall at the hour: %.2f points" % (100 * (e - e.cummax()).min()))
+    t = pd.Timestamp({"BTC": "2022-05-12 06:00", "ETH": "2025-07-10 21:00"}[c]); print(j.loc[t - pd.Timedelta("2h"):t + pd.Timedelta("2h")].to_string())
+    for y in range(2022, 2027):
+        z = j.spot[str(y)]; lo = z.cummin(); print(y, "coin over the year %+.0f%%, highest over its start %+.0f%%, biggest rise from a low %+.0f%%, biggest 24 h rise %+.0f%%" % (100 * (z.iloc[-1] / z.iloc[0] - 1), 100 * (z.max() / z.iloc[0] - 1), 100 * (z / lo - 1).max(), 100 * (z / z.shift(24) - 1).max()))
