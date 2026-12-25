@@ -1,0 +1,41 @@
+# Topic 84: a record made before its data was complete
+
+Status: open (a proposal for the operator; nothing built, nothing merged)  
+Where: `orchestration/common_record/`, and every reader of its records: the honest replay, `combine`, `path_to_live`  
+Opened: 2026-12-25, by the 1M study (finding 76 of `runs/STUDY_1M_RUN.md`), asked by the design session
+
+## Question
+How do we know, when we read a strategy's record, that a coin is absent for a good reason, and not because it was never run?
+
+## Seen
+- **Finding 76 (2026-12-25).** 10,101 of the 127,882 coin-windows asked of the 291 books that chose or judged v28 have no row and no reason valid today: hourly 33 %, 4-hour 27 %, daily 4 %. All are in records made on or before 2026-12-05; the 52 books made since have none.
+- **Why:** 9 coins got their hourly and 4-hour prices on 2026-12-05 and only v8's 4 short-bar records were made again; most hourly prices stopped at 2025-12-31 then; the warm-up asked was longer before 2026-12-04 (topic 62). `common_record` does not call again a step whose output exists, whatever changed since.
+- **What it did:** an absent coin counts as a gain of 0. v28's committed honest figure falls from +67.6 to +36.5 % a year at a 20 % worst fall once the missing windows are run (first result, being checked). v8's records were whole, v28's were not.
+- **The same fault made by hand the same night** (finding 70): six strategies never run in 2025-26, counted as 0, because a list of jobs was trusted instead of the files.
+- `path_to_live.py` (line 185) asks whether a strategy has anything at all on a coin: it cannot see a hole inside.
+- **The records that decided are gone** (2026-12-25): test 3 of v28 ("BETTER" than v8) read joined records that git ignores; the machine that held them was rebuilt on 24 December. Whether they had holes can only be deduced now.
+- **How many are incomplete today** (`runs/study_1m/fast/pull/stale.py`, 2026-12-25): 215 of the register's 291 common records (daily 180 of 246, 4-hour 12 of 18, hourly 23 of 27); none among the 52 made since 2026-12-06. By cause: late short-bar prices of 9 coins, 5,267 windows in 35 records; short-bar prices stopped at 2025-12-31, 844 in 35; the longer warm-up before 2026-12-04 or a cause not named, 3,990 in 212. **To fill the holes only: about 7 hours on one machine; to make the 215 again in full: about 62 hours, 16 on four** (in full is needed for step 5 to answer again). Not seen by this count: a window present but made on prices or rules changed since; the research records.
+
+## Why it matters
+A choice between two portfolios can rest on what was not run, and nothing says so.
+
+## Options
+| Option | Gain | Risk |
+|---|---|---|
+| A. One check, used by every reader: each coin-window asked is present, or absent with a reason the engine's own rule gives today; else the reader stops and lists what to run | the fault cannot pass unseen, whatever its cause | a reader that worked stops until the list is run; it costs a read of files at each call |
+| B. Each record says what it was made with (last day of each price file, warm-up asked, version of the engine), and what is stale is listed | says WHY before a reader asks; finds prices corrected since, which A cannot see | older records lack it: they are stale by definition, or trusted once by A |
+| D. A test that decides leaves a compact copy of the records it read in git (strategy, coin, day, gain, position, traded) | the decision can be checked later; the size is being counted | the repository grows (topic 82) |
+| C. Make all records again now and then, without a check | simple | the fault comes back with the next change, unseen |
+
+Recommended: **A first, with D for deciding tests only, then B.** A is small (the study's `later/two/complete.py` is a working draft of it), general, and would have stopped both faults of that night. B after, for prices that change under a record. A refusal is a gate, which our rules ask the operator to decide: it is proposed because a hole is not a risk taken, it is a wrong figure.
+
+## Decisions
+| Date | Decision | By | Why | Rejected, and why |
+|---|---|---|---|---|
+| | | | | |
+
+## Status and next
+Waiting for the operator, after the effect on v28's choice is known (2026-12-25, afternoon). On their go: A built in `common/`, with its card's line and a test holding a record with a hole; the holes of the 215 records filled (7 hours of one machine), and in full those of the strategies a portfolio holds or may take; v28's tests 2 and 3 read again.
+
+## Links
+`runs/STUDY_1M_RUN.md` findings 70, 74, 76; `runs/study_1m/fast/pull/RUN.md`; `runs/study_1m/fast/later/two/complete.py`; topics 62, 77, 81; `runs/V28_CHOICE_RUN.md`.

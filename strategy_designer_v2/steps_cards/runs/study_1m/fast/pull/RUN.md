@@ -1,0 +1,98 @@
+# Dig 18, pull: a standard remedy for a best-of-many record (asked by the design session, 25 December 05:20 Paris)
+**Written before any figure.**
+**Where an expected gain enters today's rules: only in who ENTERS, at one bar.** The weights are equal risk and read no return; the choice among those let in is the largest set of different bets and reads none either. Of the bars a strategy must pass at a date, one is put on its expected gain itself: step 6's "own yearly Sharpe above 0" (`06_profitability/helper/rule.yaml`, `sharpe_min`). The pull replaces the raw Sharpe by the pulled one there; the bar stays 0; nothing else changes.
+Not used: "above holding" (a comparison on the same days), "above 0 with any window out" (steadiness), the box rule (t above -2: throws out what is shown to lose), step 5's yes (read on the whole record: the judge does not cut it).
+**What follows from it:** the pull can only refuse. An hourly strategy is refused when its own record is too short or too noisy to stand against its kind's average. So the kind's average, failures in, decides.
+Terms, mark, reading of the reason, and what is expected: head of `pull.py`.
+
+## Names only (06:00 Paris): the pull refuses nobody, at any date
+229 books, 24 dates; today's rule found again exactly what v28's replay without hindsight held, 24 dates of 24. With the pull: **the same strategies let in, the same held, the same weights, 24 dates of 24.** So there is no race: both portfolios are one.
+| Kind | Ideas ever tried | Average Sharpe of the kind at the first and last dates | Spread between ideas |
+|---|---|---|---|
+| Hourly | 104 | -0.73, -0.57 | 1.2 rising to 2.3 |
+| 4-hour | 42 | +0.73, +0.97 | 1.2 falling to 0.4 |
+| Daily | 541 to 602 | +0.68, +0.77 | 0.8 falling to 0.2 |
+
+**Why:** the hourly kind is bad on average, but its ideas differ so much from one another that a good record is believed: the usual formula hardly pulls. The lowest pulled Sharpe let in is +0.18 (from 1.19, September 2018). Three books in all, over the 24 dates, go from above 0 to under it; none was let in by the other rules.
+
+## The completeness check found holes in the common records, before any gain was read
+3,757 of 80,325 coin-windows asked for have no row and no reason that holds today ("the dates were not fetched", or a longer warm-up of that time). They sit in the hourly strategies. Of what v28's replay HELD:
+| Missing, of 100 coin-windows | Hourly | 4-hour | Daily |
+|---|---|---|---|
+| 2018-21 | 28 | 8 | 3 |
+| From 2022 | **43** | 14 | 2 |
+
+The runs on the joined prices from 2022 (`joined/`) are whole: 10,725 asked, 1,357 without a row, all with a reason. The holes are in the spot records: what the choice of v28 and its honest figure read.
+`fill.py` runs them now (proof: windows of a record run again, gap 0 in returns and positions, daily, 4-hour and hourly). No gain is read before `complete.py spot` passes.
+
+## Why the common records have holes (06:15 Paris)
+Over the 291 books that were v28's candidates or its judge's: 10,101 coin-windows missing of 127,882 (hourly 33 of 100, 4-hour 27, daily 4), all in records made on or before 2026-12-05; the 52 made since 2026-12-06 have none.
+1. 9 coins (ALGO, ATOM, BCH, CRV, DOT, FIL, GRT, LDO, PEPE) got their hourly and 4-hour files on 2026-12-05 (`../../../DATA_HOURLY_9_COINS_RUN.md`); only v8's 4 short-bar records were made again then.
+2. The short-bar files of most other coins stopped at 2025-12-31 then: their 2026 windows were never run.
+3. Before 2026-12-04 a longer warm-up was asked (topic 62): young coins lost their first window (the daily holes).
+
+New records are whole. **What is not mended: nothing makes an old record again, nor tells it is incomplete, when data are added or the rule changes.**
+
+## The reason, years to 2024 alone (read 08:30 Paris, before 2025-26 was opened)
+Holes filled (3,757 of 3,757, none failed); `complete.py spot`: 80,325 asked, 0 holes. One vote a window, 19 windows.
+| Held by v28's replay, to 2024 | Sharpe before being picked | What the pull announces | Sharpe in the next 4 months (error) | Less the daily ones |
+|---|---|---|---|---|
+| Daily | 1.19 | 0.92 | 0.83 (0.22) | |
+| 4-hour | 1.61 | 1.44 | 1.16 (0.41) | +0.33 (1.0 error) |
+| Hourly | 1.10 | 0.92 | 0.60 (0.28) | -0.23 (0.9 error) |
+
+To 2024 nothing shows that the hourly ones fall more: they lose 0.50 of their record, the daily 0.36, and the gap is under its error. All those let in, held or not: the same (-0.23, 0.7 error). Their record before being picked was no better than the daily ones' (expected: 1.5 against 1.0; wrong).
+
+## 2025-26, the years the question was born from (read after the part above was committed)
+| Held by v28's replay | Before being picked | Announced by the pull | Next 4 months, 2018 to 2026 (24 windows, error) | 2025-26 alone (5 windows) |
+|---|---|---|---|---|
+| Daily | 1.13 | 0.90 | 0.65 (0.19) | -0.02 (0.23) |
+| 4-hour | 1.53 | 1.36 | 0.88 (0.35) | -0.19 (0.38) |
+| Hourly | 1.05 | 0.91 | 0.34 (0.26) | -0.68 (0.51) |
+
+Hourly less daily once picked: -0.14 (2018-21), -0.33 (2022-24), -0.66 (2025-26): under in the three periods, **-0.32 over all, 1.3 error: not shown.**
+
+**The answer.** (1) The hourly ones did worse once picked in each period, but by less than the error: not proven. (2) The pull would not have foreseen it: it announced 0.91 for the hourly ones and 0.90 for the daily ones, the same. (3) Both kinds fell under what the pull announced (daily 0.65, hourly 0.34): their records before 2025 were good, and 2025-26 was poor for all three bars. A pull towards the kind's average corrects luck in one idea's record; it says nothing of a year that is poor for all.
+**Why it cannot see it:** the average hourly idea is bad (-0.57) but the hourly ideas differ much (spread 2.3), so a good hourly record is believed almost whole.
+**What today's rules would need, if this is to be mended (a proposal, untested):** not a pull on the entry. Entry asks only for more than 0, and all those let in pass by far. The place where an expected gain is absent is the weight.
+Expected before reading: a past of 1.5 against 1.0 for the hourly ones (wrong: 1.05 and 1.13); hourly fall more (right in sign, not shown); the pull foresees a small part only (it foresees none).
+
+## (a) The replay without hindsight on whole records (same strategies, same weights at each date)
+Script `whole.py a`; the committed side equals `honest.daily.csv.gz` to 2e-10. "Own costs" = 9.5 bps x 0.82 and 2.37 bps a day held long (link with `bot_daily` 0.9998 to 2021; Sharpe 3.00 against its 2.95, the funding being flat here).
+| | Engine's costs: committed, whole | Own costs: Sharpe | Own costs: bps a day |
+|---|---|---|---|
+| 2018-21 | 2.88, 2.84 | 3.00, 3.07 | 2.67, 2.88 |
+| 2022-24 | 1.89, 1.76 | 2.25, 2.34 | 1.58, 1.79 |
+| 2025-26 | **0.51, -0.09** | **0.94, 0.60** | 0.57, 0.41 |
+| 2022-26 | 1.44, 1.15 | 1.82, **1.76** | 1.22, 1.30 |
+| 2018-26 | 2.12, 1.94 | 2.37, 2.36 | 1.83, 1.96 |
+| 2026 alone | 0.53, -0.73 | 0.99, 0.16 | 0.55, 0.10 |
+
+Other years: `tables/whole_a.csv`. **The honest figure, for the same strategies and weights: 67.6 % a year at a 20 % worst fall becomes 36.5 %** (Sharpe 2.12 to 1.94). The size allowed falls from 9.2 to 5.6 because the worst fall is another one: April to October 2023 (2.4 % unscaled) becomes July 2025 to August 2026 (3.8 %), three quarters of it from the hourly strategies.
+The change is all in the hourly part: the daily and 4-hour lines hardly move. The hourly ones trade 3.95 % of the account a day in 2025-26, not 1.91 %, and earn -1.5 bps a dollar, not +4.3.
+A witness: the whole runs on the traded prices from 2022, made apart, give 1.76 too (`bot_daily`).
+**An error of mine, mended before anything was sent:** the first own-cost lines read 3.79 to 2021; the coin's name was passed in the wrong form and the engine's cost added back was the dearest one.
+
+### Which of our figures read the incomplete records (listed, not remade)
+| Reads | Figures | How far off |
+|---|---|---|
+| The spot records in ALL periods | **B3** (117, 71, 15 bps a dollar traded, `fade/`) | B3 the most: on this replay, net a dollar, 2025-26 goes 9.6 to 5.1, 2018-21 47.4 to 45.3 |
+| The replay to 2021 (`bot_positions_to_2021`, `bot_by_strategy_to_2021`, `bot_daily` before 2022) | the "to 2021" side of B5, B11, B12, B14, B15, B27, B29, B31, B32, B33 and of the C-facts that read the bot | small: Sharpe about +0.07, link 0.99; the hourly line 0.60 to 0.76 bps a day |
+| The joined runs from 2022 | the "since 2022" side of the same | not touched |
+| Each idea's own research record, on its own coins | D1, the ideas of B13 | not these holes; whether research records have holes of their own was not checked |
+| Prices only | B16's price counts, B20 to B26 | not touched |
+
+Sorted by which files the scripts name, not by remaking each: a figure may move less or more than the line says.
+
+### From when, why, and does it still happen
+Records made up to 2026-12-05 have the holes; the 52 made since have none. The causes are above. The workflow makes no new hole today, but **nothing remakes or flags an old record when price files are added or a rule changes.** That is the fault to mend in shared code, on the operator's word.
+
+## How many common records are incomplete today (`stale.py`, 09:45 Paris)
+**215 of the 291 common records of the register**: 180 of 246 daily, 12 of 18 four-hour, 23 of 27 hourly; 10,101 coin-windows of 127,882. All made up to 2026-12-05 13:00 UTC; of the 52 made since 2026-12-06, none.
+| Cause | Coin-windows missing | Records touched |
+|---|---|---|
+| The hourly and 4-hour files of 9 coins came on 2026-12-05 | 5,267 | 35 |
+| Short-bar files of other coins stopped at 2025-12-31 | 844 | 35 |
+| The rest: longer warm-up asked before 2026-12-04, or a cause not named | 3,990 | 212 |
+
+A record can have several causes. Price files or rules changed AFTER a record was made, giving other values in a window that is present, are not seen by this count.

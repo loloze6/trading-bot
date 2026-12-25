@@ -156,28 +156,56 @@ The daily series correlate at 0.9999. Largest gaps: 12 and 13 March 2020 (-522 a
 - Not in the table: funding, an exchange that closes the account first (at 5 and 10 without a cap it may), the 25 coins most traded at the time, the price our own larger orders would move. The best cells are
   read knowing March 2020 and May 2021: a description, not a choice.
 
-## 8. What does the first minute after the hour cost on Kraken Futures? (`first_minute/`, state at 16:08 Paris on 2026-12-24, recording until 00:10)
+## 8. What does the first minute after the hour cost on Kraken Futures? (`first_minute/`, recorded 2026-12-24 01:00 to 2026-12-25 00:05 Paris)
 Costs only: these days are after 2026-08-31, no return and no strategy result is read on them. Rules written before the first hour (`cost.py`) and before the refill recording (`refill_read.py`); the
-same-coin comparison was added after 5 hours. 16 full hours, 15 half hours, 25 coins, 0 hole, 0 call failed. By coin: `cost.md`; refill: `refill.md`.
+same-coin comparison was added after 5 hours. 24 full hours, 23 half hours, 25 coins, 0 hole in the record, 0 call failed. By coin: `cost.md`; refill: `refill.md`.
 
-| Bps a side, 250 USD, 20 s after the hour, 5 bps fee in | |
-|---|---|
-| the 25 coins, each hour the same weight | **9.1** |
-| minute 30, the quiet moment | 9.1 |
-| calm hours / agitated hours (last hour at least 1 usual move) | 8.8 / 9.9 |
-| a coin's agitated hours against its own calm ones (85 cases, 24 coins) | +0.4 (each coin the same weight: +0.24 ± 0.19) |
-| very agitated (2 usual moves or more) | 11.4, on 15 cases only |
-| dearest hour so far (16:00 Paris) / cheapest | 10.4 / 8.2 |
-| over 15 bps, to leave out | GRT 19.9, ATOM 17.5 |
+**About 9 bps a side, like the rest of the hour, but for one hour a day: at 22:00 UTC (23:00 Paris in winter, midnight in summer) the books empty for one to two minutes.**
 
-- **The first minute is not dearer than the rest of the hour, and 9.5 bps a side is right on average**; as direction 18 found from Kraken's order history (8.6 to 9.6). For ATOM the two differ (12.0 there).
-- Expected and wrong: agitated hours 10 to 50 % wider; measured, 3 to 4 % for a same coin.
-- **The cost leaves out the run of the price**: in the first 20 s the middle price moves by 6.3 bps, either way (7.9 in agitated hours). Whether a strategy pays it or wins it depends on its signals, not read here.
-- After a trade of 1,000 USD or more that ate the best price (10,295 trades, 21 coins, 9.5 hours): the extra distance paid by a 5,000 USD order on that side is 2.8 bps at once, 1.1 after 1 s, 0.2 after 10 s.
-  **Half back in 1 s, back in about 10 s.** After trades over 25,000 USD: 2 s and 60 s, on 5 coins only.
-- But at the OLD price the money is back in 38 % of cases after 20 s, against 64 % from a random moment: often the price has moved. Parts of a cut order sent 10 to 20 s apart each find a full book, at a price
-  that may be less good: what cutting wins in all is not measured here.
-- Not covered: a violent day, a normal working day (24 December is thin), GRT and ATOM after large trades of all sizes.
+| Bps a side, 250 USD, 20 s after the hour, 5 bps fee in | 23 hours | with 22:00 UTC |
+|---|---|---|
+| the 25 coins, each hour the same weight | **9.2** | 12.0 |
+| calm hours / agitated (last hour at least 1 usual move) | 9.0 / 9.6 | 12.7 / 9.9 |
+| a coin's agitated hours against its own calm ones | +0.4 ± 0.2 | |
+| very agitated (2 usual moves or more) | 9.4 | 9.4 |
+| minute 30, the quiet moment | 9.1 | |
+
+- The split of 22:00 UTC was made after seeing it. The written rule (cost to use = agitated hours only) does not show it, because that hour was calm: read the tables of `cost.md` with this in mind.
+- To leave out, over 15: GRT 20.3, ATOM 18.5, XMR 17.2 (its 7 agitated hours; 14.4 over the 23 hours, so on the edge). For 5,000 USD also LDO, ONDO and CRV (17).
+- Expected and wrong: agitated hours 10 to 50 % wider; measured, about 4 % for a same coin.
+- **Not in the cost: the run of the price**, 6.4 bps in the first 20 s, either way (7.4 in agitated hours). Paid or won according to the signals, not read here.
+
+### The hole at 22:00 UTC
+| | 60 s before | 5 s | 20 s | 40 s | 60 s | 120 s |
+|---|---|---|---|---|---|---|
+| 24 December, live, middle coin of 25 | - | 21.0 | 22.8 | 9.6 | 8.6 | 8.5 |
+| 20 days drawn, June to August 2026, middle coin of 7 | 10.0 | 31.5 | 31.3 | 27.5 | 21.9 | 11.2 |
+
+- 24 December: seen by the two recorders separately; 250 USD bought 20 s after the hour cost 1,900 bps on GRT and 475 on ATOM. BTC and ETH hardly move (5.8, 6.0).
+- Past days, from Kraken's order history (`holes.py`, rules before): 12 holes on 40 days at 22 UTC, 0 on 40 at 21 UTC, 1 on 40 at other hours. All 12 are the 12 days drawn from 10 June 2026 on.
+- That date was seen after, so asked again on 30 days not drawn (`holes_again.py`, rule before: daily if over 9 in 10): **19 of 20 days since 10 June. Daily.** 2 of 10 before: it began in the first days of June
+  2026. Earlier the same minute was dearer too, 1.1 to 1.8 times, without a hole.
+- **On the live bot's 24 coins** (`hole_width.py`, rules before; the 32 days since 10 June already drawn), average cost a side, bps:
+
+| | 60 s before | 20 s | 60 s | 2 min | 3 min | 4 min | 5 min |
+|---|---|---|---|---|---|---|---|
+| average of coins and days | 10.3 | 26.3 | 22.2 | 12.2 | 11.7 | 11.1 | 10.9 |
+| middle | 8.8 | 21.0 | 16.3 | 9.5 | 9.5 | 9.3 | 9.2 |
+| coin-days over 2 x their own usual, of 100 | 0 | 59 | 35 | 3.4 | 2.3 | 1.2 | 1.0 |
+
+- **The wait that is enough by the written rule: 4 minutes** (average within 1 bp, at most 1 day of 32 with the middle coin over 1.5 times). 2 minutes already spare 14 of the 16 bps. Expected 3: wrong. What stays
+  dear after 2 minutes is GRT, ATOM, ALGO, INJ, LDO. At 20 s BTC 5.7, ETH 6.7, SOL 12.3, BCH 51.8, GRT 67.9. The price's own move during the wait is not measured.
+- Cause: not found. Kraken's status page (May, June 2026) and its developers' change notes show nothing at 22:00 UTC. Binance's books do not empty at that minute (`hole_binance.py`: 0.98 of the usual money, 5 days, 6
+  coins): it is Kraken's own, or that of a maker who works there. Hyperliquid not looked at.
+- Not looked at: 1 September to 23 December 2026 (days kept, only the operator can open them); what the live bot paid at that hour. Coming evenings recorded live to 2 January (`evening.py`).
+- A rebuilt book misses orders nobody touched, so the past figures may be somewhat high; on 24 December the method and the live books agree on AAVE, CRV, DOGE and DOT; the rebuild is higher on FIL (149 against 109) and ATOM (3,280 against 253), and has no figure for GRT.
+- **What follows for a strategy: no market order between 22:00 and 22:04 UTC; send it 4 minutes later, or with a limit.** The live bot's orders leave 16 to 28 s after the hour, in the middle of the hole.
+
+### After a large trade, when is the money back?
+- 23,638 trades of 1,000 USD or more that ate the best price, 23 coins, 17.6 hours. Extra distance for a 5,000 USD order on that side: 2.8 bps at once, 1.6 after 1 s, 0.5 after 5 s, 0.25 after 10 s, 0 after 20 s.
+  **Half back in 2 s, back in 10 to 20 s**, also after trades over 25,000 USD (7 coins). Slower: LDO, BCH, XMR (about 1 bp left at 20 s).
+- At the OLD price the money is back in 40 % of cases after 20 s, against 64 % from a random moment: often the price has moved. What cutting an order wins in all is not measured here.
+- Not covered: a violent day, a normal working day (24 December is thin).
 
 ## Notes
 - Funding corrected on 2026-12-24 as in `fast.py`: a short receives nothing where no rate is on file. Sections 1, 2 and 5 were rerun: Sharpe moves by 0.02 at most, no verdict changes. Section 4 is longs only. The first messages to the study session carry the figures before it.

@@ -18,6 +18,15 @@
 | 17 | fact C16, the exchange's value to the bot | HOLDS: +0.0144 % a day at Hyperliquid's price, +0.0074 at Deribit's | `fact_venues.py` |
 | 18 | facts C15 and C16 (table 1), what cost kills | C15 HOLDS; C16 HOLDS for the lines rebuilt, its two lines on the 106 effects NOT CHECKED; "empty" is shown for falls of 2 hours only | `fact_cost.py`, `minute_fetch.py` |
 | 19 | fact F16, our coins against coins that looked the same at the time | HOLDS on its definition (25 euros, 12); but a match on a longer past brings it to 14 to 18, not told from 0: "up to 21 of 36" is the top of the range | `fact_choice.py`, `fact_choice2.py` |
+| 20 | finding 63, the 19 coins the live bot trades | HOLDS: +35.6 % a year against +46.8; at the mark +31.8 against +43.0 | `live_19.py` |
+| 21 | C16's two lines on the 106 effects | HOLDS; 14 ways of trading them less, none pays | `fact_effects.py` |
+| 22 | finding 65, variant 14, the book of six true ideas | HOLDS (0.61 for 0.54, equal from 1996); even the best weights read afterwards stay under 0.86 | `fact_book14.py` |
+| 23 | findings 66 and 67 (C17, C18): Kraken by seconds, waiting orders | both HOLD on CRV (36 windows); on ETH C17 holds, C18 rests on few rounds | `seconds_fetch.py`, `fact_seconds.py`, `fact_seconds2.py` |
+| 24 | finding 64 (B35), forced sales and the return after a shared fall | HOLDS: link -0.04 for -0.06; a third gauge, positions closed on Binance, says no too | `forced_fetch.py`, `fact_forced.py` |
+| 25 | C20, Kraken's books empty at 22:00 UTC | HOLDS: 8 evenings of 8 since June, 0 of 4 before; 26.5 bps a side for 9.4, back in two minutes | `fact_evening.py` |
+| 26 | v28 against v8, full files and my own run of the 42 strategies | "no difference shown" is what the figures support: v28 +55 (52) euros a year at equal swing; the first files had a hole in 2025-26; mended, the claimed line (+18 (31) on alike coins, "not shown better") HOLDS | `two_engine.py`, `two_verdict.py`, `two_holes.py`, `two_mended.py`, `fact_two.py`, `fact_two_whole.py`, `two_falls.py`, `two_bars.py`, `two_fourteen.py` |
+| 27 | C20 for v8 and v28: orders at 22:00 UTC, 2025-01 to 2026-08 | v8 0.04 % of the account a year, under the mark of 0.1; v28 0.19 %, over it | `two_evening.py` |
+| 28 | F16 settled (LONG.md): the money of 12 or 24 months close too | HOLDS: 16.8 (9.9) for 17.1 net in 2022-24, 9.5 (10.3) for 8.8; our coins' advantage is not shown | `fact_choice3.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -578,3 +587,189 @@ None is told from 0; in 2025-26 it is -0.7 to 3.4. **Two limits:** I looked for 
 
 **What share of the 2022-24 net gain should be held as flattered** (daily strategies, matched coins, 36 euros): **3 to 6 tenths, 11 to 21 euros; what was open to someone choosing at the time, 15 to 25.** 6 tenths is the claim's own match, 3 to 4 the longer one. One error on the first alone runs from 4 to 8 tenths.
 **To say beside it:** in 2025-26 the same coins brought 3 euros net and their alike coins -3: what to expect from here hangs more on those two years than on this share. The hourly and 4-hour strategies, BTC and ETH are not in it.
+
+## 20. Finding 63, the 19 research coins the live bot trades
+**HOLDS.** (`live_19.py`, my own rebuilt book; same 76 strategies, own costs, 82 % of the trades, each book at its 20 % worst fall. The 6 out: ONDO, PEPE, SUI, TAO, XMR, ZEC.)
+| | 25, claimed | 25, mine | 19, claimed | 19, mine | **25 at the mark** | **19 at the mark** |
+|---|---|---|---|---|---|---|
+| A year; Sharpe | 47.3; 1.65 | 46.8; 1.64 | 36.0; 1.50 | 35.6; 1.49 | **43.0; 1.59** | **31.8; 1.44** |
+| From 2025: a year; Sharpe | ; 0.71 | 14.7; 0.71 | ; 0.36 | 5.5; 0.36 | **12.9; 0.65** | **4.2; 0.31** |
+| 2022, 23, 24, 25, 26, % a year | | | | | 41, 39, 120, 24, -2 | 34, 36, 86, 13, -7 |
+| Net bps a dollar x accounts a day | | 19.8 x 0.58 | | 18.7 x 0.48 | 19.1 x 0.56 | **18.1 x 0.45 = 0.081 % a day** |
+| The same from 2025 | | 7.3 x 0.61 | | 3.9 x 0.52 | 6.8 x 0.59 | **3.3 x 0.49 = 0.016 % a day** |
+
+**The 19 less the 25, at the mark** (error, blocks of 30 days on the same days): -0.025 (0.007) % a day, Sharpe -0.14 (0.07); from 2025 -0.024 (0.010), Sharpe -0.34 (0.15); 2022-24 Sharpe -0.03 (0.08). The errors take each book's size as given.
+**To say beside it:** over eight tenths of the gap in % a day is size: a dollar earns almost the same (18.1 against 19.1 bps), but fewer coins fall harder together, so the book must be smaller (7.20 against 9.14). Only since 2025 do the 19 earn less a dollar. Of 5,000 draws of any 19 of the 25, 8 of 100 do as badly (6 since 2025): a low draw, not an odd one. ZEC alone makes 7 of the 11 points. The 5 live coins outside the replay (XLM, SOL, UNI, LINK, SHIB) are not measured here.
+
+## 21. C16's two lines on the 106 effects (positions taken as given)
+**HOLDS.** (`fact_effects.py`, my own account on Binance's perpetuals.)
+| | Before costs, bps a dollar | Accounts a day | % a day: own cost / 5 / 2 bps | 2025-26, own cost |
+|---|---|---|---|---|
+| Netted: claimed | 4.4 (0.9) | 2.41 | -0.18 / -0.02 / 0.06 | |
+| **Mine** | **4.0 (0.9)** | 2.32 | **-0.178 / -0.022 / 0.048** (0.022) | -0.175 (0.036) |
+| Over 24 h: claimed | 13.1 (4.1) | 0.33 | 0.005 / 0.027 / 0.037 | |
+| **Mine** | **13.1 (4.1)** | 0.32 | **0.005 / 0.026 / 0.036** (0.013) | -0.010 (0.022) |
+
+**A hidden yes?** 14 other ways, all in the `.json`: averaged over 48, 72, 168 h; orders only when the wanted change is a tenth to a half of a full position; only in learning's state; only the largest positions. **At Kraken's own cost none is above 0 by 2 errors** (best +0.013 (0.012)) and **all 14 are under 0 in 2025-26.** At 5 bps two pass over the whole stretch (large orders only 0.047 (0.019); in learning's state 0.027 (0.009)), at a price Kraken does not give.
+**To say beside it:** before any cost 2026 gives 0.1 and -0.7 bps: here it is no longer the cost.
+
+## 22. Finding 65, variant 14: the book of six true ideas
+**HOLDS.** (`fact_book14.py`. Yahoo refused my requests, so the six lines' daily gains after 9 bps are the author's; the book, its scales and the ceiling are mine. The costs of Kraken's own contracts, version (b), are not checked.)
+| Sharpe to 2021, 9 bps a side | From 1993 (error 0.19) | From 1996 | From 2004 |
+|---|---|---|---|
+| Claimed | 0.54 | 0.69 | 0.47 |
+| **Mine, as frozen** (no netting, no timing rules) | **0.61** | **0.69** | **0.52** |
+| Scale never over 8 | 0.67 | 0.69 | 0.52 |
+| **Best weights read afterwards: a ceiling nobody could have had** | **0.85** | **0.79** | **0.65** |
+
+**The defect of 1994 is there:** the short-fall line's scale reaches 21.8 on 23 March 1994 (2.8 usually); two of the three worst days are 29 and 30 March (-11.0, -7.8 %). My first figure is 0.07 above theirs; from 1996 the two are equal, from 2004 mine is 0.05 above: small differences of build I did not trace. Correcting it does not change the answer.
+**A hidden yes?** Without any one line 0.61 to 0.70; trend and winter alone 0.73, 0.68, 0.57. The ceiling itself is under the 0.86 asked.
+**To say beside it:** an error of 0.19 means a true 0.86 is not excluded by the 0.57 alone (1.5 errors); the ceiling is the stronger argument.
+
+## 23. Findings 66 and 67 (C17, C18): Kraken by seconds, and waiting orders on Kraken
+**Both HOLD.** (`seconds_fetch.py`, `fact_seconds.py`, conditions written before; `fact_seconds2.py`.) Raw order events and trades of Kraken Futures, Binance's perpetual trades, my own order book: CRV, all 36 windows of an hour; ETH, 12 windows of ten minutes of their 36. The windows are theirs. My book holds the right best price for 99.5 (CRV) and 99.6 (ETH) of 100 trades.
+
+| C17, Kraken behind Binance | CRV claimed | CRV mine | ETH claimed | ETH mine |
+|---|---|---|---|---|
+| Clock shift: middle; smallest, largest | 0.1; -0.1, 0.2 s | 0.1; -0.1, 0.2 | 0.1; 0.0, 0.1 | 0.1; 0.0, 0.1 |
+| Share of a 10 bps move done after 0.5 s, 2 s | 95, 95 of 100 | **80, 80** (1,173 moves) | 100, 103 | 101, 103 (46) |
+
+CRV: 80 where they have 95: I count every move of the windows, from the price 30 s before; they draw some and take out the usual distance. The share does not grow from 0.5 to 5 s: what is missing is not late, it never comes.
+**A hidden yes?** They looked after drawn moves only. I looked at every second: when Binance's price stands 0, 5, 10, 15, 20 or 30 bps beyond the price to be paid on Kraken 2 s later, take it, out after 10, 60 or 300 s. **CRV: 18 of 18 lose, -13.6 to -20.7 bps, all by about 4 errors or more.** ETH: 5 of the 6 that occur lose (-4.0 to -12.8); the sixth, +9.2 (4.7), is 7 cases.
+
+| C18, bps a round, all fees (error; rounds) | Claimed | Mine, fills proven | Mine, always FIRST in the queue | The same, no fee |
+|---|---|---|---|---|
+| CRV, 6 bps each side | -13.4 (0.9) | **-13.6 (0.8; 883)** | -13.1 (0.8) | -7.3 (0.7) |
+| CRV, 3 bps; 12 bps | -14.1 (0.8); -12.5 (1.2) | -14.2 (0.7); -12.3 (1.1) | -13.5 (0.7); -12.4 (1.1) | -8.0; -6.2 |
+| ETH, 6 bps | -7.0 (1.4) | -9.4 (3.1; 9 rounds) | the same | -3.3 (2.8) |
+| ETH, 3 bps | -8.6 (0.9) | -11.6 (1.8; 66) | -11.8 (1.8) | -5.9 (1.8) |
+
+**A hidden yes?** Their fear was the fills they could not prove. First in the queue, more than anyone can have, still loses, and on CRV with no fee at all.
+**To say beside it:** C17: four coins; a thin contract nobody watches is not excluded. C18: one rule (one second late, one unit, out at market after 60 s); it does not judge a professional next to the engine. On ETH 9 rounds prove little at 6 bps.
+
+## 24. Finding 64 (B35): forced sales are seen in the shared falls, but the return does not grow with them
+**HOLDS.** (`forced_fetch.py`, `fact_forced.py`; conditions written before, except the line "all three", added after reading the three gauges alone.) My own 192 falls, my own reading of Bitfinex's and Kraken Futures' records; 158 falls can be read, as theirs.
+
+| | Claimed | Mine |
+|---|---|---|
+| Closed by force, of 100 traded, Kraken: all days; shared fall | 0.65; 1.63 | 0.60; 1.39 |
+| The same, Bitfinex, shared fall | 0.61 | 0.45 |
+| **Link with the next 24 h, same size and agitation** | **-0.06** | **-0.04** (as large by luck 56 of 100) |
+| To 2021; since 2022 | 0.00; -0.07 | -0.05; -0.03 |
+| First 4 hours | -0.04 | -0.03 |
+| Third with least forced, next 24 h (error) | +1.25 % (0.71) | +1.57 % (0.66) |
+| Third with most forced | +2.00 % (0.99) | +1.93 % (0.89) |
+| Size of the fall alone | 0.10 (luck 21) | 0.09 (luck 24) |
+
+**A hidden yes?** Looked for where they had not:
+
+| Gauge | Link, same size and agitation | As large by luck | Falls |
+|---|---|---|---|
+| **Open positions gone on Binance in the 24 h (new, the largest place)** | -0.08 | 74 of 100 | 134 |
+| Kraken alone | -0.12 | 87 | 146 |
+| Bitfinex alone; since 2022 | +0.06; +0.10 | 21; 13 | 155; 109 |
+| All three together | -0.05 | 57 | 134 |
+
+Bitfinex since 2022 is the best a yes can show, and it is one of 30 links read: luck.
+**To say beside it:** the error of a link is about 0.08 and the gauges agree badly (0.42, 0.23, 0.09), so a true link up to about 0.15 could hide, as they say. Positions gone counts those closed in fear as well as by force. "No reason known" is right; "forced sales are not the reason" is not shown: nearly every fall has some.
+
+## 25. Fact C20: Kraken Futures' books empty for one to two minutes at 22:00 UTC since June 2026
+**HOLDS.** (`fact_evening.py`, conditions and draw written before.) Raw order events, my own book, evenings I drew: 8 from 12 June to 30 August 2026, 4 in April and May (all four fell in May), and 21:00 UTC on 4 of the 8. Eight coins: ADA DOT LINK ATOM GRT CRV UNI FIL. All 128 stretches read whole.
+
+| 250 USD, bps a side, fee in, middle case | 1 min before | 5 s | 20 s | 40 s | 60 s | 120 s | 180 s | Evenings twice as dear at 20 s |
+|---|---|---|---|---|---|---|---|---|
+| Claimed since June (7 coins) | 10.0 | 31.5 | 31.3 | 27.5 | 21.9 | 11.2 | | 19 of 20 |
+| **Mine, since 12 June** | **9.4** | **27.9** | **26.5** | 23.8 | 22.4 | 10.8 | 10.4 | **8 of 8** |
+| Mine, May | 10.4 | 12.3 | 16.0 | 11.6 | 14.7 | 11.1 | 10.8 | 0 of 4 |
+| Mine, 21:00 UTC, same evenings | 8.4 | 8.9 | 8.6 | 8.6 | 8.7 | 9.0 | 8.8 | 0 of 4 |
+
+- Money waiting within 20 bps of the middle: 72,000 USD a minute before, none 20 s after, 45,000 two minutes after (middle case).
+- **A reading that owes nothing to my book, the trades done:** one in ten is over 30.6 bps from the mark in the first minute, 9.3 in the ten minutes before.
+- By coin 20 s after: LINK 18, UNI 19, ADA 20, DOT 30, CRV and FIL 33, ATOM 37, GRT 42. Worst single: CRV 99 bps on 26 August. Nothing like the 1,900 of GRT on 24 December.
+
+**To say beside it:** it is a hole of price, not of trading: 250 USD could always be done, for about three times the usual cost. An order nobody touched in 20 minutes is missed by a rebuilt book, so these are a little high. Nothing read after 31 August.
+
+## 26. v28 against v8: is the new portfolio better than the one in place?
+**What the figures support: "no difference shown".** The rule was written before 2022-24 was complete (`two_verdict.py`): "switch" or "stay" needs 2 errors at equal swing; v28 leads by 1.0 error.
+
+**Whose days.** 2025-26: my own engine run of the 42 strategies on the bot's 24 coins and prices, netted hour by hour. 2022-24: the author's files (Binance's prices), only the daily trades netted, which is the dearest case. Own costs, Kraken's mark and funding, live size. Errors by coins and quarters redrawn together.
+
+| On 1,000 euros of account, a year | 2022-26 | 2022-24 | 2025-26 | 2022 | 2023 | 2024 | 2025 | 2026 (8 months) |
+|---|---|---|---|---|---|---|---|---|
+| v8, euros | +227 (111) | +357 (146) | -6 (90) | +20 | +487 | +563 | -9 | -3 |
+| v28, euros | +310 (127) | +435 (166) | +85 (130) | +240 | +347 | +717 | +198 | -84 |
+| v8, % compounded | +23.8 | +40.5 | -1.5 | +0.8 | +60.1 | +71.7 | -1.8 | -1.2 |
+| v28, % compounded | +34.0 | +51.6 | +7.4 | +24.9 | +39.4 | +99.8 | +19.9 | -9.0 |
+| v28 less v8, as they are | +83 (58) | +78 (76) | +91 (86) | +220 (79) | -140 (110) | +154 (107) | +206 (73) | -81 (128) |
+| **v28 less v8, at v8's swing (x 0.909)** | **+55 (52)** | +39 (69) | +84 (78) | +199 (66) | -172 (94) | +89 (93) | +188 (67) | -74 (118) |
+
+- Without 2022: +16 (61) at equal swing. Without the 10 best days of 1,704: -2; without the 10 best and the 10 worst: +45.
+- **Worst fall: v8 19.2 %, v28 18.6 %.** v28's is the smaller in 52 and 45 redraws of 100 (blocks of 30 and 60 days): a draw. v8's: July 2025 to May 2026. v28's: April to October 2023, and 18.3 % from August 2025 to August 2026. The mark takes 2 to 4 euros a year.
+
+**The hole in the author's first "full" files** (`two_holes.py`, `two_holes_before.json`). Five of v28's strategies (12 % of its weight) have no row in 2025-26 on any of the bot's coins nor on about half of the alike ones, though they trade there; a sixth, in both portfolios, has none from May 2026. 2022-24 is whole. It explains the sign of 2026: daily trades netted, v28 makes -92 on my run and -4 without those six; the author's files without them give 0. Not the prices, the netting or the size.
+
+**The claimed line, alike coins** (`fact_two.py`, `fact_two_whole.py`), one cost scale, not netted, equal swing:
+
+| | 2022-26 | 2022-24 | 2025-26 | without 2022 |
+|---|---|---|---|---|
+| Claimed | +32 (31) | +20 (45) | +55 (28) | +3 (33) |
+| Mine, files as they are | +32 (31) | +20 (45) | +55 (28) | +3 (35) |
+| **Mine, only coins without a hole** | **+13 (39)** | +15 (42) | **-3 (58)** | -35 (43) |
+
+The code was right, the days were not all there. With only coins without a hole, 2025-26 rests on 33 coin-quarters instead of 138: weak.
+
+**The author's mended files, 06:00 Paris** (73fbf51e37f; 1,058 runs had never been done). My count of rows first: no strategy is missing on a whole window any more. Then the days themselves (`two_mended.py`), theirs against my own run on the bot's coins: the seven strategies' books go together at 0.94 to 1.00, turnover 0.79 to 1.18 of mine, like three that never had a hole. MENDED. Then the line, all coins:
+
+| | 2022-26 | 2022-24 | 2025-26 | without 2022 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| Claimed, alike coins | +18.4 (31) | +17 (43) | +20.3 (34) | -13.4 (33) | +85 | -69 |
+| **Mine, alike coins** | **+18.6 (31)** | +18 (44) | **+20.3 (34)** | -13.4 (34) | +85 | -69 |
+| Claimed, bot's coins | -12.8 (37) | -20 (50) | +0.4 (50) | -45.0 (42) | +82 | -112 |
+| Mine, bot's coins | -12.8 (36) | -20 (50) | +0.4 (51) | -45.0 (40) | +82 | -112 |
+
+**"v28 not shown better on the alike coins" HOLDS.** Other matches +6 to +18. Without the 10 best days -14. Before costs +104 (29) alike, +99 (33) the bot's. The verdict above does not move: it never used the holed days. At the live size their files now give v28 -86 in 2026, daily trades netted, for -92 on my run.
+
+**Before costs v28's lead is real by the rule written before** (`two_bars.py`): +149 (49) at equal swing on the bot's coins, above 0 in 2022-24, 2025-26 and without 2022; +101 (35) on the alike coins without a hole. Costs take about two thirds of it on the bot's coins. The 8 hourly strategies are 28 % of v28's weight, more than half of its trading and about six tenths of its costs: +163 (52) before costs, +65 (54) after, over 2022-26. But cost is not all: in 2026 they lose before costs too (-60 (82)).
+
+| Sentence | What the figures say |
+|---|---|
+| Switch | Not proven: v28 leads by +55 (52), and by nothing without its 10 best days |
+| Stay | Not supported either: v8 leads in 2023 and in 2026 only, by under 2 errors each time, and has made nothing since January 2025 (-6 (90)) |
+| No difference shown | Supported. A true lead of v28 up to about 160 euros a year, or of v8 up to about 50, could hide |
+
+**What cannot be said.** Which will earn more from now on: both were chosen knowing these years and these coins, so every level is flattered. That v28 falls less: I said so from the partial files, and it was wrong. That dropping the hourly strategies would help: they were looked at after their loss was seen. Left out: stops, orders above 250 USD, the evening minute of C20.
+
+## 27. What Kraken's evening minute (C20) would cost v8 and v28
+**v8 is under the mark set before (0.1 % of the account a year), v28 is over it.** (`two_evening.py`, conditions committed before the count.) Only the hourly strategies can send an order at 22:00 UTC: the bot rescales at midnight only. My engine run, live size, one net order a coin, 2025-01 to 2026-08.
+
+| | v8 (3 hourly) | v28 (8 hourly) |
+|---|---|---|
+| Net orders a year at 22:00 UTC; evenings with one | 274; 47 of 100 | 1,123; 95 of 100 |
+| Money traded then, % of the account a year; share of all it trades | 24; 0.5 of 100 | 106; 0.7 of 100 |
+| **Extra cost, % of the account a year, middle case** | **0.04** | **0.19** |
+| If every order paid what 9 in 10 stay under (50 bps) | 0.10 | 0.43 |
+| Order: middle; 9 in 10 under; largest, % of the account | 0.007; 0.25; 1.2 | 0.005; 0.29; 0.63 |
+| Largest order at the worst cost I read (99 bps); at GRT's 1,900 of 24 December | 0.012 %; 0.23 % | 0.006 %; 0.12 % |
+
+All 24 coins; most money on ETH, TRX, LINK for v8, on TRX, BTC, SHIB for v28. The hour is not a busy one: 1 to 2 of 100 of the hourly strategies' money, where an even spread gives 4.
+**To say beside it:** the extra (17 bps a side in the middle case) is that of 250 USD on 8 coins and 8 evenings since June 2026, laid on 20 months of trades as if it had always been there. By C20 the cost is back near normal two minutes later.
+
+**The positions**, bar by bar, are in `two_positions.csv.gz` (425,689 rows, a row where a strategy trades; read the header of `two_positions.py` first: before any weight, and a window's restart is flagged).
+
+## 28. F16's settling run: our coins against alike ones once the money of the year before is close too
+**HOLDS.** (`fact_choice3.py`, conditions written before the full rows.) The engine's coin-days are the author's (8ef3f867b20), taken as given; the match, the line and the errors (coins and quarters redrawn together) are mine.
+- **Rows first.** The first files lacked about one nearest coin in eight; with the author's added file none is missing: 753 coin-quarters needed, 753 there. The quarters add up from the days (largest gap 0.000001). Three are idle by the engine's rule (too young) and count as 0.
+- **The match:** the same coins as theirs in 426 of our 432 coin-quarters (12 months), 422 (24 months).
+
+| Ours less alike, net euros a year on 1,000 (error) | 2022-24 | 2025-26 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|
+| Claimed, 12 months | 17.1 (9.5) | 1.9 (15.0) | 6 | 11 | 32 |
+| **Mine, 12 months** | **16.8 (9.9)** | **1.9 (16.0)** | 5 (11) | 11 (15) | 32 (17) |
+| Claimed, 24 months | 8.8 (9.9) | -4.0 (13.8) | 2 | 2 | 20 |
+| **Mine, 24 months** | **9.5 (10.3)** | **-4.0 (13.6)** | 3 (12) | 2 (14) | 21 (20) |
+| Claimed, first match, same coin-quarters | 22.4 (11.9) | 2.3 (14.0) | | | |
+| Mine | 22.4 (11.5) | 2.3 (14.6) | | | |
+
+Broken down, 12 months, 2022-24: without 2024, 8 (10); without ZEC 18 (10); without our 3 best 10 (10); without the 3 best and the 3 worst 16 (9). Before costs 19.4 (9.5): 2.0 errors, at the line. None tells it from 0 net.
+Part 19 gave 11 to 14 on 73 of 100 of the nearest coins: the missing ones moved it by a few euros, not the reading.
+**To say beside it:** "the longer the look, the smaller what is left" (22, 17, 9) is a direction: each step is well inside one error. And "not shown" is not "nothing": a true advantage of 20 a year would mostly go unseen here.

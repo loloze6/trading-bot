@@ -172,3 +172,5 @@ Tables: `judged/` (until 2026-12-24 00:38 Paris they were in `results/`, a folde
 **Watch, second gap (2026-12-24):** the watcher was found stopped at 09:13 Paris, moment and cause unknown (the machine restarted at 07:05 Paris), and started again at 09:14. No new notice had been recorded until then.
 
 **Read at 11:32 Paris on 2026-12-24: no case, no delay measured.** From 2026-12-23 23:23 UTC, when the watch began, Binance published nothing in the two lists followed (last ones: 2026-12-22 12:30 and 2026-12-23 08:45 UTC, read from the lists themselves), so the watcher's two stops missed nothing. It goes on until about 03:15 Paris on 2026-12-25, if the machine does.
+
+**Watch ended as planned (03:15 Paris, 2026-12-25): still no case.** In its 28 hours Binance published nothing in the two lists (checked again on the lists at 04:35 Paris). How late the bot would see a notice stays not measured.
