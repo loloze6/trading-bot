@@ -145,8 +145,8 @@ Gap first less child: 0.72 (0.17); as large in 1 of 2,000 deals of the labels; r
 | Information: A on the drawn children of the first sample | 0.03 (0.13) | 0.3 | near 0 |
 | Information: A with the 11 brief ideas of the first sample added (72 books) | 0.41 (0.11) | 3.6 | - |
 
-**By the rule written before: SEEN, "the t says something on ideas from a brief".** It is on the line (2.7 for a mark of 2.6), one draw, and the errors are themselves drawn. My expectation that side and cost would explain it was wrong.
-**It is not the t the plan reads:** the plan's own t is not seen on the same books (0.11). What is seen is A: every bar with a forecast, sized, without the grid.
+**By the rule written before: SEEN, "the t says something on ideas from a brief".** It is on the line (2.7 for a mark of 2.6), one draw, and the errors are themselves drawn; **with families and months drawn again together it is 2.0 errors** (2.2 with side and cost out; checker C). My expectation that side and cost would explain it was wrong.
+**It is not seen on the t the plan reads** (0.11). Whether A does better than it is not shown: the difference is 0.18 (0.12) by checker C, by families alone. What is seen is A: every bar with a forecast, sized, without the grid.
 
 ## Is it money? Looked at AFTER the reading, no mark
 | The 61, in three by | Later net Sharpe, lowest third | Middle | Highest third | Later net above 0, lowest / middle / highest |
@@ -165,6 +165,7 @@ The mean book loses (-0.37). A high A means "loses less", not "pays": the highes
 | Grown, before 2026-11-24 | 32 | 1.59 (0.20) | 0.93 (0.16) | 0.65 (0.08) | 0.43 (0.08) | 0.22 (0.08) | |
 | Grown, since | 43 | 1.13 (0.17) | 0.73 (0.15) | 0.47 (0.07) | 0.34 (0.07) | 0.13 (0.08) | |
 
+- **These errors draw families only.** The later months are shared by all books: with months drawn again (checker C) the error after 2021 is 0.12 for the children (0.36, 3 errors) and 0.22 for the patterns (0.51, 2.3 errors).
 - **Ideas from a brief have no mean edge in either stretch.** Grown ones lose about a third per year of data and **about two thirds is left**, more than I wrote.
 - **What is left is, if anything, too high:** before 2026-11-24 step 7 read every year, and it always reads the parent's verdict on all years. The ideas written since then fall no more than the older ones, but that verdict reached them too. So this does not show that the growing finds something real; only years no one had read could.
 - It is a mean edge before costs beyond each coin's drift, not a gain.
@@ -175,7 +176,13 @@ The mean book loses (-0.37). A high A means "loses less", not "pays": the highes
 - The link says how books rank, not where to put a mark. No rule changes on this.
 - A's link on briefs less A's link on children (0.35 against 0.03) was not a question written before; it is not tested here.
 
-Counted: 1 measure with a mark, one reading; the wording check and the information were written before; the thirds were looked at after. Next: checker C, blind (CHECK2.md).
+Counted: 1 measure with a mark, one reading; the wording check and the information were written before; the thirds were looked at after. 
+
+## Checked (checker C, blind, 2026-12-25: `../../checkerc/SECOND.md`, commit 2055a14f19a): HOLDS WITH CHANGES, in the words
+Their figures were committed before mine were opened (6fcc87bbd37). The 61 books and the 177 of the level come back to 4 decimals; the link 0.35 (0.13), 2.66 errors; all 80 come from a brief. The three changes asked are made above. What they add, looked at afterwards:
+- **It bears:** A shuffled among books gives a link this high 4 times in 1,000; market taken out of the later days 0.40; before costs 0.49; one book left out, 0.32 to 0.41. **A to 2021 against A after 2021, the same 61: 0.54 (0.09, families).** The t lasts; costs eat what it gains.
+- **It is thin:** each later year alone gives -0.06 to +0.11, none seen; with values instead of ranks 0.05 (0.44 before costs: a few hourly books lose much to costs); on the 41 books with 90 case days or more 0.25, on the 19 with 180 or more -0.06.
+Not checked by them: grown.py and held.py, below.
 
 
 # How clean is what the grown ideas have left? (grown.py, grown.json, grown.csv; information, no mark; definitions and expectations committed before the look)
@@ -200,7 +207,7 @@ Net Sharpe by year, mean over books (the error does not hold the luck of a year,
 | Saw the least | +0.24 (0.18) | +0.41 (0.22) | +0.26 (0.23) | +0.16 (0.11) | -0.05 (0.18) |
 | From a brief | -0.43 (0.15) | -0.53 (0.20) | -0.28 (0.15) | -0.18 (0.08) | -0.17 (0.13) |
 
-- **What is left stays for those whose choice saw the least:** 0.34 (0.09) against 0.38 for all. Neither the root's day nor the parent's verdict moves it by more than the errors. So nothing here says the 0.36 comes from having looked at 2022 on; the groups are too small to exclude a difference of about 0.2.
+- **What is left stays for those whose choice saw the least:** 0.34 (0.09) against 0.38 for all. (Errors by families only: with the later months drawn again they are wider, about 0.12 already for all the children.) Neither the root's day nor the parent's verdict moves it by more than the errors. So nothing here says the 0.36 comes from having looked at 2022 on; the groups are too small to exclude a difference of about 0.2.
 - **Did step 7 really stop looking?** Read in the idea files: of the 35 ideas of roots since, none names a year from 2022 to 2026; of the 32 of roots before, 7 do. A search by words, not a proof.
 - **Still not clean.** Step 7 goes on reading the parent's verdict and size on all years, and an "inconclusive" says something of them: a parent that did badly after 2021 is less likely to be grown the same way. The parent's result after 2021 is not looked at here.
 - **The money is thin.** Net +0.26 (0.10) a year of Sharpe for one book held on its own; near 0 in 2025 and 2026 for the grown as a whole. The net holds each coin's rise and fall, A does not.
