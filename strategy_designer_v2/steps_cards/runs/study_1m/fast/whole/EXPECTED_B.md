@@ -23,3 +23,6 @@ So 4 turns or so of 100 answers: 2 of step 5, 2 of step 6. Short bars: t falls b
 | Step 6 | 1 turn, `016-03` becoming profitable enough | 0 turns, and `016-03` went the other way: Calmar 0.88 to 0.63 |
 | t on short bars | down by a fifth to a third | wrong: up on 4 of 4 (6.4 to 8.0; 8.0 to 9.2; 8.7 to 9.8; 4.8 to 5.6) |
 | Old days | the same on daily bars, small gaps on short ones | the same on 11 of 11 daily and 3 of 4 short; the other has 24 days that differ, up to 0.43 % of a day: over the 0.1 % I called surprising. The old load was short of bars there (`warmup_proof.py`) |
+
+## My two of group 2 (2026-12-25, 11:50 Paris)
+Expected 0 turns, happened 0: `019-03...break-size-in-ranges_4h` Sharpe 1.69 to 1.54, Calmar 2.15 to 1.70, t 3.6 to 4.2; `018-05...dip-depth_1h` 1.41 to 1.33, 1.19 to 1.09, t 4.2 to 5.2. Old days the same on both.
