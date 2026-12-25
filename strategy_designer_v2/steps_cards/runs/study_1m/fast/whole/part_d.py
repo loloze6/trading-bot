@@ -1,4 +1,4 @@
-"""Work 19 `whole`, PART D: 56 common records made again IN FULL (BRIEFS.md, Work 19; finding 76, topic 84).   VENV_PYTHON -W ignore whole/part_d.py setup | run [SIDE] | read      -> whole/D.csv (a line a record), whole/days/D/<n>.csv.gz
+"""Work 19 `whole`, PART D: 56 common records made again IN FULL (BRIEFS.md, Work 19; finding 76, topic 84).   VENV_PYTHON -W ignore whole/part_d.py setup | run [SIDE] [FIRST] | read      -> whole/D.csv (a line a record), whole/days/D/<n>.csv.gz
 HOW: orchestration/common_record/helper/common_record.py, unchanged, `--register --keys-file` with one key at a time, in a COPY of commit c9cf5cd059c (/root/whole_copy, a clone apart, 04_backtest's old runs not taken out, the old result files of my keys removed there), PRICE_SERIES=spot. The working clone's shared folders are only read.
 A RECORD COUNTS if complete: every coin-window common_record.coin_windows asks today is in chart_bars.csv.gz; the windows left out are counted by the engine's own reasons. PROOF ONE: on the coin-windows the old record had, bar by bar, the same position and the same value (largest gap said; a window differs if a value differs by more than 0.01 %, or a position, or a bar is in one only).
 RESUMES: a key already in D.csv is not run again; committed after each record by the caller. Bulky per-window files are deleted in the copy once the line and the copy of the days are written.
@@ -9,7 +9,8 @@ EXPECTED, written before any new answer is opened (known then: finding 76, v28's
  In all 13 answers of 112, more down than up. Proof one: the same days everywhere; if not, first guess prices corrected since, then the code.
 WHY THIS CAN'T LEAK: the same plans, windows and warm-up rule as the records themselves; no window ends after 2026-08-31; nothing is chosen."""
 import csv, json, os, shutil, subprocess, sys, threading, time; from collections import Counter; from pathlib import Path
-os.environ["PRICE_SERIES"] = "spot"; HERE = Path(__file__).resolve().parent; MINE = HERE.parents[3]; COPY = Path("/root/whole_copy"); S = COPY / "strategy_designer_v2/steps_cards"; PY = "/root/venv/bin/python"; OUT = HERE / "D.csv"; DAYS = HERE / "days/D"
+os.environ["PRICE_SERIES"] = "spot"; HERE = Path(__file__).resolve().parent; MINE = HERE.parents[3]; COPY = Path(os.environ.get("WHOLE_COPY", "/root/whole_copy2"))      # copy2: sparse, light index: the engine's git status at each window takes 0.6 s in place of 3.6 (the scales session's finding)
+S = COPY / "strategy_designer_v2/steps_cards"; PY = "/root/venv/bin/python"; OUT = HERE / "D.csv"; DAYS = HERE / "days/D"
 sys.path[:0] = [str(S / p) for p in ("orchestration/common_record/helper", "common", "../../live_preparation/coin_choice/helper")]
 JOBS = [dict(r, n=i) for i, r in enumerate(q for q in csv.DictReader(open(HERE / "jobs.csv")) if q["part"] == "D")]; F = "n,key,group,bar,asked,present,left out,step5 then,t then,step5 now,t now,step6 then,sharpe then,step6 now,sharpe now,coin-windows in both,that differ,largest gap in value %,positions that differ,bars in one only,seconds,made".split(",")
 LOCK = threading.Lock(); [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]
@@ -38,10 +39,10 @@ def one(j):
         if x.name not in ("run.md", "chart_bars.csv.gz", "chart_trades.csv.gz", "config.json"): shutil.rmtree(x) if x.is_dir() else x.unlink()
     print({a: line[a] for a in ("n", "bar", "asked", "present", "coin-windows in both", "that differ", "largest gap in value %", "positions that differ", "bars in one only", "seconds")}, "days copy", round((DAYS / f"{j['n']:02d}.csv.gz").stat().st_size / 1e6, 2), "MB", flush=True)
 def save(j): g = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True); g("add", "D.csv", "days/D"); g("commit", "-qm", f"whole D: record {j['n']} of 56 made again in full\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_012maTgUivTTZEsnnDDSvRT9"); p = g("push", "-q", "origin", "study-1m-premium-20261223"); p.returncode and print("push:", p.stderr[-300:], flush=True)
-def run(side="1"):
+def run(side="1", first="0"):
     """my records in their order, SIDE at once: a daily window ends in under a second and two would share the engine's folder when alone on the machine, and be made again one by one (found by the scales session: whole/make.py); same record, faster side by side"""
     from concurrent.futures import ThreadPoolExecutor
-    done = {r["n"] for r in csv.DictReader(OUT.open())} if OUT.exists() else set(); todo = [j for j in JOBS if j["n"] <= 22 and str(j["n"]) not in done]      # lines 23 to 36 went to the limits session, group 3 to the twins session (the study session, 2026-12-25)
+    done = {r["n"] for r in csv.DictReader(OUT.open())} if OUT.exists() else set(); todo = [j for j in JOBS if int(first) <= j["n"] <= 22 and str(j["n"]) not in done]      # lines 23 to 36 went to the limits session, group 3 to the twins session (the study session, 2026-12-25)
     cr(); import pandas, backtest
     def go(j):
         try: one(j)
