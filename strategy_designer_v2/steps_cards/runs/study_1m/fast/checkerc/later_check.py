@@ -6,7 +6,7 @@ EM = json.loads((S.parents[1] / "trading-bot/config/cost_model.json").read_text(
 C = pd.read_csv(K / "spread/by_coin.csv", index_col=0); COST = {(c + "USD", y): float(str(C.at[c, str(y)]).split()[0]) / 1e4 for c in C.index for y in range(2022, 2027) if str(C.at[c, str(y)])[0].isdigit()}
 MK = None
 def book(d):
-    d = d[d.day <= LAST]; y = d.day.dt.year.clip(2022, 2026); g = d.ret + d.turn * d.coin.map(eng); c = d.turn * np.array([COST.get(z, .0012) for z in zip(d.coin, y)])
+    d = d[d.day <= LAST].copy(); d["coin"] = d.coin.str.removesuffix("USD") + "USD"; y = d.day.dt.year.clip(2022, 2026); g = d.ret + d.turn * d.coin.map(eng); c = d.turn * np.array([COST.get(z, .0012) for z in zip(d.coin, y)])
     return pd.DataFrame({"day": d.day, "g": g, "n": g - c, "c": c, "long": (d.prev_pos > 0).astype(float), "short": (d.prev_pos < 0).astype(float), "pos": d.prev_pos}).groupby("day").mean()
 sh = lambda v: float(v.mean() / v.std() * 365 ** .5) if len(v) >= 250 and v.std() > 0 else np.nan
 tn = lambda v: float(v.mean() / v.std() * len(v) ** .5) if v.std() > 0 and (v != 0).sum() >= 30 else np.nan
