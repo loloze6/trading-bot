@@ -28,7 +28,7 @@ def main3():
     for sample in ("1", "2"):
         for q in pd.read_csv(L / f"draw{'' if sample == '1' else '2'}.csv").to_dict("records"):
             m = L / ("made" + ("" if sample == "1" else "2")); nn = f"{int(q['n']):03d}"; k = f"{q['run']}__{q['id']}"; s = later_net(pd.read_csv(m / f"{nn}.days.csv.gz", parse_dates=["day"]))[0].n[pd.Timestamp("2022-01-01"):"2026-08-31"]
-            y = {str(a): sh(b) if len(b) >= 200 and b.std() > 0 else np.nan for a, b in s.groupby(s.index.year)}; R.append({"key": k, "family": fam(k), "a year to 2021": level(m / f"{nn}.bets.csv.gz")[1], "a year after": level(m / f"{nn}.after.csv.gz")[1], "net": sh(s) if len(s) >= 250 and s.std() > 0 else np.nan, **y})
+            y = {str(a): float(b.mean() / b.std() * 365 ** .5) if len(b) >= 200 and b.std() > 0 else np.nan for a, b in s.groupby(s.index.year)}; R.append({"key": k, "family": fam(k), "a year to 2021": level(m / f"{nn}.bets.csv.gz")[1], "a year after": level(m / f"{nn}.after.csv.gz")[1], "net": sh(s) if len(s) >= 250 and s.std() > 0 else np.nan, **y})
     d = pd.DataFrame(R).drop_duplicates("key"); d["kind"] = kinds(d.key); d = d.reset_index(drop=True); g = d.kind != "brief"; X = pd.DataFrame([line(k, I, V) if z else {} for k, z in zip(d.key, g)]); d = pd.concat([d, X], axis=1); ok = d["a year to 2021"].notna() & d["a year after"].notna()
     d["root is"] = np.where(d["root day"] < "2026-11-24", "before", np.where((d["root day"] > "2026-11-24") & (d["root day"] < "9999"), "after", "not known")); conf = d.verdict == "confirmed"; ys = [str(y) for y in range(2022, 2027)]; rg = np.random.default_rng(0)
     def tab(q):
@@ -39,3 +39,4 @@ def main3():
     O = {"verdicts of the parents": e.verdict.value_counts(dropna=False).to_dict(), "chains that end at a missing file": int(e["chain ends at a missing file"].sum()), "tables": {"brief": tab(d[ok & ~g]), "grown, all": tab(e), "child": tab(e[e.kind == "child"]), "pattern": tab(e[e.kind == "pattern"]), "root before": tab(e[r == "before"]), "root after": tab(e[r == "after"]), "root not known": tab(e[r == "not known"]), "parent confirmed": tab(e[c]), "parent not confirmed": tab(e[~c]), "root before, parent confirmed": tab(e[(r == "before") & c]), "root before, parent not": tab(e[(r == "before") & ~c]), "root after, parent confirmed": tab(e[(r == "after") & c]), "SAW THE LEAST: root after, parent not": tab(e[(r == "after") & ~c])}}
     d.round(4).to_csv(L / "grown.csv", index=False); s = json.dumps(O, indent=1, default=str); (L / "grown.json").write_text(s + "\n"); print(s)
 if __name__ == "__main__": main3()
+# Changed after the first run: 2026 came out empty (sh asks for 250 days, 2026 has 243): its formula is written out for the years; no other figure moves.

@@ -176,3 +176,33 @@ The mean book loses (-0.37). A high A means "loses less", not "pays": the highes
 - A's link on briefs less A's link on children (0.35 against 0.03) was not a question written before; it is not tested here.
 
 Counted: 1 measure with a mark, one reading; the wording check and the information were written before; the thirds were looked at after. Next: checker C, blind (CHECK2.md).
+
+
+# How clean is what the grown ideas have left? (grown.py, grown.json, grown.csv; information, no mark; definitions and expectations committed before the look)
+Asked by the study session. For each of the 85 grown drawn books: the first idea of its line (its ROOT) and the day it was written; the verdict of its PARENT on all years. **Saw the least of 2022 on = root since 2026-11-24 (step 7 then looks at 2018 to 2021 only) and parent not confirmed.**
+
+| Group | Books (families) | A a year, to 2021 | A a year, after | Written before | Net Sharpe 2022 to Aug 2026 | Above 0 |
+|---|---|---|---|---|---|---|
+| Grown, all | 85 (63) | 0.56 (0.05) | 0.38 (0.05) | | +0.12 (0.08) | 64 of 85 |
+| Root before 2026-11-24 | 32 (23) | 0.65 (0.08) | 0.43 (0.07) | 0.42 | -0.11 (0.18) | 21 of 32 |
+| Root since | 34 (22) | 0.46 (0.08) | 0.33 (0.08) | 0.28 | +0.26 (0.09) | 28 of 34 |
+| Root's day not known, or that day | 19 (18) | 0.57 (0.07) | 0.37 (0.08) | | +0.27 (0.11) | 15 of 19 |
+| Parent confirmed | 28 (21) | 0.59 (0.10) | 0.40 (0.08) | 0.50 | +0.17 (0.08) | 20 of 28 |
+| Parent not confirmed | 57 (50) | 0.54 (0.05) | 0.37 (0.05) | 0.32 | +0.10 (0.11) | 44 of 57 |
+| **Saw the least** | **24 (19)** | **0.47 (0.09)** | **0.34 (0.09)** | 0.25 (0.10) | **+0.26 (0.10)** | 20 of 24 |
+| Beside: from a brief | 92 (68) | 0.04 (0.05) | 0.03 (0.04) | | -0.32 (0.09) | 30 of 92 |
+
+Net Sharpe by year, mean over books (the error does not hold the luck of a year, which all books share):
+
+| | 2022 | 2023 | 2024 | 2025 | 2026 to August |
+|---|---|---|---|---|---|
+| Grown, all | -0.26 (0.15) | +0.33 (0.16) | +0.54 (0.12) | -0.07 (0.10) | -0.10 (0.10) |
+| Saw the least | +0.24 (0.18) | +0.41 (0.22) | +0.26 (0.23) | +0.16 (0.11) | -0.05 (0.18) |
+| From a brief | -0.43 (0.15) | -0.53 (0.20) | -0.28 (0.15) | -0.18 (0.08) | -0.17 (0.13) |
+
+- **What is left stays for those whose choice saw the least:** 0.34 (0.09) against 0.38 for all. Neither the root's day nor the parent's verdict moves it by more than the errors. So nothing here says the 0.36 comes from having looked at 2022 on; the groups are too small to exclude a difference of about 0.2.
+- **Did step 7 really stop looking?** Read in the idea files: of the 35 ideas of roots since, none names a year from 2022 to 2026; of the 32 of roots before, 7 do. A search by words, not a proof.
+- **Still not clean.** Step 7 goes on reading the parent's verdict and size on all years, and an "inconclusive" says something of them: a parent that did badly after 2021 is less likely to be grown the same way. The parent's result after 2021 is not looked at here.
+- **The money is thin.** Net +0.26 (0.10) a year of Sharpe for one book held on its own; near 0 in 2025 and 2026 for the grown as a whole. The net holds each coin's rise and fall, A does not.
+
+Counted: 13 groups, two figures and five years each, one look, all named before; nothing chosen. Changed after the first run: 2026 came out empty by a rule of 250 days; no other figure moved.
