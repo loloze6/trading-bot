@@ -122,7 +122,7 @@ Right: ZEC; the fall is general and starts at the turn of 2025. Wrong: I expecte
 **What makes the quarters in which many coins double** (2023-Q1, 2023-Q4, 2024-Q1), and is it the same thing as "rises last"? The bot, the basket and the later coins all live from those. Second: BTC held and the middle coin sold, month by month, at real costs and funding, on coins not used here.
 Not looked at: what holders do on the chains; sales by funds or teams; other exchanges than Binance; hourly behaviour of the coins that doubled.
 
-## Exchanges of tokens read as gains (2026-12-25, 18:00 Paris; asked by the study session after dig 19)
+## Exchanges of tokens read as gains (2026-12-25, 17:40 Paris; asked by the study session after dig 19)
 **The fault.** The daily tables (`/root/later/perp.pkl`, `spot.pkl`) kept a coin's old price before it was exchanged for another number of coins, and one name for two different coins. **Mended once, in `exchanges.py`,** now the only reader of the two tables for `held.py` (and all that uses it), `time_coins.py`, `signs.py`, `check.py`, `held/check.py`, `../failed_rise/look.py`, `../elsewhere/coin_months.py`, `../opposites/`.
 | What | Coins |
 |---|---|
