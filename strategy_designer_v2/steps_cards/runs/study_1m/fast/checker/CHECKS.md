@@ -1021,3 +1021,25 @@ The rule: `opposites/RUN.md` part 4, first committed fab739cbb30 (opposite out, 
 - UNFI weighed 1/29 there. At 11.3 times its share on the mark that is 39 % of the sold side: over 3 % of the account as soon as the sold side is over 7.7 % of it (their range: 4 to 15 %).
 
 **To settle before the run:** see the message's five points, kept in `RUN.md` of the dig if accepted: the first 90 days and the change from spot to perpetuals; the share of the day, not the average, in the 3 %; the plain pair as second yardstick; the calendar shifted at random; one day late on all years.
+
+# Part 38. Dig 19: the one rule rebuilt (25 December, about 17:40 Paris). THE MISS HOLDS, on both lists
+Author: `opposites/RUN.md` part 4, commit cf5b7f76a8a. Mine: `opposites_rule.py`, `.json`; own lists (made before the rule), prices, funding (8,479 coin-months) and marks (1,213). My conditions were committed first. (Part 37 was sent at 17:14, not 17:20.)
+
+| Sharpe | A theirs | A mine | B theirs | B mine | B mine, on their days |
+|---|---|---|---|---|---|
+| Rule less bot, all (0.2 asked) | +0.08 | **+0.09** (0.08) | -0.07 | **-0.07** (0.08) | -0.04 |
+| Rule less bot, 2022-26 (0.2 asked) | +0.14 | **+0.15** (0.12) | -0.05 | **-0.06** (0.12) | -0.02 |
+| Plain less bot, all | +0.14 | +0.15 (0.11) | -0.02 | -0.05 (0.13) | -0.02 |
+| Plain less bot, 2022-26 | +0.31 | +0.31 (0.13) | +0.11 | +0.07 (0.16) | +0.11 |
+| Worst fall at equal swing, bot and rule | 17.9, 16.1 | 17.9, 16.1 | 18.1, 18.0 | 18.2, 18.1 | |
+| Most one coin takes, % | 1.1 SIREN | 1.09 SIREN | 1.9 UNFI | 1.88 UNFI | |
+
+- Day by day the plain pairs move together at 0.9999. In and out differ on 3 days of 2,832 on A.
+- **One hole in theirs: March 2022 is missing from B** (31 days; I hold 26 coins). It also shifts the 90 days of April to June 2022: most of the 37 days that differ on B. No verdict moves.
+- **Token exchanges:** my own search finds the same five among coins that could be held, no sixth. Left in, B's plain pair over all reads +0.05 in place of -0.05.
+- **The miss is not made by something small.** Rule less bot, all then 2022-26: no costs at all +0.12, +0.18 on A and -0.02, 0.00 on B; engine's costs for the bot +0.09, +0.13 and -0.08, -0.06; one day late +0.09, +0.12 and -0.11, -0.10; half of the coins at random (60 draws) +0.07, +0.11 and -0.08, -0.06.
+- **"Standing aside does harm since 2022, -0.17 (0.05)": the figure holds** (-0.17; 0.05 by 90-day blocks, 0.04 by halves of the coins), **the reason is simpler.** Calendars moved at random lose 0.15 too. The lead picks its days neither better nor worse than chance (as good at random: 65 of 100 on A, 79 on B); what costs is being out of a book that paid.
+- Seasons on A: 645 points, 358 avoided, 345 missed on the 571 other days out. Theirs 644, 358, 342, 570.
+- **"The ruin of one coin is solved" is too strong.** On the days the sold side was largest since 2022, a jump of 11.7 times (A) or 9.1 times (B) makes 3 %. UNFI did 11.3 on the mark: on B's largest day it would have taken 3.7 %. And UNFI's day was OUT in my calendar and IN in theirs, a matter of March 2022: standing aside protects from no single coin.
+
+**To say beside it:** "The lead of the small coins does not say when to stand aside: any dates would have done as well. The plain pair's +0.31 since 2022 comes back, but on the years and the list where it was found; on places 101 to 160 it is +0.07 (0.16), below 0 in 2022, 2023 and 2026."
