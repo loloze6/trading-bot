@@ -36,3 +36,18 @@ A's and B's hint comes from 21 drawn first ideas (alone: 0.81 and 0.77; none of 
 - Other dates, past Sharpe to the end of 2022, 2023, 2024 against after: 0.70, 0.55, **0.07**. The last has 20 months only in a flat or falling market.
 
 **Not checked:** the 85 other drawn books from their chart files; funding (left out on both sides); the plan's t to the word (0.86, 0.13). **Not removable:** the ideas were written with 2022 to 2026 known.
+
+## How large a link appears with no skill (`later_noskill.py`, asked by the study session after the result; 5,000 draws)
+Every book keeps its share of the market (as measured on its later days) and the market as it was; what is left earns 0 on average, its months drawn again, the same for all books, so books that resemble each other stay alike.
+
+| Link | real | no skill: middle | 1 draw in 40 above | draws as high as the real one |
+|---|---|---|---|---|
+| A | 0.24 | 0.02 | 0.25 | 3.8 % |
+| B | 0.23 | 0.02 | 0.23 | 2.3 % |
+| past Sharpe | 0.59 | 0.12 | 0.44 | 0.06 % (3 of 5,000) |
+| past Sharpe, market out | 0.58 | 0.00 | 0.40 | 0 of 5,000 |
+
+- **Past Sharpe: the market and shared months do not make 0.59**, but they can make 0.4: a link of that size on one later period would prove nothing.
+- **A and B: near the edge of what luck gives**, and two of six measures looked at: "hinted" is the most that can be said.
+- With no luck at all in the rest, the market's share alone would rank the books at 0.67 with the past Sharpe: past winners were the long books. That part is small beside the luck of the rest, hence the 0.12.
+- **Not sized: ideas written by someone who knew the later years.** It works like skill in both halves and nothing in these files separates the two; only days nobody had seen can.
