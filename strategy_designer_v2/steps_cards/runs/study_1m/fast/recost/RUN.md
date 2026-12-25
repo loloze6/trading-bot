@@ -6,7 +6,7 @@
 **Almost nothing turns.** At our cost 152 of 290 records pay, for 145 at the engine's: 7 turn from refused to paying, 0 from paying to refused, the same 7 whichever way the years before 2022 are charged. **None is held by v8 or v28.**
 - The 7 are **5 bets**: three of them give the same days to the last figure.
 - **All 7 pass by a hair:** with our cost 1.05 to 1.15 times higher they are refused again (`stress.json`).
-- So the default charge of the nine coins is a fault in the figures (middle charge 14.1 bps a dollar, ours 11.5), worth +0.014 of Sharpe in the middle record and up to +0.2, or +0.3 in way 2, on a few; it is not what refuses our ideas.
+- So the default charge of the nine coins is not measured on them (it is the highest figure of the table, INJ's, and the table stands for an order of 10,000 USD by the operator's decision of 2026-11-20, topic 38; ours is for 250 USD: part of the gap is the size, and at 2,500 USD we measured 13 to 20 on the nine by year, for 10 to 17 at 250). The difference (middle charge 14.1 bps a dollar, ours 11.5), worth +0.014 of Sharpe in the middle record and up to +0.2, or +0.3 in way 2, on a few; it is not what refuses our ideas.
 
 ## The way, proven
 | Proof | Result |
@@ -75,6 +75,7 @@ Records whose book earns over 0 in the year: before costs; engine's charge; ours
 (The table above is for the first 218.)
 
 ## Limits
+- **Corrected 2026-12-25, 13:40 Paris:** I had called the engine's charge "wrong"; it is a careful default for a larger order. At 10,000 USD nothing is computed here.
 - Our cost: an order of 250 USD, random moments, from 2022. At 2,500 USD it is 1 to 5 bps higher on most coins, so for an order of that size these turns would probably be lost (not computed). Before 2022 nothing is measured; the two ways agree on every answer.
 - The cost by coin has its own error, about 3 to 10 of 100: as large as the margin of the seven.
 - PEPE's traded, on 35 remade short-bar records, cannot be made again: read as it is and halved, one answer depends on it (`016-03...grinding-rises`, way 1).
@@ -85,6 +86,6 @@ Records whose book earns over 0 in the year: before costs; engine's charge; ours
 ## Facts
 | # | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|---|
-| R1 | The cost we measured changes almost no answer of step 6 | 7 of 290 turn, all to paying, 5 bets, none in v8 or v28; all back at 1.05 to 1.15 times our cost | 2016 to 2026-08, 25 coins | measured: the nine coins' charge is too high (23.2 for 13), the others' about right, too low in 2022; the lines are missed by more than that | orders of 250 USD | do not look for refused ideas in the cost file; mend it because it is wrong | `recost/tables.md` |
+| R1 | The cost we measured changes almost no answer of step 6 | 7 of 290 turn, all to paying, 5 bets, none in v8 or v28; all back at 1.05 to 1.15 times our cost | 2016 to 2026-08, 25 coins | measured: the nine coins' charge is too high (23.2 for 13), the others' about right, too low in 2022; the lines are missed by more than that | orders of 250 USD | do not look for refused ideas in the cost file; measure the nine coins at the size the table stands for | `recost/tables.md` |
 | R2 | Four refusals in ten are cost: 59 of 145 would pay if trading were free | 51 of them confirmed; Sharpe lost to cost, middle, 0.30 | same | measured | 7 of 59 at our cost | a cheaper way to trade is worth more than a better guess of the cost | `recost/recost.csv` |
 | R3 | 2022 is bad before costs | 174 of 290 lose before any cost, 205 after | 2022 | measured | 2025 and 2026: 121 and 121 lose before costs | the kind of year is the question, not the cost | `recost/tables.md` |
