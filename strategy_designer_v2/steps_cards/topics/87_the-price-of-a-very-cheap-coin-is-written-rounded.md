@@ -1,7 +1,7 @@
 # Topic 87: the price of a very cheap coin is written rounded, and its moves come out false
 
 Status: open (a defect, found and measured in part; shared code: the operator's go)  
-Where: `trading-bot/reporting/run_artifact.py`, `write_bars_csv` (every column at 6 decimals); its readers: steps 5, 6, 7, `book_days` in `common/lib.py`  
+Where: `trading-bot/reporting/run_artifact.py`, `write_bars_csv` (every column at 6 decimals); its readers: steps 5, 6, 7, `book_days` in `common/live_file_records.py`  
 Opened: 2026-12-25, by the 1M study (work 19)
 
 ## Question
