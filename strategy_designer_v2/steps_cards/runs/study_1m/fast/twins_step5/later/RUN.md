@@ -250,4 +250,20 @@ Counted: 13 groups, two figures and five years each, one look, all named before;
 - **The gap in A after 2021, 0.35 (0.06), is still 0.25 (0.06) with the five held equal** (0.22 written before). So the kind of bet, in these five words, is under a third of it.
 - The plain bet (long when rising, agitated and up over 30 days) earned nothing beyond drift from 2022 (-0.25 (0.52)). The grown as one, before cost and beyond drift, have 1.23 (0.45), linked 0.41 with it, and 1.43 (0.44) without it. So they are not that plain bet.
 - **Both are true: not explained by five plain words, and yet the bot over again** for the grown as a whole. The bot is itself made of grown ideas. What stays before cost is not "a better way of searching" shown: these five words cannot name every bet.
-- **Cost is what takes it:** 1.23 beyond drift and before cost, 0.20 after cost and with the drift in. The two changes are not separated here.
+- Before cost and beyond drift the book has 1.23, after cost and with the drift in 0.20. **Cost is not why nothing is left beside the bot** (corrected: see the check below).
+
+## Checked (the main checker, blind, 2026-12-25: `../../checker/CHECKS.md` part 39): HOLDS, with corrections
+Their figures were committed before held.py was opened. With my families and members they get mine back (0.19 and -1.21; 0.94 and +0.27). Same 86 parents and roots as grown.csv, one by one.
+1. **Families were too many here:** an idea born from a pattern takes a new number though it grew from an older idea. By true roots the 85 grown books come from **49** first ideas, not 63, and the 24 that saw the least from **13**, not 19. grown.py and held.py now use the true root; the .json files hold these figures. The tables above keep what was first read; what moves:
+
+| | First read | By true roots |
+|---|---|---|
+| All grown, held together: Sharpe; without the replay | 0.20 (0.49); -1.20 (0.43) | 0.09 (0.52); -1.36 (0.45) |
+| Saw the least: Sharpe; without the replay | 0.94 (0.38); 0.27 (0.39) | 0.88 (0.41); 0.15 (0.40) |
+| Saw the least: A a year after 2021 | 0.34 (0.09) | 0.34 (0.12) |
+| Gap grown less brief; the five held equal | 0.35 (0.06); 0.25 (0.06) | 0.35 (0.06); 0.25 (0.07) |
+| All grown, before cost and beyond drift | 1.23 (0.45) | 1.16 (0.47) |
+
+2. **"+0.27 left" leans on missing days:** the roots of 24 November itself and those whose day I did not have date from 24 November to 3 December on GitHub. With them in, the checker finds **-0.21 (0.45)** left without the bot. Neither differs from 0: nothing is shown beyond the bot. For the level itself they change little: 38 books, 0.36 (0.08) after 2021, net +0.30 (0.08).
+3. **Cost is not the reason nothing is left:** before any cost on either side the checker finds -0.96 (0.41) left for all, -0.53 (0.39) for those that saw the least. Cost does sink the book itself: 11 hourly plans alone have -1.93.
+The families of "First ideas against grown ones" (first.py) and of the level table have the same fault for the patterns; their errors by family are, if anything, too small.
