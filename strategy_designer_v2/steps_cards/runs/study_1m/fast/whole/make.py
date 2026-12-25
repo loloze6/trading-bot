@@ -1,13 +1,16 @@
-"""Work 19: one part's incomplete common records made again in full, in a copy of the repository.   VENV_PYTHON -W ignore whole/make.py PART [HOURS] [KEY]   -> whole/PART.csv, whole/days/PART/*.csv.gz
+"""Work 19: one part's incomplete common records made again in full, in a copy of the repository.   VENV_PYTHON -W ignore whole/make.py PART [HOURS] [SIDE]   -> whole/PART.csv, whole/days/PART/*.csv.gz
 The copy: ~/whole/repo (a worktree of c9cf5cd059c). Each record: its old files are set aside from the copy, common_record.py makes it again as it is (spot prices), then: complete (each coin-window asked by the engine's own rule is there), the old coin-windows give the same bars, answers then and now.
-HOURS: no record is started that would not end within them. A record already in PART.csv is not made again. Why this can't leak: the records' own rule, dates and warm-up; nothing decided."""
-import csv, gzip, json, os, shutil, subprocess, sys, time
+HOURS: no record is started that would not end within them. SIDE: how many daily records are made side by side (hourly and 4-hour ones: 2). Why: the engine names a window's folder after the second it ends in; alone on this machine a daily window ends in under a second, two share a folder, and step 4 then makes the coin again one window at a time (same record, 6 times slower).
+No code changed, only how many run at once. A record already in PART.csv is not made again. Why this can't leak: the records' own rule, dates and warm-up; nothing decided."""
+import csv, gzip, json, os, shutil, subprocess, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 os.environ.pop("PRICE_SERIES", None); [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]
 import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent; HOME = Path.home() / "whole"; REPO = HOME / "repo"; S = REPO / "strategy_designer_v2/steps_cards"; MINE = H.parents[5]; assert not str(H).startswith(str(REPO))
 sys.path[:0] = [str(S / p) for p in ("orchestration/common_record/helper", "common")] + [str(REPO / "live_preparation/coin_choice/helper")]
 import common_record as cr, backtest as bt; W = json.loads(cr.WINDOWS.read_text()); COINS = cr.coins.common_record_coins()
+LOCK = threading.Lock()
 def places(run, i): f = cr.folders(run, S); return {"record": f["backtests"] / i, "verdict": f["verdicts"] / i, "check": f["checks"] / i, "result": f["result"] / f"{i}.json"}
 def bars(p): return pd.read_csv(p / "chart_bars.csv.gz").set_index(["coin", "window", "timestamp"])
 def answers(p):
@@ -17,7 +20,7 @@ def make(part, j):
     if not old.exists():      # the old files, set aside once
         tmp = HOME / "old" / (key + ".part"); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True); [shutil.copytree(p, tmp / n) if p.is_dir() else shutil.copy(p, tmp / f"{n}.json") for n, p in P.items()]; tmp.rename(old)
     [shutil.rmtree(p, ignore_errors=True) if n != "result" else p.unlink(missing_ok=True) for n, p in P.items()]
-    kf = HOME / f"key_{part}.json"; kf.write_text(json.dumps([key])); log = HOME / "logs"; log.mkdir(exist_ok=True)
+    kf = HOME / f"key_{abs(hash(key))}.json"; kf.write_text(json.dumps([key])); log = HOME / "logs"; log.mkdir(exist_ok=True)
     with open(log / f"{key[:200]}.log", "w") as g: e = subprocess.run([sys.executable, "-W", "ignore", str(S / "orchestration/common_record/helper/common_record.py"), "--register", "--keys-file", str(kf), "--python", sys.executable], stdout=g, stderr=subprocess.STDOUT, cwd=S).returncode
     assert e == 0 and P["result"].exists(), f"{key}: common_record.py failed, see its log"; sec = time.time() - t
     N, O = bars(P["record"]), bars(old / "record"); plan = cr.find_plan(run, i, S)[0]; bar = cr.header_fields(plan.read_text())["data-bar"]; z = cr.coin_windows(W, COINS, cr.coins.usable, cr.coins.plan_warmup(sys.executable, plan.with_name(plan.stem + "_config.json"), bar), None, bar)
@@ -34,17 +37,20 @@ def make(part, j):
            "same days": same, "bars compared": len(x), "bars only new or only old": f"{len(a) - len(x)} {len(b) - len(x)}", "bars that differ": len(off), "windows that differ": len(off.reset_index()[["coin", "window"]].drop_duplicates()) if len(off) else 0, **{f"gap {c}": f"{gap[c]:.3g}" for c in ("close", "position", "value", "forecast")}, "seconds": round(sec)}
     for w in P["record"].iterdir():      # bulky files, made here, not needed any more
         if w.is_dir(): shutil.rmtree(w)
-    F = H / f"{part}.csv"; new = not F.exists()
-    with F.open("a", newline="") as g: w = csv.DictWriter(g, list(row)); new and w.writeheader(); w.writerow(row)
-    print(f"{key[-70:]} | complete {row['complete']} {row['present']}/{row['asked']} | same days {same}, {len(x)} bars, differ {len(off)} | {sec:.0f} s", flush=True); return row
+    F = H / f"{part}.csv"
+    with LOCK, F.open("a", newline="") as g: w = csv.DictWriter(g, list(row)); g.tell() or w.writeheader(); w.writerow(row)
+    print(f"{key[-70:]} | complete {row['complete']} {row['present']}/{row['asked']} | same days {same}, {len(x)} bars, differ {len(off)} | {sec:.0f} s", flush=True)
+    with LOCK: commit(part, key)
 def commit(part, key):
     g = lambda *a: subprocess.run(["git", "-C", str(MINE), *a], capture_output=True, text=True); o = [l for l in g("status", "--porcelain").stdout.splitlines() if "/fast/whole/" not in l]; assert not o, f"changed outside whole/: {o[:3]}"
     g("add", str(H / f"{part}.csv"), str(H / "days" / part)); c = g("commit", "-m", f"Work 19, part {part}: {key[-60:]} made again in full\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_012maTgXBHH6hYFbzp95STTH"); p = g("push", "origin", "HEAD"); print("  committed", c.returncode == 0, "pushed", p.returncode == 0, flush=True)
 if __name__ == "__main__":
-    part, hours = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1e9; only = sys.argv[3] if len(sys.argv) > 3 else None; t0 = time.time(); F = H / f"{part}.csv"; J = [j for j in csv.DictReader((H / "jobs.csv").open()) if j["part"] == part]
-    for j in J:
-        done = {r["key"] for r in csv.DictReader(F.open())} if F.exists() else set()
-        if j["key"] in done or (only and j["key"] != only): continue
-        if not only and (time.time() - t0) / 3600 + 1.25 * float(j["hours"]) > hours: print("no time left for", j["key"][-60:], j["hours"]); break
-        make(part, j); commit(part, j["key"])
-    print("END", flush=True)
+    part, hours, side = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]); t0 = time.time(); F = H / f"{part}.csv"; done = {r["key"] for r in csv.DictReader(F.open())} if F.exists() else set(); J = [j for j in csv.DictReader((H / "jobs.csv").open()) if j["part"] == part and j["key"] not in done]
+    def go(j, n):
+        if (time.time() - t0) / 3600 + 1.25 * float(j["hours"]) * n / 2 > hours: print("no time left for", j["key"][-60:], j["hours"], flush=True); return
+        try: make(part, j)
+        except BaseException as e: print("FAILED", j["key"][-60:], type(e).__name__, str(e)[:300], flush=True)
+    for g in "123":      # group by group, the daily ones first inside a group
+        for daily, n in ((True, side), (False, 2)):
+            with ThreadPoolExecutor(n) as ex: list(ex.map(lambda j: go(j, n), [j for j in J if j["group"] == g and (j["bar"] == "1d") == daily][::-1 if daily else 1]))
+    print("END", round((time.time() - t0) / 60), "min", flush=True)
