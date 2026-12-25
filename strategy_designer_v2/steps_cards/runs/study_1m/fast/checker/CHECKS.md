@@ -31,6 +31,7 @@
 | 30 | v8's own final test (December), on whole records | HOLDS: passes the five checks, Sharpe 1.479 to 1.496; but it cannot see the last 20 months: v8 could have lost 16 % since January 2025 and still pass | `v8_final.py` |
 | 31 | finding 82: on whole records today's rules do not choose v28 | HOLDS, the same 33 found from other machines' records; but v28 less 3 strategies is a largest set too: the 8 other changes are the tie-break's | `choice_again.py`, `choice_again2.py` |
 | 32 | finding 83, v28 against v8 on "whole" records (test 3) | the figures come back, but its day files are not December's prices: on the bot's prices December's own +9.5 (3.2) comes back; it had no hole. Since 2023 still nothing: +2.0 (5.4) | `test3_again.py` |
+| 33 | finding 84 (3), gains in falls to 2021 and since | HOLDS as measured (0.78 and 0.01); "nothing else" is too strong: what a strategy pays in costs persists too; nothing to choose on | `fall_again.py`, `fall_again2.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -887,3 +888,18 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 **What stays true.** The lead since 2022 is the year 2022: by year +27, -15, +12, +18, -11; 2023-26 is +2.0 (5.4; 6.1 if days are taken by blocks of 30). By the test's own rule (one error, and above 0 since 2022) the answer is BETTER, as in December; at two errors, from 2022 alone, it is not shown: 1.7 errors. Part 26 said the same.
 
 **To say beside it:** "test 3 on whole records" should be withdrawn as a correction of December's figure: +9.5 stands. 2022 to 2024 on the bot's prices for all 42 strategies would close the last gap; about 8,500 engine windows, not run. The five newer coins to 2021 are the author's run, taken as given.
+
+## 33. Finding 84, its (3): does earning in the falls to 2021 pick those that earn in the falls since?
+**HOLDS as measured; one word is too strong.** (`fall_again.py`, conditions committed before any figure, d4ef4cbd25a.) The 291 whole records by my own reading, 290 read, 124 families, 11 falling stretches to 2021 and 14 since, their list of months. That list made again from my own Binance prices where I have them (74 months from July 2020): link 0.95, 25 falling months in both, 3 only theirs, 2 only mine.
+
+| Link of ranks, falls to 2021 with falls since 2022 | Claimed | Mine |
+|---|---|---|
+| As it is | +0.78 (0.15) | **+0.78 (0.15)** |
+| Market out, one fixed link a strategy | +0.01 (0.20) | **+0.01 (0.20)** |
+| Market out by what the strategy HELD each day (mine) | | **+0.70 (0.11)** |
+
+- The first is, as they say, how long a strategy is: its gain in falls goes with what it holds long in them, -0.78 and -0.93. The best in falls are the worst in the other months (-0.71).
+- **The third says that "nothing else" does not hold,** by the condition I had written. A fixed link pays these strategies for being out of the market; taking out what they held does not. Looked at after (`fall_again2.py`): most of it is COSTS, which persist at 0.96 (who traded much before trades much now). Before costs +0.42 (0.17) is left: which coins are held against the average one, and the moves inside the day.
+- **It is worth nothing as a choice.** The fifth of the strategies best on it to 2021 loses in the falls since: -3.0 points a stretch (1.1), 2 above 0 of 14; all of them -4.0 (1.0).
+
+**To say beside it:** "a past gain in falls tells how long a strategy is, what it pays in costs, and little more; none of it protects." Their limit stands: these records were kept knowing all the years.
