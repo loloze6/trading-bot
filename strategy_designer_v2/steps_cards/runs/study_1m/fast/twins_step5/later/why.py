@@ -1,0 +1,19 @@
+"""Added AFTER later.py's figures (two surprises to explain; explains, proves nothing): (1) every t to date has a NEGATIVE link with what follows; (2) the past Sharpe a positive one (+0.50).   VENV_PYTHON later/why.py   -> why.json
+1 THE SELECTION: the books were kept because a t on ALL years passed 2. Made-up books: each a true strength (normal, middle and spread set so that 32 of 100 pass, as in the 2,125 plans), one t on the years to 2021 and one after, the case days split as in the real books; keep those that pass on all. The link before / after in the kept ones against the link in all. If the kept ones show the seen -0.15 to -0.40 while all show a positive link, the sample cannot answer.
+2 THE SIDE: long share = the average signed forecast over all bars to date. The link of the past Sharpe, and of each t, with the later one at equal long share (rank link, the long share taken out of both); and the later Sharpe with the coins' own drift taken out (gain less long share x the average coin's day).
+EXPECTED: 1: yes, about -0.3 kept against +0.3 in all. 2: the past Sharpe's link falls from 0.50 to 0.2: it finds the books that are long."""
+import sys; sys.argv = ["later.py", "x"]
+from later import *
+def partial(a, b, c): r = pd.concat([a, b, c], axis=1).dropna().rank(); u = lambda y: y - np.polyval(np.polyfit(r.iloc[:, 2], y, 1), r.iloc[:, 2]); return float(np.corrcoef(u(r.iloc[:, 0]), u(r.iloc[:, 1]))[0, 1])
+B = load("common"); D = DATES[0]; R = []; mk = None
+for k, o in B:
+    t = ts(o["x"], D); s = o["s"]; aft = s[pd.Timestamp(D) + pd.Timedelta("1D"):"2026-08-31"]
+    if t is None or len(aft) < 250: continue
+    x = o["x"][o["x"].end <= D]; days = o["x"][o["x"].f != 0].groupby(o["x"].end <= D).day.nunique(); y = o["x"][o["x"].end > D]; ta = ts(y); R.append({"key": k, "family": fam(k), **t, "past": sh(s[:D].n), "later": sh(aft.n), "later gross": sh(aft.g), "long": float((x.f.fillna(0) / 10).mean()), "before share": float(days.get(True, 0) / days.sum()), "t after": ta and ta["sized"], "turn cost": float((aft.g - aft.n).mean() * 1e4)})
+d = pd.DataFrame(R); rg = np.random.default_rng(0); O = {}; w = d["before share"].to_numpy(); n = 200000; q = rg.choice(w[(w > 0) & (w < 1)], n); best = None
+for sp in (.5, 1., 1.5, 2.):
+    mu = next(m for m in np.arange(-1, 3, .01) if np.mean(rg.normal(m, (sp ** 2 + 1) ** .5, 20000) >= 2) >= .32); a = rg.normal(mu, sp, n); b, c = a * q ** .5 + rg.normal(size=n), a * (1 - q) ** .5 + rg.normal(size=n); al = b * q ** .5 + c * (1 - q) ** .5; k = al >= 2; rk = lambda u, v: float(pd.Series(u).corr(pd.Series(v), method="spearman")); O[f"made-up books, spread of true strength {sp}: link before / after, all; kept"] = [round(rk(b, c), 2), round(rk(b[k], c[k]), 2)]
+O["real: t to 2021 with t after (sized pooled)"] = round(float(d[["sized", "t after"]].astype(float).corr(method="spearman").iloc[0, 1]), 2); O["share of the case days before 2022, middle"] = round(float(np.median(w)), 2)
+O["link with later net Sharpe: plain; at equal long share"] = {t: [round(float(d[t].corr(d.later, method="spearman")), 2), round(partial(d[t], d.later, d.long), 2)] for t in ("sized", "average", "slope", "slope loose", "past")}; O["long share with past, later Sharpe"] = [round(float(d.long.corr(d[c], method="spearman")), 2) for c in ("past", "later")]
+O["link of sized t with the later cost a day, and with the later gross Sharpe"] = [round(float(d.sized.corr(d[c], method="spearman")), 2) for c in ("turn cost", "later gross")]; g = d.groupby(pd.qcut(d.long.rank(method="first"), 3, labels=["least long", "middle", "most long"])); O["by long share, thirds: books, past, later net Sharpe"] = {str(a): [len(x), round(float(x.past.mean()), 2), round(float(x.later.mean()), 2)] for a, x in g}
+(L / "why.json").write_text(json.dumps(O, indent=1) + "\n"); print(json.dumps(O, indent=0))
