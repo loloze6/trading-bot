@@ -388,6 +388,7 @@ Every "confirmed" idea and every portfolio stands on these records. **It comes b
 - **Expected outcomes, committed before you open any answer:** how many of your group's step 5 and step 6 answers will turn, by bar and by direction.
 - **Commit, on your branch, summaries only:** `fast/whole/<part>.csv`, a line a record: key, bar, asked, present, reasons, step 5 then / now (answer, t), step 6 then / now (answer, Sharpe), same days or not, seconds; and one compact copy a record (day, coin, gain after the engine's costs, position at the previous close, share traded; gzip) under `fast/whole/days/<part>/` **only if the whole part stays under 60 MB**, else say its size.
 - Both ways count: ideas wrongly confirmed AND ideas wrongly refused (a coin at 0 also hides a good idea).
+- **The four final coins (ICP, CVX, QNT, MANA) are never read, committed results included:** every search or comparison NAMES the coins and folders it reads (`coins.common_record_coins()`), never "all but". A search too wide printed four of their results this morning.
 - Watch the disk: delete each record's bulky files once its summary and copy are written; delete only what you made. The container can restart: commit after each record or every half hour, and be able to go on from where you were.
 - **When group 1 is done, write to me at once;** then every 6 hours. The checker takes some at random.
 - Nothing is decided from this: no portfolio, no status changed. Why this can't leak: the same rule, dates and warm-up as the records themselves; nothing after 2026-08-31.
