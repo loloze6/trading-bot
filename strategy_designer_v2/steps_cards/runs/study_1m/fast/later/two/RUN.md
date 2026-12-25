@@ -68,8 +68,8 @@ Run once, on the full 42 strategies. The levels are flattered (both portfolios w
 
 - **By the rule: above 0 at one error: "v28 not shown better on the alike coins". The line that would change the choice (at or under 0) is not met.** The first, partial reading said 43 (30): same answer.
 - **The lead is 2022's: without 2022 it is 3 (33) on the alike coins, -26 (40) on the bot's.** 2023 goes hard the other way (-147). Without both years: 62 (26).
-- **Is the flattering the same? Not told apart; if anything v8 is the more flattered** (29 less for v28, error 20). So v28's lead is not made by our coins. My guess was the other way.
-- **What separates them is the cost.** Before costs v28 leads by 107 (28) on the alike coins and 94 (32) on the bot's: nearly 4 and 3 errors. It trades 2.6 times as much (21.9 % of the coin's money a day against 8.4 on the alike coins) for the same gain a dollar traded (25.8 bps against 25.7), and costs take 75 of the 107.
+- **Is the flattering the same? Not told apart; if anything v8 is the more flattered** (29 less for v28, error 20). So nothing shows that v28's lead is made by our coins. My guess was the other way.
+- **What separates them is the cost.** Before costs v28 leads by 107 (28) on the alike coins and 94 (32) on the bot's: nearly 4 and 3 errors. It trades 2.6 times as much as they are, 2.3 at equal swing (21.9 % of the coin's money a day against 8.4 on the alike coins) for the same gain a dollar traded (25.8 bps against 25.7), and costs take 75 of the 107.
 - Sharpe, net: alike coins 0.63 against 0.25 (difference 0.38, error 0.30); bot's coins 1.06 against 1.01.
 
 **Beside it, asked for costs: one net order a coin (`lead_net.py`, written after the full reading was seen; it does not replace the line).** v28 less v8, at equal swing, same quarters:
@@ -103,4 +103,4 @@ Traded a day, % of the coin's money: v8 10.5, netted 7.7 to 9.2; v28 25.7, nette
 
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
-| v28's lead over v8 is not made by our coins, and is not proven either | on alike coins +32 (31) net, +107 (28) before costs; on the bot's +3 (36) and +94 (32) | 2022-26, the bot's 24 coins, 148 alike | v28 trades 2.6 times as much for the same gain a dollar; costs take 7 tenths of its lead | without 2022: +3 (33); 2023: -147 (46) | the choice v8 / v28; what cheaper or netted orders are worth to v28 | `later/two/RUN.md` |
+| Nothing shows that v28's lead over v8 is made by our coins; the lead is not proven either | on alike coins +32 (31) net, +107 (28) before costs; on the bot's +3 (36) and +94 (32) | 2022-26, the bot's 24 coins, 148 alike | v28 trades 2.6 times as much for the same gain a dollar; costs take 7 tenths of its lead | without 2022: +3 (33); 2023: -147 (46) | the choice v8 / v28; what cheaper or netted orders are worth to v28 | `later/two/RUN.md` |
