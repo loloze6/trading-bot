@@ -1101,3 +1101,11 @@ Author: `breadth/RUN.md`, count fb1844601ab. Asked of me only if it passed; I ch
 - Five times 58 is 290 bets for stocks; theirs are 47, and 110 with sectors out as well. Survivors move it by a tenth. No fault I know of closes that gap.
 - **The stock side is NOT rebuilt by me:** I have no stock prices here.
 - To say beside it: 252 days a year against 365 makes stocks worse still, by 1.2 in Sharpe. What stocks have is a lower cost for large orders, not more separate bets.
+
+# Part 42. Dig 22 `own_part`: my answer on the DESIGN, before anything is taught (26 December, just after midnight)
+Design: `own_part/RUN.md`, commit dfdf7f359ea. No plain look-ahead found. `own_design.py`, `.json`: made-up moves, and 2021 prices only; no forecast made.
+
+1. **The "money link" is not the money.** It averages each day's correlation; a day when a sold coin jumps is divided by its own large spread, so the loss is shrunk. Made-up, jumps on 10 of 100 days: average of days 0.022, all days taken together 0.007, rank link 0.025.
+2. **Bitcoin as cover brings back Dig 19.** 2021, low b bought and high b sold, 1 each side: covered with BTC, 0.31 to 0.39 of (average coin less bitcoin) stays, sold. Covered with the average coin: -0.04 to 0.02.
+3. Doubts that FALL: the share b takes the common move out well enough (left: 0.06 in the lowest fifth, -0.08 in the highest, at 1 and 5 days; 0.14 and -0.16 at 10); no coin of the list is nearly motionless (lowest usual own swing 0.94 % a day, ETH).
+The other points are in the message sent.
