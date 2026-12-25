@@ -6,3 +6,4 @@ has = {f.split("/")[-2] for f in F if f.endswith("/chart_bars.csv.gz") and "/uns
 for f in F:
     if "/plans/" in f and f.endswith(".md") and not f.split("/")[1].startswith("replay_"): run.setdefault(Path(f).stem, f.split("/")[1])
 d = pd.DataFrame([{"machine": "premium", "bar": p.rsplit("_", 1)[1], "run": run[p], "id": p} for p in P if p not in has]); d["o"] = d.bar.map({"1d": 0, "4h": 1, "1h": 2}); d = d.sort_values(["o", "id"]).drop(columns="o").reset_index(drop=True); d.insert(0, "n", d.index + 1); d.to_csv(L / "draw3.csv", index=False); print(len(P), "parents,", len(d), "to make", d.bar.value_counts().to_dict())
+# The machine column and the order (hourly first) were then set by hand to share the 43 among three machines.
