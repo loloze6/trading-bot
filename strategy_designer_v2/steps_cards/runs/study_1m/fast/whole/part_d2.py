@@ -2,6 +2,7 @@
 METHOD: whole/part_d.py of the premium direction (branch study-1m-premium-20261223), same code; changed only: the lines taken, the names of the outputs, the branch.
 HOW: orchestration/common_record/helper/common_record.py, unchanged, `--register --keys-file` with one key at a time, in a COPY of commit c9cf5cd059c (/root/whole_copy, a clone apart, 04_backtest's old runs not taken out, the old result files of my keys removed there), PRICE_SERIES=spot. The working clone's shared folders are only read.
 A RECORD COUNTS if complete: every coin-window common_record.coin_windows asks today is in chart_bars.csv.gz; the windows left out are counted by the engine's own reasons. PROOF ONE: on the coin-windows the old record had, bar by bar, the same position and the same value (largest gap said; a window differs if a value differs by more than 0.01 %, or a position, or a bar is in one only).
+FASTER, from the 5th record on (the study session, 2026-12-25; whole/make.py of the scales direction): a light copy of the same commit (/root/whole_lean: the engine asks `git status` in every process) and 4 records side by side, one process each (`run "" <n>`). Same code, same record.
 RESUMES: a key already in D2.csv is not run again; committed after each record. Bulky per-window files are deleted in the copy once the line and the copy of the days are written.
 READ: the 25 coins of common_record_coins(), by name; the four final coins never.
 EXPECTED, written 2026-12-25 before any new answer is opened. Known then: the old answers of these 14 (all confirmed, all profitable), their old measures, and the premium direction's first line (n 16: nothing moved).
@@ -9,8 +10,8 @@ EXPECTED, written 2026-12-25 before any new answer is opened. Known then: the ol
  Step 6: 2 turn to not profitable, among the four near a bar: n 29 (0.00 above holding), 24 (Calmar 0.84 for 0.75), 26 (0.91), 28 (trades 0.01 a day, the bar itself). n 29 first. n 23 stays, with a lower Sharpe (1.55 then, 1.2 to 1.5 now).
  By direction: all buy rises; no turn upward is possible (all are already at yes). Proof one: the same days everywhere.
 WHY THIS CAN'T LEAK: the same plans, windows and warm-up rule as the records themselves; no window ends after 2026-08-31; nothing is chosen."""
-import csv, json, os, shutil, subprocess, sys, time; from collections import Counter; from pathlib import Path
-os.environ["PRICE_SERIES"] = "spot"; HERE = Path(__file__).resolve().parent; MINE = HERE.parents[3]; COPY = Path("/root/whole_copy"); S = COPY / "strategy_designer_v2/steps_cards"; PY = "/root/venv/bin/python"; OUT = HERE / "D2.csv"; DAYS = HERE / "days/D2"
+import csv, fcntl, json, os, shutil, subprocess, sys, time; from collections import Counter; from pathlib import Path
+os.environ["PRICE_SERIES"] = "spot"; [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]; HERE = Path(__file__).resolve().parent; MINE = HERE.parents[3]; COPY = Path("/root/whole_lean"); S = COPY / "strategy_designer_v2/steps_cards"; PY = "/root/venv/bin/python"; OUT = HERE / "D2.csv"; DAYS = HERE / "days/D2"
 sys.path[:0] = [str(S / p) for p in ("orchestration/common_record/helper", "common", "../../live_preparation/coin_choice/helper")]
 JOBS = [dict(r, n=i) for i, r in enumerate(q for q in csv.DictReader(open(HERE / "jobs.csv")) if q["part"] == "D") if 23 <= i <= 36]; F = "n,key,group,bar,asked,present,left out,step5 then,t then,step5 now,t now,step6 then,sharpe then,step6 now,sharpe now,coin-windows in both,that differ,largest gap in value %,positions that differ,bars in one only,seconds,made".split(",")
 def cr(): import common_record as c; return c
@@ -42,7 +43,7 @@ def run(group=None, only=None):
     done = {r["n"] for r in csv.DictReader(OUT.open())} if OUT.exists() else set()
     for j in JOBS:
         if str(j["n"]) in done or (group and j["group"] != group) or (only and str(j["n"]) != only): continue
-        one(j); g = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True); g("add", "D2.csv", "days/D2"); g("commit", "-qm", f"whole D2: record {j['n']} (23 to 36) made again in full\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_012maTgY9WQUhCFSEbXPjDXq"); p = g("push", "-q", "origin", "study-1m-limits-20261223"); p.returncode and print("push:", p.stderr[-300:], flush=True)
+        one(j); L = open("/tmp/whole_d2_commit.lock", "w"); fcntl.flock(L, fcntl.LOCK_EX); g = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True); g("add", "D2.csv", "days/D2"); g("commit", "-qm", f"whole D2: record {j['n']} (23 to 36) made again in full\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_012maTgY9WQUhCFSEbXPjDXq"); p = g("push", "-q", "origin", "study-1m-limits-20261223"); p.returncode and print("push:", p.stderr[-300:], flush=True); L.close()
 def read():
     import pandas as pd; d = pd.read_csv(OUT)
     for g, x in [*d.groupby("group"), ("all", d)]: print("group", g, len(x), "| step 5 turns", {f"{a} -> {b}": int(n) for (a, b), n in x[x["step5 then"] != x["step5 now"]].groupby(["step5 then", "step5 now"]).size().items()}, "| step 6 turns", {f"{a} -> {b}": int(n) for (a, b), n in x[x["step6 then"] != x["step6 now"]].groupby(["step6 then", "step6 now"]).size().items()}, "| records whose old days differ", int((x["that differ"] > 0).sum()), "| hours", round(x.seconds.sum() / 3600, 1))
