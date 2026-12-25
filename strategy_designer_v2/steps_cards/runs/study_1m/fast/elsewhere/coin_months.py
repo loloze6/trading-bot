@@ -15,7 +15,7 @@ def fetch():
     for p, x in R.items(): x = np.concatenate(x); t = pd.to_datetime(np.where(x[:, 0] > 1e14, x[:, 0] / 1000, x[:, 0]).astype("int64"), unit="ms"); d = pd.DataFrame({"c": x[:, 1], "v": x[:, 2]}, t); d = d[~d.index.duplicated()].sort_index(); d = d[d.v > 0]; C[p], V[p] = d.c, d.v
     pd.to_pickle({"C": pd.DataFrame(C).asfreq("D"), "V": pd.DataFrame(V).asfreq("D")}, F)
 def make():
-    q = pd.read_pickle(F); C, V = q["C"], q["V"]; assert C.index.max() <= pd.Timestamp("2024-12-31"); D = pd.Timedelta("1D"); first = C.apply(pd.Series.first_valid_index); out = {}
+    q = pd.read_pickle(F); sys.path.insert(0, str(HERE.parent / "later")); import exchanges as EX; q = EX.mend({"close": q["C"], "value": q["V"]}, "spot"); C, V = q["close"], q["value"]; assert C.index.max() <= pd.Timestamp("2024-12-31"); D = pd.Timedelta("1D"); first = C.apply(pd.Series.first_valid_index); out = {}
     for m in pd.date_range("2018-01-01", "2024-12-01", freq="MS"):
         v = V[m - 30 * D:m - D]; ok = [p for p in C if first[p] <= m - 90 * D and v[p].notna().sum() >= 20 and pd.notna(C.at[m - D, p])]; top = v[ok].sum().sort_values(ascending=False).index[:25]; r, stop = {}, []
         for p in top:

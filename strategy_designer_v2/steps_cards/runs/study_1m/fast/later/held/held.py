@@ -7,8 +7,9 @@ HERE = Path(__file__).resolve().parent; FAST = HERE.parents[1]; D = Path("/root/
 NOT = {"BTCDOM", "DEFI", "BLUEBIRD", "FOOTBALL", "USDC", "BZ", "CL", "CRCL", "EWY", "INTC", "MSTR", "NVDA", "TSLA", "XAG", "XAU", "PAXG", "XAUT", "EUR", "GBP", "AUD"}; base = lambda p: p[:-4].removeprefix("1000000").removeprefix("1000")
 VER = {"1": dict(), "2": dict(step="QS"), "3": dict(risk=True), "4": dict(third=True), "5": dict(stop=1.5), "6": dict(trim=1.5), "7": dict(held="ETHUSDT"), "8": dict(third=True, stop=1.5)}
 NAME = {"1": "1 BTC / the 59, month", "2": "2 quarter", "3": "3 equal risk", "4": "4 most restless third", "5": "5 closed after +50 %", "6": "6 cut back at 1.5 times", "7": "7 ETH held", "8": "8 = 4 + 5"}
+sys.path.insert(0, str(HERE.parent)); import exchanges as EX      # coins exchanged for another number of coins, names given to another coin (2026-12-25)
 def tables():
-    j = lambda n: {k: pd.concat([a[k], b[k]]).sort_index() for a, b in ((pd.read_pickle(D / f"before/{n}.pkl"), pd.read_pickle(D / f"{n}.pkl")),) for k in ("close", "value")}; P, S = j("perp"), j("spot"); F = pd.concat([pd.read_pickle(D / "before/funding.pkl"), pd.read_pickle(D / "funding.pkl")]).sort_index(); out = []
+    j = lambda n: {k: pd.concat([a[k], b[k]]).sort_index() for a, b in ((EX.read(n, D / "before"), EX.read(n, D)),) for k in ("close", "value")}; P, S = j("perp"), j("spot"); F = pd.concat([EX.read("funding", D / "before"), EX.read("funding", D)]).sort_index(); out = []
     for x in (P, S):
         k = [p for p in x["close"] if base(p) not in NOT]; c, v = (x[n][k][~x[n].index.duplicated()].asfreq("D") for n in ("close", "value")); assert c.index.max() <= END; out += [c, v]
     return (*out, F[~F.index.duplicated()].asfreq("D"))

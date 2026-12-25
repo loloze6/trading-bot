@@ -19,7 +19,7 @@ GEV GIGADEV GLW GME GOOGL GS HANMI HD HIMS HK0700 HK1810 HOOD HPE HYUNDAI IBM IN
 PYPL QCOM QNTX QQQ RDDT RIVN RKLB SAMSUNG SAMSUNGEM SHAZ SHOP SKDD SKHY SKHYNIX SKUU SLX SMCI SMH SNDK SNOW SNXX SOFI SONY SOXL SOXS SPCX SPY SQQQ STRC STXX TBT TEM TENCENT TER TMF TQQQ TSLA TSM TTWO TXN TZA UBER UNITREE URNM USAR UVXY V VRT VST WDC WEN WMT XAG XAU XBI XLE XPD XPT ZHIPU ZHONGJI ZM""".split())      # stocks, funds, metals, oil, indexes: not coins (found in the list before any result)
 def base(p): return p[:-4].removeprefix("1000000").removeprefix("1000")
 def data():
-    S, P = pd.read_pickle(L0 / "spot.pkl"), pd.read_pickle(L0 / "perp.pkl"); return tuple({k: v[[p for p in v if base(p) not in NOT]] for k, v in d.items()} for d in (S, P))
+    sys.path.insert(0, str(HERE.parent / "later")); import exchanges as EX; S, P = EX.read("spot", L0), EX.read("perp", L0); return tuple({k: v[[p for p in v if base(p) not in NOT]] for k, v in d.items()} for d in (S, P))
 def times(S, P, first=50, after=0):
     """for each day, the pairs of the time -> price table (perpetual from 2021-01's list, spot before), membership"""
     ix = pd.date_range("2017-10-01", "2026-08-31"); out = {}

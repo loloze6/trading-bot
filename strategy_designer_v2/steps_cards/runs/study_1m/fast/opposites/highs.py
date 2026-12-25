@@ -4,7 +4,7 @@ import io, json, urllib.request, zipfile; from concurrent.futures import ThreadP
 from pathlib import Path
 D, PC, SC = o.lists(); A = pd.concat([d.assign(list=n) for n, d in D.items() if "spot" not in n]); need = A[["coin", "month"]].drop_duplicates(); K = Path("/root/opposites/highs.pkl")
 def get(a):
-    p, m = a; u = f"https://data.binance.vision/data/futures/um/monthly/klines/{p}/1d/{p}-1d-{str(m)[:7]}.zip"
+    p, m = a; q = o.real(p); u = f"https://data.binance.vision/data/futures/um/monthly/klines/{q}/1d/{q}-1d-{str(m)[:7]}.zip"
     for k in range(4):
         try: b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=60).read(); break
         except urllib.error.HTTPError as e:
@@ -12,7 +12,7 @@ def get(a):
         except Exception: pass
     else: return p, m, "failed"
     z = zipfile.ZipFile(io.BytesIO(b)); d = pd.read_csv(z.open(z.namelist()[0]), header=None, low_memory=False); d = d[pd.to_numeric(d[0], errors="coerce").notna()].astype({0: float, 2: float, 4: float}); return p, m, pd.DataFrame({"h": d[2].to_numpy(float), "c": d[4].to_numpy(float)}, index=pd.to_datetime(d[0].astype("int64"), unit="ms"))
-if not K.exists():
+if not K.exists() or {(p, m) for p, m, _ in pd.read_pickle(K)} != set(need.itertuples(index=False, name=None)):
     with ThreadPoolExecutor(24) as ex: G = list(ex.map(get, need.itertuples(index=False, name=None)))
     pd.to_pickle(G, K)
 G = pd.read_pickle(K); none = [(p, str(m)[:7]) for p, m, x in G if x is None]; bad = [(p, str(m)[:7]) for p, m, x in G if isinstance(x, str)]; print(len(G), "coin-months,", len(none), "no file,", len(bad), "failed", none[:5], bad[:5]); assert not bad; X = {}

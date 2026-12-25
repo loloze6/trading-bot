@@ -3,13 +3,8 @@ Why this can't leak: the list and the share of a month use the 90 days before it
 import io, json, sys, urllib.request, zipfile; from pathlib import Path; import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent; FA = H.parent; sys.path[:0] = [str(FA / "later/held"), str(FA / "failed_rise")]; import held as h
 NOT = set(__import__("ast").literal_eval("'''" + (FA / "failed_rise/look.py").read_text().split('NOT = set("""')[1].split('"""')[0] + "'''").split()) | h.NOT - {"CAT"}; D1 = pd.Timedelta("1D"); O = Path("/root/opposites"); END = pd.Timestamp("2026-08-31")
-SPLIT = {"spot": {"COCOSUSDT": ("2021-01-23", 1000.), "DREPUSDT": ("2021-04-02", 100.), "BTCSTUSDT": ("2021-03-19", .1), "SUNUSDT": ("2021-06-18", .001)}, "perp": {"BNXUSDT": ("2023-02-22", .01)}}      # one coin exchanged for another number of coins: trading stopped 4 days (BNX 21) and started again at exactly that price (BNX x 0.0165)
-def tables():
-    """held.tables with the prices before an exchange of tokens put in the new coin: nobody gained or lost by it."""
-    PC, PV, SC, SV, F = h.tables(); PC, SC = PC.copy(), SC.copy()
-    for C, k in ((PC, "perp"), (SC, "spot")):
-        for c, (d, x) in SPLIT[k].items(): C.loc[:pd.Timestamp(d) - D1, c] *= x
-    return PC, PV, SC, SV, F
+SPLIT = h.EX.EXCHANGED; tables = h.tables          # the exchanges of tokens and the names given to another coin are mended by the one reader (later/exchanges.py)
+real = lambda p: p.replace("OLDUSDT", "USDT")      # the exchange's own name of a coin whose name was given to another later
 LISTS = {"places 1 to 60": (0, 60), "places 1 to 100": (0, 100), "places 1 to 200": (0, 200), "places 101 to 160": (100, 160)}
 S = pd.read_csv(FA / "spread/by_coin.csv", index_col=0)[["2022", "2023", "2024", "2025", "2026"]].map(lambda v: float(str(v).split("±")[0]) if isinstance(v, str) else np.nan).bfill(axis=1)
 def rate(p, k, d): b = h.base(p); return S.at[b, str(max(d.year, 2022))] * 1e-4 if b in S.index and pd.notna(S.at[b, str(max(d.year, 2022))]) else h.rate(p, k, d)
@@ -45,6 +40,7 @@ def test():
     m, d, t = ways([1, 2, 4]); assert (m, d, t) == (-3, -2, 2); x = np.exp(np.linspace(0, np.log(.5), 1000)); m, d, _ = ways(x); assert abs(m - .5) < 1e-9 and abs(d - np.log(2)) < 1e-3; m, d, _ = ways([1, 1.1, 1]); assert abs(m) < 1e-12 and abs(d - (-.1 + .1 / 1.1)) < 1e-12
     ix = pd.date_range("2020-01-01", "2020-08-31"); C = pd.DataFrame(100., ix, ["BTCUSDT", "AUSDT", "BUSDT"]); C.loc["2020-06-15":, "AUSDT"] = 200; C.loc["2020-06-20":, "BUSDT"] = np.nan; z = months(C, C * 0 + 1, 0, 60, "2020-06-01", "2020-07-01", 2); a = z[z.coin == "AUSDT"].iloc[0]; assert (a.s, a.month_way, a.day_way, a.days) == (.5, -1, -1, 30); assert set(z[z.month == "2020-07-01"].coin) <= {"AUSDT"}; assert "NVDA" in NOT and "CAT" in NOT and "SOL" not in NOT; print("tests: a double, a halving in small steps, a round trip, a dead coin leaves the list: ok")
 def hour_file(p, s, kind):
+    p = real(p)
     f = O / "h" / f"{kind}_{p}_{str(s)[:7]}.csv"; f.parent.mkdir(exist_ok=True)
     if not f.exists():
         u = f"https://data.binance.vision/data/{'futures/um' if kind == 'perp' else 'spot'}/monthly/klines/{p}/1h/{p}-1h-{str(s)[:7]}.zip"; b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-client"}), timeout=60).read(); z = zipfile.ZipFile(io.BytesIO(b)); d = pd.read_csv(z.open(z.namelist()[0]), header=None, low_memory=False); d = d[pd.to_numeric(d[0], errors="coerce").notna()].astype(float).iloc[:, :5]; d.to_csv(f, index=False, header=["t", "o", "h", "l", "c"])

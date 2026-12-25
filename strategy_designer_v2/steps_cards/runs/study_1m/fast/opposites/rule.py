@@ -36,6 +36,7 @@ def hour_table():
         if x is not None: T.setdefault(c, []).append(x)
     T = pd.DataFrame({c: pd.concat(v).sort_index() for c, v in T.items()}); T.index = T.index.normalize() - D1; T.to_pickle(O / "one_oclock.pkl")
 def mark_high(c, m):
+    c = o.real(c)
     f = O / "mark" / f"{c}_{str(m)[:7]}.csv"; f.parent.mkdir(exist_ok=True)
     if not f.exists():
         try: b = urllib.request.urlopen(urllib.request.Request(f"https://data.binance.vision/data/futures/um/monthly/markPriceKlines/{c}/1d/{c}-1d-{str(m)[:7]}.zip", headers={"User-Agent": "research-client"}), timeout=60).read()

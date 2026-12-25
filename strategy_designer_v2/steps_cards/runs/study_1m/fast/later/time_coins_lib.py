@@ -2,4 +2,4 @@
 import json
 from pathlib import Path
 import pandas as pd
-D = Path("/root/later"); P, S, F, OI = (pd.read_pickle(D / f"{n}.pkl") for n in ("perp", "spot", "funding", "open")); assert P["close"].index.max() <= pd.Timestamp("2026-08-31"); pages = {pd.Timestamp(k): v for k, v in json.loads((D / "supply.json").read_text()).items()}
+D = Path("/root/later"); import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import exchanges as EX; P, S, F = (EX.read(n, D) for n in ("perp", "spot", "funding")); OI = pd.read_pickle(D / "open.pkl"); assert P["close"].index.max() <= pd.Timestamp("2026-08-31"); pages = {pd.Timestamp(k): v for k, v in json.loads((D / "supply.json").read_text()).items()}

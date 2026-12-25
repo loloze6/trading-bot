@@ -6,8 +6,10 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE)]; D = Path("/root/later"); D1 = pd.Timedelta("1D")
 NOT = {"BTCDOM", "DEFI", "BLUEBIRD", "FOOTBALL", "USDC", "BZ", "CL", "CRCL", "EWY", "INTC", "MSTR", "NVDA", "TSLA", "XAG", "XAU"}; END = pd.Timestamp("2026-08-31"); YS = (2022, 2023, 2024, 2025, 2026)
 base = lambda p: p[:-4].removeprefix("1000000").removeprefix("1000")
-P, S, F, OI = (pd.read_pickle(D / f"{n}.pkl") for n in ("perp", "spot", "funding", "open")); keep = [p for p in P["close"] if base(p) not in NOT]; C, V = P["close"][keep], P["value"][keep]; assert C.index.max() <= END
+import exchanges as EX
+P, S, F = (EX.read(n, D) for n in ("perp", "spot", "funding")); OI = pd.read_pickle(D / "open.pkl"); keep = [p for p in P["close"] if base(p) not in NOT]; C, V = P["close"][keep], P["value"][keep]; assert C.index.max() <= END
 SV = S["value"].T.groupby([base(p) for p in S["value"]]).sum(min_count=1).T; first = {p: pd.Timestamp(min(v.values())) for p, v in json.loads((D / "first.json").read_text()).items()}; pages = {pd.Timestamp(k): v for k, v in json.loads((D / "supply.json").read_text()).items()}; born = C.apply(pd.Series.first_valid_index)
+for c, d in EX.RENAMED["perp"].items(): first[c[:-4] + "OLDUSDT"], first[c] = first[c], pd.Timestamp(d)
 def page(q): return max(d for d in pages if d < q)
 def find(p, d):
     """The coin of a page: same ticker, and a price within 10 % of the perpetual's that day."""
