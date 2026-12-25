@@ -26,7 +26,7 @@
 | LEFT without ZEC, 12 months | 18 (10) | -4 (14) | 6 (13) | 15 (16) | 31 (19) | -2 (13) | -6 (28) | 10 (9) |
 
 - **By the rule: 2022-24 is 1.8 errors, under 2: the choice and the fit of our coins are NOT SHOWN once the year's money is close too.** The range: 9 to 22, by how long one looks back at the money. Before costs it is 2.05 errors: at the line, no more; the rule was on the net figure.
-- **The longer the look, the smaller what is left:** 22, 17, 9. A part of the first gap was the past year of the coins (ours had had their money for longer, or not), visible beforehand, not the choice nor the fit.
+- **The longer the look, the smaller what is left:** 22, 17, 9. A part of the first gap goes with how much money the coins had traded over the past year, which could be seen beforehand. The fall from 22 to 9 is itself within the errors.
 - **Most of what is left is 2024 (32); 2025-26: nothing seen** (2, error 15: it could hide a gap of 30 either way).
 - On these coins the strategies also gained on the alike ones: 20 net in 2022-24, a little over half of ours. In 2025-26 neither gains after this cost scale (0 and -1).
 **Expected:** about 12 (10 or 11) in 2022-24, 15 before costs, 0 to 5 in 2025-26. Found 17 (10), 20, 2: higher than guessed, same reading.
