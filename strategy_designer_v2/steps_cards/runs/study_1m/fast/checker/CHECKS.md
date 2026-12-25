@@ -848,7 +848,7 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 
 **The reasons (3).** Right as stated, but one of the 12 who leave and one of the 9 who enter are twins: **11 leave, 8 enter.**
 - Two are shown to lose, both hourly, in falling calm: t -5.6 and -3.3. The same figures.
-- The nine others are still admitted, and each is the same bet as one now held (link 0.61 to 0.97). **But they were already the same bet on the committed records** (all but one link above 0.6 there too): nothing was learned about them. They go because the set was solved anew.
+- The nine others are still admitted, and each is the same bet as one now held (link 0.61 to 0.97). **But they were already the same bet on the committed records** (each had a link of 0.6 or more with one of them there too): nothing was learned about them. They go because the set was solved anew.
 - What did change: 189 pairs became the same bet with the missing days in, 36 stopped being so. That is why the largest set falls from 36 to 33.
 
 **Clear gap or near tie? (4) Both, one for each step of the rule.**
