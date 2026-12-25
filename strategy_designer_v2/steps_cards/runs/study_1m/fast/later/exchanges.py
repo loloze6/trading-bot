@@ -6,7 +6,7 @@ import pandas as pd; from pathlib import Path
 EXCHANGED = {"spot": {"COCOSUSDT": ("2021-01-23", 1000.), "BTCSTUSDT": ("2021-03-19", .1), "DREPUSDT": ("2021-04-02", 100.), "SUNUSDT": ("2021-06-18", .001), "VIDTUSDT": ("2022-11-09", .1), "BNXUSDT": ("2023-02-22", .01), "QUICKUSDT": ("2023-07-21", .001), "STRAXUSDT": ("2024-03-28", .1)}, "perp": {"BNXUSDT": ("2023-02-22", .01)}}
 RENAMED = {"spot": {"LUNAUSDT": "2022-05-31"}, "perp": {"PUMPUSDT": "2025-07-10", "LITUSDT": "2025-12-23"}}          # from that day the name is another coin's: the first one goes on as <name>OLDUSDT
 ENDED = {"spot": {"VENUSDT": "2018-10-19"}, "perp": {}}                                                        # from that day only dust
-SAME = {"spot": {"KEYUSDT", "CVCUSDT", "FTTUSDT"}, "perp": {"KNCUSDT", "WAVESUSDT", "NEARUSDT", "TLMUSDT", "MAVIAUSDT", "AERGOUSDT", "CTKUSDT", "CVCUSDT", "SLPUSDT", "AIAUSDT"}}      # the same coin listed again, or days missing in the files: the move is real
+SAME = {"spot": {"KEYUSDT", "CVCUSDT", "FTTUSDT"}, "perp": {"TLMUSDT", "MAVIAUSDT", "AERGOUSDT", "CTKUSDT", "CVCUSDT", "SLPUSDT", "AIAUSDT"}}      # the same coin listed again, or days missing in the files: the move is real
 PRICES = ("open", "high", "low", "close")
 def returns(C, days=2, step=1.25):
     out = []; at = pd.Series(range(len(C)), C.index)
@@ -26,6 +26,7 @@ def mend(x, kind):
     for c, d in RENAMED[kind].items():
         for n in x:
             if c in x[n]: v = x[n][c]; x[n][c[:-4] + "OLDUSDT"] = v.where(v.index < d); x[n][c] = v.where(v.index >= d)
+    C = x["close"]; gap = (C.ffill(limit=5).notna() & C.bfill(limit=5).notna() & C.isna()).sum(axis=1); assert gap.max() <= 5, f"{int(gap.max())} coins without a price on {gap.idxmax().date()}: days missing in the files (data.py holes)"
     odd = [r for r in returns(x["close"]) if r[0] not in SAME[kind] and (r[0], str(r[1].date())) not in {(c, d) for c, (d, _) in EXCHANGED[kind].items()}]; assert not odd, f"a price came back far away after days without one: an exchange, another coin? {odd[:5]}"
     return x
 def funding(f):

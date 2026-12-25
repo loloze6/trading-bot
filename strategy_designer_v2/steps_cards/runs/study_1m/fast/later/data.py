@@ -22,6 +22,17 @@ def bars():
             x = np.concatenate(x); d = pd.DataFrame(x[:, [4, 2, 7, 10, 8]], when(x[:, 0]).normalize(), list(out)); d = d[~d.index.duplicated()].sort_index(); d = d[d.value > 0]
             for n in out: out[n][p] = d[n]
         out = {n: pd.DataFrame(v).asfreq("D") for n, v in out.items()}; assert out["close"].index.max() <= pd.Timestamp("2026-08-31"); pd.to_pickle(out, O / f"{kind}.pkl"); print(kind, out["close"].shape, flush=True)
+def holes(n=5):
+    """The monthly files miss whole days (2022-02-26 to 28 and 2022-04-01, 02 for 47 perpetuals; a few others): filled from the daily files. A day the daily files do not have stays empty: trading was stopped."""
+    for kind, root in (("perp", "data/futures/um/daily/klines/"), ("spot", "data/spot/daily/klines/")):
+        T = pd.read_pickle(O / f"{kind}.pkl"); C = T["close"]; a = C.ffill(limit=n).notna() & C.bfill(limit=n).notna() & C.isna(); J = [(p, d) for d, p in a.stack()[lambda x: x].index]
+        def one(j): b = P._z(f"{U}{root}{j[0]}/1d/{j[0]}-1d-{j[1].date()}.zip"); x = pd.read_csv(io.BytesIO(zipfile.ZipFile(io.BytesIO(b)).read(zipfile.ZipFile(io.BytesIO(b)).namelist()[0])), header=None, low_memory=False) if b else None; return None if x is None else x[pd.to_numeric(x[0], errors="coerce").notna()].astype(float).iloc[0]
+        R = list(EX.map(one, J)); k = 0
+        for (p, d), x in zip(J, R):
+            if x is None or not x[7] > 0: continue
+            assert when(np.array([x[0]]))[0].normalize() == d; k += 1
+            for m, i in (("close", 4), ("high", 2), ("value", 7), ("buy", 10), ("trades", 8)): T[m].at[d, p] = x[i]
+        pd.to_pickle(T, O / f"{kind}.pkl"); print(kind, len(J), "coin-days without a price,", k, "found in the daily files", flush=True)
 def funding():
     root = "data/futures/um/monthly/fundingRate/"; L = pairs(root); J = [(p, k) for p, ks in zip(L, EX.map(lambda p: ls(f"{root}{p}/"), L)) for k in ks if k.endswith(".zip") and os.environ.get("LATER_FROM", "2021-06") <= k[-11:-4] <= Z]; print(len(J), "files", flush=True); R = {}
     for (p, _), x in zip(J, EX.map(lambda a: table(a[1]), J)): R.setdefault(p, []).append(pd.Series(x[:, 2], when(x[:, 0])))
@@ -46,4 +57,4 @@ def first():
     for kind, root in (("perp", "data/futures/um/monthly/klines/"), ("spot", "data/spot/monthly/klines/")):
         L = pairs(root); [out.setdefault(p, {}).update({kind: k[0]}) for p, k in zip(L, EX.map(lambda p: sorted(x[-11:-4] for x in ls(f"{root}{p}/1d/") if x.endswith(".zip")), L)) if k]
     (O / "first.json").write_text(json.dumps(out))
-if __name__ == "__main__": {"first": first, "bars": bars, "funding": funding, "supply": supply, "open": open_}[sys.argv[1]]()
+if __name__ == "__main__": {"first": first, "bars": bars, "funding": funding, "supply": supply, "open": open_, "holes": holes}[sys.argv[1]]()
