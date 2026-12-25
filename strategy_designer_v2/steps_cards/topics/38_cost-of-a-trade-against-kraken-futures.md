@@ -35,6 +35,8 @@ Does the cost the backtest charges for a trade match what a taker order costs on
 - Limits of this measure: one snapshot, at one quiet hour; spreads widen when the market moves, and a strategy's
   trades are often when it moves. The backtest's years start in 2016, when these contracts were thinner than today:
   today's spreads applied to those years are optimistic.
+- **The parked refinement now has its data** (2026-12-25, the 1M study, `runs/study_1m/fast/spread/by_coin.csv`): the taker's cost by coin and year since 2022, from Kraken's public order events on days drawn at random, for orders of 250 and 2,500 USD. Nine coins added since (ALGO, ATOM, BCH, CRV, DOT, FIL, GRT, LDO, PEPE) have no value of their own and take the default, 23.2 bps a side with the fee; measured in 2025: 7.0 to 15.4 at 250 USD.
+- **What it changes** (`runs/study_1m/fast/recost/RUN.md`, 290 common records at 250 USD): 152 pay for 145; the 7 are 5 bets, each refused again if the cost is 5 to 15 % higher; none held by v8 or v28. At 10k USD, the size chosen here, not computed.
 
 ## Why it matters
 The cost decides which ideas can pay (`common/findings.md`, F10 and F11). A cost too high on BTC and ETH rejects ideas
@@ -59,6 +61,8 @@ costs and what they move: returns, Sharpe, step 6's checks), and the counts of v
 | 2026-11-20 | Use a better estimate now (option B, at a 10k USD order); park the refinement (option A) | the operator: "use a better estimate and park a point to refine slippage" | the guess was wrong in a known direction; a few days of sampling can come later | C: keeps a known error |
 
 ## Status and next
+**2026-12-25, a proposal for the operator (nothing changed):** give the nine coins their own measure, at the order size the operator wants the table to stand for (today 10k USD; the study measured 250 and 2,500), and, if wanted, a value a year from 2022. Because the default is not a measure, not to find ideas: almost no answer hangs on it.
+
 **Built (2026-11-20, on the working branch; merging into master is the operator's go).** `cost_model.json`, Kraken
 futures: the fee stays 5 bps; the slippage per coin is tonight's measure for a taker order of 10k USD (the column above;
 BTC 0.1, ETH 0.5, XRP 3.0, LTC 6.4, ZEC 7.2, XMR 10.7, the 13 other coins 1.1 to 18.2). The default, for a coin not in
