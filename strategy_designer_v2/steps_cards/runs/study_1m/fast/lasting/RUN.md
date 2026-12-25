@@ -108,3 +108,31 @@ Right: the average of the seven (+0.33); 2025 and 2026 not told; the top third d
 **Marks.** It is money if the hedged top third is (i) above 0 in 2022, in 2025 and in 2026, each, (ii) the three together 2 errors above 0, (iii) better than all books hedged by 2 errors over 2020-26. All three asked. If (iii) alone: the choice is real but has not paid when it was needed.
 **Expected.** The hedge lifts 2022 by 5 to 10 points and takes as much from 2023-24; hard years +1 (2.5), 2025 or 2026 under 0: (i) and (ii) missed. (iii) met, 2 to 3 errors, by the losers left out. Gain a dollar under 2 bps a day after costs.
 **Variants:** 1. **Why this can't leak:** b, sizes and choice read days to 31 December of the year before; nothing after 2026-08-31.
+
+## Question 5: what came (25 December, 17:50 Paris; `hedge.py`, `tables/hedge.json`, `hedge_by_year.csv`)
+**Not money when it was needed. The choice is real (3.6 errors over keeping them all); the hedge adds nothing; the hard years stay at 0.** Points a year, books at 1 % a day of swing each, after costs (error):
+
+| Every book | 2022 | 2025 | 2026 | **The three** | 2023 | 2024 | 2020-26 | Sharpe |
+|---|---|---|---|---|---|---|---|---|
+| **Top third, hedged** | +3.5 (6.0) | **-0.2 (4.9)** | +2.8 (5.0) | **+1.9 (3.2)** | +7.1 (5.9) | +13.1 (9.3) | +8.5 (2.7) | 1.12 |
+| The same, bare | +0.3 (4.7) | -0.0 (4.8) | +2.4 (4.4) | +0.7 (2.7) | +9.2 (6.4) | +15.1 (10.2) | +9.8 (2.9) | 1.29 |
+| All books, hedged | -2.3 (3.0) | -2.4 (2.8) | -1.7 (4.1) | -2.2 (1.9) | +0.2 (3.9) | +5.4 (5.7) | +2.9 (1.8) | 0.64 |
+| What the hedge adds to the top | +3.2 (2.7) | -0.2 (1.4) | +0.3 (2.0) | +1.2 (1.3) | -2.0 (1.2) | -2.0 (1.6) | -1.4 (0.8) | |
+| **What the choice adds (top less all, hedged)** | +5.8 (3.7) | +2.1 (3.2) | +4.5 (2.8) | +4.1 (2.0) | +7.0 (3.0) | +7.6 (4.6) | **+5.6 (1.6)** | |
+
+**Marks:** (i) each hard year above 0: missed, by 2025 (-0.2); (ii) the three together: 0.6 error, 2 asked: missed; (iii) better than all: 3.6 errors: met. *As written: the choice is real but has not paid when it was needed.* The drawn alone: +5.2, +1.4, +3.6 in the hard years, together +3.4 (3.2), 1.05 errors: the same answer.
+- **The hedge is finding 46 again:** it takes 1.4 points a year (0.8), gives in 2022, takes in 2020-21 and 2023-24. It is small (0.02 to 0.04 of the account) because the chosen books lean little on the market: their link with BTC and ETH is 0.21 bare, -0.05 hedged; all books 0.59 and 0.12. Its funding is under 0.1 point a year.
+- **What is new is on the side of the choice.** The Sharpe less the market's part chooses books that lean less on the market: bare, their hard years are +0.7 (2.7), where the third by plain Sharpe made -5.2 (4.5) in question 2; over 2020-26 +9.8 (2.9) against +13.9 (5.0). It loses less and earns less. That difference was not tested, and finding 35 found none beyond its error among kept ideas.
+- **Gain a dollar held:** top hedged 13 bps a day over 2020-26, **2.7 in the hard years** (5.5, -0.3, 3.4); all books 4.3 and -3.2. The top holds 0.18 of an account on average: the second factor is small too.
+- **To tell +1.9 a year from 0** with an error of 3.2 on 2.7 hard years: about 11 times as many (2 errors), 30 hard years.
+
+**Against what I expected.** Right: (i) and (ii) missed, (iii) met; hard years +1 written, +1.9 found; a loss in 2025. Wrong: the hedge lifted 2022 by 3 points, not 5 to 10; the gain a dollar is above the 2 bps I wrote.
+**Limits:** not blind (the market-out thirds were read before with the average coin); every strategy's trade charged, none netted; ideas written knowing these years; a book that seldom trades gets a large size (95 in 100 are at 4.4 times or less, one at 26).
+**Variants:** 1.
+
+| Fact for the register | Size and error | Years, books | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| **Choosing by the past Sharpe less the market's part beats keeping every idea, but earns nothing in the hard years** | less all, hedged: +5.6 points a year (1.6); hard years by itself +1.9 (3.2) | 336 books for 1,955, 2020-26 | measured: it leaves out those that lose after costs and those that are only the market | 2025 -0.2 | a floor for ideas, not an engine | `lasting/tables/hedge_by_year.csv` |
+| **A BTC and ETH hedge on chosen books adds nothing** | -1.4 points a year (0.8); 2022 +3.2 (2.7) | the same | the chosen lean little on the market | third time: findings 46, `fall_months/` | closes the hedge | `lasting/tables/hedge.json` |
+
+The next question proposed above stands: do more books earn in 2022 AND in 2025-26 than chance gives?
