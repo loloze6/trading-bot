@@ -1,12 +1,12 @@
 """Work 19: what changed, then and now, in the records a part made again.   VENV_PYTHON whole/turns.py PART [GROUPS]   -> whole/PART_turns.csv, a table printed
-Each measure of step 6 against its line, then and now; `why` = the measures not passed. Reads the old result (~/whole/old) and the new one (~/whole/lean). Decides nothing."""
+Each measure of step 6 against its line, then and now; `why` = the measures not passed. Reads the old result (~/whole/old) and the new one (the copy it was made in; checked: made later, all windows in, the same t as PART.csv). Decides nothing."""
 import csv, json, sys
 from pathlib import Path
-H = Path(__file__).resolve().parent; X = Path.home() / "whole"; L = X / "lean/strategy_designer_v2/steps_cards/orchestration/common_record"; part, groups = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "123"
+H = Path(__file__).resolve().parent; X = Path.home() / "whole"; L = [X / c / "strategy_designer_v2/steps_cards/orchestration/common_record" for c in ("lean", "repo")]; part, groups = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "123"
 J = {r["key"]: r for r in csv.DictReader((H / "jobs.csv").open())}; NAME = {"sharpe_min": "sharpe", "sharpe_vs_hold_min": "minus holding", "avg_daily_return_min": "daily gain", "leave_one_window_out_sharpe_min": "one window out", "calmar_min": "calmar", "trade_frequency_min": "trades a day"}; out = []
 for r in csv.DictReader((H / f"{part}.csv").open()):
     if r["group"] not in groups: continue
-    run, i = r["key"].split("__", 1); A, B = (json.loads(p.read_text()) for p in (X / "old" / r["key"] / "result.json", L / run / f"{i}.json")); j = J[r["key"]]; row = {"group": r["group"], "in": j["in"], "bar": r["bar"], "idea": i, "asked": int(r["asked"]), "missing": int(r["asked"]) - int(r["present before"]), "complete": r["complete"], "same days": r["same days"]}
+    run, i = r["key"].split("__", 1); A = json.loads((X / "old" / r["key"] / "result.json").read_text()); B = max((json.loads(p.read_text()) for c in L if (p := c / run / f"{i}.json").exists()), key=lambda d: d["made_utc"]); assert B["made_utc"] > A["made_utc"] and B["windows_run"] >= int(r["present"]) and abs(B["step5"]["statistic"] - float(r["t now"])) < 1e-3, r["key"]; j = J[r["key"]]; row = {"group": r["group"], "in": j["in"], "bar": r["bar"], "idea": i, "asked": int(r["asked"]), "missing": int(r["asked"]) - int(r["present before"]), "complete": r["complete"], "same days": r["same days"]}
     for w, R in (("then", A), ("now", B)):
         M = {m["measure"]: m for m in R["step6"]["measures"]}; row |= {f"step5 {w}": R["step5"]["status"], f"t {w}": R["step5"]["statistic"], f"step6 {w}": R["step6"]["status"]} | {f"{n} {w}": M[k]["value"] if k in M else None for k, n in NAME.items()} | {f"why {w}": ", ".join(NAME.get(k, k) for k, m in M.items() if not m["passed"])}
         row |= {f"line {NAME[k]} {w}": m.get("threshold") for k, m in M.items() if k in NAME}
