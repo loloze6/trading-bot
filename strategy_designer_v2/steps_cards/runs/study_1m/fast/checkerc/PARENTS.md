@@ -35,3 +35,21 @@ The children's level is two years, 2023 and 2024. 2026, which no parent's verdic
 
 **Not checked:** made3's daily files against chart files (none here); that each parent's verdict really stopped at 2025-12-31 (27 of my 37 chart files do not go further or were cut there); what step 7 read besides the verdict.
 **Expected:** parents 0.45, slope 0.3, children of parents at or under 0 0.25, at most 0.13. Wrong on the parents' level.
+
+# After opening theirs (RUN.md's last section, held_parents.*): HOLDS, with one addition that matters
+| | theirs | mine |
+|---|---|---|
+| children / parents | 0.38 (0.05) / 0.33 (0.06) | 0.38 (0.05) / 0.33 (0.06) |
+| parents less children | -0.05 (0.06) | -0.05 (0.06) |
+| parent at or under 0 / above | 0.29 (18 books) / 0.40 (68) | 0.27 (19) / 0.41 (67) |
+| child per 1 of the parent | 0.28 (0.12) | 0.31 (0.13) |
+| child of a parent at 0 | 0.29 (0.07) | 0.28 (0.07) |
+| at most through the parent | 0.09 of 0.38 | 0.10 of 0.38 |
+
+Same 86 pairs, same parents, same roots; children equal; 72 of 86 parents equal to 0.001. The 14 others: they read the parent's own record, I had taken the common record cut to its coins, or the 25 coins for four. Theirs is the better choice (it is what the verdict saw); nothing moves by more than 0.03.
+
+**Changes asked**
+1. Errors by first idea only. The later months are shared by all: with both, 0.38 (0.15), parents less children -0.05 (0.11), children of failed parents 0.27 (0.21): 1.3 errors, not 2.1.
+2. "About 0.09 of 0.38" needs its width beside it: with two errors, up to 0.24. The parent's part is neither seen nor excluded: these sizes see a gap from 0.28.
+3. To add: the level comes from 2023 (+0.90) and 2024 (+0.78); 2022 -0.05, 2025 +0.11, 2026 +0.07. It is one stretch of two good years.
+4. To add: children of confirmed parents less the others 0.00 (0.09), the most direct test of the verdict as the door.
