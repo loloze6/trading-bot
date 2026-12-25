@@ -16,3 +16,38 @@
 - **The count agrees:** remade here from the price files, the same windows asked for; 163 absent without a reason.
 - **The published answer comes back exactly** from the old records with the test's own code (the five figures, gap 0).
 - **Proof: 106 of 110 tables identical, bar by bar, 792 trades in them.** The 4 that differ are one strategy, 001-01 (RSI), by a rounding: position 0.2202 then, 0.2206 now, on some bars. Its warm-up is longer today, and an RSI remembers its first days. **It has no missing window, so nothing of it is run or changed;** the 14 strategies that are run all come back identical. (I had written "must come back identical" for all 15: it does not for that one.)
+
+## The reading (10:00 Paris, 2026-12-25; read once): v8 still passes the five
+162 of the 163 windows run and added; XLM w8 of strategy 032-01 stops again (not ready after its warm-up, the hole in XLM's prices of early 2018). Added by year: 2018 6, 2019 18, 2020 9, 2021 11, 2022 27, 2023 31, 2024 21, 2026 40 (one of 2018 stopped).
+
+| Check of step 6 | Line | December, with holes | Whole | Passed |
+|---|---|---|---|---|
+| Sharpe | above 0 | 1.479 | **1.496** | yes |
+| Sharpe less holding's | above 0 | 1.104 | **1.101** | yes |
+| Lowest Sharpe, one window left out | above 0 | 1.376 | **1.396** | yes |
+| Calmar | above 0.75 | 1.312 | **1.362** | yes |
+| Trades a day | at least 0.01 | 1.42 | **1.51** | yes |
+
+Yearly +18.2 -> +18.8 %, worst fall 13.9 -> 13.8 %, 3,258 days both, coin-days 15,095 -> 15,336. The move of the Sharpe, +0.017, is inside its own error (0.038; the Sharpe's is 0.33).
+
+| Sharpe | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to August) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| December | 3.12 | 1.38 | 0.05 | 2.42 | 1.71 | -0.33 | 2.40 | 2.82 | 0.43 | -0.52 |
+| Whole | 3.12 | 1.44 | 0.21 | 2.45 | 1.78 | -0.24 | 2.37 | 2.86 | 0.43 | **-0.77** |
+
+| Sharpe | DASH | FET | LINK | SHIB | SOL | UNI | XLM |
+|---|---|---|---|---|---|---|---|
+| December | 0.76 | 1.76 | 1.10 | 0.82 | 0.84 | 0.71 | 0.94 |
+| Whole | 0.78 | 1.71 | 1.18 | 0.67 | 0.83 | 0.70 | 0.92 |
+| Holding, whole | 0.27 | 0.68 | 0.71 | 0.04 | 0.31 | 0.12 | 0.29 |
+| Windows added | 15 | 23 | 33 | 25 | 25 | 25 | 16 |
+
+- **The holes did not make v8's answer.** Each coin stays above 0 and above holding.
+- **What gets worse is 2026** (-3.1 to -5.9 % a year over 8 months): the 40 windows of the hourly and 4-hour strategies whose prices were not fetched in December lost. SHIB loses most of all (0.82 to 0.67).
+**Expected:** passes; Sharpe about 1.5 (1.35 to 1.65), Calmar 1.1 to 1.5, holding hardly moves, 2026 a little worse. All as written.
+**Limits:** the hourly and 4-hour files of DASH and FET stop at 2025-12-31, so their 2026 is still absent, by lack of data; the engine's costs, not the measured ones; spot prices; coins already used. It says the December answer was not made by the holes, not that v8 will gain.
+**For the checker:** `tables/new_chart_bars.csv.gz` and `new_chart_trades.csv.gz` (the 162 windows as the engine gave them), `added.csv`, `count.csv`, `reading.json`; December's records are in `04_backtest/<run>/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB/`.
+
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| v8's final test of December had 9 % of its windows missing; on whole records it still passes its five checks | Sharpe 1.479 -> 1.496 (move's error 0.04), Calmar 1.312 -> 1.362 | 2017-26, 7 coins | the missing ones were in each coin's first year (longer warm-up then) and in 2026 (prices not fetched) | 2026 is worse than was shown: Sharpe -0.52 -> -0.77 | the live version's go stands on its own test | `later/final_v8/RUN.md` |
