@@ -10,7 +10,7 @@ def books():
     PC, PV, *_ = h.tables(); d = members(PC, PV); z = pd.concat([d["places 1 to 60"].assign(l="1 to 60"), d["places 101 to 160"].assign(l="101 to 160")]); z = z[z.month == "2026-08-01"]; K = contracts({h.base(c) for c in z.coin}); R = []
     for k in range(3):
         def one(b):
-            x = ask(f"https://futures.kraken.com/derivatives/api/v3/orderbook?symbol={K[b][0]}")["orderBook"]; bid, a = x["bids"], x["asks"]; mid = (bid[0][0] + a[0][0]) / 2; need, got, cash = 250., 0., 0.
+            x = ask(f"https://futures.kraken.com/derivatives/api/v3/orderbook?symbol={K[b][0]}")["orderBook"]; bid, a = sorted(x["bids"], reverse=True), sorted(x["asks"]); assert a[0][0] > bid[0][0]; mid = (bid[0][0] + a[0][0]) / 2; need, got, cash = 250., 0., 0.
             for px, q in bid:
                 t = min(q, (need - cash) / px); got += t; cash += t * px
                 if cash >= need - 1e-9: break

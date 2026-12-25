@@ -120,3 +120,34 @@ Files: `pair.py`; `tables/pair.json`, `months.csv` (every month of the three), `
 - **Coins removed from the exchange while sold:** how many, at what price the short ends (against the start of the month, and 7 and 30 days before), what they paid in funding in the last 7 days, and what they brought or cost in all.
 **Expected (guesses):** the sold side PAYS funding, about 5 points a year, more in 2025-26 (part 2 shows 14.6 and 14.3 for the two sides together), bitcoin about as much; the worst week about 1 to 2 points; half of the sold side's bill from ten coins being squeezed. Kraken's funding is milder. Kraken lists a third of the 60 in 2022, three quarters in 2026, half of places 101 to 160 at best. On Kraken's coins only, the pair's gain falls from +0.31 to about +0.15 since 2022. Orders cost 10 to 15 bps on the sold coins, near the scale. Removed coins fall before they go: the short gains on them.
 **Why this can't leak:** costs and dates of listing; funding of each day on that day; the list of a month from the days before it.
+
+## Part 3, read (17:10 Paris): holding it is affordable; one of the two lists cannot be sold on Kraken
+**Funding, 60 most traded, points a year for 1 sold and 1 of bitcoin held (Binance's own):**
+
+| | 2022 | 2023 | 2024 | 2025 | 2026 | All |
+|---|---|---|---|---|---|---|
+| Sold side received | -5.6 | +3.2 | +12.8 | -9.5 | -11.7 | -1.5 |
+| Bitcoin paid | 4.2 | 7.9 | 11.9 | 5.1 | 2.6 | 6.6 |
+
+- **The sold side pays in the bad years and receives in the good ones.** Worst weeks about 1 point (December 2025, November 2025), 1.1 to 1.3 on places 101 to 160. Places 101 to 160 pay 20 points a year in 2026.
+- On the 60, ten coins pay 3.0 points a year and all the others receive 1.5: the bill is a few squeezed coins (LAB, PIPPIN, AXS, SOON).
+- Funding is worst in the weeks when the sold coins fall (-4) and best when they rise most (+4): it takes back a little on both sides.
+- Kraken's own funding, January to August 2026, the same 10,315 coin-days: a short receives -6.0 % a year there, -5.1 on Binance. About the same.
+**What Kraken lists, of 100 coins of the list on the day** (today's contracts by their opening date: survivors only):
+
+| | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| 60 most traded | 30 | 56 | 74 | 83 | 72 |
+| places 1 to 200 | 18 | 33 | 38 | 51 | 47 |
+| **places 101 to 160** | 6 | 14 | 20 | 35 | **36** |
+
+- **Places 101 to 160 cannot be sold there:** 15 coins at once only from late 2024, 20 to 23 since. RAVE, UNFI and HIFI have no contract there (the checker).
+- **The 60 most traded, on Kraken's coins only** (30 coins in 2022, 41 to 50 since 2024), the plain pair less the bot from September 2022: **+0.25 (0.13)**, against +0.34 (0.13) on all coins the same days. The opposite alone falls from 0.80 to 0.45. In 2026: 0.00. So Kraken's list takes a quarter of the pair's gain; it does not kill it.
+**What a small order costs there today** (250 dollars, three pictures, 25 December, a quiet day): the 39 coins of the 60 that Kraken lists 8.0 bps in the middle, 9.1 on average, fee in, for 11.3 asked by the scale; the 17 of places 101 to 160 13.1 for 22.1. **The scale is dear enough;** DEXE is the exception (34).
+**Coins removed while sold:** 12 of 3,304 coin-months on the 60, 61 of 9,686 on the 200. In the middle they ended their last month 6 % and 19 % lower. In all they brought the seller 1.3 points in 5 years on the 60, 8.2 on the 200, 13.4 on places 101 to 160: small on the 60, not on the last list. Worst: BNX +66 % in its last month.
+**Expected against found:** sold side pays 5 a year: 1.5 over all, right only for the bad years. Worst week 1 to 2: 1.1. Half of the bill from ten coins: more than the whole of it. Kraken a third in 2022 and three quarters in 2026: right (30, 72); half of places 101 to 160: wrong, 36. Pair on Kraken +0.15: better, +0.25. Orders 10 to 15 bps: less, 9.
+**Mended on the way:** the first pictures read Kraken's books from the wrong end (the lowest bids first): thrown away and taken again.
+
+## Correction to part 1: what one coin takes IN THE PAIR
+Part 1 counted the account selling 1 in all. In the pair the opposite has a quarter of the risk and small coins swing a lot, so **the sold side is only 4 to 15 % of the account** (8 % on average) with the pair at a 20 % worst fall. One coin in 60 is then 0.1 to 0.25 % of the account, and 12 times that (UNFI's worst moment) is 0.8 to 3 %. **So "3 points need 1 coin in 400" holds for the opposite alone, not for the pair,** where 60 coins are about enough.
+**What the plain pair gives away, at 10 % a year of swing, points a year:** 2018-21 24.4 for the bot's 25.4 (-1.0); 2022-26 16.3 for 13.1 (+3.2); all 19.7 for 18.3 (+1.4).
