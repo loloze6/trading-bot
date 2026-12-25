@@ -24,3 +24,11 @@ Terms, mark, reading of the reason, and what is expected: head of `pull.py`.
 
 The runs on the joined prices from 2022 (`joined/`) are whole: 10,725 asked, 1,357 without a row, all with a reason. The holes are in the spot records: what the choice of v28 and its honest figure read.
 `fill.py` runs them now (proof: windows of a record run again, gap 0 in returns and positions, daily, 4-hour and hourly). No gain is read before `complete.py spot` passes.
+
+## Why the common records have holes (06:15 Paris)
+Over the 291 books that were v28's candidates or its judge's: 10,101 coin-windows missing of 127,882 (hourly 33 of 100, 4-hour 27, daily 4), all in records made on or before 2026-12-05; the 52 made since 2026-12-06 have none.
+1. 9 coins (ALGO, ATOM, BCH, CRV, DOT, FIL, GRT, LDO, PEPE) got their hourly and 4-hour files on 2026-12-05 (`../../../DATA_HOURLY_9_COINS_RUN.md`); only v8's 4 short-bar records were made again then.
+2. The short-bar files of most other coins stopped at 2025-12-31 then: their 2026 windows were never run.
+3. Before 2026-12-04 a longer warm-up was asked (topic 62): young coins lost their first window (the daily holes).
+
+New records are whole. **What is not mended: nothing makes an old record again, nor tells it is incomplete, when data are added or the rule changes.**
