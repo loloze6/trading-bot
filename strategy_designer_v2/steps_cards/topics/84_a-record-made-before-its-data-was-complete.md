@@ -13,6 +13,7 @@ How do we know, when we read a strategy's record, that a coin is absent for a go
 - **What it did:** an absent coin counts as a gain of 0. v28's committed honest figure falls from +67.6 to +36.5 % a year at a 20 % worst fall once the missing windows are run (first result, being checked). v8's records were whole, v28's were not.
 - **The same fault made by hand the same night** (finding 70): six strategies never run in 2025-26, counted as 0, because a list of jobs was trusted instead of the files.
 - `path_to_live.py` (line 185) asks whether a strategy has anything at all on a coin: it cannot see a hole inside.
+- **The records that decided are gone** (2026-12-25): test 3 of v28 ("BETTER" than v8) read joined records that git ignores; the machine that held them was rebuilt on 24 December. Whether they had holes can only be deduced now.
 - **How many records are stale today, and the time to make them again:** being counted.
 
 ## Why it matters
@@ -23,9 +24,10 @@ A choice between two portfolios can rest on what was not run, and nothing says s
 |---|---|---|
 | A. One check, used by every reader: each coin-window asked is present, or absent with a reason the engine's own rule gives today; else the reader stops and lists what to run | the fault cannot pass unseen, whatever its cause | a reader that worked stops until the list is run; it costs a read of files at each call |
 | B. Each record says what it was made with (last day of each price file, warm-up asked, version of the engine), and what is stale is listed | says WHY before a reader asks; finds prices corrected since, which A cannot see | older records lack it: they are stale by definition, or trusted once by A |
+| D. A test that decides leaves a compact copy of the records it read in git (strategy, coin, day, gain, position, traded) | the decision can be checked later; the size is being counted | the repository grows (topic 82) |
 | C. Make all records again now and then, without a check | simple | the fault comes back with the next change, unseen |
 
-Recommended: **A first, then B.** A is small (the study's `later/two/complete.py` is a working draft of it), general, and would have stopped both faults of that night. B after, for prices that change under a record. A refusal is a gate, which our rules ask the operator to decide: it is proposed because a hole is not a risk taken, it is a wrong figure.
+Recommended: **A first, with D for deciding tests only, then B.** A is small (the study's `later/two/complete.py` is a working draft of it), general, and would have stopped both faults of that night. B after, for prices that change under a record. A refusal is a gate, which our rules ask the operator to decide: it is proposed because a hole is not a risk taken, it is a wrong figure.
 
 ## Decisions
 | Date | Decision | By | Why | Rejected, and why |
