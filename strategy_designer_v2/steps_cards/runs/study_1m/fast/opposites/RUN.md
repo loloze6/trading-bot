@@ -21,9 +21,9 @@ Let r be the day's move. The daily way earns minus the SUM of r; the monthly way
 5. Gain, the daily way less the monthly way: under it on the most traded 60 by 0 to 20 points a year in 2022-26, above it in the months that double; in steady falls above it by about a third.
 **Why this can't leak:** lists and s from the days before each month; every reset at a price after the close it reads; nothing after 2026-08-31.
 
-**Added 16:50 Paris, after a first look at the month ends and at the hours of 29 coin-months:** ranking by where a month ENDS misses what ruins: RAVE ended April 2026 at 2.7 times its start but stood near 100 times inside the month; UNFI rose more than 12 times inside one day. So the highest price of EACH DAY is read for every coin-month of the perpetual lists (Binance's daily bars), and three things are added: the worst close inside the month for the monthly way, the worst moment inside a day for both ways, and the error of the difference between the two ways (months drawn again). No rule, list or share changes.
+**Added 16:40 Paris, after a first look at the month ends and at the hours of 29 coin-months:** ranking by where a month ENDS misses what ruins: RAVE ended April 2026 at 2.7 times its start but stood near 100 times inside the month; UNFI rose more than 12 times inside one day. So the highest price of EACH DAY is read for every coin-month of the perpetual lists (Binance's daily bars), and three things are added: the worst close inside the month for the monthly way, the worst moment inside a day for both ways, and the error of the difference between the two ways (months drawn again). No rule, list or share changes.
 
-## Part 1, read (16:50 Paris): the ruin goes, the limit of 3 points does not hold
+## Part 1, read (16:44 Paris): the ruin goes, the limit of 3 points does not hold
 **1. One coin, one part in 60 of the account, points lost** (month's end; worst close; worst moment inside a day)
 
 | | As it was (quantity held the month) | Each day (back to 1/60 at each close) | Each day, and cut back at any hour it has grown by a quarter: worst moment |
@@ -68,3 +68,45 @@ By what the coin did in the month (60 most traded, 2022-26; as it was / each day
 **Limits:** funding is part 3; before 2022 only 19 months of perpetuals with few coins; nothing says a short of these coins could be opened at size, nor that an exchange would not close it by force: the account must hold money for the worst moment. The hourly cut was tried on the 20 worst coin-months only: what it costs elsewhere is not measured.
 **Checked:** daily closes of Binance's bars against the tables, gap 0; the daily way made again from them, gap 0; tests on made-up prices.
 Files: `one_coin.py`, `highs.py`, `moment.py`, `within.py`; `tables/one_coin.json`, `highs.json`, `worst.csv`, `highs_worst.csv`, `moment.csv`, `within.csv`.
+
+# Part 2. The bad years: the bot and its opposite together
+## Rules, written before any figure of the pair (16:46 Paris)
+- **The bot:** the replay of finding 82 (chosen without hindsight, 25 coins, spot, whole records), 2018-09 to 2026-08, at our own costs, from the size session (`pull/tables/bot_days.csv.gz`); v8 beside it (information: chosen knowing these years). Its missing first day of each four-month window is put back as 0. Funding is not in the bot's days: said.
+- **The opposite:** bitcoin held for 1, the other coins of the list sold for 1 in all, equal parts, **set again each day** at the close. The 60 most traded: on spot to the end of 2021 (paper: bitcoin pays 0.0237 % a day, the sold coins give nothing, many could not be sold), on perpetuals from 2022 with Binance's own funding. Costs: the coin's measured one, the scale by place elsewhere, on every daily correction. Beside it: the same held by the month; places 1 to 200 and 101 to 160 (from 2022).
+- **Size, known at the date:** each leg divided by its own swing over the 90 days before (60 at least), up to the day before. **The pair, plain: a quarter of the risk to the opposite,** three quarters to the bot, as `later/held` had it; a half beside it.
+- **Read:** Sharpe with error, each year, 2018-21, 2022-26, all; the pair less the bot (30-day blocks drawn again, both together); worst fall at equal swing; every month of 2018 to 2021 for the bot, the opposite and the pair; the 20 worst days of the PAIR, with what each leg, bitcoin and the average sold coin did.
+- Observation: nothing here passes or fails. The marks are part 4's.
+**Expected (guesses):** the pair less the bot, a quarter: about +0.3 of Sharpe in 2022-26 (the years where the opposite was found), -0.2 in 2018-21, near +0.1 over all. 2021 alone: the opposite loses heavily from January to April, the bot gains, the pair still earns, at about half of the bot's Sharpe. Setting it each day instead of each month changes the pair by less than 0.1. The worst days of the pair are days when small coins jump while bitcoin stands, and the days after the bot turned long.
+**What it cannot say:** 2022-26 was seen (8 versions in `later/held`, and part 1); 2018-21 is paper for the sold side.
+**Why this can't leak:** list from the 90 days before each month, sizes from the days before each day, the replay's strategies chosen on the windows before; nothing after 2026-08-31.
+
+## Part 2, read (16:52 Paris): the opposite helps since 2022, takes away in 2021, and over all the gain is not shown
+**Sharpe (error by 30-day blocks), our costs, the 60 most traded sold and set again each day, a quarter of the risk:**
+
+| | All (2018-11 to 2026-08) | 2018-21 | 2022-26 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bot (replay) | 1.83 (0.38) | 2.54 | 1.31 (0.53) | 1.86 | 2.36 | 3.23 | 2.21 | 1.37 | 0.34 | 3.04 | 0.65 | 0.72 |
+| Opposite | 0.26 (0.35) | -0.55 | 0.81 (0.43) | -0.86 | 0.98 | -0.35 | **-2.26** | 1.07 | 0.48 | 1.01 | 0.85 | 0.50 |
+| Pair | 1.97 (0.38) | 2.44 | 1.63 (0.53) | 1.72 | 2.64 | 3.23 | 1.58 | 1.68 | 0.52 | 3.66 | 1.05 | 0.84 |
+| **Pair less bot** | **+0.14 (0.10)** | **-0.10 (0.21)** | **+0.31 (0.13)** | -0.14 | +0.28 | 0.00 | **-0.63 (0.38)** | +0.31 | +0.18 | +0.62 | +0.39 | +0.12 |
+
+Worst fall, bot then pair, everything brought to 10 % a year of swing: 17.5 and 15.9 % over all, 7.6 and 7.9 to 2021, 18.0 and 16.4 since.
+
+| Pair less bot | All | 2018-21 | 2022-26 |
+|---|---|---|---|
+| 60 most traded, half of the risk | -0.04 (0.29) | -0.76 (0.55) | +0.48 (0.36) |
+| 60 most traded, held by the month, a quarter | +0.16 (0.10) | -0.12 (0.20) | +0.35 (0.13) |
+| places 1 to 200, each day, a quarter | - | - | +0.19 (0.14) |
+| places 101 to 160, each day, a quarter | - | - | **+0.09 (0.14)** |
+| v8 in place of the replay (information) | +0.15 (0.10) | -0.09 (0.18) | +0.30 (0.12) |
+
+- **Under the 0.2 that part 4 asks over 2018-26,** and under it on both other lists since 2022. The gain is on the list and in the years where the opposite was found.
+- **2021 costs what one good year brings:** from January to April the average coin beat bitcoin by 50, 25, 24 and 36 points a month; the opposite lost each month, the pair kept 2.3 of the bot's 8.9 points in those four. It stayed above 0 in 2021 at a quarter (1.58), not at a half (-0.04).
+- **The 20 worst days of the pair are the bot's own worst days:** market falls (bitcoin down on 15 of the 20). The opposite gains on 14 of them, but at a quarter it returns little (8 November 2022: -2.9 becomes -1.7). On the other 6 the opposite loses too; on 5 of them the small coins rise more than bitcoin.
+- **2023 is where the bot fell most** (19.5 % at that swing); the opposite takes 2 points off it.
+- Setting it each day in place of each month costs the pair 0.02 to 0.04: small beside what it saves (part 1).
+**Expected against found:** 2022-26 +0.3: +0.31. 2018-21 -0.2: -0.10. Over all +0.1: +0.14. 2021 "about half of the bot's Sharpe": 1.58 for 2.21, better than guessed. Each day or each month under 0.1: right. **Worst days "when small coins jump": wrong, 6 of 20 only.**
+**What the +0.31 is worth:** two errors, but read on the years and the list where the opposite was found; not a proof.
+**Checked:** the day-by-day book's moves against part 1's sold side plus bitcoin's own days, month by month, 96 months: gap 0; tests on made-up prices. No other remake yet.
+**Limits:** funding is in the opposite, not in the bot (it holds 2 % of the account net long on average at size 1, so little); to 2021 the sold side is paper.
+Files: `pair.py`; `tables/pair.json`, `months.csv` (every month of the three), `pair_days.csv.gz` (the opposite books' net days).
