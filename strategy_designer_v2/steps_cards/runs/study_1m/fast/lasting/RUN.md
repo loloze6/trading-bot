@@ -17,7 +17,7 @@ Shown nowhere else before the checker has read the sample himself (checker C is 
 **Limits known before.** Ideas written by people and models who knew 2016 to 2026; costs before 2022 guessed; the seven dates share their past; 25 coins that survived.
 **Why this can't leak:** each cut, swing and Sharpe uses days up to its date; nothing after 2026-08-31.
 
-# What came (25 December, 16:45 Paris; `prep.py`, `read.py`, `tables/lasting.json`, `by_year.csv`)
+# What came (25 December, 16:20 Paris; `prep.py`, `read.py`, `tables/lasting.json`, `by_year.csv`)
 **The past Sharpe lasts, but it has not paid in the hard years. The link is there when the market rises and gone when it does not; the third of the books with the best past lost in 2022 and made nothing in 2025 and 2026. What is steady, once the market is out, is small, and says mostly who loses.**
 Checks first: the link given back, +0.59 (0.22); later Sharpe of the 336 books within 0.02 of the premium session's but one; to 2021, 11 differ by more (0.36 at most; not looked at, most likely recorded books whose holes were filled apart). "Paying" on all years: the same answer as step 6 for 99 plans of 100.
 
@@ -95,7 +95,7 @@ Right: the average of the seven (+0.33); 2025 and 2026 not told; the top third d
 ## Next question
 **Is there anything that earned in the hard years, among ALL that was ever judged, beyond luck?** Here the middle third with the market out gives +3.9 points a year (2.4) in the three hard years, the only group there with a sign. Before any new dig on how to choose: of the 1,955 books (by the 86 and 250), is the count that earned in 2022 AND in 2025-26 larger than chance gives? If not, no way of choosing among these ideas can repair the hard years, and the ideas themselves are what must change.
 
-# Question 5: could it have been money, the market taken out as one could have done it? (asked after the first four were read; written before any figure of it, 25 December, 17:30 Paris)
+# Question 5: could it have been money, the market taken out as one could have done it? (asked after the first four were read; written before any figure of it, 25 December, 16:21 Paris)
 **Read first.** Finding 35: choosing ideas with the market's part taken out gave no more than the error (1.62 against 1.44), among ideas *held bare*. Finding 46: a hedge of the *bot* moves its gain from rising months to falling ones, makes none. **In what this differs:** the choice and the hedge together (35 chose and did not hedge, 46 hedged and did not choose); and on every idea ever judged, refused ones in, where the link was seen (both others were on ideas kept because they passed). So it is run, once.
 **Already seen, said here:** with the average coin taken out and b read on the past, the top third made +0.7 points a year (2.0) in the hard years, +7.9 (2.6) over 2020-26 (`tables/by_year.csv`). The average coin cannot be traded in one order; BTC and ETH can. So this is not blind.
 **The one form.**
@@ -109,7 +109,7 @@ Right: the average of the seven (+0.33); 2025 and 2026 not told; the top third d
 **Expected.** The hedge lifts 2022 by 5 to 10 points and takes as much from 2023-24; hard years +1 (2.5), 2025 or 2026 under 0: (i) and (ii) missed. (iii) met, 2 to 3 errors, by the losers left out. Gain a dollar under 2 bps a day after costs.
 **Variants:** 1. **Why this can't leak:** b, sizes and choice read days to 31 December of the year before; nothing after 2026-08-31.
 
-## Question 5: what came (25 December, 17:50 Paris; `hedge.py`, `tables/hedge.json`, `hedge_by_year.csv`)
+## Question 5: what came (25 December, 16:22 Paris; `hedge.py`, `tables/hedge.json`, `hedge_by_year.csv`)
 **Not money when it was needed. The choice is real (3.6 errors over keeping them all); the hedge adds nothing; the hard years stay at 0.** Points a year, books at 1 % a day of swing each, after costs (error):
 
 | Every book | 2022 | 2025 | 2026 | **The three** | 2023 | 2024 | 2020-26 | Sharpe |

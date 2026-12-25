@@ -22,7 +22,7 @@ Folder `fall_months/` and not `falls/`: that one is the dig on falls of hours. O
 **Limits known before.** The 291 were kept because they earned on ALL these years: every level is flattered, and keeping on the sum of two periods pushes a link between them down. v8 and v28 were chosen on them too. Five live coins have no record in look 3.
 **Why this can't leak:** finished records and finished months, nothing after 2026-08-31; the group is chosen on days to 2021-12-31 only.
 
-# What came (25 December, 14:50 Paris; `who.py`, `tables/who.json`; the days are test 3's own, link 0.99)
+# What came (25 December, 14:38 Paris; `who.py`, `tables/who.json`; the days are test 3's own, link 0.99)
 **Nobody earns in the falls and keeps it in the other months: of 291 strategies, 0 since 2022 (2 errors in falls, others above 0). v28 is no insurance, and nothing chosen on the falls to 2021 earns in the falls since. What the long strategies do in a falling market is hold less, not earn.**
 24 falling stretches from 2018 to August 2026, 40 months of 104.
 
