@@ -12,3 +12,12 @@ Known before: my 6 short-bar records of part B at our cost (`whole/B_why.md`), a
 - Size: under 0.05 of Sharpe either way on daily records in the middle; up to 0.4 on the busiest.
 - 2022, 2025, 2026: the money after cost changes side in under 5 of 100 record-years, more in 2022 (down) than in 2025-26 (up).
 - Refused for cost alone and good (step 5 confirmed, passes at both ways): 2 to 4.
+
+# The others (the records that were still being made), written before they are read at our cost (2026-12-25, 13:30 Paris)
+Same rule, same reading. From the first 218: 5 turned, all up, all by a hair.
+| | Way 1 | Way 2 |
+|---|---|---|
+| refused, now profitable enough | 2 | 2 |
+| profitable enough, now refused | 0 | 0 |
+| held by v8 or v28 | 0 | 0 |
+`013-01` nearness-to-high-more-coins 1h, Calmar 0.69 at the engine's charge: about 0.73, still refused, by a hair.
