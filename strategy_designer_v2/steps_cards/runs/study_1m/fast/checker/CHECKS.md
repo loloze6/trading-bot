@@ -1068,7 +1068,7 @@ Clean = root born since 24 November, parent not confirmed. The replay alone: 1.5
 
 - **The author's figures come back** with their families, members and years of sizing: 0.19 and -1.21; 0.94 and +0.27. HOLDS.
 - **Their +0.27 leans on missing dates.** 10 plans have a root whose day is "not known" in their table (24 November itself, or a run not in it). GitHub gives them: 24 November to 3 December. With them in, the left-over is -0.21. Neither differs from 0.
-- **Their 64 families are fewer:** an idea born from a pattern starts a new number there, though it grew from an older idea. By true roots 48, so their errors by family are a little small.
+- **Their families are fewer:** an idea born from a pattern starts a new number there, though it grew from an older idea. By true roots 48 for 64, and among their 25 clean books 13 for 20: their errors by family are too small.
 - **What sinks "all" is 11 hourly plans:** alone -1.93 after cost. The 68 daily ones alone 0.83, still the bot again: link 0.73, -0.38 (0.42) left.
 - **Cost is not why nothing is left.** Before any cost on either side, the left-over is -0.96 (0.41) for all, -0.53 (0.39) for the clean.
 - Looked at after, information: the split by bar, the before-cost lines, the reconciling.
