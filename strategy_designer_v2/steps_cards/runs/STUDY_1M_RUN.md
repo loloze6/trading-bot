@@ -360,7 +360,7 @@ Nine simple hourly rules (past move of 1, 4, 24 hours, held 1, 4, 24), days 2017
 
 65. **The eight true ideas of other markets held as one book: not enough, closed** (dig 11, variant 14, one frozen reading, `fast/second_book/RUN.md`; checker: HOLDS, part 22). Sharpe to 2021: 0.79 at no cost, 0.57 at Kraken Futures' costs of that evening (0.86 asked); chosen only on the years before each: 0.35; 2018-21 alone -0.03; beside the bot 2.62 to 2.47. Their links (mean 0.16) are what stops them: 6 such ideas would do if truly unlinked. 2022 on not read. (Volumes of finding 21: the S&P 500's contract is PF_SPYXUSD; PF_SPXUSD is a coin.)
 
-66. **Kraken does not follow Binance by seconds** (dig 13, `fast/follow/follow.md`; first reading, 734 moves on BTC, ETH, GRT, CRV; checker: HOLDS, part 23): 86 to 99 of 100 of a move is there when it is complete on Binance. Taken 2 s after it loses 9 to 114 bps a dollar; 0 of 32 cells pass.
+66. **Kraken does not follow Binance by seconds** (dig 13, `fast/follow/RUN.md`; 1,003 moves on BTC, ETH, GRT, CRV; checker: HOLDS, part 23): 86 to 99 of 100 of a move is there when it is complete on Binance. Taken 2 s after it loses 9 to 114 bps a dollar, every year of every line; 0 of 32 cells pass.
 
 67. **Being paid for waiting, with Binance as the true price: no** (dig 14, `fast/quote/RUN.md`; 7 coins, 242 proven windows; checker: HOLDS, part 23): -7 to -17 bps a round, 0 of 7 coins pass. The first instant is positive, nothing is left after one second.
 
