@@ -62,3 +62,44 @@ CORRECTED: this section said that two of v28's names were under 1. That was the 
 A sample NOT kept by its answer: 100 of the 2,125 plans drawn at random, refused ones in, run on the common coins and windows as `common_record.py` does (4 to 14 minutes each: about 10 hours of one machine, 3 of four). Then t to the end of 2021 against the years after, once. Until then nothing measured says that the stricter test would keep better books, only that it asks everybody the same question.
 
 Limits: my program reads each plan's test in three kinds, not to the word; costs before 2022 taken as 2022's; funding left out; 5 of the 118, 56 and 76 books still have holes. Variants: 8 measures x 4 dates x 2 samples, one of them the reading.
+
+# The sample drawn at random: read once, 2026-12-25 16:03 Paris (reading.py; sample.json, sample.csv)
+100 plans drawn from the 1,705 books without a common record; all 100 made, complete, none replaced; answers opened once, after commit 9d45971ffc2. 14 of the 100 cannot be read to the end of 2021 (too few cases or days before 2022) and are left out: 86. Four recorded books likewise: 250. All 250 are without holes (190 made again, 60 already complete).
+**The question:** does the measure, taken to the end of 2021, rank the books as their net Sharpe from 2022 to 2026-08-31 does? Six measures, one reading: SEEN from 2.6 errors, hinted from 2.
+
+| Measure to the end of 2021 | Every book (THE READING) | says | Expected | The 86 drawn alone | The 250 recorded alone |
+|---|---|---|---|---|---|
+| A: every bar, no grid | +0.24 (0.10) | hinted | +0.12 | +0.24 (0.12) | -0.10 (0.11) |
+| B: new bets, no grid | +0.23 (0.10) | hinted | +0.10 | +0.22 (0.12) | +0.06 (0.10) |
+| The plan's own t | +0.15 (0.09) | too small to see | +0.08 | +0.16 (0.10) | -0.27 (0.09) |
+| Average, no grid | +0.21 (0.10) | hinted | +0.10 | +0.22 (0.11) | +0.04 (0.14) |
+| Slope, no grid | +0.20 (0.12) | too small to see | +0.08 | +0.20 (0.13) | -0.28 (0.10) |
+| **Past Sharpe, net** | **+0.59 (0.22)** | **SEEN, just (2.7 errors)** | +0.40 | +0.58 (0.23) | +0.47 (0.21) |
+| (information) sized t on the grid | +0.22 (0.09) | hinted | | +0.22 (0.11) | -0.14 (0.11) |
+
+Every book = each drawn one stands for about 20 (1,705 / 86), each recorded one for itself: it weighs like 112 equal books, and is therefore mostly the drawn 86.
+
+| Past Sharpe, further (information, no mark) | Every book | Expected | The 86 alone |
+|---|---|---|---|
+| Before costs on both sides | +0.51 (0.26) | +0.25 | +0.50 (0.27) |
+| Past cost and long side taken out | +0.57 (0.13) | +0.20 | +0.59 (0.12) |
+
+**"Confirmed" as our workflow would have said at the end of 2021:** 21 of the 86. Later net Sharpe -0.23, the other 65: +0.07; difference **-0.29 (0.29)**. Expected +0.1. Nothing shows that the word picks what goes on earning; the error is wide enough to hide a gain of 0.3.
+
+## What it says
+- **The past Sharpe carries a link, and it is a fact about how we choose.** It is not the cost nor the long side: with both out it stays. Its main error comes from the later months (0.22; by family 0.07): there is one later period, 2022 to 2026, and it was one market.
+- **The t's are not nothing.** On every book they sit at +0.15 to +0.24, three of five hinted, none seen. The links at or under 0 on the recorded books were in good part their selection, as said before the reading (they were kept on all years). So "the t does not pick", read on kept books, does not hold for all books: it is a small link at best, not shown.
+- **A, B and the grid's t come out alike here** (+0.24, +0.23, +0.22): this sample does not choose between them.
+- Whether the past Sharpe's link is larger than a t's was not a question written before; it is not tested here.
+
+## Expected against found
+Every link came out higher than I wrote, all six. The largest misses: past Sharpe with cost and long side out (+0.20 written, +0.57 found), and "confirmed" (+0.1 written, -0.29 found). The later net Sharpe of the drawn is -0.01 on average (-0.2 written), of the recorded 0.48 (0.5 written). I have no measured reason for the past Sharpe's strength once cost and long side are out.
+
+## What it cannot say
+- The ideas were written by people and models who knew 2016 to 2026, and later ideas grew from earlier ones that had passed on all years. An idea that works in both halves was more likely to be written: this can raise EVERY link here, and drawing among the ideas cannot remove it.
+- A link of ranks is not a gain: nothing here says how much a book chosen by past Sharpe would earn, nor where to put a mark. No rule changes on this.
+- The 14 left out bet too rarely before 2022 (or had no data): the reading is about books that can be judged by then.
+- The plan's t to the word and our program's agree at 0.86 in rank (86 plans), and the word's own link with later is +0.13: the reading does not hang on the program.
+- Costs before 2022 are taken as 2022's; funding left out.
+
+Counted: 6 measures, one reading; the split in halves, the grid's t, the two further readings of the past Sharpe and "confirmed" are information, all written before. Not yet checked by another session.
