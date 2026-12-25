@@ -33,10 +33,30 @@ A book weak to 2021 had to be strong after, or its t on all years would not have
 - Thirds by past net Sharpe, later net: 0.21, 0.50, 0.75 (common); -0.61, 0.49, 0.60 (own). The gain is in leaving the worst third.
 - Its error by months is large (0.20): four and a half later years, one market. And D1 stands: a good record gives half of itself the next year. The ideas were written by people who knew these years.
 
-## The names we hold (names.csv, six.py): SIZED, days pooled, all years
-- **v8: none under 1.** Lowest 1.57 (heavy weekend falls, 1h) and 1.91 (calm choppy month); 13 of 15 at 2.0 or more. To the end of 2021 two were under 1: long-run-pause (0.13), calm choppy month (0.71).
-- **v28: two of 36 under 1:** the late-evening fall rebound, 1h (0.46), and the flat-range breakout, 1d (0.82; it was 1.81 to 2021). 23 at 2 or more, 11 from 1.19 to 1.91.
-- Both portfolios were chosen in December 2026 on windows to 2026-08-31: "to the date it was chosen" is all years. For information: no name enters or leaves.
+## Again without the grid (kept.py, bets.py; asked after checker C's finding, expected figures written before)
+The sized t above reads one start of a grid (every bar 0, h, 2h...): on an hourly book it can see 51 of 6,189 bets. Here each day counts once, with the gain of ALL bets still open: A = every bar with a forecast, B = new bets only. My program gives checker C's figures back (25 books, largest gap 0.0001). Common records made whole for the later Sharpe (231 of 250; the t's still on the committed chart files).
+| end of 2021, common records | grid | A | B |
+|---|---|---|---|
+| books changing side of 2 against the grid | | 53 of 250 | 71 of 250 |
+| STRICT less OWN ONLY, later net Sharpe | 0.00 (0.13) | -0.08 (0.15) | +0.08 (0.13) |
+| rank link of the t with the later net Sharpe | -0.14 (0.10) | -0.11 (0.11) | +0.07 (0.10) |
+| the same at the ends of 2022, 2023, 2024 | -0.27, -0.17, 0.02 | -0.23, -0.06, 0.08 | -0.08, -0.03, 0.16 |
+
+- **IT PICKS: still no, with A and with B.** The answer did not come from the grid.
+- What changes: B is above the grid's link at all four dates of both samples, by 0.14 to 0.21 in the common records and 0.02 to 0.12 in the own ones, and is no longer below 0 in the common ones. It is the least bad of the t's, but its best link is 0.16 (0.09): not shown. I had guessed A and B would be no better than the grid: wrong for B.
+- The own records: STRICT less OWN ONLY -0.45 (0.27) with A, -0.55 (0.34) with B. Past Sharpe unchanged: +0.48 (0.21) and +0.48 (0.09).
+- The selection pushes all these links down (next above): the sample drawn at random is what can answer.
+
+## The names we hold, without the grid (names_nogrid.csv; four of v28 and two of v8 from checker C's step5_days.csv), all years
+CORRECTED: this section said that two of v28's names were under 1. That was the grid.
+| | names | A: 2 or more, 1 to 2, under 1 | B: the same |
+|---|---|---|---|
+| v8 | 15 | 11, 4, 0 | 10, 5, 0 |
+| v28 | 36 | 25, 11, 0 | 26, 6, 4 |
+
+- The late-evening fall rebound, 1h, of v28: 0.46 on the grid, **4.1 without it**. The flat-range breakout, 1d: 0.82 on the grid, 1.45 (A), 0.60 (B).
+- **No name of v8 or v28 is under 1 in both.** v28's four under 1 in B: calm rise signed average distance (0.36), flat-range breakout (0.60), concentrated fall share rebound (0.67), wide-range low-close rebound (0.85).
+- For information: no name enters or leaves. Both were chosen on windows to 2026-08-31.
 
 ## What would settle it
 A sample NOT kept by its answer: 100 of the 2,125 plans drawn at random, refused ones in, run on the common coins and windows as `common_record.py` does (4 to 14 minutes each: about 10 hours of one machine, 3 of four). Then t to the end of 2021 against the years after, once. Until then nothing measured says that the stricter test would keep better books, only that it asks everybody the same question.
