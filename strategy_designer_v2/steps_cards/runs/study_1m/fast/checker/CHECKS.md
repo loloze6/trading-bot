@@ -1043,3 +1043,34 @@ Author: `opposites/RUN.md` part 4, commit cf5b7f76a8a. Mine: `opposites_rule.py`
 - **"The ruin of one coin is solved" is too strong.** On the days the sold side was largest since 2022, a jump of 11.7 times (A) or 9.1 times (B) makes 3 %. UNFI did 11.3 on the mark: on B's largest day it would have taken 3.7 %. And UNFI's day was OUT in my calendar and IN in theirs, a matter of March 2022: standing aside protects from no single coin.
 
 **To say beside it:** "The lead of the small coins does not say when to stand aside: any dates would have done as well. The plain pair's +0.31 since 2022 comes back, but on the years and the list where it was found; on places 101 to 160 it is +0.07 (0.16), below 0 in 2022, 2023 and 2026."
+
+# Part 39. The ideas our loop grows, held together (25 December, evening, blind). NOTHING SHOWN beyond the bot
+Asked: do the grown ideas bring anything the bot does not already hold? Mine: `grown_roots.csv`, `grown_own.py`, `.json`; definitions committed before any gain, figures (2c2c5a7b554) before opening the author's `held.py`. After: `grown_compare.py`, `.json`.
+
+86 of the 180 drawn plans are grown (76 from an idea, 10 from a pattern), all in the first draw. Plans 1 and 91 have under 100 days of gain or loss before 2022: left out. Our cost, sizes from days to 2021 only. Errors: months and families drawn again together.
+
+| 2022 to August 2026 | All grown: mine | Author's | Clean: mine | Author's |
+|---|---|---|---|---|
+| Plans, families | 84, 48 | 86, 64 | 33, 20 | 25, 20 |
+| Sharpe | **0.03 (0.62)** | 0.20 (0.49) | **0.85 (0.45)** | 0.94 (0.38) |
+| bps a day, at 10 % of swing to 2021 | 0.1 (1.6) | other size | 2.2 (1.5) | other size |
+| Worst fall, same size, % | 17.6 | other size | 9.4 | other size |
+| Link with the replay, days (weeks) | 0.76 (0.80) | 0.77 | 0.67 (0.70) | 0.50 |
+| **Sharpe left without the replay** | **-1.72 (0.62)** | -1.20 (0.43) | **-0.21 (0.45)** | +0.27 (0.39) |
+| Bot with a quarter of the risk in it, less the bot | -0.36 (0.14) | | -0.09 (0.14) | |
+
+Clean = root born since 24 November, parent not confirmed. The replay alone: 1.50.
+
+| Mine, bps a day (error by months) | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| All | -4.3 (1.5) | 2.5 (3.0) | 5.1 (4.3) | -1.9 (1.8) | -1.6 (1.6) |
+| Clean | 0.3 (1.5) | 4.7 (2.9) | 4.9 (3.6) | 1.1 (2.4) | -0.8 (1.3) |
+
+- **The author's figures come back** with their families, members and years of sizing: 0.19 and -1.21; 0.94 and +0.27. HOLDS.
+- **Their +0.27 leans on missing dates.** 10 plans have a root whose day is "not known" in their table (24 November itself, or a run not in it). GitHub gives them: 24 November to 3 December. With them in, the left-over is -0.21. Neither differs from 0.
+- **Their families are fewer:** an idea born from a pattern starts a new number there, though it grew from an older idea. By true roots 48 for 64, and among their 25 clean books 13 for 20: their errors by family are too small.
+- **What sinks "all" is 11 hourly plans:** alone -1.93 after cost. The 68 daily ones alone 0.83, still the bot again: link 0.73, -0.38 (0.42) left.
+- **Cost is not why nothing is left.** Before any cost on either side, the left-over is -0.96 (0.41) for all, -0.53 (0.39) for the clean.
+- Looked at after, information: the split by bar, the before-cost lines, the reconciling.
+
+**To say beside it:** "Held together, the ideas our loop grows are the bot again, less well." These are plans drawn at random, refused ones in, not the few the loop would keep; and with an error of 0.45 to 0.6 a small addition could not be seen. The ideas were written by readers of all years, so 2022 on is not unseen, which flatters them.
