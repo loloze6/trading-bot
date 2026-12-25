@@ -2,6 +2,7 @@
 Why: trading-bot/reporting/run_artifact.py, write_bars_csv, rounds every price to 6 decimals; PEPE's close then jumps by -50 or +100 %. Gains, positions and forecasts are right. Step 5's measure.py and step 6's "minus holding" read that close.
 What it does, for each common record of the copy with bars (or the keys listed, a JSON list or a line a key): (1) step 5 (make_verdict.py --measure, the record's own measure.py: no model call) and step 6 (check_profitability.py) on the record as written; (2) the same on a twin of it, <run>/common_true/, where open, high, low, close of every coin are replaced by the price file's own (the file the engine reads for that bar), only if the written one is that price rounded to 6 decimals; else it is left and counted. Everything else is a link to the record. The twin is deleted after. It writes nowhere but in the COPY's common_true folders and closes/PART.csv.
 Proof wanted at each record: "as written" gives the t the record's own result has.
+Used on the six records of part B that v28 holds only (the study session, 2026-12-25: not for the other parts).
 A record already in PART.csv is not read again. Coins: only those of common_record_coins(), checked.
 Why this can't leak: the same bars at the same times, with the digits they had when the engine read them."""
 import json, os, re, shutil, subprocess, sys, tempfile
