@@ -2,11 +2,11 @@
 Why this can't leak: lists from the 90 days before a month, sizes from the swing of the days before (shifted by one), corrections at the close they read; nothing after 2026-08-31 (asserted)."""
 import json, sys; import numpy as np, pandas as pd, one_coin as o
 h = o.h; D1 = o.D1; Z = pd.Timestamp("2026-08-31")
-def daily(C, V, F, lo, hi, a, z, least=8, fill=None):
+def daily(C, V, F, lo, hi, a, z, least=8, fill=None, allowed=None):
     """BTC held 1, the list sold 1 in equal parts, both brought back at each close. Net and parts, shares of the account. `fill`: other prices the corrections are filled at (the list still reads C)."""
     C = C[[p for p in C if h.base(p) not in o.NOT]]; V = V[C.columns]; born = C.apply(pd.Series.first_valid_index); full = C.ffill(); B = "BTCUSDT"; out = []; old = {}
     for s in pd.date_range(a, z, freq="MS"):
-        d = s - D1; e = min(s + pd.offsets.MonthEnd(0), pd.Timestamp(z)); q = V[d - 89 * D1:d].sum(); ok = [p for p in C if pd.notna(born[p]) and born[p] <= d - 89 * D1 and pd.notna(C.at[d, p])]; rank = q[ok].sort_values(ascending=False, kind="stable").index; L = [(k, p) for k, p in enumerate(rank) if lo <= k < hi and p != B]
+        d = s - D1; e = min(s + pd.offsets.MonthEnd(0), pd.Timestamp(z)); q = V[d - 89 * D1:d].sum(); ok = [p for p in C if pd.notna(born[p]) and born[p] <= d - 89 * D1 and pd.notna(C.at[d, p])]; rank = q[ok].sort_values(ascending=False, kind="stable").index; L = [(k, p) for k, p in enumerate(rank) if lo <= k < hi and p != B and (allowed is None or allowed(p, s))]
         if len(L) < least or B not in rank: old = {}; continue
         ps = [B] + [p for _, p in L]; w = np.r_[1., -np.ones(len(L)) / len(L)]; R = np.array([o.rate(B, 0, s)] + [o.rate(p, k, s) for k, p in L]); X = (full if fill is None else fill).loc[d:e, ps].to_numpy(float); r = X[1:] / X[:-1] - 1; T = full.loc[s:e].index
         f = np.nan_to_num(F.reindex(index=T, columns=ps).to_numpy(float)) if F is not None else np.r_[.000237, np.zeros(len(L))] * np.ones((len(T), 1)); new = dict(zip(ps, w)); rt = dict(zip(ps, R)); first = sum(abs(new.get(p, 0) - old.get(p, 0)) * rt.get(p, 25e-4) for p in set(new) | set(old)); ft = sum(abs(new.get(p, 0) - old.get(p, 0)) for p in set(new) | set(old))

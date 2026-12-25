@@ -63,11 +63,6 @@ def run():
     out["coins removed"] = gone; (o.H / "tables/costs.json").write_text(json.dumps(out, indent=1) + "\n")
     for k, v in out.items(): print("\n##", k); [print("  ", a, ":", b) for a, b in v.items()] if isinstance(v, dict) else print("  ", v)
 def kraken_days(PC, PV, F, lo, hi, open_):
-    """pair.daily on a list kept to the coins with a contract open at the month's start: their other months are blanked in the ranking's result, not in the ranking."""
-    out = []; month = pd.date_range("2022-01-01", "2026-08-01", freq="MS"); C0 = PC[[c for c in PC if h.base(c) not in o.NOT]]
-    for m in month:
-        L = o.months(PC, PV, lo, hi, m, m, 1); L = [c for c in L.coin if open_(c, m)] if len(L) else []
-        if len(L) < 15: continue
-        e = min(m + pd.offsets.MonthEnd(0), Z); cols = ["BTCUSDT"] + L; c = PC.loc[m - 95 * D1:e, cols]; v = PV.loc[m - 95 * D1:e, cols]; c = c.copy(); c.iloc[0] = c.bfill().iloc[0]; x = p.daily(c, v, F, 0, 999, m, e, 15); out.append(x)
-    return pd.concat(out)
+    """The list's coins with a contract open at the month's start, 15 at least."""
+    return p.daily(PC, PV, F, lo, hi, "2022-01-01", "2026-08-31", 15, allowed=open_)
 if __name__ == "__main__": {"run": run, "books": books}[sys.argv[1]]()
