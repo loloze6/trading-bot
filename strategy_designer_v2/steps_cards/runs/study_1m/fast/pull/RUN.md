@@ -96,3 +96,16 @@ Records made up to 2026-12-05 have the holes; the 52 made since have none. The c
 | The rest: longer warm-up asked before 2026-12-04, or a cause not named | 3,990 | 212 |
 
 A record can have several causes. Price files or rules changed AFTER a record was made, giving other values in a window that is present, are not seen by this count.
+
+## Test 3's joined records (v28 against v8): no hole of this kind, deduced (`test3_count.py`, 09:50 Paris)
+The records are gone with the machine that made them on 22 and 23 December. On the price files of commit 913f56a4fdf (identical to those here), the engine's own rule for 42 strategies, 24 live coins, 32 windows:
+| | Would run | Left out, valid reason | Refused for want of dates |
+|---|---|---|---|
+| 2016-21 | 5,306 | 12,838 (12,138: the coin's first 90 days) | **0** |
+| 2022-26 | 13,540 | 572 | **0** |
+
+**Test 3's records had no hole of this kind: deduced from the files, the records being gone.**
+"Just before" that commit: the files added on 22 and 23 December only add rows from 2026 on, by their commit messages, so 2016-21 is the same. One thing cannot be excluded: the 2026 hours of XLM, UNI, LINK, SHIB and SOL came on 22 December between 13:10 and 13:52 Paris; a short-bar run on them made before that would lack 2026. A window the engine failed to run would not show here either.
+
+**A deciding test's records, compact** (strategy, coin, day, return, position, share traded; the 42 strategies on 25 coins, spot, whole): 2.18 million rows, **13.7 MB** in gzip.
+For the checker: `tables/held_filled.csv.gz` (19 held hourly and 4-hour strategies, windows held, 140,631 rows), names in `tables/held_names.csv`.
