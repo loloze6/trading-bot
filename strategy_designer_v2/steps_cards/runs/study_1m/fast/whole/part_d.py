@@ -26,7 +26,7 @@ def setup():
 def bars(p):       # only the 25 coins of the common records, by name: the 4 final coins are never read
     import pandas as pd; x = pd.read_csv(p / "chart_bars.csv.gz"); return x[x.coin.isin([f"{q}USD" for q in cr().coins.common_record_coins()])].set_index(["coin", "window", "timestamp"]).sort_index()
 def one(j):
-    import numpy as np, pandas as pd; c = cr(); b = next(x for x in json.loads(c.REGISTER.read_text()) if x["key"] == j["key"]); run, i = b["run"], b["id"]; k = Path(f"/tmp/whole_{j['n']}.json"); k.write_text(json.dumps([j["key"]])); t0 = time.time()
+    import numpy as np, pandas as pd; c = cr(); b = next(x for x in json.loads(c.REGISTER.read_text()) if x["key"] == j["key"]); run, i = b["run"], b["id"]; k = Path(f"/tmp/whole_{os.getpid()}_{j['n']}.json"); k.write_text(json.dumps([j["key"]])); t0 = time.time()
     r = subprocess.run([PY, str(S / "orchestration/common_record/helper/common_record.py"), "--register", "--keys-file", str(k), "--python", PY], cwd=COPY, capture_output=True, text=True); k.unlink(); (Path("/root/whole_logs")).mkdir(exist_ok=True); (Path("/root/whole_logs") / f"{j['n']}.log").write_text(r.stdout + r.stderr); sec = round(time.time() - t0)
     new = json.loads((S / "orchestration/common_record" / run / f"{i}.json").read_text()); old = json.loads((MINE / "orchestration/common_record" / run / f"{i}.json").read_text()); rec = S / "04_backtest" / run / "common/backtests" / i; orec = MINE / "04_backtest" / run / "common/backtests" / i
     plan = c.find_plan(run, i)[0]; bar = c.header_fields(plan.read_text())["data-bar"]; W = json.loads(c.WINDOWS.read_text()); per = c.coin_windows(W, c.coins.common_record_coins(), c.coins.usable, c.coins.plan_warmup(PY, plan.with_name(i + "_config.json"), bar), None, bar)
@@ -42,7 +42,7 @@ def save(j): g = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture
 def run(side="1", first="0"):
     """my records in their order, SIDE at once: a daily window ends in under a second and two would share the engine's folder when alone on the machine, and be made again one by one (found by the scales session: whole/make.py); same record, faster side by side"""
     from concurrent.futures import ThreadPoolExecutor
-    done = {r["n"] for r in csv.DictReader(OUT.open())} if OUT.exists() else set(); todo = [j for j in JOBS if int(first) <= j["n"] <= 22 and str(j["n"]) not in done]      # lines 23 to 36 went to the limits session, group 3 to the twins session (the study session, 2026-12-25)
+    done = {r["n"] for r in csv.DictReader(OUT.open())} if OUT.exists() else set(); todo = [j for j in JOBS if int(first) <= j["n"] <= 16 and str(j["n"]) not in done]      # lines 17 to 22 went to checker C, 23 to 36 to the limits session, group 3 to the twins session (the study session, 2026-12-25)
     cr(); import pandas, backtest
     def go(j):
         try: one(j)
