@@ -70,3 +70,13 @@ def whole():
     (H / "v8_final.json").write_text(json.dumps(Z, indent=1) + "\n")
     for a, b in Z.items(): print(a, json.dumps(b))
 if __name__ == "__main__" and sys.argv[1] == "whole": whole()
+def blind():
+    """How much could v8 have lost since January 2025 and still pass December's line? A steady loss is taken from each day since then until one check fails. And how often one of the five 20-month stretches before is as poor."""
+    x, n, cd, r, day, i = show(True); late = cd.index.get_level_values("day") >= "2025-01-01"; out = {}
+    for y in range(0, 101, 1):
+        q = cd.copy(); q[late] -= y / 36500; z, d, _ = checks(q, n); bad = [a for a in z if not (z[a] > LINE[a])]; l = d["2025":]
+        if bad: break
+        out = {"still passes at, % a year since 2025": round(36500 * float(l.mean()), 1), "made over those 20 months, %": round(100 * float((1 + l).prod() - 1), 1), "checks": {a: round(float(b), 2) for a, b in z.items()}}
+    out["first check to fail"] = bad; v = day[:"2024"].to_numpy(); out["20-month stretches before 2025, one after the other, % a year"] = [round(36500 * float(v[len(v) - (k + 1) * 603:len(v) - k * 603].mean()), 1) for k in range(len(v) // 603)][::-1]; w = day.rolling(603).mean() * 36500; out["every 603-day stretch ending before 2025: lowest, % a year"] = round(float(w[:"2024"].min()), 1)
+    Z = json.loads((H / "v8_final.json").read_text()); Z["what the test cannot see"] = out; (H / "v8_final.json").write_text(json.dumps(Z, indent=1) + "\n"); print(json.dumps(out))
+if __name__ == "__main__" and sys.argv[1] == "blind": blind()
