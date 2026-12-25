@@ -185,7 +185,7 @@ Out about a third of the days. 2021: from -0.63 to about -0.25, since it steps o
 | Most one coin takes, % of the account, 3 at most | 1.1 (SIREN) | 1.9 (UNFI, one of 29 that month) | yes, yes |
 
 A from 2018-11-30, B from 2021-01-30, both to 2026-08-31.
-**Standing aside does harm since 2022. The rule less the plain pair (error):**
+**Since 2022 the rule brings less than the plain pair, but no less than standing aside on days drawn at random (the middle random calendar loses 0.15 too): the lead picks days no better and no worse than chance** (reworded after the checker's part 38; I had written "standing aside does harm"). The rule less the plain pair (error):
 
 | | All | 2018-21 | 2022-26 | A without 2021 |
 |---|---|---|---|---|
@@ -222,7 +222,7 @@ A from 2018-11-30, B from 2021-01-30, both to 2026-08-31.
 
 ## What this dig says (part 5)
 1. **Two variants read, both miss. Dig 19 is closed.** The plain pair: +0.14 (0.11) over all on A, -0.02 (0.13) on B. The rule: +0.08 and -0.07.
-2. **The ruin of one coin is solved** by selling 60 coins and setting them again each day: in the pair no coin took over 2 % of the account, at the worst moment, on the mark.
+2. **No coin took over 2 % of the account in these years,** at the worst moment, on the mark, with 60 coins sold and set again each day. It is not "solved", as I had written: a coin like UNFI on the day B sold most would take 3.7 % (the checker), over the 3 % asked; and standing aside protects from no single coin.
 3. **What is not solved is the season of small coins.** Their lead over the past 90 days does not say when to stand aside.
 4. **What stays seen, not proven:** since 2022, on the most traded coins, the plain opposite lifts the bot by +0.31 (0.13), +0.26 (0.13) on Kraken's coins. It was found on those years; places 101 to 160 give +0.11 (0.14) and 2018-21 -0.11 (0.21). Only days nobody has read can tell. Nothing to trade.
 **Checked:** the main lines made again by other code, whole tables in place of a loop by day (`again.py`): the eight figures the same to 0.01. The checker has not redone it yet.
@@ -236,6 +236,14 @@ A from 2018-11-30, B from 2021-01-30, both to 2026-08-31.
 |---|---|---|---|---|---|---|
 | The bot and its opposite held together: not shown better | plain +0.14 (0.11) of Sharpe over all, +0.31 (0.13) since 2022; on places 101 to 160 -0.02 (0.13) and +0.11 (0.14) | 2018-11 to 2026-08, 60 most traded, set again each day, a quarter of the risk | it earns when small coins fall behind bitcoin, loses when they lead for months | 2021: -0.63; other lists | days nobody has read | `opposites/RUN.md` |
 | The small coins' lead of the last 90 days does not say when to stand aside | rule less plain pair -0.17 (0.05) since 2022; calendars at random as good 64 times of 100 | A and B, 2018-26 | since 2022 the seasons last one to three months: the lead shows when they end | it did save two thirds of early 2021 | not to be used as a switch | `opposites/RUN.md` |
-| Selling 60 coins again each day removes the ruin of one coin | most 1.1 % of the account (UNFI 1.9 % on places 101 to 160), pair at a 20 % worst fall | 2022-26 | a coin's losses add up in place of multiplying, and the sold side is 4 to 15 % of the account | a jump inside one day: 12 times the share | any book that sells small coins | `opposites/RUN.md` |
+| Selling 60 coins again each day kept each coin under 2 % of the account, not by a guarantee: one like UNFI on the largest day would take 3.7 % | most 1.1 % of the account (UNFI 1.9 % on places 101 to 160), pair at a 20 % worst fall | 2022-26 | a coin's losses add up in place of multiplying, and the sold side is 4 to 15 % of the account | a jump inside one day: 12 times the share | any book that sells small coins | `opposites/RUN.md` |
 
-**Read again with the mended reader (17:40 Paris, `../later/exchanges.py`: four more exchanges on spot after 2021, two names given to another coin):** the verdict is the same, a miss on A and B. Rule less bot, all and since 2022: A +0.09, +0.15 (before +0.08, +0.14); B -0.06, -0.05. Plain pair less bot since 2022: A +0.30, B +0.10. Rule less plain pair since 2022: A -0.15 (0.06), B -0.15 (0.10). Calendars at random as good on A: 26 and 53 of 100. The tables hold these figures; the text above keeps those of the first reading.
+**Read again with the mended prices (18:15 Paris; `../later/RUN.md`, last part): a miss on A and B still.** Two faults of the shared files: exchanges of tokens (four more on spot, two names given to another coin), and five days of 2022 without a price for 47 perpetuals, which had emptied B's list of March 2022 (the checker saw the 31 days missing) and shifted L to June 2022.
+| Sharpe (error) | A, all | A, 2022-26 | B, all | B, 2022-26 |
+|---|---|---|---|---|
+| Rule less bot | +0.09 (0.08) | +0.15 (0.12) | -0.08 (0.08) | -0.07 (0.11) |
+| Plain pair less bot | +0.14 (0.11) | +0.30 (0.13) | -0.06 (0.13) | +0.06 (0.15) |
+| Rule less plain pair | -0.05 (0.08) | -0.16 (0.06) | -0.02 (0.10) | -0.14 (0.10) |
+| Random calendars as good as the rule, of 100 | 27 | 56 | 59 | 83 |
+
+B now counts 2,040 days, March 2022 in. UNFI's day (1.9 % of the account) is now OUT in my calendar, as in the checker's. The tables hold these figures; the text above keeps those of the first reading. The checker's own rebuild (part 38): the miss holds on both, to 0.01 to 0.04.
