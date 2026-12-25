@@ -108,4 +108,53 @@ Traded a day, % of the coin's money: v8 10.5, netted 7.7 to 9.2; v28 25.7, nette
 
 | Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
 |---|---|---|---|---|---|---|
-| Nothing shows that v28's lead over v8 is made by our coins; the lead is not proven either | on alike coins +32 (31) net, +107 (28) before costs; on the bot's +3 (36) and +94 (32) | 2022-26, the bot's 24 coins, 148 alike | v28 trades 2.6 times as much for the same gain a dollar; costs take 7 tenths of its lead | without 2022: +3 (33); 2023: -147 (46) | the choice v8 / v28; what cheaper or netted orders are worth to v28 | `later/two/RUN.md` |
+| [HOLED, replaced below] Nothing shows that v28's lead over v8 is made by our coins; the lead is not proven either | on alike coins +32 (31) net, +107 (28) before costs; on the bot's +3 (36) and +94 (32) | 2022-26, the bot's 24 coins, 148 alike | v28 trades 2.6 times as much for the same gain a dollar; costs take 7 tenths of its lead | without 2022: +3 (33); 2023: -147 (46) | the choice v8 / v28; what cheaper or netted orders are worth to v28 | `later/two/RUN.md` |
+
+## FULL reading, MENDED (06:00 Paris, 2026-12-25). This one decides; it replaces the two above.
+**Complete:** 42 strategies, 37,716 coin-windows asked for, 459 without a row, each with a reason of the engine's own rule (42 in the coin's first 90 days, 417 with a history shorter than the plan needs); none without a reason (`complete.py`, `tables/complete_two.json`). No coin-window failed.
+**Net euros a year on 1,000 euros given to one coin, v28 at v8's swing (x 0.874 on the alike coins, 0.933 on the bot's); one cost scale, nothing netted (error by coins and quarters together):**
+
+| | 2022-26 | 2022-24 | 2025-26 | 2022 | 2023 | 2024 | 2025 | 2026 | without 2022 |
+|---|---|---|---|---|---|---|---|---|---|
+| **v28 less v8, ALIKE coins (decides)** | **18 (31)** | 17 (43) | 20 (34) | 141 (40) | -147 (43) | 69 (45) | 85 (23) | -69 (30) | -13 (33) |
+| v28 less v8, the bot's coins | -13 (37) | -20 (50) | 0 (50) | 111 (57) | -174 (68) | 15 (60) | 82 (37) | -112 (62) | -45 (42) |
+| v8, bot's / alike | 125 / 24 | 220 / 72 | -56 / -67 | 0 / -12 | 263 / 151 | 382 / 70 | -61 / -58 | -48 / -80 | |
+| v28, bot's / alike | 112 / 42 | 201 / 90 | -56 / -47 | 111 / 129 | 89 / 4 | 396 / 139 | 21 / 27 | -161 / -149 | |
+| v8, bot's less alike | 101 (58) | 148 (82) | 11 (52) | | | | | | |
+| v28, bot's less alike | 70 (56) | 111 (80) | -9 (52) | | | | | | |
+| v28's less v8's | -31 (20) | -37 (25) | -20 (32) | | | | | | |
+
+- **By the rule: above 0, at 0.6 of an error: "v28 not shown better on the alike coins". The line that would change the choice (at or under 0 in 2022-26) is not met, but only just: 18 with an error of 31.**
+- **What the mending changed:** the lead on the alike coins from 32 to 18, on the bot's from +3 to -13; 2026 turned from +21 to -69 on the alike coins and from +6 to -112 on the bot's. The strategies that were missing trade a lot and lost after costs in 2026.
+- **Without 2022 the lead is gone on both groups:** -13 (33) and -45 (42). By year on the alike coins v28 leads in 2022, 2024, 2025 and trails in 2023, 2026.
+- **The flattering: not told apart; if anything v8's is larger** (31 more, error 20). Nothing shows that v28's lead is made by our coins.
+- **The cost decides.** Before costs v28 leads by 103 (28) on the alike coins and 99 (33) on the bot's, 3 to 4 errors. It trades 3 times as much as v8 (25.0 % of the coin's money a day against 8.4 on the alike coins; 29.8 against 10.1 on the bot's) and earns less a dollar traded (22.9 bps against 25.7; 29.3 against 53.4).
+- Sharpe, net: alike coins 0.48 against 0.25 (difference 0.24, error 0.30); bot's coins 0.95 against 1.02 (-0.08, error 0.29). In 2026 v28 is at -2.4 and -1.9, v8 at -1.1 and -0.5.
+
+**Beside it: one net order a coin** (`lead_net.py`; v28 less v8, at equal swing, same quarters; the range is from the daily strategies netted alone to all of a day's changes netted at once, which is too kind):
+
+| Cost | Netted | 2022-26 | without 2022 | 2025-26 | 2026 |
+|---|---|---|---|---|---|
+| alike coins, one scale | nothing | 18 (30) | -13 (32) | 20 (34) | -69 (29) |
+| | between | 26 (30) to 53 (29) | -7 (32) to 21 (30) | 27 (33) to 50 (32) | -62 (29) to -36 (28) |
+| bot's coins, one scale | nothing | -13 (36) | -45 (40) | 0 (50) | -112 (61) |
+| | between | -3 (36) to 33 (34) | -36 (40) to 1 (38) | 9 (50) to 42 (48) | -102 (60) to -64 (60) |
+| bot's coins, own measured cost | nothing | 25 (35) | -6 (39) | 39 (50) | -71 (60) |
+| | between | 31 (35) to 55 (34) | 0 (38) to 24 (37) | 45 (49) to 64 (48) | -65 (60) to -40 (59) |
+
+**Levels on the bot's 24 coins, EVERY day, own measured costs, as they are (not at equal swing)** (`net.json`):
+
+| | 2022-26 | 2022 | 2023 | 2024 | 2025 | 2026 | Sharpe 2022-26 | Sharpe 2025-26 |
+|---|---|---|---|---|---|---|---|---|
+| v8, nothing netted | 148 | 21 | 304 | 378 | -9 | -6 | 1.30 | -0.09 |
+| v8, netted | 153 to 159 | 26 to 31 | 312 to 321 | 383 to 388 | -6 to -1 | -1 to 5 | 1.34 to 1.40 | -0.04 to 0.02 |
+| v28, nothing netted | 194 | 166 | 196 | 468 | 121 | -71 | 1.58 | 0.41 |
+| v28, netted | 206 to 237 | 180 to 211 | 212 to 258 | 478 to 504 | 129 to 151 | -60 to -28 | 1.67 to 1.93 | 0.50 to 0.74 |
+
+Traded a day, % of the coin's money: v8 10.6, netted 7.7 to 9.3; v28 31.0, netted 20.0 to 28.0. **These levels are flattered** (both portfolios were chosen knowing these years and coins); not a forecast.
+**Checked:** 18.4 by three codes (they share the same files, so they cannot see a missing run: that is `complete.py`'s work); the files by strategy add up to the portfolio files (largest gap 0.00005).
+**Limits:** as above: the 12-month match not run yet; account limit and stops out; one scalar for all coins; the costs of SOL, LINK, UNI, XLM, SHIB guessed from other coins; orders above 250 USD cost more. Nothing after 2026-08-31.
+
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| v28's lead over v8 is not proven on alike coins nor on the bot's; nothing shows our coins make it | net +18 (31) alike, -13 (37) the bot's; before costs +103 (28), +99 (33) | 2022-26, the bot's 24 coins, 148 alike | v28 trades 3 times as much and earns less a dollar traded: the cost takes the lead | without 2022: -13 (33), -45 (42); 2026: -69 (30), -112 (62) | the choice v8 / v28; netted or cheaper orders are worth more to v28 | `later/two/RUN.md` |

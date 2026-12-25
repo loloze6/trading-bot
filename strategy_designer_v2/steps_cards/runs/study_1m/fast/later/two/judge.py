@@ -15,12 +15,12 @@ def complete(s):
         for per, ok in (("22", any(w < 28 for w in ws)), ("25", any(w >= 28 for w in ws))):
             if ok and not (O / "days" / f"{n}.{per}.{kind}.csv.gz").exists(): return False
     return True
-holes = [] if trial else __import__("complete").two(); assert twelve or not holes, f"{len(holes)} coin-windows without a row and without a reason"
+trial or twelve or __import__("subprocess").run([sys.executable, "-W", "ignore", str(H / "complete.py"), "two"], check=True)  # stops here if a strategy is missing on a coin and window without a reason
 use = [s for s in todo if complete(s)]; R = {}; out["weight in, of 100"] = {p: {b: round(100 * sum(s["weight"].get(p, 0) for s in use if s["bar"] == b) / tot[p], 1) for b in ("1d", "4h", "1h")} for p in PF}; out["left out"] = [{"k": s["k"], "bar": s["bar"], **{p: round(100 * s["weight"].get(p, 0) / tot[p], 1) for p in PF}} for s in todo if s not in use]; print(len(use), "strategies of", len(todo), out["weight in, of 100"])
 for s in use:
     n = hashlib.md5(s["k"].encode()).hexdigest()[:12]; D = []
     for per, old in (("22", "/root/moving"), ("25", "/root/more")):
-        for f in (Path(old, "days", n + ".csv.gz"), C / per / "days_match" / (n + ".csv.gz"), C / per / "days_rest" / (n + ".csv.gz"), C / (per + "L") / "days_long" / (n + ".csv.gz"), O / "days" / f"{n}.{per}.main.csv.gz", O / "days" / f"{n}.{per}.mend.csv.gz", O / "days" / f"{n}.{per}.twelve.csv.gz"):
+        for f in (Path(old, "days", n + ".csv.gz"), C / per / "days_match" / (n + ".csv.gz"), C / per / "days_rest" / (n + ".csv.gz"), C / (per + "L") / "days_long" / (n + ".csv.gz"), O / "days" / f"{n}.{per}.main.csv.gz", O / "days" / f"{n}.{per}.mend.csv.gz", *([O / "days" / f"{n}.{per}.twelve.csv.gz"] if twelve else [])):
             if f.exists(): D.append(pd.read_csv(f, parse_dates=["day"]).fillna({"ret": 0, "prev_pos": 0, "turn": 0}))
     d = pd.concat(D).drop_duplicates(["coin", "day", "window"]); d["coin"] = d.coin.astype(str).str.removesuffix("USD"); d = d[(d.day >= "2022-01-01") & (d.day <= Z)]; assert not d.duplicated(["coin", "day"]).any(), s["k"]; d["g"] = d.ret + d.turn * d.coin.map({c: rd.bt.engine_cost(c) for c in d.coin.unique()})
     for p in PF:

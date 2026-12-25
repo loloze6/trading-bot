@@ -14,7 +14,7 @@ for s in todo:
 R = []
 for p, x in P.items():
     x = pd.concat(x).groupby(["day", "coin"], as_index=False).sum(); x["most"] = x.daily.abs() + x.in_d + x.hours; x["least"] = x["all"].abs() + x.inside; x["most"] = x[["most", "alone"]].min(axis=1); x["least"] = x[["least", "most"]].min(axis=1)
-    k = pd.read_csv(T / f"days_{p}.csv.gz", parse_dates=["day"]); y = k.merge(x[["day", "coin", "alone", "most", "least"]], on=["day", "coin"], how="left"); assert np.allclose(y.traded, y.alone, atol=2e-4), float((y.traded - y.alone).abs().max()); R.append(y.assign(p=p))
+    k = pd.read_csv(T / f"days_{p}.csv.gz", parse_dates=["day"]); y = k.merge(x[["day", "coin", "alone", "most", "least"]], on=["day", "coin"], how="left"); bad = y[(y.traded - y.alone).abs() > 2e-4]; len(bad) and print(p, len(bad), bad.head(8).to_string()); assert np.allclose(y.traded, y.alone, atol=2e-4), float((y.traded - y.alone).abs().max()); R.append(y.assign(p=p))
 R = pd.concat(R); assert R.day.max() <= pd.Timestamp("2026-08-31")
 m = pd.read_csv(FA / "spread/by_coin.csv", index_col=0)[["2022", "2023", "2024", "2025", "2026"]].map(lambda v: float(str(v).split("±")[0]) if isinstance(v, str) else np.nan).bfill(axis=1)
 v = pd.read_csv(FA / "venues/by_coin.csv"); v = np.log(v[v.place.isin(["Hyperliquid", "OKX", "Kraken Futures", "Bitget", "Gate", "KuCoin"])].pivot(index="coin", columns="place", values="250").astype(float)); near = {}
