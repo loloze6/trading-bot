@@ -86,3 +86,13 @@ Sorted by which files the scripts name, not by remaking each: a figure may move 
 
 ### From when, why, and does it still happen
 Records made up to 2026-12-05 have the holes; the 52 made since have none. The causes are above. The workflow makes no new hole today, but **nothing remakes or flags an old record when price files are added or a rule changes.** That is the fault to mend in shared code, on the operator's word.
+
+## How many common records are incomplete today (`stale.py`, 09:45 Paris)
+**215 of the 291 common records of the register**: 180 of 246 daily, 12 of 18 four-hour, 23 of 27 hourly; 10,101 coin-windows of 127,882. All made up to 2026-12-05 13:00 UTC; of the 52 made since 2026-12-06, none.
+| Cause | Coin-windows missing | Records touched |
+|---|---|---|
+| The hourly and 4-hour files of 9 coins came on 2026-12-05 | 5,267 | 35 |
+| Short-bar files of other coins stopped at 2025-12-31 | 844 | 35 |
+| The rest: longer warm-up asked before 2026-12-04, or a cause not named | 3,990 | 212 |
+
+A record can have several causes. Price files or rules changed AFTER a record was made, giving other values in a window that is present, are not seen by this count.
