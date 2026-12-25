@@ -129,4 +129,50 @@ Checker C's lead: A's link 0.78 on first ideas, 0.06 on grown ones. **"First" wa
 **The 14, looked at afterwards:** the four worst later are three short books (one of them hourly) and one hourly long book, and hourly costs are high. So part of their 0.90 may be side and cost, not the idea.
 Gap first less child: 0.72 (0.17); as large in 1 of 2,000 deals of the labels; recorded books alone 0.27 (0.23), 12 in 100. The lead was found by looking: this flatters it.
 **So the check does not settle it.** It says what the draw must be of: ideas from a BRIEF, by the source line, not by the id. Not removable: some later briefs were themselves written by people and models who had read earlier results.
-**What is left to draw from:** 1,605 books without a record and not among the 100: 251 from a brief (153 briefs), 229 from a pattern, 1,090 children, 35 under names of two kinds.
+**What is left to draw from:** 1,605 books without a record and not among the 100: 251 from a brief (written here as 153 briefs, wrong: those were idea families; it is 84 briefs, 248 books, draw2.py), 229 from a pattern, 1,090 children, 35 under names of two kinds.
+
+
+# The second draw: ideas from a brief alone, read once, 2026-12-25 19:33 Paris (reading2.py; sample2.json, sample2.csv)
+**Question, one measure, one mark** (committed before the draw, 168cb750a7e): on ideas that come from a brief, does A (the no-grid t, windows ended by 2021-12-31) rank books as their net Sharpe from 2022 to 2026-08-31 does? Seen from 2.6 errors. The words are "side and cost" if the link with those two taken out is under 2 errors.
+**Whom:** 80 books from 80 of the 84 briefs left, seed 25812, all 80 made, none failed. **61 can be read** (about 69 expected; 19 had too few bets or days before 2022), 48 families.
+
+| Rank link with the later net Sharpe | Link (error) | In errors | Written before |
+|---|---|---|---|
+| **A: the question** | **0.35 (0.13)** | **2.7** | 0.35 (0.12) |
+| A with side and cost out: decides the words | 0.41 (0.13) | 3.0 | 0.15, under 2 errors |
+| Information: past Sharpe | 0.74 (0.20) | 3.6 | 0.55 |
+| Information: the plan's own t | 0.11 (0.13) | 0.8 | 0.2 |
+| Information: A on the drawn children of the first sample | 0.03 (0.13) | 0.3 | near 0 |
+| Information: A with the 11 brief ideas of the first sample added (72 books) | 0.41 (0.11) | 3.6 | - |
+
+**By the rule written before: SEEN, "the t says something on ideas from a brief".** It is on the line (2.7 for a mark of 2.6), one draw, and the errors are themselves drawn. My expectation that side and cost would explain it was wrong.
+**It is not the t the plan reads:** the plan's own t is not seen on the same books (0.11). What is seen is A: every bar with a forecast, sized, without the grid.
+
+## Is it money? Looked at AFTER the reading, no mark
+| The 61, in three by | Later net Sharpe, lowest third | Middle | Highest third | Later net above 0, lowest / middle / highest |
+|---|---|---|---|---|
+| A at the end of 2021 | -0.50 | -0.37 | -0.24 | 2 / 4 / 11 of 21, 19, 21 |
+| Past Sharpe | -0.87 | -0.30 | +0.06 | 0 / 3 / 14 of 21, 19, 21 |
+
+The mean book loses (-0.37). A high A means "loses less", not "pays": the highest third is still under 0 on average. Of 61, two had A of 2 or more: later +0.65 and -1.41. Two were "confirmed" at the end of 2021: -2.82 on average, two books only.
+
+## The level: how much of the grown ideas' t is left on the years after 2021 (information, no mark; drawn books of both draws)
+| Kind | Books | t to 2021 | t after | Per root of a year, to 2021 | After | Fall | Written before |
+|---|---|---|---|---|---|---|---|
+| From a brief | 92 | 0.09 (0.12) | 0.07 (0.09) | 0.04 (0.05) | 0.03 (0.04) | 0.00 (0.05) | 0.0, 0.0 |
+| Pattern | 10 | 1.73 (0.29) | 1.09 (0.32) | 0.71 (0.12) | 0.51 (0.15) | 0.20 (0.11) | 0.75, 0.3 |
+| Child | 75 | 1.31 (0.13) | 0.78 (0.11) | 0.54 (0.05) | 0.36 (0.05) | 0.18 (0.06) | 0.65, 0.25 |
+| Grown, before 2026-11-24 | 32 | 1.59 (0.20) | 0.93 (0.16) | 0.65 (0.08) | 0.43 (0.08) | 0.22 (0.08) | |
+| Grown, since | 43 | 1.13 (0.17) | 0.73 (0.15) | 0.47 (0.07) | 0.34 (0.07) | 0.13 (0.08) | |
+
+- **Ideas from a brief have no mean edge in either stretch.** Grown ones lose about a third per year of data and **about two thirds is left**, more than I wrote.
+- **What is left is, if anything, too high:** before 2026-11-24 step 7 read every year, and it always reads the parent's verdict on all years. The ideas written since then fall no more than the older ones, but that verdict reached them too. So this does not show that the growing finds something real; only years no one had read could.
+- It is a mean edge before costs beyond each coin's drift, not a gain.
+
+## What it cannot say
+- 80 of the 84 briefs are used: it cannot be drawn again in this way. The next clean answer is new briefs, or new days.
+- Briefs were written by people and models who knew these years.
+- The link says how books rank, not where to put a mark. No rule changes on this.
+- A's link on briefs less A's link on children (0.35 against 0.03) was not a question written before; it is not tested here.
+
+Counted: 1 measure with a mark, one reading; the wording check and the information were written before; the thirds were looked at after. Next: checker C, blind (CHECK2.md).
