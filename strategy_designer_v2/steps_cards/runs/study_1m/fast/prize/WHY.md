@@ -22,6 +22,8 @@
 **Variants:** 3 ways x 2 books; the mark on one.
 **Why this can't leak:** ways 1 and 3 read days before the day; way 2 is said to know the year. Nothing after 2026-08-31.
 
+> **After the checker (part 36, finding 91; told by the study session, 25 December, 16:58 Paris):** the figures hold, also with another drift. Two readings to add. (1) **Do not quote "4 errors" for v8:** the hard years were picked because they were the worst; with a constant skill, the three lowest of nine years give a gap of 32 bps a dollar by themselves, against v8's 49. (2) What fell is the **timing of the market** (a dollar held: v8 36 to -13, replay 39 to 8), not the **choice of coins** (9 to 9, 5 to 5). The same caution holds for the replay's 1.8 and 2.5 errors below.
+
 # What came (25 December, 16:51 Paris; `why.py`, `tables/why.csv`, `tables/why.json`)
 **My sentence does not stand. "Being right" is above 0 in each hard year for the replay (2.4 errors together, the mark is met), but it is less than half of what it was, and it is the larger part of the loss. 2022 carries it: in 2025-26 it is not told from 0, and the fall from the good years is 2.5 errors. For v8 it fell by nine tenths, 4 errors.** The parts add up to the gain, to 0.004 bps a day (replay) and 0.2 (v8).
 
@@ -92,7 +94,7 @@ Two hedges, two answers, replay, bps a day:
 - And if the hard years' loss were mostly drift, a hedge would have repaired it. It did not: the same answer, from the other side.
 
 ## What is to be corrected
-`RUN.md`, point 3 and one line of its register said that the bot's being right held and that the market's rise is what left. **Read instead: in the replay it halved (1.8 errors), all of what is left is 2022's, and in 2025-26 nothing is told from 0; in v8 it fell by nine tenths.** Facts A1 and B33 ("the being right shrank", "what shrank is the choice of days, on both sides") **stand**. Why the link looked level: it is one figure for 2022, 2025 and 2026 together, over an error of 0.011, and 2022 is good in it (over its need by year: 4.1, 2.5, 1.5; in 2020 to 2024 but 2022: 7.1, 2.8, 1.8, 6.3).
+`RUN.md`, point 3 and one line of its register said that the bot's being right held and that the market's rise is what left. **Read instead: in the replay it halved (1.8 errors), what is told from 0 is 2022's, and in 2025-26 nothing is; in v8 it fell by nine tenths.** Facts A1 and B33 ("the being right shrank", "what shrank is the choice of days, on both sides") **stand**. Why the link looked level: it is one figure for 2022, 2025 and 2026 together, over an error of 0.011, and 2022 is good in it (over its need by year: 4.1, 2.5, 1.5; in 2020 to 2024 but 2022: 7.1, 2.8, 1.8, 6.3).
 
 **Against what I expected.** Right: my sentence was too strong; it hangs on the word. Wrong: the longs of 2022 were not far under 0 for the replay (+43 a dollar): the drift known then was small already (-4 bps a day over the year, not +30); v8 is not "the same, weaker": it is far worse.
 **Limits:** daily prices, so all trading inside the day is in (i), not in being right; every strategy's trade charged; the past year is one choice of "normal"; both books made knowing these years, v8 fully. The 2025-26 line of the falls was read after. **Variants:** 3 ways x 2 books, as written.
