@@ -50,3 +50,6 @@ Against 0 instead of the bill, the pair gives 2.1 to 2.5 % a year in 2022 and 20
 
 **Not covered:** the gap between spot and perpetual, all costs, a tax, two exchanges against each other (part 5): not needed once the mark is missed before costs. Smaller coins: the brief names one form, and the design session saw that the best payers do no better since 2022.
 Scripts: `fetch.py`, `above.py`, `margin.py`. Pages read: support.kraken.com `collateral-currencies-eea`, `multi-collateral-derivatives-contracts-eea`, `4844392809620` (fees), `4844463246100` (margin), `stablecoin-rewards`, `introduction-unified-wallet`, `interest-and-conversions-unified-wallet`.
+
+**Checker B, on its own, before seeing this result** (`checker_b/carry_check/TRAPS.md` on its branch): the same funding by year (22.4, 34.1, 2.5, 8.1, 12.5, 5.1, 2.3) and the same conclusion once the short rate is in. Its figures, not mine: with all the coins sold and never set equal again, the 22 % a year on the dollar debt cost 7 to 16 % a year in 2023 and 2024, as much as the funding; set equal each month, 0.4 to 3.7 % a year plus the trading. Spot fee at the lowest step 0.40 to 0.80 %, from a July survey, to be checked again.
+So the 9 USD a year above is a ceiling: a single purchase and sale of 405 USD of coins at 0.40 % costs 3.
