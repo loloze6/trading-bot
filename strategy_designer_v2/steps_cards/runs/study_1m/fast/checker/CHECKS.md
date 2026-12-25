@@ -1088,3 +1088,16 @@ No figure of the author exists; I read no market data. `breadth_madeup.py`, `.js
 - "How many equal unlinked bets swing as this list does" is lost once the average is out: the equal list no longer swings, the count goes to infinity. The mixed count, N^2 / sum of squared links, keeps a meaning.
 - Noise makes that one too LOW with many stocks and few days (102 for 171), not too high; the calmest mix is too high (1,484 for 3.8). Half of the days times the other half mends it.
 - Two days of crisis in 252, whole: 14.1 falls to 1.9 (stocks), 2.3 to 1.3 (coins). One split left in, in one stock of ten: 14.1 to 16.7.
+
+# Part 41. Dig 21: the count is read, the stop rule is NOT met; the coin side checked (25 December, about 23:50 Paris)
+Author: `breadth/RUN.md`, count fb1844601ab. Asked of me only if it passed; I checked the figure the stop turns on, the coins. `breadth_coins.py`, `.json`: Binance perpetuals, my lists, halves of whole weeks.
+
+| 100 most traded coins | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| Common move out: theirs, mine | 72, 70 | 73, 79 | 58, 61 | 51, 49 | 60, 57 |
+| Common move in: theirs, mine | 2.4, 2.2 | 4.0, 3.4 | 3.1, 3.0 | 2.1, 2.0 | 4.4, 4.7 |
+
+- **The coin side HOLDS.** With places 1 to 200: 82, 104, 102, 95, 104. More coins give more, no market change needed.
+- Five times 58 is 290 bets for stocks; theirs are 47, and 110 with sectors out as well. Survivors move it by a tenth. No fault I know of closes that gap.
+- **The stock side is NOT rebuilt by me:** I have no stock prices here.
+- To say beside it: 252 days a year against 365 makes stocks worse still, by 1.2 in Sharpe. What stocks have is a lower cost for large orders, not more separate bets.
