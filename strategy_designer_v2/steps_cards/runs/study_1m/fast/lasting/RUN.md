@@ -94,3 +94,17 @@ Right: the average of the seven (+0.33); 2025 and 2026 not told; the top third d
 
 ## Next question
 **Is there anything that earned in the hard years, among ALL that was ever judged, beyond luck?** Here the middle third with the market out gives +3.9 points a year (2.4) in the three hard years, the only group there with a sign. Before any new dig on how to choose: of the 1,955 books (by the 86 and 250), is the count that earned in 2022 AND in 2025-26 larger than chance gives? If not, no way of choosing among these ideas can repair the hard years, and the ideas themselves are what must change.
+
+# Question 5: could it have been money, the market taken out as one could have done it? (asked after the first four were read; written before any figure of it, 25 December, 17:30 Paris)
+**Read first.** Finding 35: choosing ideas with the market's part taken out gave no more than the error (1.62 against 1.44), among ideas *held bare*. Finding 46: a hedge of the *bot* moves its gain from rising months to falling ones, makes none. **In what this differs:** the choice and the hedge together (35 chose and did not hedge, 46 hedged and did not choose); and on every idea ever judged, refused ones in, where the link was seen (both others were on ideas kept because they passed). So it is run, once.
+**Already seen, said here:** with the average coin taken out and b read on the past, the top third made +0.7 points a year (2.0) in the hard years, +7.9 (2.6) over 2020-26 (`tables/by_year.csv`). The average coin cannot be traded in one order; BTC and ETH can. So this is not blind.
+**The one form.**
+- *Market:* half BTC, half ETH, Kraken's spot closes. *b of a book:* slope of its net day on the market's day, all days to 31 December of the year before (250 or more).
+- *Choice:* Sharpe, to that date, of the book's net day less b times the market's. Top third by the weights, for the year.
+- *Held:* each book at the size that gave 1 % a day of swing to the date (equal swing), the group its weighted average. **Hedge: minus the weighted average of its books' b at those sizes**, half in each, fixed for the year, brought back to size each day.
+- *Hedge's cost:* 5.35 bps on what is traded: the size when it changes at the new year, and each day the size times the market's move. Funding apart, from Kraken's own rates where they exist.
+- *Beside:* the same third without the hedge; all books hedged alike; the drawn alone.
+- *Gain a dollar:* the group's gain over the money it holds (books' positions in absolute value, plus the hedge), bps a dollar a day.
+**Marks.** It is money if the hedged top third is (i) above 0 in 2022, in 2025 and in 2026, each, (ii) the three together 2 errors above 0, (iii) better than all books hedged by 2 errors over 2020-26. All three asked. If (iii) alone: the choice is real but has not paid when it was needed.
+**Expected.** The hedge lifts 2022 by 5 to 10 points and takes as much from 2023-24; hard years +1 (2.5), 2025 or 2026 under 0: (i) and (ii) missed. (iii) met, 2 to 3 errors, by the losers left out. Gain a dollar under 2 bps a day after costs.
+**Variants:** 1. **Why this can't leak:** b, sizes and choice read days to 31 December of the year before; nothing after 2026-08-31.
