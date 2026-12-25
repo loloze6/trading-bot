@@ -166,3 +166,16 @@ Every step of the walk made again on whole records: entry, choice, weights, on e
 - **Limits:** those of the first part (steps 5 and 6 not made again).
 
 **To come (`third.py`, written before its figures):** the table of finding 74 for the 33, beside v8 and v28, on one footing.
+
+## Test 2 of v28 on whole records: still CANDIDATE (25 December, 14:10 Paris; `tests.py t2`, `tables/test2_whole.json`)
+Its own code, unchanged; the committed side gives the committed figures first (2.461, +1.397: PASS).
+
+| | Committed | Whole | Passes |
+|---|---|---|---|
+| Sharpe | 2.46 | 2.38 | yes |
+| Over holding | +1.40 | +1.31 | yes |
+| Without its best window | 2.36 | 2.27 | yes |
+| Yearly gain on worst fall | 2.91 | 2.08 | yes |
+| % a year at a 20 % worst fall | 79 | 51 | (informative) |
+
+The worst fall again: 3.53 against 2.41 % at size 1. Weights chosen on these same years: a level, not a promise. Not counted: the trades of the filled windows, so the count of trades a day (5.7) is a floor.
