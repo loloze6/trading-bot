@@ -20,7 +20,7 @@ v8 and v28 are only read, from their branch, with `git show`. Nothing of them is
 
 **Added 00:06 Paris, before any gain is read: two readings.** The run is slower than I said (28 of 42 complete, none failed). The study session asks for what is there, for the checker. So: a FIRST reading now, on the 28 complete strategies (95 % of v8's weight, 84 % of v28's), and the FULL one when all 42 are in (about 05:00 Paris), same code. The full one is the line that decides; the first is said as partial, whatever it shows. The 28 were ordered by weight for the time taken, before any gain.
 
-## First reading, PARTIAL (00:07 Paris, 28 strategies of 42)
+## [HOLED in 2025-26 too] First reading, PARTIAL (00:07 Paris, 28 strategies of 42)
 In: 95 % of v8's weight (daily 75, 4-hour 5, hourly 15), 84 % of v28's (62, 4, 18). 385 coin-quarters matched, 63 without an alike coin; 22 of the bot's 24 coins have some; 148 alike coins. No coin-window failed.
 **Net euros a year on 1,000 euros given to one coin, v28 at v8's swing (error by coins and quarters together):**
 
@@ -53,7 +53,12 @@ Run once, on the full 42 strategies. The levels are flattered (both portfolios w
 
 **By strategy, for the checker (00:15 Paris):** `by_strategy.py` -> `tables/by_strategy_bot.csv.gz` and, by year, `by_strategy_alike_<year>.csv.gz`: the engine's own days, no weight; `strategies.csv` gives name, bar and weights; `engine_cost.json` what the engine charged. Weighted and added up they give back `days_v8` and `days_v28` (largest gap 0.00005, their rounding). The bars of the 1-hour and 4-hour ones were deleted after each strategy: no hour of trade can be given.
 
-## FULL reading (05:10 Paris, 2026-12-25; all 42 strategies, 100 % of both weights, no coin-window failed). This one decides.
+## FAULT, found by the checker (05:13 Paris, 2026-12-25): the reading below has a hole in 2025-26
+**Do not use its figures of 2025, 2026, 2025-26, 2022-26 or "without 2022".** 1,058 coin-windows of 7 strategies (six of 1 or 4 hours at 12 % of v28's weight or more, one at 5 % of v8's) had never been run in 2025-26 and counted as earning 0 and costing 0.
+Cause: `match.py` listed what was missing from the JOB LIST of the older 2025-26 folder, not from its files; that run had been stopped by rule after the daily strategies. The first, partial reading has the same hole. My three codes agreed because all three read the same files: they could not see it.
+Mended: the 1,058 are run (`run.py mend`), and `complete.py` now stops the judge unless every strategy has a row, or a reason the engine's rule gives, on every coin and window. The same check on `later/more` and `later/choice`: no hole. The holed tables are kept in `tables/holed/`.
+
+## [HOLED, replaced further down] FULL reading (05:10 Paris, 2026-12-25; all 42 strategies, 100 % of both weights, no coin-window failed). See the fault above.
 **Net euros a year on 1,000 euros given to one coin, v28 at v8's swing (error by coins and quarters together); one cost scale, nothing netted, as the rules said:**
 
 | | 2022-26 | 2022-24 | 2025-26 | 2022 | 2023 | 2024 | 2025 | 2026 |
