@@ -16,6 +16,7 @@ What of a backtest must be in git so that every step and the viewer can read it,
 - `git status` takes about 7 s; a clone of the working branch is the size of these files.
 - 2026-12-21 (the working branch at `0463b190fbd`): 1,788,777 of 1,856,920 tracked files (96 %) under `04_backtest/`;
   116,227 more in three days.
+- **It also slows every backtest (2026-12-25, the 1M study):** the engine calls `git status` once per process; in a full copy (1.87 million files, 1.79 of them under 04_backtest) that takes 10 s and 630 MB of memory each time, in a copy without them 0.5 s. The gain in time on a whole record is NOT shown (corrected the same day: 4.5 minutes a daily record either way when several are made side by side; alone, 14 to 25); what holds: no more processes killed for lack of memory, same results. What slows a daily record made alone is another thing: the engine names a window's folder after the second it ends in, and two windows ending in the same second are made again one at a time. Way around: a sparse copy (header of `runs/study_1m/fast/whole/make.py`); mend: keep the records out of the working copy, or ask git once a run.
 
 ## Why it matters
 Every session pays the clone and the status; and "only the summaries of a run are committed" is not what the files say.

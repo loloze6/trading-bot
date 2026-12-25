@@ -27,6 +27,8 @@
 | 26 | v28 against v8, full files and my own run of the 42 strategies | "no difference shown" is what the figures support: v28 +55 (52) euros a year at equal swing; the first files had a hole in 2025-26; mended, the claimed line (+18 (31) on alike coins, "not shown better") HOLDS | `two_engine.py`, `two_verdict.py`, `two_holes.py`, `two_mended.py`, `fact_two.py`, `fact_two_whole.py`, `two_falls.py`, `two_bars.py`, `two_fourteen.py` |
 | 27 | C20 for v8 and v28: orders at 22:00 UTC, 2025-01 to 2026-08 | v8 0.04 % of the account a year, under the mark of 0.1; v28 0.19 %, over it | `two_evening.py` |
 | 28 | F16 settled (LONG.md): the money of 12 or 24 months close too | HOLDS: 16.8 (9.9) for 17.1 net in 2022-24, 9.5 (10.3) for 8.8; our coins' advantage is not shown | `fact_choice3.py` |
+| 29 | finding 76, v28's honest figure on whole records; test 3's records | HOLDS, rebuilt without the author's files: 67.6 % a year becomes 36.5 %, nearly all of it the size; test 3 had no hole for want of dates, but its own guard would not see one | `whole_own.py` |
+| 30 | v8's own final test (December), on whole records | HOLDS: passes the five checks, Sharpe 1.479 to 1.496; but it cannot see the last 20 months: v8 could have lost 16 % since January 2025 and still pass | `v8_final.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -773,3 +775,59 @@ All 24 coins; most money on ETH, TRX, LINK for v8, on TRX, BTC, SHIB for v28. Th
 Broken down, 12 months, 2022-24: without 2024, 8 (10); without ZEC 18 (10); without our 3 best 10 (10); without the 3 best and the 3 worst 16 (9). Before costs 19.4 (9.5): 2.0 errors, at the line. None tells it from 0 net.
 Part 19 gave 11 to 14 on 73 of 100 of the nearest coins: the missing ones moved it by a few euros, not the reading.
 **To say beside it:** "the longer the look, the smaller what is left" (22, 17, 9) is a direction: each step is well inside one error. And "not shown" is not "nothing": a true advantage of 20 a year would mostly go unseen here.
+
+## 29. Finding 76: v28's honest figure read records with holes
+**HOLDS, to the figure.** (`whole_own.py`; conditions committed before any gain, f272475f58e; my figure committed before the author's days were opened, e8638868fb4.) I ran all 1,340 missing coin-windows of the held strategies myself, in the windows held, and weighted with my own code.
+
+| Holes, of 100 coin-windows asked | Hourly | 4-hour | Daily |
+|---|---|---|---|
+| 2018-21, claimed; mine | 28; 28.0 | 8; 8.2 | 3; 2.5 |
+| From 2022, claimed; mine | 43; 43.5 | 14; 13.8 | 2; 1.9 |
+
+- **The way in is right.** Windows already in a record, run again: gap 0. My committed side against `honest.daily.csv.gz`: 67.6 %, size 9.23, Sharpe 2.12, the same; largest gap on a day 0.000006 (I had asked for 0.000001: not met, of no effect).
+- **My days against the author's**, 13 hourly and 4-hour strategies, 140,631 coin-days: all there on both sides, equal to their rounding.
+
+| Same strategies, same weights | Records as they were | Whole | Claimed, whole |
+|---|---|---|---|
+| **% a year at a 20 % worst fall, engine's costs** | 67.6 | **36.5** | 36.5 |
+| Size that gives that fall | 9.23 | 5.55 | 5.6 |
+| Sharpe 2018-26; 2025-26 | 2.12; 0.51 | 1.94; -0.09 | 1.94; -0.09 |
+| Own costs, Sharpe 2022-26; 2025-26 | 1.82; 0.94 | 1.76; 0.60 | 1.76; 0.60 |
+| Own costs, % a year at a 20 % worst fall | 101.0 | 84.7 | not given |
+
+**Why half the yearly figure for 0.18 of Sharpe.** The average day hardly changes (1.63 to 1.61 bps). The worst fall does: July 2025 to August 2026 in place of April to October 2023, and three quarters of it (284 of 381 bps, unscaled) is the hourly strategies'. The rule sizes the book so that its worst fall is 20 %, so the size goes from 9.2 to 5.6. Whole records at the old size give 65.3 % a year, with a fall of 31.6 %: 29 of the 31 points lost are the size.
+**For the operator:** "The strategies earn almost as much a day as we thought, but with the missing results in, their worst losing stretch is more than half as deep again, so the same accepted loss allows a position 40 % smaller, and the yearly figure falls with it."
+
+**To say beside it.** (1) A figure tied to ONE worst fall is a noisy one: days redrawn in blocks of 60, the whole records give 20 to 92 % a year (5 to 95 of 100), the holed ones 27 to 119; but on the same redraws the whole one is the lower in 99 of 100. (2) At own costs the fall is smaller, 101 to 85. (3) Same strategies, same weights: whether the same would be CHOSEN on whole records is step (b), not here.
+
+**Test 3 (v28 against v8, 23 December): the deduction holds.** My rule on the joined prices: 5,306 coin-windows to 2021 and 13,540 from 2022 would run, none is refused for want of dates: the author's counts. And my own run of the 42 strategies in 2025-26 has 5,040 of 5,040.
+- **But the tool's guard would not see such a hole.** `path_to_live.py`, `choice`, asks only that each strategy has ANY row on each coin. The nine coins' missing windows would pass it.
+- The one doubt left (2026 hours of XLM, UNI, LINK, SHIB, SOL, fetched the day before) could move 2026 by at most 1.8 % of the account for v28 and 0.7 % for v8, both upwards. Test 3's record gives v28 -7.9 % and v8 -1.1 % for 2026: a book without its hourly losses would not show that.
+
+## 30. v8's own final test, read again on whole records
+**HOLDS: v8 passes December's five checks with every missing window in.** (`v8_final.py`; conditions df327b75a82 and reading 3bb032dc4de committed before any new window was read.)
+
+1. **December's figures come back from the old records with my code:** the five, largest gap 0.000000000000001.
+2. **The holes:** 1,766 coin-windows asked by my rule, 163 absent, 40 of them in 2026: the author's counts. I ran all 163 myself: 162 run, XLM's window 8 of one strategy stops in the engine for me too (a hole in XLM's prices in early 2018). My 175,214 bars and the author's: the same windows, no gap.
+3. **The five checks:**
+
+| | Line | December | Whole, claimed | **Whole, mine** | Mine, own costs and funding |
+|---|---|---|---|---|---|
+| Sharpe | above 0 | 1.479 | 1.496 | **1.496** (0.34) | 1.437 |
+| Less holding's | above 0 | 1.104 | 1.101 | **1.101** | 1.042 |
+| Lowest, one window out | above 0 | 1.376 | 1.396 | **1.396** | 1.331 |
+| Calmar | above 0.75 | 1.312 | 1.362 | **1.362** | 1.245 |
+| Trades a day | 0.01 | 1.42 | 1.51 | **1.511** | |
+
+Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04 to 1.56). DASH and FET have no measured cost: the engine's kept.
+
+4. **The pass line is December's, unchanged.** `rule.yaml` was last changed on 30 November; the file at the commit named by the test equals today's; the test's record of 2 December 22:23 UTC, before any run, already holds the strategies, weights and coins, and names step 6's checks. The same five thresholds are in its result.
+
+5. **What the test does not see.** The five checks are read over 2017 to 2026 as one block. From January 2025 alone, whole records: Sharpe -0.03, -0.2 % a year (error 5), Calmar -0.04. By year 2025 +3.5 %, 2026 -5.9 % (December showed -3.1); the hourly strategies in 2026: Sharpe -2.5, absent in December.
+- **v8 could have lost 16 % on these coins since January 2025 and the test would still pass;** Calmar is the first to fail, just beyond.
+- Is a stretch like this one normal for it? Drawn from its days to 2024 (blocks of 60), 20 months as poor come 2 times in 100; but one of the four whole stretches of that length before it made nothing either (-0.5 % a year), and then it recovered.
+
+**For someone whose v8 has made nothing since January 2025:** "The test says that v8's long record, on coins it was not chosen on, is real and was not made by the missing results; it does not say that v8 still works, because most of that record is older than 2025, on these coins too it has made nothing since, and the test would have passed even with a 16 % loss over those months."
+
+**To say beside it:** these coins were new to v8 in December, no longer now. Same prices as December (Kraken spot, not the futures it trades), no stop, no account limit.
+**Files opened:** the test's record and `report.md` in `final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB`; the 15 strategies' records under that name (last bar checked: none after 31 August); the plans' configs; `kraken_<the 7 coins>USD` 1h, 4h, 1d; the author's `later/final_v8`; `rule.yaml` and the test's first record on GitHub. Not opened: days after 31 August, ICP, CVX, QNT, MANA.

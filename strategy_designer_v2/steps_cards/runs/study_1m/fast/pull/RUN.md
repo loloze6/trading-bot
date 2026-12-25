@@ -109,3 +109,18 @@ The records are gone with the machine that made them on 22 and 23 December. On t
 
 **A deciding test's records, compact** (strategy, coin, day, return, position, share traded; the 42 strategies on 25 coins, spot, whole): 2.18 million rows, **13.7 MB** in gzip.
 For the checker: `tables/held_filled.csv.gz` (19 held hourly and 4-hour strategies, windows held, 140,631 rows), names in `tables/held_names.csv`.
+
+## v8's own final test (2-3 December, spot, 7 coins): its records are not whole either (`v8_final_count.py`, 10:40 Paris; no backtest, no gain read)
+15 strategies, XLM, SOL, DASH, UNI, LINK, FET, SHIB, 32 windows. **163 of the 1,766 coin-windows today's rule asks for are absent (9 %), in 14 of the 15 strategies.**
+| | Asked | Present | Absent, no reason that holds today |
+|---|---|---|---|
+| 2016-21 | 416 | 372 | 44 |
+| 2022-26 | 1,350 | 1,231 | 119 |
+
+| Cause, as its own `run.md` says | 2016-21 | 2022-26 |
+|---|---|---|
+| Longer warm-up asked then | 43 | 79 |
+| "The dates were not fetched": hourly and 4-hour, 2026 (LINK, SHIB, SOL, UNI, XLM) | 0 | 40 |
+| The engine stopped (XLM, 2018) | 1 | 0 |
+
+By coin: LINK 33, SHIB 25, SOL 25, UNI 25, FET 23, XLM 17, DASH 15. So its hourly and 4-hour strategies had no 2026 on five of the seven coins. Whether the test's result moves is not known: running the missing ones is the design session's decision.
