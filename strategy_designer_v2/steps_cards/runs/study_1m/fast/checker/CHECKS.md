@@ -29,6 +29,12 @@
 | 28 | F16 settled (LONG.md): the money of 12 or 24 months close too | HOLDS: 16.8 (9.9) for 17.1 net in 2022-24, 9.5 (10.3) for 8.8; our coins' advantage is not shown | `fact_choice3.py` |
 | 29 | finding 76, v28's honest figure on whole records; test 3's records | HOLDS, rebuilt without the author's files: 67.6 % a year becomes 36.5 %, nearly all of it the size; test 3 had no hole for want of dates, but its own guard would not see one | `whole_own.py` |
 | 30 | v8's own final test (December), on whole records | HOLDS: passes the five checks, Sharpe 1.479 to 1.496; but it cannot see the last 20 months: v8 could have lost 16 % since January 2025 and still pass | `v8_final.py` |
+| 31 | finding 82: on whole records today's rules do not choose v28 | HOLDS, the same 33 found from other machines' records; but v28 less 3 strategies is a largest set too: the 8 other changes are the tie-break's | `choice_again.py`, `choice_again2.py` |
+| 32 | finding 83, v28 against v8 on "whole" records (test 3) | the figures come back, but its day files are not December's prices: on the bot's prices December's own +9.5 (3.2) comes back; it had no hole. Since 2023 still nothing: +2.0 (5.4) | `test3_again.py` |
+| 33 | finding 84 (3), gains in falls to 2021 and since | HOLDS as measured (0.78 and 0.01); "nothing else" is too strong: what a strategy pays in costs persists too; nothing to choose on | `fall_again.py`, `fall_again2.py` |
+| 34 | finding 82, the walk: today's rules again at 24 dates | HOLDS: 43.7 % a year, Sharpe 1.956, for 43.6 and 1.957; between tied choices 36.5 to 51.0 % and 1.88 to 2.09 | `walk_again.py` |
+| 35 | dig 19 (the bot and its opposite), before its rule | my own lists and worst jumps, and the ways it could pass falsely; no result of the pair computed | `opposites_lists.py` |
+| 36 | finding 91, the bot's being right in the hard years | the figures HOLD; about 32 of the 50 bps of v8's fall is what choosing the worst years makes with a constant skill (5 in 100 as large); replay: 44 in 100. What fell is the timing of the market, not the choice of coins | `right_again.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -831,3 +837,254 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 
 **To say beside it:** these coins were new to v8 in December, no longer now. Same prices as December (Kraken spot, not the futures it trades), no stop, no account limit.
 **Files opened:** the test's record and `report.md` in `final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB`; the 15 strategies' records under that name (last bar checked: none after 31 August); the plans' configs; `kraken_<the 7 coins>USD` 1h, 4h, 1d; the author's `later/final_v8`; `rule.yaml` and the test's first record on GitHub. Not opened: days after 31 August, ICP, CVX, QNT, MANA.
+
+## 31. Finding 82: on whole records, today's rules do not choose v28
+**HOLDS: the same 33 strategies.** (`choice_again.py`; conditions committed before any choice, 6c10d1243f0.) My own reading of the days, boxes, evidence, links, integer programs and weights. Whole records: the 215 made again in full by other machines (212 of the 283 candidates), the rest as committed; none of the author's filled ones.
+
+| | Committed records | Whole records |
+|---|---|---|
+| Admitted, of 283: theirs; mine | 226; 226 | 222; 222 |
+| Chosen: theirs; mine, solved to optimality | 36; 36 | 33; 33 |
+| The same strategies, twins counted as one | **36 of 36: v28** | **33 of 33** |
+| Largest gap of weight | 0.00005 | 0.00006 |
+
+**Twins, not known before.** 22 of the 283 candidates are another candidate under a second name: the same gain on every day (16 groups on the committed records). By name, my committed choice differs from v28 by 2, my whole one from theirs by 2: all twins, with exactly the same score. So my condition "36 exactly" is met only with twins counted as one.
+- The rule's last tie, "then the first by key", is NOT applied: in the three groups v28 draws from, it holds the second name each time. The term that carries it (0.000000001 a rank) is far below the solver's own tolerance (1 in 10,000 of the score). Harmless on these coins, where twins earn the same; a fault in shared code all the same.
+
+**The reasons (3).** Right as stated, but one of the 12 who leave and one of the 9 who enter are twins: **11 leave, 8 enter.**
+- Two are shown to lose, both hourly, in falling calm: t -5.6 and -3.3. The same figures.
+- The nine others are still admitted, and each is the same bet as one now held (link 0.61 to 0.97). **But they were already the same bet on the committed records** (each had a link of 0.6 or more with one of them there too): nothing was learned about them. They go because the set was solved anew.
+- What did change: 189 pairs became the same bet with the missing days in, 36 stopped being so. That is why the largest set falls from 36 to 33.
+
+**Clear gap or near tie? (4) Both, one for each step of the rule.**
+
+| On whole records | Strategies | Score of the tie-break (lower wins) | Separate sources of gain held |
+|---|---|---|---|
+| v28 as it is | 36, not allowed: 2 lose, 3 pairs are the same bet | | 12.5 |
+| **v28 less 3** (the two, and `beed1e120a65`) | **33: a largest set too** | 82.0 | 12.7 |
+| The new choice | 33 | **73.7** (10 % less) | 14.4 |
+
+- **On the rule's first aim, the most distinct bets: a tie.** v28 less three strategies does as well as anything.
+- On its second, "move together least": the new choice wins by 10 %, beyond the 2 % I had set for a near tie. It wins by having fewer pairs that share a box (356 for 392), not by weaker links (0.21 on average in both).
+- **The names are fragile.** Leaving one window of 32 out of the committed records changes 3 to 11 of v28's members (nine windows tried, middle 5), and none changes the number, 36. The missing days changed 11: as many as the most fragile window, more than the usual one.
+- v28 and the new choice, as daily gains on the same whole records: link 0.97.
+
+**Step 5's answers.** The remade records turn seven candidates to "confirmed". With those answers 228 are admitted, still 33 chosen, 31 of them the same.
+
+**To say beside it:** "not chosen" is true and means little for eight of the eleven. What it says of v28 is narrow and solid: **three of its strategies would not be there** on whole records, two hourly ones because they are shown to lose, one 4-hour one because it repeats others. Nothing here compares gains, and no portfolio is proposed: these are the years everything was chosen on.
+
+## 32. Finding 83: v28 against v8 on whole records (test 3)
+**The figures HOLD; what they are called does not.** (`test3_again.py`, conditions committed before any figure, 56b8efce7d2: my own sizing, measured costs, whole units and lead.) Points a year, error by days in brackets.
+
+| Lead of v28 on v8 | All, 2016-26 | From 2022, sized again there | 2023-26 | v28, % a year | v8, % a year |
+|---|---|---|---|---|---|
+| Finding 83, "whole" | +7.4 (3.1) | +5.3 (4.8) | +0.7 (5.3) | 59.5 | 48.1 |
+| Mine, on the same days | +7.1 (3.1) | +5.2 (4.8) | +0.5 (5.3) | 58.9 | 48.1 |
+| **Mine, 2025-26 on the bot's prices (my engine run)** | **+9.5 (3.2)** | **+8.1 (4.9)** | **+2.0 (5.4)** | **63.5** | **48.7** |
+| December's test 3 | +9.5 (3.2) | | | 63.6 | 48.7 |
+
+**Why 59.5 for 63.6: neither the holes nor the costs. The prices, through the size.**
+- Its days from 2022 are `later/two`'s, on BINANCE's perpetual prices; December's test 3 was on the joined prices, the ones the bot decides on. `pull/tests.py` calls them joined: a slip.
+- On those prices v28's worst fall (July 2025 to August 2026) is deeper, 21.4 against 20.1 % at the factors, so the rule gives it 6 % less money, in every year alike. Its Sharpe hardly moves (2.61 for 2.62). At December's sizes the same days give 63.7 %.
+- **December's test 3 had no hole.** At its own sizes, my days give its yearly figures back to 0.1 point in each of the years 2016 to 2021 (whole spot records) and to 0.0 in 2025 and 2026 (my own run), for both portfolios. In 2022 to 2024, where I only have Binance's prices, the gaps are 0.5 to 3.5 points.
+
+**What stays true.** The lead since 2022 is the year 2022: by year +27, -15, +12, +18, -11; 2023-26 is +2.0 (5.4; 6.1 if days are taken by blocks of 30). By the test's own rule (one error, and above 0 since 2022) the answer is BETTER, as in December; at two errors, from 2022 alone, it is not shown: 1.7 errors. Part 26 said the same.
+
+**To say beside it:** "test 3 on whole records" should be withdrawn as a correction of December's figure: +9.5 stands. 2022 to 2024 on the bot's prices for all 42 strategies would close the last gap; about 8,500 engine windows, not run. The five newer coins to 2021 are the author's run, taken as given.
+
+## 33. Finding 84, its (3): does earning in the falls to 2021 pick those that earn in the falls since?
+**HOLDS as measured; one word is too strong.** (`fall_again.py`, conditions committed before any figure, d4ef4cbd25a.) The 291 whole records by my own reading, 290 read, 124 families, 11 falling stretches to 2021 and 14 since, their list of months. That list made again from my own Binance prices where I have them (74 months from July 2020): link 0.95, 25 falling months in both, 3 only theirs, 2 only mine.
+
+| Link of ranks, falls to 2021 with falls since 2022 | Claimed | Mine |
+|---|---|---|
+| As it is | +0.78 (0.15) | **+0.78 (0.15)** |
+| Market out, one fixed link a strategy | +0.01 (0.20) | **+0.01 (0.20)** |
+| Market out by what the strategy HELD each day (mine) | | **+0.70 (0.11)** |
+
+- The first is, as they say, how long a strategy is: its gain in falls goes with what it holds long in them, -0.78 and -0.93. The best in falls are the worst in the other months (-0.71).
+- **The third says that "nothing else" does not hold,** by the condition I had written. A fixed link pays these strategies for being out of the market; taking out what they held does not. Looked at after (`fall_again2.py`): most of it is COSTS, which persist at 0.96 (who traded much before trades much now). Before costs +0.42 (0.17) is left: which coins are held against the average one, and the moves inside the day.
+- **It is worth nothing as a choice.** The fifth of the strategies best on it to 2021 loses in the falls since: -3.0 points a stretch (1.1), 2 above 0 of 14; all of them -4.0 (1.0).
+
+**To say beside it:** "a past gain in falls tells how long a strategy is, what it pays in costs, and little more; none of it protects." Their limit stands: these records were kept knowing all the years.
+
+## 34. Finding 82, second part: the walk through 24 dates
+**HOLDS.** (`walk_again.py`, conditions committed before any figure, ee652f4ba69.) My own code from step 6 on the research records cut at each date to the weights; whole records of the other machines; every program solved to a gap of 0.
+
+| At a 20 % worst fall | % a year | Sharpe | 2018-21 | 2022-24 | 2025-26 |
+|---|---|---|---|---|---|
+| Committed records, mine | 67.6 | 2.119 | 2.879 | 1.894 | 0.514 |
+| Whole, claimed | 43.6 | 1.957 | 2.85 | 1.71 | -0.02 |
+| **Whole, mine** | **43.7** | **1.956** | **2.848** | **1.712** | **-0.021** |
+| Same strategies kept, whole (part 29) | 36.5 | 1.939 | 2.839 | 1.763 | -0.094 |
+
+- On the committed records v28's replay comes back at 24 dates of 24, twins as one, and its daily series to 0.000000002.
+- On the whole ones, admitted 132.8 and held 29.2 on average, and the number held is theirs at every date. Their names by date are not in git: not compared.
+
+**How far do the figures move between tied choices?** 20 walks each, whole records:
+
+| | Names other than the rule's, a date, of 29 | % a year: lowest, middle, highest | Sharpe | 2025-26 |
+|---|---|---|---|---|
+| Any largest set, the tie-break drawn | 9 | 36.5, 41.0, 51.0 | 1.88, 1.97, 2.09 | -0.07 to +0.28 |
+| Same number and a score within 2 % | 4 | 40.2, 45.4, 48.7 | 1.92, 2.02, 2.10 | -0.12 to +0.18 |
+
+- **The yearly figure is good to about 7 points either way, Sharpe to about 0.1,** from the tie-break alone, before any luck of the market. Say "about 45 % a year, Sharpe about 2", not 43.6.
+- **"Choosing again gives back 7 points":** the spread among equal choices (14 points; 8 among near ties) is wider than those 7, so the SIZE of the gain is not told from the luck of the tie-break. The direction is: 39 walks of 40 do better than the strategies kept. But it is one worst fall in place of another: in all 40 the deepest is 2023's, with the strategies kept it is 2025-26's. In Sharpe there is nothing: 1.94 kept, and 6 walks of 40 at or under it.
+- The tie-break earns nothing that shows: the rule's own walk is 16th of 21 against any largest set, 5th of 21 against near ties, counted from the lowest.
+- 2025-26 stays about 0 whatever is drawn. The days of the drawn walks go with the rule's at 0.98 to 0.99.
+
+**Limits.** In 77 of the 480 near-tie draws the solver found no set in 30 seconds and the rule's own was kept: the second line is a little too narrow. Step 5's answers are the committed ones. Everything was chosen knowing these years.
+
+## 35. Dig 19 `opposites`, written BEFORE its rule and before any number of the pair
+(`opposites_lists.py`; `opposites_lists.csv.gz`, `opposites_lists_spot.csv.gz`, `opposites_jumps.json`.) Known already: `later/held/`, 2022-26, eight versions. Nothing here is a result of the pair, of a rule or of the bot.
+
+**My lists.** Each month's first day, September 2020 to August 2026, Binance's dollar perpetuals by dollars traded over the 90 days before, dead ones in, places 1 to 200: 590 coins, 11,129 rows; 25 coins in the thinnest month. On spot, 2018 to 2021: 2 coins in January 2018, 7 in July 2018, 17 in January 2019, 70 in January 2020, 200 in July 2021.
+
+**What one coin can take from a seller, as many times the share sold at 00:00 UTC**
+
+| Places | A month held in units | Set again each day, summed over the month | Worst day, close to close | Worst moment inside a day, on Binance's mark price | Share that keeps that moment under 3 % of the account |
+|---|---|---|---|---|---|
+| 2 to 60 | 8.3 (1000SHIB, Oct 2021) | 4.8 (DOGE, Jan 2021) | 3.9 (DOGE) | 4.6 (SIREN, April 2026) | 0.65 % |
+| 61 to 100 | 5.1 (MATIC, Feb 2021) | 3.2 (SIREN, March 2026) | 2.3 (JELLYJELLY) | 3.7 (SIREN) | 0.81 % |
+| 101 to 160 | 12.4 (LAB, May 2026) | 5.8 (RAVE, April 2026) | 4.5 (UNFI, June 2022) | **11.3 (UNFI)**; HIFI 9.4 | **0.27 %** |
+
+- **RAVE, April 2026:** place 113 that month. At one part in 60 set again each day it takes 9.6 % of the account, at one in 100 5.8 %; 3 % asks for a share of 0.52 % or less. Setting it again more often helps little: 3.3 times the share every hour, 4.1 every 8 hours, 5.8 every day. Its worst hour closed 58 % up.
+- **A trade price is not the mark.** BABY traded at 100 times its price for a moment (5 June 2026); its mark rose 84 %. A stop order set on trades would have been filled up there; a margin account would not have been closed.
+- **Funding in a squeeze is paid by the seller,** and comes every hour then: DEXE 88 % of what was sold in a month, SOON 77, H 71, LAB 58, RAVE 52 (17 % on 14 April alone).
+- **On Kraken Futures at the time: 9 of the 65 worst coin-months** (XRP, ALGO, XLM, JASMY, MOODENG twice, ORDI, SOON, DEXE). RAVE, UNFI and HIFI have no contract there. Contracts Kraken has removed since cannot be seen: its list is of survivors.
+
+**Ways it could pass falsely, and what I will ask of each**
+1. **Daily closes only.** The worst fall and "no coin takes over 3 %" must be read inside the day, on the mark, by hours at least.
+2. **The 3 % judged by the worst day instead of the sum of a squeeze.** RAVE took nine days. Both must be shown.
+3. **A share chosen after seeing RAVE.** The number of coins or the share must come from a rule known then; my table above is hindsight, and so is any share read from it.
+4. **2022-26 is not a test.** With version 1 beside it the bot already went from 1.59 to 1.94 there. The weight of a pass is on 2018-21 and on places 101 to 160.
+5. **2018-19 cannot carry a book.** Too few coins, and no perpetual to sell before September 2019: those years are paper, and should be shown apart, with and without.
+6. **"The coins Kraken lists" read from today's list.** Survivors only: that list can only flatter the seller less or more, not known which; it is not a third proof.
+7. **Dead coins at their last price.** 67 coin-months stop inside a month. A seller gains when a coin dies: the last price must be one that traded, and the money must be shown with those months taken out.
+8. **Funding left at zero before 2020, or at a mean in a squeeze.** It must be each day's own.
+9. **The bot's size and "equal swing" fixed on all the years.** Both legs' sizes from their past only; the comparison at equal swing beside, said to be hindsight.
+10. **The bot itself is flattered:** its replay chose knowing step 5's answers. A hedge that pays in its bad years may only be repairing that.
+11. **0.2 of Sharpe is about one error** on eight years for two books that go together at 0.9 or so (a rough reckoning, to be made from their days). A pass by 0.2 on each list is one fact seen three times, not three.
+12. **Costs of setting it again each day,** on small coins at the year's own spread, and the reset filled at the very close it is computed from: one hour later beside.
+
+## 36. Finding 91: the bot's "being right" fell in 2022, 2025 and 2026
+**The figures HOLD. The fall is much smaller than it looks, because the hard years were chosen for being bad.** (`right_again.py`; my drift and the conditions committed before any figure, 43edac5f044.) My own positions: v8 at its filed weights; the replay's equal the confirmed walk's days exactly.
+**My drift, said first:** the average coin's mean daily move over ALL days since January 2016, up to the day before, the same for every coin.
+
+| Being right, bps a dollar held a day (error by months) | Good years | 2022, 25, 26 | Fall, in errors | 2025-26 |
+|---|---|---|---|---|
+| v8, claimed | 55 (12) | 4 (7) | 4.0 | |
+| v8, their drift, mine | 55 (11) | 4 (7) | 3.9 | -2 (8) |
+| **v8, my drift** | **46 (10)** | **-5 (7)** | **4.0** | **-9 (7)** |
+| Replay, claimed | 53 (14) | 23 (10) | 1.8 | 9 (10) |
+| Replay, their drift, mine | 53 (13) | 24 (9) | 1.8 | 9 (10) |
+| **Replay, my drift** | **45 (13)** | **13 (8)** | **2.1** | **2 (8)** |
+
+**THE TRAP.** The book's own 104 months (v8's) drawn again into nine years: the skill is then constant by construction. The three years with the lowest gain are called hard, as was done.
+
+| Gap of being right, six other years less the three | v8 | Replay |
+|---|---|---|
+| **By luck alone, middle (5 to 95 of 100)** | **32 (16 to 49)** | **33 (12 to 55)** |
+| Real gap, 2022, 25, 26 against the six others | 49 | 35 |
+| As large by luck, of 100 | **5.3** | **44** |
+
+- **v8: not told, by a hair** (I had asked under 5). About two thirds of its fall is what the choice of years makes by itself. "4 errors" must not be quoted: that test takes the years as given.
+- **Replay: mostly the choice of years.** Its own three lowest years are not even those: 2023, 2025, 2026.
+- **What owes less to a choice: now.** The last 20 months against all before: with a constant skill a gap as large at that place comes 0.5 time in 100 for v8 and 1.6 for the replay. But a stretch as low SOMEWHERE in such a history comes 16 and 40 times in 100. Before and after 2022: 51 to 16 for v8 (2.2 errors), 57 to 23 for the replay (1.7).
+
+**What fell: the timing of the market, not the choice of coins.** With each coin's link known at the date taken out:
+
+| bps a dollar held a day | v8, good | v8, hard | Replay, good | Replay, hard |
+|---|---|---|---|---|
+| **Coin choice** (position x the coin's move beyond its link x the market) | 9 (4) | **9 (3)** | 5 (3) | **5 (3)** |
+| **Market timing** | 36 (9) | **-13 (7)** | 39 (11) | **8 (9)** |
+
+Coin choice is small and the same in both kinds of years, 2025-26 included (8 (3) for v8). Being long on the days the market rises was four fifths of the money, and that is what went.
+
+**Who.** The longs, in 2022 as in 2025-26: v8's longs 46 (12) to -42 (22) in 2022 and -22 (10) in 2025-26. Its shorts did not fall: +117 (37) in 2022, 31 (17) since. All 15 strategies of v8 are lower a dollar held in the hard years; 3 make half of the fall (`cb9e472d5d4b` hourly, `0bc80c536cd5`, `9d13cf087af8`). In the replay 68 of 92 are lower, 6 make half.
+
+**To say beside it:** "v8 has been right less often since 2025; how much less than chance would show cannot be told from nine years. What stopped paying is being in the market on the right days; choosing among coins paid as before, little." v8 was chosen knowing all these years, which raises its good ones.
+
+# Part 37. Dig 19: the one rule, answered before any number (17:20 Paris, 25 December)
+The rule: `opposites/RUN.md` part 4, first committed fab739cbb30 (opposite out, both sides, when the small coins' lead over 90 days is above 0). **No result of it computed by me; only the number of coins in list B was counted** (`opposites_b.py`, `.json`).
+
+**The two choices: both right.** (1) The list held in each past month: today's list holds the coins that traded most in the last 90 days, often because they rose; it would push the lead up. Theirs is exactly minus what the seller earned, before funding and fees. (2) Both sides out: bitcoin kept alone would be another idea, a bet on the market, which the bot already makes.
+
+**What list B really is (my lists)**
+
+| | Coins in places 101 to 160 |
+|---|---|
+| Spot: first month with 15 | November 2020 (16), 52 in January 2021, 60 from February |
+| Perpetuals: January 2022, June 2022, December 2022, from July 2023 | 23, 29, 33, 60 |
+| UNFI, June 2022 | place 103, one of **29** |
+
+- So B has nothing of 2018 to 2020, and with 90 days needed first it speaks from about February 2021, in the middle of the one season that matters. "Over all days" on B is nearly "2022-26" again.
+- UNFI weighed 1/29 there. At 11.3 times its share on the mark that is 39 % of the sold side: over 3 % of the account as soon as the sold side is over 7.7 % of it (their range: 4 to 15 %).
+
+**To settle before the run:** see the message's five points, kept in `RUN.md` of the dig if accepted: the first 90 days and the change from spot to perpetuals; the share of the day, not the average, in the 3 %; the plain pair as second yardstick; the calendar shifted at random; one day late on all years.
+
+# Part 38. Dig 19: the one rule rebuilt (25 December, about 17:40 Paris). THE MISS HOLDS, on both lists
+Author: `opposites/RUN.md` part 4, commit cf5b7f76a8a. Mine: `opposites_rule.py`, `.json`; own lists (made before the rule), prices, funding (8,479 coin-months) and marks (1,213). My conditions were committed first. (Part 37 was sent at 17:14, not 17:20.)
+
+| Sharpe | A theirs | A mine | B theirs | B mine | B mine, on their days |
+|---|---|---|---|---|---|
+| Rule less bot, all (0.2 asked) | +0.08 | **+0.09** (0.08) | -0.07 | **-0.07** (0.08) | -0.04 |
+| Rule less bot, 2022-26 (0.2 asked) | +0.14 | **+0.15** (0.12) | -0.05 | **-0.06** (0.12) | -0.02 |
+| Plain less bot, all | +0.14 | +0.15 (0.11) | -0.02 | -0.05 (0.13) | -0.02 |
+| Plain less bot, 2022-26 | +0.31 | +0.31 (0.13) | +0.11 | +0.07 (0.16) | +0.11 |
+| Worst fall at equal swing, bot and rule | 17.9, 16.1 | 17.9, 16.1 | 18.1, 18.0 | 18.2, 18.1 | |
+| Most one coin takes, % | 1.1 SIREN | 1.09 SIREN | 1.9 UNFI | 1.88 UNFI | |
+
+- Day by day the plain pairs move together at 0.9999. In and out differ on 3 days of 2,832 on A.
+- **One hole in theirs: March 2022 is missing from B** (31 days; I hold 26 coins). It also shifts the 90 days of April to June 2022: most of the 37 days that differ on B. No verdict moves.
+- **Token exchanges:** my own search finds the same five among coins that could be held, no sixth. Left in, B's plain pair over all reads +0.05 in place of -0.05.
+- **The miss is not made by something small.** Rule less bot, all then 2022-26: no costs at all +0.12, +0.18 on A and -0.02, 0.00 on B; engine's costs for the bot +0.09, +0.13 and -0.08, -0.06; one day late +0.09, +0.12 and -0.11, -0.10; half of the coins at random (60 draws) +0.07, +0.11 and -0.08, -0.06.
+- **"Standing aside does harm since 2022, -0.17 (0.05)": the figure holds** (-0.17; 0.05 by 90-day blocks, 0.04 by halves of the coins), **the reason is simpler.** Calendars moved at random lose 0.15 too. The lead picks its days neither better nor worse than chance (as good at random: 65 of 100 on A, 79 on B); what costs is being out of a book that paid.
+- Seasons on A: 645 points, 358 avoided, 345 missed on the 571 other days out. Theirs 644, 358, 342, 570.
+- **"The ruin of one coin is solved" is too strong.** On the days the sold side was largest since 2022, a jump of 11.7 times (A) or 9.1 times (B) makes 3 %. UNFI did 11.3 on the mark: on B's largest day it would have taken 3.7 %. And UNFI's day was OUT in my calendar and IN in theirs, a matter of March 2022: standing aside protects from no single coin.
+
+**To say beside it:** "The lead of the small coins does not say when to stand aside: any dates would have done as well. The plain pair's +0.31 since 2022 comes back, but on the years and the list where it was found; on places 101 to 160 it is +0.07 (0.16), below 0 in 2022, 2023 and 2026."
+
+# Part 39. The ideas our loop grows, held together (25 December, evening, blind). NOTHING SHOWN beyond the bot
+Asked: do the grown ideas bring anything the bot does not already hold? Mine: `grown_roots.csv`, `grown_own.py`, `.json`; definitions committed before any gain, figures (2c2c5a7b554) before opening the author's `held.py`. After: `grown_compare.py`, `.json`.
+
+86 of the 180 drawn plans are grown (76 from an idea, 10 from a pattern), all in the first draw. Plans 1 and 91 have under 100 days of gain or loss before 2022: left out. Our cost, sizes from days to 2021 only. Errors: months and families drawn again together.
+
+| 2022 to August 2026 | All grown: mine | Author's | Clean: mine | Author's |
+|---|---|---|---|---|
+| Plans, families | 84, 48 | 86, 64 | 33, 20 | 25, 20 |
+| Sharpe | **0.03 (0.62)** | 0.20 (0.49) | **0.85 (0.45)** | 0.94 (0.38) |
+| bps a day, at 10 % of swing to 2021 | 0.1 (1.6) | other size | 2.2 (1.5) | other size |
+| Worst fall, same size, % | 17.6 | other size | 9.4 | other size |
+| Link with the replay, days (weeks) | 0.76 (0.80) | 0.77 | 0.67 (0.70) | 0.50 |
+| **Sharpe left without the replay** | **-1.72 (0.62)** | -1.20 (0.43) | **-0.21 (0.45)** | +0.27 (0.39) |
+| Bot with a quarter of the risk in it, less the bot | -0.36 (0.14) | | -0.09 (0.14) | |
+
+Clean = root born since 24 November, parent not confirmed. The replay alone: 1.50.
+
+| Mine, bps a day (error by months) | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|
+| All | -4.3 (1.5) | 2.5 (3.0) | 5.1 (4.3) | -1.9 (1.8) | -1.6 (1.6) |
+| Clean | 0.3 (1.5) | 4.7 (2.9) | 4.9 (3.6) | 1.1 (2.4) | -0.8 (1.3) |
+
+- **The author's figures come back** with their families, members and years of sizing: 0.19 and -1.21; 0.94 and +0.27. HOLDS.
+- **Their +0.27 leans on missing dates.** 10 plans have a root whose day is "not known" in their table (24 November itself, or a run not in it). GitHub gives them: 24 November to 3 December. With them in, the left-over is -0.21. Neither differs from 0.
+- **Their families are fewer:** an idea born from a pattern starts a new number there, though it grew from an older idea. By true roots 48 for 64, and among their 25 clean books 13 for 20: their errors by family are too small.
+- **What sinks "all" is 11 hourly plans:** alone -1.93 after cost. The 68 daily ones alone 0.83, still the bot again: link 0.73, -0.38 (0.42) left.
+- **Cost is not why nothing is left.** Before any cost on either side, the left-over is -0.96 (0.41) for all, -0.53 (0.39) for the clean.
+- Looked at after, information: the split by bar, the before-cost lines, the reconciling.
+
+**To say beside it:** "Held together, the ideas our loop grows are the bot again, less well." These are plans drawn at random, refused ones in, not the few the loop would keep; and with an error of 0.45 to 0.6 a small addition could not be seen. The ideas were written by readers of all years, so 2022 on is not unseen, which flatters them.
+
+# Part 40. Dig 21 `breadth`: what could make the count wrong, sent before the author counts (25 December, about 23:00 Paris)
+No figure of the author exists; I read no market data. `breadth_madeup.py`, `.json`: usual counts on made-up moves whose count is known (one market, 11 sectors; five draws each).
+
+| Made-up, 252 days | True: held all long; mixed long and short | Counted: long | mixed as it comes | mixed, half of days x other half | directions for 90 % |
+|---|---|---|---|---|---|
+| 24 coins, whole | 1.5; 2.2 | 1.5 | 2.3 | 2.3 | 14 |
+| 24 coins, average out | no meaning; 21.8 | 13,016 | 20.2 | 22.0 | 19 |
+| 500 stocks, whole | 3.8; 13.6 | 3.8 | 13.4 | 14.0 | 141 |
+| 500 stocks, average out | no meaning; 171 | 192,521 | **102** | **169** | 158 |
+
+- "How many equal unlinked bets swing as this list does" is lost once the average is out: the equal list no longer swings, the count goes to infinity. The mixed count, N^2 / sum of squared links, keeps a meaning.
+- Noise makes that one too LOW with many stocks and few days (102 for 171), not too high; the calmest mix is too high (1,484 for 3.8). Half of the days times the other half mends it.
+- Two days of crisis in 252, whole: 14.1 falls to 1.9 (stocks), 2.3 to 1.3 (coins). One split left in, in one stock of ten: 14.1 to 16.7.

@@ -90,3 +90,5 @@ Right: Sharpe 0.7 to 1.2, 2021 bad, closing helps little. Wrong: the doublers co
 ## Are the lists clean of stocks, oil and metals? (2026-12-24, 16:50 Paris; asked by the study session)
 `NOT` in `held.py` names 20; `failed_rise/look.py` names 178. By the longer list, SNDK, MU (stocks) and QQQ (a fund) were among the 60 sold in August 2026, the only month. Without them: Sharpe 0.95 and t 2.05, unchanged; 2026 27.9 % instead of 28.4.
 Places 101 to 160: COIN, HOOD, META, AAPL, SPY, NATGAS, June to August 2026, after the account was lost (2026-04-14): nothing changes. "CAT" of the longer list is the machine maker; 1000CAT is a coin and stays in.
+
+**2026-12-25: run again with the shared prices mended (`../RUN.md`, last part): version 1 Sharpe 0.92 (0.42), t 1.99; 35, 4, 39, 94, 26 %; on places 101 to 160 versions 5 and 6 0.33. Same verdict; the tables hold the new figures, the text above the first ones.**

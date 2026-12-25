@@ -3,7 +3,7 @@ Why this can't leak: descriptions of a finished book; the list of a month uses t
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
-H = Path(__file__).resolve().parent; sys.path[:0] = [str(H)]; from held import NOT, base; x = pd.read_pickle("/root/later/perp.pkl"); F = pd.read_pickle("/root/later/funding.pkl"); D1 = pd.Timedelta("1D"); C, V = x["close"], x["value"]; b = "BTCUSDT"; out, M = {}, {}
+H = Path(__file__).resolve().parent; sys.path[:0] = [str(H)]; from held import NOT, base; import held; x = held.EX.read("perp"); F = held.EX.read("funding"); D1 = pd.Timedelta("1D"); C, V = x["close"], x["value"]; b = "BTCUSDT"; out, M = {}, {}
 for nm, lo, hi in (("the 60", 0, 60), ("places 101 to 160", 100, 160)):
     rows = {}
     for m in pd.date_range("2022-01-01", "2026-08-01", freq="MS"):

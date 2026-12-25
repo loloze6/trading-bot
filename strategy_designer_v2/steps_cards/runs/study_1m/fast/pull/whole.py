@@ -9,7 +9,7 @@ rules committed | whole, then compare (asked 08:37 Paris, written before its fig
 NOT remade, said beside the result: step 5's "confirmed" on each common record (it needs every bar's forecast, not kept for the old windows) and step 6 on the research record (another record, its own coins).
 Known small differences of a filled window: the position at its very last close is not known (it earns nothing inside the window), taken equal to the day before's.
 Why this can't leak: finished plans on past windows; the rules at step k read windows 1 to k only, as in the judge; nothing after 2026-08-31 exists in the windows."""
-import os, sys, warnings; warnings.filterwarnings("ignore"); what = sys.argv[1]; os.environ["PRICE_SERIES"] = "spot"; os.environ.setdefault("STUDY_CACHE", "/root/study_cache"); os.environ["PORTFOLIO_RULE_JUDGE_CACHE"] = "/root/pull/judge_whole" if what == "b" or sys.argv[2:] == ["whole"] else "/root/study_cache/judge"
+import os, sys, warnings; warnings.filterwarnings("ignore"); what = sys.argv[1]; os.environ["PRICE_SERIES"] = "spot"; os.environ.setdefault("STUDY_CACHE", "/root/study_cache"); os.environ["PORTFOLIO_RULE_JUDGE_CACHE"] = "/root/pull/judge_whole" if what in ("b", "walk") or sys.argv[2:] == ["whole"] else "/root/study_cache/judge"
 import gzip, json, time; from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; FA = HERE.parent; sys.path[:0] = [str(FA.parent), str(FA)]; T = HERE / "tables"; O = Path("/root/pull")
@@ -69,7 +69,10 @@ def b():
         else: patch()
         c, w, _, _, log = up.select(p["candidates"], rows, parts=PA); why = {l.split(": ")[-1]: l.rsplit(": ", 1)[0] for l in log}; void(not any("not solved" in l for l in log), n + " records, the choice"); o[n] = w; day, _ = cb.portfolio(w, rows, "common"); print(n, len(w), "chosen; in v28", len(set(w) & set(old)), "Sharpe on all windows", round(cb.sharpe(day), 3), f"{time.time() - t0:.0f} s", flush=True)
         for k in p["candidates"]: R.append({"records": n, "book": k, "bar": rows[k]["bar"], "in v28": k in old, "chosen": k in w, "weight": round(w.get(k, 0), 4), "v28 weight": old.get(k, 0), "why not": why.get(k, "")})
-    pd.DataFrame(R).to_csv(T / "whole_b_who.csv", index=False); patch(); keys = jr.universe(p["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 4); res, S = jr.judge(["distinct_bets"], keys, 0, None, 3); r = res["rules"]["distinct_bets"]; void(r["all_solved_to_optimality"], "the walk"); h = r.pop("held_by_step"); old_h = json.load(gzip.open(V / "honest.held.json.gz"))["distinct_bets"]
+    pd.DataFrame(R).to_csv(T / "whole_b_who.csv", index=False)
+def walk():
+    """the honest figure of (b), in its own process: the solver's threads do not survive a fork, so a process that has solved a choice must not open the judge's workers (seen 25 December: three workers spun for an hour on dates of seconds)"""
+    patch(); p = json.loads((V / "portfolio.json").read_text()); keys = jr.universe(p["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 4); res, S = jr.judge(["distinct_bets"], keys, 0, None, 3); r = res["rules"]["distinct_bets"]; void(r["all_solved_to_optimality"], "the walk"); h = r.pop("held_by_step"); old_h = json.load(gzip.open(V / "honest.held.json.gz"))["distinct_bets"]
     out = {"committed": json.loads((V / "honest.json").read_text())["rules"]["distinct_bets"]["figures"], "whole": r["figures"], "held mean": r["held_mean"], "admitted mean": r["admitted_mean"], "same strategies held, by step": {k: f"{len(set(v) & set(old_h[str(k)]))} of {len(old_h[str(k)])} and {len(v)}" for k, v in h.items()}, "optimal": r["all_solved_to_optimality"]}; (T / "whole_b.json").write_text(json.dumps(out, indent=1, default=str) + "\n"); S[("distinct_bets", 0)].to_pickle(O / "whole_b_daily.pkl"); (O / "whole_b_held.json").write_text(json.dumps(h)); print(json.dumps(out, indent=1, default=str))
     ref = pd.read_csv(V / "honest.daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; print(table(ref, S[("distinct_bets", 0)]).to_string())
 def void(ok, where):
@@ -107,4 +110,4 @@ def compare():
                 R.append({"records": which, "costs": c, "years": p, "Sharpe new, before": f"{sh(x):.2f}, {sh(y):.2f}", "difference (error)": f"{sh(x) - sh(y):+.2f} ({e:.2f})", "bps a day, new at the other's swing, less it (error)": f"{d.mean():+.2f} ({ew:.2f})", "link": round(float(x.corr(y)), 2)})
     R = pd.DataFrame(R); R.to_csv(T / "whole_rules.csv", index=False); print(R.to_string())
     for w_ in ("committed", "whole"): print(w_, {n: up.at_fall(d.engine) for n, d in pd.read_pickle(O / f"whole_rules_{w_}.pkl")["days"].items()}, "own costs", {n: up.at_fall(d.own) for n, d in pd.read_pickle(O / f"whole_rules_{w_}.pkl")["days"].items()})
-if __name__ == "__main__": pd.set_option("display.width", 300); pd.set_option("display.max_columns", 30); {"a": a, "b": b, "proof": proof, "compare": compare, "rules": lambda: rules(sys.argv[2])}[what]()
+if __name__ == "__main__": pd.set_option("display.width", 300); pd.set_option("display.max_columns", 30); {"a": a, "b": b, "walk": walk, "proof": proof, "compare": compare, "rules": lambda: rules(sys.argv[2])}[what]()

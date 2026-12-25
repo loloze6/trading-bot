@@ -13,13 +13,13 @@ EXPECTED: after a failure the coin does as the year does (A34 again); its own pa
 CAN'T LEAK: the list of a quarter uses the quarter before; an event is known at its close; only the year's average uses hindsight, as said. Entry at the close itself; what a minute later changes is measured on our 25 coins from 2022-11 (after.py's line in RUN.md)."""
 import json, sys; from pathlib import Path
 import numpy as np, pandas as pd
-HERE = Path(__file__).resolve().parent; H = (1, 2, 3, 5, 10); YR = range(2018, 2027); L0 = Path("/root/later")
+HERE = Path(__file__).resolve().parent; H = (1, 2, 3, 5, 10); YR = range(2018, 2027); L0 = Path(__import__("os").environ.get("LATER_DIR", "/root/later"))
 NOT = set("""BTCDOM DEFI BLUEBIRD FOOTBALL AAOI AAPL ADBE ALAB AMAT AMD AMZN ANTHROPIC APP ARM ASML ASTS AVGO AXTI BABA BE BITO BMNR BNC BRKB BX BZ CAT CBRS CIEN CL COHR COIN COPPER COST CRCL CRDO CRM CRWD CRWV CSCO CSOPSAMSUNG2L CSOPSKHYNIX2L CXMT DELL DIS DJT DKNG DRAM EBAY EWJ EWT EWY EWZ FLEX FLNC FWDI GDX
 GEV GIGADEV GLW GME GOOGL GS HANMI HD HIMS HK0700 HK1810 HOOD HPE HYUNDAI IBM INTC INTW IONQ IREN IWM JPM KLAC KO KODEX200 KORU KSTR KUAISHOU LGELECTRONICS LITE LLY LRCX MARA MEITUAN META MINIMAX MRK MRNA MRVL MSFT MSTR MU MUU MVLL NATGAS NAVER NBIS NET NFLX NOK NOW NVDA NVO ONDS OPENAI ORCL PANW PAYP PDD PLTR POPMART
 PYPL QCOM QNTX QQQ RDDT RIVN RKLB SAMSUNG SAMSUNGEM SHAZ SHOP SKDD SKHY SKHYNIX SKUU SLX SMCI SMH SNDK SNOW SNXX SOFI SONY SOXL SOXS SPCX SPY SQQQ STRC STXX TBT TEM TENCENT TER TMF TQQQ TSLA TSM TTWO TXN TZA UBER UNITREE URNM USAR UVXY V VRT VST WDC WEN WMT XAG XAU XBI XLE XPD XPT ZHIPU ZHONGJI ZM""".split())      # stocks, funds, metals, oil, indexes: not coins (found in the list before any result)
 def base(p): return p[:-4].removeprefix("1000000").removeprefix("1000")
 def data():
-    S, P = pd.read_pickle(L0 / "spot.pkl"), pd.read_pickle(L0 / "perp.pkl"); return tuple({k: v[[p for p in v if base(p) not in NOT]] for k, v in d.items()} for d in (S, P))
+    sys.path.insert(0, str(HERE.parent / "later")); import exchanges as EX; S, P = EX.read("spot", L0), EX.read("perp", L0); return tuple({k: v[[p for p in v if base(p) not in NOT]] for k, v in d.items()} for d in (S, P))
 def times(S, P, first=50, after=0):
     """for each day, the pairs of the time -> price table (perpetual from 2021-01's list, spot before), membership"""
     ix = pd.date_range("2017-10-01", "2026-08-31"); out = {}

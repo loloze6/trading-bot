@@ -1,0 +1,9 @@
+# For the checker, the second draw: the question and its definitions, no figure
+My figures are in `sample2.json`, `sample2.csv` and in RUN.md from "The second draw" on; `reading2.py`'s header holds my expectations and what I had seen before: open them after yours. This file was written before the reading.
+- **Books:** the 80 of `draw2.csv` (files `made2/<nnn>.*`), equal weight. Left out, as in `CHECK.md`: no 30 case days, or under 250 days of gains before 2022, or under 250 after. Say how many are left.
+- **Is each one truly from a brief?** The idea file's `source:` line names no backtest, and its id has no chain step (`.d1`...). Check it on the 80, for every name the book has (twins included).
+- **THE question (one measure, one mark):** the rank correlation of A with the later net Sharpe. A, the outcome, its costs and the error are those of `CHECK.md` (A: `made2/<nnn>.bets.csv.gz`, windows ended by 2021-12-31; the outcome: 2022-01-01 to 2026-08-31).
+- **The mark:** seen from 2.6 errors; the error is the larger of two spreads: families drawn again (500), later months drawn again (500).
+- **What decides the words if it is seen:** the same link with the ranks of the past cost a day and of the past share held long taken out of both. Under 2 errors the words are "side and cost"; at 2 or more, "the t says something on ideas from a brief". If it is not seen: "at most small" when value + 2 errors is under 0.2, else "too small to see here".
+- **Information, no mark:** past Sharpe; the plan's own t.
+- **The level (information, one table):** A to 2021 (`<nnn>.bets.csv.gz`) against A after 2021 (`<nnn>.after.csv.gz`), as t and per root of a year (mean / spread x root of 365), for the drawn books of both draws, by kind: from a brief; pattern (a new number, but its `source:` line names a backtest); child (a chain step in its id). Mean of each kind, error by families drawn again.

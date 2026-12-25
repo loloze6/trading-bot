@@ -1,0 +1,19 @@
+"""The bot's days for the events session (Dig 19), asked 25 December: three books, a line a day, at size 1.   STUDY_CACHE=/root/study_cache VENV_PYTHON -W ignore pull/days_out.py   -> tables/bot_days.csv.gz (what each column is: tables/bot_days.md)
+Checks: the replay's gain at the engine's cost is the one of finding 82 (whole_b_daily.pkl); v28's Sharpe on all windows from 2016 is test 2's 2.378.
+Why this can't leak: finished days; the replay's choice and weights at each date read earlier windows only; nothing after 2026-08-31."""
+import sys; sys.argv = ["whole.py", "rules", "whole"]
+from pathlib import Path; H = Path(__file__).resolve().parent; sys.path.insert(0, str(H)); import whole as w; import json, numpy as np, pandas as pd
+w.patch(); jr, bt, cn, up, O, W, V = w.jr, w.bt, w.cn, w.up, w.O, w.W, w.V; CO = cn.common_record_coins(); D = {}
+def days(k):
+    if k not in D: x = bt.book_days(up.record_dir(jr.ROWS[k]), CO).set_index(["day", "coin"])[["ret", "prev_pos", "turn"]]; m = w.missing(k); x = x if m is None else pd.concat([x, m]); D[k] = x[~x.index.duplicated()].fillna(0)
+    return D[k]
+B = pd.read_csv("/root/lasting/spread/by_coin.csv", index_col=0)[[str(y) for y in range(2022, 2027)]].map(lambda v: float(str(v).split(" ")[0]) / 1e4 if str(v) != "nan" else np.nan); B = B.fillna(B.max()); B.columns = range(2022, 2027); LK = B.stack()
+def book(parts):
+    """parts: [(weights, first day, last day)]"""
+    o = [(lambda x: x[(x.index.get_level_values(0) >= a) & (x.index.get_level_values(0) <= z)] * v)(days(k)) for wt, a, z in parts for k, v in wt.items() if v]; g = pd.concat(o); n = g.prev_pos.abs().rename("money"); x = pd.concat([g, n], axis=1).groupby(level=[0, 1]).sum().reset_index(); c = x.coin.str.removesuffix("USD"); y = x.day.dt.year.clip(2022, 2026); x["before"] = x.ret + x.turn * c.map({q: bt.engine_cost(q) for q in c.unique()}); x["own"] = x.before - x.turn * LK.reindex(pd.MultiIndex.from_arrays([c, y])).to_numpy(); x["long"] = x.prev_pos.clip(lower=0); x["short"] = -x.prev_pos.clip(upper=0); s = x.groupby("day"); q = s[["ret", "own", "before", "long", "short", "money", "turn"]].sum().div(s.coin.nunique(), axis=0); q["coins"] = s.coin.nunique(); return q.rename(columns={"ret": "gain_engine_cost", "own": "gain_our_cost", "before": "gain_before_cost", "long": "held_long", "short": "held_short", "money": "held_by_all_strategies", "turn": "traded"})
+P = pd.read_pickle(O / "whole_rules_whole.pkl"); keys = jr.universe(json.loads((V / "portfolio.json").read_text())["made_utc"]); R = []
+for k, hs in P["held"]["new"].items(): U = frozenset(range(1, int(k) + 1)); R.append((jr.weights(hs, jr.boxes_and_losing(hs, U)[0], jr.RULES["distinct_bets"]["weights"], U, keys), W[int(k)]["test"]["start"], W[int(k)]["test"]["end"]))
+wt = lambda v: {b["key"]: b["weight"] for b in json.loads((V.parent / v / "portfolio.json").read_text())["books"]}
+X = {"replay": book(R), "v8": book([(wt("v8"), "2016-01-01", "2026-08-31")]), "v28": book([(wt("v28"), "2016-01-01", "2026-08-31")])}; ref = pd.read_pickle(O / "whole_b_daily.pkl"); print("replay against finding 82, largest gap", float((X["replay"].gain_engine_cost - ref).abs().max()), len(ref), "days; v28 Sharpe all windows", round(w.sh(X["v28"].gain_engine_cost), 3)); print("replay at a 20 % fall", up.at_fall(X["replay"].gain_engine_cost))
+t = pd.concat({k: v["2018":] for k, v in X.items()}, names=["book"]).reset_index(); assert t.day.max() <= pd.Timestamp("2026-08-31"); t.to_csv(H / "tables/bot_days.csv.gz", index=False, float_format="%.8g")
+print(t.groupby("book").agg(first=("day", "min"), last=("day", "max"), days=("day", "size"), long=("held_long", "mean"), short=("held_short", "mean"), all_=("held_by_all_strategies", "mean"), traded=("traded", "mean")).to_string()); print(t.groupby("book")[["gain_engine_cost", "gain_our_cost", "gain_before_cost"]].agg(w.sh).round(2).to_string())

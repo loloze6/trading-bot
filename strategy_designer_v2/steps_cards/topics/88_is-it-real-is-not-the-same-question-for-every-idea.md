@@ -14,6 +14,7 @@ When step 5 says "confirmed", does it mean the same thing for two ideas?
 - Of 208 books confirmed on the common record, **75 to 111 do not reach 2 when a day counts as one** (two sessions, own code each; `checkerc/STEP5_DAYS.md`). 58 fail in every way tried, 77 pass in every way, 73 depend on how the bets are counted. The first count (88) read the bets on one start of a fixed grid, which alone moves 97 of 159 books across the line: do not use its list.
 - In v28's replay, five names of two books were held together once (January to April 2019): under 365 shared days the rule for one bet answers "not comparable", which is taken as distinct.
 - **Does the stricter answer pick what goes on earning? Not shown** (2026-12-25, `twins_step5/later/RUN.md`): from t to the end of 2021, the strict group's later Sharpe less that of the group passing only its own test: -0.08 (0.15) or +0.08 (0.13), by the way bets are counted. The kept books cannot settle it (a weak one had to be strong later to be kept); 100 plans drawn at random, refused ones in, are being run. Under 2 in every way tried: 1 of v8's 15 and 5 of v28's 36: not sure alone, not refuted.
+- **On 100 plans drawn at random, refused ones in** (2026-12-25, finding 85, checked by a second session that had not seen the figures): books "confirmed" at the end of 2021 earned no more after than the others (-0.29 of Sharpe, error 0.29). The stricter t is a small link at best (+0.24, 0.10), the plan's own +0.15 (0.09); the past Sharpe +0.59 (0.22). A lead: the t may say something on ideas from a brief (14 books only), nothing on patterns seen in a record or on children, which were born on the years they are judged on: their mean t to 2021 is 1.5 to 1.8, the briefs' 0.05. **Settled on 80 briefs (finding 92, checked blind):** the stricter t ranks what follows, 0.35 (0.13), on the line of what was asked; the plan's own t 0.11 (0.13); neither finds a winner after cost.
 
 ## Why it matters
 The pool of ideas a portfolio is chosen from is "confirmed". If four in ten are not shown to be more than luck, the portfolio leans on them.
@@ -33,7 +34,7 @@ Recommended: C at any time; **between A and B, not before it is known whether th
 | | | | | |
 
 ## Status and next
-Under way on the study branch: the count redone by another session; and 100 plans drawn at random, refused ones in: t to the end of 2021 against what they earned after.
+Measured (2026-12-25). **Recommended to the operator: C now (identical positions are one bet). A as a way to ask every idea the same question, not as a way to earn more: nothing measured says it keeps better strategies, and it would send 75 to 111 of 208 "confirmed" to "inconclusive".** What did say something of the money that follows, in three samples, is the past Sharpe (findings 85, 92), which step 6 already reads. Waiting for the operator's word.
 
 ## Links
 `runs/study_1m/fast/twins_step5/`; topics 39, 45, 83, 87; `common/measures.md`; `05_verification/card.md`.

@@ -121,3 +121,39 @@ Right: ZEC; the fall is general and starts at the turn of 2025. Wrong: I expecte
 ## Next question
 **What makes the quarters in which many coins double** (2023-Q1, 2023-Q4, 2024-Q1), and is it the same thing as "rises last"? The bot, the basket and the later coins all live from those. Second: BTC held and the middle coin sold, month by month, at real costs and funding, on coins not used here.
 Not looked at: what holders do on the chains; sales by funds or teams; other exchanges than Binance; hourly behaviour of the coins that doubled.
+
+## Exchanges of tokens read as gains (2026-12-25, 17:40 Paris; asked by the study session after dig 19)
+**The fault.** The daily tables (`/root/later/perp.pkl`, `spot.pkl`) kept a coin's old price before it was exchanged for another number of coins, and one name for two different coins. **Mended once, in `exchanges.py`,** now the only reader of the two tables for `held.py` (and all that uses it), `time_coins.py`, `signs.py`, `check.py`, `held/check.py`, `../failed_rise/look.py`, `../elsewhere/coin_months.py`, `../opposites/`.
+| What | Coins |
+|---|---|
+| Exchanged, spot | COCOS 2021-01-23 x 1000; BTCST 2021-03-19 x 0.1; DREP 2021-04-02 x 100; SUN 2021-06-18 x 0.001; and four not known before: **VIDT 2022-11-09 x 0.1, BNX 2023-02-22 x 0.01, QUICK 2023-07-21 x 0.001, STRAX 2024-03-28 x 0.1** |
+| Exchanged, perpetuals | BNX 2023-02-22 (started at 0.0165 of its last price after 21 days) |
+| Name given to another coin | spot LUNA 2022-05-31; perpetuals PUMP 2025-07-10, LIT 2025-12-23 |
+| Ended at a dust price | VEN 2018 |
+
+**The rule that finds others:** a return after 2 days or more without a price, at a price over 1.25 times away, that is not in the lists, stops the reader. 22 such returns exist: the 13 above, and 9 coins that simply came back (TLM, MAVIA, AERGO, CTK, CVC, SLP, AIA, KEY, FTT). It cannot see an exchange made without a stop of 2 days; no daily step over 3 times up or 70 % down looked like one.
+**A second hole, found by the checker in dig 19 (17:50 Paris): days without prices.** Binance's MONTHLY files miss 26 to 28 February and 1 and 2 April 2022 for 47 perpetuals (NEAR, WAVES, KNC, FIL ...), so these coins fell out of the lists of March 2022. Its daily files have them: 242 coin-days filled (`data.py holes`); no other day has more than one coin missing. The reader now also stops when more than 5 coins have no price on a day. The engine's price files had this mended from the start (`../moving/bot_moving.py`): F11, F15, F16 are not touched.
+**Run again after both, compared figure by figure with the first tables: no conclusion changes.** Those quoted that move:
+| Fact | First | Now |
+|---|---|---|
+| F5 (bitcoin held, the others sold) | Sharpe 0.95 (0.42), t 2.05; 41, 6, 39, 90, 28 %; 523 bps a dollar; bot 1.94 with a quarter | **0.92** (0.42), t **1.99**; **35, 4,** 39, **94, 26** %; 520 bps; 1.93 |
+| F5's judge, places 101 to 160, versions 5 and 6 | 0.48 and 0.47; the others lose the account | **0.33 and 0.33**; the same |
+| F8 (doublings alone) | 73 of 106, 87 % on 3 days; since 2025 37 of 38; places 101 to 160 77 of 105 | 73 of 106, 89 %; 36 of 37; 79 of 107 |
+| F9 (its coins' rises of 50 to 100 %) | 74 | 75 |
+| Signs: age, beyond the swing | t 2.9 | t 2.7 |
+| Dig 19: rule less bot, all and since 2022 | A +0.08, +0.14; B -0.07, -0.05 | A +0.09, +0.15; B -0.08, -0.07 |
+| Dig 19: plain pair less bot, all and since 2022 | A +0.14, +0.31; B -0.02, +0.11 | A +0.14, +0.30; B **-0.06, +0.06** |
+| Dig 19: 200 coins sold, points a year | 30 as it was, 20 each day | **22, 13** |
+| `elsewhere`, average coin of July 2022 | +24.3 % | +26.2 % (still "rising") |
+
+F7 (-3.8 (2.3)) and F10 (-24 %, 30 of 100 above 0) are back at their first figures.
+**Not touched:** F1 (a middle is safe, and **the +754 % of 2021 stands:** none of the exchanged coins was among the 59 of 1 January 2021), F2, F3, F4 (11 seasons of 11, 13 of 15), F12, F13, F6, F9 (the bot's own coins). F11, F15 and F16: their engine files had these coins started afresh, no step over 4 times between two hours; LIT stood among the alike coins of early 2026 with the old coin's age: without it the gap of 2025-26 is 5.3 for 5.1.
+
+**The other programs, by reading (their hourly files are not on this machine; nothing run):**
+| Programs | Does an exchanged coin and its day enter? |
+|---|---|
+| `failed_rise/` (look, large, low, plain, shorts, why, who) | No: perpetuals from 2021, only BNX; its signals need 20 closes in a row and its gains start on a day with a price, so none crosses the stop of 21 days. New LIT and PUMP carried their old birthday: they may enter a quarter early |
+| `cells/`, `falls/scales`, `falls/forced`, `falling/hedge`, `falling/pool`, `scales`, `size`, `exits`, `recent` on "the 25 most traded" | No: before their stop the eight stood at places 82 to 177 of the 30 days' money, never in the 25; and most fill 3 to 6 hours only, less than a stop. LUNA of May 2022 in a month's average of 25 (`falling/`): old LUNA lost all, the new price reads -90 %: 0.4 point on that month |
+| `cells/why`, `cells/together` on places 26 to 75 | No: gains fill 3 hours only, across a stop there is none |
+| `rise/`, `crowd_long/`, all on our 25 coins or 15 named others | No such coin |
+| **`twins/` "wide", 2022 to 2024 (`recent/`)** | **NOT SETTLED:** it holds pairs among the 50 most traded across stops, and BNX was 43rd on 1 January 2023. Its author can tell in a line whether BNX was in a pair in the first half of 2023. To 2021: none was in the 50 at a half-year's start |

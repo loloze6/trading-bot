@@ -1,7 +1,7 @@
 """The sample NOT kept by its answer: which 100 plans. (topic 88; asked by the study session, 2026-12-25)   VENV_PYTHON later/draw.py   -> later/draw.csv
 RULE, committed before it is run. From every plan ever judged by step 5 (plans.py's list: 2,125, each criterion once): (1) books already among the 291 common records are out (same config); (2) one name a book: one drawn at random among the names of the same config; (3) 100 drawn at random, seed 2588, no quota: daily, 4-hour and hourly come in their natural share; confirmed and refused as they come. No answer is read by the rule; the list does not show it.
 A plan that cannot be run (no measure.py, a component's data missing) stays in the list, is said so, and is NOT replaced.
-MACHINES: premium 34, limits 33, patterns 33, balanced by hours: hourly 0.33 h, 4-hour 0.2, daily 0.08 (measured today, side by side in a light copy).
+MACHINES (the last 15 lines of premium were given to checker C while running, 2026-12-25; the draw is unchanged): premium 34, limits 33, patterns 33, balanced by hours: hourly 0.33 h, 4-hour 0.2, daily 0.08 (measured today, side by side in a light copy).
 Why this can't leak: the draw reads names, bars and configs, no result."""
 import csv, hashlib, json, re; from pathlib import Path
 import numpy as np

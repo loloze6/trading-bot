@@ -3,7 +3,7 @@ Why this can't leak: swing and answer to the average use the 90 days before the 
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
-HERE = Path(__file__).resolve().parent; D1 = pd.Timedelta("1D"); R = pd.read_csv(HERE / "tables/rows.csv.gz", parse_dates=["q"]); C = pd.read_pickle("/root/later/perp.pkl")["close"]; r = C.pct_change(fill_method=None).clip(-.95, 3); GOOD = {"age": 1, "new supply 12 m": -1, "share out": 1, "perp part": -1, "open to worth": -1, "funding 90 d": 1, "gain on BTC 365 d": 1, "under its top": 1, "traded to worth": -1, "swing": -1, "answer": -1}
+HERE = Path(__file__).resolve().parent; D1 = pd.Timedelta("1D"); R = pd.read_csv(HERE / "tables/rows.csv.gz", parse_dates=["q"]); sys.path.insert(0, str(HERE)); import exchanges as EX; C = EX.read("perp")["close"]; r = C.pct_change(fill_method=None).clip(-.95, 3); GOOD = {"age": 1, "new supply 12 m": -1, "share out": 1, "perp part": -1, "open to worth": -1, "funding 90 d": 1, "gain on BTC 365 d": 1, "under its top": 1, "traded to worth": -1, "swing": -1, "answer": -1}
 sw, an = [], []
 for q, x in R.groupby("q"): z = r.loc[q - 90 * D1:q - D1, x.coin]; m = z.mean(axis=1); sw += list(z.std()); an += [z[c].cov(m) / m.var() for c in z]
 R = R.sort_values("q", kind="stable"); R["swing"], R["answer"] = sw, an; X = R[R.coin != "BTCUSDT"].copy(); Y = X.q.dt.year; mk = X.groupby("q").gain.mean(); out = {}; ts = lambda k: round(float(k.mean() / (k.std() / k.notna().sum() ** .5)), 1)
