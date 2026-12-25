@@ -4,6 +4,7 @@ EXPECTED, written 2026-12-25 before any new answer is opened. Known then: the 12
  Step 5: 0 turn. The nearest: n 35 (t 2.41, 17 windows of 401 missing), 7 chances of 10 to stay. The t of the others moves by under 0.7.
  Step 6: 0 turn. None is at a bar: the least above holding is n 28 (0.10, 8 windows missing), the lowest Calmar n 35 (0.96 for 0.75). n 25 (41 missing) moves most, its Sharpe by 0.3 at most either way; the 9 with 4 to 8 missing by under 0.12.
  Proof one: the same days in all 12.
+READING (2026-12-25, 12 of 12 complete, old days identical in all): 0 turn in step 5, 0 in step 6, as said. The Sharpe moves by 0.05 at most (n 26, 8 windows were missing), t by 0.33 (n 28), Calmar by 0.11 (n 28). n 35, the nearest to a bar: t 2.41 -> 2.50, Calmar 0.96 -> 0.94 for 0.75. n 25, with 41 windows missing, moves by 0.02 only.
 WHY THIS CAN'T LEAK: the same plans, windows and warm-up rule as the records themselves; no window ends after 2026-08-31; nothing is chosen."""
 import csv, fcntl, json, os, shutil, subprocess, sys, time; from collections import Counter; from pathlib import Path
 os.environ["PRICE_SERIES"] = "spot"; [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]; HERE = Path(__file__).resolve().parent; MINE = HERE.parents[3]; COPY = Path("/root/whole_lean"); S = COPY / "strategy_designer_v2/steps_cards"; PY = "/root/venv/bin/python"; OUT = HERE / "C2b.csv"; DAYS = HERE / "days/C2b"
