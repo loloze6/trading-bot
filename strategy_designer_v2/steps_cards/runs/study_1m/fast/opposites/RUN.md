@@ -153,7 +153,7 @@ Part 1 counted the account selling 1 in all. In the pair the opposite has a quar
 **What the plain pair gives away, at 10 % a year of swing, points a year:** 2018-21 24.4 for the bot's 25.4 (-1.0); 2022-26 16.3 for 13.1 (+3.2); all 19.7 for 18.3 (+1.4).
 
 # Part 4. The one rule: the opposite stands aside while small coins are in season (variant 2; the plain pair of part 2 is variant 1, read and missed)
-## The rule, written and sent to the checker before any number (17:20 Paris)
+## The rule, written and sent to the checker before any number (17:11 Paris)
 **Reason.** The seller of small coins loses when they beat bitcoin for months on end (January to April 2021), and such stretches last because they feed on themselves: gains bring buyers. The bot lives on those stretches, so nothing is lost there by leaving it alone.
 1. **The lead of the small coins, L:** over the last **90 days**, the sum of (the average sold coin's move less bitcoin's move), each day of the list held that month, up to today's close. The average is taken as if every coin of the list were set again each day.
 2. **Tomorrow the opposite is held if L is at or under 0; it is out, both sides, if L is above 0.** No other threshold, no waiting time. Going in or out pays the full cost of both sides.
