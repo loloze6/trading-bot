@@ -28,6 +28,7 @@
 | 27 | C20 for v8 and v28: orders at 22:00 UTC, 2025-01 to 2026-08 | v8 0.04 % of the account a year, under the mark of 0.1; v28 0.19 %, over it | `two_evening.py` |
 | 28 | F16 settled (LONG.md): the money of 12 or 24 months close too | HOLDS: 16.8 (9.9) for 17.1 net in 2022-24, 9.5 (10.3) for 8.8; our coins' advantage is not shown | `fact_choice3.py` |
 | 29 | finding 76, v28's honest figure on whole records; test 3's records | HOLDS, rebuilt without the author's files: 67.6 % a year becomes 36.5 %, nearly all of it the size; test 3 had no hole for want of dates, but its own guard would not see one | `whole_own.py` |
+| 30 | v8's own final test (December), on whole records | HOLDS: passes the five checks, Sharpe 1.479 to 1.496; but it cannot see the last 20 months: v8 could have lost 16 % since January 2025 and still pass | `v8_final.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -802,3 +803,31 @@ Part 19 gave 11 to 14 on 73 of 100 of the nearest coins: the missing ones moved 
 **Test 3 (v28 against v8, 23 December): the deduction holds.** My rule on the joined prices: 5,306 coin-windows to 2021 and 13,540 from 2022 would run, none is refused for want of dates: the author's counts. And my own run of the 42 strategies in 2025-26 has 5,040 of 5,040.
 - **But the tool's guard would not see such a hole.** `path_to_live.py`, `choice`, asks only that each strategy has ANY row on each coin. The nine coins' missing windows would pass it.
 - The one doubt left (2026 hours of XLM, UNI, LINK, SHIB, SOL, fetched the day before) could move 2026 by at most 1.8 % of the account for v28 and 0.7 % for v8, both upwards. Test 3's record gives v28 -7.9 % and v8 -1.1 % for 2026: a book without its hourly losses would not show that.
+
+## 30. v8's own final test, read again on whole records
+**HOLDS: v8 passes December's five checks with every missing window in.** (`v8_final.py`; conditions df327b75a82 and reading 3bb032dc4de committed before any new window was read.)
+
+1. **December's figures come back from the old records with my code:** the five, largest gap 0.000000000000001.
+2. **The holes:** 1,766 coin-windows asked by my rule, 163 absent, 40 of them in 2026: the author's counts. I ran all 163 myself: 162 run, XLM's window 8 of one strategy stops in the engine for me too (a hole in XLM's prices in early 2018). My 175,214 bars and the author's: the same windows, no gap.
+3. **The five checks:**
+
+| | Line | December | Whole, claimed | **Whole, mine** | Mine, own costs and funding |
+|---|---|---|---|---|---|
+| Sharpe | above 0 | 1.479 | 1.496 | **1.496** (0.34) | 1.437 |
+| Less holding's | above 0 | 1.104 | 1.101 | **1.101** | 1.042 |
+| Lowest, one window out | above 0 | 1.376 | 1.396 | **1.396** | 1.331 |
+| Calmar | above 0.75 | 1.312 | 1.362 | **1.362** | 1.245 |
+| Trades a day | 0.01 | 1.42 | 1.51 | **1.511** | |
+
+Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04 to 1.56). DASH and FET have no measured cost: the engine's kept.
+
+4. **The pass line is December's, unchanged.** `rule.yaml` was last changed on 30 November; the file at the commit named by the test equals today's; the test's record of 2 December 22:23 UTC, before any run, already holds the strategies, weights and coins, and names step 6's checks. The same five thresholds are in its result.
+
+5. **What the test does not see.** The five checks are read over 2017 to 2026 as one block. From January 2025 alone, whole records: Sharpe -0.03, -0.2 % a year (error 5), Calmar -0.04. By year 2025 +3.5 %, 2026 -5.9 % (December showed -3.1); the hourly strategies in 2026: Sharpe -2.5, absent in December.
+- **v8 could have lost 16 % on these coins since January 2025 and the test would still pass;** Calmar is the first to fail, just beyond.
+- Is a stretch like this one normal for it? Drawn from its days to 2024 (blocks of 60), 20 months as poor come 2 times in 100; but one of the four whole stretches of that length before it made nothing either (-0.5 % a year), and then it recovered.
+
+**For someone whose v8 has made nothing since January 2025:** "The test says that v8's long record, on coins it was not chosen on, is real and was not made by the missing results; it does not say that v8 still works, because most of that record is older than 2025, on these coins too it has made nothing since, and the test would have passed even with a 16 % loss over those months."
+
+**To say beside it:** these coins were new to v8 in December, no longer now. Same prices as December (Kraken spot, not the futures it trades), no stop, no account limit.
+**Files opened:** the test's record and `report.md` in `final_tests/final_XLM-SOL-DASH-UNI-LINK-FET-SHIB`; the 15 strategies' records under that name (last bar checked: none after 31 August); the plans' configs; `kraken_<the 7 coins>USD` 1h, 4h, 1d; the author's `later/final_v8`; `rule.yaml` and the test's first record on GitHub. Not opened: days after 31 August, ICP, CVX, QNT, MANA.
