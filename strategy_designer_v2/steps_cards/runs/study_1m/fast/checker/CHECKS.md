@@ -25,6 +25,7 @@
 | 24 | finding 64 (B35), forced sales and the return after a shared fall | HOLDS: link -0.04 for -0.06; a third gauge, positions closed on Binance, says no too | `forced_fetch.py`, `fact_forced.py` |
 | 25 | C20, Kraken's books empty at 22:00 UTC | HOLDS: 8 evenings of 8 since June, 0 of 4 before; 26.5 bps a side for 9.4, back in two minutes | `fact_evening.py` |
 | 26 | v28 against v8, full files and my own run of the 42 strategies | "no difference shown" is what the figures support: v28 +55 (52) euros a year at equal swing; the files had a hole in 2025-26, and the claimed line HOLDS MORE WEAKLY once it is out | `two_engine.py`, `two_verdict.py`, `two_holes.py`, `fact_two.py`, `fact_two_whole.py`, `two_falls.py`, `two_bars.py`, `two_fourteen.py` |
+| 27 | C20 for v8 and v28: orders at 22:00 UTC, 2025-01 to 2026-08 | v8 0.04 % of the account a year, under the mark of 0.1; v28 0.19 %, over it | `two_evening.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -725,3 +726,20 @@ HOLDS MORE WEAKLY: the code is right, the days were not all there. Their conclus
 | No difference shown | Supported. A true lead of v28 up to about 160 euros a year, or of v8 up to about 50, could hide |
 
 **What cannot be said.** Which will earn more from now on: both were chosen knowing these years and these coins, so every level is flattered. That v28 falls less: I said so from the partial files, and it was wrong. That dropping the hourly strategies would help: they were looked at after their loss was seen. Left out: stops, orders above 250 USD, the evening minute of C20.
+
+## 27. What Kraken's evening minute (C20) would cost v8 and v28
+**v8 is under the mark set before (0.1 % of the account a year), v28 is over it.** (`two_evening.py`, conditions committed before the count.) Only the hourly strategies can send an order at 22:00 UTC: the bot rescales at midnight only. My engine run, live size, one net order a coin, 2025-01 to 2026-08.
+
+| | v8 (3 hourly) | v28 (8 hourly) |
+|---|---|---|
+| Net orders a year at 22:00 UTC; evenings with one | 274; 47 of 100 | 1,123; 95 of 100 |
+| Money traded then, % of the account a year; share of all it trades | 24; 0.5 of 100 | 106; 0.7 of 100 |
+| **Extra cost, % of the account a year, middle case** | **0.04** | **0.19** |
+| If every order paid what 9 in 10 stay under (50 bps) | 0.10 | 0.43 |
+| Order: middle; 9 in 10 under; largest, % of the account | 0.007; 0.25; 1.2 | 0.005; 0.29; 0.63 |
+| Largest order at the worst cost I read (99 bps); at GRT's 1,900 of 24 December | 0.012 %; 0.23 % | 0.006 %; 0.12 % |
+
+All 24 coins; most money on ETH, TRX, LINK for v8, on TRX, BTC, SHIB for v28. The hour is not a busy one: 1 to 2 of 100 of the hourly strategies' money, where an even spread gives 4.
+**To say beside it:** the extra (17 bps a side in the middle case) is that of 250 USD on 8 coins and 8 evenings since June 2026, laid on 20 months of trades as if it had always been there. By C20 the cost is back near normal two minutes later.
+
+**The positions**, bar by bar, are in `two_positions.csv.gz` (425,689 rows, a row where a strategy trades; read the header of `two_positions.py` first: before any weight, and a window's restart is flagged).
