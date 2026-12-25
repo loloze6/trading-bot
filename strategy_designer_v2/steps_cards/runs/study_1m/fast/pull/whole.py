@@ -4,10 +4,12 @@ a: the replay without hindsight, the SAME strategies and weights at each date as
 proof: a common record read back through this file's own way in (days only, value rebuilt from the daily returns) gives the boxes, t and daily returns of the shared code.
 b: today's rules on whole records (common record + fill + fill_all): (1) who is chosen among v28's 283 candidates (combine/update.select, untouched); (2) the honest figure: portfolio_rule_judge on its 229 books, every step remade.  -> tables/whole_b.json, whole_b_who.csv
 Shared code is not changed: only the function that reads a common record's days is replaced in this process, by the same rows plus the missing windows; the judge's pickles go to /root/pull/judge_whole.
+rules committed | whole, then compare (asked 08:37 Paris, written before its figures): the rule in force ("distinct_bets") against the one before it ("today" in judge_rule.py: brief order, 1 / the most crowded box), the same 229 books, on the committed records and on whole ones. Read: Sharpe and gain by period and year, paired by day; the error of the difference of Sharpe from blocks of 30 days drawn again together (2,000); the gain at one swing, error by weeks; at the engine's costs and at ours.  -> tables/whole_rules.csv
+ Check first: the committed side must give +67.6 % (2.12) and +39.4 % (1.57), runs/A1220_NEXT_VERSION_RUN.md. EXPECTED: the new rule stays ahead to 2024, by less; in 2025-26 it may fall behind, because it holds more short-bar strategies; the difference over all under 2 errors. Whatever comes, no rule is changed from it.
 NOT remade, said beside the result: step 5's "confirmed" on each common record (it needs every bar's forecast, not kept for the old windows) and step 6 on the research record (another record, its own coins).
 Known small differences of a filled window: the position at its very last close is not known (it earns nothing inside the window), taken equal to the day before's.
 Why this can't leak: finished plans on past windows; the rules at step k read windows 1 to k only, as in the judge; nothing after 2026-08-31 exists in the windows."""
-import os, sys, warnings; warnings.filterwarnings("ignore"); what = sys.argv[1]; os.environ["PRICE_SERIES"] = "spot"; os.environ.setdefault("STUDY_CACHE", "/root/study_cache"); os.environ["PORTFOLIO_RULE_JUDGE_CACHE"] = "/root/pull/judge_whole" if what == "b" else "/root/study_cache/judge"
+import os, sys, warnings; warnings.filterwarnings("ignore"); what = sys.argv[1]; os.environ["PRICE_SERIES"] = "spot"; os.environ.setdefault("STUDY_CACHE", "/root/study_cache"); os.environ["PORTFOLIO_RULE_JUDGE_CACHE"] = "/root/pull/judge_whole" if what == "b" or sys.argv[2:] == ["whole"] else "/root/study_cache/judge"
 import gzip, json, time; from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; FA = HERE.parent; sys.path[:0] = [str(FA.parent), str(FA)]; T = HERE / "tables"; O = Path("/root/pull")
@@ -70,4 +72,30 @@ def b():
     pd.DataFrame(R).to_csv(T / "whole_b_who.csv", index=False); patch(); keys = jr.universe(p["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 4); res, S = jr.judge(["distinct_bets"], keys, 0, None, 3); r = res["rules"]["distinct_bets"]; h = r.pop("held_by_step"); old_h = json.load(gzip.open(V / "honest.held.json.gz"))["distinct_bets"]
     out = {"committed": json.loads((V / "honest.json").read_text())["rules"]["distinct_bets"]["figures"], "whole": r["figures"], "held mean": r["held_mean"], "admitted mean": r["admitted_mean"], "same strategies held, by step": {k: f"{len(set(v) & set(old_h[str(k)]))} of {len(old_h[str(k)])} and {len(v)}" for k, v in h.items()}, "optimal": r["all_solved_to_optimality"]}; (T / "whole_b.json").write_text(json.dumps(out, indent=1, default=str) + "\n"); S[("distinct_bets", 0)].to_pickle(O / "whole_b_daily.pkl"); (O / "whole_b_held.json").write_text(json.dumps(h)); print(json.dumps(out, indent=1, default=str))
     ref = pd.read_csv(V / "honest.daily.csv.gz", index_col=0, parse_dates=True).iloc[:, 0]; print(table(ref, S[("distinct_bets", 0)]).to_string())
-if __name__ == "__main__": pd.set_option("display.width", 300); pd.set_option("display.max_columns", 30); {"a": a, "b": b, "proof": proof}[what]()
+RU = {"new": "distinct_bets", "before": "today"}
+def rules(which):
+    if which == "whole": assert "\nEND" in (O / "fill_all.log").read_text(); patch()
+    keys = jr.universe(json.loads((V / "portfolio.json").read_text())["made_utc"]); assert len(keys) == 229; jr.build_cache(sorted(DIR.values()), 3); jr.day_window(); res, S = jr.judge(list(RU.values()), keys, 0, None, 3); out = {}
+    for n, r in RU.items():
+        q = res["rules"][r]; o = []; print(which, n, json.dumps(q["figures"], default=str), "held", q["held_mean"], "optimal", q["all_solved_to_optimality"], flush=True)
+        for k, hs in q["held_by_step"].items():
+            U = frozenset(range(1, int(k) + 1)); w = jr.weights(hs, jr.boxes_and_losing(hs, U)[0], jr.RULES[r]["weights"], U, keys); s, z = W[int(k)]["test"]["start"], W[int(k)]["test"]["end"]
+            for h, v in w.items():
+                f = O / "days" / f"{jo.name(h)}.pkl"
+                if not f.exists(): bt.book_days(up.record_dir(jr.ROWS[h]), cn.common_record_coins()).set_index(["day", "coin"])[["ret", "prev_pos", "turn"]].to_pickle(f)
+                x = pd.read_pickle(f); m = missing(h) if which == "whole" else None; x = x if m is None else pd.concat([x, m]); x = x[~x.index.duplicated()]; i = x.index.get_level_values("day"); o.append((x[(i >= s) & (i <= z)].fillna(0) * v).assign(bar=jr.ROWS[h]["bar"]).reset_index())
+        x = pd.concat(o); eng = x.coin.map({c: bt.engine_cost(c.removesuffix("USD")) for c in x.coin.unique()}); x["net"] = x.ret + x.turn * eng - x.turn * 9.5e-4 * .82 - x.prev_pos.clip(lower=0) * .000237; N = x.groupby("day").coin.nunique(); e = S[(r, 0)]; mine = x.groupby("day").ret.sum() / N; print("  days rebuilt against the judge: largest gap", float((mine - e).abs().max()), flush=True)
+        out[n] = pd.DataFrame({"engine": e, "own": x.groupby("day").net.sum() / N, "own 1h": x[x.bar == "1h"].groupby("day").net.sum().reindex(N.index).fillna(0) / N}); out[n].attrs = {}
+    pd.to_pickle({"days": out, "figures": {n: res["rules"][r]["figures"] for n, r in RU.items()}, "held": {n: res["rules"][r]["held_by_step"] for n, r in RU.items()}}, O / f"whole_rules_{which}.pkl")
+def compare():
+    P = {"2018-21": ("2018", "2021"), "2022-24": ("2022", "2024"), "2025-26": ("2025", "2026"), "2022-26": ("2022", "2026"), "all": ("2018", "2026")} | {str(y): (str(y),) * 2 for y in range(2018, 2027)}; R = []; g = np.random.default_rng(20261225)
+    for which in ("committed", "whole"):
+        D = pd.read_pickle(O / f"whole_rules_{which}.pkl")["days"]
+        for c in ("engine", "own"):
+            Z = pd.concat({n: D[n][c] for n in RU}, axis=1).fillna(0)
+            for p, (a_, b_) in P.items():
+                z = Z[a_:b_]; x, y = z.new, z.before; n = len(z); m = int(np.ceil(n / 30)); st = g.integers(0, n, (2000, m)); ix = ((st[:, :, None] + np.arange(30)) % n).reshape(2000, -1)[:, :n]; q = lambda v: (lambda u: u.mean(1) / u.std(1, ddof=1) * 365 ** .5)(v.to_numpy()[ix]); e = float((q(x) - q(y)).std()); d = 1e4 * (x * y.std() / x.std() - y); wk = d.groupby(d.index.to_period("W")).sum(); ew = float(((wk - wk.mean()) ** 2).sum() ** .5 / n)
+                R.append({"records": which, "costs": c, "years": p, "Sharpe new, before": f"{sh(x):.2f}, {sh(y):.2f}", "difference (error)": f"{sh(x) - sh(y):+.2f} ({e:.2f})", "bps a day, new at the other's swing, less it (error)": f"{d.mean():+.2f} ({ew:.2f})", "link": round(float(x.corr(y)), 2)})
+    R = pd.DataFrame(R); R.to_csv(T / "whole_rules.csv", index=False); print(R.to_string())
+    for w_ in ("committed", "whole"): print(w_, {n: up.at_fall(d.engine) for n, d in pd.read_pickle(O / f"whole_rules_{w_}.pkl")["days"].items()}, "own costs", {n: up.at_fall(d.own) for n, d in pd.read_pickle(O / f"whole_rules_{w_}.pkl")["days"].items()})
+if __name__ == "__main__": pd.set_option("display.width", 300); pd.set_option("display.max_columns", 30); {"a": a, "b": b, "proof": proof, "compare": compare, "rules": lambda: rules(sys.argv[2])}[what]()
