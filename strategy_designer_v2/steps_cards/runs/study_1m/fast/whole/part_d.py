@@ -40,6 +40,7 @@ def one(j):
 def run(group=None, only=None):
     done = {r["n"] for r in csv.DictReader(OUT.open())} if OUT.exists() else set()
     for j in JOBS:
+        if j["n"] > 22: continue      # lines 23 to 36 went to the limits session, group 3 to the twins session (the study session, 2026-12-25)
         if str(j["n"]) in done or (group and j["group"] != group) or (only and str(j["n"]) != only): continue
         one(j); g = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True); g("add", "D.csv", "days/D"); g("commit", "-qm", f"whole D: record {j['n']} of 56 made again in full\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_012maTgUivTTZEsnnDDSvRT9"); p = g("push", "-q", "origin", "study-1m-premium-20261223"); p.returncode and print("push:", p.stderr[-300:], flush=True)
 def read():
