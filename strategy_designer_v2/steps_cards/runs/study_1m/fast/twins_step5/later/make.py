@@ -6,10 +6,11 @@ THE ANSWER AT THE END OF 2021: step 5's own code (make_verdict: run_measure, che
 COMPLETE: every coin-window common_record.coin_windows asks is in the chart file; if not, the line says so and the plan is not used until made whole. A plan that fails is said so and NOT replaced.
 TOPIC 87: PEPE's and SHIB's close is read from their price file before the traded share and the cases are made. SHIB's data start on 2021-11-30 and PEPE's in 2023: neither is used before 2022 (90-day rule), so no t to the end of 2021 is touched.
 RESUMES: a plan with its .json and its line is not run again; commit after each one or at the end.
+SECOND DRAW (first ideas, draw2.py): the same program with SAMPLE=2 before it reads draw2.csv and writes made2/.
 Why this can't leak: the cases and the answer at the end of 2021 read no window ended later; no window ends after 2026-08-31; the 25 coins are named by common_record_coins()."""
 import csv, json, os, re, shutil, subprocess, sys, tempfile, threading, time; from collections import Counter; from pathlib import Path
 os.environ["PRICE_SERIES"] = "spot"; [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]
-HERE = Path(__file__).resolve().parent; COPY = Path(os.environ.get("WHOLE_COPY", "/root/whole_copy2")); S = COPY / "strategy_designer_v2/steps_cards"; PY = sys.executable; MADE = HERE / "made"; END = "2021-12-31"; LOCK = threading.Lock()
+HERE = Path(__file__).resolve().parent; COPY = Path(os.environ.get("WHOLE_COPY", "/root/whole_copy2")); S = COPY / "strategy_designer_v2/steps_cards"; PY = sys.executable; NTH = os.environ.get("SAMPLE", ""); MADE = HERE / ("made" + NTH); END = "2021-12-31"; LOCK = threading.Lock()
 sys.path[:0] = [str(S / p) for p in ("orchestration/common_record/helper", "05_verification/helper", "common", "../../live_preparation/coin_choice/helper")]
 F = "n,bar,run,id,asked,present,left out,seconds,note".split(",")
 def early_answer(rec, plan_text, code, W):
@@ -59,7 +60,7 @@ def write(line, machine):
 def main(machine, side="3"):
     from concurrent.futures import ThreadPoolExecutor
     import pandas, common_record, backtest, make_verdict
-    J = [r for r in csv.DictReader((HERE / "draw.csv").open()) if r["machine"] == machine]; out = MADE / f"{machine}.csv"; done = {r["n"] for r in csv.DictReader(out.open()) if r["note"] == ""} if out.exists() else set(); todo = [r for r in J if r["n"] not in done]; print(len(J), "asked,", len(todo), "to make", flush=True)
+    J = [r for r in csv.DictReader((HERE / f"draw{NTH}.csv").open()) if r["machine"] == machine]; out = MADE / f"{machine}.csv"; done = {r["n"] for r in csv.DictReader(out.open()) if r["note"] == ""} if out.exists() else set(); todo = [r for r in J if r["n"] not in done]; print(len(J), "asked,", len(todo), "to make", flush=True)
     def go(r):
         try: one(r)
         except BaseException as e: write(dict(zip(F, [r["n"], r["bar"], r["run"], r["id"], "", "", "", "", "FAILED " + repr(e)[:200]])), machine); print("FAILED", r["n"], repr(e)[:400], flush=True)
