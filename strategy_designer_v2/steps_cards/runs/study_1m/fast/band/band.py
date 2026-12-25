@@ -11,7 +11,8 @@ COUNTS, v28 and v8, dollars:
   3 WHAT THEY BRING: the coin's move over the next 4 and 24 hours on the order's side, bps a dollar traded, before cost and after the coin's own cost of that year (one side); small beside large, undone within 4 hours beside not. (Undone is known only afterwards: a description.) Error: weeks redrawn whole. Funding left out.
   4 WHAT A BAND WOULD SPARE, dollars only: no order until the target is off by more than 10, 20, 30 % of the usual size SO FAR, then to the target; a target of 0 or on the other side is always followed.
      THE QUESTION GOES ON (three variants, asked of the study session first) ONLY IF one of the three spares more than 10 % of v28's dollars.
-CHECK FIRST: dollars traded a day without the midnight setting against the checker's own count (two_live_own.json, "true").
+CHECK FIRST: dollars traded a day against the checker's own count (two_live_own.json, "true").
+  CORRECTED after the first run (the check only, no count changed): the checker divides 20 months of trades by its 1,704 days from 2022, and nets the strategies' trades at their plain weight; `plain` does the same. My first line divided by the days counted and never set the money again: 36.8 beside 14.2.
 EXPECTED: v28: under 10 % of the usual size 5 to 15 % of the dollars, under 30 % about 40; undone within 24 h about 40 %, mostly hourly bars; small orders bring no less than large ones, within the errors; a band of 10 % spares under 3 %, of 30 % about 10: near the line. v8: less of everything.
 Why this can't leak: positions and prices to 2026-08-31; the band's usual size is the past's; the moves after an order are read as outcomes only."""
 import hashlib, json, sys; from pathlib import Path
@@ -40,6 +41,10 @@ def bot(v, midnight=True):
         if L > 3: N = N * 3 / L; capped += 1
         T[i] = N; O[i] = N - pre; AC[i] = A
     O[np.abs(O) < 1e-6] = 0; return T, O, D, AC, capped, ra
+def plain(v):
+    p = json.loads((ROOT / f"trading-bot/portfolios/{v}_24coins/portfolio.json").read_text()); w = {hashlib.md5(s["research"]["key"].encode()).hexdigest()[:12]: s["weight"] for s in p["strategies"]}; cs = p["coin_scaling"]; U = np.array([w.get(s, 0.) for s in SI])[:, None] * p["size"] * cs["correlation_factor"] * np.array([cs["coin_scalar"][c + "USD"] for c in CO])[None] / 24; q = np.zeros((len(SI), 24)); s = 0.
+    for i in range(n): dr = q * (1 + r[i]) / (1 + q * r[i]); q = np.where(np.isnan(ROW[i]), dr, ROW[i]) * (not cut[i]); s += np.abs((U * (q - dr)).sum(0)).sum()
+    return s
 def usual(T): t = np.abs(T).copy(); t[out] = np.nan; h = t > 1e-6; return np.nansum(t, 0) / h.sum(0), np.nanmean(t, 0)
 def undone(O, AC, k):
     u = O * AC[:, None] / PX; u = u.copy(); best = np.zeros((n, 24)); cum = np.zeros((n, 24))
@@ -53,18 +58,18 @@ def band(T, b, all_hours):
     t = np.abs(T).copy(); t[out] = 0; h = np.zeros(24); ra = 0.; m = np.ones_like(t) if all_hours else t > 1e-6; m[out] = 0; us = np.divide(np.cumsum(t, 0), np.maximum(np.cumsum(m, 0), 1)); us = np.vstack([np.zeros(24), us[:-1]]); d = np.zeros((n, 24))
     for i in range(n):
         h = h * (1 + r[i]) / (1 + float((h * r[i]).sum())); go = (np.abs(T[i] - h) > b * us[i]) | (np.abs(T[i]) < 1e-6) | (np.sign(T[i]) != np.sign(h)); nw = np.where(go, T[i], h); d[i] = np.abs(nw - h); h = nw
-    return float(d[~out].sum())
+    return np.array([d[~out & m].sum() for m in (ix.year > 0, ix.year == 2025, ix.year == 2026)])
 if __name__ == "__main__":
     R = {"hours without a price, filled forward": HO, "hours counted": int((~out).sum())}; pc = lambda x: round(100 * float(x), 1); ref = json.loads((F / "checker/two_live_own.json").read_text()); days = (~out).sum() / 24
     for v in ("v28", "v8"):
-        T, O, D, AC, capd, _ = bot(v); O0 = bot(v, False)[1]; a = np.abs(O) * ~out[:, None]; tot = a.sum(); z = {}; R[v] = z; UA, UB = usual(T); pa = np.abs(D); pa = pa / np.maximum(pa.sum(1, keepdims=True), 1e-12)
-        z["traded a day, % of the account: as the bot; without the midnight setting; the checker's"] = [pc(tot / days), pc(np.abs(O0)[~out].sum() / days), next(x[v].get("true") for k, x in ref.items() if k.startswith("traded a day") and "own size" in k or k.startswith("traded a day") and "its size" in k)]; z["orders a day; hours at the cap of 3"] = [round(float((a > 0).sum() / days), 1), capd]; z["usual size of a coin, % of the account: middle, least, most"] = [pc(np.median(UA)), pc(UA.min()), pc(UA.max())]; z["who makes the dollars, of 100"] = {b: pc((a * pa[:, k]).sum() / tot) for k, b in enumerate(G)}
+        T, O, D, AC, capd, _ = bot(v); a = np.abs(O) * ~out[:, None]; tot = a.sum(); z = {}; R[v] = z; UA, UB = usual(T); pa = np.abs(D); pa = pa / np.maximum(pa.sum(1, keepdims=True), 1e-12)
+        z["traded a day, % of the account"] = pc(tot / days); z["CHECK, over 1,704 days: counted as the checker; the checker's; as the bot, all hours"] = [round(100 * plain(v) / 1704, 2), next(x[v].get("true") for k, x in ref.items() if k.startswith("traded a day") and "own size" in k or k.startswith("traded a day") and "its size" in k), round(100 * float(np.abs(O).sum()) / 1704, 2)]; z["orders a day; hours at the cap of 3"] = [round(float((a > 0).sum() / days), 1), capd]; z["usual size of a coin, % of the account: middle, least, most"] = [pc(np.median(UA)), pc(UA.min()), pc(UA.max())]; z["who makes the dollars, of 100"] = {b: pc((a * pa[:, k]).sum() / tot) for k, b in enumerate(G)}
         for nm, U in (("usual size when it holds", UA), ("usual size over all hours (finding 6)", UB)):
             q = np.abs(O) / U; z["1 SMALL, " + nm] = {f"under {int(100 * b)} %": {"of 100 dollars": pc(a[q < b].sum() / tot), "of 100 orders": pc((a[q < b] > 0).sum() / (a > 0).sum())} | ({"by who, of 100 of these dollars": {g: pc((a * pa[:, k])[q < b].sum() / a[q < b].sum()) for k, g in enumerate(G)}, "adjusting a position kept, of 100 of these": pc((a * ((np.abs(T) > 1e-6) & (np.abs(T - O) > 1e-6) & (np.sign(T) == np.sign(T - O))))[q < b].sum() / a[q < b].sum())} if U is UA else {}) for b in (.1, .2, .3)}
         q = np.abs(O) / UA; un = {k: undone(O, AC, k) for k in (1, 4, 24)}
         z["2 UNDONE, of 100 dollars"] = {f"within {k} h": {"all": pc((a * x).sum() / tot), "small (under 30 %)": pc((a * x)[q < .3].sum() / a[q < .3].sum()), "large": pc((a * x)[q >= .3].sum() / a[q >= .3].sum()), "by who": {g: pc((a * x * pa[:, j]).sum() / (a * pa[:, j]).sum()) for j, g in enumerate(G)}} for k, x in un.items()}
         z["3 BRINGS, bps a dollar"] = {f"next {H} h": {"all": brings(O, a, H), "under 10 %": brings(O, a * (q < .1), H), "10 to 30 %": brings(O, a * ((q >= .1) & (q < .3)), H), "30 % and more": brings(O, a * (q >= .3), H), "undone within 4 h": brings(O, a * un[4], H), "not undone within 4 h": brings(O, a * (1 - un[4]), H)} | {g + " bars": brings(O, a * pa[:, j], H) for j, g in enumerate(G)} for H in (4, 24)}
-        z["own cost a side, bps, by dollars"] = round(float((a * K).sum() / tot), 1); b0 = band(T, 0, False); z["4 A BAND WOULD SPARE, of 100 dollars"] = {nm: {f"{int(100 * b)} %": pc(1 - band(T, b, h) / b0) for b in (.1, .2, .3)} for nm, h in (("usual size when it holds, so far", False), ("over all hours, so far (finding 6)", True))}; z["dollars the band's count finds with no band, over the bot's"] = round(b0 / tot, 3)
-    m = max(R["v28"]["4 A BAND WOULD SPARE, of 100 dollars"]["usual size when it holds, so far"].values()); R["THE QUESTION"] = "GOES ON: ask" if m > 10 else "ENDS: no band spares more than 10 %"
+        z["own cost a side, bps, by dollars"] = round(float((a * K).sum() / tot), 1); b0 = band(T, 0, False); z["4 A BAND WOULD SPARE, of 100 dollars"] = {nm: {f"{int(100 * b)} %": dict(zip(("all", "2025", "2026"), [pc(x) for x in 1 - band(T, b, h) / b0])) for b in (.1, .2, .3)} for nm, h in (("usual size when it holds, so far", False), ("over all hours, so far (finding 6)", True))}; z["dollars the band's count finds with no band, over the bot's"] = round(float(b0[0] / tot), 3); z["dollars by hour of the day UTC, of 100: 00:00, 01:00, the 22 others"] = [pc(a[ix.hour == 0].sum() / tot), pc(a[ix.hour == 1].sum() / tot), pc(a[ix.hour > 1].sum() / tot)]; z["orders of 00:00 taken back at 01:00, of 100 dollars of all"] = pc((a * un[1])[ix.hour == 0].sum() / tot); z["cost a year, % of the account"] = pc((a * K).sum() / 1e4 / days * 365)
+    m = max(x["all"] for x in R["v28"]["4 A BAND WOULD SPARE, of 100 dollars"]["usual size when it holds, so far"].values()); R["THE QUESTION"] = "GOES ON: ask" if m > 10 else "ENDS: no band spares more than 10 %"
     (HERE / "tables/band.json").write_text(json.dumps(R, indent=1) + "\n")
     for k, x in R.items(): print(k, x if not isinstance(x, dict) else "\n   " + "\n   ".join(f"{a}: {json.dumps(b)}" for a, b in x.items()))
