@@ -30,6 +30,7 @@
 | 29 | finding 76, v28's honest figure on whole records; test 3's records | HOLDS, rebuilt without the author's files: 67.6 % a year becomes 36.5 %, nearly all of it the size; test 3 had no hole for want of dates, but its own guard would not see one | `whole_own.py` |
 | 30 | v8's own final test (December), on whole records | HOLDS: passes the five checks, Sharpe 1.479 to 1.496; but it cannot see the last 20 months: v8 could have lost 16 % since January 2025 and still pass | `v8_final.py` |
 | 31 | finding 82: on whole records today's rules do not choose v28 | HOLDS, the same 33 found from other machines' records; but v28 less 3 strategies is a largest set too: the 8 other changes are the tie-break's | `choice_again.py`, `choice_again2.py` |
+| 32 | finding 83, v28 against v8 on "whole" records (test 3) | the figures come back, but its day files are not December's prices: on the bot's prices December's own +9.5 (3.2) comes back; it had no hole. Since 2023 still nothing: +2.0 (5.4) | `test3_again.py` |
 | 5 | `scales/share/large_moves.py` | HOLDS: no forecast knows its future | `check_large.py`, `large.json` |
 
 ## 1. `fast.py`
@@ -867,3 +868,22 @@ Without any one of the 7 coins it still passes (Sharpe 1.35 to 1.51, Calmar 1.04
 **Step 5's answers.** The remade records turn seven candidates to "confirmed". With those answers 228 are admitted, still 33 chosen, 31 of them the same.
 
 **To say beside it:** "not chosen" is true and means little for eight of the eleven. What it says of v28 is narrow and solid: **three of its strategies would not be there** on whole records, two hourly ones because they are shown to lose, one 4-hour one because it repeats others. Nothing here compares gains, and no portfolio is proposed: these are the years everything was chosen on.
+
+## 32. Finding 83: v28 against v8 on whole records (test 3)
+**The figures HOLD; what they are called does not.** (`test3_again.py`, conditions committed before any figure, 56b8efce7d2: my own sizing, measured costs, whole units and lead.) Points a year, error by days in brackets.
+
+| Lead of v28 on v8 | All, 2016-26 | From 2022, sized again there | 2023-26 | v28, % a year | v8, % a year |
+|---|---|---|---|---|---|
+| Finding 83, "whole" | +7.4 (3.1) | +5.3 (4.8) | +0.7 (5.3) | 59.5 | 48.1 |
+| Mine, on the same days | +7.1 (3.1) | +5.2 (4.8) | +0.5 (5.3) | 58.9 | 48.1 |
+| **Mine, 2025-26 on the bot's prices (my engine run)** | **+9.5 (3.2)** | **+8.1 (4.9)** | **+2.0 (5.4)** | **63.5** | **48.7** |
+| December's test 3 | +9.5 (3.2) | | | 63.6 | 48.7 |
+
+**Why 59.5 for 63.6: neither the holes nor the costs. The prices, through the size.**
+- Its days from 2022 are `later/two`'s, on BINANCE's perpetual prices; December's test 3 was on the joined prices, the ones the bot decides on. `pull/tests.py` calls them joined: a slip.
+- On those prices v28's worst fall (July 2025 to August 2026) is deeper, 21.4 against 20.1 % at the factors, so the rule gives it 6 % less money, in every year alike. Its Sharpe hardly moves (2.61 for 2.62). At December's sizes the same days give 63.7 %.
+- **December's test 3 had no hole.** At its own sizes, my days give its yearly figures back to 0.1 point in each of the years 2016 to 2021 (whole spot records) and to 0.0 in 2025 and 2026 (my own run), for both portfolios. In 2022 to 2024, where I only have Binance's prices, the gaps are 0.5 to 3.5 points.
+
+**What stays true.** The lead since 2022 is the year 2022: by year +27, -15, +12, +18, -11; 2023-26 is +2.0 (5.4; 6.1 if days are taken by blocks of 30). By the test's own rule (one error, and above 0 since 2022) the answer is BETTER, as in December; at two errors, from 2022 alone, it is not shown: 1.7 errors. Part 26 said the same.
+
+**To say beside it:** "test 3 on whole records" should be withdrawn as a correction of December's figure: +9.5 stands. 2022 to 2024 on the bot's prices for all 42 strategies would close the last gap; about 8,500 engine windows, not run. The five newer coins to 2021 are the author's run, taken as given.
