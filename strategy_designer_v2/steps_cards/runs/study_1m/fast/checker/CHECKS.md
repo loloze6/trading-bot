@@ -1003,3 +1003,21 @@ Coin choice is small and the same in both kinds of years, 2025-26 included (8 (3
 **Who.** The longs, in 2022 as in 2025-26: v8's longs 46 (12) to -42 (22) in 2022 and -22 (10) in 2025-26. Its shorts did not fall: +117 (37) in 2022, 31 (17) since. All 15 strategies of v8 are lower a dollar held in the hard years; 3 make half of the fall (`cb9e472d5d4b` hourly, `0bc80c536cd5`, `9d13cf087af8`). In the replay 68 of 92 are lower, 6 make half.
 
 **To say beside it:** "v8 has been right less often since 2025; how much less than chance would show cannot be told from nine years. What stopped paying is being in the market on the right days; choosing among coins paid as before, little." v8 was chosen knowing all these years, which raises its good ones.
+
+# Part 37. Dig 19: the one rule, answered before any number (17:20 Paris, 25 December)
+The rule: `opposites/RUN.md` part 4, first committed fab739cbb30 (opposite out, both sides, when the small coins' lead over 90 days is above 0). **No result of it computed by me; only the number of coins in list B was counted** (`opposites_b.py`, `.json`).
+
+**The two choices: both right.** (1) The list held in each past month: today's list holds the coins that traded most in the last 90 days, often because they rose; it would push the lead up. Theirs is exactly minus what the seller earned, before funding and fees. (2) Both sides out: bitcoin kept alone would be another idea, a bet on the market, which the bot already makes.
+
+**What list B really is (my lists)**
+
+| | Coins in places 101 to 160 |
+|---|---|
+| Spot: first month with 15 | November 2020 (16), 52 in January 2021, 60 from February |
+| Perpetuals: January 2022, June 2022, December 2022, from July 2023 | 23, 29, 33, 60 |
+| UNFI, June 2022 | place 103, one of **29** |
+
+- So B has nothing of 2018 to 2020, and with 90 days needed first it speaks from about February 2021, in the middle of the one season that matters. "Over all days" on B is nearly "2022-26" again.
+- UNFI weighed 1/29 there. At 11.3 times its share on the mark that is 39 % of the sold side: over 3 % of the account as soon as the sold side is over 7.7 % of it (their range: 4 to 15 %).
+
+**To settle before the run:** see the message's five points, kept in `RUN.md` of the dig if accepted: the first 90 days and the change from spot to perpetuals; the share of the day, not the average, in the 3 %; the plain pair as second yardstick; the calendar shifted at random; one day late on all years.
