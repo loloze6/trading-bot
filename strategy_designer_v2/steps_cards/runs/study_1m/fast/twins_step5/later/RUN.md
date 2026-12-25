@@ -132,7 +132,7 @@ Gap first less child: 0.72 (0.17); as large in 1 of 2,000 deals of the labels; r
 **What is left to draw from:** 1,605 books without a record and not among the 100: 251 from a brief (written here as 153 briefs, wrong: those were idea families; it is 84 briefs, 248 books, draw2.py), 229 from a pattern, 1,090 children, 35 under names of two kinds.
 
 
-# The second draw: ideas from a brief alone, read once, 2026-12-25 19:33 Paris (reading2.py; sample2.json, sample2.csv)
+# The second draw: ideas from a brief alone, read once, 2026-12-25 19:30 Paris (reading2.py; sample2.json, sample2.csv)
 **Question, one measure, one mark** (committed before the draw, 168cb750a7e): on ideas that come from a brief, does A (the no-grid t, windows ended by 2021-12-31) rank books as their net Sharpe from 2022 to 2026-08-31 does? Seen from 2.6 errors. The words are "side and cost" if the link with those two taken out is under 2 errors.
 **Whom:** 80 books from 80 of the 84 briefs left, seed 25812, all 80 made, none failed. **61 can be read** (about 69 expected; 19 had too few bets or days before 2022), 48 families.
 
