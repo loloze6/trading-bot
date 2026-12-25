@@ -151,3 +151,89 @@ Files: `pair.py`; `tables/pair.json`, `months.csv` (every month of the three), `
 ## Correction to part 1: what one coin takes IN THE PAIR
 Part 1 counted the account selling 1 in all. In the pair the opposite has a quarter of the risk and small coins swing a lot, so **the sold side is only 4 to 15 % of the account** (8 % on average) with the pair at a 20 % worst fall. One coin in 60 is then 0.1 to 0.25 % of the account, and 12 times that (UNFI's worst moment) is 0.8 to 3 %. **So "3 points need 1 coin in 400" holds for the opposite alone, not for the pair,** where 60 coins are about enough.
 **What the plain pair gives away, at 10 % a year of swing, points a year:** 2018-21 24.4 for the bot's 25.4 (-1.0); 2022-26 16.3 for 13.1 (+3.2); all 19.7 for 18.3 (+1.4).
+
+# Part 4. The one rule: the opposite stands aside while small coins are in season (variant 2; the plain pair of part 2 is variant 1, read and missed)
+## The rule, written and sent to the checker before any number (17:11 Paris)
+**Reason.** The seller of small coins loses when they beat bitcoin for months on end (January to April 2021), and such stretches last because they feed on themselves: gains bring buyers. The bot lives on those stretches, so nothing is lost there by leaving it alone.
+1. **The lead of the small coins, L:** over the last **90 days**, the sum of (the average sold coin's move less bitcoin's move), each day of the list held that month, up to today's close. The average is taken as if every coin of the list were set again each day.
+2. **Tomorrow the opposite is held if L is at or under 0; it is out, both sides, if L is above 0.** No other threshold, no waiting time. Going in or out pays the full cost of both sides.
+3. **All the rest is variant 1's:** bitcoin held for 1, the list sold for 1 in equal parts, set again each day; each leg sized by its own swing of the 90 days before (the opposite's swing measured as if always held); a quarter of the risk to it; the bot's three quarters never move.
+**Why 90 days:** it is the one length of this dig (it makes the list and the sizes), so no new number enters. **I have not chosen it blind:** I have read part 2's months of 2018 to 2021. By hand from that table, 90 days would be out from about the end of January 2021, 28 days from about mid-January; I keep 90, the later one. Beside, not deciding, counted: 28 days (the length of the study's coin-against-coin book) and 180.
+## What is read, once
+- **Lists:** A the 60 most traded (spot to 2021, perpetuals from 2022); B places 101 to 160 (spot from the first month with 15 such coins, to 2021; then perpetuals); C the coins of A that Kraken lists that day, from 2022 (survivors only, information on what could be had: not a third proof).
+- **The marks, as given:** the pair less the bot at least +0.2 of Sharpe (a) over all its days to 2026-08 and (b) in 2022-26, on A and on B, C shown; (c) the pair's worst fall not deeper than the bot's at equal swing, on A and B; (d) no coin takes over 3 % of the account: the pair brought to a 20 % worst fall, each coin's losses and the funding it charged summed over an episode (from its lowest sum to the worst moment after), the last day at its high on the exchange's MARK, perpetuals. It passes only if all hold.
+- **The seasons, one by one, on A and B:** a season runs from a low to a high of the running sum of (average coin less bitcoin) that rose by 30 points or more before giving 30 back. For each: dates, size, the points the opposite would have lost, the part avoided by standing aside, the day it stepped out. And the price: what the opposite earned on the days it stood aside outside the seasons.
+- **Beside, not deciding:** by year; 2018 and 2019 apart (paper, few coins); the corrections filled one hour after the close (2022 to 2026, A); the result without the months in which a sold coin was removed; the days in and out, the cost of the moves.
+## Expected (guesses)
+Out about a third of the days. 2021: from -0.63 to about -0.25, since it steps out late, after January. 2022-26 on A: from +0.31 to about +0.22, because it is out after each rebound, when coins then fall. All: +0.14 to about +0.17: under the mark. On B in 2022-26: from +0.09 to about +0.12. It catches half of the points of the seasons that last over two months and nothing of the short ones. The 3 % holds on A and nearly on B. **One chance in ten to pass everything.**
+**What a pass would prove:** little. 2022-26 was seen many times; 2018-21 was seen by month in part 2; one season like 2021 exists. An error of 0.10 to 0.13 on the difference makes +0.2 less than two errors. A pass would be a candidate for days nobody has read.
+**Why this can't leak:** L, the list and the sizes use closes up to the evening before; nothing after 2026-08-31.
+
+## Added before the run, from the checker's answer (its part 37; 17:16 Paris; no number of the rule computed yet)
+1. No opposite, and no day counted for the pair nor for the bot, until L has its 90 days. Across January to March 2022, L uses the days of the list as it was then.
+2. The 3 % uses the share of THAT day: the sold side that day over the coins that day, never 1/60 (places 101 to 160 hold 23 coins in January 2022, 60 only from July 2023). The worst moment is counted whether the rule was in or out, and it is said which.
+**Shown beside, the marks unchanged:** (3) the rule less the PLAIN PAIR with its error, beside the pair less the bot; "all" on A without 2021. (4) The in-and-out calendar moved by a random number of days (wrapped, at least 90 away, 1,000 times, costs in): how many of 100 do as well. (5) Everything filled one DAY late, A and B, all years. Also 90-day blocks beside the 30-day ones; the bitcoin leg and the sold leg apart; if 28 or 180 days change the sign of rule less plain pair, it is said in the first line; 28 days counts as looked at.
+**A pass on A with a miss on B is a miss.** On B the verdict says two things apart: whether the FACT holds there, and that it could not be HAD there (Kraken).
+**Mended in part 3's code, before this run:** on Kraken's coins each month was charged as a full entry; now only what changes is paid.
+
+## Part 4, read (17:25 Paris, 2026-12-25): THE RULE MISSES, on A and on B
+| Marks | A, the 60 most traded | B, places 101 to 160 | Met |
+|---|---|---|---|
+| Pair less bot, all days, +0.2 asked | **+0.08 (0.08)** | **-0.07 (0.09)** | no, no |
+| Pair less bot, 2022-26, +0.2 asked | **+0.14 (0.12)** | **-0.05 (0.11)** | no, no |
+| Worst fall at equal swing, bot then pair, % | 17.9, 16.1 | 18.1, 18.0 | yes, yes |
+| Most one coin takes, % of the account, 3 at most | 1.1 (SIREN) | 1.9 (UNFI, one of 29 that month) | yes, yes |
+
+A from 2018-11-30, B from 2021-01-30, both to 2026-08-31.
+**Standing aside does harm since 2022. The rule less the plain pair (error):**
+
+| | All | 2018-21 | 2022-26 | A without 2021 |
+|---|---|---|---|---|
+| A | -0.06 (0.08) | +0.10 (0.18) | **-0.17 (0.05)** | -0.10 (0.07) |
+| B | -0.04 (0.10) | +0.60 (0.47) | -0.16 (0.10) | - |
+| C, Kraken's coins, information | - | - | -0.25 (0.09) | - |
+
+- 28 and 180 days do not change the sign: less than the plain pair on A and B, over all and since 2022 (-0.06 to -0.26). 28 days counts as looked at.
+- **The calendar moved at random does as well 31 times of 100 over all, 64 of 100 since 2022 on A; 58 and 85 on B; 94 on C.** The rule has no skill in choosing its days.
+- **By year, rule less bot on A:** 2020 +0.20, 2021 **-0.36** (plain -0.63), 2022 +0.13, 2023 +0.17, 2024 +0.24, 2025 +0.19, 2026 -0.03. 2018-19 (paper): +0.04 (0.28).
+**The seasons, one by one** (points the average coin gained on bitcoin; avoided by standing aside):
+
+| A | Size | Avoided | Out on | | B | Size | Avoided | Out on |
+|---|---|---|---|---|---|---|---|---|
+| Dec 2018 - Apr 2019 | 52 | 23 | 18 Dec | | Jan - Jun 2021 | 224 | 165 | 30 Jan |
+| Sep 2019 - Feb 2020 | 46 | 25 | 4 Nov | | Jun - Sep 2021 | 57 | 39 | already |
+| May - Aug 2020 | 80 | 53 | 26 May | | May 2022 - Feb 2023 | 98 | 24 | 16 Jun |
+| **Jan - May 2021** | **173** | **122** | 29 Jan | | Jun 2023 - Mar 2024 | 58 | 29 | 9 Sep |
+| May - Jun 2021 | 32 | 32 | already | | Nov - Dec 2024 | 50 | 27 | 25 Nov |
+| Jul - Sep 2021 | 40 | 2 | 18 Aug | | May 2025 | 30 | 10 | 10 May |
+| Oct 2021 - Jan 2022 | 34 | 34 | already | | Jun - Sep 2025 | 33 | -1 | 16 Jul |
+| May - Aug 2022 | 48 | 11 | 29 Jul | | Mar - Jun 2026 | 42 | 26 | 16 Apr |
+| Oct - Dec 2023 | 31 | 15 | 15 Nov | | | | | |
+| Nov - Dec 2024 | 40 | 11 | 8 Nov | | | | | |
+| Apr - May 2025 | 32 | 10 | 10 May | | | | | |
+| Jun - Jul 2025 | 36 | 20 | 11 Jul | | | | | |
+
+- On A it avoids 358 of the 644 points of the 12 seasons, but only 67 of 187 in the five since 2022. **And it misses 342 points the opposite earned on the 570 other days it stood aside: about what it saved.** On B 319 of 592 avoided, 228 missed. Going in and out costs 4 to 6 points a year besides.
+- Why: since 2022 the seasons are short (one to three months). After 90 days of lead the season is mostly over, and what follows is the coins falling back: the days the opposite earns.
+- It also drops bitcoin on days when bitcoin gained: 18 points a year on A, 22 on B.
+**Beside:** filled one day late +0.07 on A and -0.09 on B over all; an hour late, 2022-26, A +0.13; without the months where a coin stops +0.07 and -0.08; 90-day blocks the same errors. No sign changes.
+**The FACT and what could be HAD, on B:** the fact does not hold there (the plain pair -0.02 (0.13) over all, +0.11 (0.14) since 2022); and it could not have been had on Kraken (part 3).
+**Expected against found:** out a third of the days: 38 %. 2021 from -0.63 to -0.25: -0.36. A since 2022 +0.22: +0.14. All +0.17: +0.08. B +0.12: -0.05. I guessed it would miss; it misses by more.
+
+## What this dig says (part 5)
+1. **Two variants read, both miss. Dig 19 is closed.** The plain pair: +0.14 (0.11) over all on A, -0.02 (0.13) on B. The rule: +0.08 and -0.07.
+2. **The ruin of one coin is solved** by selling 60 coins and setting them again each day: in the pair no coin took over 2 % of the account, at the worst moment, on the mark.
+3. **What is not solved is the season of small coins.** Their lead over the past 90 days does not say when to stand aside.
+4. **What stays seen, not proven:** since 2022, on the most traded coins, the plain opposite lifts the bot by +0.31 (0.13), +0.26 (0.13) on Kraken's coins. It was found on those years; places 101 to 160 give +0.11 (0.14) and 2018-21 -0.11 (0.21). Only days nobody has read can tell. Nothing to trade.
+**Checked:** the main lines made again by other code, whole tables in place of a loop by day (`again.py`): the eight figures the same to 0.01. The checker has not redone it yet.
+**Three faults found and mended while reading, the marks untouched:**
+- *Exchanges of tokens read as gains and losses.* COCOS (x 1000), DREP (x 100), BTCST (/10), SUN (/1000) on spot in 2021, BNX (/100) on perpetuals in February 2023: trading stopped 4 to 21 days and started again at that price. B's January 2021 showed a false rise of 1,294 times. All parts were run again: B's plain pair in 2021 goes from -0.11 to -0.76; everything else moves by 0.06 of Sharpe at most (part 2: 2023 +0.18 to +0.15) and in part 1 by 0.7 point a year over all, 3 in 2023. The tables hold the mended figures; the texts of parts 1 to 3 keep the first ones.
+- *The 3 % check first skipped the months when B held under 30 coins,* UNFI's among them: now each month's list is the one held (asserted).
+- *On the day of BNX's exchange the mark was still in the old coin:* the traded price is used there.
+**Limits:** the bot's replay is flattered (its strategies were found knowing these years); to 2021 the sold side is paper; funding is not in the bot's days.
+
+| Fact | Size and error | Years, coins | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| The bot and its opposite held together: not shown better | plain +0.14 (0.11) of Sharpe over all, +0.31 (0.13) since 2022; on places 101 to 160 -0.02 (0.13) and +0.11 (0.14) | 2018-11 to 2026-08, 60 most traded, set again each day, a quarter of the risk | it earns when small coins fall behind bitcoin, loses when they lead for months | 2021: -0.63; other lists | days nobody has read | `opposites/RUN.md` |
+| The small coins' lead of the last 90 days does not say when to stand aside | rule less plain pair -0.17 (0.05) since 2022; calendars at random as good 64 times of 100 | A and B, 2018-26 | since 2022 the seasons last one to three months: the lead shows when they end | it did save two thirds of early 2021 | not to be used as a switch | `opposites/RUN.md` |
+| Selling 60 coins again each day removes the ruin of one coin | most 1.1 % of the account (UNFI 1.9 % on places 101 to 160), pair at a 20 % worst fall | 2022-26 | a coin's losses add up in place of multiplying, and the sold side is 4 to 15 % of the account | a jump inside one day: 12 times the share | any book that sells small coins | `opposites/RUN.md` |

@@ -7,7 +7,7 @@ def contracts(names):
 def members(PC, PV):
     D = {n: o.months(PC, PV, lo, hi, "2022-01-01", "2026-08-01") for n, (lo, hi) in o.LISTS.items()}; return D
 def books():
-    PC, PV, *_ = h.tables(); d = members(PC, PV); z = pd.concat([d["places 1 to 60"].assign(l="1 to 60"), d["places 101 to 160"].assign(l="101 to 160")]); z = z[z.month == "2026-08-01"]; K = contracts({h.base(c) for c in z.coin}); R = []
+    PC, PV, *_ = o.tables(); d = members(PC, PV); z = pd.concat([d["places 1 to 60"].assign(l="1 to 60"), d["places 101 to 160"].assign(l="101 to 160")]); z = z[z.month == "2026-08-01"]; K = contracts({h.base(c) for c in z.coin}); R = []
     for k in range(3):
         def one(b):
             x = ask(f"https://futures.kraken.com/derivatives/api/v3/orderbook?symbol={K[b][0]}")["orderBook"]; bid, a = sorted(x["bids"], reverse=True), sorted(x["asks"]); assert a[0][0] > bid[0][0]; mid = (bid[0][0] + a[0][0]) / 2; need, got, cash = 250., 0., 0.
@@ -19,7 +19,7 @@ def books():
         if k < 2: time.sleep(300)
     q = pd.DataFrame(R, columns=["picture", "coin", "bps"]).groupby("coin").bps.agg(["mean", "count"]); z = z.assign(base=z.coin.map(h.base)).drop_duplicates("base").set_index("base").join(q, how="inner"); z["asked by the scale"] = 1e4 * z.rate; z["cost a side now, fee in"] = 5 + z["mean"]; z[["l", "place", "asked by the scale", "cost a side now, fee in", "count"]].round(1).to_csv(o.H / "tables/kraken_books.csv"); print(z.groupby("l")[["asked by the scale", "cost a side now, fee in"]].describe().round(1).T.to_string()); print(z.nlargest(8, "mean")[["place", "mean"]].round(1).to_string())
 def run():
-    PC, PV, SC, SV, F = h.tables(); D = members(PC, PV); full = PC.ffill(); out = {}
+    PC, PV, SC, SV, F = o.tables(); D = members(PC, PV); full = PC.ffill(); out = {}
     def side(d):
         """day x coin: funding received by the shorts, shares of the account."""
         P = []
@@ -63,11 +63,6 @@ def run():
     out["coins removed"] = gone; (o.H / "tables/costs.json").write_text(json.dumps(out, indent=1) + "\n")
     for k, v in out.items(): print("\n##", k); [print("  ", a, ":", b) for a, b in v.items()] if isinstance(v, dict) else print("  ", v)
 def kraken_days(PC, PV, F, lo, hi, open_):
-    """pair.daily on a list kept to the coins with a contract open at the month's start: their other months are blanked in the ranking's result, not in the ranking."""
-    out = []; month = pd.date_range("2022-01-01", "2026-08-01", freq="MS"); C0 = PC[[c for c in PC if h.base(c) not in o.NOT]]
-    for m in month:
-        L = o.months(PC, PV, lo, hi, m, m, 1); L = [c for c in L.coin if open_(c, m)] if len(L) else []
-        if len(L) < 15: continue
-        e = min(m + pd.offsets.MonthEnd(0), Z); cols = ["BTCUSDT"] + L; c = PC.loc[m - 95 * D1:e, cols]; v = PV.loc[m - 95 * D1:e, cols]; c = c.copy(); c.iloc[0] = c.bfill().iloc[0]; x = p.daily(c, v, F, 0, 999, m, e, 15); out.append(x)
-    return pd.concat(out)
+    """The list's coins with a contract open at the month's start, 15 at least."""
+    return p.daily(PC, PV, F, lo, hi, "2022-01-01", "2026-08-31", 15, allowed=open_)
 if __name__ == "__main__": {"run": run, "books": books}[sys.argv[1]]()
