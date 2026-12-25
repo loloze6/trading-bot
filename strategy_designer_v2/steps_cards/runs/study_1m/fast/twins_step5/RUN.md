@@ -1,4 +1,6 @@
 # One book, two answers from step 5: why? (2026-12-25; read only, no backtest)
+
+**Corrected 2026-12-25 (checker C):** `rule.py`'s t is not on new bets: it reads every bar 0, h, 2h... with a forecast, ONE start of the grid. The count of books under 2 holds; the LIST in `rule.csv` cannot be used to say which book fails (97 of 159 change side with the grid's start).
 Expected outcomes were committed before each count (`groups.py`, `plans.py`, `rule.py`). Nothing changed, no threshold moved.
 
 **In short: the step does not ask every idea the same question. Each plan's writer chooses how to measure "real", and the choice moves t across 2. The largest lever is not slope or average: it is whether the coins of one day count as ONE piece of evidence or as many.**
@@ -44,7 +46,7 @@ The card: does the market confirm the idea, and is "the action the forecast desc
 
 ## Proposal for the operator (not a change)
 **One general rule: step 5 measures every idea the same way, by code; the plan's writer chooses the forecast, the horizon and the situation, not the test.**
-1. Main measure: the bets' unusual move over the plan's horizon, weighted by their size, on the forecast's side. Cases: one fixed way (new bets, once per cell of the horizon, as the idea's size already does). The coins of one day are one piece of evidence.
+1. Main measure: the bets' unusual move over the plan's horizon, weighted by their size, on the forecast's side. Cases: one figure a day, with NO GRID (corrected 2026-12-25 after checker C, `checkerc/STEP5_DAYS.md`; it said "new bets, once per cell of the horizon", which keeps the grid's fault): the gain beyond the coin's drift of all bets still open, all coins together. To choose: every bar with a forecast (A) or new bets only (B). The coins of one day are one piece of evidence.
 2. The slope (does more forecast bring more move?) and the plain average stay beside it as information.
 3. The lines stay where they are (2, -2, the counts).
 
