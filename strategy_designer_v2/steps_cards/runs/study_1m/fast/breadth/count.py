@@ -1,5 +1,5 @@
 """Separate bets a day. Rules in RUN.md, written before.   STUDY_CACHE=/root/study_cache VENV_PYTHON -W ignore breadth/count.py prove | fetch | read"""
-import sys, json, re, time, urllib.request, urllib.parse; from pathlib import Path; from concurrent.futures import ThreadPoolExecutor; import numpy as np, pandas as pd
+import sys, json, re, time, urllib.request, urllib.parse, urllib.error; from pathlib import Path; from concurrent.futures import ThreadPoolExecutor; import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent; T = H / "tables"; O = Path("/root/breadth"); END = "2026-08-31"; rg = np.random.default_rng(21)
 FUNDS = "GLD SLV CPER USO BNO UNG SPY QQQ FXE FXB FXF IWM EWJ EWG EWU EWZ FXI EWY EWA PPLT PALL CORN WEAT SOYB UGA DBB".split()
 def out(X):
@@ -28,23 +28,33 @@ def prove():
             true_in = N * N / (S ** 2).sum() if c < 4 else raw(np.vstack([draw(20000) for _ in range(3)])); big = np.vstack([draw(20000) for _ in range(3)]); true_out = raw(out(big)); one = [draw(D) for _ in range(20)]
             for w, t, f in (("in", true_in, lambda x: x), ("out", true_out, out)): k, r = [K(f(x), 10) for x in one], [raw(f(x)) for x in one]; R.append({"things, days": f"{N}, {D}", "case": case, "common move": w, "true": round(t, 1), "found, middle": round(float(np.median(k)), 1), "spread": round(float(np.std(k)), 1), "found over true": round(float(np.median(k)) / t, 3), "without the remedy": round(float(np.median(r)), 1)})
     R = pd.DataFrame(R); R.to_csv(T / "prove.csv", index=False); print(R.to_string(index=False)); print("ACCEPTED" if R["found over true"].between(.9, 1.1).all() else "NOT ACCEPTED")
-def symbols(f):
-    h = (O / f).read_text(); t = h[h.index('id="constituents"') if 'id="constituents"' in h else h.index("<table"):]; t = t[:t.index("</table>")]; s = []
-    for row in t.split("<tr")[1:]:
-        m = re.search(r"<td[^>]*>\s*(?:<a[^>]*>)?\s*([A-Z][A-Z.\-]{0,6})\s*(?:</a>)?", row)
-        if m: s.append(m[1].replace(".", "-"))
-    return sorted(set(s))
+def tables(): h = (O / "list_now.html").read_text(); return [re.split(r"<tr[^>]*>", t)[1:] for t in re.findall(r"<table[^>]*wikitable.*?</table>", h, re.S)]
+cells = lambda r: [re.sub("<[^>]+>", "", c).replace("&amp;", "&").replace("\n", "").strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+def members():
+    """today's members, and those of 1 January 2018: every dated change since then taken back (Wikipedia, "Historical components of the S&P 500", found by the crowd session)"""
+    now = {c[0].replace(".", "-") for c in map(cells, tables()[0]) if len(c) > 5}; h = (O / "hist.html").read_text(); t = [x for x in re.findall(r"<table.*?</table>", h, re.S) if "emoved" in x and "eason" in x][0]; ch = []
+    for r in re.split(r"<tr[^>]*>", t)[1:]:
+        c = [re.sub(r"\[.*?\]", "", re.sub("<[^>]+>", "", x)).strip().replace(".", "-") for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]; d = pd.to_datetime(c[0], errors="coerce") if len(c) >= 6 else pd.NaT
+        if d == d: ch.append((d, c[1], c[3]))
+    old = set(now); ch = sorted((x for x in ch if x[0] >= pd.Timestamp("2018-01-01")), key=lambda x: x[0], reverse=True)
+    for d, add, rem in ch: old.discard(add); old |= {rem} if rem else set()
+    print(len(now), "members now;", len(ch), "dated changes since 2018 taken back;", len(old), "on 1 January 2018;", len(now & old), "in both"); return sorted(now), sorted(old)
 def fetch():
-    now = symbols("list_now.html"); old = symbols("list_2018.html") if (O / "list_2018.html").exists() else []; print(len(now), "members now;", len(old), "in January 2018;", len(set(now) & set(old)), "in both"); a, z = (int(pd.Timestamp(x).timestamp()) for x in ("2017-12-15", "2026-09-01"))
-    def one(s):
-        for i in range(5):
-            try: j = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s)}?period1={a}&period2={z}&interval=1d", headers={"User-Agent": "research-client"}), timeout=40).read())["chart"]["result"][0]; q = j["indicators"]; v = q.get("adjclose", [{}])[0].get("adjclose") or q["quote"][0]["close"]; return s, pd.Series(v, pd.to_datetime(j["timestamp"], unit="s").normalize(), dtype=float), j["meta"].get("longName", "")
-            except urllib.error.HTTPError as e:
-                if e.code in (400, 404): return s, None, "not found"
-                time.sleep(3 * 2 ** i)
-            except Exception: time.sleep(2 ** i)
-        return s, None, "failed"
-    with ThreadPoolExecutor(4) as ex: G = list(ex.map(one, sorted(set(now) | set(old) | set(FUNDS))))
-    P = pd.DataFrame({s: v[~v.index.duplicated()] for s, v, _ in G if v is not None}).sort_index()[:END]; pd.to_pickle({"close": P, "now": now, "old": old, "missing": {s: m for s, v, m in G if v is None}}, O / "stocks.pkl"); print(P.shape, P.index[0], P.index[-1], "missing", {s: m for s, v, m in G if v is None})
+    """20 things a request (few requests: the site limits them), closes corrected for splits, not for dividends; the answer is cut at 2026-08-31 before anything is done with it"""
+    now, old = members(); todo = sorted({*FUNDS, *now, *old}); D = {}; f = O / "spark"; f.mkdir(exist_ok=True)
+    for i in range(0, len(todo), 20):
+        g = f / f"{i}.pkl"
+        if not g.exists():
+            for k in range(25):
+                try: j = json.loads(urllib.request.urlopen(urllib.request.Request("https://query1.finance.yahoo.com/v8/finance/spark?" + urllib.parse.urlencode({"symbols": ",".join(todo[i:i + 20]), "range": "10y", "interval": "1d"}), headers={"User-Agent": "research-client"}), timeout=60).read()); break
+                except urllib.error.HTTPError as e: time.sleep(12)
+                except Exception: time.sleep(5 * (k + 1))
+            else: print("not fetched", i, flush=True); continue
+            x = {}
+            for s, v in j.items():
+                if v and v.get("close") and v.get("timestamp"): q = pd.Series(v["close"], pd.to_datetime(v["timestamp"], unit="s").normalize(), dtype=float); x[s] = q[~q.index.duplicated()]["2017-12-15":END]
+            pd.to_pickle(x, g); time.sleep(12)
+        D |= pd.read_pickle(g)
+    P = pd.DataFrame({s: v for s, v in D.items() if len(v)}).sort_index(); P = P[P["SPY"].notna()]; pd.to_pickle({"close": P, "now": now, "old": old}, O / "stocks.pkl"); lost = [s for s in todo if s not in P]; print(P.shape, P.index[0], P.index[-1], "| without a price:", len(lost), "of them members now", [s for s in lost if s in now], "of January 2018", len([s for s in lost if s in old])); print("DONE")
 if __name__ == "__main__" and sys.argv[1] != "read": {"prove": prove, "fetch": fetch}[sys.argv[1]]()
-elif __name__ == "__main__": import read; read.main()
+elif __name__ == "__main__": sys.path.insert(0, str(H)); import read; read.main()

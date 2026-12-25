@@ -32,3 +32,61 @@ First check: on the 24 coins it must give finding 90's figures (hard years 0.061
 **Expected.** Common move in: 24 coins 2, 100 coins 2.5, stocks 7 (3 in 2020, 12 in 2024), funds 6. Out: 24 coins 12, 100 coins 35, stocks 90, funds 9. Ratio 2.5 against the 100 coins, 7 against the 24. **So: the stop rule met against 24 coins, missed against 100.** Link needed, out: stocks at 3 bps 0.03, coins 0.06.
 **Not said by a count:** whether any link exists. One who has none has none in 500 stocks.
 **Why this can't leak:** moves of finished years, only counted. Nothing after 2026-08-31 is asked for.
+
+# What came (25 December, 23:38 Paris; `count.py`, `read.py`, `tables/`)
+**THE STOP RULE IS NOT MET. With the common move out, 500 stocks give 47 separate bets a day, 100 coins 58, our 24 coins 18: stocks are 0.8 of the larger coin list, 2.9 times ours; 5 was asked.** Coins look like one bet because they are held all one way; bought and sold against each other they are nearly as separate as stocks.
+
+## The estimator, on made-up days of known count: ACCEPTED
+24 cases (500 things x 250 days, 24 and 100 x 365; no link, one common move, 11 groups, shared swings and fat tails; common move in and out): found over true **0.956 to 1.028**. Without the remedy: 166 for 500 true, 104 for 174, 83 for 236. The noise makes this count too low, not too high (`tables/prove.csv`).
+
+## Separate bets a day
+| | 2018 | 2019 | 2020 | 2021 | **2022** | 2023 | 2024 | **2025** | **2026** | Middle |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Common move out** | | | | | | | | | | |
+| 24 coins (listed then: 3, 8, 12, 22, then 23 or 24) | - | 6 | 8 | 18 | 19 | 20 | 18 | 17 | 18 | **18** |
+| 100 coins (with a full year: 5, 17, 78, then 95 to 100) | 4 | 13 | 46 | 68 | 72 | 73 | 58 | 51 | 60 | **58** |
+| **500 stocks** | 67 | 56 | 37 | 36 | 47 | 67 | 63 | 41 | 35 | **47** |
+| 26 funds | 10 | 10 | 10 | 12 | 7 | 11 | 11 | 10 | 7 | **10** |
+| **Common move in** | | | | | | | | | | |
+| 24 coins | - | 2.0 | 2.1 | 3.3 | 1.9 | 3.0 | 2.9 | 1.8 | 2.3 | **2.2** |
+| 100 coins | 1.6 | 2.2 | 3.6 | 4.1 | 2.4 | 4.0 | 3.1 | 2.1 | 4.4 | **3.1** |
+| 500 stocks | 7.5 | 11.4 | 3.4 | 11.7 | 5.0 | 11.8 | 19.2 | 9.3 | 23.2 | **11.4** |
+| 26 funds | 5.9 | 6.8 | 4.7 | 6.3 | 5.0 | 6.3 | 6.7 | 6.8 | 4.6 | **6.3** |
+
+500 stocks over coins, middle year: out **0.8** (100 coins), 2.9 (24); in 4.4 and 4.6. **Under 5 each way, against each list.** The first years flatter stocks: few coins were listed; since 2021, out: 0.5 to 1.1 times the 100 coins.
+- **For one who bets on direction** (common move in) stocks do give four to five times the bets: 11 against 2 or 3. It is the one place where the design session's idea holds, nearly to the mark.
+- **Why stocks give so few of 500:** they move by sector too. *Seen after, decides nothing* (`after.py`): with the move of its sector out as well, 110 (75 to 186): 1.9 times the 100 coins, 6 times our 24. That is one more thing to sell against, and the moves left are 0.87 of the size. The rule was written on the common move alone, and against the larger coin list: it is still missed.
+
+## The link needed for a Sharpe of 1 after cost, a fresh forecast each day (hard years 2022, 25, 26)
+| | Cost, one way, bps | Common move in: a day; a week | Common move out: a day; a week |
+|---|---|---|---|
+| 24 coins | 8.5 to 14.8 | 0.065; 0.109 | 0.064; 0.052 |
+| 100 coins | 8.6 to 15.4 (ours where known, the average of ours elsewhere: too low) | 0.054; 0.092 | 0.042; 0.031 |
+| **500 stocks** at 1 bp | | 0.026; 0.048 | 0.016; 0.025 |
+| **at 3 bps: 2,500 USD an order** (crowd session) | | 0.036; 0.053 | **0.028; 0.030** |
+| **at 8.4 bps: 500 USD an order** | | 0.063; 0.065 | **0.061; 0.045** |
+| at 15 bps: 250 USD an order | | 0.095; 0.080 | 0.101; 0.063 |
+| 26 funds at 3 bps | | 0.047; 0.070 | 0.046; 0.061 |
+
+- *First check:* the 24 coins give 0.065 and 0.064 where finding 90 gave 0.061 and 0.060 (25 coins, hourly file): inside the 0.01 allowed.
+- **What makes stocks easier is the cost, not the count,** and only for large orders: at 2,500 USD the link needed is under half of our coins', at 500 USD it is the same, at 250 USD it is higher. At 2,500 USD, 100 lines are 250,000 USD.
+- For memory, the largest links coin against coin measured here were 0.010 to 0.016 (finding 90). No link on stocks is measured by this count.
+
+## Survivors
+503 members today, 508 on 1 January 2018 (194 dated changes taken back, `Historical components of the S&P 500`, the crowd session's page), 373 in both. **71 of the 508 of 2018 have no price at Yahoo any more.** Counted in 2018: today's members (467) 67 out, 7.5 in; those of January 2018 that can be priced (427) 61 out, 7.6 in. **A tenth at most: it does not touch the answer.** The 71 are counted in neither.
+
+## Against what I expected
+Right: 100 coins above 24 by three; the rule missed against 100 coins; stocks at 3 bps need 0.03. Wrong: stocks 47 and not 90; so missed against our 24 coins too (2.9 and not 7); 100 coins 58 and not 35. The brief says this kind of count comes out too high by noise: here too low, and mended.
+**Changed after the plan was committed:** coins without a cost of ours pay the average of ours and not the dearest (the first check asked for it: 0.072 and 0.077 with the dearest); closes corrected for splits, not for dividends (the site's request for many at once has no other; a day a quarter of about 0.4 %, nothing for a link).
+**Limits:** links are read inside a year and change within it; the count is for one always in the market whose errors are as alike as the moves; the 100 coins ask for a whole year of prices, so those that died in the year are out.
+**Sources:** Yahoo's public prices, Wikipedia's two pages, Binance's files; client "research-client". Wikipedia's data interface refused twice (too many requests) and was left alone; Yahoo refused often, asked again at 12 seconds. One small public list (today's members) was read once from another GitHub repository before I saw that they are out of bounds here: not used.
+
+## Facts for the register
+| Fact | Size and error | Years, things | Why | Where it stops | What it can serve | File |
+|---|---|---|---|---|---|---|
+| **500 stocks give no more separate bets than 100 coins, once the common move is out** | 47 against 58 a day (24 coins 18, 26 funds 10) | 2018 to 2026-08; estimator proved within 5 % | stocks move by sector too | sector out as well: 110 | breadth is no reason to leave coins | `breadth/tables/counts.csv` |
+| **For bets on direction, coins are 2 to 3 separate bets a day, stocks 11** | 24 coins 2.2 (1.8 to 3.3); stocks 3.4 to 23 | the same | the common move is 0.5 to 0.7 of the links in coins, 0.1 to 0.5 in stocks | 2020: stocks 3.4 | why the bot is one bet a day | the same |
+| **Stocks ask half the link of coins only from about 2,500 USD an order** | 0.028 at 3 bps, 0.061 at 8.4, 0.101 at 15; our coins 0.064 | hard years, held a day | the minimum fee | - | size of account before kind of market | `breadth/tables/needed.csv` |
+
+## Next question
+By the brief, dig 21 stops here. **What it leaves: 100 coins, bought and sold against each other, give three times our separate bets (58 against 18) and would need a link of 0.042 a day or 0.031 a week instead of 0.064 and 0.052.** Finding 53 says that the bot's daily strategies do not earn on more coins; it does not say it of coin against coin. Before anything: the real cost of those 76 other coins, both sides, at our size. If it is over about 20 bps the advantage is gone.
