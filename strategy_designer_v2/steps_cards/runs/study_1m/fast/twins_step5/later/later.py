@@ -20,7 +20,7 @@ FULL = {}      # the records made again (work 19): each part names its files its
 for q in FA.glob("whole/days/*"):
     t = pd.read_csv(FA / f"whole/{q.name}.csv") if (FA / f"whole/{q.name}.csv").exists() else pd.DataFrame()
     for r in t.to_dict("records"):
-        for nm in ([f"{int(r['n']):02d}"] if "n" in r and r["n"] == r["n"] else []) + ([str(r["name"])] if "name" in r else []) + [r["key"][:200]]:
+        for nm in ([f"{int(r['n']):02d}"] if "n" in r and r["n"] == r["n"] else []) + ([str(r["name"])] if "name" in r else []) + [r["key"], r["key"][:200]]:
             if (q / f"{nm}.csv.gz").exists(): FULL.setdefault(r["key"], q / f"{nm}.csv.gz"); break
 MISS = {r["key"]: r["missing"] / r["asked"] for r in pd.read_csv(FA / "whole/jobs.csv").to_dict("records")}
 full = FULL.get
