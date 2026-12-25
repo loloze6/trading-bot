@@ -18,7 +18,9 @@
 **Why this can't leak:** the perfect holder knows the future on purpose: it is a ceiling, not a rule. A signal's position is the one known at the hour's close; the move starts there. Nothing after 2026-08-31 is asked for.
 
 # The map (25 December, 16:47 Paris; `map.py`, `tables/lines.csv`, `tables/signals.csv`)
-**The prize hardly shrank (hard years 0.88 of the good ones) and the lines hardly moved. One must be right about 52 times in 100, day after day on 25 coins, for a Sharpe of 1. The lowest line lies between a day and a week; at an hour it is twice as high. The bot's link is where it was; the learning model's and the effects' are not.**
+> **CORRECTED the same day by `WHY.md`:** what is said below of the bot (its being right held, the market's rise is what left it) does not stand. By what one could know at the time, being right is two thirds of what the replay lost, and it is not told from 0 in 2025-26; in v8 it fell by nine tenths. Points 1, 2 and 4 are not touched.
+
+**The prize hardly shrank (hard years 0.88 of the good ones) and the lines hardly moved. One must be right about 52 times in 100, day after day on 25 coins, for a Sharpe of 1. The lowest line lies between a day and a week; at an hour it is twice as high. The learning model's and the effects' links fell; for the bot see the correction.**
 
 ## 1. The prize: always the right side, after our cost, bps a day on the account
 | | 1 hour | 4 hours | A day | A week |
@@ -72,7 +74,7 @@ What it does **not** say: that such a link exists. It says what one would have t
 |---|---|---|---|---|---|---|
 | **The hard years had nearly the same prize** | 0.88 of the good ones own way, 0.77 coin against coin, a day | 2020 to 2026-08, 25 coins | moves a tenth smaller | - | the hard years are not poor, we were not right enough | `prize/tables/lines.csv` |
 | **For Sharpe 1 the lowest line is a link of 0.054 to 0.061, held a day to a week** | an hour 0.13, 4 hours 0.077 | the same | under a day cost decides, above it the few separate bets | always in the market | the mark any new daily idea must reach | `prize/tables/lines.csv` |
-| **The bot's link held in the hard years; the market's rise is what left it** | 0.046 (0.013) to 0.042 (0.011); gain a dollar 72 to 24 bps, of which the market's part +27 to -8 | replay on whole records | it is a little long | its strategies knew these years | do not look for what broke in the signals first | `prize/tables/signals.csv` |
+| ~~The bot's link held in the hard years; the market's rise is what left it~~ **replaced, see `WHY.md`** | 0.046 (0.013) to 0.042 (0.011); gain a dollar 72 to 24 bps, of which the market's part +27 to -8 | replay on whole records | it is a little long | its strategies knew these years | do not look for what broke in the signals first | `prize/tables/signals.csv` |
 | **Learning and the 106 effects lost their link** | 4 hours: 0.070 to 0.016; 0.033 to 0.002 | the same | unknown | coin against coin a small one stays, 4 to 7 times under cost | useful only on trades made anyway | `prize/tables/signals.csv` |
 
 ## Next question
