@@ -80,7 +80,7 @@ Files: `one_coin.py`, `highs.py`, `moment.py`, `within.py`; `tables/one_coin.jso
 **What it cannot say:** 2022-26 was seen (8 versions in `later/held`, and part 1); 2018-21 is paper for the sold side.
 **Why this can't leak:** list from the 90 days before each month, sizes from the days before each day, the replay's strategies chosen on the windows before; nothing after 2026-08-31.
 
-## Part 2, read (16:52 Paris): the opposite helps since 2022, takes away in 2021, and over all the gain is not shown
+## Part 2, read (16:47 Paris): the opposite helps since 2022, takes away in 2021, and over all the gain is not shown
 **Sharpe (error by 30-day blocks), our costs, the 60 most traded sold and set again each day, a quarter of the risk:**
 
 | | All (2018-11 to 2026-08) | 2018-21 | 2022-26 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
@@ -110,3 +110,13 @@ Worst fall, bot then pair, everything brought to 10 % a year of swing: 17.5 and 
 **Checked:** the day-by-day book's moves against part 1's sold side plus bitcoin's own days, month by month, 96 months: gap 0; tests on made-up prices. No other remake yet.
 **Limits:** funding is in the opposite, not in the bot (it holds 2 % of the account net long on average at size 1, so little); to 2021 the sold side is paper.
 Files: `pair.py`; `tables/pair.json`, `months.csv` (every month of the three), `pair_days.csv.gz` (the opposite books' net days).
+
+# Part 3. What it costs to hold the opposite, and what could be sold
+## Rules, written before (16:52 Paris)
+- **Funding, Binance's own, 2022 to 2026-08:** the sold side and bitcoin apart, points a year for 1 of each, by year; the worst weeks (7 days) of the sold side; how much of it comes from the ten coins that charged most; and in the weeks when the sold coins fell or rose most.
+- **Kraken's own funding** exists for the last year only: the same coins and days on both places, 2026-01 to 2026-08 (nothing after 31 August is read).
+- **Which coins could be sold on Kraken:** its list of contracts today with their opening dates (contracts it has removed are not in it: a count too low in the past). By year: how many of the 60, 100, 200 and of places 101 to 160 had one on the day. Then the opposite made ONLY of those, and the pair with the bot, as in part 2 (at least 15 coins).
+- **What a small order costs there now:** the order book of each sold coin of August 2026 that Kraken lists, by name, three pictures five minutes apart: half the spread and depth for 250 dollars, plus the fee of 5 bps; against the scale used (9.5, 15, 25). A price of today is used for a cost, for no gain.
+- **Coins removed from the exchange while sold:** how many, at what price the short ends (against the start of the month, and 7 and 30 days before), what they paid in funding in the last 7 days, and what they brought or cost in all.
+**Expected (guesses):** the sold side PAYS funding, about 5 points a year, more in 2025-26 (part 2 shows 14.6 and 14.3 for the two sides together), bitcoin about as much; the worst week about 1 to 2 points; half of the sold side's bill from ten coins being squeezed. Kraken's funding is milder. Kraken lists a third of the 60 in 2022, three quarters in 2026, half of places 101 to 160 at best. On Kraken's coins only, the pair's gain falls from +0.31 to about +0.15 since 2022. Orders cost 10 to 15 bps on the sold coins, near the scale. Removed coins fall before they go: the short gains on them.
+**Why this can't leak:** costs and dates of listing; funding of each day on that day; the list of a month from the days before it.
