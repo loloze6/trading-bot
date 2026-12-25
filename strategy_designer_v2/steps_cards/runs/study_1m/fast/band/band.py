@@ -1,5 +1,5 @@
 """Dig 17: could v28 trade less for the same gain? How much of what it trades is small adjustments, how much is undone within hours, and what do these bring?   VENV_PYTHON -W ignore band/band.py    -> tables/band.json
-Written before any figure (2026-12-25, 05:40 Paris). Observation; no variant is judged: no gain of a bot with a band is computed here, only the dollars it would spare.
+Written before any figure (2026-12-25, committed 05:24 Paris). Observation; no variant is judged: no gain of a bot with a band is computed here, only the dollars it would spare.
 Known: `../buffer.py` (finding 6), daily closes only: a band of 10, 25, 50 % spares 0.3, 1.6, 5 % of the dollars. The checker: v28's 8 hourly strategies are 28 % of its weight, more than half of its trading. These 20 months gave the question: they prove no answer.
 DATA: checker/two_positions.csv.gz (42 strategies, 24 coins, 2025-01 to 2026-08), hourly closes of the joined prices the bot decides on. A strategy's position drifts with the price between two rows.
 THE BOT, as trading-bot/live/portfolio.py: target of a coin = sum of size x coin scalar x correlation factor x weight x account / 24 x the strategy's own position; money set again at 00:00 UTC, at most 3 x the account; each hour ONE order a coin = target less what is held.
