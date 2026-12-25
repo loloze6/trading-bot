@@ -1,6 +1,6 @@
-"""Work 19: one part's incomplete common records made again in full, in a copy of the repository.   VENV_PYTHON -W ignore whole/make.py PART [HOURS] [SIDE]   -> whole/PART.csv, whole/days/PART/*.csv.gz
+"""Work 19: one part's incomplete common records made again in full, in a copy of the repository.   VENV_PYTHON -W ignore whole/make.py PART HOURS SIDE [KEYS]   -> whole/PART.csv, whole/days/PART/*.csv.gz
 The copy: ~/whole/repo (a worktree of c9cf5cd059c). Each record: its old files are set aside from the copy, common_record.py makes it again as it is (spot prices), then: complete (each coin-window asked by the engine's own rule is there), the old coin-windows give the same bars, answers then and now.
-HOURS: no record is started that would not end within them. SIDE: how many daily records are made side by side (hourly and 4-hour ones: 2). Why: the engine names a window's folder after the second it ends in; alone on this machine a daily window ends in under a second, two share a folder, and step 4 then makes the coin again one window at a time (same record, 6 times slower).
+HOURS: no record is started that would not end within them. KEYS: a text file, one key a line: these records only, whatever their part; PART then only names the files written. SIDE: how many daily records are made side by side (hourly and 4-hour ones: 2). Why: the engine names a window's folder after the second it ends in; alone on this machine a daily window ends in under a second, two share a folder, and step 4 then makes the coin again one window at a time (same record, 6 times slower).
 No code changed, only how many run at once. A record already in PART.csv is not made again. Why this can't leak: the records' own rule, dates and warm-up; nothing decided."""
 import csv, gzip, json, os, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -45,7 +45,7 @@ def commit(part, key):
     g = lambda *a: subprocess.run(["git", "-C", str(MINE), *a], capture_output=True, text=True); o = [l for l in g("status", "--porcelain").stdout.splitlines() if "/fast/whole/" not in l]; assert not o, f"changed outside whole/: {o[:3]}"
     g("add", str(H / f"{part}.csv"), str(H / "days" / part)); c = g("commit", "-m", f"Work 19, part {part}: {key[-60:]} made again in full\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_012maTgXBHH6hYFbzp95STTH"); p = g("push", "origin", "HEAD"); print("  committed", c.returncode == 0, "pushed", p.returncode == 0, flush=True)
 if __name__ == "__main__":
-    part, hours, side = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]); t0 = time.time(); F = H / f"{part}.csv"; done = {r["key"] for r in csv.DictReader(F.open())} if F.exists() else set(); J = [j for j in csv.DictReader((H / "jobs.csv").open()) if j["part"] == part and j["key"] not in done]
+    part, hours, side = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]); t0 = time.time(); keys = set(Path(sys.argv[4]).read_text().split()) if len(sys.argv) > 4 else None; F = H / f"{part}.csv"; done = {r["key"] for r in csv.DictReader(F.open())} if F.exists() else set(); J = [j for j in csv.DictReader((H / "jobs.csv").open()) if (j["key"] in keys if keys else j["part"] == part) and j["key"] not in done]
     def go(j, n):
         if (time.time() - t0) / 3600 + 1.25 * float(j["hours"]) * n / 2 > hours: print("no time left for", j["key"][-60:], j["hours"], flush=True); return
         try: make(part, j)
