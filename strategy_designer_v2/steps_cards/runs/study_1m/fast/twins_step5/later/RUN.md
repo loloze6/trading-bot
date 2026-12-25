@@ -129,4 +129,118 @@ Checker C's lead: A's link 0.78 on first ideas, 0.06 on grown ones. **"First" wa
 **The 14, looked at afterwards:** the four worst later are three short books (one of them hourly) and one hourly long book, and hourly costs are high. So part of their 0.90 may be side and cost, not the idea.
 Gap first less child: 0.72 (0.17); as large in 1 of 2,000 deals of the labels; recorded books alone 0.27 (0.23), 12 in 100. The lead was found by looking: this flatters it.
 **So the check does not settle it.** It says what the draw must be of: ideas from a BRIEF, by the source line, not by the id. Not removable: some later briefs were themselves written by people and models who had read earlier results.
-**What is left to draw from:** 1,605 books without a record and not among the 100: 251 from a brief (153 briefs), 229 from a pattern, 1,090 children, 35 under names of two kinds.
+**What is left to draw from:** 1,605 books without a record and not among the 100: 251 from a brief (written here as 153 briefs, wrong: those were idea families; it is 84 briefs, 248 books, draw2.py), 229 from a pattern, 1,090 children, 35 under names of two kinds.
+
+
+# The second draw: ideas from a brief alone, read once, 2026-12-25 19:30 Paris (reading2.py; sample2.json, sample2.csv)
+**Question, one measure, one mark** (committed before the draw, 168cb750a7e): on ideas that come from a brief, does A (the no-grid t, windows ended by 2021-12-31) rank books as their net Sharpe from 2022 to 2026-08-31 does? Seen from 2.6 errors. The words are "side and cost" if the link with those two taken out is under 2 errors.
+**Whom:** 80 books from 80 of the 84 briefs left, seed 25812, all 80 made, none failed. **61 can be read** (about 69 expected; 19 had too few bets or days before 2022), 48 families.
+
+| Rank link with the later net Sharpe | Link (error) | In errors | Written before |
+|---|---|---|---|
+| **A: the question** | **0.35 (0.13)** | **2.7** | 0.35 (0.12) |
+| A with side and cost out: decides the words | 0.41 (0.13) | 3.0 | 0.15, under 2 errors |
+| Information: past Sharpe | 0.74 (0.20) | 3.6 | 0.55 |
+| Information: the plan's own t | 0.11 (0.13) | 0.8 | 0.2 |
+| Information: A on the drawn children of the first sample | 0.03 (0.13) | 0.3 | near 0 |
+| Information: A with the 11 brief ideas of the first sample added (72 books) | 0.41 (0.11) | 3.6 | - |
+
+**By the rule written before: SEEN, "the t says something on ideas from a brief".** It is on the line (2.7 for a mark of 2.6), one draw, and the errors are themselves drawn. My expectation that side and cost would explain it was wrong.
+**It is not the t the plan reads:** the plan's own t is not seen on the same books (0.11). What is seen is A: every bar with a forecast, sized, without the grid.
+
+## Is it money? Looked at AFTER the reading, no mark
+| The 61, in three by | Later net Sharpe, lowest third | Middle | Highest third | Later net above 0, lowest / middle / highest |
+|---|---|---|---|---|
+| A at the end of 2021 | -0.50 | -0.37 | -0.24 | 2 / 4 / 11 of 21, 19, 21 |
+| Past Sharpe | -0.87 | -0.30 | +0.06 | 0 / 3 / 14 of 21, 19, 21 |
+
+The mean book loses (-0.37). A high A means "loses less", not "pays": the highest third is still under 0 on average. Of 61, two had A of 2 or more: later +0.65 and -1.41. Two were "confirmed" at the end of 2021: -2.82 on average, two books only.
+
+## The level: how much of the grown ideas' t is left on the years after 2021 (information, no mark; drawn books of both draws)
+| Kind | Books | t to 2021 | t after | Per root of a year, to 2021 | After | Fall | Written before |
+|---|---|---|---|---|---|---|---|
+| From a brief | 92 | 0.09 (0.12) | 0.07 (0.09) | 0.04 (0.05) | 0.03 (0.04) | 0.00 (0.05) | 0.0, 0.0 |
+| Pattern | 10 | 1.73 (0.29) | 1.09 (0.32) | 0.71 (0.12) | 0.51 (0.15) | 0.20 (0.11) | 0.75, 0.3 |
+| Child | 75 | 1.31 (0.13) | 0.78 (0.11) | 0.54 (0.05) | 0.36 (0.05) | 0.18 (0.06) | 0.65, 0.25 |
+| Grown, before 2026-11-24 | 32 | 1.59 (0.20) | 0.93 (0.16) | 0.65 (0.08) | 0.43 (0.08) | 0.22 (0.08) | |
+| Grown, since | 43 | 1.13 (0.17) | 0.73 (0.15) | 0.47 (0.07) | 0.34 (0.07) | 0.13 (0.08) | |
+
+- **Ideas from a brief have no mean edge in either stretch.** Grown ones lose about a third per year of data and **about two thirds is left**, more than I wrote.
+- **What is left is, if anything, too high:** before 2026-11-24 step 7 read every year, and it always reads the parent's verdict on all years. The ideas written since then fall no more than the older ones, but that verdict reached them too. So this does not show that the growing finds something real; only years no one had read could.
+- It is a mean edge before costs beyond each coin's drift, not a gain.
+
+## What it cannot say
+- 80 of the 84 briefs are used: it cannot be drawn again in this way. The next clean answer is new briefs, or new days.
+- Briefs were written by people and models who knew these years.
+- The link says how books rank, not where to put a mark. No rule changes on this.
+- A's link on briefs less A's link on children (0.35 against 0.03) was not a question written before; it is not tested here.
+
+Counted: 1 measure with a mark, one reading; the wording check and the information were written before; the thirds were looked at after. Next: checker C, blind (CHECK2.md).
+
+
+# How clean is what the grown ideas have left? (grown.py, grown.json, grown.csv; information, no mark; definitions and expectations committed before the look)
+Asked by the study session. For each of the 85 grown drawn books: the first idea of its line (its ROOT) and the day it was written; the verdict of its PARENT on all years. **Saw the least of 2022 on = root since 2026-11-24 (step 7 then looks at 2018 to 2021 only) and parent not confirmed.**
+
+| Group | Books (families) | A a year, to 2021 | A a year, after | Written before | Net Sharpe 2022 to Aug 2026 | Above 0 |
+|---|---|---|---|---|---|---|
+| Grown, all | 85 (63) | 0.56 (0.05) | 0.38 (0.05) | | +0.12 (0.08) | 64 of 85 |
+| Root before 2026-11-24 | 32 (23) | 0.65 (0.08) | 0.43 (0.07) | 0.42 | -0.11 (0.18) | 21 of 32 |
+| Root since | 34 (22) | 0.46 (0.08) | 0.33 (0.08) | 0.28 | +0.26 (0.09) | 28 of 34 |
+| Root's day not known, or that day | 19 (18) | 0.57 (0.07) | 0.37 (0.08) | | +0.27 (0.11) | 15 of 19 |
+| Parent confirmed | 28 (21) | 0.59 (0.10) | 0.40 (0.08) | 0.50 | +0.17 (0.08) | 20 of 28 |
+| Parent not confirmed | 57 (50) | 0.54 (0.05) | 0.37 (0.05) | 0.32 | +0.10 (0.11) | 44 of 57 |
+| **Saw the least** | **24 (19)** | **0.47 (0.09)** | **0.34 (0.09)** | 0.25 (0.10) | **+0.26 (0.10)** | 20 of 24 |
+| Beside: from a brief | 92 (68) | 0.04 (0.05) | 0.03 (0.04) | | -0.32 (0.09) | 30 of 92 |
+
+Net Sharpe by year, mean over books (the error does not hold the luck of a year, which all books share):
+
+| | 2022 | 2023 | 2024 | 2025 | 2026 to August |
+|---|---|---|---|---|---|
+| Grown, all | -0.26 (0.15) | +0.33 (0.16) | +0.54 (0.12) | -0.07 (0.10) | -0.10 (0.10) |
+| Saw the least | +0.24 (0.18) | +0.41 (0.22) | +0.26 (0.23) | +0.16 (0.11) | -0.05 (0.18) |
+| From a brief | -0.43 (0.15) | -0.53 (0.20) | -0.28 (0.15) | -0.18 (0.08) | -0.17 (0.13) |
+
+- **What is left stays for those whose choice saw the least:** 0.34 (0.09) against 0.38 for all. Neither the root's day nor the parent's verdict moves it by more than the errors. So nothing here says the 0.36 comes from having looked at 2022 on; the groups are too small to exclude a difference of about 0.2.
+- **Did step 7 really stop looking?** Read in the idea files: of the 35 ideas of roots since, none names a year from 2022 to 2026; of the 32 of roots before, 7 do. A search by words, not a proof.
+- **Still not clean.** Step 7 goes on reading the parent's verdict and size on all years, and an "inconclusive" says something of them: a parent that did badly after 2021 is less likely to be grown the same way. The parent's result after 2021 is not looked at here.
+- **The money is thin.** Net +0.26 (0.10) a year of Sharpe for one book held on its own; near 0 in 2025 and 2026 for the grown as a whole. The net holds each coin's rise and fall, A does not.
+
+Counted: 13 groups, two figures and five years each, one look, all named before; nothing chosen. Changed after the first run: 2026 came out empty by a rule of 250 days; no other figure moved.
+
+
+# The grown ideas held together, and what kind of bet they are (held.py; held_book.json, held_kind.json; information, no mark; definitions and expectations committed before, 35e5dce157d)
+**Held as one book:** equal swing a family, all sizes from days to the end of 2021, refused ones in, our cost, no netting of orders. Brought to the swing of the bot's replay at its 20 % worst fall, so that bps a day compare.
+
+| From 2022 to Aug 2026 | Books (families) | Sharpe | Written before | bps a day | Worst fall | Link with the replay | Sharpe without the replay |
+|---|---|---|---|---|---|---|---|
+| Grown, all | 86 (64) | 0.20 (0.49) | 0.5 | +1.1 | 32 % | **0.77** | **-1.20 (0.43)** |
+| Saw the least | 25 (20) | 0.94 (0.38) | 0.6 | +5.0 | 20 % | 0.50 | 0.27 (0.39) |
+| From a brief | 94 (69) | -3.65 (0.41) | -0.9 | -15.9 | 94 % | 0.28 | -4.34 (0.42) |
+| The bot's replay, beside | | 1.50 (0.47) | | +7.0 | 18 % | | |
+
+| bps a day | 2022 | 2023 | 2024 | 2025 | 2026 to Aug |
+|---|---|---|---|---|---|
+| Grown, all | -7.8 | +5.7 | +11.8 | -3.1 | -2.4 |
+| Saw the least | +3.4 | +9.6 | +8.0 | +3.0 | -1.2 |
+| From a brief | -21.0 | -23.2 | -12.1 | -10.7 | -11.1 |
+| Replay | +7.1 | +5.5 | +15.8 | +3.3 | +1.1 |
+
+- **Holding them together adds nothing for the grown as a whole:** 0.20, against a mean book of 0.12. It is the bot over again (0.77), less well: without the replay nothing is left, below 0.
+- **For those that saw the least it adds much** (0.94 against a mean book of 0.26), but once the replay is taken out 0.27 (0.39) is left: too small to see. 25 books, 20 families; one group of 13 in the look before, the best of them.
+- The weight on the replay is fitted to 2021; the replay itself was run without hindsight.
+
+**What kind of bet, before cost, from 2022:**
+
+| Mean book | Grown | From a brief |
+|---|---|---|
+| Share held long | 0.63 (0.06) | 0.55 (0.05) |
+| Follows the last 30 days' move (+1) or fades it (-1) | **+0.19 (0.06)** | **-0.02 (0.05)** |
+| Held when the coin is agitated | 0.37 (0.03) | 0.40 (0.03) |
+| Held when it is rising | 0.29 (0.03) | 0.32 (0.03) |
+| Median hold, days | **3** | **5** |
+
+- **"Trend, long, agitated" is one word right of three.** The grown follow the trend more and hold shorter; long a little more, within the errors; not more agitated (I had written 0.60 against 0.45: wrong).
+- **The gap in A after 2021, 0.35 (0.06), is still 0.25 (0.06) with the five held equal** (0.22 written before). So the kind of bet, in these five words, is under a third of it.
+- The plain bet (long when rising, agitated and up over 30 days) earned nothing beyond drift from 2022 (-0.25 (0.52)). The grown as one, before cost and beyond drift, have 1.23 (0.45), linked 0.41 with it, and 1.43 (0.44) without it. So they are not that plain bet.
+- **Both are true: not explained by five plain words, and yet the bot over again** for the grown as a whole. The bot is itself made of grown ideas. What stays before cost is not "a better way of searching" shown: these five words cannot name every bet.
+- **Cost is what takes it:** 1.23 beyond drift and before cost, 0.20 after cost and with the drift in. The two changes are not separated here.
