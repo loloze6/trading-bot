@@ -12,7 +12,7 @@ Our figures charge funding from `local_data/krakenfutures_<COIN>USD_funding_1h.c
 **Expected, points of the account a year, v8:** 2022 +0.5 (longs +1, shorts -0.5), 2023 -0.3, 2024 -0.7, 2025 -0.1, 2026 0; v28 within 0.3 of v8. So the quoted "+23.8 % a year" moves by 0.1 to 0.4, its euros by 1 to 4 for an error of 111; no verdict, no order between v8 and v28 changes.
 **Why this can't leak:** a cost laid on finished positions; nothing after 2026-08-31; the 4 final coins are not opened.
 
-# Result (2026-12-25, 20:20 Paris): the levels hardly move, no verdict changes; one quoted figure moves by three tenths
+# Result (2026-12-25, 20:14 Paris): the levels hardly move, no verdict changes; one quoted figure moves by three tenths
 | Points of the account a year, Kraken's own less what we charged | 2022 | 2023 | 2024 | 2025 | 2026 | 2022-26 |
 |---|---|---|---|---|---|---|
 | **v8, live size** | +0.65 | -0.38 | **-1.54** | +0.27 | 0 | **-0.21** |
