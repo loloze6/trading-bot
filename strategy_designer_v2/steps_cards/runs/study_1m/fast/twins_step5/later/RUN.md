@@ -43,7 +43,7 @@ The sized t above reads one start of a grid (every bar 0, h, 2h...): on an hourl
 | the same at the ends of 2022, 2023, 2024 | -0.27, -0.17, 0.02 | -0.23, -0.06, 0.08 | -0.08, -0.03, 0.16 |
 
 - **IT PICKS: still no, with A and with B.** The answer did not come from the grid.
-- What changes: B is above the grid's link at all four dates of both samples, by 0.10 to 0.21 in the common records and 0.02 to 0.12 in the own ones, and is no longer below 0 in the common ones. It is the least bad of the t's, but its best link is 0.16 (0.09): not shown. I had guessed A and B would be no better than the grid: wrong for B.
+- What changes: B is above the grid's link at all four dates of both samples, by 0.14 to 0.21 in the common records and 0.02 to 0.12 in the own ones, and is no longer below 0 in the common ones. It is the least bad of the t's, but its best link is 0.16 (0.09): not shown. I had guessed A and B would be no better than the grid: wrong for B.
 - The own records: STRICT less OWN ONLY -0.45 (0.27) with A, -0.55 (0.34) with B. Past Sharpe unchanged: +0.48 (0.21) and +0.48 (0.09).
 - The selection pushes all these links down (next above): the sample drawn at random is what can answer.
 
