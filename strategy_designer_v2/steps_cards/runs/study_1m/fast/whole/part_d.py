@@ -21,7 +21,8 @@ def setup():
         if g.exists(): t = S / "04_backtest" / run / "backtests" / i; t.mkdir(parents=True, exist_ok=True); shutil.copy(g, t)
         c.find_plan(run, i)
     print("56 plans found, old results removed in the copy")
-def bars(p): import pandas as pd; return pd.read_csv(p / "chart_bars.csv.gz").set_index(["coin", "window", "timestamp"]).sort_index()
+def bars(p):       # only the 25 coins of the common records, by name: the 4 final coins are never read
+    import pandas as pd; x = pd.read_csv(p / "chart_bars.csv.gz"); return x[x.coin.isin([f"{q}USD" for q in cr().coins.common_record_coins()])].set_index(["coin", "window", "timestamp"]).sort_index()
 def one(j):
     import numpy as np, pandas as pd; c = cr(); b = next(x for x in json.loads(c.REGISTER.read_text()) if x["key"] == j["key"]); run, i = b["run"], b["id"]; k = Path(f"/tmp/whole_{j['n']}.json"); k.write_text(json.dumps([j["key"]])); t0 = time.time()
     r = subprocess.run([PY, str(S / "orchestration/common_record/helper/common_record.py"), "--register", "--keys-file", str(k), "--python", PY], cwd=COPY, capture_output=True, text=True); k.unlink(); (Path("/root/whole_logs")).mkdir(exist_ok=True); (Path("/root/whole_logs") / f"{j['n']}.log").write_text(r.stdout + r.stderr); sec = round(time.time() - t0)
