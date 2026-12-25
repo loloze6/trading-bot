@@ -111,6 +111,8 @@ Since 2026-12-02 the plan toward live is `live_preparation/00_plan.md` (at the r
 | T82 | [The backtest's per-window files fill the repository](82_backtest-records-fill-the-repository.md) | step 4, "records stay small"; open (2026-12-18, the clean-up): 96 % of the tracked files; measure who reads what first |
 | T83 | [An idea's effect is real, what can we do with that?](83_what-a-real-effect-is-worth.md) | step 5, the search; parked 2026-12-22 (the operator): how to use it, and what real ideas have in common |
 | T84 | [A record made before its data was complete](84_a-record-made-before-its-data-was-complete.md) | the common records and all their readers; open 2026-12-25 (the 1M study): a proposal for the operator |
+| T85 | [A portfolio rule whose answer can depend on how busy the machine is](85_a-rule-whose-answer-depends-on-the-machine.md) | combine, the rule "distinct bets"; noted 2026-12-25 |
+| T86 | [A final test read as one block over nine years cannot see that a portfolio stopped earning](86_a-final-test-that-cannot-see-the-present.md) | the final test's report; noted 2026-12-25: show the last 20 months beside the block |
 | T76 | [Reading the market: what is left](76_reading-the-market-what-is-left.md) | step 5 (a relative-value idea scored on the coin's own return), the bot (another coin's own bars), step 1 (its refusal); opened 2026-12-17, night session 3 |
 | T73 | [How a variant of a held strategy can replace it](73_a-variant-replaces-its-parent.md) | combine's rule 4, the reasoning layer; open (line A37) |
 | T75 | [The why's costs path (fees and slippage)](75_the-costs-path-of-the-why.md) | the reasoning layer's why; open (line A39) |

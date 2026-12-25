@@ -206,4 +206,4 @@ Before costs, years to 2021. After 9 bps a side two passed to 2021 (trend 0.52, 
 
 **Rebuilt by the independent checker so far:** A21, F1, A12, B11, A23, F4, F6, C12, B19, B26, B29, B35, A38 (withdrawn), C15, C16, C17, C18, C20, F16, F17, the book of section H (`checker/CHECKS.md` parts 12 to 25), B5, C7's use, D3, D4. The other facts of 2026-12-24 have not been.
 
-**Being dug now:** the 215 incomplete common records made again in full, before any new idea (work 19, `whole/`); v28's choice, tests 2 and 3 and the portfolio rule read again on whole records (finding 76).
+**Being dug now:** the 215 incomplete common records made again in full, before any new idea (work 19, `whole/`); v28's choice, tests 2 and 3 and the portfolio rule read again on whole records (finding 76). So far 138 of 215 made (25 Dec, 11:25 Paris): v28 and its replay 59 of 65, no answer turned. On short bars the holes flattered the money and hid the effect: 4 of 4 of `whole/B_reading.md` have a lower Sharpe (-0.19 on average) and a higher t.
