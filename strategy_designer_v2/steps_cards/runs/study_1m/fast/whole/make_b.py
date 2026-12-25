@@ -3,7 +3,7 @@ The making is common_record.py's own, unchanged, called in a COPY of the reposit
 COMPLETE: pull/complete.py's rule: 25 coins x 32 windows, each one has rows in chart_bars.csv.gz or a reason the engine's rule gives today (common_record.coin_windows, recomputed here). Else "complete" is no, and the hole is listed.
 SAME DAYS: on the coin-windows in both records, day by day (live_backtest.book_days): the gain after the engine's costs and the position at the previous close. A day is the same if both differ by under 1e-5 (the files keep 6 digits). Written: windows in both, windows with a day that differs, largest gap of gain and of position; and closes that differ (a price corrected since).
 DAYS: day, coin, ret (gain after the engine's costs), prev_pos (position at the previous close), traded (share traded, summed over the day's bars).
-SIDE BY SIDE (from the scales session, 2026-12-25): the engine names a window's folder after the second it ends in; alone, daily windows end in under a second, two share a folder and step 4 makes the coin again one window at a time (same record, slower). So 3 daily records are made at once, 2 of shorter bars. No code of the records changed, only how many run at once.
+SIDE BY SIDE (from the scales session, 2026-12-25): the engine names a window's folder after the second it ends in; alone, daily windows end in under a second, two share a folder and step 4 makes the coin again one window at a time (same record, slower). So 6 daily records are made at once (proven by the scales session), 2 of shorter bars. No code of the records changed, only how many run at once.
 Goes on from where it stopped: a key in B.csv is not made again. The record's large files are deleted once its line and its copy are written.
 Why this can't leak: the same rule, dates and warm-up as the records themselves; nothing after 2026-08-31 is in the windows; the old answers are only copied beside the new."""
 import os, sys, warnings; warnings.filterwarnings("ignore"); os.environ["PRICE_SERIES"] = "spot"; [os.environ.setdefault(k, "1") for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")]
@@ -44,6 +44,6 @@ if __name__ == "__main__":
     def safe(q):
         try: one(q)
         except BaseException as e: print("FAILED", q["key"], type(e).__name__, str(e)[:400], flush=True)
-    for daily, n in ((False, 2), (True, 3)):
+    for daily, n in ((False, 2), (True, 6)):
         with ThreadPoolExecutor(n) as ex: list(ex.map(safe, [q for q in J if (q["bar"] == "1d") == daily]))
     print("END", flush=True)
