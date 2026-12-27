@@ -35,6 +35,8 @@ their risk than any one alone.
 | 3 | **The data cards** (35 cards, `common/data/`) | **REVIEW** | the review with the operator; then which information the next research runs read |
 | - | **Each past live session checked with the code that ran it** ([topic 80](80_a-record-column-added-after-a-live-session.md)) | **PARKED** | the operator, 2026-12-21; reopen before an update that changes the bot's records |
 
+**Closed (the operator, 2026-12-27):** moving the bot to a cheaper exchange (looked at by the 1M study, `study-1m-20261223`): not to be reopened unless the operator asks. The GitHub repository stays public (2026-12-26).
+
 **Standing decisions (the operator, 2026-12-21):** a portfolio is built by step 10's rules only, never by hand; the
 reasoning layer keeps its written goal, not to be extended. **Already answered, not to be reopened from zero:** why v8
 earned nothing from 2025 to August 2026 (`runs/WHY_V8_STOPPED_EARNING_RUN.md`).
