@@ -23,3 +23,13 @@ def test_reproduces_the_reference_daily_return(book):
 
 def test_reproduces_the_files_worst_fall_at_the_factors(book):
     assert round(book.factors_fall(), 4) == 0.2138
+
+
+def test_the_days_a_test_keeps_are_the_book_s_own(book):
+    """coin_days: one row per day and coin, at the version's size; the gain is the records' own, summed over its strategies."""
+    k = book.coin_days()
+    one = k.index[len(k) // 2]
+    w = pd.Series(book.weights).reindex(book.R.columns).fillna(0.0)
+    m = book.m[book.R.index.get_loc(one)]
+    assert list(k.columns) == ["gain", "position", "traded"] and k.index.is_unique
+    assert abs(k.gain[one] - float((book.R.loc[one].fillna(0) * w).sum() * m)) < 1e-6

@@ -21,6 +21,9 @@ The register and the common records; the version's `portfolio.json` and `honest.
 ## Output
 `../combine/portfolios/<VERSION>/path_to_live.json`: per test asked, the answer, its figures, the coins and dates read, the time and the commit. Test 4's days:
 `../combine/final_tests/unused_days/<VERSION>/`. The builder keeps the strategies refused by test 1 in the version's `left_out`, and what it looked at without building in `portfolios/unchanged.json`.
+**The days each answer rests on are kept** (the operator, 2026-12-29; `../../04_backtest/card.md`, "A complete record"): test 3's in
+`portfolios/<VERSION>/test3_new.csv.gz` and `test3_live.csv.gz`, test 4's in `strategy_coin_days.csv.gz` beside its `days.csv`. A test reads only
+complete, up-to-date records: on any other it stops and says which.
 
 ## What each part reuses
 | Part | From |

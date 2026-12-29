@@ -106,7 +106,9 @@ python3 orchestration/common_record/helper/common_record.py --stale --shard i/n 
   the old files are removed first (git keeps them). In full, because steps 5 and 6 answer again only on the bars, and
   those stay on the machine that made them. A stopped shard is resumed by calling it again.
 - A light working copy makes it faster: the engine asks git for the state of the repository at each start, 11 s with the 1.9 million
-  files of `04_backtest/`, 2 s in a `git worktree` without the research records (`git sparse-checkout`).
+  files of `04_backtest/`, under half a second in a
+  `git worktree` cut by `git sparse-checkout set --cone --sparse-index` to `trading-bot`, `strategy-research` (the engine imports its
+  recorder), `live_preparation`, and `steps_cards` without `07*` and with only `helper`, `windows` and `*/common` of `04_backtest`.
 - The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - A step whose output exists is not called again (step 4's: `run.md` and one window run); a book whose result exists
   is not run again. So a stopped shard is resumed by calling it again.
