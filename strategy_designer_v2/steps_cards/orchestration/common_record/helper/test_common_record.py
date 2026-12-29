@@ -220,3 +220,20 @@ def test_several_byte_identical_matches_are_one_plan(tmp_path):
     (tmp_path / "05_verification" / "b_run" / "verdicts" / rid / "measure.py").write_text("def measure(bars): return 1\n")
     with pytest.raises(C.Refused, match="differ"):                 # the measure.py differ: refused
         C.find_plan("rerun_run", rid, tmp_path)
+
+
+def test_a_record_whose_remake_was_cut_stays_on_the_list_and_stops_the_portfolio(tmp_path):
+    """`--stale` takes the old files away before it runs the record again: cut there, the record must still be listed."""
+    import completeness as cp
+    run, rid = "x_run", "001_1d"
+    rec = tmp_path / "04_backtest" / run / "common" / "backtests" / rid; rec.mkdir(parents=True)
+    (rec / "chart_bars.csv.gz").write_text("x")
+    res = tmp_path / "orchestration" / "common_record" / run / f"{rid}.json"; res.parent.mkdir(parents=True)
+    res.write_text(json.dumps({"plan": f"03_test_plan/{run}/plans/{rid}.md", "run": run, "id": rid, "coins_asked": ["AUSD"], "step5": {"status": "confirmed"}}))
+    reg = tmp_path / "books.json"; reg.write_text(json.dumps([{"key": f"{run}__{rid}", "run": run, "id": rid}]))
+    C.remove(run, rid, tmp_path)
+    assert not rec.exists() and "step5" not in json.loads(res.read_text())
+    ((key, *_, plan, measure, why),) = C.stale(tmp_path, reg)
+    assert key == f"{run}__{rid}" and plan == tmp_path / f"03_test_plan/{run}/plans/{rid}.md" and "no completeness file" in why
+    assert measure == tmp_path / f"05_verification/{run}/verdicts/{rid}/measure.py"
+    assert [x[0] for x in cp.common_records(tmp_path, reg)] == [f"{run}__{rid}"]

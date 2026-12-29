@@ -276,12 +276,14 @@ def paying_books(register=REGISTER):
 
 
 def remove(run, rid, steps=None):
-    """A record's own files (step 4, step 5, step 6, its result), before it is made again: git keeps the old ones."""
+    """A record's own files (steps 4, 5 and 6), before it is made again: git keeps the old ones. Its result keeps only what
+    names it, so that a remake cut in the middle stays on the list of the records to make again."""
     import shutil
     f = folders(run, steps)
     for k in ("backtests", "verdicts", "checks"):
         shutil.rmtree(f[k] / rid, ignore_errors=True)
-    (f["result"] / f"{rid}.json").unlink(missing_ok=True)
+    out, names = f["result"] / f"{rid}.json", ("plan", "measure", "plan_found_in", "run", "id", "windows_file", "coins_asked")
+    write_atomic(out, json.dumps({**{k: v for k, v in (load(out) or {}).items() if k in names}, "record_state": "being made again"}, indent=2) + "\n")
 
 
 def stale(steps=None, register=None):
@@ -292,7 +294,9 @@ def stale(steps=None, register=None):
         why = cp.why_not(rec)
         if why:
             r = load(res)
-            out.append((key, r["run"], r["id"], (steps or STEPS) / r["plan"], (steps or STEPS) / r["measure"], why))
+            root, plan = steps or STEPS, r["plan"]
+            measure = r.get("measure") or f"05_verification/{plan.split('/')[1]}/verdicts/{r['id']}/measure.py"    # not named before 2026-11-27
+            out.append((key, r["run"], r["id"], root / plan, root / measure, why))
     return out
 
 

@@ -19,6 +19,7 @@ One backtest record per plan, or "not run", with the reason.
 - The engine is the bot's, used as is. This step designs nothing in it and changes nothing in it.
 - The record is kept whole: step 5 reads the bars (forecast, indicators, prices), not a summary.
 - A coin or a window the engine cannot run is recorded as "not run", with the engine's reason. It is not dropped silently.
+- **A record is complete, or no later step uses it** (field 8 and "A complete record" below; the operator, 2026-12-29).
 
 ## The fields of a record
 1. **`run.md`** (one per plan): the plan, the config, the data as run (coins as venue symbols, bar size, fold), the venue, and per coin a table of windows run (trades, the forecast's correlation with the next return, net return), plus every window not run with its reason.
@@ -66,6 +67,49 @@ One backtest record per plan, or "not run", with the reason.
    - For: seeing whether the strategy acts where its idea says, and earns there.
    - Used by: steps 5, 6 and 7 may read it, and the portfolio; no gate, no verdict.
    - Without it: where a strategy trades, by regime, is not visible from its record.
+8. **`completeness.json`** (the operator, 2026-12-29; `../common/completeness.py`): each coin's windows done, impossible
+   or missing, and what the record was made with.
+   - For: knowing whether the record holds everything it was asked, on today's prices and rules.
+   - Used by: every reader that decides (the list is in "A complete record").
+   - Without it: what was not run is read as "nothing happened there", a gain of 0.
+
+## A complete record
+(The operator, 2026-12-29; `../topics/84_a-record-made-before-its-data-was-complete.md` says what it repairs: 215 of 291 common
+records had holes, `run.md` said so, and nothing stopped.)
+
+**A record is complete when every coin and window it was asked was run, or could not have been run by anyone.**
+
+| Each coin and window is | It means | Example |
+|---|---|---|
+| **done** | the engine ran it | BTC, January to May 2020 |
+| **impossible** | the data rule leaves it out, the reason written (`../common/data_use.md`, section 3), or the venue holds no data for it | SUI in 2019: not listed yet |
+| **missing** | it could be run and was not: the dates were not fetched, the engine stopped, the call was cut | BCH hourly in 2018, its prices fetched later |
+
+| The record is | When | What happens |
+|---|---|---|
+| **complete** | nothing is missing, and no window was run that the data rule refuses | it is used |
+| **incomplete** | one window is missing, or one too many was run | no later step uses it |
+| **out of date** | the prices of its coins, its config, or the rule have changed since it was made | no later step uses it |
+
+- **What it was made with** (`made_with`): the price series, one hash of each coin's price rows up to the record's last
+  window (its daily file and the file of the plan's bar), the config's hash, the warm-up, and `RULE`, a number in
+  `completeness.py`. A price added after the last window changes nothing; a price corrected before it does. **Whoever
+  changes the engine or the data rule in a way that changes results raises `RULE` in the same commit:** every record is
+  then out of date.
+- **Who refuses.** One function, `completeness.why_not(record)`, asked by every reader that decides: step 5 ("no
+  verdict: the backtest is incomplete: ..."), step 6 ("not checked: ..."), the portfolio's tools (through
+  `lib.coin_days`, their one reader), the live coins' records and tests 2 to 4 of the path to live, the forward record.
+  Nothing is put in place of what was not run. A research record made before this file existed is read as before; a
+  common record without it is refused until it is stamped.
+- **What to do:** this step makes an incomplete or out-of-date record again at its next call. For the common records,
+  one command makes again only those that need it:
+  `python3 orchestration/common_record/helper/common_record.py --stale --shard i/n --python VENV_PYTHON`. To see the
+  state of all of them: `VENV_PYTHON common/completeness.py`.
+- **A test that decides keeps its days:** test 3 of the path to live writes `test3_new.csv.gz` and `test3_live.csv.gz`
+  beside the version (per day and coin: the gain, the position, the share traded), test 4 `strategy_coin_days.csv.gz`
+  beside its `days.csv` (per day, coin and strategy: the gain). Committed: the answer can be read again without a rerun.
+- **Limits:** a feed's file (funding, open interest, macro) is not compared; the engine's code is not read (`RULE` is
+  raised by hand). **Why this cannot leak:** it reads dates and hashes, and decides nothing about a trade.
 
 ## Storage and naming
 Modelled on the engine's own run folders, one folder per plan, named after the plan.
@@ -85,6 +129,7 @@ Modelled on the engine's own run folders, one folder per plan, named after the p
     <plan id>/                 one record per plan (the plan id carries the bar size)
       run.md
       config.json
+      completeness.json        is the record complete, and what it was made with (field 8)
       chart_bars.csv.gz, chart_trades.csv.gz   a backtest worth a chart (committed); any other: chart_*.local.csv.gz (local only)
       periods.zip              since 2026-12-20, a new record's per-period files, packed (committed)
       <SYMBOL>/                one folder per coin
@@ -104,7 +149,7 @@ Modelled on the engine's own run folders, one folder per plan, named after the p
 **No model call in this step.** It is mechanical: the engine runs the config. This is the one step that is not an AI step: the step order fixes step 4 as the existing engine.
 
 **How it runs** (`helper/run_backtest.py`):
-1. Reads the plan's header, including its outcome and its regime method. When the plan's config, data and regime method are those of its stored record, the record is kept, not rerun: the plan's other fields (fidelity, forecast in words, criterion) do not change what the engine runs.
+1. Reads the plan's header, including its outcome and its regime method. When the plan's config, data and regime method are those of its stored record, and that record is complete and up to date (field 8), it is kept, not rerun: the plan's other fields (fidelity, forecast in words, criterion) do not change what the engine runs.
 2. Builds the protocol with the pipeline's own fold loader, `trading-bot/backtest/research_folds.py` (`fold A`, or `folds A, B, C, D`: the windows of each, one after the other). The loader refuses any window touching the sealed holdout. It adds the pipeline's venue keys, from `trading-bot/backtest/venue_resolver.py`. Every call's protocol also carries the run's list of coins (`coin_list`: the record's coins, `../common/run_coins.md`), passed to the engine for a strategy that reads the other coins. The protocol holds dates, so it is written to a temporary folder only.
 3. Runs `trading-bot/backtest/run_protocol.py`, the pipeline's wrapper around the bot's `run_backtest`. The wrapper keeps the warm-up prefetch and the holdout guard.
 4. Runs one call per coin and fold, on the fold's windows (with `--windows`, one call per coin): Python and the bot load once per call, not once per window (2026-11-16, `topics/33_review/duration/3_plan.md`, change 1; per coin and fold since 2026-11-20, `12_round2_plan.md`, change C). The call is used only when every window got its own run folder. Otherwise the call's windows run again with one call per window, each in its own folder, and its record is that of a run made this way from the start. Two cases trigger it: the wrapper stops at the first window that fails, and two windows can share a run folder (see "Open").
@@ -161,7 +206,7 @@ thing, after the engine: each bar's regime (field 6). It needs a Python environm
 **Time and size.** On one fold, a daily plan takes 20 to 40 seconds and 0.2 to 0.5 MB per coin; an hourly plan about 2 minutes and 2 MB per coin. On the default data (6 coins, folds A to D), a daily plan runs 144 windows: 6 plans took about 25 minutes, three at a time, and 37 MB.
 
 ## Quality criteria on the record
-- Every window of every coin with data is run. Every coin or window not run is recorded, with the engine's reason.
+- Every window of every coin with data is run. Every coin or window not run is recorded, with the engine's reason, and a record with one missing is used by no later step.
 - The engine and the pipeline's wrapper are used unchanged, with warm-up and the holdout guard.
 - A rerun of the same plan gives identical bars, window by window.
 - No window shares a folder with another.

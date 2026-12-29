@@ -221,13 +221,14 @@ def stamp(record, plan, python, coin_list, windows):
 
 
 def common_records(steps=None, register=None):
-    """[(key, record folder, its result file)] of every register book with a common record."""
+    """[(key, record folder, its result file)] of every register book with a common record, its rows there or not: one
+    whose remake was cut or failed stays on the list."""
     steps = Path(steps or STEPS)
     out = []
     for r in json.loads(Path(register or REGISTER).read_text(encoding="utf-8")):
         rec = steps / "04_backtest" / r["run"] / "common" / "backtests" / r["id"]
         res = steps / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json"
-        if (rec / "chart_bars.csv.gz").exists() and res.exists():
+        if res.exists():
             out.append((r["key"], rec, res))
     return sorted(out)
 
@@ -251,7 +252,7 @@ def main():
         from concurrent.futures import ProcessPoolExecutor
         jobs = []
         for _, rec, res in recs:
-            if not (rec / FILE).exists():
+            if not (rec / FILE).exists() and (rec / "chart_bars.csv.gz").exists():
                 r = json.loads(res.read_text(encoding="utf-8"))
                 jobs.append((str(rec), str(STEPS / r["plan"]), [c.removesuffix("USD") for c in r["coins_asked"]],
                              json.loads((STEPS / r["windows_file"]).read_text(encoding="utf-8"))))

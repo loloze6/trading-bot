@@ -63,7 +63,7 @@ One profitability check per backtest: **profitable enough** or **not profitable 
    - Used by: the operator.
    - Without it: no way to see what failed.
 
-**Next to it:** `result.json` (the status, the five measures, "decided by" and the informative measures, for code), and the **index line** (`INDEX.md`): `<backtest>: profitable enough | not profitable enough [Sharpe; Sharpe minus holding's; Calmar]`, or `<backtest>: not checked: the record holds no window that ran`.
+**Next to it:** `result.json` (the status, the five measures, "decided by" and the informative measures, for code), and the **index line** (`INDEX.md`): `<backtest>: profitable enough | not profitable enough [Sharpe; Sharpe minus holding's; Calmar]`, or `<backtest>: not checked: <why>` (no window ran, or the record is incomplete or out of date: `../04_backtest/card.md`, "A complete record").
 
 ## The rule (`helper/rule.yaml`)
 **Profitable enough** when all five measures pass; otherwise **not profitable enough**. The values are those of the old pipeline's profit bars, without its deflated Sharpe and its drawdown ceiling.

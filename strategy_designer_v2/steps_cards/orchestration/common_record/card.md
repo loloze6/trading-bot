@@ -35,13 +35,17 @@ own `measure.py`, no model call: information) and step 6's check.**
 - **A window left out** is listed in `run.md` with its reason and counted on the index line, in step 4's words
   (`SUIUSD 3/32 (29 left out by the data use)`), before any engine call (next steps A12, 2026-11-27). **Anything else
   the engine cannot run** (no file for the bar size) is written in `run.md` with the engine's reason, as in step 4.
-- **It decides nothing:** no step 3 to 8 reads it. It stops nothing and gates nothing.
+- **It decides nothing:** no step 3 to 8 reads it.
+- **Complete, or not used** (the operator, 2026-12-29): its `completeness.json` says which windows are done, impossible
+  or missing and what it was made with (`04_backtest/card.md`, "A complete record"); the portfolio's builders refuse a
+  record that is incomplete or out of date.
 
 ## The fields of the result (`<id>.json`)
 1. **plan, run, id, record, windows_file:** what ran and where its files are.
    - For: the builders find the record and its plan. Without it: the record cannot be traced to its plan.
 2. **coins_asked, coins_run, coin_windows, windows_run:** the 25 coins asked, those that ran at least one window,
-   the windows each ran, and the (coin, window) pairs in all.
+   the windows each ran, and the (coin, window) pairs in all. **record_state** (2026-12-29): "complete", or why the
+   record may not be used, as it was when made (the readers ask again).
    - For: the record's completeness. Without it: a coin missing looks like a result.
 3. **step5:** step 5's status, main measure and its statistic on the common data (information only).
    - For: whether the effect keeps its direction on all coins. Without it: four folders to read.
@@ -96,7 +100,13 @@ read loose or packed) once its windows ran. On 2026-12-21 no record is packed ye
 python3 orchestration/common_record/helper/common_record.py PLAN --run NAME_run --python VENV_PYTHON
 python3 orchestration/common_record/helper/common_record.py --register --shard i/n --python VENV_PYTHON [--only KEYS]
 python3 orchestration/common_record/helper/common_record.py --register --keys-file FILE --shard i/n --python VENV_PYTHON
+python3 orchestration/common_record/helper/common_record.py --stale --shard i/n --python VENV_PYTHON [--only KEYS]
 ```
+- `--stale` makes again, in full (steps 4, 5 and 6), every common record that is incomplete or out of date, and no other:
+  the old files are removed first (git keeps them). In full, because steps 5 and 6 answer again only on the bars, and
+  those stay on the machine that made them. A stopped shard is resumed by calling it again.
+- A light working copy makes it faster: the engine asks git for the state of the repository at each start, 11 s with the 1.9 million
+  files of `04_backtest/`, 2 s in a `git worktree` without the research records (`git sparse-checkout`).
 - The environment (`common/pinned_environment.md`, E16, 2026-12-02): the helper runs only on the pinned venv; started with another Python and `--python VENV_PYTHON`, it starts again on the venv, so every step it starts with its own interpreter runs there too; with no `--python` (a helper that takes none) it refuses.
 - A step whose output exists is not called again (step 4's: `run.md` and one window run); a book whose result exists
   is not run again. So a stopped shard is resumed by calling it again.
@@ -143,8 +153,8 @@ same files as before on a fixed plan. Status: see `runs/BUILD_A4_COMMON.md`.
 - ~~Data quality rules 3.2 and 3.4 of `data_use.md` not applied here~~: applied since 2026-11-27 (A12: one count for
   steps 4, 9 and 12). **The records made before** (the 118 candidates of part 6) hold the windows the engine ran then:
   on a coin whose file is recorded from its first trade, about 3 windows more than the rule now gives (the engine
-  accepted them with half the warm-up), and XRP's window with a 2-day hole. They are not rerun; a rerun would drop
-  those windows (`runs/BUILD_A12.md`, open).
+  accepted them with half the warm-up), and XRP's window with a 2-day hole. Since 2026-12-29 such a record is
+  refused until it is made again (`--stale`; topic 84).
 - **The count reads the daily file's dates**, for every bar size; an hourly plan on a coin whose hourly file
   starts later gets "the dates were not fetched" in the windows before it (recorded, not dropped).
 - **The candidate of A2** (confirmed, failing step 6 on Calmar alone) is not called by `run_idea`: A2 is not agreed.

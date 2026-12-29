@@ -168,6 +168,11 @@ coins), shown "met" or "not met". It decides nothing.
 (`go_or_no_go`, `by`, `date`, `why`), empty when the test ends, filled by hand by the operator. `live_preparation/`
 stage 0 reads it.
 
+**To read beside the next final test** (written 2026-12-29, topic 84): on 2026-12-25 two searches too wide printed, by
+accident, 4 window results of the four final coins (ICP, CVX, QNT, MANA; strategies 092-01 on 4 hours and 026-04 on 1
+hour, windows w16 and w18, both in 2021), then that day's spread and 24-hour volume of the same coins. Used for nothing;
+the final test of these two strategies on those coins is read with this line beside it.
+
 **After the test:** step 13 (`../../common/data_use.md`): **the final group is redrawn**, by `../../common/coins.md`'s
 rule (one coin per category, at least 4 years of data, a new seed), an act of the operator (or of a session on the
 operator's go), written in `coins.md` and `coins.py` (`FINAL`); the final test never redraws it. **The research does

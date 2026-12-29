@@ -100,7 +100,7 @@ pointing the other way: the data shows it absent; B11, operator 2026-11-27) or *
    - For: telling a real but small idea from a real and large one.
    - Used by: the operator, step 7, and whoever compares an idea's size with what a trade costs.
    - Without it: "confirmed" says nothing of whether the effect can ever pay.
-7. **The index line** (`INDEX.md`): `<plan id>: <status> (fit: exact|adapted) [main: <value>; <statistic>; <counts>]`, or `<plan id>: no verdict: <why>` for a plan with no record (untestable, missing-components, or refused by the engine).
+7. **The index line** (`INDEX.md`): `<plan id>: <status> (fit: exact|adapted) [main: <value>; <statistic>; <counts>]`, or `<plan id>: no verdict: <why>` for a plan with no record (untestable, missing-components, or refused by the engine) or whose record is incomplete or out of date (since 2026-12-29; `../04_backtest/card.md`, "A complete record").
 
 ## Storage and naming
 Aligned with the other steps.

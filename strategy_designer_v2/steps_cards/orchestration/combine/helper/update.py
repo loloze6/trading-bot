@@ -36,6 +36,7 @@ sys.path.insert(0, str(HERE))
 import boxes as bx  # noqa: E402
 import sizing as sz  # noqa: E402
 import combine as cb  # noqa: E402
+import completeness  # noqa: E402  (is a record complete and up to date: common/completeness.py)
 sys.path.insert(0, str(HERE.parents[1] / "path_to_live" / "helper"))
 from tradable import tradable  # noqa: E402  (test 1's two checks: could the live bot trade it, common/path_to_live.md)
 
@@ -83,8 +84,14 @@ def record_dir(r, records=COMMON):
 
 
 def has_common_record(r):
-    return ((record_dir(r) / "chart_bars.csv.gz").exists()
-            and (cb.STEPS / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json").exists())
+    """A result without rows is a record being made again (refused: completeness.Incomplete), or a plan that no coin can
+    run (complete, and no candidate)."""
+    if not (cb.STEPS / "orchestration" / "common_record" / r["run"] / f"{r['id']}.json").exists():
+        return False
+    if (record_dir(r) / "chart_bars.csv.gz").exists():
+        return True
+    completeness.require(record_dir(r))
+    return False
 
 
 def record_sha256(r):
