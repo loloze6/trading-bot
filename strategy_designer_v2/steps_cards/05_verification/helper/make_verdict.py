@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 COMMON = HERE.parents[1] / "common"
 sys.path.insert(0, str(COMMON))
 import regime as R  # noqa: E402  (the regime's names and the record's columns, common/regime.py)
+import completeness  # noqa: E402  (is the record complete and up to date, common/completeness.py)
 from lib import common_text, call, write_atomic, check_windows, record_data_use  # noqa: E402  (shared helpers, common/lib.py)
 from idea_size import size as idea_size  # noqa: E402  (the size of an idea, common/measures.md)
 
@@ -310,6 +311,11 @@ def main():
         why = f"the plan is {h['outcome']}" if h.get("outcome", "plan") != "plan" else "no backtest record"
         index_line(f"{plan_id}: no verdict: {why}")
         print(f"no verdict ({why}): {plan_id}")
+        return
+
+    if why := completeness.why_not(record, completeness.local(record)):        # no answer on a record with a hole (common/completeness.py)
+        index_line(f"{plan_id}: no verdict: the backtest is {why}")
+        print(f"no verdict (the backtest is {why}): {plan_id}")
         return
 
     config = (plan_path.with_name(plan_id + "_config.json")).read_text()

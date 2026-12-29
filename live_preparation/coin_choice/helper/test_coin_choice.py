@@ -1,6 +1,6 @@
 """Tests of coin_choice's pure parts: the book's spread and slippage, the cost in Sharpe units, the greedy ranking, the
 source rule (fix 2), the traded share, units and the cost charge (fixes 1 and 3).   VENV_PYTHON -m pytest -q ."""
-import math, sys
+import json, math, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -8,6 +8,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ranking as R  # noqa: E402
 import backtest as B  # noqa: E402
+import fake_records  # noqa: E402  (common/fake_records.py)
 
 
 def test_book_spread_and_slippage():
@@ -75,10 +76,15 @@ def test_measures():
     assert m["days"] == 4 and math.isclose(m["worst_fall"], round(float((1 - eq / eq.cummax()).max()), 4))
 
 
-def test_a_record_cut_before_its_last_file_is_not_a_record(tmp_path, monkeypatch):
+def test_a_record_cut_before_its_last_file_or_incomplete_is_not_a_record(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "RECORDS", tmp_path); monkeypatch.setattr(B, "JOINED", True)
     row = {"run": "r", "id": "i"}
-    for c in ("BTC", "SOL"):
+    for c in ("BTC", "SOL", "ETH", "ADA"):
         (tmp_path / "r" / "i" / c / f"{c}USD" / "w1").mkdir(parents=True)
-    (tmp_path / "r" / "i" / "BTC" / "chart_bars.csv.gz").touch()
-    assert B.has_record(row, "BTC") and not B.has_record(row, "SOL")
+    for c in ("BTC", "ETH", "ADA"):                          # SOL: cut before its last file
+        pd.DataFrame({"coin": [f"{c}USD"], "window": "w1"}).to_csv(tmp_path / "r" / "i" / c / "chart_bars.csv.gz", index=False)
+    for c in ("BTC", "ETH"):                                 # ADA: made before the completeness file existed
+        fake_records.complete(tmp_path / "r" / "i" / c)
+    f = tmp_path / "r" / "i" / "ETH" / "completeness.json"
+    d = json.loads(f.read_text()); d["coins"]["ETHUSD"]["missing"] = {"the engine stopped": [2]}; f.write_text(json.dumps(d))
+    assert B.has_record(row, "BTC") and not any(B.has_record(row, c) for c in ("SOL", "ETH", "ADA"))

@@ -41,6 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from lib import write_atomic  # noqa: E402  (shared helpers, common/lib.py)
 import regime as R  # noqa: E402  (the regime's names and the record's columns, common/regime.py)
+import completeness  # noqa: E402  (is the record complete and up to date, common/completeness.py)
 
 import numpy as np
 import pandas as pd
@@ -212,6 +213,10 @@ def main():
     if not list(record.glob("*/w*/bars.csv.gz")):
         index_line(f"{rid}: not checked: the record holds no window that ran")
         print(f"{rid}: not checked (no window ran)")
+        return
+    if why := completeness.why_not(record, completeness.local(record)):        # no answer on a record with a hole (common/completeness.py)
+        index_line(f"{rid}: not checked: the backtest is {why}")
+        print(f"{rid}: not checked (the backtest is {why})")
         return
     data = next((l[len("- Data: "):] for l in (record / "run.md").read_text().splitlines() if l.startswith("- Data: ")), "") \
         if (record / "run.md").exists() else ""

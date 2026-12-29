@@ -110,11 +110,14 @@ def test_the_frame_sizes_today_as_the_live_file():
     assert abs(r["yearly_accepted_all"] - 0.4672) < 5e-4 and abs(r["yearly_accepted_judge"] - 0.2624) < 5e-4
 
 
-def test_the_judge_weighs_by_the_rules_of_the_version_it_is_given():
+def test_the_judge_weighs_by_the_rules_of_the_version_it_is_given(monkeypatch):
     """2026-12-21 (session F's clean-up): the judge re-weighted by rule 5 whatever the version. It weighs by the
     version's own rules: v27 (distinct_bets: equal risk contribution) gives v27's stored weights; v24 (brief order:
-    rule 5) gives v24's. Reads the repository's common records (about a minute)."""
+    rule 5) gives v24's. Reads the repository's common records (about a minute), as they were when these versions were
+    built, holes included (2026-12-29: not asked to be complete by today's rule, common/completeness.py)."""
+    import completeness
     import json
+    monkeypatch.setattr(completeness, "require", lambda *a, **k: None)
     import update as up
     rows = {r["key"]: r for r in json.loads((up.cb.REG / "books.json").read_text())}
     for v in ("v27", "v24"):

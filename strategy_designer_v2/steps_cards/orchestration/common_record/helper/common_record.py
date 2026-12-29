@@ -6,6 +6,8 @@ information) and step 6's check.
 
   python3 common_record.py PLAN --run NAME_run --python VENV_PYTHON
   python3 common_record.py --register --shard i/n --python VENV_PYTHON
+  python3 common_record.py --stale --shard i/n --python VENV_PYTHON      makes again, in full, every common record of the
+                                                  register that is incomplete or out of date (common/completeness.py)
 
 PLAN is a plan in 03_test_plan/<run>/plans/; its in-sample measure.py is read from 05_verification/<run>/verdicts/<id>/.
 --register: every `paying` book of orchestration/ideas_similarities_check/register/books.json (its plan from its run),
@@ -39,6 +41,8 @@ import coins  # noqa: E402  (the coin groups and the 90-day rule)
 import record_files as rf  # noqa: E402  (a record's per-period files, loose or packed: common/record_files.py)
 import idea_category as IC  # noqa: E402  (the idea's category record, common/idea_category_record.md)
 import run_backtest as rb  # noqa: E402  (step 4's own calls of the engine, used unchanged)
+import completeness as cp  # noqa: E402  (is a record complete and up to date: common/completeness.py)
+from completeness import coin_windows  # noqa: E402,F401  (the one count of the windows asked, used here and by the check)
 
 WINDOWS = STEPS / "04_backtest" / "windows" / "research_2016.json"
 NAME = "common"     # the folder of the common records in each step's run folder
@@ -65,35 +69,6 @@ def lock(name):
             fcntl.flock(fh, fcntl.LOCK_UN)
 
 
-def coin_windows(windows, coin_list, usable=coins.usable, warmup_seconds=None, data=None, bar=None):
-    """{coin: ([K of each window it is used in], {reason: [K left out]})}: one count for every coin, made before the
-    engine runs (common/data_use.md, section 3). A window is used when it starts after the coin's first 90 days
-    (`usable`), the coin's history covers the warm-up the wrapper loads for the plan (`warmup_seconds`,
-    coins.plan_warmup), and it has no hole of more than one day; K is the window's number in the file (w1 = its first
-    window for every coin). `data`: the folder of the coins' daily files (default: coins.DATA). `bar`: the plan's bar;
-    for a bar shorter than a day, the file the engine reads for it must also cover the warm-up and the window
-    (coins.left_out)."""
-    out = {}
-    for c in coin_list:
-        d, b, keep, left = None, False, [], {}
-        for k, w in enumerate(windows, 1):
-            start, end = w["test"]["start"], w["test"]["end"]
-            if not usable(c, start):
-                why = coins.FIRST_DAYS
-            else:
-                d = coins.dates(c, data or coins.DATA) if d is None else d
-                if b is False:
-                    b = coins.bar_periods(c, bar, data or coins.DATA) if bar and coins.bar_seconds(bar) < 86400 else None
-                why = coins.left_out(c, start, end, data=data or coins.DATA, days=d, warmup_seconds=warmup_seconds,
-                                     bar=bar, bars=b)
-            if why is None:
-                keep.append(k)
-            else:
-                left.setdefault(why, []).append(k)
-        out[c] = (keep, left)
-    return out
-
-
 def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=None):
     """Step 4 on the common data: one wrapper call per coin on the windows it is used in (coin_windows: one count,
     before the engine runs), the calls at the same time, with step 4's own run_part (each window its own run_backtest
@@ -102,7 +77,8 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
     plan_id, h = plan.stem, header_fields(plan.read_text(encoding="utf-8"))
     bar = h["data-bar"]
     config_path = plan.with_name(plan_id + "_config.json")
-    per = coin_windows(windows, coin_list, usable, coins.plan_warmup(python, config_path, bar), data, bar)
+    warmup = coins.plan_warmup(python, config_path, bar)
+    per = coin_windows(windows, coin_list, usable, warmup, data, bar)
     if dest.exists():
         import shutil
         shutil.rmtree(dest)
@@ -147,6 +123,8 @@ def backtest(plan, python, dest, windows, coin_list, usable=coins.usable, data=N
                  f"- Venue: {venue}\n- Engine: trading-bot/backtest/run_protocol.py around trading-bot's run_backtest, "
                  f"unchanged; warm-up loaded before each window\n\n" + "\n".join(report) + "\n")
     ran = any(done.get(c, ([], []))[0] for c in coin_list)
+    cp.write(dest, per, {c: [k for k, *_ in rows] for c, (rows, _) in done.items()},
+             {c: {k: reason for k, reason, _ in failed} for c, (_, failed) in done.items()}, bar, windows, config_path, warmup, data)
     rf.pack(dest)          # the record's per-period files packed in one file, lossless (common/record_files.py, 2026-12-20)
     return f"{plan_id}: {'ran' if ran else 'not run'}: {'; '.join(summary)} [{bar}, windows {WINDOWS.stem}]"
 
@@ -272,7 +250,7 @@ def record_one(plan, run, python, steps=None, coin_list=None, usable=coins.usabl
            **({"plan_found_in": matched} if matched else {}), "run": run, "id": rid,
            "record": os.path.relpath(record, steps), "windows_file": os.path.relpath(WINDOWS, steps),
            "coins_asked": [f"{x}USD" for x in coin_list], "coins_run": sorted(cov), "coin_windows": cov,
-           "windows_run": sum(cov.values()),
+           "windows_run": sum(cov.values()), "record_state": cp.why_not(record) or "complete",
            **({"category": cat} if (cat := IC.read_category(plan.with_name(plan.stem + "_config.json"))) else {}),
            "step5": {"status": (v or {}).get("status", "no verdict"), "main": mm.get("value"),
                      "statistic": st.get("value") if isinstance(st, dict) else None},
@@ -297,6 +275,27 @@ def paying_books(register=REGISTER):
                   key=lambda b: b["key"])
 
 
+def remove(run, rid, steps=None):
+    """A record's own files (step 4, step 5, step 6, its result), before it is made again: git keeps the old ones."""
+    import shutil
+    f = folders(run, steps)
+    for k in ("backtests", "verdicts", "checks"):
+        shutil.rmtree(f[k] / rid, ignore_errors=True)
+    (f["result"] / f"{rid}.json").unlink(missing_ok=True)
+
+
+def stale(steps=None, register=None):
+    """[(key, run, id, plan, measure.py, why)] of the common records no reader may use today, by key. The plan and
+    measure.py are those the old result names."""
+    out = []
+    for key, rec, res in cp.common_records(steps, register):
+        why = cp.why_not(rec)
+        if why:
+            r = load(res)
+            out.append((key, r["run"], r["id"], (steps or STEPS) / r["plan"], (steps or STEPS) / r["measure"], why))
+    return out
+
+
 def shard(items, i, n):
     return [x for p, x in enumerate(items) if p % n == i - 1]
 
@@ -307,11 +306,24 @@ def main():
     a.add_argument("--run")
     a.add_argument("--python", required=True)
     a.add_argument("--register", action="store_true", help="every paying book of the similarity register")
+    a.add_argument("--stale", action="store_true", help="the common records that are incomplete or out of date, made again in full")
     a.add_argument("--shard", default="1/1", help="i/n: shard i of n of the register's paying books")
     a.add_argument("--only", help="with --register: these register keys only (comma-separated), within the shard")
     a.add_argument("--keys-file", type=Path, help="with --register: a JSON list of register keys (books of any kind) "
                    "run in place of the paying books (next steps A2: the confirmed books failing Calmar alone)")
     args = a.parse_args()
+    if args.stale:
+        i, n = (int(x) for x in args.shard.split("/"))
+        jobs = shard(stale(), i, n)
+        if args.only:
+            jobs = [j for j in jobs if j[0] in set(args.only.split(","))]
+        print(f"shard {i}/{n}: {len(jobs)} records to make again", flush=True)
+        for key, run, rid, plan, measure, why in jobs:
+            t0 = time.time()
+            remove(run, rid)
+            r = record_one(plan, run, args.python, measure_py=measure)
+            print(f"{key}: was {why}; {time.time() - t0:.0f} s; now {r['record_state']}; {json.dumps({'step5': r['step5']['status'], 'step6': r['step6']['status']})}", flush=True)
+        return
     if args.register:
         i, n = (int(x) for x in args.shard.split("/"))
         if args.keys_file:

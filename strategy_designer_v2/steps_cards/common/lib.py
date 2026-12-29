@@ -349,8 +349,10 @@ def exploration_windows(plan_text, record):
 def coin_days(record):
     import pandas as pd
     """One row per coin, window and day: the position at the day's close and the coin's value then, and the record's
-    regime columns at that bar when it holds them (the chart file, else the bars kept on this machine)."""
+    regime columns at that bar when it holds them (the chart file, else the bars kept on this machine). A record that is
+    incomplete or out of date is refused (completeness.Incomplete): nothing stands in for what was not run."""
     from regime import COLUMNS
+    import completeness
     regime_columns = tuple(COLUMNS.values())
     record = Path(record)
     chart = record / "chart_bars.csv.gz"
@@ -366,6 +368,7 @@ def coin_days(record):
         if not parts:
             return None
         b = pd.concat(parts, ignore_index=True)
+    completeness.require(record, set(b[["coin", "window"]].drop_duplicates().itertuples(index=False, name=None)))
     b["day"] = pd.to_datetime(b.timestamp, format="ISO8601", utc=True).dt.tz_localize(None).dt.normalize()
     b = b.sort_values(["coin", "window", "timestamp"]).groupby(["coin", "window", "day"], as_index=False).last()
     b["position"] = b.position.fillna(0.0)

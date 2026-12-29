@@ -38,7 +38,10 @@ What it does, in order:
      standard method), two columns appended to every window's bars.csv.gz (regime_trend, regime_agitation), computed
      by common/regime.py from the coin's price file with the history before the window; run.md's header names the
      method.
-  6. Writes run.md for the plan and its line in the backtests folder's INDEX.md; run.md ends with the regime's
+  6. Writes completeness.json (common/completeness.py): each coin's windows done, impossible (with the reason) or
+     missing, and what the record was made with. A record that is incomplete or out of date is made again at the next
+     call, and steps 5 and 6 give no answer on it.
+  7. Writes run.md for the plan and its line in the backtests folder's INDEX.md; run.md ends with the regime's
      measures (common/regime.md, A regime's measures), read from those columns, also kept as regime_measures.json.
 
 This script does not open the price data itself except for the regime's columns (step 5): only the engine reads bars
@@ -51,10 +54,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from lib import write_atomic  # noqa: E402  (shared helpers, common/lib.py)
 import coins as coin_rules  # noqa: E402  (the coin groups and data rules, common/coins.py)
 import regime  # noqa: E402  (the regime's measures, common/regime.py)
+import completeness  # noqa: E402  (is the record complete: common/completeness.py)
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 BT = REPO / "trading-bot" / "backtest"   # the backtest wrapper and its helpers (moved from strategy-research/tools/, 2026-11-16)
+NO_DATA = "no historical data on the venue"
 KEEP = ["metrics.json", "manifest.json", "forecast_distribution.csv"]
 KEEP_GZ = ["bars.csv", "trades.json"]   # the large ones, gzipped
 CATALOGUE = HERE.parents[1] / "03_test_plan" / "helper" / "reference" / "component_catalogue.md"
@@ -246,7 +251,7 @@ def run_part(python, config_path, proto, numbers, cdir, pdir):
             runs = list((out / "results").glob("*/metrics.json")) if (out / "results").exists() else []
             if rc or len(runs) != 1:
                 failed.append((k, "the dates were not fetched (run the data tool)" if "DataNotFetched" in log
-                               else "no historical data on the venue" if "No historical data" in log else "the engine stopped",
+                               else NO_DATA if "No historical data" in log else "the engine stopped",
                                "\n".join(log.strip().splitlines()[-4:])))
                 continue
             wdir = cdir / f"w{k}"
@@ -329,6 +334,7 @@ def main():
             and canonical(json.loads((dest / "config.json").read_text())) == canonical(json.loads(config_path.read_text()))
             and data_line in (dest / "run.md").read_text() and f"; {bar} bars; {period}\n" in (dest / "run.md").read_text()
             and method_line in (dest / "run.md").read_text()
+            and completeness.why_not(dest) is None      # an incomplete or out-of-date record is made again
             and index_path.exists() and any(l.startswith(plan_id + ": ran") for l in index_path.read_text().splitlines())):
         print(f"unchanged, record kept: {plan_id}")
         return
@@ -409,10 +415,25 @@ def main():
     # "ran" when a coin ran at least one window (a coin with a window not run, a "(1 not run: ...)" in its summary, still ran)
     ran = any(rows for _, rows, _ in results)
     index_line(index_path, plan_id, f"{plan_id}: {'ran' if ran else 'not run'}: {'; '.join(summary)} [{bar}, {period}]")
+    # Is the record complete (field 8 of the card)? Asked: each coin's windows; impossible: those the data rule leaves
+    # out, and a coin the venue holds no data for; the rest was run or is missing.
+    asked, ran_k, failed_k, dated = {}, {}, {}, []
+    for base, symbol, (proto_, rows, failed) in zip(coins(instruments), symbols, results):
+        why = {}
+        for k, y in left[symbol]:
+            why.setdefault(y, []).append(k)
+        for k, reason, _ in failed:
+            if reason == NO_DATA:
+                why.setdefault(reason, []).append(k)
+        keep = [n for sym, _, _, numbers in calls if sym == symbol for n in numbers]
+        asked[base] = ([k for k in keep if not any(k in ks for ks in why.values())], why)
+        ran_k[base], failed_k[base] = [k for k, *_ in rows], {k: reason for k, reason, _ in failed}
+        dated += proto_["windows"] if proto_ else []
+    state = completeness.write(dest, asked, ran_k, failed_k, bar, dated, dest / "config.json", warmup)["state"] if dated else "nothing asked"
     # the record's per-period files packed in one file, lossless (common/record_files.py; the operator, 2026-12-20)
     import record_files
     record_files.pack(dest)
-    print(f"{plan_id}: {'; '.join(summary)}")
+    print(f"{plan_id}: {'; '.join(summary)}; record {state}")
 
 
 if __name__ == "__main__":

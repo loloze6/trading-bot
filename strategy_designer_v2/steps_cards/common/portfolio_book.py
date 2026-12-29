@@ -77,6 +77,16 @@ class Book:
         prev = pd.MultiIndex.from_arrays([day - pd.Timedelta("1D"), coin], names=["day", "coin"])
         return K.reindex(prev).fillna(1.0).set_axis(self.R.index)
 
+    def coin_days(self):
+        """What a test that decided keeps of it (04_backtest/card.md, "A complete record"): one row per day and coin,
+        the version at its size: its gain as the records gave it (`gain`), its position at the previous close
+        (`position`) and the share it traded (`traded`), 6 decimals."""
+        w = pd.Series(self.weights).reindex(self.R.columns).fillna(0.0)
+        have = self.R.notna()
+        out = pd.DataFrame({n: (x * w).where(have, 0.0).sum(axis=1) * self.m
+                            for n, x in (("gain", self.R.fillna(0.0)), ("position", self.P), ("traded", self.T))})
+        return out[(have & (w > 0)).any(axis=1)].round(6)
+
     def daily(self, w=None, K=None):
         """The portfolio's daily return after measured costs; w: the weights (default the version's); K: a scale per
         (coin-day, strategy), default 1. A change of scale on a held position is a trade of |change| x the

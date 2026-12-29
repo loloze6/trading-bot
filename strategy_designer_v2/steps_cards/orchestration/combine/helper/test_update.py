@@ -13,6 +13,7 @@ import boxes as bx  # noqa: E402
 import combine as cb  # noqa: E402
 import update as up  # noqa: E402
 import final_test as ft  # noqa: E402
+import fake_records  # noqa: E402  (common/fake_records.py)
 
 COINS = ["AUSD", "BUSD"]
 N = 1500
@@ -52,6 +53,7 @@ def chart(w, records, run, rid, value, coins=COINS):
     d = w["root"] / "04_backtest" / run / records / "backtests" / rid; d.mkdir(parents=True, exist_ok=True)
     pd.concat([pd.DataFrame({"coin": c, "window": "w1", "timestamp": w["days"].strftime("%Y-%m-%d"), "close": w["close"][c],
                              "forecast": 0.0, "position": 0.5, "value": value(c)}) for c in coins]).to_csv(d / "chart_bars.csv.gz", index=False)
+    fake_records.complete(d)
 
 
 def plan_files(w, run, rid, config, plan=True, record=False):
@@ -157,6 +159,7 @@ def test_holding_is_read_from_the_data_files_whatever_the_order_of_the_books(wor
                   "close": np.round(world["close"]["AUSD"][:short], 0) + 7, "forecast": 0.0, "position": 0.5,
                   "value": 1000 * np.cumprod(1 + 0.001 + 0.01 * np.random.default_rng(5).standard_normal(short))}
                  ).to_csv(d / "chart_bars.csv.gz", index=False)
+    fake_records.complete(d)
     rows = {r["key"]: r for r in json.loads((world["reg"] / "books.json").read_text())}
     one, other = up.holding({a: 0.5, b: 0.5}, rows), up.holding({b: 0.5, a: 0.5}, rows)
     assert one.equals(other)

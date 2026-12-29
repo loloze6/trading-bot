@@ -36,6 +36,7 @@ sys.path.insert(0, str(STEPS / "orchestration" / "common_record" / "helper"))
 from lib import write_atomic, utc_now  # noqa: E402
 import coins  # noqa: E402  (the portfolio coins and the 90-day rule)
 import common_record as cr  # noqa: E402  (step 9's runner, used unchanged)
+import completeness  # noqa: E402  (is a record complete and up to date: common/completeness.py)
 
 PORTFOLIOS = STEPS / "orchestration" / "combine" / "portfolios"
 COLUMNS = ["day", "portfolio", "holding", "coins", "strategies", "added_utc", "commit"]
@@ -152,6 +153,9 @@ def run_book(book, version, python, window, coin_list, engine_root=None, steps=S
     subprocess.run([sys.executable, str(steps / "04_backtest" / "helper" / "chart_files.py"), str(dest)],
                    capture_output=True, text=True)
     chart = dest / "chart_bars.csv.gz"
+    why = completeness.why_not(dest)         # a day missing on one coin would be read as a day without a position
+    if why:
+        return None, f"{line}; {why}"
     return (chart if chart.exists() else None), line
 
 

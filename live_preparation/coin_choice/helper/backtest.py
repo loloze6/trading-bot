@@ -34,6 +34,7 @@ for p in ("orchestration/combine/helper", "orchestration/common_record/helper", 
 import combine as cb  # noqa: E402
 import sizing as sz  # noqa: E402
 import coins as coin_rules  # noqa: E402
+import completeness  # noqa: E402  (is a record complete and up to date: common/completeness.py)
 
 DATA = coin_rules.DATA                                     # the price files of the run's series (common/coins.py)
 JOINED = coin_rules.PRICE_SERIES != "spot"
@@ -101,15 +102,22 @@ def record_sources(row):
     if JOINED:
         return own_records(row)
     out = [(STEPS / "04_backtest" / row["run"] / "common/backtests" / row["id"], set(coin_rules.common_record_coins()))]
-    out += [(STEPS / "04_backtest" / row["run"] / g / "backtests" / row["id"], cs) for g, cs in final_groups()]
+    # a past final test's record is a source only when it is complete: else this tool makes its own, the test's stays as it was
+    out += [(d, cs) for g, cs in final_groups() if usable(d := STEPS / "04_backtest" / row["run"] / g / "backtests" / row["id"])]
     return out + own_records(row)
+
+
+def usable(d):
+    """A finished record, complete and up to date (common/completeness.py)."""
+    return (d / "chart_bars.csv.gz").exists() and (d / completeness.FILE).exists() and not completeness.why_not(d)
 
 
 def own_records(row):
     """This tool's finished records: `chart_bars.csv.gz` is the last file `run_records` writes, so a record cut by a stop
-    (2026-12-23: the container restarted in the middle of one) is not one, and is made again."""
+    (2026-12-23: the container restarted in the middle of one) is not one, and is made again. So is one that is
+    incomplete, out of date or without its completeness file (2026-12-29)."""
     return [(d, {p.name[:-3] for p in d.iterdir() if p.is_dir() and p.name.endswith("USD")})
-            for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/")) if (d / "chart_bars.csv.gz").exists()]
+            for d in sorted((RECORDS / row["run"] / row["id"]).glob("*/")) if usable(d)]
 
 
 def has_record(row, coin):
@@ -141,11 +149,12 @@ def run_records(version, coin_list, python):
 
 def book_days(record, coins):
     """A record's coin-days on `coins`: the return from the previous close (net of the engine's costs), the position
-    at the previous close, the share traded over the day's bars."""
+    at the previous close, the share traded over the day's bars. An incomplete or out-of-date record is refused."""
     f = record / "chart_bars.csv.gz"
     if not f.exists():
         return None
     b = pd.read_csv(f, usecols=["coin", "window", "timestamp", "close", "position", "value"])
+    completeness.require(record, set(b[["coin", "window"]].drop_duplicates().itertuples(index=False, name=None)))
     b = b[b.coin.isin([c + "USD" for c in coins])]
     if b.empty:
         return None

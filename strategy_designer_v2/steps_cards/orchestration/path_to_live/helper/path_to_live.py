@@ -176,6 +176,11 @@ def at_same_risk(book, costs):
     return new, {**f, "worst_fall_at_the_factors": fall, "max_drawdown_factor": round(size, 4), "costs": costs}
 
 
+def keep(frame, path):
+    """The compact copy of what a test decided on, committed: its answer can be read again without a rerun."""
+    frame.to_csv(path, compression={"method": "gzip", "mtime": 0})
+
+
 def choice(name, workers=None):
     import portfolio_book as pb
     with tempfile.TemporaryDirectory() as tmp:
@@ -194,6 +199,8 @@ def choice(name, workers=None):
     sized = {k: at_same_risk(b, COSTS) for k, b in books.items()}
     new, live = sized["new"][0].daily(), sized["live"][0].daily()
     x = lead(new, live)
+    for k, (b, _) in sized.items():
+        keep(b.coin_days(), up.PORTFOLIOS / name / f"test3_{k}.csv.gz")
     show = {k: {**pb.measures(d), "by_year": {int(y): round(float((1 + g).prod() - 1), 4) for y, g in d.groupby(d.index.year)}, "size": sized[k][1]} for k, d in (("new", new), ("live", live))}
     return {"answer": choice_answer(x), **x, "shown": show, "live_version": books["live"].file["research_version"], "coins": books["new"].coins,
             "from": str(new.index.min().date()), "to": str(new.index.max().date())}
@@ -225,6 +232,9 @@ def final(name, workers=None):
         write_atomic(folder / "frozen.json", json.dumps({**fr.freeze(name), "start_day": unused_from(name), "start_reason": "the last day its research and its build read"}, indent=1) + "\n")
     fr.update(name, sys.executable, folder=folder, engine_root=STEPS / "04_backtest" / "unused_days" / name)
     days = pd.read_csv(folder / "days.csv", index_col="day", parse_dates=True)
+    charts = {b["key"]: STEPS / "04_backtest" / "unused_days" / name / b["run"] / b["id"] / "chart_bars.csv.gz"
+              for b in json.loads((folder / "frozen.json").read_text())["books"]}
+    keep(pd.concat({k: fr.day_returns(f).ret for k, f in charts.items()}, axis=1).round(6), folder / "strategy_coin_days.csv.gz")
     return {**read_final(name, days), "coins": coin_rules.common_record_coins(), "record": str(folder.relative_to(STEPS))}
 
 
