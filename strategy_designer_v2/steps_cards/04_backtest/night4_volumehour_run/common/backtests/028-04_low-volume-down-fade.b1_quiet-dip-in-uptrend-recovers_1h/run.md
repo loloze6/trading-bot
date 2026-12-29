@@ -111,242 +111,38 @@
 | w31 | 149 | 0.003824 | 4.636 |
 | w32 | 112 | -0.009281 | 2.608 |
 
-- BCHUSD: 0 of 32 windows run. 6 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6 (the coin's first 90 days).
-- w7 not run: the dates were not fetched (run the data tool).
+- BCHUSD: 26 of 32 windows run. 6 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6 (the coin's first 90 days).
 
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w7 | 102 | -0.008571 | -11.465 |
+| w8 | 136 | 0.001775 | -22.285 |
+| w9 | 134 | -0.006861 | -12.06 |
+| w10 | 148 | 0.012501 | -8.329 |
+| w11 | 153 | 0.004064 | -26.898 |
+| w12 | 178 | 0.065514 | -1.998 |
+| w13 | 241 | 0.016381 | 7.952 |
+| w14 | 155 | 0.018181 | -12.858 |
+| w15 | 234 | -0.038142 | -38.151 |
+| w16 | 247 | -0.018171 | 18.842 |
+| w17 | 151 | 0.009697 | 1.666 |
+| w18 | 111 | 0.020387 | -25.703 |
+| w19 | 108 | 0.036923 | -1.58 |
+| w20 | 75 | -0.003945 | -15.638 |
+| w21 | 83 | 0.010266 | -32.97 |
+| w22 | 124 | -0.00465 | 0.043 |
+| w23 | 117 | -0.009338 | -10.274 |
+| w24 | 123 | 0.006448 | -20.168 |
+| w25 | 134 | 0.012881 | 14.387 |
+| w26 | 115 | 0.031407 | -14.852 |
+| w27 | 147 | 0.008342 | -19.356 |
+| w28 | 87 | 0.041066 | -12.389 |
+| w29 | 183 | -0.005603 | -28.901 |
+| w30 | 174 | -0.009365 | -33.101 |
+| w31 | 111 | -0.023367 | -28.005 |
+| w32 | 99 | -0.006718 | -13.579 |
 
-- w8 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w9 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w10 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w11 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w12 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w13 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w14 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w15 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w16 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- ETHUSD: 31 of 32 windows run.
+- ETHUSD: 31 of 32 windows run. 1 left out by the data use (common/data_use.md, section 3): w1 (the coin's 1h history is shorter than the plan's warm-up: 1441 bars asked, 768 before the window).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -382,16 +178,7 @@ data.coverage.DataNotFetched: kraken_BCHUSD_1h.csv: <date> to <date> not fetched
 | w31 | 182 | 0.01314 | -7.639 |
 | w32 | 139 | 0.024107 | 0.954 |
 
-- w1 not run: the engine stopped.
-
-```
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/user/trading-bot/trading-bot/core/backtester.py", line 368, in simulate_on_loaded_data
-    raise AssertionError(bot.warmup_not_ready)
-AssertionError: warmup_prefetch: strategy not ready after 768 warm-up bars -- required_bars=1441, stable_bars=1441 loaded (a hole in the loaded history?); the prefetch was insufficient for this config; investigate before proceeding.
-```
-
-- ADAUSD: 21 of 32 windows run. 9 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days).
+- ADAUSD: 23 of 32 windows run. 9 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -416,388 +203,60 @@ AssertionError: warmup_prefetch: strategy not ready after 768 warm-up bars -- re
 | w28 | 146 | -0.02292 | -17.864 |
 | w29 | 183 | -0.008119 | -7.924 |
 | w30 | 105 | 0.004629 | -15.054 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ADAUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- ATOMUSD: 0 of 32 windows run. 11 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11 (the coin's first 90 days).
-- w12 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w13 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w14 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w15 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w16 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ATOMUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- ALGOUSD: 0 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
-- w14 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w15 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w16 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- TRXUSD: 16 of 32 windows run. 14 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14 (the coin's first 90 days).
+| w31 | 174 | 0.004494 | -31.03 |
+| w32 | 189 | -0.022367 | -23.509 |
+
+- ATOMUSD: 21 of 32 windows run. 11 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11 (the coin's first 90 days).
+
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w12 | 149 | 0.002072 | 24.793 |
+| w13 | 112 | -0.005714 | -18.607 |
+| w14 | 154 | 0.012683 | 7.065 |
+| w15 | 149 | -0.020839 | -8.527 |
+| w16 | 231 | -0.000154 | 19.298 |
+| w17 | 209 | -0.007622 | -5.526 |
+| w18 | 185 | 0.025654 | -14.946 |
+| w19 | 131 | 0.001337 | -23.442 |
+| w20 | 126 | -0.001596 | -24.829 |
+| w21 | 149 | 0.026669 | -11.683 |
+| w22 | 171 | 0.009565 | -18.092 |
+| w23 | 76 | 0.002931 | -15.035 |
+| w24 | 176 | -0.003375 | -17.903 |
+| w25 | 166 | 0.041886 | -0.098 |
+| w26 | 110 | -0.0064 | -30.109 |
+| w27 | 150 | 0.011816 | 0.796 |
+| w28 | 120 | 0.016635 | -18.691 |
+| w29 | 159 | 0.034657 | -6.678 |
+| w30 | 90 | -0.003652 | -29.763 |
+| w31 | 208 | 0.03217 | -4.983 |
+| w32 | 144 | -0.033793 | -42.99 |
+
+- ALGOUSD: 19 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
+
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w14 | 171 | 0.044606 | 33.182 |
+| w15 | 133 | -0.010114 | -9.945 |
+| w16 | 280 | 0.001648 | 42.853 |
+| w17 | 188 | 0.011786 | -17.332 |
+| w18 | 155 | 0.013722 | -7.429 |
+| w19 | 131 | 0.008888 | -24.226 |
+| w20 | 155 | -0.010948 | -20.601 |
+| w21 | 148 | 0.024577 | 26.303 |
+| w22 | 179 | -0.001663 | -21.015 |
+| w23 | 75 | 0.016113 | -14.032 |
+| w24 | 201 | 0.00878 | -21.592 |
+| w25 | 144 | 0.019844 | 28.033 |
+| w26 | 111 | 0.022138 | -8.977 |
+| w27 | 191 | 0.002029 | 75.382 |
+| w28 | 141 | 3.6e-05 | -12.56 |
+| w29 | 131 | 0.023903 | -8.176 |
+| w30 | 92 | 0.016049 | -11.888 |
+| w31 | 114 | -0.030963 | -17.06 |
+| w32 | 138 | 0.005812 | -33.399 |
+
+- TRXUSD: 18 of 32 windows run. 14 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -817,180 +276,32 @@ data.coverage.DataNotFetched: kraken_ALGOUSD_1h.csv: <date> to <date> not fetche
 | w28 | 132 | -0.037242 | -31.261 |
 | w29 | 203 | 0.001869 | -10.645 |
 | w30 | 121 | -0.014851 | -25.533 |
+| w31 | 232 | -0.027868 | -33.08 |
+| w32 | 179 | 0.026592 | -20.194 |
 
-- w31 not run: the dates were not fetched (run the data tool).
+- DOTUSD: 17 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
 
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TRXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w16 | 243 | 0.044815 | 27.745 |
+| w17 | 283 | 0.010954 | 17.204 |
+| w18 | 197 | -0.009357 | -17.312 |
+| w19 | 157 | 0.019597 | -20.251 |
+| w20 | 142 | -0.006025 | -26.535 |
+| w21 | 104 | -0.041053 | -47.065 |
+| w22 | 181 | -0.026244 | -23.901 |
+| w23 | 110 | 0.011499 | -26.392 |
+| w24 | 210 | -0.006723 | -33.744 |
+| w25 | 135 | 0.013022 | -4.778 |
+| w26 | 127 | 0.002005 | -23.433 |
+| w27 | 172 | 0.016271 | 9.196 |
+| w28 | 142 | -0.004722 | -24.962 |
+| w29 | 156 | -0.00717 | -22.583 |
+| w30 | 115 | -0.013115 | -20.881 |
+| w31 | 133 | -0.011197 | -27.631 |
+| w32 | 122 | 0.01907 | -27.198 |
 
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TRXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- DOTUSD: 0 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
-- w16 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- AVAXUSD: 11 of 32 windows run. 19 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19 (the coin's first 90 days).
+- AVAXUSD: 13 of 32 windows run. 19 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1005,26 +316,10 @@ data.coverage.DataNotFetched: kraken_DOTUSD_1h.csv: <date> to <date> not fetched
 | w28 | 126 | 0.013902 | -6.911 |
 | w29 | 200 | 0.004826 | -11.091 |
 | w30 | 136 | 0.022307 | -10.722 |
+| w31 | 150 | 0.005696 | -15.042 |
+| w32 | 143 | -0.007967 | -25.543 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AVAXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AVAXUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- NEARUSD: 9 of 32 windows run. 21 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21 (the coin's first 90 days).
+- NEARUSD: 11 of 32 windows run. 21 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1037,26 +332,10 @@ data.coverage.DataNotFetched: kraken_AVAXUSD_1h.csv: <date> to <date> not fetche
 | w28 | 155 | 0.022725 | -20.377 |
 | w29 | 150 | -0.015706 | -11.132 |
 | w30 | 137 | -0.04852 | -20.216 |
+| w31 | 139 | 0.011306 | -13.867 |
+| w32 | 135 | -0.009019 | -2.386 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_NEARUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_NEARUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- SUIUSD: 7 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
+- SUIUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1067,24 +346,8 @@ data.coverage.DataNotFetched: kraken_NEARUSD_1h.csv: <date> to <date> not fetche
 | w28 | 149 | -0.008755 | -6.232 |
 | w29 | 147 | -0.005557 | 3.175 |
 | w30 | 134 | 0.007722 | -17.753 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_SUIUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_SUIUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| w31 | 174 | 0.022744 | -10.714 |
+| w32 | 146 | 0.030807 | 22.92 |
 
 - ZECUSD: 28 of 32 windows run. 4 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4 (the coin's first 90 days).
 
@@ -1152,161 +415,29 @@ data.coverage.DataNotFetched: kraken_SUIUSD_1h.csv: <date> to <date> not fetched
 | w31 | 200 | 0.015126 | -10.357 |
 | w32 | 248 | -0.000551 | -12.699 |
 
-- CRVUSD: 0 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
-- w16 not run: the dates were not fetched (run the data tool).
+- CRVUSD: 17 of 32 windows run. 15 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15 (the coin's first 90 days).
 
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w16 | 215 | 0.01032 | 31.937 |
+| w17 | 137 | 0.000781 | -5.146 |
+| w18 | 210 | 0.020346 | 28.537 |
+| w19 | 130 | 0.00019 | -3.571 |
+| w20 | 115 | 0.033748 | -19.188 |
+| w21 | 100 | 0.012514 | -28.976 |
+| w22 | 159 | 0.041527 | 5.718 |
+| w23 | 73 | -0.025688 | -27.018 |
+| w24 | 153 | 0.015805 | -4.814 |
+| w25 | 154 | 0.016962 | -2.231 |
+| w26 | 113 | -0.008714 | -18.216 |
+| w27 | 213 | 0.040989 | 33.506 |
+| w28 | 128 | 0.013322 | -26.632 |
+| w29 | 131 | 0.003057 | -21.838 |
+| w30 | 111 | 0.002637 | -21.288 |
+| w31 | 148 | 0.006453 | -16.135 |
+| w32 | 178 | -0.006909 | -12.506 |
 
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- AAVEUSD: 14 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
+- AAVEUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1324,26 +455,10 @@ data.coverage.DataNotFetched: kraken_CRVUSD_1h.csv: <date> to <date> not fetched
 | w28 | 136 | 0.013123 | -2.779 |
 | w29 | 232 | 0.025502 | -11.735 |
 | w30 | 93 | 0.01428 | -13.161 |
+| w31 | 106 | 0.005473 | -18.804 |
+| w32 | 153 | 0.005191 | -9.849 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AAVEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_AAVEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- INJUSD: 12 of 32 windows run. 18 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18 (the coin's first 90 days).
+- INJUSD: 14 of 32 windows run. 18 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1359,135 +474,27 @@ data.coverage.DataNotFetched: kraken_AAVEUSD_1h.csv: <date> to <date> not fetche
 | w28 | 149 | 0.031381 | -22.922 |
 | w29 | 179 | -0.005226 | -13.902 |
 | w30 | 112 | -0.002526 | -25.385 |
+| w31 | 167 | 0.030789 | -9.39 |
+| w32 | 208 | -0.025721 | -0.199 |
 
-- w31 not run: the dates were not fetched (run the data tool).
+- LDOUSD: 12 of 32 windows run. 20 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20 (the coin's first 90 days).
 
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_INJUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w21 | 80 | -0.00534 | -22.566 |
+| w22 | 166 | -0.009195 | -15.787 |
+| w23 | 93 | 0.024352 | -18.047 |
+| w24 | 135 | -0.026733 | -7.536 |
+| w25 | 163 | 0.006253 | -19.285 |
+| w26 | 117 | -0.01023 | -2.545 |
+| w27 | 158 | 0.030534 | 0.715 |
+| w28 | 119 | 0.016126 | -19.192 |
+| w29 | 135 | -0.013274 | -1.716 |
+| w30 | 127 | 0.001677 | -23.773 |
+| w31 | 124 | 0.013089 | -18.505 |
+| w32 | 146 | -0.015488 | -14.893 |
 
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_INJUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- LDOUSD: 0 of 32 windows run. 20 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20 (the coin's first 90 days).
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- ONDOUSD: 4 of 32 windows run. 26 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26 (the coin's first 90 days).
+- ONDOUSD: 6 of 32 windows run. 26 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1495,342 +502,62 @@ data.coverage.DataNotFetched: kraken_LDOUSD_1h.csv: <date> to <date> not fetched
 | w28 | 154 | -0.014852 | -16.074 |
 | w29 | 164 | -0.014215 | -2.281 |
 | w30 | 119 | 0.003633 | -35.004 |
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ONDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_ONDOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- FILUSD: 0 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_FILUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- GRTUSD: 0 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
-- w17 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w18 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w19 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w20 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w21 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w22 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w23 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_GRTUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- TAOUSD: 3 of 32 windows run. 27 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27 (the coin's first 90 days).
+| w31 | 156 | 0.001417 | -23.187 |
+| w32 | 199 | 0.043985 | 8.379 |
+
+- FILUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
+
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w17 | 89 | -0.007356 | -10.433 |
+| w18 | 136 | -0.009661 | -2.878 |
+| w19 | 105 | -0.014422 | -28.894 |
+| w20 | 79 | 0.041 | 8.256 |
+| w21 | 86 | -0.025838 | -22.221 |
+| w22 | 161 | 0.012072 | 4.994 |
+| w23 | 72 | 0.001462 | -24.031 |
+| w24 | 194 | 0.019597 | 5.912 |
+| w25 | 148 | 0.029335 | -8.065 |
+| w26 | 103 | 0.021534 | -6.982 |
+| w27 | 162 | 0.018114 | 12.346 |
+| w28 | 103 | -0.005294 | -33.821 |
+| w29 | 118 | 0.026275 | -14.371 |
+| w30 | 100 | -0.014095 | -24.142 |
+| w31 | 111 | -0.031303 | -34.422 |
+| w32 | 101 | 0.029364 | -9.558 |
+
+- GRTUSD: 16 of 32 windows run. 16 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16 (the coin's first 90 days).
+
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w17 | 152 | 0.004513 | -6.364 |
+| w18 | 156 | 0.03701 | 20.044 |
+| w19 | 86 | 0.024432 | -26.384 |
+| w20 | 88 | 0.007342 | -9.625 |
+| w21 | 107 | 0.0143 | -16.996 |
+| w22 | 143 | 0.001502 | 0.008 |
+| w23 | 89 | -0.011497 | -13.112 |
+| w24 | 164 | 0.018632 | -18.499 |
+| w25 | 156 | 0.005886 | 8.101 |
+| w26 | 135 | -0.001121 | -20.409 |
+| w27 | 194 | 0.034448 | 7.586 |
+| w28 | 117 | -0.007166 | -22.549 |
+| w29 | 125 | -0.045678 | -34.312 |
+| w30 | 75 | 0.00054 | -25.625 |
+| w31 | 120 | -0.002253 | -29.022 |
+| w32 | 134 | 0.004336 | -6.383 |
+
+- TAOUSD: 5 of 32 windows run. 27 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
 | w28 | 173 | 0.002277 | -16.614 |
 | w29 | 132 | -0.033993 | -17.15 |
 | w30 | 159 | -0.023628 | -16.712 |
+| w31 | 194 | -0.010012 | -10.329 |
+| w32 | 152 | 0.009669 | 6.838 |
 
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- DOGEUSD: 17 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
+- DOGEUSD: 19 of 32 windows run. 13 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13 (the coin's first 90 days).
 
 | window | trades | forecast vs next return (all bars) | net return % |
 |---|---|---|---|
@@ -1851,104 +578,20 @@ data.coverage.DataNotFetched: kraken_TAOUSD_1h.csv: <date> to <date> not fetched
 | w28 | 133 | 0.007108 | -4.965 |
 | w29 | 146 | 0.030909 | 4.157 |
 | w30 | 127 | -0.009198 | -24.257 |
+| w31 | 147 | -0.000187 | -14.066 |
+| w32 | 114 | 0.018505 | -14.57 |
 
-- w31 not run: the dates were not fetched (run the data tool).
+- PEPEUSD: 9 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
 
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOGEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_DOGEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- PEPEUSD: 0 of 32 windows run. 23 left out by the data use (common/data_use.md, section 3): w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23 (the coin's first 90 days).
-- w24 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w25 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w26 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w27 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w28 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w29 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w30 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w31 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
-
-- w32 not run: the dates were not fetched (run the data tool).
-
-```
-  File "/home/user/trading-bot/trading-bot/data/coverage.py", line 88, in check
-    raise DataNotFetched(f"{file_name}: {days} not fetched (no coverage in {path_for(data_dir)}): a backtest reads "
-                         f"local data only; fetch these days first with the data tool, {DATA_TOOL}")
-data.coverage.DataNotFetched: kraken_PEPEUSD_1h.csv: <date> to <date> not fetched (no coverage in /home/user/trading-bot/trading-bot/local_data/coverage.yaml): a backtest reads local data only; fetch these days first with the data tool, trading-bot/tools/extend_kraken_daily.py (daily) or trading-bot/tools/ingest_kraken_archive.py (archive)
-```
+| window | trades | forecast vs next return (all bars) | net return % |
+|---|---|---|---|
+| w24 | 142 | 0.022337 | 17.193 |
+| w25 | 191 | 0.014918 | 11.685 |
+| w26 | 152 | 0.008549 | 0.041 |
+| w27 | 157 | -0.03162 | 33.396 |
+| w28 | 142 | 0.009353 | -4.142 |
+| w29 | 157 | 0.001668 | 2.309 |
+| w30 | 110 | 0.0045 | -27.906 |
+| w31 | 148 | -0.021936 | -19.39 |
+| w32 | 225 | 0.016451 | -10.108 |
 

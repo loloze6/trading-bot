@@ -1,1 +1,1 @@
-022-04_signal-weights-carry-forward.b1_nearness-power-turns-around_1d: inconclusive (fit: exact) [main: 0.00357652; ordinary t of the mean 1.89543; non-overlapping cases where the forecast is not zero 3487, non-overlapping cells 3487]
+022-04_signal-weights-carry-forward.b1_nearness-power-turns-around_1d: inconclusive (fit: exact) [main: 0.00309787; ordinary t of the mean 1.94082; non-overlapping cases where the forecast is not zero 5528, non-overlapping cells 5528]
